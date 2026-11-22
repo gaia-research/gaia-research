@@ -7,11 +7,19 @@ description: Gaia Research image-production harness. Use when generating, iterat
 
 Use this skill whenever the user asks for generated images, image iteration, asset production, responsive crops, transparency/cutouts, masking, pixel audits, upscaling, social cards, or final production exports in this repository. It is pipeline-agnostic: the Milim rig pipeline, blog thumbnails, and one-off graphics all use the same toolbelt. Individual pipelines may impose stricter rules in their own plan docs — those plans govern; this skill supplies the tools.
 
-## Hard rule: model selection (CLAUDE.md is the source of truth)
+## Authorized image-generation providers
 
-- **Production assets: prefer `image-gen-2.6` (`gpt-image-2.6`)**, falling back to `nano-banana-2` or `gemini-3-pro-image` when it is unavailable. Never use `nano-banana` (v1). `gpt-image-2` remains acceptable but is no longer the mandated default. If a tool's active model cannot be confirmed, ask before generating, and record the model actually used in the asset ledger `credit` field.
+**Living authorization registry (owner-maintained):** This numbered list is the current approved set, not a permanent or exhaustive catalog. The Gaia Research founder may add, remove, replace, or reprioritize providers and models whenever checkpoints, availability, or policy change by editing this section in a docs-only update. Changes take effect for future, not-yet-dispatched work after the updated documentation is adopted; do not silently reinterpret an in-flight job or override a frozen brief. Before each new generation, read the latest approved list and preflight the selected route/model. A newer release is **not automatically authorized** just because it exists. Record the chosen provider/model in the job receipt; if no listed route works, stop for owner direction rather than silently falling back.
+
+Only the following providers are authorized for new image generation:
+
+1. **GPT Image 2.6** (`gpt-image-2.6`), through an explicitly available GPT image-generation route. Preferred production choice.
+2. **Nano Banana Pro**, **via AGY (Antigravity)** only, with the actual model identifier resolved and confirmed by the active AGY harness before generation.
+
+These are the authorized provider choices, not permission to silently switch. Preflight the selected route and exact resolved model; if unavailable or ambiguous, stop and ask for authorization rather than substituting Nano Banana 2, Nano Banana v1, `gpt-image-2`, another Gemini model, or another provider. Record selected provider, resolved model, route, and generation result in the asset ledger/receipt. An assignment's more restrictive frozen model, call budget, and human approval gates still apply unless the owner explicitly changes that assignment.
+
 - For Milim Editorial Thumbnails, follow `.agents/skills/milim-editorial-thumbnail/SKILL.md` with full character prompt injection from `../marketing-tasks/MILIM.md`.
-- The Termux Antigravity harness below targets `nano-banana-2`, which is now a permitted production fallback. Still start every generation in `assets/workbench/` and promote only after review, recording the model in the ledger `credit`.
+- The legacy Termux AGY `nano-banana-2` sample below is retained for historical reference only; it is **not an authorized image-generation route** under this policy. Do not execute it as-is for new jobs.
 
 ## Prefer the free path first
 
@@ -41,9 +49,9 @@ Most image tasks in this repo are not generation: they are cropping, compositing
 - **Checkerboard/peel-away review.** Composite transparent layers over a checkerboard to expose holes and fringe; toggle layers off to review coverage underneath.
 - **Contact sheets before review.** Batch candidates into a contact sheet so a human review is one look, not twenty file opens.
 
-## Native Termux Antigravity OAuth harness (non-production experiments only)
+## Legacy Termux Antigravity OAuth example (not authorized for new generation)
 
-In the Termux environment, `nano-banana-2` (`gemini-3.1-flash-image`) can be invoked directly with the active `google-antigravity` OAuth credentials in `~/.pi/agent/auth.json`. Per the hard rule above, use this only for workbench experiments that will never be promoted.
+Historical example only: this snippet targets `nano-banana-2` (`gemini-3.1-flash-image`), **not Nano Banana Pro**. It does not satisfy the authorized-provider policy and must not be run for new generation. For Nano Banana Pro, use a supported AGY harness, verify the resolved model and route, and record provenance. Never embed or expose OAuth tokens.
 
 ```js
 import fs from 'fs';

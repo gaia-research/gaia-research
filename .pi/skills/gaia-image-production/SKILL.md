@@ -7,15 +7,20 @@ description: Gaia Research image-generation harness for pi-image-gen/gpt-image-2
 
 Use this skill whenever the user asks for generated images, image iteration, asset production, responsive crops, transparency/cutouts, upscaling, social cards, or final production exports in this repository.
 
-## Hard rule: model selection
+## Authorized image-generation providers
 
-- **Use `gpt-image-2.6` or `gemini-3.1-flash-image` (`nano-banana-2`).**
-- For Milim Editorial Thumbnails, follow `.agents/skills/milim-editorial-thumbnail/SKILL.md` with full character prompt injection from `../marketing-tasks/MILIM.md`.
-- For Termux harness OAuth generation, use the Antigravity OAuth Bearer API invocation detailed below.
+**Living authorization registry (owner-maintained):** This numbered list is the current approved set, not a permanent or exhaustive catalog. The Gaia Research founder may add, remove, replace, or reprioritize providers and models whenever checkpoints, availability, or policy change by editing this section in a docs-only update. Changes take effect for future, not-yet-dispatched work after the updated documentation is adopted; do not silently reinterpret an in-flight job or override a frozen brief. Before each new generation, read the latest approved list and preflight the selected route/model. A newer release is **not automatically authorized** just because it exists. Record the chosen provider/model in the job receipt; if no listed route works, stop for owner direction rather than silently falling back.
 
-## Native Termux Antigravity OAuth Image Generation Harness
+1. **GPT Image 2.6** (`gpt-image-2.6`), preferred when its generation route is available and confirmed.
+2. **Nano Banana Pro via AGY (Antigravity)**, with the actual model ID and AGY route confirmed by harness preflight.
 
-In this Termux environment, AI image generation can be executed directly using the active `google-antigravity` OAuth credentials in `~/.pi/agent/auth.json` targeting `gemini-3.1-flash-image` (`nano-banana-2`):
+Do not silently substitute Nano Banana 2 (`gemini-3.1-flash-image`), Nano Banana v1, or other image models. If the named model or AGY route is unavailable, stop and report the blocker; obtain explicit owner authorization before any change. Record provider, resolved model, route, and generated asset provenance. Respect frozen job briefs and review gates.
+
+For Milim Editorial Thumbnails, follow `.agents/skills/milim-editorial-thumbnail/SKILL.md` and the canonical character reference.
+
+## Legacy Termux Antigravity example (not authorized for new generation)
+
+Historical sample targeting `gemini-3.1-flash-image` (`nano-banana-2`) only. **Do not run it for new image generation**: it is not Nano Banana Pro. For authorized Pro generation, use the supported AGY route, preflight the resolved model, and preserve receipt provenance. Never expose credentials:
 
 ```js
 import fs from 'fs';
@@ -110,7 +115,7 @@ Before generation, specify:
 - required aspect ratios and final dimensions (16:9 for blog thumbnails).
 - character consistency rules from `MILIM.md`.
 
-### 3. Generate with image gen 2 or nano-banana-2
+### 3. Generate through an authorized provider
 
 Prompt rules:
 - Ask for **original characters only**; no direct anime/IP copying.
