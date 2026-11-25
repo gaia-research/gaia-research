@@ -49,3 +49,17 @@ Generated `data/craft/{bridges,contributors,named-index,recipes,registry-snapsho
 
 - Confirm `CRAFT_RESYNC_PR_TOKEN` secret status in repository settings (fine-grained PAT with `Contents: Read & write` and `Pull requests: Read & write` on `gaia-research/gaia-research`), or confirm manual CI re-run expectation when falling back to `github.token`.
 - Eyeball the `STARTER_RECIPES` migration table above and the `data/craft/*.json` diff (`⚠️ HUMAN GATE`).
+
+---
+
+## Cloud takeover — hosted CI repair (2026-11-25, Claude Code cloud session)
+
+Took over from the Antigravity handoff above. Antigravity is decommissioned; nothing here depends on its local session or environment.
+
+- **Hosted CI on the inherited head `c2bbfcf7`:** `craft-ci / Type-check + Vitest (craft lib)` **failed**. That makes the earlier "READY FOR REVIEW" status in the consolidated report (#341) wrong for that head. Four tests failed: 2 in `lib/craft/sync-ygg2.test.ts` and 2 in `lib/arbor-evidence-loop.test.ts`.
+- **Root cause:** both suites spawn `npx tsx`, but `tsx` was not a dependency. Parallel vitest workers each cold-downloaded `tsx@4.23.15` into the same `~/.npm/_npx/<hash>` directory at once, and npm failed (`TAR_ENTRY_ERROR`, `spawn sh ENOENT`, exit 254). The assertions then saw npm's stderr instead of the script output. This is a CI-environment race, unrelated to the Craft logic changes in this PR.
+- **Fix (`ea691432`):** added `tsx@^4.23.15` to `devDependencies` and regenerated `package-lock.json` with npm 10. `npm ci` now installs tsx, and `npx tsx` resolves to `node_modules/.bin` with no download. tsx depends on `esbuild ~0.28`, which fits the pinned top-level `esbuild ^0.28.1` (CLAUDE.md Node/npm contract).
+- **Local verification (Node 22.23 / npm 10.9, npx cache cleared):** `npm ci` OK. `tsc --noEmit` exit 0. `vitest run`: 33 files / 314 tests passed. The npx cache stayed empty. `check-lexicon.ts`: clean.
+- **Hosted CI on `ea691432`:** `Type-check + Vitest (craft lib)` ✅, `Build, Edge & Browser Check` ✅, `Vocabulary gate + self-tests` ✅, `Workers Builds` ✅.
+- **Independent review: BLOCKED.** The Terra `clean` receipt is bound to `c2bbfcf7` and does not cover the new commits. Terra is quota-blocked. Following founder directive 3, no substitute reviewer was used. **Next step:** re-run Terra against the current PR head, or the founder authorizes a named alternate reviewer.
+- **Gates kept:** no merge, no auto-merge, no production writes, no bypass.
