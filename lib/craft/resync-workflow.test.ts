@@ -33,6 +33,10 @@ const WORKFLOW_PATH = path.resolve(
   __dirname,
   '../../.github/workflows/craft-registry-resync.yml',
 );
+const CRAFT_CI_WORKFLOW_PATH = path.resolve(
+  __dirname,
+  '../../.github/workflows/craft-ci.yml',
+);
 
 describe('craft-registry-resync.yml workflow contract', () => {
   const raw = fs.readFileSync(WORKFLOW_PATH, 'utf8');
@@ -85,5 +89,12 @@ describe('craft-registry-resync.yml workflow contract', () => {
     expect(String(prStep?.with?.body ?? '')).toContain('⚠️ HUMAN GATE');
     expect(raw.toLowerCase()).not.toContain('auto-merge');
     expect(raw).not.toContain('gh pr merge');
+  });
+
+  it('craft-ci.yml exposes workflow_dispatch for manual runs on github.token fallback PRs', () => {
+    const ciRaw = fs.readFileSync(CRAFT_CI_WORKFLOW_PATH, 'utf8');
+    const ciParsed = parseYaml(ciRaw) as { on?: Record<string, unknown> };
+    expect(ciParsed.on).toBeDefined();
+    expect(Object.prototype.hasOwnProperty.call(ciParsed.on, 'workflow_dispatch')).toBe(true);
   });
 });
