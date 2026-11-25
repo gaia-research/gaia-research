@@ -32,7 +32,11 @@
 
 import { describe, it, expect } from 'vitest';
 import skills from '../../data/craft/skills.json';
-import { deriveReachability } from '../../scripts/craft/derive-reachability';
+import namedIndex from '../../data/craft/named-index.json';
+import {
+  deriveReachability,
+  computeNamedBackedTargets,
+} from '../../scripts/craft/derive-reachability';
 
 // ---------------------------------------------------------------------------
 // TIER 1 — Proportional primaries (self-scaling quality signal)
@@ -65,10 +69,10 @@ const FLOOR_DETERMINISTIC_FUSION_COUNT = 87; // ratified backstop (current 89; =
 // ---------------------------------------------------------------------------
 const FLOOR_INTERNAL_CONNECTIVITY_PCT = 100; // hard invariant
 const FLOOR_SEED_BRIDGES_COUNT = 71; // structural >=; growth increases this, only contraction fires
-// These are the pre-existing required topology intermediates. New named-backed
-// targets may legitimately require more; a resync must retain this baseline
-// while surfacing the generated data diff for human review.
-const REQUIRED_GENERIC_INTERMEDIATES = [
+// Baseline topology anchors that were originally generic intermediates. Upstream
+// may promote any of them to named-backed fusions (moving them out of
+// genericIntermediateFusions), so they must remain in gameSeedReachable.
+const BASELINE_TOPOLOGY_ANCHORS = [
   'agent-eval',
   'ghostwrite',
   'knowledge-harvest',
@@ -162,12 +166,45 @@ describe('CI reachability-coverage gate (#88)', () => {
     );
   });
 
-  it('retains required generic intermediates while allowing reviewed topology growth', () => {
-    // Removals are a structural regression. Additions are visible in the
-    // generated bridges.json data diff and must not suppress the resync PR.
-    expect(r.genericIntermediateFusions).toEqual(
-      expect.arrayContaining(REQUIRED_GENERIC_INTERMEDIATES),
+  it('retains all baseline topology anchors in gameSeedReachable and keeps genericIntermediateFusions strictly unbacked ancestors', () => {
+    expect(out.gameSeedReachable).toEqual(
+      expect.arrayContaining(BASELINE_TOPOLOGY_ANCHORS),
     );
+
+    const namedSkillsMap = namedIndex.skills as Record<string, { g?: string }>;
+    const directNamedSlugs = new Set(Object.keys(namedSkillsMap));
+    const genericRefs = new Set(
+      Object.values(namedSkillsMap)
+        .map((rec) => rec.g)
+        .filter((g): g is string => Boolean(g)),
+    );
+    const namedBackedTargets = computeNamedBackedTargets(skills, namedIndex);
+    const prereqMap = new Map<string, string[]>();
+    for (const s of skills) {
+      if (s.type === 'fusion' && Array.isArray(s.prerequisites)) {
+        prereqMap.set(s.id, s.prerequisites);
+      }
+    }
+    const requiredAncestors = new Set<string>();
+    const queue = [...namedBackedTargets];
+    while (queue.length > 0) {
+      const id = queue.pop()!;
+      for (const p of prereqMap.get(id) ?? []) {
+        if (!requiredAncestors.has(p)) {
+          requiredAncestors.add(p);
+          queue.push(p);
+        }
+      }
+    }
+
+    for (const id of r.genericIntermediateFusions) {
+      expect(directNamedSlugs.has(id), `${id} is directly named`).toBe(false);
+      expect(genericRefs.has(id), `${id} is named-backed via genericSkillRef`).toBe(false);
+      expect(
+        requiredAncestors.has(id),
+        `${id} is in genericIntermediateFusions without being a prerequisite of any named-backed fusion`,
+      ).toBe(true);
+    }
   });
 
   it('reachable + unreachable === totalRegistrySkills (accounting invariant)', () => {
@@ -195,5 +232,74 @@ describe('CI reachability-coverage gate (#88)', () => {
       );
     }
     expect(out.seedBridges.length).toBeGreaterThanOrEqual(FLOOR_SEED_BRIDGES_COUNT);
+  });
+});
+
+describe('coverage-gate semantic fixture — generic intermediate graduation', () => {
+  it('removes a promoted intermediate from genericIntermediateFusions while keeping it in gameSeedReachable and preserving accounting', () => {
+    const fixtureSkills = [
+      { id: 'basic-a', name: '/basic-a', type: 'basic' as const },
+      { id: 'basic-b', name: '/basic-b', type: 'basic' as const },
+      { id: 'basic-c', name: '/basic-c', type: 'basic' as const },
+      {
+        id: 'generic-intermediate',
+        name: '/generic-intermediate',
+        type: 'fusion' as const,
+        prerequisites: ['basic-a', 'basic-b'],
+      },
+      {
+        id: 'named-target',
+        name: '/named-target',
+        type: 'fusion' as const,
+        prerequisites: ['generic-intermediate', 'basic-c'],
+      },
+      {
+        id: 'unbridged-generic',
+        name: '/unbridged-generic',
+        type: 'fusion' as const,
+        prerequisites: ['basic-b', 'basic-c'],
+      },
+    ];
+
+    const before = deriveReachability({
+      skillsOverride: fixtureSkills,
+      edgesOverride: [],
+      namedIndexOverride: {
+        skills: {
+          'named-target': { c: 'alice', t: 'Named Target' },
+        },
+      },
+      write: false,
+    });
+
+    expect(before.report.genericIntermediateFusions).toEqual(['generic-intermediate']);
+    expect(before.gameSeedReachable).toContain('generic-intermediate');
+    expect(before.gameSeedReachable).not.toContain('unbridged-generic');
+    expect(before.report.namedBackedFusionCount).toBe(1);
+    expect(before.report.deterministicFusionReachCount).toBe(2);
+
+    // Promote generic-intermediate via genericSkillRef (mirrors ghostwrite/knowledge-harvest/research)
+    const after = deriveReachability({
+      skillsOverride: fixtureSkills,
+      edgesOverride: [],
+      namedIndexOverride: {
+        skills: {
+          'named-target': { c: 'alice', t: 'Named Target' },
+          'promoted-skill': { c: 'bob', t: 'Promoted Skill', g: 'generic-intermediate' },
+        },
+      },
+      write: false,
+    });
+
+    expect(after.report.genericIntermediateFusions).toEqual([]);
+    expect(after.gameSeedReachable).toContain('generic-intermediate');
+    expect(after.gameSeedReachable).not.toContain('unbridged-generic');
+    expect(after.report.namedBackedFusionCount).toBe(2);
+    expect(after.report.deterministicFusionReachCount).toBe(
+      after.report.namedBackedFusionCount + after.report.genericIntermediateFusions.length,
+    );
+    expect(after.report.gameSeedReachableCount).toBe(
+      after.seedBridges.length + after.report.deterministicFusionReachCount,
+    );
   });
 });

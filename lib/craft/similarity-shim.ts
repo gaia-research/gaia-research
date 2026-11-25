@@ -43,32 +43,41 @@ function trigramSimilarity(a: Set<string>, b: Set<string>): number {
   return union > 0 ? intersection / union : 0;
 }
 
+export type SimilarityCatalog = Record<string, { title?: string; description?: string }>;
+
 /**
- * Finds the top N candidate target skill slugs from `named-index.json` that best match
+ * Finds the top N candidate target skill slugs from `named-index.json` (or an
+ * explicit `catalog` override for deterministic unit tests) that best match
  * the input pair (a, b).
  *
  * @param a First skill slug or name
  * @param b Second skill slug or name
  * @param topK Number of candidate target skills to return (default 5)
+ * @param catalog Optional in-memory catalog override keyed by slug
  * @returns Array of candidate skill slugs
  */
-export function findTopCandidateSlugs(a: string, b: string, topK = 5): string[] {
+export function findTopCandidateSlugs(
+  a: string,
+  b: string,
+  topK = 5,
+  catalog?: SimilarityCatalog,
+): string[] {
   const queryText = `${a} ${b}`;
   const queryTokens = new Set(tokenize(queryText));
   const queryTrigrams = trigrams(queryText);
-  const allSlugs = getAllNamedSkillSlugs();
+  const allSlugs = catalog ? Object.keys(catalog) : getAllNamedSkillSlugs();
 
   if (allSlugs.length === 0) return [];
 
   const scored: Array<{ slug: string; score: number }> = [];
 
   for (const slug of allSlugs) {
-    const named = lookupNamedSkill(slug);
-    const targetText = `${slug} ${named?.title ?? ''} ${named?.description ?? ''}`;
-    const targetTokens = tokenize(targetText);
+    const entry = catalog ? catalog[slug] : lookupNamedSkill(slug);
+    const targetText = `${slug} ${entry?.title ?? ''} ${entry?.description ?? ''}`;
+    const targetTokens = new Set(tokenize(targetText));
     const targetTrigrams = trigrams(targetText);
 
-    // Calculate word token overlap
+    // Calculate word token overlap (deduplicated so repeated tokens cannot inflate score > 1)
     let tokenOverlap = 0;
     for (const t of targetTokens) {
       if (queryTokens.has(t)) tokenOverlap++;
@@ -83,8 +92,8 @@ export function findTopCandidateSlugs(a: string, b: string, topK = 5): string[] 
     scored.push({ slug, score: totalScore });
   }
 
-  // Sort descending by score
-  scored.sort((x, y) => y.score - x.score);
+  // Sort descending by score with deterministic lexicographic tie-breaking
+  scored.sort((x, y) => y.score - x.score || x.slug.localeCompare(y.slug));
 
   // Return top K slugs
   return scored.slice(0, topK).map((item) => item.slug);

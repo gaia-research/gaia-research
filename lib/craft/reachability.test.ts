@@ -22,6 +22,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import skillsData from '../../data/craft/skills.json';
+import namedIndexData from '../../data/craft/named-index.json';
 import {
   computeReachability,
   deriveReachability,
@@ -503,13 +505,35 @@ describe('synthesizeSeedBridges — tiny fixture unit test', () => {
 // resync must be able to open a human-reviewed PR when upstream legitimately
 // adds nodes, named records, or target-closure intermediates.
 
-const REQUIRED_GENERIC_INTERMEDIATES = [
+const BASELINE_TOPOLOGY_ANCHORS = [
   'agent-eval',
   'ghostwrite',
   'knowledge-harvest',
   'plan-and-execute',
   'research',
 ];
+
+function collectNamedBackedPrerequisiteAncestors(): Set<string> {
+  const namedBackedTargets = computeNamedBackedTargets(skillsData, namedIndexData);
+  const prereqMap = new Map<string, string[]>();
+  for (const s of skillsData) {
+    if (s.type === 'fusion' && Array.isArray(s.prerequisites)) {
+      prereqMap.set(s.id, s.prerequisites);
+    }
+  }
+  const ancestors = new Set<string>();
+  const queue = [...namedBackedTargets];
+  while (queue.length > 0) {
+    const id = queue.pop()!;
+    for (const p of prereqMap.get(id) ?? []) {
+      if (!ancestors.has(p)) {
+        ancestors.add(p);
+        queue.push(p);
+      }
+    }
+  }
+  return ancestors;
+}
 
 describe('A′ integration — real data regression floors', () => {
   it('reachableNamedSkillCount stays above the ratified watermark', () => {
@@ -527,10 +551,10 @@ describe('A′ integration — real data regression floors', () => {
     expect(out.report.deterministicFusionReachCount).toBeGreaterThanOrEqual(87);
   });
 
-  it('retains every required generic intermediate while allowing reviewed topology growth', () => {
+  it('retains all baseline topology anchors in gameSeedReachable while allowing upstream promotion', () => {
     const out = deriveReachability({ write: false });
-    expect(out.report.genericIntermediateFusions).toEqual(
-      expect.arrayContaining(REQUIRED_GENERIC_INTERMEDIATES),
+    expect(out.gameSeedReachable).toEqual(
+      expect.arrayContaining(BASELINE_TOPOLOGY_ANCHORS),
     );
   });
 
@@ -554,20 +578,26 @@ describe('A′ integration — real data regression floors', () => {
     }
   });
 
-  it('no purely-generic fusion outside the 5 intermediates is in gameSeedReachable', () => {
+  it('no leaked unbacked fusions: every genericIntermediateFusion is purely-generic and a required ancestor of a named-backed fusion', () => {
     const out = deriveReachability({ write: false });
-    const allowed = new Set(out.report.genericIntermediateFusions);
-    // We do not have direct type info here, so we use the report counts:
-    // deterministicFusionReachCount = 89 should equal namedBackedFusionCount + genericIntermediateFusions.length
     expect(out.report.deterministicFusionReachCount).toBe(
       out.report.namedBackedFusionCount + out.report.genericIntermediateFusions.length,
     );
-    // Existing required intermediates cannot disappear; upstream may add
-    // further reviewed topology intermediates.
-    expect(out.report.genericIntermediateFusions).toEqual(
-      expect.arrayContaining(REQUIRED_GENERIC_INTERMEDIATES),
+
+    const namedSkillsMap = namedIndexData.skills as Record<string, { g?: string }>;
+    const directNamedSlugs = new Set(Object.keys(namedSkillsMap));
+    const genericRefs = new Set(
+      Object.values(namedSkillsMap)
+        .map((rec) => rec.g)
+        .filter((g): g is string => Boolean(g)),
     );
-    void allowed; // suppress unused-var
+    const requiredAncestors = collectNamedBackedPrerequisiteAncestors();
+
+    for (const id of out.report.genericIntermediateFusions) {
+      expect(directNamedSlugs.has(id)).toBe(false);
+      expect(genericRefs.has(id)).toBe(false);
+      expect(requiredAncestors.has(id)).toBe(true);
+    }
   });
 });
 
@@ -590,27 +620,84 @@ import fs from 'fs';
 import path from 'path';
 
 describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero code change', () => {
-  it('adding a named skill pointing at an unbridged generic fusion makes it reachable', async () => {
-    // 1. Choose a known purely-generic (currently unbridged) fusion.
-    //    We verify it is NOT in the current gameSeedReachable first.
-    const UNBRIDGED_GENERIC = 'architecture-diagram'; // prereqs: [data-visualize, format-output, write-report] — all basic
-    const baseline = deriveReachability({ write: false });
-    expect(baseline.gameSeedReachable).not.toContain(UNBRIDGED_GENERIC);
+  it('proves R3 auto-reach on an isolated synthetic registry (decoupled from upstream data)', () => {
+    const syntheticSkills = [
+      basic('basic-a'),
+      basic('basic-b'),
+      basic('basic-c'),
+      fusion('fusion-named', 'basic-a', 'basic-b'),
+      fusion('fusion-unbridged', 'basic-b', 'basic-c'),
+    ];
+    const baselineIndex = {
+      skills: {
+        'existing-named': {
+          c: 'test-contributor',
+          t: 'Existing Named Skill',
+          g: 'fusion-named',
+          d: 'Existing named skill.',
+        },
+      },
+    };
 
-    // 2. Create a temp dir with a copy of the real data/craft/ files,
-    //    but with an augmented named-index that adds a new named skill
-    //    whose genericSkillRef = UNBRIDGED_GENERIC.
+    const before = deriveReachability({
+      skillsOverride: syntheticSkills,
+      edgesOverride: [],
+      namedIndexOverride: baselineIndex,
+      write: false,
+    });
+    expect(before.gameSeedReachable).not.toContain('fusion-unbridged');
+    expect(before.report.reachableNamedSkillCount).toBe(1);
+    expect(before.report.namedBackedFusionCount).toBe(1);
+
+    const after = deriveReachability({
+      skillsOverride: syntheticSkills,
+      edgesOverride: [],
+      namedIndexOverride: {
+        skills: {
+          ...baselineIndex.skills,
+          'new-named-skill-r3-proof': {
+            c: 'test-contributor',
+            t: 'R3 Proof Named Skill',
+            g: 'fusion-unbridged',
+            d: 'A synthetic named skill proving A′ R3 auto-reach guarantee.',
+          },
+        },
+      },
+      write: false,
+    });
+
+    expect(after.gameSeedReachable).toContain('fusion-unbridged');
+    expect(after.report.reachableNamedSkillCount).toBe(2);
+    expect(after.report.namedBackedFusionCount).toBe(2);
+  });
+
+  it('adding a named skill pointing at an actually-unbridged live generic fusion makes it reachable', () => {
+    const baseline = deriveReachability({ write: false });
+    const reachSet = new Set(baseline.gameSeedReachable);
+    const unbridgedGeneric = skillsData.find(
+      (s) => s.type === 'fusion' && !reachSet.has(s.id),
+    )?.id;
+
+    // If all upstream fusions eventually gain named backing, skip live augmentation cleanly
+    // (the synthetic fixture test above still enforces the R3 invariant unconditionally).
+    if (!unbridgedGeneric) {
+      expect(baseline.report.namedBackedFusionCount).toBe(
+        skillsData.filter((s) => s.type === 'fusion').length,
+      );
+      return;
+    }
+
+    expect(baseline.gameSeedReachable).not.toContain(unbridgedGeneric);
+
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astar-r3-'));
     try {
       const srcDir = path.resolve(__dirname, '../../data/craft');
-      // Copy skills.json and recipes.json verbatim
       for (const f of ['skills.json', 'recipes.json']) {
         const src = path.join(srcDir, f);
         if (fs.existsSync(src)) {
           fs.copyFileSync(src, path.join(tmpDir, f));
         }
       }
-      // Augment named-index.json: add a new named skill pointing at the unbridged fusion
       const realNamedIndex = JSON.parse(
         fs.readFileSync(path.join(srcDir, 'named-index.json'), 'utf8'),
       );
@@ -621,7 +708,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
           'new-named-skill-r3-proof': {
             c: 'test-contributor',
             t: 'R3 Proof Named Skill',
-            g: UNBRIDGED_GENERIC,
+            g: unbridgedGeneric,
             d: 'A synthetic named skill proving A′ R3 auto-reach guarantee.',
           },
         },
@@ -632,17 +719,15 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
         'utf8',
       );
 
-      // 3. Run deriveReachability against the isolated dir (write: false, no output committed)
       const result = deriveReachability({ outDir: tmpDir, write: false });
 
-      // 4. Assert the previously-unbridged fusion is now reachable
-      expect(result.gameSeedReachable).toContain(UNBRIDGED_GENERIC);
-      // 5. Assert the new named slug's count increased (153 → 154+)
-      expect(result.report.reachableNamedSkillCount).toBeGreaterThan(153);
-      // 6. Assert namedBackedFusionCount increased (84 → 85)
-      expect(result.report.namedBackedFusionCount).toBeGreaterThan(84);
-      // 7. Assert ZERO code was changed — only data; the logic is identical
-      //    (this is self-evident: same function, different data input)
+      expect(result.gameSeedReachable).toContain(unbridgedGeneric);
+      expect(result.report.reachableNamedSkillCount).toBeGreaterThan(
+        baseline.report.reachableNamedSkillCount,
+      );
+      expect(result.report.namedBackedFusionCount).toBeGreaterThan(
+        baseline.report.namedBackedFusionCount,
+      );
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

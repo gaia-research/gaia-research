@@ -1,0 +1,51 @@
+# Craft Registry Resync Durability & Test Repair Handoff
+
+Date: 2026-11-25
+Branch: `fix/craft-registry-resync-durability` (base `origin/main` @ `1063f873c4afc097cc696b7f30424ae5a1b23b0e`)
+Upstream snapshot: `gaia-research/gaia-skill-tree` @ `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df` (`GAIA_CRAFT_SOURCE_DATE=2026-11-24`)
+
+## Root Causes Fixed
+
+1. **Workflow PR authentication fallback (`.github/workflows/craft-registry-resync.yml`)**
+   - `_skilltree` read-only checkout previously kept default credentials (`persist-credentials` unset) and PR creation fell back from `CRAFT_RESYNC_PR_TOKEN` to `GAIA_SKILL_TREE_RO_TOKEN` (a cross-repo read-only token incapable of opening PRs on `gaia-research`).
+   - Added `persist-credentials: false` on `_skilltree`, removed `GAIA_SKILL_TREE_RO_TOKEN` entirely, added a `pr-auth` preflight step before `peter-evans/create-pull-request@v6` (precedence: `CRAFT_RESYNC_PR_TOKEN` validated via `gh api user` and repo `permissions.push`, else `github.token` fallback), preserved `⚠️ HUMAN GATE` and `always() && steps.regenerate.outcome == 'success'`, added `if: failure()` diagnostics, and added `lib/craft/resync-workflow.test.ts`.
+
+2. **Similarity shim token-repetition inflation (`lib/craft/similarity-shim.ts`)**
+   - `targetTokens` was an un-deduplicated array (`tokenize(targetText)`), allowing a repeated query word in a title/description to inflate `tokenScore` past `1.0` and beat exact multi-token matches such as `unittest-generator`.
+   - Deduplicated `targetTokens` with `new Set(...)` so `tokenScore` stays bounded in `[0, 1]`, added deterministic lexicographic tie-breaking (`x.slug.localeCompare(y.slug)`), and added an optional `catalog` parameter (`SimilarityCatalog`) so unit tests are decoupled from mutable upstream registry snapshots.
+
+3. **Topology & R3 reachability test brittleness (`lib/craft/coverage-gate.test.ts`, `lib/craft/reachability.test.ts`)**
+   - Upstream promoted three former generic intermediates (`ghostwrite`, `knowledge-harvest`, `research`) to named-backed fusions (`garrytan/draft-in-voice`, `garrytan/*`, `mattpocock/research`), legitimately moving them out of `genericIntermediateFusions` while keeping them in `gameSeedReachable`.
+   - Upstream also named-backed `architecture-diagram` via `cathrynlavery/diagram-design`, breaking the hardcoded R3 fixture proof in `reachability.test.ts`.
+   - Replaced brittle `genericIntermediateFusions` membership assertions with semantic invariants: all 5 baseline topology anchors remain in `gameSeedReachable`, and every entry in `genericIntermediateFusions` is purely generic (neither directly named nor referenced via `genericSkillRef`) and strictly a prerequisite ancestor of at least one named-backed fusion (no leaked unbacked fusions).
+   - Retained all ratified floors (`>= 65%`, `>= 60%`, `>= 150`, `>= 82`, `>= 87`, `internalConnectivityPct === 100`, `seedBridges >= 71`, and composite accounting identities).
+   - Added a deterministic graduation fixture test in `coverage-gate.test.ts` and decoupled `reachability.test.ts` §9 into an isolated synthetic R3 fixture test plus a dynamic live-registry test selecting an actually-unbridged generic fusion.
+
+4. **Starter recipes audit & migration (`lib/craft/starter-recipes.ts`, `lib/craft/starter-recipes.test.ts`)**
+   Audited all 36 `withSlug` entries in `STARTER_RECIPES` against `gaia-skill-tree @ 5eafdeb71a` `named-index.json` (30 matched as-is; 7 entries updated below, maintaining `distinctRealSlugs.size === 36 >= 36`):
+
+   | Recipe | Previous `{ contributor, slug }` | Updated `{ contributor, slug }` | Rationale |
+   |---|---|---|---|
+   | `/rag` | `yonatangross/orchestkit-rag` | `yonatangross/rag-retrieval` | Canonical rename in `gaia-skill-tree` `6677fdee` (`catalogRef: yonatangross-orchestkit-rag`) |
+   | `/research-agent` | `karpathy/autoresearch-universal` | `balukosuri/autoresearch-universal` | Upstream reattribution in `d27f6c1b47` (`catalogRef: karpathy-autoresearch`) |
+   | `/prd` | `mattpocock/to-prd` | `mattpocock/to-spec` | Canonical rename (`catalogRef: mattpocock-to-prd`) |
+   | `/prompt-optimizer` | `stanfordnlp/dspy` | `garrytan/skill-optimizer` | `stanfordnlp/dspy` purged in `d27f6c1b47`; mapped to canonical `prompt-optimization` (`2★`) |
+   | `/autonomous-dev` | `devin-ai/autonomous-swe` | `t3dotgg/full-send` | `devin-ai/autonomous-swe` purged in `d27f6c1b47`; mapped to canonical `autonomous-pr-delivery` (`4★`) |
+   | `/semantic-cache` | `huggingface/semantic-cache` | *(omitted — chainable)* | `huggingface/semantic-cache` purged in `d27f6c1b47` with no named replacement |
+   | `/monitor` | *(unlinked)* | `nousresearch/feed-monitoring` | Attached canonical `origin: true`, `2★` (`genericSkillRef: feed-monitoring`) to keep real-skill floor at `36` |
+
+   - Strengthened `starter-recipes.test.ts` to collect and report all stale or contributor-mismatched `{ slug, contributor }` entries in one assertion.
+
+## Snapshot Refresh & Reproducibility
+
+Generated `data/craft/{bridges,contributors,named-index,recipes,registry-snapshot,skills}.json` via `scripts/craft/sync-skill-tree.ts` against `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df` (`data/craft/emoji-map.json` untouched):
+
+- Skill nodes: `318` (`159` basic + `159` fusion), internal connectivity `318/318` (`100%`)
+- Named-skill `.md` files: `483` (`478` enriched slugs in `named-index.json`, `78` contributors)
+- Game-seed reachability: `233/318` (`73.3%`) — `100` seed bridges + `127` named-backed fusions + `6` generic intermediate fusions (`133` deterministic fusions, `276` reachable named skills)
+- Verified deterministic 2x isolated `GAIA_CRAFT_OUT_DIR` runs produced identical `sha256sum` digests across both isolated runs and committed `data/craft/*.json`.
+
+## Human Review Checklist Before Merge
+
+- Confirm `CRAFT_RESYNC_PR_TOKEN` secret status in repository settings (fine-grained PAT with `Contents: Read & write` and `Pull requests: Read & write` on `gaia-research/gaia-research`), or confirm manual CI re-run expectation when falling back to `github.token`.
+- Eyeball the `STARTER_RECIPES` migration table above and the `data/craft/*.json` diff (`⚠️ HUMAN GATE`).
