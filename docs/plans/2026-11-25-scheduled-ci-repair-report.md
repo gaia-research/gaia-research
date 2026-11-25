@@ -1,5 +1,7 @@
 # Scheduled CI Repair Report (2026-11-25)
 
+> **Superseded status — cloud takeover addendum at the end of this file.** The table below is the Antigravity snapshot. Hosted CI was actually **red on all three inherited heads**, including #340, which this table marks READY FOR REVIEW. See [§ Cloud takeover](#cloud-takeover--2026-11-25-claude-code-cloud-session) for the current heads, CI results and blockers.
+
 All three repair PRs are **OPEN** for founder review (`autoMergeRequest: null`, zero merges, zero direct pushes to `main`, zero Steward interference).
 
 ---
@@ -68,3 +70,24 @@ All three repair PRs are **OPEN** for founder review (`autoMergeRequest: null`, 
 - **Status:** **BLOCKED** — requires founder decision on staging the writer ahead of the Steward-adjacent `upstream-approve.yml` consumer route (or holding until coordinated), plus Terra pass 3 re-run once Codex quota resets.
 
 Control is returned to the founder with all three PRs open and unmerged.
+
+---
+
+## Cloud takeover — 2026-11-25 (Claude Code cloud session)
+
+Antigravity is decommissioned. This takeover worked only from the GitHub-persisted handoffs, in a clean cloud container, on the existing PR branches. No merges, no auto-merge, no production writes, no bypasses, and no change to Steward #2524 or any Steward-owned surface.
+
+| Lane | PR | Inherited head / hosted CI | Root cause | Fix commit | Current head | Hosted CI on current head | Independent review | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | [marketing-tasks#311](https://github.com/gaia-research/marketing-tasks/pull/311) | `0f251def` — `validate`, `verify (3.11/3.13)` ❌ | stdlib YAML fallback (hosted runners have no PyYAML) rejected flow mappings `{a: b}`, so the field-type errors never fired | `93d0ac76` | `bcf8d546` | pending (see PR checks) | **BLOCKED** — Terra quota; no substitute | **BLOCKED** (review) |
+| 2 | [gaia-research#340](https://github.com/gaia-research/gaia-research/pull/340) | `c2bbfcf7` — `craft-ci` ❌ | `tsx` not installed; parallel `npx tsx` cold-downloads raced in `~/.npm/_npx` | `ea691432` | `4bd057fd` | pending (see PR checks) | **BLOCKED** — Terra `clean` was bound to `c2bbfcf7` and does not cover the new commits | **BLOCKED** (review) |
+| 3 | [gaia-skill-tree#2526](https://github.com/gaia-research/gaia-skill-tree/pull/2526) | `a9222e7d` — Ruff ratchet ❌ | unused `import re` (F401) in a new test file | `4668b06e` | `16a958e5` | pending (see PR checks) | **BLOCKED** — Terra pass 3 quota; no substitute | **BLOCKED** (review + approval-consumer hold) |
+
+Updated durable handoffs (on each PR branch):
+- `marketing-tasks`: `docs/handovers/2026-11-25-blog-syndication-ci-repair.md` § Cloud takeover
+- `gaia-research`: `docs/plans/2026-11-25-craft-registry-resync-repair-handoff.md` § Cloud takeover
+- `gaia-skill-tree`: `founder/handovers/2026-11-25-upstream-watcher-repo-envelope-2512.md` § Cloud takeover
+
+**Decisions the founder needs to make:**
+1. **Review route.** Terra (`pi-reviewer` / Codex) is quota-blocked, and this cloud session has no `pi`/Codex harness. Either re-run Terra against each current head once quota resets, or name an authorized alternate reviewer. No substitute was used.
+2. **#2526 merge hold.** The PR stays unmerged until `upstream-approve.yml` can select per-named envelope findings, and that consumer has been independently verified. That work is Steward-adjacent and needs separate authorization. Nothing in that area was touched.
