@@ -193,6 +193,15 @@ export const researchEntries: readonly ResearchEntry[] = [
     href: "/research/context-compaction-phase-2",
     action: "Read the methodology & receipts",
   },
+  {
+    title: "When Does a GPU Help BM25F Skill Retrieval?",
+    shortName: "Gaia Reach BM25F",
+    type: "PAPER",
+    status: "REV",
+    description: "A tuned CPU against one, two and three GPUs for the Reach ranker under concurrent AI agents: pre-registered comparisons, a verified claim ledger, and the full manuscript.",
+    href: "/research/gaia-reach-bm25f",
+    action: "Read the paper & ledger",
+  },
 ] as const;
 
 export const ledger = researchEntries.map((e) => [

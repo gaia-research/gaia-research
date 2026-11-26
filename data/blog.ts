@@ -157,6 +157,17 @@ export const cheapestAgentNotCheapestOutcomeThumbnail = {
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
   {
+    href: "/blog/gaia-reach-bm25f",
+    category: "Agent Architecture",
+    tags: ["Parallel Computing", "GPU", "BM25F", "Skill Retrieval", "Empirical Benchmark"],
+    date: "November 26, 2026",
+    readTime: "5 min read",
+    title: "Does a GPU Make Skill Search Faster? Mostly No, and Here Is Where It Does",
+    description:
+      "A tuned CPU against one, two and three GPUs for BM25F skill retrieval. The CPU wins small batches and busy concurrent services; three GPUs win one clear scenario.",
+    author: "Marcus Rafael B. Tiongson · Gaia Research",
+  },
+  {
     href: "/blog/economics-of-agentic-work",
     category: "Token Economics",
     tags: [
