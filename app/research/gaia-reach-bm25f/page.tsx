@@ -16,7 +16,7 @@ export const revalidate = false;
 
 const PDF = "/reports/gaia-reach-bm25f/gaia-reach-bm25f-manuscript.pdf";
 const HTML = "/reports/gaia-reach-bm25f/gaia-reach-bm25f-manuscript.html";
-const REPO = "https://github.com/gaia-research/gaia-reach-bm25f";
+const REPO = "https://github.com/gaia-research/gaia-reach-bm25f-public";
 const LEDGER = "/research/gaia-reach-bm25f/ledger";
 
 const claims = ledger.claims;
@@ -39,7 +39,7 @@ export default function GaiaReachBm25fPage() {
           <dl className="report-meta">
             <div><dt>Author</dt><dd>Marcus Rafael B. Tiongson</dd></div>
             <div><dt>Manuscript</dt><dd>Revision 6 · 26 November 2026</dd></div>
-            <div><dt>Pinned source</dt><dd><code>{commit.slice(0, 7)}</code> · <code>m6/final-report</code></dd></div>
+            <div><dt>Pinned source</dt><dd><code>{commit.slice(0, 7)}</code> · <code>{ledger.pin.branch}</code></dd></div>
             <div><dt>Hardware</dt><dd>One RTX A6000 node of a shared university cluster</dd></div>
             <div><dt>Ledger</dt><dd><span className="chip vrf">{verified} OF {claims.length} CLAIMS VERIFIED</span></dd></div>
           </dl>

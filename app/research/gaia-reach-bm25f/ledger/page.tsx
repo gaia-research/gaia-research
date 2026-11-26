@@ -13,7 +13,7 @@ export const metadata = {
 export const dynamic = "force-static";
 export const revalidate = false;
 
-const REPO = "https://github.com/gaia-research/gaia-reach-bm25f";
+const REPO = "https://github.com/gaia-research/gaia-reach-bm25f-public";
 const { pin, claims } = ledger;
 const count = (s: string) => claims.filter((c) => c.status === s).length;
 const groups = Array.from(new Set(claims.map((c) => c.group)));
@@ -79,7 +79,7 @@ export default function GaiaReachLedgerPage() {
           <div className="report-table-wrap">
             <table className="ledger-pin">
               <tbody>
-                <tr><th scope="row">Repository</th><td><a href={pin.repository} target="_blank" rel="noreferrer">{pin.repository}</a> (not yet public; the link will resolve at release)</td></tr>
+                <tr><th scope="row">Repository</th><td><a href={pin.repository} target="_blank" rel="noreferrer">{pin.repository}</a></td></tr>
                 <tr><th scope="row">Branch · commit</th><td>{pin.branch} · {pin.commit}</td></tr>
                 <tr><th scope="row">Manuscript</th><td>{pin.manuscript} · sha256 {pin.manuscript_sha256}</td></tr>
                 <tr><th scope="row">Analysis record</th><td>{pin.analysis} · sha256 {pin.analysis_sha256}</td></tr>

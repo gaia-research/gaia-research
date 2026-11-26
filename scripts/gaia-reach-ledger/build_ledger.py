@@ -311,7 +311,7 @@ for c in claims:
 
 out = {
     "schema": "gaia-reach-ledger/v1",
-    "pin": {"repository": "https://github.com/gaia-research/gaia-reach-bm25f", "branch": "m6/final-report", "commit": COMMIT,
+    "pin": {"repository": "https://github.com/gaia-research/gaia-reach-bm25f-public", "branch": "main", "commit": COMMIT,
             "manuscript": PAPER, "manuscript_sha256": sha(PAPER), "analysis": AN, "analysis_sha256": sha(AN), "m5_data": RD, "m5_data_sha256": sha(RD)},
     "status_vocabulary": {
         "VERIFIED": "The quoted wording occurs verbatim in the pinned manuscript and every number in it was re-derived from the raw analysis record by separate arithmetic.",
