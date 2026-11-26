@@ -30,6 +30,7 @@
  * lib)` job in .github/workflows/craft-ci.yml — no new workflow, no new job.
  */
 
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import skills from '../../data/craft/skills.json';
 import namedIndex from '../../data/craft/named-index.json';
@@ -184,7 +185,9 @@ describe('CI reachability-coverage gate (#88)', () => {
     const requiredAncestors = collectPrerequisiteAncestors(
       computeNamedBackedTargets(skills, namedIndex),
       skills,
-      loadRecipeEdges(),
+      // Explicit path: same committed snapshot as the statically imported JSON,
+      // never GAIA_CRAFT_OUT_DIR.
+      loadRecipeEdges(path.resolve(__dirname, '../../data/craft')),
     );
 
     for (const id of r.genericIntermediateFusions) {
