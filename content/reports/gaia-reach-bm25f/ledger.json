@@ -3,9 +3,9 @@
  "pin": {
   "repository": "https://github.com/gaia-research/gaia-reach-bm25f-public",
   "branch": "main",
-  "commit": "4de6144b879fdf0da3ca0007cd6364853589dffe",
+  "commit": "af4593f1ea884a795c2cab0b44b716ddefc8c9a0",
   "manuscript": "reports/m6/paper/cs239-m6-final-paper.html",
-  "manuscript_sha256": "9393a43e26ae813cfe696979541bdeb4d482f3c8282ad2b7e7e2f77b98d68fba",
+  "manuscript_sha256": "fe23cc522cb5020e3e3cdb2d724deb749082c620962042f3733dca1a3cb27aed",
   "analysis": "results/m6/m6_analysis.json",
   "analysis_sha256": "83b730a7161b7b52b1e42d17464b2a54025b20216d118f4063517ead69c80b5d",
   "m5_data": "reports/m5/paper/data/report_data.json",
@@ -25,7 +25,7 @@
    "wording": "All 23 registered jobs passed their gates.",
    "wording_in_manuscript": true,
    "location": "Section 9.3",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": "Counted loaded jobs and read the PASS verdict of every sub-job in inventory.jobs.",
    "checks": [
     {
@@ -56,7 +56,7 @@
    "wording": "The scheduler accounting has 41 rows, 9 of them superseded (eight attempts and one submission that was lost before it started), for 11.13 GPU-hours and 48.09 CPU-hours.",
    "wording_in_manuscript": true,
    "location": "Section 9.3",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": "Read spend.totals.",
    "checks": [
     {
@@ -93,7 +93,7 @@
    "wording": "The service jobs made 367 replacement runs, between 2.0% and 11.3% of a job's runs, below the 15% at which a job would have been labelled contention-affected.",
    "wording_in_manuscript": true,
    "location": "Section 9.3",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": "Summed inventory.jobs[*].replacements and took the min and max replacement_rate over service jobs.",
    "checks": [
     {
@@ -130,7 +130,7 @@
    "wording": "Table 14 gives the fifteen registered tests: 3 supported, 3 falsified and 9 unresolved.",
    "wording_in_manuscript": true,
    "location": "Section 9.4, Table 14",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": "Counted hypotheses[*].plan_outcome.",
    "checks": [
     {
@@ -167,7 +167,7 @@
    "wording": "Of the 41 batch cells, 12 have the CPU as winner, 4 have three GPUs as winner, 6 are tied sets and 19 are unresolved.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fb_preassembled)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled)",
    "method": "Counted class and winner set M over the cells.",
    "checks": [
     {
@@ -210,7 +210,7 @@
    "wording": "At 10,000 records and 1,024 queries per batch three GPUs are the only winner, at 4.30 times the CPU (interval ends 4.07 to 4.49 over five rounds; 4.28 in a second job) against 2.43 for one GPU.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fb_preassembled, jobs BA1c and BB1a)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, jobs BA1c and BB1a)",
    "method": null,
    "checks": [
     {
@@ -263,7 +263,7 @@
    "wording": "three GPUs are the only winner at 1,024 queries per batch at 10,000 records, at 4.30 times the CPU's throughput and 1.76 times one GPU's;",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": null,
    "checks": [
     {
@@ -282,7 +282,7 @@
    "wording": "With every contender at its selected host configuration (view D, Table 38) three GPUs still win, at 3.17 times a ten-thread CPU.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fb_preassembled, job BX, view D)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, job BX, view D)",
    "method": null,
    "checks": [
     {
@@ -311,7 +311,7 @@
    "wording": "At 10,000 records the CPU wins at 16 queries per batch, where every GPU contender reaches only 0.53 to 0.62 of its throughput.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": null,
    "checks": [
     {
@@ -346,7 +346,7 @@
    "wording": "At 1,000 records and 1,024 queries per batch two and three GPUs beat the CPU (1.28 and 1.43) while one GPU does not (0.94, unresolved)",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": null,
    "checks": [
     {
@@ -383,7 +383,7 @@
    "wording": "the ratio of one GPU to the CPU is 3.57 for long queries, 2.03 for a skill named within the query, 0.91 for whole-query exact matches and 0.30 for short fuzzy queries.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (job BB1a)",
+   "source": "results/m6/m6_analysis.json @ af4593f (job BB1a)",
    "method": null,
    "checks": [
     {
@@ -420,7 +420,7 @@
    "wording": "three GPUs give 1.15 times one GPU at 16 queries per batch and 1.76 times at 1,024, an efficiency per device of 0.38 rising to 0.59.",
    "wording_in_manuscript": true,
    "location": "Section 9.5",
-   "source": "results/m6/m6_analysis.json @ 4de6144",
+   "source": "results/m6/m6_analysis.json @ af4593f",
    "method": null,
    "checks": [
     {
@@ -457,7 +457,7 @@
    "wording": "One GPU by itself overtakes the six-thread CPU in 5 of 36 batch cells, all with 256 or 1,024 queries per batch at 1,000 or 10,000 records, and three GPUs then add a further 1.29 to 1.85 times;",
    "wording_in_manuscript": true,
    "location": "Abstract; Section 9.7, Table 15",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fb_preassembled, view E)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, view E)",
    "method": null,
    "checks": [
     {
@@ -506,7 +506,7 @@
    "wording": "where the CPU beats one GPU, three GPUs add 1.07 to 1.46 times and in no such cell beat the CPU.",
    "wording_in_manuscript": true,
    "location": "Abstract; Section 9.7",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fb_preassembled, view E)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, view E)",
    "method": null,
    "checks": [
     {
@@ -537,7 +537,7 @@
    "wording": "Of the 192 service cells, the CPU is the winner in 134, of which 23 are replacement-dependent and so carry no support; a GPU contender is the winner in 1; one cell is a tied set of two GPU contenders; and 56 are unresolved",
    "wording_in_manuscript": true,
    "location": "Section 9.6",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fs_concurrent_agents)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents)",
    "method": null,
    "checks": [
     {
@@ -586,7 +586,7 @@
    "wording": "the best GPU arm beats it at 64 clients (1.54 times with six host threads, in a cell with no single winner among the GPU contenders) and at 128 (2.33 times with six host threads, where two and three GPUs tie; 1.52 times for one GPU with eight threads, the only service cell with a single GPU winner).",
    "wording_in_manuscript": true,
    "location": "Section 9.6",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fs_concurrent_agents, long queries, sustained load)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents, long queries, sustained load)",
    "method": null,
    "checks": [
     {
@@ -639,7 +639,7 @@
    "wording": "Under sustained load, full batches win 66 of 120 contrasts with greedy dispatch on the same GPU arm (2 of them only with a replacement run), tie 33 (8), lose 1 and 20 are unresolved;",
    "wording_in_manuscript": true,
    "location": "Section 9.6",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (pairwise_verdicts.fs_policy_contrasts)",
+   "source": "results/m6/m6_analysis.json @ af4593f (pairwise_verdicts.fs_policy_contrasts)",
    "method": null,
    "checks": [
     {
@@ -682,7 +682,7 @@
    "wording": "on one GPU with eight host threads at 32 or more clients the gain is 1.33 to 1.77 times for the mixed, long and short streams alike, which falsifies H6.7",
    "wording_in_manuscript": true,
    "location": "Section 9.6, Table 50",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (pairwise_verdicts.fs_policy_contrasts, G1-full against G1-greedy)",
+   "source": "results/m6/m6_analysis.json @ af4593f (pairwise_verdicts.fs_policy_contrasts, G1-full against G1-greedy)",
    "method": null,
    "checks": [
     {
@@ -719,7 +719,7 @@
    "wording": "One GPU by itself overtakes the CPU only where a launch carries much scoring work, in 5 of 36 batch cells and 3 of 192 service cells;",
    "wording_in_manuscript": true,
    "location": "Section 11 (Conclusions)",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (winner_views.fs_concurrent_agents)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents)",
    "method": null,
    "checks": [
     {
@@ -750,7 +750,7 @@
    "wording": "H6.2 expected a third GPU to cost more than it gives when there is little work: at 16 queries per batch on the two smaller registries, three GPUs were instead 1.14 to 1.18 times as fast as one in every round.",
    "wording_in_manuscript": true,
    "location": "Section 9.4",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (hypotheses.H6.2)",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.2)",
    "method": "Read hypotheses.H6.2.detail (round ranges of the G3/G1 ratio).",
    "checks": [
     {
@@ -775,7 +775,7 @@
    "wording": "H6.10 expected the GPU pipeline to stop gaining from host threads beyond six: it gained 13% to 14% from ten.",
    "wording_in_manuscript": true,
    "location": "Section 9.4",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (hypotheses.H6.10)",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.10)",
    "method": null,
    "checks": [
     {
@@ -812,7 +812,7 @@
    "wording": "The class order of the G1/CPU ratio follows the postings scored per non-bypassed query (Spearman ρ ≥ 0.8)",
    "wording_in_manuscript": true,
    "location": "Section 9.4, Table 14",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (hypotheses.H6.6)",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.6)",
    "method": null,
    "checks": [
     {
@@ -837,7 +837,7 @@
    "wording": "At 10,000 records and 1,024 queries per batch the lanes alone give 1.50 times and the two extra devices a further 1.17 times; at 256 queries per batch the lanes alone lose and the devices carry the gain",
    "wording_in_manuscript": true,
    "location": "Section 9.9; Abstract",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (interactions.h63_decomposition)",
+   "source": "results/m6/m6_analysis.json @ af4593f (interactions.h63_decomposition)",
    "method": null,
    "checks": [
     {
@@ -874,7 +874,7 @@
    "wording": "Every link between a stage M6 service result and the extension is withdrawn;",
    "wording_in_manuscript": true,
    "location": "Section 9.3",
-   "source": "results/m6/m6_analysis.json @ 4de6144 (sv2_d47_bridge)",
+   "source": "results/m6/m6_analysis.json @ af4593f (sv2_d47_bridge)",
    "method": "Read sv2_d47_bridge.bridge_status. Status 'withdrawn' is the claim: no cross-stage service ratio is published.",
    "checks": [
     {
@@ -899,7 +899,7 @@
    "wording": "from 0.62 at 32 queries per batch to 1.57 at 256,",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (bracket_k1, stream1024, dyn/static, per-batch)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (bracket_k1, stream1024, dyn/static, per-batch)",
    "method": null,
    "checks": [
     {
@@ -924,7 +924,7 @@
    "wording": "the CPU is faster at 300 and 1,000 records at the three batch sizes tested (CPU/GPU latency ratio 0.20 to 0.77)",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (map_k2a, cpu_dyn per-pass)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (map_k2a, cpu_dyn per-pass)",
    "method": null,
    "checks": [
     {
@@ -961,7 +961,7 @@
    "wording": "At 10,000 records its host-thread efficiency at eight threads is 0.29 against 0.95 for the CPU.",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (scaling_k3)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (scaling_k3)",
    "method": null,
    "checks": [
     {
@@ -986,7 +986,7 @@
    "wording": "A descriptive four-point fit puts a cost of about 0.19 ms on every batch, which dominates small batches.",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (reanalysis_fixed_cost)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (reanalysis_fixed_cost)",
    "method": null,
    "checks": [
     {
@@ -1011,7 +1011,7 @@
    "wording": "two or three GPUs give 1.46 to 1.48 and 1.74 to 1.75 times the throughput of one,",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (multigpu_k4_k5, interleaved, 960 queries)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (multigpu_k4_k5, interleaved, 960 queries)",
    "method": null,
    "checks": [
     {
@@ -1048,7 +1048,7 @@
    "wording": "The first comparison of the project gave each side one thread and found the GPU 6.25 times faster at 10,000 records; with eight threads on each side the ratio was 1.60.",
    "wording_in_manuscript": true,
    "location": "Section 1, Table 2",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (context_tables.M2_thread_matched)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (context_tables.M2_thread_matched)",
    "method": null,
    "checks": [
     {
@@ -1073,7 +1073,7 @@
    "wording": "At 10,000 records the device stage is a constant 1.24 ms per 1,024 queries whatever the host thread count",
    "wording_in_manuscript": true,
    "location": "Section 1 (main findings)",
-   "source": "reports/m5/paper/data/report_data.json @ 4de6144 (reanalysis_stage_identity)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (reanalysis_stage_identity)",
    "method": null,
    "checks": [
     {
@@ -1104,7 +1104,7 @@
    "wording": "Stage M6 is combined with the earlier stages under a sixth condition, which is its own registered non-claim: its timings are never pooled with those of stages M2 to M4 or of the extension.",
    "wording_in_manuscript": true,
    "location": "Appendix B",
-   "source": "reports/m6/paper/cs239-m6-final-paper.html @ 4de6144",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
    "method": null,
    "checks": [],
    "status": "TEXT-ONLY",
@@ -1116,7 +1116,7 @@
    "wording": "Hardware counters were not permitted on the cluster, so occupancy and memory-hierarchy explanations remain theoretical. No universal switching threshold is proposed.",
    "wording_in_manuscript": true,
    "location": "Abstract",
-   "source": "reports/m6/paper/cs239-m6-final-paper.html @ 4de6144",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
    "method": null,
    "checks": [],
    "status": "TEXT-ONLY",
@@ -1128,7 +1128,7 @@
    "wording": "Attribution comes from the logs. In the logs, Claude produced about 64% of output tokens, while AI commit trailers split about evenly between Claude and other models.",
    "wording_in_manuscript": true,
    "location": "Appendix I (contribution ledger)",
-   "source": "reports/m6/paper/cs239-m6-final-paper.html @ 4de6144; reports/AI_CONTRIBUTION_LEDGER.md",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f; reports/AI_CONTRIBUTION_LEDGER.md",
    "method": null,
    "checks": [],
    "status": "UNVERIFIED",
@@ -1140,7 +1140,7 @@
    "wording": "The 5 ms guard of the full-batch policy fired in one attempt of a registered job and in the corrective job, after client-generator threads lagged for a reason that was not established.",
    "wording_in_manuscript": true,
    "location": "Section 9.3",
-   "source": "reports/m6/paper/cs239-m6-final-paper.html @ 4de6144",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
    "method": null,
    "checks": [],
    "status": "UNVERIFIED",

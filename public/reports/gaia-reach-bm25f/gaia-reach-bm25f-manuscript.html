@@ -112,7 +112,7 @@ table.nowrap1 td:first-child { white-space: normal; }
 #tab-m6-hyp td:first-child, #tab-m6-hypshort td:first-child { white-space: nowrap; }
 #tab-m6-g1 td:nth-child(n+4), #tab-m6-g1-all td:nth-child(n+3) { white-space: nowrap; }
 #tab-m6-g1 td:nth-child(7), #tab-m6-g1-all td:nth-child(6) { white-space: normal; }
-#tab-dimensions td:first-child { white-space: nowrap; }
+#tab-dimensions td:first-child:not([colspan]) { white-space: nowrap; }
 #tab-dimensions th:nth-child(1) { width: 6%; } #tab-dimensions th:nth-child(2) { width: 24%; } #tab-dimensions th:nth-child(3) { width: 26%; } #tab-dimensions th:nth-child(4) { width: 26%; } #tab-dimensions th:nth-child(5) { width: 18%; }
 #tab-why th:nth-child(1) { width: 19%; } #tab-why th:nth-child(2) { width: 57%; } #tab-why th:nth-child(3) { width: 24%; }
 /* Revision 6, compact print: tighter leading and spacing than the M5 stylesheet (1.38), same 10 pt type. */
@@ -163,7 +163,7 @@ table.nowrap1 td:first-child { white-space: normal; }
 
 <p>The question as first posed in this report compared one CPU arm with one GPU arm over registry size, batch size and thread count. The project has included multi-GPU scaling since the progress report of October 2026 (decisions D10 and D18); the number of concurrent agents sharing one retrieval service was added by decision D41 on 15 November 2026. A sixth stage, M6, was added after the results had been presented, for the reasons given below. <a class="xref" href="#tab-dimensions">Table 1</a> sets the frame for everything that follows: every variable that was changed on purpose, with its symbol and its values before and in stage M6, what was held fixed, what was measured, and what remains open. <a class="xref" href="#fig-factors">Figure 1</a> then shows, in one panel per variable, what each does to the outcome.</p>
 
-<div class="tablewrap long small"><table id="tab-dimensions" class="plain"><caption><b>Table 1.</b> The framework of the study: every variable that was changed on purpose, with its symbol and the values it took, then what was held fixed and what was measured. Stages M2 to M4 and the concurrent-agent extension (M4-AC) are given together; stage M6 uses its own throughput estimator and its numbers are never pooled with theirs (<a class="xref" href="#sec-m6-method">Section 9.2</a>). Nothing in the last column has been measured.</caption>
+<div class="tablewrap long tiny"><table id="tab-dimensions" class="plain"><caption><b>Table 1.</b> The framework of the study: every variable that was changed on purpose, with its symbol and the values it took, then what was held fixed and what was measured. Stages M2 to M4 and the concurrent-agent extension (M4-AC) are given together; stage M6 uses its own throughput estimator and its numbers are never pooled with theirs (<a class="xref" href="#sec-m6-method">Section 9.2</a>). Nothing in the last column has been measured.</caption>
 <thead><tr><th>Symbol</th><th>Variable</th><th>Values in stages M2 to M4 and M4-AC</th><th>Values in stage M6</th><th>Still open</th></tr></thead>
 <tbody>
 <tr><td colspan="5"><b>Independent variables of the workload</b></td></tr>
