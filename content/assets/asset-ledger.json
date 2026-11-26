@@ -3150,6 +3150,26 @@
         "assets/generated/skill-tree-redesign/st-redesign-a2-hall-stage/st-redesign-a2-hall-stage-900x1200.webp"
       ],
       "notes": "Private PNG master: https://drive.google.com/file/d/1GEa4EYZYWmsV23JjDW2yU_4Q-3QXsPw5/view. Editable Blender candidate https://drive.google.com/file/d/1fHZOpdrbLW3tVrGCHaOogv5HrUNgN7tM/view SHA-256 9e29c50cecd1f7232c74db674ef68f7e2552a1c88b2b8af47ac5e4ba062ead71."
+    },
+    {
+      "id": "st-redesign-a3-observatory-floor",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor.png",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Hydrogen (AGY image-generator), Nano Banana 2 per founder attestation 2026-11-26 (no model preflight available)",
+      "alt": "Top-down view of a circular observatory dark polished stone floor with engraved compass ring and three dome-slit light beams at 180 (gold), 300 (sky-blue/magenta), and 60 (prismatic) degrees.",
+      "sha256": "ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a",
+      "bytes": 9078549,
+      "dimensions": {
+        "width": 3000,
+        "height": 3000
+      },
+      "derivatives": [
+        "assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp"
+      ],
+      "notes": "Local PNG master: assets/workbench/masters/skill-tree-redesign/st-redesign-a3-observatory-floor.png (SHA-256 ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a, 9078549 B); backup: pending (rclone token expired). Authorized per founder/handovers/2026-11-november-closeout/CAMPAIGN.md §Founder rulings (2026-11-26 and 2026-11-27). Base circular stone floor and compass ring generated via AGY image-generator (Nano Banana 2); deterministically re-centered, sector-cleaned, upscaled to 3000x3000, projected with stone-modulated dome-slit beams, and rotated 180 deg deterministically (correcting the brief 0/120/240 angles to match Observatory.dc.html slits at 180 deg warm gold, 300 deg sky blue with magenta edge, and 60 deg split prismatic violet/blue/cyan/rose). 1600x1600 WebP exported via export-responsive.ts (Sharp, quality 86)."
     }
   ]
 }
