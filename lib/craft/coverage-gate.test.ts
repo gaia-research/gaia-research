@@ -36,6 +36,8 @@ import namedIndex from '../../data/craft/named-index.json';
 import {
   deriveReachability,
   computeNamedBackedTargets,
+  collectPrerequisiteAncestors,
+  loadRecipeEdges,
 } from '../../scripts/craft/derive-reachability';
 
 // ---------------------------------------------------------------------------
@@ -178,24 +180,12 @@ describe('CI reachability-coverage gate (#88)', () => {
         .map((rec) => rec.g)
         .filter((g): g is string => Boolean(g)),
     );
-    const namedBackedTargets = computeNamedBackedTargets(skills, namedIndex);
-    const prereqMap = new Map<string, string[]>();
-    for (const s of skills) {
-      if (s.type === 'fusion' && Array.isArray(s.prerequisites)) {
-        prereqMap.set(s.id, s.prerequisites);
-      }
-    }
-    const requiredAncestors = new Set<string>();
-    const queue = [...namedBackedTargets];
-    while (queue.length > 0) {
-      const id = queue.pop()!;
-      for (const p of prereqMap.get(id) ?? []) {
-        if (!requiredAncestors.has(p)) {
-          requiredAncestors.add(p);
-          queue.push(p);
-        }
-      }
-    }
+    // Same hyperedge set as deriveReachability: inline prerequisites + recipes.json.
+    const requiredAncestors = collectPrerequisiteAncestors(
+      computeNamedBackedTargets(skills, namedIndex),
+      skills,
+      loadRecipeEdges(),
+    );
 
     for (const id of r.genericIntermediateFusions) {
       expect(directNamedSlugs.has(id), `${id} is directly named`).toBe(false);

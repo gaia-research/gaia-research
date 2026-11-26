@@ -30,6 +30,8 @@ import {
   computeNamedBackedTargets,
   synthesizeSeedBridges,
   GAME_SEED_SLUGS,
+  collectPrerequisiteAncestors,
+  loadRecipeEdges,
 } from '../../scripts/craft/derive-reachability';
 
 // ---------------------------------------------------------------------------
@@ -514,26 +516,29 @@ const BASELINE_TOPOLOGY_ANCHORS = [
 ];
 
 function collectNamedBackedPrerequisiteAncestors(): Set<string> {
-  const namedBackedTargets = computeNamedBackedTargets(skillsData, namedIndexData);
-  const prereqMap = new Map<string, string[]>();
-  for (const s of skillsData) {
-    if (s.type === 'fusion' && Array.isArray(s.prerequisites)) {
-      prereqMap.set(s.id, s.prerequisites);
-    }
-  }
-  const ancestors = new Set<string>();
-  const queue = [...namedBackedTargets];
-  while (queue.length > 0) {
-    const id = queue.pop()!;
-    for (const p of prereqMap.get(id) ?? []) {
-      if (!ancestors.has(p)) {
-        ancestors.add(p);
-        queue.push(p);
-      }
-    }
-  }
-  return ancestors;
+  // Same hyperedge set as deriveReachability: inline prerequisites + recipes.json.
+  return collectPrerequisiteAncestors(
+    computeNamedBackedTargets(skillsData, namedIndexData),
+    skillsData,
+    loadRecipeEdges(),
+  );
 }
+
+describe('collectPrerequisiteAncestors', () => {
+  it('walks recipe-only edges as well as inline fusion prerequisites', () => {
+    const skills = [
+      { id: 'named-target', type: 'fusion', prerequisites: ['inline-mid'] },
+      { id: 'inline-mid', type: 'fusion', prerequisites: ['basic-a', 'basic-b'] },
+      { id: 'recipe-mid', type: 'fusion', prerequisites: ['basic-c', 'basic-d'] },
+    ];
+    const recipeEdges = [{ result: 'named-target', prereqs: ['recipe-mid', 'basic-e'] }];
+    const ancestors = collectPrerequisiteAncestors(['named-target'], skills, recipeEdges);
+    expect([...ancestors].sort()).toEqual(
+      ['basic-a', 'basic-b', 'basic-c', 'basic-d', 'basic-e', 'inline-mid', 'recipe-mid'],
+    );
+    expect(collectPrerequisiteAncestors(['named-target'], skills, []).has('recipe-mid')).toBe(false);
+  });
+});
 
 describe('A′ integration — real data regression floors', () => {
   it('reachableNamedSkillCount stays above the ratified watermark', () => {
@@ -687,6 +692,9 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
       );
       expect(baseline.report.deterministicFusionReachCount).toBe(
         baseline.report.namedBackedFusionCount + baseline.report.genericIntermediateFusions.length,
+      );
+      console.warn(
+        '[R3 live] no unbridged generic fusion in the current registry; live augmentation not exercised (synthetic R3 test still enforces it).',
       );
       return;
     }
