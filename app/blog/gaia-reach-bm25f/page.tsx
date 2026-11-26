@@ -74,7 +74,7 @@ export default function GaiaReachBlogPage() {
         <aside className="blog-post-research-cta" aria-label="Read the full research record">
           <span className="blog-post-research-cta-eyebrow">For the advanced reader</span>
           <p className="blog-post-research-cta-lede">
-            The research page carries the design, the results, the limits and the full manuscript;
+            The research page carries the full manuscript, page by page;
             the ledger carries the wording, source and status of every number.
           </p>
           <Link className="blog-post-research-cta-link" href="/research/gaia-reach-bm25f">

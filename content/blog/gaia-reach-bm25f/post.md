@@ -34,9 +34,9 @@ Before moving a ranker to a GPU, give the CPU version the same host threads and 
 
 ## Read more
 
-- [The research page](/research/gaia-reach-bm25f), with the design, results, limits and the embedded manuscript.
+- [The research page](/research/gaia-reach-bm25f), with the full manuscript, page by page.
 - [The claim ledger](/research/gaia-reach-bm25f/ledger), with exact wording, pinned source and status for every number.
 - [The manuscript (PDF)](/reports/gaia-reach-bm25f/gaia-reach-bm25f-manuscript.pdf), revision 6, 26 November 2026.
 - [The code and data](https://github.com/gaia-research/gaia-reach-bm25f). The repository is being prepared for public release, so the link may not resolve until then.
 
-The implementation and experiments were produced by AI coding agents under human direction; the attribution statement is on the research page.
+The implementation and experiments were produced by AI coding agents under human direction; the attribution statement is in the manuscript.

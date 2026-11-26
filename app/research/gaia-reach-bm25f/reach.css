@@ -1,13 +1,5 @@
-.reach-body{max-width:74ch}
 .reach-wide{max-width:none}
-.reach-claims{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.9rem}
-.reach-claims li{margin:0;padding:.9rem 1.1rem;border:1px solid var(--line);background:var(--surface)}
-.reach-claims p{margin:0 0 .4rem}
-.reach-claims .reach-ref{font:.75rem/1.4 var(--mono);color:var(--dim);letter-spacing:.04em;margin:0}
-.reach-claims .reach-ref a{color:var(--blue);border-bottom:1px solid transparent}
-.reach-claims .reach-ref a:hover{border-color:var(--blue)}
-.reach-embed{width:100%;height:min(80vh,56rem);border:1px solid var(--line);background:var(--surface)}
-.reach-embed-note{color:var(--muted);font-size:.9375rem}
+.reach-paper{max-width:none}
 .reach-chip-un{color:#fbbf24;border-color:#fbbf24}
 .reach-chip-txt{color:var(--muted);border-color:var(--dim)}
 .ledger-row{scroll-margin-top:5rem}
@@ -23,4 +15,3 @@
 .ledger-pin{width:100%}
 .ledger-pin td,.ledger-pin th{font:.8125rem/1.5 var(--mono)}
 .ledger-pin td:last-child{overflow-wrap:anywhere}
-@media(max-width:700px){.reach-embed{height:70vh}}
