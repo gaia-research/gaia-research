@@ -34,6 +34,10 @@ import {
   loadRecipeEdges,
 } from '../../scripts/craft/derive-reachability';
 
+// Every real-data derivation in this suite reads the committed snapshot, the
+// same one the statically imported JSON comes from, never GAIA_CRAFT_OUT_DIR.
+const COMMITTED_CRAFT_DIR = path.resolve(__dirname, '../../data/craft');
+
 // ---------------------------------------------------------------------------
 // Tiny fixture helpers
 // ---------------------------------------------------------------------------
@@ -184,20 +188,20 @@ describe('deriveReachability — fixture (no file I/O)', () => {
   ];
 
   it('includes the reachable fusion in the reachable list', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.reachable).toContain('fusion-ab');
     expect(out.reachable).toContain('basic-a');
     expect(out.reachable).toContain('basic-b');
   });
 
   it('excludes the unreachable fusion from the reachable list', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.reachable).not.toContain('fusion-orphan');
     expect(out.unreachable).toContain('fusion-orphan');
   });
 
   it('report counts are exact', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     const r = out.report;
     // 4 registry skills total; 3 reachable (basic-a, basic-b, fusion-ab); 1 unreachable
     expect(r.totalRegistrySkills).toBe(4);
@@ -207,51 +211,51 @@ describe('deriveReachability — fixture (no file I/O)', () => {
   });
 
   it('internalConnectivityPct is correct (3/4 = 75%)', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.report.internalConnectivityPct).toBe(75);
     // back-compat alias
     expect(out.report.reachablePct).toBe(75);
   });
 
   it('reachableEdges contains the fusion-ab edge with correct prereqs', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     const edge = out.reachableEdges.find((e) => e.result === 'fusion-ab');
     expect(edge).toBeDefined();
     expect(edge!.prereqs.sort()).toEqual(['basic-a', 'basic-b']);
   });
 
   it('reachable list is sorted deterministically', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.reachable).toEqual([...out.reachable].sort());
   });
 
   it('unreachable list is sorted deterministically', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.unreachable).toEqual([...out.unreachable].sort());
   });
 
   it('reachableEdges are sorted by result id', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     const ids = out.reachableEdges.map((e) => e.result);
     expect(ids).toEqual([...ids].sort());
   });
 
   it('report includes gameSeedSlugs (the 4 UI primitives)', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.report.gameSeedSlugs).toEqual([...GAME_SEED_SLUGS].sort());
   });
 
   it('gameSeedReachable list is empty (game seeds not in fixture ids)', () => {
     // Game seeds (prompt/code/web/data) are not fixture skill ids, so no fusion
     // can fire from them alone — gameSeedReachable is empty.
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.gameSeedReachable).toEqual([]);
     expect(out.report.gameSeedReachableCount).toBe(0);
     expect(out.report.gameSeedReachablePct).toBe(0);
   });
 
   it('generatedAt is a YYYY-MM-DD date string (not a sort key, but a field)', () => {
-    const out = deriveReachability({ skillsOverride: fixtureSkills, write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: fixtureSkills, write: false });
     expect(out.report.generatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
@@ -269,7 +273,7 @@ describe('DoD fixture proof — new registry skill auto-reaches with zero code c
       basic('basic-b'),
       fusion('fusion-ab', 'basic-a', 'basic-b'),
     ];
-    const before = deriveReachability({ skillsOverride: baselineSkills, write: false });
+    const before = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: baselineSkills, write: false });
     expect(before.reachable).not.toContain('new-skill-xyz');
     expect(before.report.reachableCount).toBe(3);
 
@@ -282,7 +286,7 @@ describe('DoD fixture proof — new registry skill auto-reaches with zero code c
       // new fusion that combines basic-a + new-basic
       fusion('new-skill-xyz', 'basic-a', 'new-basic'),
     ];
-    const after = deriveReachability({ skillsOverride: extendedSkills, write: false });
+    const after = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, skillsOverride: extendedSkills, write: false });
 
     // new-skill-xyz is NOW reachable — purely because the data changed
     expect(after.reachable).toContain('new-skill-xyz');
@@ -304,14 +308,14 @@ describe('DoD fixture proof — new registry skill auto-reaches with zero code c
 
 describe('deriveReachability — real data smoke test', () => {
   it('returns > 0% internal connectivity on the real skills.json', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.totalRegistrySkills).toBeGreaterThan(0);
     expect(out.report.reachableCount).toBeGreaterThan(0);
     expect(out.report.internalConnectivityPct).toBeGreaterThan(0);
   });
 
   it('reports both Metric A and Metric B separately', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     const r = out.report;
     // Both metrics are present
     expect(typeof r.internalConnectivityPct).toBe('number');
@@ -329,21 +333,21 @@ describe('deriveReachability — real data smoke test', () => {
   });
 
   it('reachable + unreachable = totalRegistrySkills', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.reachable.length + out.unreachable.length).toBe(
       out.report.totalRegistrySkills,
     );
   });
 
   it('reachable list contains known basic nodes (unconditionally reachable)', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     // api-call and chain-of-thought are basic nodes on ygg2 — always reachable
     expect(out.reachable).toContain('api-call');
     expect(out.reachable).toContain('chain-of-thought');
   });
 
   it('reachable list contains known fusion nodes reachable from basics', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     // agent-eval: prereqs = [evaluate-output, score-relevance] — both basic
     expect(out.reachable).toContain('agent-eval');
     // agent-environment-setup: prereqs = [document-editing, tool-use] — both basic
@@ -521,7 +525,7 @@ function collectNamedBackedPrerequisiteAncestors(): Set<string> {
     computeNamedBackedTargets(skillsData, namedIndexData),
     skillsData,
     // Explicit path: same committed snapshot as the statically imported JSON.
-    loadRecipeEdges(path.resolve(__dirname, '../../data/craft')),
+    loadRecipeEdges(COMMITTED_CRAFT_DIR),
   );
 }
 
@@ -550,49 +554,52 @@ describe('collectPrerequisiteAncestors', () => {
         { pairKey: '', prereqs: ['solo'], result: 'ignored' },
       ]),
     );
-    expect(loadRecipeEdges(dir)).toEqual([
-      { result: 'ab', prereqs: ['a', 'b'] },
-      { result: 'cde', prereqs: ['c', 'd', 'e'] },
-    ]);
-    fs.rmSync(dir, { recursive: true, force: true });
+    try {
+      expect(loadRecipeEdges(dir)).toEqual([
+        { result: 'ab', prereqs: ['a', 'b'] },
+        { result: 'cde', prereqs: ['c', 'd', 'e'] },
+      ]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
 describe('A′ integration — real data regression floors', () => {
   it('reachableNamedSkillCount stays above the ratified watermark', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.reachableNamedSkillCount).toBeGreaterThanOrEqual(150);
   });
 
   it('namedBackedFusionCount stays above the ratified watermark', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.namedBackedFusionCount).toBeGreaterThanOrEqual(82);
   });
 
   it('deterministicFusionReachCount stays above the ratified watermark', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.deterministicFusionReachCount).toBeGreaterThanOrEqual(87);
   });
 
   it('retains all baseline topology anchors in gameSeedReachable while allowing upstream promotion', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.gameSeedReachable).toEqual(
       expect.arrayContaining(BASELINE_TOPOLOGY_ANCHORS),
     );
   });
 
   it('gameSeedReachablePct > 17 (DoD target #86)', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.gameSeedReachablePct).toBeGreaterThan(17);
   });
 
   it('seedBridges count stays above the structural regression floor', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.seedBridges.length).toBeGreaterThanOrEqual(71);
   });
 
   it('all seedBridges have via: seed-bridge and a single game-seed prereq', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     const gameSeedSet = new Set(GAME_SEED_SLUGS);
     for (const b of out.seedBridges) {
       expect(b.via).toBe('seed-bridge');
@@ -602,7 +609,7 @@ describe('A′ integration — real data regression floors', () => {
   });
 
   it('no leaked unbacked fusions: every genericIntermediateFusion is purely-generic and a required ancestor of a named-backed fusion', () => {
-    const out = deriveReachability({ write: false });
+    const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     expect(out.report.deterministicFusionReachCount).toBe(
       out.report.namedBackedFusionCount + out.report.genericIntermediateFusions.length,
     );
@@ -662,7 +669,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
       },
     };
 
-    const before = deriveReachability({
+    const before = deriveReachability({ outDir: COMMITTED_CRAFT_DIR,
       skillsOverride: syntheticSkills,
       edgesOverride: [],
       namedIndexOverride: baselineIndex,
@@ -672,7 +679,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
     expect(before.report.reachableNamedSkillCount).toBe(1);
     expect(before.report.namedBackedFusionCount).toBe(1);
 
-    const after = deriveReachability({
+    const after = deriveReachability({ outDir: COMMITTED_CRAFT_DIR,
       skillsOverride: syntheticSkills,
       edgesOverride: [],
       namedIndexOverride: {
@@ -695,7 +702,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
   });
 
   it('adding a named skill pointing at an actually-unbridged live generic fusion makes it reachable', (ctx) => {
-    const baseline = deriveReachability({ write: false });
+    const baseline = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
     const reachSet = new Set(baseline.gameSeedReachable);
     const unbridgedGeneric = skillsData.find(
       (s) => s.type === 'fusion' && !reachSet.has(s.id),

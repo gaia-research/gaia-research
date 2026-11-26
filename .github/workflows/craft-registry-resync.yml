@@ -111,7 +111,12 @@ jobs:
                 GIT_CONFIG_KEY_1=http.https://github.com/.extraheader GIT_CONFIG_VALUE_1= \
                 GIT_CONFIG_KEY_2=http.https://github.com/.extraheader GIT_CONFIG_VALUE_2="AUTHORIZATION: basic ${AUTH_B64}" \
                 git push --dry-run --quiet "https://github.com/${GITHUB_REPO}.git" "HEAD:${PROBE_REF}" 2>&1); then
-              if printf '%s' "$PROBE_ERR" | grep -qiE '403|denied|not granted|permission|authentication failed'; then
+              # "Repository not found" is GitHub's answer when a fine-grained PAT
+              # is not granted this repo. A bare 403 can also be a rate limit, so
+              # match the git transport error form and rule out rate limiting.
+              if printf '%s' "$PROBE_ERR" | grep -qi 'rate limit'; then
+                echo "::error::Dry-run push probe was rate limited; retry later (token scope not determined)."
+              elif printf '%s' "$PROBE_ERR" | grep -qiE 'returned error: 403|denied|not granted|permission|authentication failed|repository not found'; then
                 echo "::error::CRAFT_RESYNC_PR_TOKEN cannot write to ${GITHUB_REPO} (dry-run push refused). Grant the token Contents: Read & write and Pull requests: Read & write."
               else
                 echo "::error::Dry-run push probe failed for a reason other than token scope; see below."
