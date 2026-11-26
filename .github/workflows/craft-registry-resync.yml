@@ -112,16 +112,17 @@ jobs:
                 GIT_CONFIG_KEY_2=http.https://github.com/.extraheader GIT_CONFIG_VALUE_2="AUTHORIZATION: basic ${AUTH_B64}" \
                 git push --dry-run --quiet "https://github.com/${GITHUB_REPO}.git" "HEAD:${PROBE_REF}" 2>&1); then
               # "Repository not found" is GitHub's answer when a fine-grained PAT
-              # is not granted this repo. A bare 403 can also be a rate limit, so
-              # match the git transport error form and rule out rate limiting.
-              if printf '%s' "$PROBE_ERR" | grep -qi 'rate limit'; then
-                echo "::error::Dry-run push probe was rate limited; retry later (token scope not determined)."
-              elif printf '%s' "$PROBE_ERR" | grep -qiE 'returned error: 403|denied|not granted|permission|authentication failed|repository not found'; then
+              # is not granted this repo. Scope refusals are matched first, so a
+              # mention of rate limits cannot mask one. The masked git stderr is
+              # always printed so the classification can be checked.
+              if printf '%s' "$PROBE_ERR" | grep -qiE 'returned error: 403|denied|not granted|permission to|authentication failed|repository not found'; then
                 echo "::error::CRAFT_RESYNC_PR_TOKEN cannot write to ${GITHUB_REPO} (dry-run push refused). Grant the token Contents: Read & write and Pull requests: Read & write."
+              elif printf '%s' "$PROBE_ERR" | grep -qiE 'returned error: 429|rate limit exceeded|secondary rate limit'; then
+                echo "::error::Dry-run push probe was rate limited; retry later (token scope not determined)."
               else
                 echo "::error::Dry-run push probe failed for a reason other than token scope; see below."
-                printf '%s\n' "$PROBE_ERR" | sed "s/${AUTH_B64}/***/g"
               fi
+              printf '%s\n' "$PROBE_ERR" | sed "s/${AUTH_B64}/***/g"
               exit 1
             fi
             echo "::notice::CRAFT_RESYNC_PR_TOKEN passed the identity, role and Contents-write checks. Pull requests: write cannot be checked without side effects; create-pull-request reports it if missing."

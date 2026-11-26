@@ -546,15 +546,15 @@ describe('collectPrerequisiteAncestors', () => {
 
   it('loadRecipeEdges parses both pairKey and multi-prereq recipe rows', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-recipes-'));
-    fs.writeFileSync(
-      path.join(dir, 'recipes.json'),
-      JSON.stringify([
-        { pairKey: 'a+b', result: 'ab' },
-        { pairKey: '', prereqs: ['c', 'd', 'e'], result: 'cde' },
-        { pairKey: '', prereqs: ['solo'], result: 'ignored' },
-      ]),
-    );
     try {
+      fs.writeFileSync(
+        path.join(dir, 'recipes.json'),
+        JSON.stringify([
+          { pairKey: 'a+b', result: 'ab' },
+          { pairKey: '', prereqs: ['c', 'd', 'e'], result: 'cde' },
+          { pairKey: '', prereqs: ['solo'], result: 'ignored' },
+        ]),
+      );
       expect(loadRecipeEdges(dir)).toEqual([
         { result: 'ab', prereqs: ['a', 'b'] },
         { result: 'cde', prereqs: ['c', 'd', 'e'] },
@@ -728,7 +728,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
 
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astar-r3-'));
     try {
-      const srcDir = path.resolve(__dirname, '../../data/craft');
+      const srcDir = COMMITTED_CRAFT_DIR;
       for (const f of ['skills.json', 'recipes.json']) {
         const src = path.join(srcDir, f);
         if (fs.existsSync(src)) {
