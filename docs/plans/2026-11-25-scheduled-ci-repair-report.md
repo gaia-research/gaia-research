@@ -91,3 +91,23 @@ Updated durable handoffs (on each PR branch):
 **Decisions the founder needs to make:**
 1. **Review route.** Terra (`pi-reviewer` / Codex) is quota-blocked, and this cloud session has no `pi`/Codex harness. Either re-run Terra against each current head once quota resets, or name an authorized alternate reviewer. No substitute was used.
 2. **#2526 merge hold.** The PR stays unmerged until `upstream-approve.yml` can select per-named envelope findings, and that consumer has been independently verified. That work is Steward-adjacent and needs separate authorization. Nothing in that area was touched.
+
+---
+
+## Independent review round — 2026-11-26 (`/code-review medium`)
+
+On 2026-11-26 the founder authorized `/code-review medium` in the Claude cloud session as the independent reviewer in place of Terra, which is quota-blocked and has no pi harness in the cloud. The reviews ran as forked reviewer contexts and reviewed the diff only. Each pass's findings were fixed and then the fix delta was re-reviewed. Full receipt tables are in each PR's handoff.
+
+| Lane | PR | Final head | Review passes | Hosted CI on final head | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | [marketing-tasks#311](https://github.com/gaia-research/marketing-tasks/pull/311) | `6951fae05f37ad679f0bef37f3da8e8895b7bd10` | 6; 17 important findings, all fixed (the last fix, `2b9ad659`, is small and test-covered and had no further pass) | ✅ validate, verify 3.11/3.13 | **READY FOR REVIEW** |
+| 2 | [gaia-research#340](https://github.com/gaia-research/gaia-research/pull/340) | `15cdaa3a382a05b640bc96efa311993e8d6ed91a` | 4; 4 important, all fixed; final pass nits only, fixed | ✅ craft-ci, build, vocabulary, Workers | **READY FOR REVIEW**, with one founder decision on commit authorship (below) |
+| 3 | [gaia-skill-tree#2526](https://github.com/gaia-research/gaia-skill-tree/pull/2526) | `fd957647638d9b7e9f4cbdab6be1dbec7ac4a6f4` | 3; 3 important (2 fixed in-lane; 1 is the approval-consumer gap); final pass nits only, fixed | ✅ all checks | **BLOCKED**: approval-consumer merge hold |
+
+**Founder decisions outstanding:**
+1. **#2526:** authorize, under Steward custody, an envelope-aware `upstream-approve.yml` consumer, then verify it independently. Until then #2526 stays unmerged (directive 4). Steward #2524 and Steward-owned surfaces were not touched.
+2. **#340 authorship:** this repo's CLAUDE.md says only `mbtiongson1` commits, but the cloud session's commits carry the environment's configured identity (`Claude <noreply@anthropic.com>`). The session did not rewrite authorship to the founder's identity or force-push the shared branch. Accept as-is, or re-author before merge.
+3. **#340:** the PAT dry-run-push probe could not be exercised against GitHub from the cloud proxy. Confirm that a valid PAT passes it on the first scheduled run.
+4. **#311 design calls recorded in its handoff:** one open bot batch at a time; template-language fences exempt; the run fails when every needed post fetch failed.
+
+No merges, no auto-merge, no production writes, no gate bypasses.
