@@ -63,3 +63,34 @@ Took over from the Antigravity handoff above. Antigravity is decommissioned; not
 - **Hosted CI on `ea691432`:** `Type-check + Vitest (craft lib)` ✅, `Build, Edge & Browser Check` ✅, `Vocabulary gate + self-tests` ✅, `Workers Builds` ✅.
 - **Independent review: BLOCKED.** The Terra `clean` receipt is bound to `c2bbfcf7` and does not cover the new commits. Terra is quota-blocked. Following founder directive 3, no substitute reviewer was used. **Next step:** re-run Terra against the current PR head, or the founder authorizes a named alternate reviewer.
 - **Gates kept:** no merge, no auto-merge, no production writes, no bypass.
+
+## Independent review (2026-11-26): `/code-review medium` in the Claude cloud session
+
+On 2026-11-26 the founder authorized `/code-review medium` as the independent reviewer in place of Terra, which is quota-blocked and not available in the cloud. The reviews ran as forked reviewer contexts, each reviewing the diff only.
+
+| Pass | Scope | Findings | Resolution |
+|---|---|---|---|
+| 1 | full PR @ `4bd057fd` | 2 important: PAT preflight trusted `permissions.push`, which reports the owner's role, not the token's scope; the ancestor invariant ignored `recipes.json` edges | `a1e448b2` |
+| 2 | `4bd057fd..a1e448b2` | 1 important: the `github.token` setting check could never fire (it needs Administration: read). Nits: probe error classification; PAT in argv | `750b0b42` |
+| 3 | `a1e448b2..750b0b42` | 1 important: `deriveReachability` was still not pinned to the same snapshot | `2d0b8d24` |
+| 4 | `750b0b42..2d0b8d24` | nits only: rate-limit ordering, stderr dump, temp-dir hygiene | `1c1c0b41` |
+
+What the preflight now checks:
+- Identity and role.
+- A dry-run push to the receive-pack endpoint, which needs Contents: write on the token itself. The credential is passed as a masked auth header through `GIT_CONFIG_*`, never in argv or the URL.
+- Pull requests: write cannot be checked without side effects. The step says so.
+- On the `github.token` fallback, an honest advisory notice.
+
+**Residual (not fixed, recorded):**
+- **The dry-run push probe has not been exercised against GitHub with a real read-only and a real writable PAT.** The cloud proxy blocks it. First scheduled run: confirm that a valid PAT passes the probe.
+- Some `localeCompare` sorts in generated output predate this PR.
+- Three-part `pairKey` parsing in `loadRecipeEdges` predates this PR.
+- Fixture-suite I/O predates this PR.
+- **Founder decision needed on commit authorship.** This repo's CLAUDE.md says only `mbtiongson1` commits. This cloud session's commits are authored `Claude <noreply@anthropic.com>`, the environment's configured identity. The session did not rewrite authorship to the founder's identity: that would mean setting a person's identity on commits they did not make, and force-rewriting a shared PR branch. Choose: accept as-is, or have the founder re-author before merge.
+
+**Local verification at `1c1c0b41`:**
+- `tsc --noEmit`: clean.
+- vitest: 33 files / 316 tests pass. They also pass with `GAIA_CRAFT_OUT_DIR` pointing at a nonexistent directory, which proves the snapshot pinning.
+- Lexicon: clean.
+
+**Status:** hosted CI result on the final head is recorded in #341. Do not merge without founder approval.
