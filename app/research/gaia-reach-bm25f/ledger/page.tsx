@@ -129,8 +129,7 @@ export default function GaiaReachLedgerPage() {
 
           <h2 id="history">Correction and update history</h2>
           <ul>
-            <li><strong>2026-11-26, ledger created.</strong> Built against manuscript revision 6 at commit <code>{pin.commit.slice(0, 7)}</code>. Three drafted quotations did not match the manuscript text on the first run and were corrected to the manuscript wording; no numeric check failed, and no claim was dropped or loosened to pass.</li>
-            <li><strong>Manuscript, revision 5 to 6.</strong> Revision 5 added the multifactor stage M6 to revision 4 of 23 November 2026. Revision 6 applied the review of revision 5: a framework table of every variable that was changed, the reasons for the design of the comparisons, a stage-by-stage reproduction account, a shorter account of the stage M6 winners, and simpler use of the repository.</li>
+            <li><strong>2026-11-26, ledger created.</strong> Built against the manuscript at commit <code>{pin.commit.slice(0, 7)}</code>. Three drafted quotations did not match the manuscript text on the first run and were corrected to the manuscript wording; no numeric check failed, and no claim was dropped or loosened to pass.</li>
             <li><strong>Withdrawn by the paper itself.</strong> The planned comparison of the stage M6 service build with the earlier extension was never measured; every link between a stage M6 service result and the extension is withdrawn (<a href="#GR-034">GR-034</a>). Hypothesis H6.7 was falsified (<a href="#GR-023">GR-023</a>).</li>
           </ul>
           <p>

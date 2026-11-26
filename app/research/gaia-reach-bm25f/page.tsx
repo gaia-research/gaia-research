@@ -38,7 +38,7 @@ export default function GaiaReachBm25fPage() {
           </p>
           <dl className="report-meta">
             <div><dt>Author</dt><dd>Marcus Rafael B. Tiongson</dd></div>
-            <div><dt>Manuscript</dt><dd>Revision 6 · 26 November 2026</dd></div>
+            <div><dt>Manuscript</dt><dd>26 November 2026</dd></div>
             <div><dt>Pinned source</dt><dd><code>{commit.slice(0, 7)}</code> · <code>{ledger.pin.branch}</code></dd></div>
             <div><dt>Hardware</dt><dd>One RTX A6000 node of a shared university cluster</dd></div>
             <div><dt>Ledger</dt><dd><span className="chip vrf">{verified} OF {claims.length} CLAIMS VERIFIED</span></dd></div>
@@ -57,8 +57,8 @@ export default function GaiaReachBm25fPage() {
           <PaperViewer
             src={PDF}
             htmlHref={HTML}
-            title="Manuscript, revision 6, 26 November 2026"
-            downloadName="Tiongson-2026-GPU-BM25F-skill-retrieval-rev6.pdf"
+            title="Manuscript, 26 November 2026"
+            downloadName="Tiongson_When-Does-a-GPU-Help-BM25F-Skill-Retrieval_2026.pdf"
           />
         </article>
 
