@@ -2907,6 +2907,25 @@
       "derivatives": []
     },
     {
+      "id": "the-right-to-ship-editorial-thumbnail",
+      "path": "assets/generated/the-right-to-ship-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Generated via Codex CLI (gpt-image-2.6) · Milim editorial thumbnail",
+      "alt": "A vast sunlit archival sorting room with soaring arched windows, tall wooden cubby walls, and curved spiral stacks of blank pastel paper slips, with a tiny pink-haired chibi Milim on the right walking cheerfully toward a sunlit open doorway carrying one small ribbon-tied parcel.",
+      "sha256": "e2b20352fdcdf850a76a7e9f7d75db186e5d7d7405de8614792b4f988a1722f2",
+      "bytes": 282452,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/the-right-to-ship-editorial-thumbnail.webp"
+      ]
+    },
+    {
       "id": "yggdrasil-ii-editorial-thumbnail",
       "path": "assets/generated/yggdrasil-ii-editorial-thumbnail.webp",
       "kind": "illustration",
