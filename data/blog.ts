@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import theRightToShipThumbnailSrc from "@/assets/generated/the-right-to-ship-editorial-thumbnail.webp";
 import economicsOfAgenticWorkThumbnailSrc from "@/assets/generated/economics-of-agentic-work-editorial-thumbnail.webp";
 import missingEconomicSchedulerThumbnailSrc from "@/assets/generated/missing-economic-scheduler-editorial-thumbnail.webp";
 import ifEverythingCanBeRecreatedThumbnailSrc from "@/assets/generated/if-everything-can-be-recreated-editorial-thumbnail.webp";
@@ -37,6 +38,11 @@ export type BlogPost = {
     alt: string;
   };
 };
+
+export const theRightToShipThumbnail = {
+  src: theRightToShipThumbnailSrc,
+  alt: "A vast sunlit open-air courtyard with a monumental Penrose impossible staircase, where tiny pink-haired chibi Milim sits on a lower-right landing drinking boba tea while tiny white baby dragon Gaia flies in a loop around the upper steps.",
+} as const;
 
 export const economicsOfAgenticWorkThumbnail = {
   src: economicsOfAgenticWorkThumbnailSrc,
@@ -156,6 +162,25 @@ export const cheapestAgentNotCheapestOutcomeThumbnail = {
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/the-right-to-ship",
+    category: "Agent Architecture",
+    tags: [
+      "Code Review",
+      "Review Loops",
+      "Agent Governance",
+      "sol-loop",
+      "Superpowers",
+      "Agent Playbook",
+    ],
+    date: "November 28, 2026",
+    readTime: "10 min read",
+    title: "The Right to Ship: Breaking the Endless AI Review Loop",
+    description:
+      "Bounded review budgets limit the cost of iteration; orchestrator-authorized noncritical waivers decide whether another pass is worth doing. Neither permits waiving critical security, safety, correctness, or release gates.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: theRightToShipThumbnail,
+  },
   {
     href: "/blog/economics-of-agentic-work",
     category: "Token Economics",

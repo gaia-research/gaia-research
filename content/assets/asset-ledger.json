@@ -2907,6 +2907,25 @@
       "derivatives": []
     },
     {
+      "id": "the-right-to-ship-editorial-thumbnail",
+      "path": "assets/generated/the-right-to-ship-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Generated via Codex CLI (gpt-image-2.6) · Milim editorial thumbnail",
+      "alt": "A vast sunlit open-air courtyard with a monumental Penrose impossible staircase, where tiny pink-haired chibi Milim sits on a lower-right landing drinking boba tea while tiny white baby dragon Gaia flies in a loop around the upper steps.",
+      "sha256": "319fc584878fd6df5503530ad6e289175c1cb7098c432696b18ca3761eff56b9",
+      "bytes": 306250,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/the-right-to-ship-editorial-thumbnail.webp"
+      ]
+    },
+    {
       "id": "yggdrasil-ii-editorial-thumbnail",
       "path": "assets/generated/yggdrasil-ii-editorial-thumbnail.webp",
       "kind": "illustration",
