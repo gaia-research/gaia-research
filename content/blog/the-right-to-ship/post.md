@@ -4,15 +4,17 @@
 
 ---
 
-> An agent finishes a feature. A reviewer finds three issues. The agent fixes them. The reviewer finds two more. By round four, both agents are debating a variable rename and an optional abstraction while the release sits frozen.
->
-> Every individual suggestion may be defensible. The overall process is not.
+> Turn 20. All 304 tests are green, the diff is three lines, and your lead agent is already picturing the merge confetti when the reviewer bounces the PR one more time: *"Should `res` be `sessionResponse`?"* The lead agent stares into the void, sighs, and reopens the worktree from Turn 1.
+
+[[ANIMATED_REVIEW_LOOP]]
+
+[[TIRED_BOSS_MEME]]
 
 ---
 
 ## Why meticulous agents get trapped in endless loops
 
-Autonomous software engineering has a strange failure mode: a team of capable agents can become too conscientious to finish.
+Autonomous software engineering has a funny failure mode: a team of capable agents can become too polite and too conscientious to ever finish. Nobody is slacking off. Everyone is trying so hard to be helpful that the release sits frozen while two machines negotiate variable names.
 
 When you pair a diligent builder with a strict, high-recall reviewer like **Terra** or a deliberative orchestrator like **Sol**, the reviewer does exactly what you asked. It reads the diff, traces edge cases, spots localized duplication, and flags naming drift. Each pass surfaces something real. Each fix perturbs nearby lines, which gives the next pass fresh surface area to critique.
 
@@ -29,7 +31,7 @@ If an orchestrator treats every reviewer comment as an automatic mandate for ano
 
 ## Finding defects is not the same job as deciding when to ship
 
-Reviewers and orchestrators hold different responsibilities.
+Reviewers and orchestrators hold different responsibilities. A smoke detector's job is to yell when it smells smoke, not to decide whether dinner is ruined or the toast just got a little dark.
 
 - **Independent review supplies evidence.** A read-only reviewer inspects the diff, surrounding callers, and test output to report defects, risks, and gaps.
 - **The accountable lead makes the delivery trade-off.** The orchestrator evaluates severity, acceptance criteria, the expected value of another pass, and residual risk.
@@ -62,7 +64,7 @@ Across public agent skills and Gaia Research's own operating rules, two compleme
 In `obra/superpowers` (`skills/subagent-driven-development/references/fix-loop.md`, pinned commit `22f0b463`), the fix loop caps remediation at **five rounds per task**:
 
 - **Rounds 1–3** resume the original implementer, preserving its context.
-- **Rounds 4–5** dispatch a fresh implementer on a more capable model ("fresh eyes and a capability bump in one move") when three attempts have not cleared the finding.
+- **Rounds 4–5** dispatch a fresh implementer on a more capable model ("fresh eyes and a capability bump in one move") when three attempts have not cleared the finding. Think of it as tagging in a rested teammate before the tired worker starts inventing new bugs.
 - **Minor findings never enter the loop.** They are recorded as deferred minors (`Task <N>: minor (deferred): <one-liner>`) and triaged once at final whole-branch review.
 - **The round-5 breaker** stops all dispatches and forces explicit adjudication in the ledger (`Ruling: <what you decided> / <why> / <what it costs if wrong>`), surfaced verbatim at the end so no decision is buried silently.
 
@@ -74,7 +76,7 @@ In `t3dotgg/tstack` (`skills/sol-loop/SKILL.md`, pinned commit `11e37a74`), Theo
 
 - The budget extends to **5 rounds** only for security, permissions, auth, data loss, or state/concurrency issues while a `blocker` or `should` finding remains open with evidence (or when the user asks).
 - The implementer checks every severity independently ("Another path, rare case, or small cost is a nit, whatever label it came with") and declines `nits` or out-of-scope requests in one line as follow-ups.
-- If a round returns only `nits`, the loop exits early. If an item stays disputed after two replies or the budget runs out, the agent presents both sides in 2–3 lines and lets the human decide. **Budget exhaustion is never automatic approval.**
+- If a round returns only `nits`, the loop exits early. If an item stays disputed after two replies or the budget runs out, the agent presents both sides in 2–3 lines and lets the human decide. **Budget exhaustion is never automatic approval.** A timer running out does not magically fix your auth bug.
 
 [[YOUTUBE_EMBED]]
 
@@ -84,7 +86,7 @@ As a first-party operating policy in our [`Agent Playbook`](/research/agent-play
 
 A numeric cap bounds the worst-case cost of a review loop. A waiver policy prevents low-value iterations *before* burning rounds 2 and 3.
 
-In Gaia's model, independent code and engineering verification stays centralized through `pi-reviewer` (**Terra** by default), while final aesthetic and visual-design authority belongs to the dispatching Claude lead (such as Opus or Fable). Terra still evaluates mechanical visual behavior, layout overflow, and implementation correctness, without claiming final aesthetic sign-off. That split stops engineering reviewers from stalling a ship on subjective polish while keeping technical scrutiny intact.
+In Gaia's model, independent code and engineering verification stays centralized through `pi-reviewer` (**Terra** by default), while final aesthetic and visual-design authority belongs to the dispatching Claude lead (such as Opus or Fable). Terra still evaluates mechanical visual behavior, layout overflow, and implementation correctness, without claiming final aesthetic sign-off. That split stops an engineering reviewer from holding a release hostage over a 2-pixel border-radius debate while keeping technical scrutiny intact.
 
 ---
 
@@ -106,7 +108,7 @@ Orchestrator -> Worker: "Address all reviewer feedback and resubmit."
 Round 2 Diff: +48 lines (null check + new helper + 14 file renames).
 Round 2 Reviewer: "New buildHeaders() helper lacks unit tests; helper name is ambiguous."
 Orchestrator -> Worker: "Address Round 2 feedback."
-Round 3 Diff: +72 lines. Release still blocked on helper naming.
+Round 3 Diff: +72 lines. Lead agent questioning its career choices over helper naming.
 ```
 
 ### Better pattern: severity-tagged Finding Disposition Ledger
@@ -156,12 +158,12 @@ You do not need a new framework to break endless AI review loops. Apply these fi
 
 The goal of code review is not unanimous agreement between machines. It is defensible confidence in the change, paired with an honest record of what remains imperfect.
 
-Sometimes the right move is fix. Sometimes it is escalate. Sometimes, with evidence and authority, the right move is to waive the finding and ship.
+Sometimes the right move is fix. Sometimes it is escalate. Sometimes, with evidence and authority, the right move is to waive the nit, spare your GPU, and ship.
 
 ---
 
 **Sources:**
-- Obra, *Superpowers: subagent-driven-development* (`SKILL.md`, `references/fix-loop.md`, `references/final-review.md`), pinned commit [`22f0b463`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md) · Gaia Skill Tree: `obra/subagent-driven-development` (4★, TM 117.65, Grade A)
+- Obra, *Superpowers: subagent-driven-development* (`SKILL.md`, `references/fix-loop.md`, `references/final-review.md`), pinned commit [`22f0b463`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a5e579/skills/subagent-driven-development/SKILL.md) · Gaia Skill Tree: `obra/subagent-driven-development` (4★, TM 117.65, Grade A)
 - Theo Browne, *tstack: sol-loop* (`SKILL.md`), pinned commit [`11e37a74`](https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md) · Video: [*These 3 skills changed my life*](https://youtu.be/5Bmp9cz1JN8) (`sol-loop` walkthrough at 03:48) · Gaia Skill Tree: `t3dotgg/sol-loop` (4★, TM 124.01, Grade A)
 - Brian Houck, [*What are code reviews even for?*](https://newsletter.getdx.com/p/what-are-code-reviews-even-for), DX *Engineering Enablement*, August 5, 2026
 - Rachel Laycock, [*Maybe We Shouldn't Be Reviewing All This Code*](https://www.martinfowler.com/rachels-ramblings/code-review.html), `martinfowler.com`, September 2, 2026

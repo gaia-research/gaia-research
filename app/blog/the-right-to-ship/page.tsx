@@ -5,6 +5,8 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import PostShareBar from "@/components/PostShareBar";
+import ReviewLoopHook from "@/components/ReviewLoopHook";
+import TiredBossMeme from "@/components/TiredBossMeme";
 import novaAuthor from "@/content/authors/nova.json";
 import { theRightToShipThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/the-right-to-ship/post.md";
@@ -323,6 +325,12 @@ export default function BlogPostPage() {
                 const text =
                   childArray.length === 1 && typeof childArray[0] === "string" ? childArray[0] : null;
 
+                if (text === "[[ANIMATED_REVIEW_LOOP]]") {
+                  return <ReviewLoopHook />;
+                }
+                if (text === "[[TIRED_BOSS_MEME]]") {
+                  return <TiredBossMeme />;
+                }
                 if (text === "[[FIG_REVIEW_LOOP_PATTERNS]]") {
                   return <ReviewLoopPatternsFigure />;
                 }

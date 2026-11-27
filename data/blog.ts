@@ -41,7 +41,7 @@ export type BlogPost = {
 
 export const theRightToShipThumbnail = {
   src: theRightToShipThumbnailSrc,
-  alt: "A vast sunlit archival sorting room with soaring arched windows, tall wooden cubby walls, and curved spiral stacks of blank pastel paper slips, with a tiny pink-haired chibi Milim on the right walking cheerfully toward a sunlit open doorway carrying one small ribbon-tied parcel.",
+  alt: "A vast sunlit open-air courtyard with a monumental Penrose impossible staircase, where tiny pink-haired chibi Milim sits on a lower-right landing drinking boba tea while tiny white baby dragon Gaia flies in a loop around the upper steps.",
 } as const;
 
 export const economicsOfAgenticWorkThumbnail = {
