@@ -1,0 +1,34 @@
+{
+ "schema": "gaia-research/arbor-pair-bench/gate-receipt/v1",
+ "candidate": "R1",
+ "result": "FAIL",
+ "early_stop": true,
+ "reasons": [
+  "band [2,6]/9 violated by ['R1-PS-r1', 'R1-PSOL-r1']",
+  "hard core: only 0 defects open in all anchor runs (<2)"
+ ],
+ "anchor_rows": [
+  {
+   "trial": "R1-PS-r1",
+   "arm": "PS",
+   "fixed": 9,
+   "open": [],
+   "timedOut": false
+  },
+  {
+   "trial": "R1-PSOL-r1",
+   "arm": "PSOL",
+   "fixed": 9,
+   "open": [],
+   "timedOut": false
+  }
+ ],
+ "hard_core_open_in_all_runs": [],
+ "oracle_hint_checked": null,
+ "counts": {
+  "PS": 1,
+  "PSOL": 1,
+  "hint_runs": 0
+ },
+ "protocol": "PROTOCOL-v2.md#3"
+}

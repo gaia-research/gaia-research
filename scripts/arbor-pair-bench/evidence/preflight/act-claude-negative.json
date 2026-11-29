@@ -1,0 +1,13 @@
+{
+ "runtime": "claude",
+ "listed_in_init": [],
+ "skill_tool_events": [
+  {
+   "skill": "loop"
+  }
+ ],
+ "activated": false,
+ "seconds": 5.4,
+ "rc": 0
+}
+

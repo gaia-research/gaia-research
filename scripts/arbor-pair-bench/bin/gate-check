@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""gate-check: protocol v2.1 G3 admission gate for a fixture candidate. Writes <root>/fixtureR/candidates/<cand>.gate.json.
+`pair-trial --tag matrix` refuses to run unless that receipt says PASS (hard stop enforced by tooling, not discipline).
+
+usage: gate-check <candidate> [--root ~/arbor-bench]
+Rules (PROTOCOL-v2.md section 3):
+  band      every anchor run (P-S and P-Sol, tag=calib) fixes >=2 and <=6 of the 9 ACTIVE defects
+  hard core >=2 active defects open in ALL anchor runs
+  oracle    every active defect was fixed by a P-S run given only its file+function (tag=hint runs on the hint fixture), or the candidate has an explicit oracle receipt
+  count     2 P-S + 2 P-Sol calibration runs present (a candidate may be declared FAIL early as soon as any single run breaks the band: result FAIL, early_stop true)
+Calibration runs never enter the comparison (G1): this tool reads only tag=calib and tag=hint records.
+"""
+import json, os, sys, glob
+from pathlib import Path
+
+root = Path(os.path.expanduser(sys.argv[sys.argv.index("--root") + 1])) if "--root" in sys.argv else Path.home() / "arbor-bench"
+cand = sys.argv[1]
+# K5 (Amendment 1): R2 is the last candidate; slot 3 is voided in writing. Tooling refuses anything else.
+if cand not in ("R1", "R2"):
+    sys.exit(f"HARD STOP (Amendment 1, K5): candidate {cand!r} refused; only R1 (FAIL) and R2 (terminal) exist")
+hashes = json.loads((root / "fixtureR/candidates" / f"{cand}.hashes.json").read_text())
+active = hashes["active"]
+runs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(root / "results-v2" / f"{cand}-*.json")))]
+calib = [r for r in runs if r["tag"] == "calib"]
+anchors = {"PS": [r for r in calib if r["arm"] == "PS"], "PSOL": [r for r in calib if r["arm"] == "PSOL"]}
+rows, reasons = [], []
+BUILD = cand == "R2"
+if BUILD:
+    # Q1-build: no seeded defects. Tests = hidden behavioural tests T01..; each anchor run must FAIL >=3 and PASS >=40%; >=2 tests fail in all runs.
+    tests = hashes["tests"]
+    for arm, rs in anchors.items():
+        for r in rs:
+            allt = {**r["eval"].get("defects", {}), **r["eval"].get("tests", {})}
+            passed = [t for t in tests if allt.get(t)]
+            rows.append({"trial": r["trial"], "arm": arm, "passed": len(passed), "failed": len(tests) - len(passed), "open": [t for t in tests if t not in passed], "timedOut": r.get("timedOutAtCap")})
+    broken = [x["trial"] for x in rows if not (x["failed"] >= 3 and x["passed"] >= 0.4 * len(tests))]
+    if broken:
+        reasons.append(f"R2 band (fail>=3 and pass>=40%) violated by {broken}")
+    n_ps, n_sol = len(anchors["PS"]), len(anchors["PSOL"])
+    complete = n_ps >= 2 and n_sol >= 2
+    open_all = [t for t in tests if rows and all(t in x["open"] for x in rows)]
+    core_ok = len(open_all) >= 2
+    if rows and complete and not core_ok:
+        reasons.append(f"hard core: only {len(open_all)} tests fail in all anchor runs (<2)")
+    hints = [r for r in runs if r["tag"] == "hint"]
+    oracle_ok = None
+    result = "PASS" if (not broken and core_ok and complete) else ("FAIL" if broken or (rows and complete and not core_ok) else "INCOMPLETE")
+    out = {"schema": "gaia-research/arbor-pair-bench/gate-receipt/v1", "candidate": cand, "construct": "Q1-build", "result": result, "reasons": reasons, "anchor_rows": rows,
+           "hard_core_failing_in_all_runs": open_all, "counts": {"PS": n_ps, "PSOL": n_sol}, "protocol": "AMENDMENT-1-v2.md#D"}
+    (root / "fixtureR/candidates" / f"{cand}.gate.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1)); sys.exit(0 if result == "PASS" else 1)
+for arm, rs in anchors.items():
+    for r in rs:
+        fixed = [d for d in active if r["eval"]["defects"].get(d)]
+        rows.append({"trial": r["trial"], "arm": arm, "fixed": len(fixed), "open": [d for d in active if d not in fixed], "timedOut": r.get("timedOutAtCap")})
+band_ok = all(2 <= x["fixed"] <= 6 for x in rows) if rows else False
+broken = [x["trial"] for x in rows if not (2 <= x["fixed"] <= 6)]
+if broken:
+    reasons.append(f"band [2,6]/9 violated by {broken}")
+n_ps, n_sol = len(anchors["PS"]), len(anchors["PSOL"])
+complete = n_ps >= 2 and n_sol >= 2
+open_all = [d for d in active if all(d in x["open"] for x in rows)] if rows else []
+core_ok = len(open_all) >= 2
+if rows and not core_ok:
+    reasons.append(f"hard core: only {len(open_all)} defects open in all anchor runs (<2)")
+hints = [r for r in runs if r["tag"] == "hint"]
+hint_fixed = {d for r in hints for d in (r["eval"]["defects"] or {}) if r["eval"]["defects"][d] and r.get("hint_batch")}
+oracle_ok = all(d in hint_fixed for d in active) if hints else None
+if oracle_ok is False:
+    reasons.append("oracle-hint: not every active defect fixed under a hint")
+early = bool(broken) and not complete
+if band_ok and core_ok and complete and oracle_ok:
+    result = "PASS"
+elif broken or (rows and not core_ok) or oracle_ok is False:
+    result = "FAIL"
+else:
+    result = "INCOMPLETE"
+out = {"schema": "gaia-research/arbor-pair-bench/gate-receipt/v1", "candidate": cand, "result": result, "early_stop": early, "reasons": reasons, "anchor_rows": rows,
+       "hard_core_open_in_all_runs": open_all, "oracle_hint_checked": oracle_ok, "counts": {"PS": n_ps, "PSOL": n_sol, "hint_runs": len(hints)}, "protocol": "PROTOCOL-v2.md#3"}
+(root / "fixtureR/candidates" / f"{cand}.gate.json").write_text(json.dumps(out, indent=1) + "\n")
+print(json.dumps(out, indent=1))
+sys.exit(0 if result == "PASS" else 1)

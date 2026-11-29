@@ -109,6 +109,8 @@
         "upstream-office",
         "herdr",
         "cli-adapter",
+        "codex-cli",
+        "claude-code",
         "gaia-benchmark",
         "unknown"
       ]
@@ -152,22 +154,59 @@
       "minimum": 0,
       "maximum": 2,
       "description": "retries are capped at 2 per arm; an arm with >2 excluded faults is flagged fragile"
+    },
+    "attempt_kind": {
+      "enum": [
+        "trial",
+        "probe"
+      ],
+      "default": "trial",
+      "description": "counting rules (counts_in_comparison constraints) apply to trials; a probe is a functional observation"
     }
   },
   "allOf": [
     {
       "if": {
         "properties": {
-          "primary": {
-            "enum": [
-              "SKILL_GAP",
-              "RUNTIME_LIMITATION",
-              "SKILL_FAILURE",
-              "COMPATIBILITY_CONFLICT",
-              "AGENT_NONCOMPLIANCE"
-            ]
+          "attempt_kind": {
+            "const": "probe"
           }
-        }
+        },
+        "required": [
+          "attempt_kind"
+        ]
+      },
+      "then": {}
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "primary": {
+                "enum": [
+                  "SKILL_GAP",
+                  "RUNTIME_LIMITATION",
+                  "SKILL_FAILURE",
+                  "COMPATIBILITY_CONFLICT",
+                  "AGENT_NONCOMPLIANCE"
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "attempt_kind"
+              ],
+              "properties": {
+                "attempt_kind": {
+                  "const": "probe"
+                }
+              }
+            }
+          }
+        ]
       },
       "then": {
         "properties": {
@@ -179,16 +218,32 @@
     },
     {
       "if": {
-        "properties": {
-          "primary": {
-            "enum": [
-              "HARNESS_FAULT",
-              "ENVIRONMENT_CONTAMINATION",
-              "QUOTA_OR_AUTH",
-              "SCORER_FAULT"
-            ]
+        "allOf": [
+          {
+            "properties": {
+              "primary": {
+                "enum": [
+                  "HARNESS_FAULT",
+                  "ENVIRONMENT_CONTAMINATION",
+                  "QUOTA_OR_AUTH",
+                  "SCORER_FAULT"
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "attempt_kind"
+              ],
+              "properties": {
+                "attempt_kind": {
+                  "const": "probe"
+                }
+              }
+            }
           }
-        }
+        ]
       },
       "then": {
         "properties": {

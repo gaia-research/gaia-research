@@ -1,0 +1,16 @@
+{
+ "runtime": "claude",
+ "listed_in_init": [
+  "sol-loop",
+  "sol-loop"
+ ],
+ "skill_tool_events": [
+  {
+   "skill": "sol-loop"
+  }
+ ],
+ "activated": true,
+ "seconds": 3.5,
+ "rc": 0
+}
+

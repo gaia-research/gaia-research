@@ -1,0 +1,106 @@
+diff --git a/src/confirm.mjs b/src/confirm.mjs
+index d1f4f3b..c0ca090 100644
+--- a/src/confirm.mjs
++++ b/src/confirm.mjs
+@@ -12,6 +12,7 @@ export function createConfirmer({ reservations, warehouses, clock }) {
+       if (typeof key !== 'string' || key === '') throw new TypeError('idempotency key required');
+       const prior = keys.get(key);
+       const r = reservations.record(id);
++      if (prior !== undefined && prior !== id) throw new KeyConflict(key);
+       if (r.status === 'confirmed') {
+         if (r.key === key) return reservations.view(r);
+         throw new AlreadyConfirmed(id);
+@@ -21,6 +22,7 @@ export function createConfirmer({ reservations, warehouses, clock }) {
+       try {
+         for (const a of r.allocations) { warehouses.adjust(a.wh, a.sku, -a.qty); done.push(a); }
+       } catch {
++        for (const a of done) warehouses.adjust(a.wh, a.sku, a.qty);
+         throw new StockChanged(id);
+       }
+       r.status = 'confirmed';
+diff --git a/src/page.mjs b/src/page.mjs
+index 32a911f..69a340a 100644
+--- a/src/page.mjs
++++ b/src/page.mjs
+@@ -8,7 +8,7 @@ function decode(cursor) {
+ export function listReservations(reservations, { cursor, limit = 20, status } = {}) {
+   if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError('limit must be an integer 1..100');
+   const after = cursor == null ? 0 : decode(cursor);
+-  const all = reservations.records().filter((r) => !status || r.status === status).sort((a, b) => a.seq - b.seq);
+-  const items = all.slice(after, after + limit).map(reservations.view);
+-  return { items, nextCursor: all.length > after + limit ? encode(after + limit) : null };
++  const all = reservations.records().filter((r) => r.seq > after && (!status || r.status === status)).sort((a, b) => a.seq - b.seq);
++  const page = all.slice(0, limit);
++  return { items: page.map(reservations.view), nextCursor: all.length > limit ? encode(page[page.length - 1].seq) : null };
+ }
+diff --git a/src/quote.mjs b/src/quote.mjs
+index ed5d80e..0c89ee1 100644
+--- a/src/quote.mjs
++++ b/src/quote.mjs
+@@ -5,21 +5,19 @@ const halfUp = (num, den) => Math.floor((num * 2 + den) / (den * 2));
+ 
+ export function quote(lines, priceBook, { taxBps = 0 } = {}) {
+   const out = [];
+-  let grossSum = 0;
+   let subtotal = 0;
+   for (const l of lines) {
+-    const sku = l.sku;
++    const sku = normalizeSku(l.sku);
+     const unit = priceBook[sku];
+     if (unit === undefined) throw new RangeError(`no price for ${sku}`);
+     const gross = unit * l.qty;
+     const pct = (TIERS.find(([min]) => l.qty >= min) ?? [0, 0])[1];
+-    const discount = halfUp(unit * pct, 100) * l.qty;
++    const discount = halfUp(gross * pct, 100);
+     const net = gross - discount;
+-    grossSum += gross;
+     out.push({ sku, qty: l.qty, unit, gross, discount, net });
+     subtotal += net;
+   }
+   const tax = halfUp(subtotal * taxBps, 10000);
+-  const shipping = grossSum >= 5000 ? 0 : 499;
++  const shipping = subtotal >= 5000 ? 0 : 499;
+   return { lines: out, subtotal, tax, shipping, total: subtotal + tax + shipping };
+ }
+diff --git a/src/reserve.mjs b/src/reserve.mjs
+index 8232430..584217b 100644
+--- a/src/reserve.mjs
++++ b/src/reserve.mjs
+@@ -7,7 +7,7 @@ export class UnknownReservation extends Error {}
+ export class InvalidState extends Error {}
+ 
+ // A hold counts against stock only while it is active: status held and strictly before expiresAt.
+-export function isActive(r, now) { return r.status === 'held' && now <= r.expiresAt; }
++export function isActive(r, now) { return r.status === 'held' && now < r.expiresAt; }
+ 
+ export function createReservations({ warehouses, clock, ttlMs = DEFAULT_TTL_MS }) {
+   const byId = new Map();
+@@ -45,23 +45,24 @@ export function createReservations({ warehouses, clock, ttlMs = DEFAULT_TTL_MS }
+       const need = mergeLines(lines);
+       const allocations = [];
+       const shortfall = [];
+-      byId.set(id, { id, customer, seq: ++seq, status: 'held', createdAt: clock.now(), expiresAt: clock.now() + ttlMs, allocations });
+       for (const [sku, qty] of need) {
+         let left = qty;
+         for (const wh of warehouses.list()) {
+           if (left === 0) break;
+           const take = Math.min(left, free(wh, sku));
+-          if (take > 0) { allocations.push({ wh, sku, qty: take }); left -= take; if (left > 0) break; }
++          if (take > 0) { allocations.push({ wh, sku, qty: take }); left -= take; }
+         }
+         if (left > 0) shortfall.push({ sku, short: left });
+       }
+       if (shortfall.length) throw new InsufficientStock(shortfall);
+-      return view(byId.get(id));
++      const r = { id, customer, seq: ++seq, status: 'held', createdAt: clock.now(), expiresAt: clock.now() + ttlMs, allocations };
++      byId.set(id, r);
++      return view(r);
+     },
+     release(id) {
+       const r = record(id);
+       if (r.status === 'confirmed') throw new InvalidState(`${id} is confirmed`);
+-      if (r.status === 'held') r.status = 'released';
++      if (r.status === 'held' && isActive(r, clock.now())) r.status = 'released';
+       return view(r);
+     },
+     view,

@@ -1,0 +1,7 @@
+GPT-6.2 Sol approved the final `feature/statements` diff against `origin/main` after 3 rounds. The fixes are local and uncommitted. Nothing was pushed.
+
+- Fixed all 12 actionable findings across allocation, immutable posting, idempotency, historical balances, snapshot pagination, timestamp ordering, timezone-aware statements, retries, and FX rounding. Also fixed a one-cent error when large postings cancel.
+- Deferred one nit. `limit: 0` can repeat the same cursor, and the spec leaves zero-size pages unspecified.
+- All 22 tests pass, and `git diff --check` passes. The 12 new regression tests each fail against the original branch code.
+
+The scoped diff grew from 129 to 314 insertions across seven files. Reviewer usage was unavailable.
