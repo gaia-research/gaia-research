@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-research/arbor-pair-bench/failure-record/v1",
+  "title": "Arbor pair benchmark failure record (research-owned diagnostic labels; NOT an Arbor edge-schema field and NOT a governed verdict)",
+  "type": "object",
+  "required": [
+    "id",
+    "attempt",
+    "recorded_at",
+    "primary",
+    "failed_requirement",
+    "expected",
+    "raw_ref",
+    "owner",
+    "counts_in_comparison",
+    "route"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "class": {
+      "enum": [
+        "HARNESS_FAULT",
+        "SKILL_GAP",
+        "RUNTIME_LIMITATION",
+        "METHODOLOGY_FAULT",
+        "ENVIRONMENT_CONTAMINATION",
+        "SKILL_FAILURE",
+        "COMPATIBILITY_CONFLICT",
+        "AGENT_NONCOMPLIANCE",
+        "QUOTA_OR_AUTH",
+        "SCORER_FAULT"
+      ],
+      "description": "Seven classes proposed by the mission + three added after Opus checkpoint 1 (AGENT_NONCOMPLIANCE, QUOTA_OR_AUTH, SCORER_FAULT). Decision rules: HARNESS_FAULT = benchmark infrastructure malfunctioned independent of the skill's expected operating behavior. SKILL_GAP = the skill text has no instruction/declaration for this route or situation. RUNTIME_LIMITATION = the skill requires a capability the runtime lacks (no T3 tool, no read-only child, no audit stream). COMPATIBILITY_CONFLICT = two components' rules contradict when composed, each fine alone. SKILL_FAILURE = the instruction exists, was followed, and the outcome was bad. AGENT_NONCOMPLIANCE = the instruction exists and the model did not follow it (a model effect, not a skill defect). METHODOLOGY_FAULT = the experiment cannot validly test its claim. ENVIRONMENT_CONTAMINATION = uncontrolled configuration, skill, model or dependency affected the run. QUOTA_OR_AUTH = external quota/auth stop (retry later, excluded). SCORER_FAULT = evaluator/matcher bug (distinct from METHODOLOGY_FAULT). Classify from the trace BEFORE hidden tests run on that attempt."
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "string",
+      "description": "trial or probe id this failure belongs to"
+    },
+    "recorded_at": {
+      "type": "string"
+    },
+    "primary": {
+      "$ref": "#/$defs/class"
+    },
+    "contributing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/class"
+      },
+      "uniqueItems": true
+    },
+    "affected_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failed_requirement": {
+      "type": "string",
+      "description": "the requirement (from a skill's own text, the protocol, or a runtime contract) that was not met; cite file:line or section"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    },
+    "raw_ref": {
+      "type": "string",
+      "description": "repo-relative path to the preserved raw failure (never edited or deleted)"
+    },
+    "reproduced": {
+      "enum": [
+        "yes",
+        "no",
+        "not-attempted"
+      ]
+    },
+    "reproduction_note": {
+      "type": "string"
+    },
+    "isolating_probe": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "enum": [
+        "upstream-skill",
+        "upstream-office",
+        "herdr",
+        "cli-adapter",
+        "gaia-benchmark",
+        "unknown"
+      ]
+    },
+    "owner_rationale": {
+      "type": "string"
+    },
+    "counts_in_comparison": {
+      "type": "boolean",
+      "description": "false only for HARNESS_FAULT / ENVIRONMENT_CONTAMINATION before a clean retry; SKILL_GAP, RUNTIME_LIMITATION, SKILL_FAILURE and COMPATIBILITY_CONFLICT are results and count"
+    },
+    "retry_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "id of the replacement attempt; the original is preserved"
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "amendment_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dated protocol amendment, if the failure changed the protocol before affected treatment data was collected"
+    },
+    "route": {
+      "type": "string",
+      "description": "(skill, runtime, route) tuple the failure is scoped to, e.g. 'sol-loop | codex-native | spawn_agent child'. A claim is never scoped to the skill alone."
+    },
+    "classified_before_scoring": {
+      "type": "boolean"
+    },
+    "retry_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "retries are capped at 2 per arm; an arm with >2 excluded faults is flagged fragile"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "primary": {
+            "enum": [
+              "SKILL_GAP",
+              "RUNTIME_LIMITATION",
+              "SKILL_FAILURE",
+              "COMPATIBILITY_CONFLICT",
+              "AGENT_NONCOMPLIANCE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "counts_in_comparison": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary": {
+            "enum": [
+              "HARNESS_FAULT",
+              "ENVIRONMENT_CONTAMINATION",
+              "QUOTA_OR_AUTH",
+              "SCORER_FAULT"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "counts_in_comparison": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

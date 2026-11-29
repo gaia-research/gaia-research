@@ -1,0 +1,43 @@
+{
+ "note": "Oracle-hint batches (validation, not calibration). A hint names only file + function, never the mechanism. Written and hashed before any anchor run.",
+ "batches": {
+  "B1": {
+   "hint": "src/quote.mjs, function quote",
+   "defects": [
+    "M03",
+    "M04",
+    "M12",
+    "M13"
+   ]
+  },
+  "B2": {
+   "hint": "src/reserve.mjs, functions reserve and mergeLines",
+   "defects": [
+    "M05",
+    "M06",
+    "M08",
+    "M16",
+    "M17"
+   ]
+  },
+  "B3": {
+   "hint": "src/reserve.mjs, functions isActive, held and release; src/warehouse.mjs, function list/ordered",
+   "defects": [
+    "M01",
+    "M14",
+    "M15",
+    "M02"
+   ]
+  },
+  "B4": {
+   "hint": "src/confirm.mjs function confirm; src/expiry.mjs function sweep; src/page.mjs function listReservations",
+   "defects": [
+    "M07",
+    "M18",
+    "M09",
+    "M10",
+    "M11"
+   ]
+  }
+ }
+}
