@@ -82,3 +82,19 @@ Research PR in `gaia-research` (harness, fixtures, protocol, run records, report
 ## 10. Human governance
 
 The human approves: spend, scripted approvals' scope, what is published, and every Arbor interpretation. Herdr (or any session manager) runs and observes sessions; it holds no authority to approve, merge or deploy.
+
+---
+
+## Addendum (round 2, 2026-11-29): gates that would have saved round 1
+
+Everything above stands. Round 2 added hard gates, all implemented in `scripts/arbor-pair-bench/` (`PROTOCOL-v2.md`, `AMENDMENT-1-v2.md`). Follow them in this order.
+
+0. **Calibrate before treating.** Two no-skill anchors (the lead model *and* the reviewer-vendor model as authors) must leave headroom on the fixture before any skill arm runs. Pre-register the band, a hard core of tests never fixed, the number of candidates, and a terminal stop. If an anchor saturates on its first run, stop that candidate (`bin/gate-check`); never run the matrix "to finish it". Round 2 ran four fixtures across two constructs and every anchor saturated.
+1. **Hash before you run.** Protocol, fixture bundle, hidden tests, task text, SPEC and traceability go into a dated hash file committed *before* the first anchor run. A construct change is a dated amendment committed before authoring.
+2. **Separate constructs.** *Repair* (fix seeded deviations from a SPEC) is spec-diffing; *build* (implement from a SPEC, hidden behavioural tests) is Office's and Sol Loop's native mode. Never pool or compare them.
+3. **Audit the instrument.** A non-arm model checks that each hidden test is determined by the SPEC; tighten the SPEC or remove the test, then re-audit. Cap any one mechanism class at 25%; rerun determinism 20 times on the reference.
+4. **Preflight is a receipt, not a feeling.** `pair-preflight` (pins, auth by status command, no API-key variables, scoped-home integrity, child-process env read from the child, one live call per route with model and effort read from the *rollout*), `activation-probe` (activation from a runtime event with a negative control), `rollout-facts` (the runtime's own record of model, effort, sandbox, subagent tree).
+5. **Read the runtime record, not the agent's report or the JSON stream.** Native Codex hides spawn events from `--json`, encrypts inter-agent text, defaults a spawned child to effort low and inherits the parent's sandbox. A reviewer that can write is checked by the snapshotter, not trusted.
+6. **Classify failures, do not void them.** Ten classes, a (skill, runtime, route) tuple, owner, linked retry; harness faults are excluded, skill gaps and runtime limitations are results scoped to their route.
+7. **Negative controls find contamination.** An agent told a skill's name will search the disk for it; a bundled skill can misfire on a phrase. Keep skill names out of anchor prompts and scan for skill-path reads.
+8. **Fix tool bugs openly.** A tooling slip found mid-run gets a dated note and a recount, never a silent edit.

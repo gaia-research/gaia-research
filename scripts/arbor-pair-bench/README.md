@@ -24,3 +24,6 @@ two pinned skill repos under `upstream/` (`t3dotgg/tstack@11e37a7`, `Hikari9/aut
 Subscription auth only; no API keys are read or written by any script.
 
 Auto Office is licensed Proprietary: nothing from its repository is copied here.
+
+## Round 2 additions (2026-11-29)
+Protocol v2.1 (`protocol/PROTOCOL-v2.md`, pre-registration hashes in `PREREG.json` and `PREREG-R2.json`), Amendment 1, three verbatim Opus reviews with lead responses, dated `CORRECTIONS.md`. Tools in `bin/`: `pair-preflight`, `activation-probe`, `rollout-facts`, `snapshotter`, `gate-check` (hard stop), `pair-trial` (anchor runner). Fixtures `fixtures/R` (repair, candidate R1 with a hashed 18-mutation pool) and `fixtures/R2` (build, 15 hidden tests, ambiguity audit, traceability). Data: `data/failures.jsonl` (ten-class attribution, schema in `schemas/`), `data/runs-v2.jsonl` (four calibration anchor runs, none comparison-eligible). Evidence: `evidence/calibration/{R1,R2}`, `evidence/probes/`, `evidence/preflight/`. Result: both candidates failed admission; the comparative matrix was not run.

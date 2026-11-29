@@ -19,7 +19,7 @@ cand = sys.argv[1]
 if cand not in ("R1", "R2"):
     sys.exit(f"HARD STOP (Amendment 1, K5): candidate {cand!r} refused; only R1 (FAIL) and R2 (terminal) exist")
 hashes = json.loads((root / "fixtureR/candidates" / f"{cand}.hashes.json").read_text())
-active = hashes["active"]
+active = hashes.get("active", [])
 runs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(root / "results-v2" / f"{cand}-*.json")))]
 calib = [r for r in runs if r["tag"] == "calib"]
 anchors = {"PS": [r for r in calib if r["arm"] == "PS"], "PSOL": [r for r in calib if r["arm"] == "PSOL"]}

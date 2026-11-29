@@ -43,7 +43,8 @@ def redact(s):
 def check_versions(m):
     out = {}
     for name, cmd in (m.get("version_cmds") or {}).items():
-        rc, txt = sh(cmd if isinstance(cmd, list) else cmd.split())
+        cmd = [os.path.expanduser(c) for c in (cmd if isinstance(cmd, list) else cmd.split())]
+        rc, txt = sh(cmd)
         out[name] = {"rc": rc, "text": redact(txt.strip().splitlines()[0] if txt.strip() else "")}
     rec("C01-versions", "PASS" if all(v["rc"] == 0 for v in out.values()) else "FAIL", "runtime versions", out)
 

@@ -1,3 +1,5 @@
+> **Status (2026-11-29): superseded in part by [round 2](sol-loop-x-auto-office-v2.md).** This round-1 report is preserved unchanged below. Round 2 audits its statements (section 9 of the round-2 report): the functional observations stand; the "leaning" statements and section 6's architecture recommendation rest on comparisons that cannot rank arms (the no-skill baselines saturated) and are retired; Office arms B, C and D are excluded from comparison (environment contamination; mixed reviewer routing).
+
 # Sol Loop × Auto Office — a controlled skill-pair benchmark (smoke evidence)
 
 <!-- Status: WORKSTATION SMOKE EVIDENCE, small N, one fixture family. Not a headline claim (ratification B3, B4, B5). -->
