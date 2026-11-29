@@ -4,7 +4,7 @@
 <!-- Regenerate: npx tsx scripts/lexicon/check-lexicon.ts --emit -->
 <!-- lexicon-allow -->
 
-> Schema `2` · HQ `gaia-research` · 84 terms across 6 namespace(s) · updated **2026-10-09**.
+> Schema `2` · HQ `gaia-research` · 83 terms across 6 namespace(s) · updated **2026-10-09**.
 >
 > **One term, one owner.** A term is defined in **exactly one** file, ever. A
 > namespace file **adds** terms in its own namespace and may never redefine a
@@ -16,7 +16,7 @@
 | `core` | `gaia-research` | `founder/lexicon.json` | 2 |
 | `gaia.research` | `gaia-research` | `founder/lexicon.gaia.research.json` | 13 |
 | `gaia.brand` | `gaia-research` | `founder/lexicon.gaia.brand.json` | 3 |
-| `gaia.heaven` | `gaia-research` | `founder/lexicon.gaia.heaven.json` | 40 |
+| `gaia.heaven` | `gaia-research` | `founder/lexicon.gaia.heaven.json` | 39 |
 | `gaia.zero` | `gaia-research` | `founder/lexicon.gaia.zero.json` | 22 |
 | `gaia.mcp` | `gaia-research` | `founder/lexicon.gaia.mcp.json` | 4 |
 
@@ -112,7 +112,7 @@ to make a decision.
 | `mode` | ✅ canonical | N13, N12, N11, N1, N2 | The band a rung falls in, READ from the rung rather than chosen on a second dial (N13-2): Skill Zero at `zero`, Heaven (converge) at `low · med`, Hell (explore) at `high · xhigh · max`, Ultra at `ultra`. N13 (2026-08-19) collapsed N5's two dials into one. Selecting a surface selects into its band; selecting a rung fine-tunes within it. A session sits at exactly one rung, so it is in exactly one mode. |
 | `Heaven-0` | ⛔ banned | N3 | Retired as a level name. Historical shorthand in archived docs only. **Use `level`.** |
 | `Heaven-1` | ⛔ banned | N3 | Retired as a level name. Historical shorthand in archived docs only. **Use `level`.** |
-| `ultra` | ✅ canonical | N13, N12, N11, N4 | The top of the one line. It picks the skill entropy per capability gap — direction and depth both. Invoked by `/skill-ultra`. Never a fader (N1). N13(3) (2026-08-19) places `ultra` on the line as its last position; N12(4)'s off-the-line placement is withdrawn. It has no sub-ladder because it is the top of this one. THE CONTROLLER'S HEURISTICS ARE NOT BUILT — today the agent at `ultra` picks direction and depth unaided, and no surface may present a shipped controller. |
+| `ultra` | ✅ canonical | N14, N13, N12, N11, N4 | The top of the one line. It picks the skill entropy per capability gap — direction and depth both. Invoked by `/skill-ultra`. Never a fader (N1). N13(3) (2026-08-19) places `ultra` on the line as its last position; N12(4)'s off-the-line placement is withdrawn. It has no sub-ladder because it is the top of this one. N14 (2026-11-30): at the start, the agent searches for skills for each part of the work and writes one plan in plain words that names the skills it will summon and when; the person approves it once. That approval pre-authorizes exploring: the kinds of skills the plan names, at the explore rungs (`high · xhigh · max`) it states, for that part of the work, in that campaign only. The agent then works through the plan, converging (asking the person in the harness's own question dialog) or exploring (summoning on its own), and always shows which direction it is in. It asks again only when a change would widen what was approved. The plan and progress live in the session directory, so they survive compaction and resume; the campaign ends with the session. Ultra has no scoring heuristics: the agent picks direction and depth, and no score or margin steers the campaign. |
 
 ### mechanism
 
@@ -125,7 +125,6 @@ to make a decision.
 | `summon` | ✅ canonical | N11, D4 | A per-session operation that brings a skill into context once, without installing it. Hell is the explore/expand summon direction; Heaven is the converge/curated summon direction. |
 | `auto-summon` | ✅ canonical | N13, N12 | A summon the agent issues itself at a capability gap, rather than one the user types. The rung sets the direction and how far along its band the session sits — not a number: nothing is permitted-per-gap and no summon is capped. At `zero` none are automatic and `/summon` still works by hand. N13(4) (2026-08-19) withdrew the count model N12(3)/N12(5) carried. How far to reach on a given gap is the agent's call, worked out in use while the benchmark is built. |
 | `router` | ✅ canonical | D5 | Deterministic nearest-neighbour over a build-time frozen embedding index. No model call ever decides a loadout. |
-| `decisions` | ✅ canonical | N14, N13 | The Skill Ultra campaign-control step and state where the person approves, amends, or declines a proposed charter on the operator channel (verb `decide`). Used in place of `ratify`, which does not appear in shipped campaign code or copy; naming is kept open (FD-6). |
 | `firebreak` | ⛔ banned | N1, P5, N13 | Retired 2026-07-24. It named a token ceiling on the summon flood — the thing the ladder now sets and the meter now shows. **Use `ladder`.** Two senses ran side by side: the live 'token-ceiling firebreak' and the archived RFC-68 sense (an architectural boundary against tool-exposure degradation). Neither survives: a cap with a control and a readout does not need a third name. N13 (2026-08-19): the sentence explaining this ban no longer holds either — the ladder does NOT set a ceiling, because no rung carries a count and no summon is capped. The ban stands on stronger ground: there is no ceiling to name. |
 
 ### names
@@ -150,8 +149,8 @@ to make a decision.
 |---|---|---|---|
 | `heaven` | ✅ canonical | N14, N13, N11 | The converge/curated summon direction — the LOWER-entropy direction of the one line, occupying the band `low · med` (N13-2). Interchangeable with `converge` and `low skill entropy` (FD-6). Heaven is not subtraction and not the launcher; Skill Zero owns clean-slate launch. Representative rung `low`, PROVISIONAL until the benchmark lands. |
 | `hell` | ✅ canonical | N14, N13, N11 | The explore/expand summon direction — the HIGHER-entropy direction of the one line, occupying the band `high · xhigh · max` (N13-2). Interchangeable with `explore` and `high skill entropy` (FD-6). `skill-hell` remains the standalone explore-direction summon tool. Representative rung `high`, PROVISIONAL until the benchmark lands. N13(5) (2026-08-19): nothing on the line refuses. Hell is not gated, locked or sealed — P2's gate was SATISFIED by owner ratification, the condition P2 itself named. What is outstanding on this band is implementation, not permission. |
-| `converge` | ✅ canonical | N14, N13, N11 | The lower-entropy summon direction along the one line (`low · med`), interchangeable with `Heaven` and `low skill entropy` (FD-6). In a Skill Ultra campaign, convergence is the Heaven moment where human-led skills and operator answers are consulted. |
-| `explore` | ✅ canonical | N14, N13, N11 | The higher-entropy summon direction along the one line (`high · xhigh · max`), interchangeable with `Hell` and `high skill entropy` (FD-6). In a Skill Ultra campaign, exploration is the Hell moment within the decided charter envelope. |
+| `converge` | ✅ canonical | N14, N13, N11 | The lower-entropy summon direction along the one line (`low · med`), interchangeable with `Heaven` and `low skill entropy` (FD-6). In a Skill Ultra campaign, a converge phase is where the agent asks the person a few questions at a time, in the harness's own question dialog, and where human-led skills are used. |
+| `explore` | ✅ canonical | N14, N13, N11 | The higher-entropy summon direction along the one line (`high · xhigh · max`), interchangeable with `Hell` and `high skill entropy` (FD-6). In a Skill Ultra campaign, an explore phase is where the agent summons on its own, within what the approved plan pre-authorized. |
 | `polarity` | ✅ canonical | N13, N11 | The Heaven↔Hell direction of a summon along skill entropy: converge/curate toward Heaven (lower), explore/expand toward Hell (higher). `ultra` picks the direction per gap. |
 
 ## `gaia.zero`
@@ -191,7 +190,7 @@ to make a decision.
 | `/summon` | ✅ canonical | N12 | The single summon: one skill into context, one session, nothing installed. Present in every implementation, at every rung, on every door; Skill Zero ships it by default as the product floor. |
 | `/skill-heaven` | ✅ canonical | N13, N12, N11 | The in-session command for the converge summon direction — the `low · med` band of the one line, the lower-entropy direction of the same summon. It carries no count and caps no summon. |
 | `/skill-hell` | ✅ canonical | N13, N12, N11, N9 | The in-session command for the explore summon direction — the `high · xhigh · max` band of the one line, the higher-entropy direction of the same summon over the same MCP. It carries no count and caps no summon. Also the standalone summon CLI in gaia-mcp. |
-| `/skill-ultra` | ✅ canonical | N13, N12, N11 | The in-session command for Skill Ultra, the top of the one line. It picks the skill entropy per capability gap — direction and depth both. N13(3) (2026-08-19). The controller's heuristics are NOT BUILT: today the agent picks direction and depth unaided. |
+| `/skill-ultra` | ✅ canonical | N14, N13, N12, N11 | The in-session command for Skill Ultra, the top of the one line. It picks the skill entropy per capability gap — direction and depth both. N13(3) (2026-08-19). N14 (2026-11-30): plans once from the skills it finds, the person approves once, then the agent runs the plan (see `ultra`). In Claude Code the plugin command appears as `/skill-heaven:skill-ultra`; other harnesses name it their own way. |
 
 ## `gaia.mcp`
 
