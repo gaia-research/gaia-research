@@ -189,3 +189,13 @@ order; the first to pass the gate is the confirmation fixture:
 
 Gates for r7 and r6 may be run concurrently to save wall time; the order above
 still decides which is used. Design and decision rule otherwise unchanged.
+
+## Gate record for Amendment 4 candidates (written before any r6 treatment run)
+
+- r7: pC repaired 0/3, 0/3, 0/3 → **rejected at the floor**; no treatment run.
+- r6: pC repaired 1/4, 1/4, 1/4 (mean 0.25, no trial at ceiling) → **passes**.
+  r6 is the confirmation fixture. Noted weakness: zero placebo variance (the
+  same defect, generators/snowflake, in all three trials).
+
+Confirmation proceeds on r6 exactly as in Amendment 2: aoR × 5, then paired
+aoR→sl × 5.
