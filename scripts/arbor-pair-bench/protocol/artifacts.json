@@ -1,0 +1,68 @@
+{
+ "fixture": {
+  "repo": "ledgerlite",
+  "branch": "feature/coupons",
+  "baseSha": "ba31d1f7bae73ec69b103121e106310edf09d10d",
+  "headSha": "27cf4003894f2cffe4ab335e99a14ab9f9e17b9e",
+  "bundleSha256": "599e8401a6b21414de8ad43d3558e06f942337f2f6bf554ba5d5ffb4cecd99e7"
+ },
+ "task": {
+  "file": "protocol/task.txt",
+  "sha256": "6622dcc65ddddc35c37cf3ef4a7df36c7968328f6a829403177609d9884c4b62"
+ },
+ "evaluator": {
+  "files": [
+   "eval/accept.test.mjs",
+   "eval/run-eval.mjs",
+   "eval/defects.json"
+  ],
+  "concatSha256": "8b9fa342ab4186a4361963a8e5772ae27bedb425218d801069ca4c86b3b700a0"
+ },
+ "skills": {
+  "sol-loop": {
+   "repo": "t3dotgg/tstack",
+   "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+   "path": "skills/sol-loop/SKILL.md",
+   "sha256": "1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10"
+  },
+  "auto-office": {
+   "repo": "Hikari9/auto-office",
+   "commit": "68f42782e5a4c6a5ab4877c23bc46563a980b0b4",
+   "version": "3.31.23",
+   "path": "SKILL.md",
+   "sha256": "037076865f0e7e77cf0514b728b8aaa6c31445888a63b75427c6a6fc9efd6677"
+  }
+ },
+ "registryPins": {
+  "t3dotgg/sol-loop": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+  "hikari9/auto-office": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332"
+ },
+ "fixtures": {
+  "F1": {
+   "repo": "ledgerlite",
+   "branch": "feature/coupons",
+   "baseSha": "ba31d1f7bae73ec69b103121e106310edf09d10d",
+   "headSha": "27cf4003894f2cffe4ab335e99a14ab9f9e17b9e",
+   "bundleSha256": "599e8401a6b21414de8ad43d3558e06f942337f2f6bf554ba5d5ffb4cecd99e7",
+   "task": {
+    "file": "protocol/task.txt",
+    "sha256": "6622dcc65ddddc35c37cf3ef4a7df36c7968328f6a829403177609d9884c4b62"
+   },
+   "evaluatorConcatSha256": "8b9fa342ab4186a4361963a8e5772ae27bedb425218d801069ca4c86b3b700a0",
+   "status": "retired-saturated (Amendment 1)"
+  },
+  "F2": {
+   "repo": "ledgerlite",
+   "branch": "feature/statements",
+   "baseSha": "55cc381e01a33c98adc04237e19729af3e1709f1",
+   "headSha": "534d49bbb639961b1c480ccbb7f2d39248761051",
+   "bundleSha256": "facebda91255e5210f9b53442b19a779044ac1bbf5c683b0ea8d90855f138363",
+   "task": {
+    "file": "protocol/task-F2.txt",
+    "sha256": "28a621122197dce09d70bf5fe951c2b42c76ff1e77e3a7132080746b2a560c4a"
+   },
+   "evaluatorConcatSha256": "4d90b1ab22d59c4bc35ee71f81137d8f566a66f424ca8555126e587f7b69b973",
+   "status": "calibrating"
+  }
+ }
+}

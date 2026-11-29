@@ -1,0 +1,21 @@
+T1 effective route claude@2/claude-haiku-5-5@xhigh (plan)
+T1 plan p1 route (router chose; decision sha256:3cc0a2787783)
+ROUTING
+PRIMARY     claude/claude-haiku-5-5@xhigh  executor canary haiku-xhigh-s-1360
+            + your preferred route   - little local evidence
+FALLBACK 1  agy/gemini-4-neon@high         more likely to succeed than the primary; close call
+            + healthy quota (100% left)   - little local evidence
+FALLBACK 2  agy/gemini-4-neon@medium       more likely to succeed than the primary; close call
+            + fastest expected completion   - little local evidence
+
+evidence (adaptive-2-task, route-learner-2-task, balanced, as of 2026-11-29T06:17)
+ # route                                   p(ok) local n bench  $/task    min     quota pref   util  band
+task descriptor: {"decomposition_recommended": false, "profile": "balanced", "profile_version": "task-dispatch-profile-1", "task_size": "S", "task_size_rationale": "Two small pure functions in separate files with exact examples in the spec; no coupling to other modules.", "task_size_source": "planner", "task_size_version": "subtask-sizing-1"}
+  claude@2/claude-haiku-5-5@xhigh pricing tier: unknown-conservative
+ 1 claude/claude-haiku-5-5@xhigh            0.45     0.0  1.00    1.35      ?  37% left   #1  0.652  
+ 2 agy/gemini-4-neon@high                   0.92     0.0  1.00    2.69     23 100% left       0.812  yes
+ 3 agy/gemini-4-neon@medium                 0.92     0.0  1.00    1.80     16 100% left       0.850  yes
+close call: drew 0.842619 -> agy@1/gemini-4-neon@high | exploration: not drawn | seed sha256:641a26185d31
+bench = benchmark prior authority (1 = no local evidence yet); $/task = expected cost to success
+dispatch 2026-11-29T06:18 -> claude@2/claude-haiku-5-5@xhigh (plan)
+  discovery intent none | blocked: rolling-cap | candidate - | fallback none

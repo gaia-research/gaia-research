@@ -1,0 +1,29 @@
+#!/bin/bash
+# R1 route shim (declared adapter). Mirrors T3's delegate_task contract for Sol Loop: start (async) -> task id,
+# wait, cancel. Carries NO review logic. Sol = Codex gpt-6.2-sol via the user's ChatGPT subscription, in a Herdr pane.
+set -u
+STATE=${SOL_STATE_DIR:-$HOME/arbor-bench/state/sol-tasks}; MODEL=${SOL_MODEL:-gpt-6.2-sol}; EFFORT=${SOL_EFFORT:-high}
+cmd=${1:-}; shift || true
+case "$cmd" in
+  start)  # sol-delegate start <repo-abs-path> <round> <brief-file>
+    repo=$1; round=$2; brief=$3; id="sol-$(basename "$repo")-r${round}-$(date +%H%M%S)"; d=$STATE/$id; mkdir -p "$d"; cp "$brief" "$d/brief.txt"
+    pane=$(herdr pane split --current --direction down --cwd "$repo" --no-focus | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["result"]["pane"]["pane_id"])') || { echo "ERROR: could not create Herdr pane"; exit 2; }
+    echo "$pane" > "$d/pane"; date -u +%FT%TZ > "$d/started"
+    cat > "$d/run.sh" <<RUN
+#!/bin/bash
+export CODEX_HOME=\$HOME/arbor-bench/state/codex-home
+cd "$repo"
+codex exec --json -s read-only -C "$repo" -m $MODEL -c model_reasoning_effort=$EFFORT -o "$d/reply.txt" - < "$d/brief.txt" > "$d/events.jsonl" 2> "$d/stderr.txt"
+echo \$? > "$d/exit"; date -u +%FT%TZ > "$d/finished"
+RUN
+    herdr pane run "$pane" "bash $d/run.sh" >/dev/null
+    echo "taskId=$id"; echo "model=$MODEL effort=$EFFORT pane=$pane";;
+  wait)   # sol-delegate wait <taskId> [timeoutSec]
+    id=$1; t=${2:-1500}; d=$STATE/$id; s=0
+    while [ ! -f "$d/exit" ] && [ ! -f "$d/cancelled" ] && [ $s -lt $t ]; do sleep 5; s=$((s+5)); done
+    if [ -f "$d/cancelled" ]; then echo "STATUS: cancelled"; exit 3; fi
+    if [ ! -f "$d/exit" ]; then echo "STATUS: timeout after ${t}s (not approval)"; exit 124; fi
+    echo "STATUS: done exit=$(cat $d/exit)"; echo "USAGE: $(grep -h -o '"usage":{[^}]*}' "$d/events.jsonl" | tail -1)"; echo "--- REPLY ---"; cat "$d/reply.txt" 2>/dev/null;;
+  cancel) id=$1; d=$STATE/$id; herdr pane close "$(cat $d/pane)" >/dev/null 2>&1; touch "$d/cancelled"; echo "cancelled $id";;
+  *) echo "usage: sol-delegate start <repo> <round> <brief-file> | wait <taskId> [sec] | cancel <taskId>"; exit 1;;
+esac

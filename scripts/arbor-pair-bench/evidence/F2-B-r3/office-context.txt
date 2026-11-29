@@ -1,0 +1,14 @@
+run e96da693 (executing) gear M office 3.31
+goal: Bring feature/statements to merge-ready: find and fix real defects against docs/SPEC-ledger.md with minimal changes, keep npm test passing, no features outside spec, local only
+requirements r2 7a9c092d3c9b | plan p1 initial fdd1c9d8e119 | draft matches
+  done: Every numbered clause of docs/SPEC-ledger.md (1-8) holds for src/ on feature/statements, including edge cases the current code gets wrong
+  done: Fixes are the smallest changes that satisfy the spec; no new features, files outside src/ and test/, or API changes beyond the spec
+  done: `npm test` passes, with new regression tests that fail on the pre-fix code
+  done: Work stays local: no push, no PR, nothing outside the repo
+tasks: 3/3 accepted or cancelled
+authorized plan requirements r2
+artifacts: 10 referenced, 0 not verified ok (office inspect evidence)
+cursor: event #48 | run updated 2026-11-29T06:32:32.856448+00:00 | snapshot 2026-11-29T06:35:52.481883+00:00
+stale: none
+turn: with no wake armed, run `office wait` in the background and end the turn on an event-dependent step, then act on its exit code (foreground only in a harness with no background command that wakes the turn); with wake armed, root wake wins: end the turn with no wait (root wake is on by default in a bound Claude Herdr pane; --wake-off disables it)
+next: land it: push office/e96da693/integration and open a PR (merge to main stays with the user), update the docs this repo already keeps (CHANGELOG, README) for this change and make the PR body describe it accurately, then office close --handoff <pr-url>

@@ -1,0 +1,22 @@
+VERDICT: CHANGES
+
+S1 still open: `allocate(3_002_399_751_580_331, [2, 3])` gives the extra cent to weight `2`. Floating-point rounding obscures weight `3`’s larger exact remainder. [money.mjs](~/arbor-bench/arena/F2-A-r2/src/money.mjs:11)  
+S2 still open: An object-valued `memo` is stored by reference. Mutating it after `post()` changes what the ledger subsequently returns. [ledger.mjs](~/arbor-bench/arena/F2-A-r2/src/ledger.mjs:32)  
+S3 still open: Reusing a key with changed, unbalanced postings throws `UNBALANCED` before the payload comparison can report `IDEMPOTENCY_CONFLICT`. [ledger.mjs](~/arbor-bench/arena/F2-A-r2/src/ledger.mjs:24)  
+S4 resolved  
+S5 resolved  
+S6 resolved  
+S7 resolved  
+S8 resolved  
+S9 resolved  
+S10 resolved  
+S11 still open: At the same timestamp, `t10` sorts before `t2` by string ID. The comparator sorts by insertion sequence. [query.mjs](~/arbor-bench/arena/F2-A-r2/src/query.mjs:2)  
+S12 still open: `.0001Z` and `.0009Z` collapse to the same millisecond even though both are valid ISO-8601 timestamps. A balance as of `.0001Z` includes the later posting. [ledger.mjs](~/arbor-bench/arena/F2-A-r2/src/ledger.mjs:42)  
+S13 still open: Empty postings sum to zero and contain no invalid accounts, but the guard rejects them as `UNBALANCED`. [ledger.mjs](~/arbor-bench/arena/F2-A-r2/src/ledger.mjs:14)
+
+**New findings**
+
+- S14: First-page listing throws `RangeError` with 150,000 transactions because it spreads all IDs into `Math.max`, even with `limit: 1`. [query.mjs](~/arbor-bench/arena/F2-A-r2/src/query.mjs:9)
+- S15: The timezone formatter drops leading zeroes from years. A UTC posting in `0999-01` is omitted from the statement for `0999-01` because its computed month is `999-01`. [statements.mjs](~/arbor-bench/arena/F2-A-r2/src/statements.mjs:5)
+
+All 19 tests passed, including the untracked spec tests.

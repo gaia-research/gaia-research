@@ -1,0 +1,17 @@
+#!/bin/bash
+# start-trial <fixture> <arm> <rep> : new trial dir + visible Herdr tab + Claude via `cswap database`; handles folder-trust inside arena only.
+set -eu; B=$HOME/arbor-bench; fx=$1; arm=$2; rep=$3; t="$fx-$arm-r$rep"
+dir=$($B/bin/new-trial $fx $arm $rep)
+R=$(herdr tab create --workspace ${BENCH_WS:-w3M} --label "$t" --cwd "$dir" --no-focus)
+pane=$(echo "$R" | python3 -I -c "import sys,json; print(json.load(sys.stdin)['result']['root_pane']['pane_id'])")
+echo "$pane" > $B/meta/$t/pane; sleep 2
+herdr pane run "$pane" "clear; $B/bin/launch-claude $arm" >/dev/null
+for i in $(seq 1 30); do
+  sleep 2; scr=$(herdr pane read "$pane" --source visible --lines 40 2>/dev/null || true)
+  if echo "$scr" | grep -q "Yes, I trust this folder"; then
+    case "$dir" in $B/arena/*) herdr pane send-keys "$pane" down enter >/dev/null; echo "accepted folder trust (arena dir only)";; *) echo "REFUSING trust outside arena"; exit 2;; esac
+  fi
+  st=$(herdr agent get "$pane" 2>/dev/null | python3 -I -c "import sys,json; print(json.load(sys.stdin)['result']['agent']['agent_status'])" 2>/dev/null || echo none)
+  [ "$st" = idle ] && { echo "ready trial=$t pane=$pane dir=$dir"; exit 0; }
+done
+echo "NOT READY: $(herdr pane read "$pane" --source visible --lines 12 | tail -6)"; exit 1

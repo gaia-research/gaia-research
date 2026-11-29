@@ -1,0 +1,40 @@
+#!/usr/bin/env python3 -I
+"""tally-tokens <trial> <start-iso> <end-iso> -> measured tokens per source (Claude transcripts + scoped-Codex rollouts) in the window.
+Claude: every project dir whose name contains the trial id or the trial's Office state path. Codex: rollout files modified in window under scoped CODEX_HOME/sessions. Unmeasured sources are omitted, never 0."""
+import json, glob, os, sys
+from datetime import datetime
+t, a, b = sys.argv[1], sys.argv[2], sys.argv[3]
+p = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
+A, Bt = p(a) - 60, p(b) + 300
+out = {'claude': {}, 'codex': {}}
+base = os.path.expanduser('~/.cswap/database/projects')
+for d in glob.glob(f'{base}/*'):
+    n = os.path.basename(d)
+    if t in n or f'state-office-{t}' in n:
+        tok = dict(input=0, output=0, cacheRead=0, cacheCreate=0, msgs=0); seen = set()
+        for f in glob.glob(f'{d}/*.jsonl'):
+            for line in open(f):
+                try: o = json.loads(line)
+                except Exception: continue
+                m = o.get('message') or {}; u = m.get('usage') or {}
+                if m.get('role') == 'assistant' and u:
+                    k = m.get('id') or o.get('uuid')
+                    if k in seen: continue
+                    seen.add(k); tok['msgs'] += 1; tok['input'] += u.get('input_tokens', 0); tok['output'] += u.get('output_tokens', 0)
+                    tok['cacheRead'] += u.get('cache_read_input_tokens', 0); tok['cacheCreate'] += u.get('cache_creation_input_tokens', 0)
+        out['claude'][n.replace('-Users-marcotiongson-arbor-bench-', '')[-60:]] = tok
+homes = [os.path.expanduser('~/arbor-bench/state/codex-home'), os.path.expanduser('~/.codex')]
+for h in homes:
+  for f in glob.glob(f'{h}/sessions/**/rollout-*.jsonl', recursive=True):
+    if not (A <= os.path.getmtime(f) <= Bt): continue
+    last = None; model = None; cwd = ''
+    for line in open(f):
+        try: o = json.loads(line)
+        except Exception: continue
+        pl = o.get('payload') or {}
+        if o.get('type') == 'session_meta': cwd = pl.get('cwd', '')
+        if pl.get('type') == 'token_count' and pl.get('info'): last = pl['info'].get('total_token_usage')
+        if o.get('type') == 'turn_context': model = (pl.get('model') or model)
+    if last and (t in cwd or f'state/office/{t}' in cwd):
+        out['codex'][('scoped:' if h.endswith('codex-home') else 'real:') + os.path.basename(f)[8:32]] = {'model': model, **{k: last.get(k) for k in ('input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens')}}
+print(json.dumps(out, indent=1))

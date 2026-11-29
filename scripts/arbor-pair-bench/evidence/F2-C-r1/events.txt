@@ -1,0 +1,40 @@
+#100 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 6: high src/statements.mjs
+#101 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 7: high src/query.mjs:5 of
+#102 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 8: medium src/statements.m
+#103 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 11: medium src/statements.
+#104 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 12: low src/query.mjs:7 cu
+#105 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 13: low src/query.mjs:8 li
+#106 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 15: low src/statements.mjs
+#107 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 19: medium src/statements.
+#108 07:19:23 orchestrator worker.signal T2 D484091a7 preflight fix: self-review round cap spent with repairs outstanding: ledger line 28: low test/ledger-retry.
+#109 07:19:40 runtime amendment.contract_changed A2 changed the contract of T2, T3 (plan p3)
+#110 07:19:40 orchestrator plan.ready PLAN READY p3 (no plan review funded by this gear)
+#111 07:19:40 runtime plan.amended plan p3 (A2, contract)
+#112 07:20:06 runtime prompt T2 D484091a7: orchestrator prompt landed
+#113 07:20:06 runtime amendment.applied T2 applied A2
+#114 07:20:10 runtime wait.action_reported orchestrator action reported by office wait
+#115 07:20:25 runtime prompt T2 D484091a7: orchestrator prompt landed
+#116 07:21:01 orchestrator executor.context_cap T2 executor D484091a7 at 201,256/200,000 context tokens; choose: office executor-context T2 rotate | continue | threshol
+#117 07:21:28 runtime submit T2 submitted R7-65a69f93
+#118 07:21:29 runtime gate.approved T2 checks APPROVED on R7-65a69f93
+#119 07:21:29 orchestrator task.accepted T2 accepted on R7-65a69f93 (checks APPROVED; lane convergence pending)
+#120 07:21:29 runtime convergence.integrated_review no integrated review: 2 lanes are independent: no shared interface, outcome, acceptance dependency, shared registry or h
+#121 07:21:31 runtime dispatch.ended T2 executor ended: success
+#122 07:21:37 runtime wait.action_reported orchestrator action reported by office wait
+#123 07:21:37 runtime wait.stall_reported worker stall reported by office wait
+#124 07:21:43 orchestrator task.restacked T3 restacked onto T2 R7-65a69f93
+#125 07:21:43 orchestrator task.rerun T3 rerun --fresh as Dac611ca2
+#126 07:27:09 runtime submit T3 submitted R8-65a69f93
+#127 07:27:10 runtime gate.approved T3 checks APPROVED on R8-65a69f93
+#128 07:27:10 orchestrator task.accepted T3 accepted on R8-65a69f93 (checks APPROVED; lane convergence pending)
+#129 07:27:11 runtime convergence.composed L-T2 composed 6962e4f83a; round 3 convergence review queued
+#130 07:27:12 runtime dispatch.ended T3 executor ended: success
+#131 07:27:21 orchestrator review.closed_unread plan convergence_review review Gd8572c2a closed 1164s ago and its verdict is unread; next: office context to read the pl
+#132 07:27:21 runtime wait.action_reported orchestrator action reported by office wait
+#133 07:27:24 runtime launch.session D69a7ea91: no session id was reported by herdr, the agent's startup banner or its transcript for office-d69a7ea91; offic
+#134 07:27:24 runtime review.launched L-T2 review G00fc7dea: reviewer D69a7ea91 launched; its result is recorded when it submits or ends
+#135 07:29:47 runtime review.submitted L-T2 code_reviewer D69a7ea91 submitted its review (RECHECK)
+#136 07:29:50 runtime dispatch.ended code_reviewer code_reviewer ended: success
+#137 07:29:53 runtime convergence.verdict L-T2 convergence RECHECK (round 3)
+#138 07:29:53 orchestrator convergence.escalation L-T2 RECHECK after 3 substantive rounds: waive with a recorded reason (office waive L-T2 --reason "<why>") or escalate t
+#139 07:29:58 runtime wait.action_reported orchestrator action reported by office wait

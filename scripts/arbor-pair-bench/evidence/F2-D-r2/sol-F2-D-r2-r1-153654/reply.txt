@@ -1,0 +1,21 @@
+VERDICT: CHANGES
+
+S1 [blocker] src/ledger.mjs:52 `balance` includes postings later than `asOf` when both timestamps fall in the same millisecond. A posting at `00:00:00.0009Z` counts toward a cutoff of `00:00:00Z`. Fix: Reuse the listing comparator’s fractional-second logic for the inclusive cutoff.
+
+S2 [blocker] src/ledger.mjs:26 Posting accepts fractional cents such as `[0.5, -0.5]`. The running `Number` sum can also accept integer postings that are a cent out of balance, and the same rounding can lose cents from balances and statements. Fix: Validate integer posting amounts and accumulate cents exactly before converting results to `Number`.
+
+S3 [should] src/ledger.mjs:31 A replay that changes one posting and makes the transaction unbalanced throws `UNBALANCED` before checking the existing key. The spec calls for `IDEMPOTENCY_CONFLICT` when the payload changes. Fix: Compare the payload for an existing key before validating a new post.
+
+S4 [should] src/query.mjs:43 Continuing backdated posts can keep an original transaction off every page. With `limit: 1`, each new row between the cursor and the next original row takes the page. Fix: Carry the first page’s highest transaction sequence in the cursor and filter out later sequences.
+
+S5 [should] src/query.mjs:7 `00:00Z` sorts before `00:00:00Z` even though both ISO timestamps denote the same instant. This can reverse the required ID tie-break. Fix: Normalize equivalent UTC forms before comparing, preserving fractional-second precision.
+
+S6 [nit] src/money.mjs:26 The safe-integer guard rejects exactly representable inputs such as `allocate(2 ** 53, [1, 1])`, whose two shares are also exactly representable. The output guard makes the same distinction for shares. Fix: Check exact representability where converting to `Number` and update the test that requires rejection of `2 ** 60`.
+
+S7 [nit] src/fx.mjs:8 Converting the exact result to `Number` can silently change its cent value. `convert(6004799503160661, 3, 1)` returns `18014398509481984` for an exact result of `18014398509481983`. Fix: Return `INVALID_RATE` when the rounded result cannot be represented exactly.
+
+S8 [nit] src/retry.mjs:6 Retry replaces `key: null` with a UUID even though `ledger.post` treats `null` as an existing key. Posting directly and replaying through the wrapper records two transactions. Fix: Generate a key only when `txn.key === undefined`.
+
+S9 [nit] src/statements.mjs:11 The formatter represents ISO year `0000` as `1 BC`. Reading the year without its era moves those postings into `0001`. Fix: Include the era when deriving the local ISO month.
+
+S10 [nit] src/query.mjs:45 Listing clones each returned transaction a second time after `ledger.all()` already detached it from ledger state. Fix: Return the page slice directly.

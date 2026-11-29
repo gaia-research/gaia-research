@@ -1,0 +1,46 @@
+#!/usr/bin/env python3 -I
+"""collect-trial <arm> <rep> -> results/<arm>-r<rep>.json. Measured values only; unmeasured = null (never 0)."""
+import json, subprocess, sys, glob, os, re
+t = sys.argv[1]; fx, arm, rep = t.split('-')[0], t.split('-')[1], t.split('-r')[-1]
+B = os.path.expanduser('~/arbor-bench'); d = f'{B}/arena/{t}'; M = f'{B}/meta/{t}'
+HEAD0 = {'F1':'27cf4003894f2cffe4ab335e99a14ab9f9e17b9e','F2':open(f'{B}/protocol/artifacts.json').read().split('"F2"')[1].split('"headSha": "')[1][:40]}[fx]
+EVAL = {'F1':'eval','F2':'eval2'}[fx]
+sh = lambda *a, cwd=d: subprocess.run(a, cwd=cwd, capture_output=True, text=True).stdout
+ev = json.loads(subprocess.run(['node', f'{B}/{EVAL}/run-eval.mjs', d], capture_output=True, text=True).stdout)
+rd = lambda f: open(f'{M}/{f}').read().strip() if os.path.exists(f'{M}/{f}') else None
+from datetime import datetime
+def secs(a, b):
+    try: return (datetime.fromisoformat(b.replace('Z','+00:00')) - datetime.fromisoformat(a.replace('Z','+00:00'))).total_seconds()
+    except Exception: return None
+# Claude transcript(s) for this trial dir (database account project dir)
+enc = d.replace('/', '-').replace('.', '-')
+tfiles = glob.glob(os.path.expanduser(f'~/.cswap/database/projects/{enc}/*.jsonl'))
+tok = {'input': 0, 'output': 0, 'cacheRead': 0, 'cacheCreate': 0}; tools = {}; skills = []; seen = set(); msgs = 0
+for f in tfiles:
+    for line in open(f):
+        try: o = json.loads(line)
+        except Exception: continue
+        m = o.get('message') or {}
+        if m.get('role') == 'assistant':
+            mid = m.get('id') or o.get('uuid')
+            u = m.get('usage') or {}
+            if mid not in seen and u:
+                seen.add(mid); msgs += 1
+                tok['input'] += u.get('input_tokens', 0); tok['output'] += u.get('output_tokens', 0)
+                tok['cacheRead'] += u.get('cache_read_input_tokens', 0); tok['cacheCreate'] += u.get('cache_creation_input_tokens', 0)
+            for c in (m.get('content') or []):
+                if isinstance(c, dict) and c.get('type') == 'tool_use':
+                    tools[c['name']] = tools.get(c['name'], 0) + 1
+                    if c['name'] == 'Skill': skills.append((c.get('input') or {}).get('skill'))
+rec = {
+  'trial': t, 'fixture': fx, 'arm': arm, 'rep': int(rep),
+  'startedAt': rd('t_start'), 'endedAt': rd('t_end'), 'wallClockSec': secs(rd('t_start') or '', rd('t_end') or ''),
+  'eval': {k: ev[k] for k in ('defectsFixed','defectsOpen','regressionsFailed','regressionsTotal','visiblePass')},
+  'finalHead': sh('git','rev-parse','HEAD').strip(),
+  'diffVsFixtureHead': sh('git','diff','--shortstat',HEAD0).strip(),
+  'untrackedFiles': [l[3:] for l in sh('git','status','--short').splitlines() if l.startswith('??')],
+  'claudeTranscripts': len(tfiles), 'claudeAssistantMessages': msgs or None,
+  'claudeTokens': tok if msgs else None,
+  'toolCalls': tools or None, 'skillInvocations': skills,
+}
+json.dump(rec, open(f'{B}/results/{t}.json','w'), indent=1); print(json.dumps(rec, indent=1))

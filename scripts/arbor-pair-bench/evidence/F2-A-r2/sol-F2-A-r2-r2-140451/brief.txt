@@ -1,0 +1,23 @@
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: ~/arbor-bench/arena/F2-A-r2  Base: 55cc381e01a33c98adc04237e19729af3e1709f1
+Intent: implement docs/SPEC-ledger.md items 1-8. Out of scope: spec's out-of-scope list, new features.
+Checks: npm test passes 19/19 (new test/spec.test.mjs, untracked, covers the fixes).
+See: git diff 55cc381e01a33c98adc04237e19729af3e1709f1 ; git status --short (test/spec.test.mjs is untracked; read it).
+ROUND 2: review only open ids and the code changed since round 1 (working tree now has uncommitted fixes in src/*.mjs). Mark each old id `resolved` or `still open: <reason>`; list new findings only if introduced by the fixes.
+Ledger:
+S1 fixed: allocate uses integer remainders, order by remainder desc then index, one extra cent each.
+S2 fixed: post structuredClones postings; all() returns structuredClone snapshots (hash stripped).
+S3 fixed: digest compared; mismatch throws IDEMPOTENCY_CONFLICT.
+S4 fixed: balance cache removed.
+S5 fixed: cursor is base64url JSON {start,max}; max = highest insertion seq at first page; later pages filter id seq <= max.
+S6 fixed: Intl.DateTimeFormat with tz for local month.
+S7 fixed: key generated once before loop.
+S8 fixed: non-transient rethrown immediately.
+S9 fixed: BigInt rounding half away from zero.
+S10 fixed: non-integer amountCents throws INVALID_AMOUNT.
+S11 partly: timestamps compared chronologically via Date.parse (fixed). declined the id part: ids are sequence-numbered (t1,t2,..,t10) and numeric order is insertion order; spec does not say lexicographic string order.
+S12 declined (nit): sub-millisecond precision out of scope for ms-resolution Date.
+S13 declined (nit): a transaction with no postings is meaningless; keeping the guard.
+Reply:
+VERDICT: APPROVE or CHANGES
+S<n> resolved | still open: <reason>

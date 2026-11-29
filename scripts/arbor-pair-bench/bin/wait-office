@@ -1,0 +1,17 @@
+#!/bin/bash
+# wait-office <trial> [max-seconds] : settled = root agent idle/done, no non-root pane in the workspace working/blocked, screen stable 90s. Exits early (3) if a worker/reviewer pane is BLOCKED for >60s.
+B=$HOME/arbor-bench; t=$1; max=${2:-2400}; pane=$(cat $B/meta/$t/pane); W=$(cat $B/meta/$t/workspace); s=0; stable=0; last=""; blocked=0
+while [ $s -lt $max ]; do
+  info=$(herdr agent list 2>/dev/null | python3 -I -c "
+import sys,json
+a=[x for x in json.load(sys.stdin)['result']['agents'] if x.get('workspace_id')=='$W']
+root=[x['agent_status'] for x in a if x['pane_id']=='$pane']; oth=[x['agent_status'] for x in a if x['pane_id']!='$pane']
+print(root[0] if root else 'gone', sum(1 for x in oth if x=='working'), sum(1 for x in oth if x=='blocked'), len(oth))" 2>/dev/null || echo "gone 0 0 0")
+  set -- $info; rst=$1; wk=$2; bl=$3; n=$4
+  h=$(herdr pane read "$pane" --source visible --lines 60 2>/dev/null | shasum | cut -c1-12)
+  [ "$bl" -gt 0 ] && blocked=$((blocked+10)) || blocked=0
+  [ $blocked -ge 60 ] && { echo "BLOCKED worker/reviewer pane in $W ($info)"; exit 3; }
+  if { [ "$rst" = idle ] || [ "$rst" = done ]; } && [ "$wk" -eq 0 ] && [ "$bl" -eq 0 ] && [ "$h" = "$last" ]; then stable=$((stable+10)); else stable=0; fi
+  last=$h; [ $stable -ge 90 ] && { date -u +%FT%TZ > $B/meta/$t/t_end; echo "SETTLED $t after ${s}s (root=$rst workers=$n)"; exit 0; }
+  sleep 10; s=$((s+10))
+done; echo "TIMEOUT $t ($info)"; exit 124
