@@ -96,3 +96,26 @@ Minimum n: 3 per arm exploratory, 5 per arm confirmatory.
 The lead read no prior results for this pair before this freeze (the only prior
 exposure is a one-line memory-index title saying earlier rounds existed and were
 inconclusive). Prior work is read only after conclusions are frozen.
+
+## Amendment 1 (before any Auto Office run on a benchmark fixture)
+
+Source: a toy-repo pilot of Auto Office (`mean([])` fix; not a benchmark fixture,
+not comparative data). Observed: for a small local task the runtime selected gear
+`direct`, which funds **no independent review**, and routed the executor to
+`agy/gemini-3.8-flash@medium` rather than a Claude model. "Native review
+workflow" therefore needs two arms, and the reviewer pin needs a gear that has a
+reviewer to pin:
+
+| Arm | Extra operator sentence appended to the frozen prompt |
+|---|---|
+| aoN | `/auto-office` + "Local repo, no GitHub remote: skip the tracking issue and use --no-prs. End state: ask. Use claude/sonnet as the executor." |
+| aoR | aoN + "Use a gear that includes independent code review." (reviewer as Office routes it) |
+| aoS | aoR + "Pin the code reviewer to codex/gpt-6-sol." |
+| aoR→sl | final tree of an aoR run, then the slCA procedure on it |
+
+Operator protocol for Office's authorization gates (fixed answers, each one
+logged as an intervention): approve the first plan as proposed; defer any
+runtime update; at landing choose "leave the integration branch unmerged";
+any other question → "your call, stay within the stated task". The scored tree
+is the Office integration branch. The gear the orchestrator picks in aoN and
+whether a review ran are recorded outcomes, not controlled inputs.
