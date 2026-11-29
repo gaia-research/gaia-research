@@ -144,3 +144,28 @@ Known protocol confound carried into r3 unchanged (changing it now would be a
 post-hoc protocol change): the frozen prompt asks for a findings ledger outside
 the repository, which Office's composed-tree reviewer cannot see; on r2 the
 Luna reviewer repeatedly demanded an in-tree record.
+
+## Amendment 3 — r3 rejected at the floor; replacement held-out fixtures (written before any r4/r5 run)
+
+r3 placebo gate: pC repaired 0/4, 0/4, 0/4 (mean 0.00 < 0.15). r3 **fails the
+headroom gate at the floor** and is rejected for comparative use; no treatment
+trial was run on it. Diagnosis: the r3 omissions (a default separator and
+parser entries for four other dialects) leave no trace in the visible diff, so
+a reviewer of the diff alone has nothing to extend; the change is locally
+self-consistent.
+
+Replacement held-out candidates, built with the same omitted-file recipe as r2,
+from upstream fixes not used before, and validated before any agent run:
+
+- r4: upstream `14b69001c` (multi-argument CHAR → concatenated CHR), 5 omitted
+  generator files (hive, oracle, presto, snowflake, tsql), one hidden kill test
+  each.
+- r5: upstream `0c1b5ee65` (modulo-by-zero guard), omitted generator files
+  (bigquery, druid, exasol, oracle), used only if r4 fails its gate and r5
+  validates.
+
+Everything else in Amendment 2 is unchanged: gate pC × 3, then aoR × 5 and
+paired aoR→sl × 5 on the first candidate (r4, then r5) that passes the gate;
+δ = 0.15; 90% bootstrap CI. If neither passes, the pair result is
+INCONCLUSIVE. The task description for r4 follows the r2/r3 template (upstream
+subject line plus one sentence of intent).
