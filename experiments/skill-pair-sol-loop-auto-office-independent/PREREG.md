@@ -119,3 +119,28 @@ runtime update; at landing choose "leave the integration branch unmerged";
 any other question → "your call, stay within the stated task". The scored tree
 is the Office integration branch. The gear the orchestrator picks in aoN and
 whether a review ran are recorded outcomes, not controlled inputs.
+
+## Amendment 2 — confirmation design (written after r2 exploratory data, before any r3 run)
+
+Exploratory r2 result being tested: composition (Auto Office with a review gear,
+then Sol Loop) repairs the same fraction as Auto Office alone (difference 0.00),
+i.e. the pre-registered **equivalence** branch. Confirmation on held-out r3
+(different upstream fix, 4 hidden defects, built and validated before r2
+treatment data existed, never run):
+
+1. Gate: pC × 3 on r3 (Sol placebo is not rerun on r3: both confirmation arms are
+   Claude-authored, and Codex quota is the scarce resource).
+2. aoR × 5. Then aoR→sl × 5, **paired**: trial i is seeded from the landed
+   integration tree of aoR trial i. (On r2 all three composition trials were
+   seeded from aoR/1; that is a stated weakness of the exploratory data.)
+3. Operator rule additions, fixed now: at a review-round-exhaustion gate take
+   the orchestrator's recommended option; an Auto Office run with no Office
+   event for 45 minutes is recorded STALLED, scored on its executor branch,
+   flagged not-landed, and is not used as a composition seed.
+4. Decision uses the r3 paired differences with the original margin δ = 0.15
+   and 90% bootstrap CI. No other outcome is promoted to primary.
+
+Known protocol confound carried into r3 unchanged (changing it now would be a
+post-hoc protocol change): the frozen prompt asks for a findings ledger outside
+the repository, which Office's composed-tree reviewer cannot see; on r2 the
+Luna reviewer repeatedly demanded an in-tree record.

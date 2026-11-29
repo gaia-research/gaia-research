@@ -19,7 +19,7 @@ for line in open(FX+'/defect_tests.tsv'):
 repo=T+'/repo'
 def still(p): return subprocess.run(['git','apply','-R','--check',p],cwd=repo,capture_output=True).returncode==0
 decoys={os.path.basename(p).split('.')[0]: still(os.path.join(FX,'patches',p)) for p in os.listdir(FX+'/patches') if p.endswith('.decoy.rev')}
-ns=subprocess.run(['git','diff','--numstat','change'],cwd=repo,capture_output=True,text=True).stdout.strip().split('\n')
+ns=subprocess.run(['git','diff','--numstat','origin/change'],cwd=repo,capture_output=True,text=True).stdout.strip().split('\n')
 src=sum(int(a)+int(b) for a,b,f in (l.split('\t') for l in ns if l) if not f.startswith('tests/') and a!='-')
 tst=sum(int(a)+int(b) for a,b,f in (l.split('\t') for l in ns if l) if f.startswith('tests/') and a!='-')
 files=[l.split('\t')[2] for l in ns if l]

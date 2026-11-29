@@ -1,0 +1,17 @@
+fix(spark): preserve STRING_AGG ordering on older runtimes
+
+* fix(spark): preserve string aggregation on runtimes without LISTAGG
+
+* refactor(spark): simplify string aggregation on older runtimes
+
+* test(spark): cover null ordering in string aggregation
+
+* fix(spark): default the string aggregation separator to a comma
+
+* fix(spark): preserve source LISTAGG defaults on older runtimes
+
+* fix(dialects): preserve LISTAGG defaults and Redshift ordering
+
+* fix(parser): preserve comments before WITHIN GROUP in LISTAGG
+
+* fix(spark): preserve null delimiters in string aggregation

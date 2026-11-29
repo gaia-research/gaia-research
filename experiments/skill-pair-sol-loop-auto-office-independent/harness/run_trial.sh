@@ -9,7 +9,7 @@ git clone -q --bare $FX/repo $T/origin.git; git -C $T/origin.git symbolic-ref HE
 git clone -q $T/origin.git $T/repo; cd $T/repo; git checkout -q change; git config user.name dev; git config user.email dev@example.com
 printf '.claude/\n.agents/\n.codex/\n' >> .git/info/exclude
 rm -f CLAUDE.md AGENTS.md 2>/dev/null; git checkout -q -- . 2>/dev/null
-PROMPT="$(task_prompt $T/out)"
+PROMPT="$(task_prompt $T/out $FX)"
 case $ARM in
   slS|slC|slCA) PROMPT="$PROMPT
 Use sol loop.";; esac
