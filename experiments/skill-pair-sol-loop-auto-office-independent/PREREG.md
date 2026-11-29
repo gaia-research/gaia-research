@@ -169,3 +169,23 @@ paired aoR→sl × 5 on the first candidate (r4, then r5) that passes the gate;
 δ = 0.15; 90% bootstrap CI. If neither passes, the pair result is
 INCONCLUSIVE. The task description for r4 follows the r2/r3 template (upstream
 subject line plus one sentence of intent).
+
+## Amendment 4 — r4 rejected at the ceiling; further held-out candidates (written before any r6/r7 run)
+
+r4 placebo gate: pC repaired 5/5, 5/5, 5/5. r4 **fails the gate at the
+ceiling** and is rejected; no treatment trial was run on it. Diagnosis: the
+visible diff sets one boolean flag on three dialects, so the omitted dialects
+are found by simple enumeration. r5 validated with only 2 testable defects
+(2 omissions had no hidden kill test) and is demoted to last resort.
+
+New candidates, same recipe, validated before any agent run, tried in this
+order; the first to pass the gate is the confirmation fixture:
+
+- r7: upstream `39ea442e9` (Teradata TRUNC / DateTrunc), omitted generators
+  bigquery, duckdb, tsql (3 defects; 2, 2 and 19 kill tests).
+- r6: upstream `e14b51023` (ISO week and year extraction), omitted
+  dialects/postgres, dialects/presto, generators/snowflake, generators/tsql
+  (dialects/spark restored because omitting it breaks visible tests).
+
+Gates for r7 and r6 may be run concurrently to save wall time; the order above
+still decides which is used. Design and decision rule otherwise unchanged.
