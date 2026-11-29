@@ -1,0 +1,137 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 3c74b5c..6e50f17 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2082,7 +2082,13 @@ class Generator:
+                     and node.args.get("limit")
+                 ):
+                     node = node.subquery(copy=False)
+-                if not self.SET_OP_PARENTHESIZED_OPERANDS and isinstance(node, exp.Subquery):
++                    if not self.SET_OP_PARENTHESIZED_OPERANDS:
++                        node = exp.select("*").from_(node, copy=False)
++                elif (
++                    not self.SET_OP_PARENTHESIZED_OPERANDS
++                    and isinstance(node, exp.Subquery)
++                    and isinstance(node.unnest(), exp.SetOperation)
++                ):
+                     node = exp.select("*").from_(node, copy=False)
+                 sqls.append(open_parens + self.indent(self.sql(node), level=depth, pad=0))
+                 open_parens = ""
+diff --git a/sqlglot/optimizer/merge_subqueries.py b/sqlglot/optimizer/merge_subqueries.py
+index 3740905..e0d586d 100644
+--- a/sqlglot/optimizer/merge_subqueries.py
++++ b/sqlglot/optimizer/merge_subqueries.py
+@@ -755,10 +755,12 @@ def _merge_expressions(outer_scope: Scope, inner_scope: Scope, alias: str) -> No
+ 
+ def _must_wrap(expression: exp.Expr, column: exp.Column) -> bool:
+     parent = column.parent
++    key = column.arg_key
+ 
+     if isinstance(parent, exp.Paren) or not (
+-        isinstance(parent, (exp.Unary, exp.Binary, exp.Between))
+-        or (isinstance(parent, exp.In) and column.arg_key == "this")
++        isinstance(parent, (exp.Unary, exp.Binary))
++        or (isinstance(parent, exp.In) and key == "this")
++        or (isinstance(parent, exp.Between) and key in ("this", "low", "high"))
+     ):
+         return False
+ 
+diff --git a/sqlglot/optimizer/qualify_columns.py b/sqlglot/optimizer/qualify_columns.py
+index c79dd3a..a0e148e 100644
+--- a/sqlglot/optimizer/qualify_columns.py
++++ b/sqlglot/optimizer/qualify_columns.py
+@@ -793,15 +793,10 @@ def _expand_positional_references(
+ 
+ def _select_by_pos(expression: exp.Selectable, node: exp.Literal) -> exp.Alias:
+     try:
+-        select = expression.selects[int(node.this) - 1]
++        return expression.selects[int(node.this) - 1].assert_is(exp.Alias)
+     except IndexError:
+         raise OptimizeError(f"Unknown output column: {node.name}")
+ 
+-    if not isinstance(select, exp.Alias):
+-        raise OptimizeError(f"Cannot resolve positional reference {node.name} to {select.sql()}")
+-
+-    return select
+-
+ 
+ def _qualify_comprehensions(scope: Scope, resolver: Resolver) -> None:
+     converted = False
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index c607a02..ec4c84b 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -840,9 +840,6 @@ class Simplifier:
+             node = self.simplify_literals(node, root)
+             node = self.simplify_equality(node)
+             node = simplify_parens(node, dialect=self.dialect)
+-            # simplify_parens may have unwrapped a Paren, so make sure the following
+-            # rules see the real parent and not the Paren that is about to be replaced
+-            node.parent = parent
+             node = self.simplify_datetrunc(node)
+             node = self.sort_comparison(node)
+             node = self.simplify_startswith(node)
+@@ -1056,10 +1053,6 @@ class Simplifier:
+                 else:
+                     return None
+ 
+-                if same_direction and left.__class__ is not right.__class__ and l == r:
+-                    preferred = (exp.LTE, exp.GTE) if or_ else (exp.LT, exp.GT)
+-                    return left if isinstance(left, preferred) else right
+-
+                 false = (
+                     exp.false()
+                     if left.meta_get("nonnull") is True and right.meta_get("nonnull") is True
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 10fd0ae..fe7306e 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1221,9 +1221,8 @@ class Parser:
+         TokenType.NOT: lambda self: self.expression(exp.Not(this=self._parse_equality())),
+         TokenType.TILDE: lambda self: self.expression(exp.BitwiseNot(this=self._parse_unary())),
+         TokenType.DASH: lambda self: self.expression(exp.Neg(this=self._parse_unary())),
+-        # Postgres prefix root operators bind less tightly than addition and subtraction.
+-        TokenType.PIPE_SLASH: lambda self: self.expression(exp.Sqrt(this=self._parse_term())),
+-        TokenType.DPIPE_SLASH: lambda self: self.expression(exp.Cbrt(this=self._parse_term())),
++        TokenType.PIPE_SLASH: lambda self: self.expression(exp.Sqrt(this=self._parse_unary())),
++        TokenType.DPIPE_SLASH: lambda self: self.expression(exp.Cbrt(this=self._parse_unary())),
+     }
+ 
+     STRING_PARSERS: t.ClassVar = {
+@@ -5146,9 +5145,6 @@ class Parser:
+             if parts is None:
+                 parts = []
+ 
+-            if has_dot and self._prev_comments:
+-                comments = comments + self._prev_comments
+-
+             if comments:
+                 if all_comments is None:
+                     all_comments = []
+@@ -5209,7 +5205,7 @@ class Parser:
+         db: exp.Expr | str | None = None
+         table: exp.Expr | str | None = self._parse_table_part(schema=schema)
+ 
+-        while self._match(TokenType.DOT, expression=table if isinstance(table, exp.Expr) else None):
++        while self._match(TokenType.DOT):
+             if catalog:
+                 # This allows nesting the table in arbitrarily many dot expressions if needed
+                 table = self.expression(
+@@ -6093,13 +6089,11 @@ class Parser:
+                     expression = self._parse_term(parse_mod=False)
+             limit_options = self._parse_limit_options()
+ 
+-            offset = None
+             if self._match(TokenType.COMMA):
+-                if top:
+-                    self.raise_error("Unexpected comma after TOP", self._prev)
+-                else:
+-                    offset = expression
+-                    expression = self._parse_term()
++                offset = expression
++                expression = self._parse_term()
++            else:
++                offset = None
+ 
+             limit_exp = self.expression(
+                 exp.Limit(

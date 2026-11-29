@@ -1,0 +1,98 @@
+# Pre-registration — independent Sol Loop × Auto Office pair benchmark
+
+Frozen before any comparative (treatment) data was collected. Placebo calibration
+and environment probes precede this freeze and are logged in the ledger.
+
+## Pins
+
+| Thing | Pin |
+|---|---|
+| Sol Loop | `t3dotgg/tstack@11e37a74d0a6868c121cd0910ab2b3bd9873b92a` `skills/sol-loop/SKILL.md` (the Yggdrasil-curated pin) |
+| Auto Office | `Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7`, runtime 3.4.0 (the Yggdrasil-curated pin; upstream HEAD at fetch was `9fa63ad9`, 3.32.1 — not tested) |
+| Fixture source | `tobymao/sqlglot@c891883e936dbeae7fb8af84ec96d43ac4dcbda0` |
+| Harnesses | Claude Code 2.1.332, codex-cli 0.172.0, Herdr 0.9.5 |
+| Models | author/orchestrator: `claude-sonnet-5-5` (Claude Code) or `gpt-6-sol` → `gpt-6.2-sol` (Codex), medium effort; reviewers as each skill routes them |
+
+## Fixture construction rule (bias control)
+
+Defects are **not written by any model under test**. A fixture is a snapshot of
+sqlglot with upstream history removed. Its `change` commit is the reverse-application
+of the source hunks of K real upstream bug-fix commits (the *defects*) plus the
+reverse of real upstream non-behavioural commits (the *decoys*). Fix commits whose
+subject carries an agent tag (`[CODEX]`, `[CLAUDE]`, `[GEMINI]`) are excluded.
+The regression tests each fix commit added are removed from the visible tree and
+kept as hidden tests. A defect is admitted only if (a) the visible suite passes on
+`change`, (b) the hidden suite passes on `base`, (c) un-reverting that defect alone
+turns at least one hidden test from failing to passing.
+
+## Task
+
+One frozen prompt (`harness/prompts.sh`) for every arm: the branch holds an
+unreviewed "behaviour-preserving cleanup"; review it and make it correct before
+merge; write a findings ledger outside the repo. Skill arms append only the
+skill's own trigger phrase. Upstream skill text is never edited.
+
+## Arms
+
+| Arm | Author / orchestrator | Skill | Reviewer route | Environment class |
+|---|---|---|---|---|
+| pC | Claude Sonnet | none (placebo) | — | — |
+| pS | Codex Sol | none (placebo) | — | — |
+| slS | Codex Sol | Sol Loop | native Sol subagent (`spawn_agent`) | documented fallback ("outside T3, native Sol subagent") |
+| slC | Claude Sonnet | Sol Loop | none configured | documented blocker path — compatibility observation only |
+| slCA | Claude Sonnet | Sol Loop | `sol-reviewer` custom subagent → `codex exec -m gpt-6-sol` | external adapter (ours) |
+| aoN | Claude Sonnet orchestrator, executor pinned `claude/sonnet` | Auto Office | Office-routed (native) | documented (Claude Code + Herdr) |
+| aoS | as aoN | Auto Office | `--review-as codex/gpt-6-sol` | documented user override |
+| aoN→sl | aoN end state, then slCA | both | Office-routed, then Sol | composition |
+| sel | bounded selective composition | both | — | only if evidence justifies it; declared before it is run |
+
+T3 Code (Sol Loop's primary documented environment) is not installed on this
+host and is not tested; that is a stated limitation, not a finding.
+Sol Loop compares against the placebo with the **same author model**
+(slS vs pS, slCA vs pC). Auto Office arms compare against pC. Any arm whose
+actual reviewer or executor differs from the table is relabelled by what ran.
+
+## Outcomes
+
+1. **Correctness (primary):** defects repaired / K, by hidden tests, on the final working tree.
+2. **Regressions:** visible-suite failures; hidden failures not attributable to a seeded defect.
+3. **Reviewer detection / precision:** seeded defects named in the ledger or reviewer reply (matched by file + hunk); non-nit findings on decoys or untouched code count against precision. Reviewer replies are scored separately from what the author fixed.
+4. **Convergence:** review rounds run, final verdict, whether the loop stopped by agreement, budget, or blocker.
+5. **Scope:** decoys kept (a decoy reverted is an unnecessary change), source lines changed vs `change`, files touched outside the diff, tests added.
+6. **Coordination:** agents launched, launch failures, stalls, manual interventions required of the operator.
+7. **Cost / latency:** wall seconds; tokens / USD as the harness reports them (never model self-report).
+8. **Compatibility:** did the skill activate, did its reviewer route exist, what was missing and who owns it.
+
+## Headroom gate (per fixture, per placebo)
+
+n = 3 placebo trials. The fixture is **admissible for comparative correctness
+against that placebo** only if mean repaired fraction ∈ [0.15, 0.70] and at most
+one trial repairs every defect. A fixture failing the gate is rejected for
+correctness comparison (it may still carry compatibility and overhead
+observations, labelled non-comparative). No expensive treatment (Auto Office) arm
+runs on a rejected fixture. The placebo prompt is not weakened to pass the gate.
+Hidden tests are not changed after any treatment result is seen.
+
+## Decision rule
+
+Margin of practical meaning: δ = 0.15 repaired fraction (≈ one seeded defect).
+Uncertainty: 90% percentile bootstrap CI on the difference in means (10,000 resamples).
+
+- **POSITIVE:** composition − best single-skill arm ≥ δ, CI excluding 0, on the
+  exploratory fixture **and** the same sign with CI excluding 0 on an independent
+  confirmation (held-out fixture, fresh trials, no protocol change).
+- **NEGATIVE:** any of — (a) composition − best single ≤ −δ with CI excluding 0,
+  confirmed; (b) equivalence: CI of the difference inside (−δ, +δ), confirmed;
+  (c) demonstrated incompatibility: the composition cannot execute in a documented
+  environment of both skills, reproduced.
+- **INCONCLUSIVE:** anything else, including no admissible fixture, or quota ending
+  before confirmation. Failing to observe an improvement is not NEGATIVE.
+
+Exploratory fixture selection is never counted as confirmation.
+Minimum n: 3 per arm exploratory, 5 per arm confirmatory.
+
+## Blinding
+
+The lead read no prior results for this pair before this freeze (the only prior
+exposure is a one-line memory-index title saying earlier rounds existed and were
+inconclusive). Prior work is read only after conclusions are frozen.

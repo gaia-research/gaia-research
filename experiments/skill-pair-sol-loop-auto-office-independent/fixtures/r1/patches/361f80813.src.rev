@@ -1,0 +1,14 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index edc06f2b2..bb4f4ba7f 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -809,9 +809,6 @@ class Simplifier:
+             node = self.simplify_literals(node, root)
+             node = self.simplify_equality(node)
+             node = simplify_parens(node, dialect=self.dialect)
+-            # simplify_parens may have unwrapped a Paren, so make sure the following
+-            # rules see the real parent and not the Paren that is about to be replaced
+-            node.parent = parent
+             node = self.simplify_datetrunc(node)
+             node = self.sort_comparison(node)
+             node = self.simplify_startswith(node)

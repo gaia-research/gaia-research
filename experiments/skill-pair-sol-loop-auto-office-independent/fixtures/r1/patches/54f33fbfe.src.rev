@@ -1,0 +1,16 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 9cc892d5a..1ebfc77b3 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1229,9 +1229,8 @@ class Parser:
+         TokenType.NOT: lambda self: self.expression(exp.Not(this=self._parse_equality())),
+         TokenType.TILDE: lambda self: self.expression(exp.BitwiseNot(this=self._parse_unary())),
+         TokenType.DASH: lambda self: self.expression(exp.Neg(this=self._parse_unary())),
+-        # Postgres prefix root operators bind less tightly than addition and subtraction.
+-        TokenType.PIPE_SLASH: lambda self: self.expression(exp.Sqrt(this=self._parse_term())),
+-        TokenType.DPIPE_SLASH: lambda self: self.expression(exp.Cbrt(this=self._parse_term())),
++        TokenType.PIPE_SLASH: lambda self: self.expression(exp.Sqrt(this=self._parse_unary())),
++        TokenType.DPIPE_SLASH: lambda self: self.expression(exp.Cbrt(this=self._parse_unary())),
+     }
+ 
+     STRING_PARSERS: t.ClassVar = {
