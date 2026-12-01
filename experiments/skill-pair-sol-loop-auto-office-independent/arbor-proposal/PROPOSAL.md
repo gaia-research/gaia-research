@@ -16,13 +16,18 @@ declaration `arbor-pair.sol-loop-x-auto-office.v1`, claim
 | `edge-observation-r2-office-alone-vs-office-then-sol-loop.json` | exploratory | 0.50 → 0.50 (3 vs 3; one shared seed) |
 | `edge-observation-r6-office-alone-vs-office-then-sol-loop.json` | confirmation, held out | 0.75 → 0.80 (5 pairs; one pair gained one defect) |
 
+The JSON files here are the exact inputs that were imported.
+
 Status, 2026-12-01: on the founder's instruction these were carried into
 gaia-skill-tree pull request 2589 together with the declaration (digest
 `dc13f6b5…59e9`) and a governed interpretation recording the founder's ruling
-(support `inconclusive`, digest `96b55bbb…d5b5`). Imported digests: r2
-`2b6bb960…c549`, r6 `6c339472…459c`. The `observedAt` values in an earlier
+(support `inconclusive`, digest `c1ac3c98…2836`). Imported digests: r2
+`67b13b72…cd3a`, r6 `0597b8fe…a308`. The `observedAt` values in an earlier
 commit of these drafts were written as if the workstation clock were UTC-8; it
 is UTC+8, and they were corrected to the trials' real end times before import.
+An independent pre-merge review then led to one more revision of both drafts
+(a misleading r2 measurement removed, the waived r6 control run stated); the
+digests above are the final ones.
 
 ## What the curator should know before reading them
 
