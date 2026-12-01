@@ -57,3 +57,12 @@ Claude account used for executors lost access during the last arm; three
 trials were invalidated and re-run under a second account. One operator
 `pkill` on r2 interrupted another trial's wait. The Auto Office reviewer was
 not constant across trials. All are logged in the ledger notes or `results/stopped/`.
+
+## Update, 2026-12-01: founder ruling
+
+"Accepted as Tie + tiny gain, unproven and honestly not worth it. Keep Auto
+Office as is, no need for a fuse with sol loop." Decisions 1 to 3 above are
+closed by it: INCONCLUSIVE stands, no further pairs are funded, and the
+records were carried into Arbor (gaia-skill-tree pull request 2589) with a
+governed interpretation of `inconclusive`. Merge of both pull requests waits
+on the founder's visual stamp of the skill-tree preview.

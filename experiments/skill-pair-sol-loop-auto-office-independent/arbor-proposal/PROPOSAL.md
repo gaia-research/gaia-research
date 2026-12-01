@@ -14,10 +14,13 @@ declaration `arbor-pair.sol-loop-x-auto-office.v1`, claim
 | `edge-observation-r2-office-alone-vs-office-then-sol-loop.json` | exploratory | 0.50 → 0.50 (3 vs 3; one shared seed) |
 | `edge-observation-r6-office-alone-vs-office-then-sol-loop.json` | confirmation, held out | 0.75 → 0.80 (5 pairs; one pair gained one defect) |
 
-`gaia dev arbor check` (read-only) accepts both records up to its declaration
-lookup and then stops with "references missing declaration dc13f6b5…": the
-declaration is itself an unadmitted draft in PR #2565. No throwaway store was
-built and nothing was imported, so checks that run after that lookup are unverified.
+Status, 2026-12-01: on the founder's instruction these were carried into
+gaia-skill-tree pull request 2589 together with the declaration (digest
+`dc13f6b5…59e9`) and a governed interpretation recording the founder's ruling
+(support `inconclusive`, digest `96b55bbb…d5b5`). Imported digests: r2
+`2b6bb960…c549`, r6 `6c339472…459c`. The `observedAt` values in an earlier
+commit of these drafts were written as if the workstation clock were UTC-8; it
+is UTC+8, and they were corrected to the trials' real end times before import.
 
 ## What the curator should know before reading them
 

@@ -11,6 +11,18 @@ Read in this order: `PREREG.md` (protocol and four dated amendments),
 `CONCLUSIONS.md` (frozen before any earlier work was read), `COMPARISON.md`
 (against rounds 1 and 2), `arbor-proposal/PROPOSAL.md`.
 
+## Founder ruling, 2026-12-01
+
+> Accepted as Tie + tiny gain, unproven and honestly not worth it. Keep Auto Office as is, no need for a fuse with sol loop. Basically, it was tuned really well such that the "legendary" sol loop doesn't really improve it. But post the interesting findings in Arbor, and additional analysis discovered during runs for future studies.
+
+The measured verdict stays INCONCLUSIVE; the ruling is the owner's practical
+reading and a product decision (no fused workflow). The findings were posted
+to Arbor in gaia-skill-tree pull request 2589, whose report also combines
+rounds 1 and 2 (pull request 346) with this run in one table:
+`founder/reports/arbor-pair-sol-loop-x-auto-office-2026-12-01/HANDOFF.md` in that repository.
+
+Times in the gate and trial logs are local (UTC+8).
+
 ## What was tested
 
 | Skill | Pin | Tested in |

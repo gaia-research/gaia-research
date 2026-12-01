@@ -44,7 +44,7 @@
   },
   "provenance": {
     "runner": "Claude Fable 5.2 lead agent (Claude Code) with the experiment's own harness; pre-registered protocol PREREG.md with amendments 1-4; workstation smoke evidence",
-    "observedAt": "2026-12-01T20:00:00Z",
+    "observedAt": "2026-12-01T04:04:24Z",
     "artifacts": [
       {
         "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/results/ledger-all.jsonl",
