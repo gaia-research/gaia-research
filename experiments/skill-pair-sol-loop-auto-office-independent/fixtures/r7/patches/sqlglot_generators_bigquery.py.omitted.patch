@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index 0e5645d21..fb9fb4c31 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -775,6 +775,8 @@ class BigQueryGenerator(generator.Generator):
+ 
+     def datetrunc_sql(self, expression: exp.DateTrunc) -> str:
+         unit = expression.unit
++        if unit.is_string and unit.name.upper() in ("W", "WW"):
++            self.unsupported(f"Unexpected interval unit: {unit.name}")
+         unit_sql = unit.name if unit.is_string else self.sql(unit)
+         return self.func("DATE_TRUNC", expression.this, unit_sql, expression.args.get("zone"))
+ 

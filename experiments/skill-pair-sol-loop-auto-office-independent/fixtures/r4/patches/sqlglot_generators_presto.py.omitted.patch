@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 6c2d27bdf..5a1a7f79f 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -265,6 +265,7 @@ def amend_exploded_column_table(expression: exp.Expr) -> exp.Expr:
+ class PrestoGenerator(generator.Generator):
+     SELECT_KINDS = ()
+     SUPPORTS_DECODE_CASE = False
++    SUPPORTS_MULTI_ARG_CHR = False
+     SUPPORTS_TEMPORAL_PRECISION = False
+ 
+     AFTER_HAVING_MODIFIER_TRANSFORMS = generator.AFTER_HAVING_MODIFIER_TRANSFORMS

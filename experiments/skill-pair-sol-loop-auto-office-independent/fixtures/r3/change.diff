@@ -1,0 +1,285 @@
+diff --git a/sqlglot/expressions/aggregate.py b/sqlglot/expressions/aggregate.py
+index fff83d9..97ababe 100644
+--- a/sqlglot/expressions/aggregate.py
++++ b/sqlglot/expressions/aggregate.py
+@@ -143,6 +143,7 @@ class GroupConcat(Expression, AggFunc):
+         "separator": False,
+         "on_overflow": False,
+         "null_separator_is_empty": False,
++        "empty_string_on_empty": False,
+     }
+ 
+ 
+diff --git a/sqlglot/generators/redshift.py b/sqlglot/generators/redshift.py
+index c287c85..dad7323 100644
+--- a/sqlglot/generators/redshift.py
++++ b/sqlglot/generators/redshift.py
+@@ -8,6 +8,7 @@ from sqlglot.dialects.dialect import (
+     concat_to_dpipe_sql,
+     concat_ws_to_dpipe_sql,
+     generatedasidentitycolumnconstraint_sql,
++    groupconcat_sql,
+     json_extract_segments,
+     no_tablesample_sql,
+     rename_func,
+@@ -97,7 +98,7 @@ class RedshiftGenerator(PostgresGenerator):
+         exp.GeneratedAsIdentityColumnConstraint: generatedasidentitycolumnconstraint_sql,
+         exp.JSONExtract: json_extract_segments("JSON_EXTRACT_PATH_TEXT"),
+         exp.JSONExtractScalar: json_extract_segments("JSON_EXTRACT_PATH_TEXT"),
+-        exp.GroupConcat: rename_func("LISTAGG"),
++        exp.GroupConcat: groupconcat_sql,
+         exp.Hex: lambda self, e: self.func("UPPER", self.func("TO_HEX", self.sql(e, "this"))),
+         exp.RegexpExtract: rename_func("REGEXP_SUBSTR"),
+         exp.Select: transforms.preprocess(
+diff --git a/sqlglot/generators/spark.py b/sqlglot/generators/spark.py
+index 19b6493..8e94128 100644
+--- a/sqlglot/generators/spark.py
++++ b/sqlglot/generators/spark.py
+@@ -53,17 +53,6 @@ def _dateadd_sql(self: SparkGenerator, expression: exp.TsOrDsAdd | exp.Timestamp
+     return this
+ 
+ 
+-def _groupconcat_sql(self: SparkGenerator, expression: exp.GroupConcat) -> str:
+-    if self.dialect.version < (4,):
+-        expr = exp.ArrayToString(
+-            this=exp.ArrayAgg(this=expression.this),
+-            expression=expression.args.get("separator") or exp.Literal.string(""),
+-        )
+-        return self.sql(expr)
+-
+-    return groupconcat_sql(self, expression)
+-
+-
+ class SparkGenerator(Spark2Generator):
+     SUPPORTS_TO_NUMBER = True
+     PAD_FILL_PATTERN_IS_REQUIRED = False
+@@ -72,6 +61,7 @@ class SparkGenerator(Spark2Generator):
+     SUPPORTS_UNIX_SECONDS = True
+     MERGE_SCHEMA_EVOLUTION_MIN_VERSION = (4, 0)
+     ORDERED_PERCENTILE_MIN_VERSIONS = dict.fromkeys(exp.PERCENTILES, (3, 3))
++    LISTAGG_MIN_VERSION = (4, 0)
+     SUPPORTS_DECODE_CASE = True
+     SET_ASSIGNMENT_REQUIRES_VARIABLE_KEYWORD = True
+ 
+@@ -116,7 +106,6 @@ class SparkGenerator(Spark2Generator):
+             exp.DateFromUnixDate: rename_func("DATE_FROM_UNIX_DATE"),
+             exp.DatetimeAdd: date_delta_to_binary_interval_op(cast=False),
+             exp.DatetimeSub: date_delta_to_binary_interval_op(cast=False),
+-            exp.GroupConcat: _groupconcat_sql,
+             exp.EndsWith: rename_func("ENDSWITH"),
+             exp.JSONKeys: rename_func("JSON_OBJECT_KEYS"),
+             exp.PartitionedByProperty: lambda self, e: (
+@@ -169,6 +158,48 @@ class SparkGenerator(Spark2Generator):
+     def ignorenulls_sql(self, expression: exp.IgnoreNulls) -> str:
+         return generator.Generator.ignorenulls_sql(self, expression)
+ 
++    def groupconcat_sql(self, expression: exp.GroupConcat) -> str:
++        if self.dialect.version >= self.LISTAGG_MIN_VERSION:
++            return groupconcat_sql(self, expression)
++
++        this = expression.this
++        if isinstance(this, exp.Limit) or (
++            isinstance(expression.parent, (exp.Filter, exp.Window)) and expression.arg_key == "this"
++        ):
++            self.unsupported("Cannot emulate LISTAGG with LIMIT, FILTER or OVER")
++            return groupconcat_sql(self, expression)
++
++        if isinstance(this, exp.Order):
++            if len(this.expressions) != 1 or isinstance(this.this, exp.Distinct):
++                self.unsupported(
++                    "Cannot emulate ordered LISTAGG with multiple sort keys or DISTINCT"
++                )
++                return groupconcat_sql(self, expression)
++
++            value, key = this.this, this.expressions[0]
++            asc = not key.args.get("desc")
++            fields = [exp.alias_(key.this, "sort_key"), exp.alias_(value, "value")]
++            if bool(key.args.get("nulls_first")) != asc:
++                # SORT_ARRAY treats NULL as the smallest key within a struct.
++                fields.insert(0, key.this.is_(exp.null()))
++            row = exp.If(
++                this=value.is_(exp.null()), true=exp.null(), false=exp.Struct(expressions=fields)
++            )
++            values: exp.Expr = exp.Dot(
++                this=exp.func("SORT_ARRAY", exp.ArrayAgg(this=row), exp.convert(asc)),
++                expression=exp.to_identifier("value"),
++            )
++        else:
++            values = exp.ArrayAgg(this=this)
++
++        if not expression.args.get("empty_string_on_empty"):
++            values = exp.Nullif(this=values, expression=exp.array())
++
++        separator = expression.args.get("separator") or exp.Literal.string(",")
++        if expression.args.get("null_separator_is_empty") and not separator.is_string:
++            separator = exp.Coalesce(this=separator, expressions=[exp.Literal.string("")])
++        return self.func("ARRAY_JOIN", values, separator)
++
+     def arrayinsert_sql(self, expression: exp.ArrayInsert, index_offset: int = 0) -> str:
+         return super().arrayinsert_sql(expression, index_offset=1)
+ 
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index af56796..feecb90 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1917,6 +1917,9 @@ class Parser:
+     # Whether string aliases are supported `SELECT COUNT(*) 'count'`
+     STRING_ALIASES: t.ClassVar = False
+ 
++    # Set this when the source default differs from GroupConcat's implicit comma.
++    STRING_AGG_DEFAULT_SEPARATOR: t.ClassVar[str | None] = None
++
+     # Whether query modifiers such as LIMIT are attached to the UNION node (vs its right operand)
+     MODIFIERS_ATTACHED_TO_SET_OP: t.ClassVar = True
+     SET_OP_MODIFIERS: t.ClassVar = {"order", "limit", "offset", "sort", "distribute", "cluster"}
+@@ -8703,6 +8706,9 @@ class Parser:
+             self._match(TokenType.ALL)
+             args = self._parse_csv(self._parse_disjunction)  # type: ignore
+ 
++        if len(args) == 1 and self.STRING_AGG_DEFAULT_SEPARATOR is not None:
++            args.append(exp.Literal.string(self.STRING_AGG_DEFAULT_SEPARATOR))
++
+         if self._match_text_seq("ON", "OVERFLOW"):
+             # trino: LISTAGG(expression [, separator] [ON OVERFLOW overflow_behavior])
+             if self._match_text_seq("ERROR"):
+@@ -8732,6 +8738,7 @@ class Parser:
+         # Checks if we can parse an order clause: WITHIN GROUP (ORDER BY <order_by_expression_list> [ASC | DESC]).
+         # This is done "manually", instead of letting _parse_window parse it into an exp.WithinGroup node, so that
+         # the STRING_AGG call is parsed like in MySQL / SQLite and can thus be transpiled more easily to them.
++        comments = self._prev_comments
+         if not self._match_text_seq("WITHIN", "GROUP"):
+             self._retreat(index)
+             return self.validate_expression(exp.GroupConcat.from_arg_list(args), args)
+@@ -8744,7 +8751,8 @@ class Parser:
+                 this=self._parse_order(this=seq_get(args, 0)),
+                 separator=seq_get(args, 1),
+                 on_overflow=on_overflow,
+-            )
++            ),
++            comments=comments,
+         )
+ 
+     def _parse_convert(self, strict: bool, safe: bool | None = None) -> exp.Expr | None:
+diff --git a/sqlglot/parsers/exasol.py b/sqlglot/parsers/exasol.py
+index 1231f72..4333599 100644
+--- a/sqlglot/parsers/exasol.py
++++ b/sqlglot/parsers/exasol.py
+@@ -28,6 +28,8 @@ def _build_nullifzero(args: list) -> exp.If:
+ 
+ 
+ class ExasolParser(parser.Parser):
++    STRING_AGG_DEFAULT_SEPARATOR = ""
++
+     TABLE_ALIAS_TOKENS = parser.Parser.TABLE_ALIAS_TOKENS | {
+         TokenType.ANTI,
+         TokenType.SEMI,
+diff --git a/sqlglot/parsers/oracle.py b/sqlglot/parsers/oracle.py
+index f49cfa7..7bf08b8 100644
+--- a/sqlglot/parsers/oracle.py
++++ b/sqlglot/parsers/oracle.py
+@@ -35,6 +35,7 @@ def _build_to_timestamp(args: list, dialect: Dialect) -> exp.StrToTime | exp.Ano
+ 
+ class OracleParser(parser.Parser):
+     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.LOW
++    STRING_AGG_DEFAULT_SEPARATOR = ""
+ 
+     WINDOW_BEFORE_PAREN_TOKENS = {TokenType.OVER, TokenType.KEEP}
+     VALUES_FOLLOWED_BY_PAREN = False
+diff --git a/sqlglot/parsers/redshift.py b/sqlglot/parsers/redshift.py
+index f4232e8..25d59cc 100644
+--- a/sqlglot/parsers/redshift.py
++++ b/sqlglot/parsers/redshift.py
+@@ -32,6 +32,7 @@ def _build_date_delta(expr_type: Type[E]) -> t.Callable[[list], E]:
+ 
+ class RedshiftParser(PostgresParser):
+     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.HIGH
++    STRING_AGG_DEFAULT_SEPARATOR = ""
+ 
+     ID_VAR_TOKENS = {*PostgresParser.ID_VAR_TOKENS, TokenType.QUALIFY}
+ 
+@@ -84,6 +85,7 @@ class RedshiftParser(PostgresParser):
+ 
+     FUNCTION_PARSERS = {
+         **PostgresParser.FUNCTION_PARSERS,
++        "LISTAGG": lambda self: self._parse_string_agg(),
+         "DATE_PART": lambda self: self._parse_date_part(
+             # Quoted "date_part" takes an expression, like PGDATE_PART.
+             self._parse_assignment()
+diff --git a/sqlglot/parsers/spark.py b/sqlglot/parsers/spark.py
+index 797c71f..16bdad7 100644
+--- a/sqlglot/parsers/spark.py
++++ b/sqlglot/parsers/spark.py
+@@ -54,6 +54,7 @@ def _build_dateadd(args: list) -> exp.Expr:
+ 
+ class SparkParser(Spark2Parser):
+     DECIMAL_LITERALS_ALLOW_NEGATIVE_SCALE = False
++    STRING_AGG_DEFAULT_SEPARATOR = ""
+ 
+     NO_PAREN_FUNCTIONS = {
+         **Spark2Parser.NO_PAREN_FUNCTIONS,
+diff --git a/tests/dialects/test_duckdb.py b/tests/dialects/test_duckdb.py
+index 4e6204d..77c689c 100644
+--- a/tests/dialects/test_duckdb.py
++++ b/tests/dialects/test_duckdb.py
+@@ -2182,7 +2182,13 @@ class TestDuckDB(Validator):
+         )
+         self.validate_identity("LISTAGG(x, ', ')")
+         self.validate_identity("STRING_AGG(x, ', ')", "LISTAGG(x, ', ')")
+-        self.validate_identity("STRING_AGG(x, NULL)", "LISTAGG(x, NULL)")
++        self.validate_all(
++            "STRING_AGG(x, NULL)",
++            write={
++                "duckdb": "LISTAGG(x, NULL)",
++                "spark, version=3.5": "ARRAY_JOIN(NULLIF(COLLECT_LIST(x), ARRAY()), NULL)",
++            },
++        )
+ 
+         self.validate_all(
+             "SELECT CONCAT(foo)",
+diff --git a/tests/dialects/test_redshift.py b/tests/dialects/test_redshift.py
+index d8ec2f7..d3821e4 100644
+--- a/tests/dialects/test_redshift.py
++++ b/tests/dialects/test_redshift.py
+@@ -119,7 +119,7 @@ class TestRedshift(Validator):
+                 # GROUP_CONCAT, LISTAGG and STRING_AGG are aliases in DuckDB
+                 "duckdb": "LISTAGG(sellerid, ', ')",
+                 "redshift": "LISTAGG(sellerid, ', ')",
+-                "spark, version=3.0.0": "ARRAY_JOIN(COLLECT_LIST(sellerid), ', ')",
++                "spark, version=3.0.0": "ARRAY_JOIN(NULLIF(COLLECT_LIST(sellerid), ARRAY()), ', ')",
+                 "spark, version=4.0.0": "LISTAGG(sellerid, ', ')",
+                 "spark": "LISTAGG(sellerid, ', ')",
+                 "databricks": "LISTAGG(sellerid, ', ')",
+diff --git a/tests/dialects/test_spark.py b/tests/dialects/test_spark.py
+index 0778056..5fa0f3c 100644
+--- a/tests/dialects/test_spark.py
++++ b/tests/dialects/test_spark.py
+@@ -1290,7 +1290,7 @@ TBLPROPERTIES (
+         self.validate_all(
+             "STRING_AGG(x, ', ')",
+             write={
+-                "spark, version=3.0.0": "ARRAY_JOIN(COLLECT_LIST(x), ', ')",
++                "spark, version=3.0.0": "ARRAY_JOIN(NULLIF(COLLECT_LIST(x), ARRAY()), ', ')",
+                 "spark, version=4.0.0": "LISTAGG(x, ', ')",
+                 "spark": "LISTAGG(x, ', ')",
+             },
+@@ -1302,7 +1302,7 @@ TBLPROPERTIES (
+                 "databricks": "LISTAGG(ALL x, ', ')",
+             },
+             write={
+-                "spark, version=3.0.0": "ARRAY_JOIN(COLLECT_LIST(x), ', ')",
++                "spark, version=3.0.0": "ARRAY_JOIN(NULLIF(COLLECT_LIST(x), ARRAY()), ', ')",
+                 "spark, version=4.0.0": "LISTAGG(x, ', ')",
+                 "spark": "LISTAGG(x, ', ')",
+             },
+diff --git a/tests/dialects/test_sqlite.py b/tests/dialects/test_sqlite.py
+index 253cea2..0451bf0 100644
+--- a/tests/dialects/test_sqlite.py
++++ b/tests/dialects/test_sqlite.py
+@@ -362,6 +362,7 @@ class TestSQLite(Validator):
+             write={
+                 "sqlite": "SELECT GROUP_CONCAT(x, NULL) FROM t",
+                 "duckdb": "SELECT LISTAGG(x, COALESCE(NULL, '')) FROM t",
++                "spark, version=3.5": "SELECT ARRAY_JOIN(NULLIF(COLLECT_LIST(x), ARRAY()), COALESCE(NULL, '')) FROM t",
+             },
+         )
+         for sql, expected in (

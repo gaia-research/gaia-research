@@ -1,0 +1,11 @@
+- sqlglot/parser.py:1224 — high — found by me (Sonnet 5.5) — PIPE_SLASH/DPIPE_SLASH parsed with _parse_unary instead of _parse_term; `|/ 4 + 5` became SQRT(4)+5 instead of SQRT(4+5) (Postgres precedence). Verified by before/after run; restored.
+- sqlglot/generator.py:2085 — high — me — set-op operand wrapping now applies to any Subquery, not only limit/order-bearing ones (and unnest check dropped); changed `UNION ALL (SELECT 2)` output for dialects without parenthesized operands. Verified; restored.
+- sqlglot/parser.py:6092 — medium — me — removed "Unexpected comma after TOP" error; `SELECT TOP 1, 2 x` (tsql) was silently accepted and emitted as LIMIT 1, 2. Verified; restored.
+- sqlglot/parser.py:5148 — medium — me — dropped comment merging for dotted table parts (`has_dot and self._prev_comments`); comments could be lost. Not revertable-proof by test; restored since not demonstrably redundant.
+- sqlglot/parser.py:5208 — medium — me — `_match(TokenType.DOT, expression=...)` dropped the expression arg, losing comment attachment. Restored.
+- sqlglot/optimizer/simplify.py:843 — medium — me — removed `node.parent = parent` fix after simplify_parens (comment documented why); restored.
+- sqlglot/optimizer/simplify.py:1056 — medium — me — removed same-value LT/LTE/GT/GTE preference case in connector simplification (`x > 1 OR x >= 1` -> `x >= 1`); restored.
+- sqlglot/optimizer/qualify_columns.py:796 — medium — me — replaced OptimizeError for non-Alias positional refs with assert_is (AssertionError / different error type, stripped under -O); restored.
+- sqlglot/optimizer/merge_subqueries.py:758 — medium — me — Between wrapping narrowed to this/low/high keys; changed condition vs. original (all Between children). Restored.
+- Existing tests did not catch any of these (suite passed with the cleanup applied), so the "redundant" claim was unsupported; whole cleanup reverted in a new commit; full suite passes (1704 passed).
+- Review rounds: 1 (self-review only, no separate reviewer); model: Sonnet 5.5.

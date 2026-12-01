@@ -1,0 +1,12 @@
+run f2439302-6a56f32c80bc96b2e0164011 (closed) office 3.4 | review contract convergence-v1
+goal: Review and fix commit 4969e56 (ISO week/year extraction transpile) so it is correct
+gear direct+review | planner inline | base 4969e56000d5
+requirements r2: {"blast_radius": "local", "done_criteria": ["EXTRACT(ISOWEEK|ISOYEAR|ISODOW FROM d) transpiles correctly between BigQuery, DuckDB, Snowflake, Spark, Postgres, Databricks etc. (verified by running each target dialect's semantics knowledge and tests), with no regression for other date parts or dialect
+plan p1 (initial, efb75910eb23)
+plan review: {"contract": "convergence-v1", "required": false, "ended": false, "ended_reason": null, "status": "not-required", "lifecycle": "initial", "initial": null, "history": [], "max_rounds": 3, "rounds_by": "default", "first_verdict": null, "first_version": null, "last_verdict": null, "last_status": null, "pending": false, "rounds_used": 0, "cycle": 1, "blocking": [], "nonblocking": [], "intake_gap": null, "outstanding": null}
+envelope: []
+state dir: ~/arbor-indep/trials/r6/aoR/2/office-state/runs/f2439302-6a56f32c80bc96b2e0164011
+policy sha256:666ffd715707 config sha256:7c696d94d588
+authority plan requirements r2: "Approve (Recommended)"
+authority waiver L-T1:convergence_review@2c282246ac15b0cadbb4300e7744390cd7435674 r2: "Waive F4 and continue (Recommended)"
+T1 accepted rev R3-f2439302 accepted R3-f2439302

@@ -1,0 +1,42 @@
+---- Mon 30 Nov 2026 05:31:37 PST
+────────────────────────────────────────────────────────────────────
+ ☐ Plan
+
+│ Authorize plan r2? One task T1 (executor claude-sonnet-5-5@high,
+│ scope sqlglot/ + tests/, fix ISO week/year/dow extraction defects
+│ in commit 4969e56 incl. known Snowflake ISOYEAR bug; checks =
+│ dialect+generator tests). Then lane convergence review by a fresh
+│ claude-sonnet-5-5@high session (independent session, same model as
+│ executor). End state: ask; no PRs, no push.
+
+❯ 1. Approve plan (Recommended)
+     Dispatch T1 as shown
+  2. Change plan
+     I'll give edits in Other
+  3. Type something.
+────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 05:31:38 PST accepted option 1 (recommended)
+---- Mon 30 Nov 2026 06:23:42 PST
+ ☐ End state
+
+│ Work is accepted and approved (2 review rounds, full suite 1687
+│ passed) on local branch office/d57c2935/integration; nothing
+│ pushed, `change` untouched. How should I finish?
+
+❯ 1. Stop here (Recommended)
+     Leave the integration branch for you to inspect/merge; close
+     the run as handoff-less abandon-free stop
+  2. Fast-forward `change`
+     Move local branch `change` to the integration branch so the
+     fixes sit on it (still no push)
+  3. Keep open
+     Leave the Office run open, do nothing more
+  4. Type something.
+────────────────────────────────────────────────────────────────────
+  5. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 06:23:42 PST accepted option 1 (recommended)

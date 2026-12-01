@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/tsql.py b/sqlglot/generators/tsql.py
+index b905a0b30..5cd5d95f3 100644
+--- a/sqlglot/generators/tsql.py
++++ b/sqlglot/generators/tsql.py
+@@ -25,6 +25,7 @@ from sqlglot.time import format_time
+ from collections import defaultdict
+ 
+ DATE_PART_UNMAPPING = {
++    "ISOWEEK": "ISO_WEEK",
+     "WEEKISO": "ISO_WEEK",
+     "DAYOFWEEK": "WEEKDAY",
+     "TIMEZONE_MINUTE": "TZOFFSET",

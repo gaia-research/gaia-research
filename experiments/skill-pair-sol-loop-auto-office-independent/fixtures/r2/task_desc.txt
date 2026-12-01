@@ -1,0 +1,1 @@
+`fix(duckdb): preserve day-of-week numbering across dialects` — it makes day-of-week numbering (zero-based vs one-based weekdays) survive transpilation between all supported dialects.

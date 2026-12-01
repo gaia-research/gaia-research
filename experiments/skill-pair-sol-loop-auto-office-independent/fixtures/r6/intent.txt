@@ -1,0 +1,10 @@
+fix(bigquery): translate ISO week and year extraction
+
+* translate ISO week and year extraction
+
+* fix(dialects): preserve custom extract aliases and share Presto ISO week fields
+
+* docs(generator): restore extract normalization context
+
+---------
+
