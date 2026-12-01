@@ -6,6 +6,12 @@
     "type": "basic"
   },
   {
+    "id": "adversarial-review",
+    "name": "/adversarial-review",
+    "displayName": "Adversarial Review",
+    "type": "basic"
+  },
+  {
     "id": "agent-fusion",
     "name": "/agent-fusion",
     "displayName": "Agent Fusion",
@@ -35,21 +41,27 @@
     "type": "basic"
   },
   {
+    "id": "audio-mixing",
+    "name": "/audio-mixing",
+    "displayName": "Audio Mixing",
+    "type": "basic"
+  },
+  {
     "id": "auto-review",
     "name": "/auto-review",
     "displayName": "Auto-Review",
     "type": "basic"
   },
   {
-    "id": "autonomous-engineering-platform",
-    "name": "/autonomous-engineering-platform",
-    "displayName": "Autonomous Engineering Platform",
-    "type": "basic"
-  },
-  {
     "id": "bioinformatic-sequence-analysis",
     "name": "/bioinformatic-sequence-analysis",
     "displayName": "Bioinformatic Sequence Analysis",
+    "type": "basic"
+  },
+  {
+    "id": "brain-publishing",
+    "name": "/brain-publishing",
+    "displayName": "Brain Publishing",
     "type": "basic"
   },
   {
@@ -137,9 +149,21 @@
     "type": "basic"
   },
   {
+    "id": "context-safe-execution",
+    "name": "/context-safe-execution",
+    "displayName": "Context Safe Execution",
+    "type": "basic"
+  },
+  {
     "id": "core-platform-implementation",
     "name": "/core-platform-implementation",
     "displayName": "Core Platform Implementation",
+    "type": "basic"
+  },
+  {
+    "id": "creative-direction",
+    "name": "/creative-direction",
+    "displayName": "Creative Direction",
     "type": "basic"
   },
   {
@@ -158,6 +182,24 @@
     "id": "data-visualize",
     "name": "/data-visualize",
     "displayName": "Data Visualize",
+    "type": "basic"
+  },
+  {
+    "id": "decision-ticket-planning",
+    "name": "/decision-ticket-planning",
+    "displayName": "Decision Ticket Planning",
+    "type": "basic"
+  },
+  {
+    "id": "deprecation-and-migration",
+    "name": "/deprecation-and-migration",
+    "displayName": "Deprecation and Migration",
+    "type": "basic"
+  },
+  {
+    "id": "design-source-import",
+    "name": "/design-source-import",
+    "displayName": "Design Source Import",
     "type": "basic"
   },
   {
@@ -293,9 +335,27 @@
     "type": "basic"
   },
   {
+    "id": "google-workspace-automation",
+    "name": "/google-workspace-automation",
+    "displayName": "Google Workspace Automation",
+    "type": "basic"
+  },
+  {
+    "id": "gpu-dataframe-acceleration",
+    "name": "/gpu-dataframe-acceleration",
+    "displayName": "GPU DataFrame Acceleration",
+    "type": "basic"
+  },
+  {
     "id": "grant-application-processing",
     "name": "/grant-application-processing",
     "displayName": "Grant Application Processing",
+    "type": "basic"
+  },
+  {
+    "id": "guided-setup-scripting",
+    "name": "/guided-setup-scripting",
+    "displayName": "Guided Setup Scripting",
     "type": "basic"
   },
   {
@@ -341,9 +401,33 @@
     "type": "basic"
   },
   {
+    "id": "interactive-mechanism-illustration",
+    "name": "/interactive-mechanism-illustration",
+    "displayName": "Interactive Mechanism Illustration",
+    "type": "basic"
+  },
+  {
+    "id": "interactive-presentation-authoring",
+    "name": "/interactive-presentation-authoring",
+    "displayName": "Interactive Presentation Authoring",
+    "type": "basic"
+  },
+  {
     "id": "issue-triage",
     "name": "/issue-triage",
     "displayName": "Issue Triage",
+    "type": "basic"
+  },
+  {
+    "id": "knowledge-enrichment",
+    "name": "/knowledge-enrichment",
+    "displayName": "Knowledge Enrichment",
+    "type": "basic"
+  },
+  {
+    "id": "knowledge-query",
+    "name": "/knowledge-query",
+    "displayName": "Knowledge Query",
     "type": "basic"
   },
   {
@@ -371,9 +455,32 @@
     "type": "basic"
   },
   {
+    "id": "mattpocock-misc",
+    "name": "/mattpocock-misc",
+    "displayName": "Matt Pocock Misc",
+    "type": "basic",
+    "prerequisites": [
+      "guardrails",
+      "refactor-code",
+      "skill-authoring"
+    ]
+  },
+  {
     "id": "mcp-integration",
     "name": "/mcp-integration",
     "displayName": "MCP Integration",
+    "type": "basic"
+  },
+  {
+    "id": "mcp-server-deployment",
+    "name": "/mcp-server-deployment",
+    "displayName": "MCP Server Deployment",
+    "type": "basic"
+  },
+  {
+    "id": "media-asset-orchestration",
+    "name": "/media-asset-orchestration",
+    "displayName": "Media Asset Orchestration",
     "type": "basic"
   },
   {
@@ -398,6 +505,12 @@
     "id": "object-detection",
     "name": "/object-detection",
     "displayName": "Object Detection",
+    "type": "basic"
+  },
+  {
+    "id": "observability-instrumentation",
+    "name": "/observability-instrumentation",
+    "displayName": "Observability Instrumentation",
     "type": "basic"
   },
   {
@@ -449,6 +562,12 @@
     "type": "basic"
   },
   {
+    "id": "plain-language-restatement",
+    "name": "/plain-language-restatement",
+    "displayName": "Plain Language Restatement",
+    "type": "basic"
+  },
+  {
     "id": "plan-decompose",
     "name": "/plan-decompose",
     "displayName": "Plan and Decompose",
@@ -497,6 +616,12 @@
     "type": "basic"
   },
   {
+    "id": "pull-request-authoring",
+    "name": "/pull-request-authoring",
+    "displayName": "Pull Request Authoring",
+    "type": "basic"
+  },
+  {
     "id": "quantum-circuit-programming",
     "name": "/quantum-circuit-programming",
     "displayName": "Quantum Circuit Programming",
@@ -506,6 +631,12 @@
     "id": "question-answer",
     "name": "/question-answer",
     "displayName": "Question Answer",
+    "type": "basic"
+  },
+  {
+    "id": "questionnaire-generation",
+    "name": "/questionnaire-generation",
+    "displayName": "Questionnaire Generation",
     "type": "basic"
   },
   {
@@ -566,6 +697,12 @@
     "id": "score-relevance",
     "name": "/score-relevance",
     "displayName": "Score Relevance",
+    "type": "basic"
+  },
+  {
+    "id": "scroll-driven-web-design",
+    "name": "/scroll-driven-web-design",
+    "displayName": "Scroll-Driven Web Design",
     "type": "basic"
   },
   {
@@ -912,6 +1049,16 @@
     ]
   },
   {
+    "id": "animation-performance",
+    "name": "/animation-performance",
+    "displayName": "Animation Performance",
+    "type": "fusion",
+    "prerequisites": [
+      "performance-tuning",
+      "timeline-animation"
+    ]
+  },
+  {
     "id": "architecture-diagram",
     "name": "/architecture-diagram",
     "displayName": "Architecture Diagram",
@@ -953,6 +1100,26 @@
       "code-generation",
       "code-execution",
       "error-interpretation"
+    ]
+  },
+  {
+    "id": "autonomous-engineering-platform",
+    "name": "/autonomous-engineering-platform",
+    "displayName": "Autonomous Engineering Platform",
+    "type": "fusion",
+    "prerequisites": [
+      "verification-before-completion"
+    ]
+  },
+  {
+    "id": "autonomous-pr-delivery",
+    "name": "/autonomous-pr-delivery",
+    "displayName": "Autonomous PR Delivery",
+    "type": "fusion",
+    "prerequisites": [
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "verification-before-completion"
     ]
   },
   {
@@ -1043,6 +1210,17 @@
     ]
   },
   {
+    "id": "codebase-graph-retrieval",
+    "name": "/codebase-graph-retrieval",
+    "displayName": "Codebase Graph Retrieval",
+    "type": "fusion",
+    "prerequisites": [
+      "knowledge-graph-build",
+      "retrieve",
+      "context-compression"
+    ]
+  },
+  {
     "id": "collaborative-diagramming",
     "name": "/collaborative-diagramming",
     "displayName": "Collaborative Diagramming",
@@ -1050,6 +1228,16 @@
     "prerequisites": [
       "api-call",
       "data-visualize"
+    ]
+  },
+  {
+    "id": "company-knowledge-management",
+    "name": "/company-knowledge-management",
+    "displayName": "Company Knowledge Management",
+    "type": "fusion",
+    "prerequisites": [
+      "domain-modeling",
+      "knowledge-management"
     ]
   },
   {
@@ -1073,6 +1261,16 @@
     "prerequisites": [
       "agent-environment-setup",
       "core-platform-implementation"
+    ]
+  },
+  {
+    "id": "concept-synthesis",
+    "name": "/concept-synthesis",
+    "displayName": "Concept Synthesis",
+    "type": "fusion",
+    "prerequisites": [
+      "knowledge-management",
+      "logical-inference"
     ]
   },
   {
@@ -1125,6 +1323,7 @@
     "type": "fusion",
     "prerequisites": [
       "code-generation",
+      "ui-audit",
       "vision-qa"
     ]
   },
@@ -1250,16 +1449,20 @@
     "displayName": "mattpocock-engineering",
     "type": "fusion",
     "prerequisites": [
+      "agent-environment-setup",
       "autonomous-debug",
+      "code-explain",
+      "domain-modeling",
+      "grill-with-docs",
+      "issue-triage",
+      "prd-generation",
+      "prototype",
       "refactor-code",
       "vertical-slice-planning",
-      "prd-generation",
-      "issue-triage",
-      "ubiquitous-language",
-      "code-explain",
-      "grill-with-docs",
-      "prototype",
-      "agent-environment-setup"
+      "requesting-code-review",
+      "research",
+      "decision-ticket-planning",
+      "guided-setup-scripting"
     ]
   },
   {
@@ -1379,6 +1582,19 @@
     ]
   },
   {
+    "id": "gbrain",
+    "name": "/gbrain",
+    "displayName": "GBrain",
+    "type": "fusion",
+    "prerequisites": [
+      "brain-publishing",
+      "concept-synthesis",
+      "knowledge-management",
+      "knowledge-query",
+      "personal-knowledge-management"
+    ]
+  },
+  {
     "id": "generative-media",
     "name": "/generative-media",
     "displayName": "Generative Media",
@@ -1447,22 +1663,12 @@
     ]
   },
   {
-    "id": "grill-me",
-    "name": "/grill-me",
-    "displayName": "Grill Me",
-    "type": "fusion",
-    "prerequisites": [
-      "design-review",
-      "self-critique"
-    ]
-  },
-  {
     "id": "grill-with-docs",
     "name": "/grill-with-docs",
     "displayName": "Grill With Docs",
     "type": "fusion",
     "prerequisites": [
-      "grill-me",
+      "interview-me",
       "ubiquitous-language",
       "document-editing"
     ]
@@ -1498,6 +1704,26 @@
       "document-editing",
       "audience-model",
       "format-output"
+    ]
+  },
+  {
+    "id": "interview-me",
+    "name": "/interview-me",
+    "displayName": "Grill Me",
+    "type": "fusion",
+    "prerequisites": [
+      "design-review",
+      "self-critique"
+    ]
+  },
+  {
+    "id": "knowledge-aware-frontend",
+    "name": "/knowledge-aware-frontend",
+    "displayName": "Knowledge-Aware Frontend",
+    "type": "fusion",
+    "prerequisites": [
+      "knowledge-management",
+      "web-best-practices"
     ]
   },
   {
@@ -1582,6 +1808,17 @@
     "prerequisites": [
       "context-compression",
       "retrieve"
+    ]
+  },
+  {
+    "id": "merge-ready-pr-delivery",
+    "name": "/merge-ready-pr-delivery",
+    "displayName": "Merge-Ready PR Delivery",
+    "type": "fusion",
+    "prerequisites": [
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "verification-before-completion"
     ]
   },
   {
@@ -1751,6 +1988,33 @@
     ]
   },
   {
+    "id": "pr-ci-monitoring",
+    "name": "/pr-ci-monitoring",
+    "displayName": "PR CI Monitoring",
+    "type": "fusion",
+    "prerequisites": [
+      "receiving-code-review",
+      "workflow-automation"
+    ]
+  },
+  {
+    "id": "pr-lifecycle-orchestration",
+    "name": "/pr-lifecycle-orchestration",
+    "displayName": "PR Lifecycle Orchestration",
+    "type": "fusion",
+    "prerequisites": [
+      "autonomous-pr-delivery",
+      "merge-ready-pr-delivery",
+      "receiving-code-review",
+      "finishing-a-development-branch",
+      "pr-ci-monitoring",
+      "format-output",
+      "multi-agent-debate",
+      "pull-request-authoring",
+      "stale-pr-reconciliation"
+    ]
+  },
+  {
     "id": "prd-generation",
     "name": "/prd-generation",
     "displayName": "PRD Generation",
@@ -1772,6 +2036,16 @@
     ]
   },
   {
+    "id": "product-design-review",
+    "name": "/product-design-review",
+    "displayName": "Product Design Review",
+    "type": "fusion",
+    "prerequisites": [
+      "design-generation",
+      "design-review"
+    ]
+  },
+  {
     "id": "productivity",
     "name": "/productivity",
     "displayName": "mattpocock-productivity",
@@ -1779,8 +2053,21 @@
     "prerequisites": [
       "agent-handoff",
       "context-compression",
-      "grill-me",
-      "tool-creation"
+      "interview-me",
+      "tool-creation",
+      "knowledge-management",
+      "questionnaire-generation",
+      "plain-language-restatement"
+    ]
+  },
+  {
+    "id": "project-launch-video-production",
+    "name": "/project-launch-video-production",
+    "displayName": "Project Launch Video Production",
+    "type": "fusion",
+    "prerequisites": [
+      "creative-direction",
+      "video-composition"
     ]
   },
   {
@@ -1877,6 +2164,17 @@
       "autonomous-debug",
       "evaluate-output",
       "plan-and-execute"
+    ]
+  },
+  {
+    "id": "reference-guided-visual-iteration",
+    "name": "/reference-guided-visual-iteration",
+    "displayName": "Reference-Guided Visual Iteration",
+    "type": "fusion",
+    "prerequisites": [
+      "code-generation",
+      "evaluate-output",
+      "vision-qa"
     ]
   },
   {
@@ -2057,11 +2355,11 @@
     "displayName": "mattpocock-skills",
     "type": "fusion",
     "prerequisites": [
+      "domain-modeling",
       "engineering-discipline",
+      "mattpocock-misc",
       "productivity",
-      "personal",
-      "tool-creation",
-      "ubiquitous-language"
+      "tool-creation"
     ]
   },
   {
@@ -2084,6 +2382,16 @@
       "security-audit",
       "prompt-injection-defense",
       "skill-discovery"
+    ]
+  },
+  {
+    "id": "stale-pr-reconciliation",
+    "name": "/stale-pr-reconciliation",
+    "displayName": "Stale PR Reconciliation",
+    "type": "fusion",
+    "prerequisites": [
+      "git-diff-risk-analysis",
+      "git-integration"
     ]
   },
   {
@@ -2145,6 +2453,16 @@
     "prerequisites": [
       "hypothesis-generate",
       "error-interpretation"
+    ]
+  },
+  {
+    "id": "task-depth-enforcement",
+    "name": "/task-depth-enforcement",
+    "displayName": "Task Depth Enforcement",
+    "type": "fusion",
+    "prerequisites": [
+      "plan-decompose",
+      "verification-before-completion"
     ]
   },
   {
@@ -2232,6 +2550,16 @@
     ]
   },
   {
+    "id": "ui-red-teaming",
+    "name": "/ui-red-teaming",
+    "displayName": "UI Red Teaming",
+    "type": "fusion",
+    "prerequisites": [
+      "adversarial-robustness-testing",
+      "ui-audit"
+    ]
+  },
+  {
     "id": "using-git-worktrees",
     "name": "/using-git-worktrees",
     "displayName": "Using Git Worktrees",
@@ -2296,6 +2624,16 @@
       "speech-to-text",
       "question-answer",
       "text-to-speech"
+    ]
+  },
+  {
+    "id": "voice-knowledge-ingestion",
+    "name": "/voice-knowledge-ingestion",
+    "displayName": "Voice Knowledge Ingestion",
+    "type": "fusion",
+    "prerequisites": [
+      "knowledge-harvest",
+      "voice-agent"
     ]
   },
   {
