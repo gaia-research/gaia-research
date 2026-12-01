@@ -1,0 +1,5 @@
+r6 aoRsl trials 3, 4, 5 (first attempt, 2026-12-01 ~10:50-10:57 PST): INVALID, not scored.
+Trial 3 was cut off at 239 s while the first Sol review was running; trials 4 and 5 exited in 1-4 s.
+Cause: the Claude account used for all earlier executor runs lost Claude Code access mid-campaign
+(API error 403 oauth_not_allowed_for_organization, then "Not logged in"). Not a skill failure.
+The three trials were re-run from scratch under a second authenticated Claude account, same model alias.

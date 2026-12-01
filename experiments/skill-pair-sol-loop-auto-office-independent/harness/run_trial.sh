@@ -20,7 +20,7 @@ echo "$PROMPT" > $T/prompt.txt; date +%s > $T/start
 echo "== trial $FXN/$ARM/$N starting $(date)"
 case $ARM in
   pC|slC|slCA)
-    CLAUDE_CONFIG_DIR=~/.cswap/database CODEX_HOME=$ROOT/homes/codex command claude -p --model sonnet --setting-sources project --strict-mcp-config \
+    CLAUDE_CONFIG_DIR=${BENCH_CLAUDE_CONFIG_DIR:-$HOME/.cswap/database} CODEX_HOME=$ROOT/homes/codex command claude -p --model sonnet --setting-sources project --strict-mcp-config \
       --dangerously-skip-permissions --output-format stream-json --verbose "$PROMPT" > $T/out/stream.jsonl 2> $T/out/stderr.txt ;;
   pS)  CODEX_HOME=$ROOT/homes/codex    codex exec --json --dangerously-bypass-approvals-and-sandbox -C $T/repo "$PROMPT" > $T/out/stream.jsonl 2> $T/out/stderr.txt ;;
   slS) CODEX_HOME=$ROOT/homes/codex-sl codex exec --json --dangerously-bypass-approvals-and-sandbox -C $T/repo "$PROMPT" > $T/out/stream.jsonl 2> $T/out/stderr.txt ;;
