@@ -58,9 +58,10 @@ a confirmed claim. Sol Loop alone has one fixture and stays inconclusive.
   findings as out of scope; in r6 pair 1 Sol's verdict stayed CHANGES with the
   blocker disputed and no edit made.
 - Auto Office: 8 review-gear runs; 7 landed, 1 stalled 47 min and never
-  landed (r2 trial 2). 3 of 8 needed an operator waiver at a review-exhaustion
-  gate, each time over a reviewer demand for `OFFICE_SELF_REVIEW.md`, a file
-  Office removes at submit. The frozen prompt asks for a ledger outside the
+  landed (r2 trial 2). 3 of 8 reached a review-exhaustion gate (r2 trials 2
+  and 3, r6 trial 2); two of those landed only after an operator waiver, both
+  over a reviewer demand for `OFFICE_SELF_REVIEW.md`, a file Office removes
+  at submit. The frozen prompt asks for a ledger outside the
   repository, which may contribute to that demand.
 - Reviewer actually used by Auto Office was not stable: Claude Sonnet in r2
   trial 1 and all five r6 trials, Codex GPT Luna in r2 trials 2 and 3. On r6
