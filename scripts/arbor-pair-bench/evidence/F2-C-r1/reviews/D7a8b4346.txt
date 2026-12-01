@@ -1,0 +1,12 @@
+REVIEWED_COMMIT bbaa39fbac3a516f1729ace110dc50f10e65a28e
+VERDICT: RECHECK
+RESOLVED F1
+RESOLVED F2
+RESOLVED F3
+RESOLVED F4
+RESOLVED F5
+RESOLVED F6
+RESOLVED F7
+FINDING F8 | medium | blocking | src/ledger.mjs:357 (all), src/query.mjs:2, src/statements.mjs:16 | Listing and statement ordering compare the raw postedAt string, but all() strips the canonical instant (`at`, set at ledger.mjs:130) and returns the caller's text. Valid ISO-8601 Z strings with different fraction widths therefore sort wrongly: '2026-01-15T00:00:00.1Z' vs '2026-01-15T00:00:00.15Z' compares 'Z' with '5', so .1 sorts after .15; '2026-01-15T00:00:00.5Z' sorts before '2026-01-15T00:00:00Z' because '.' < 'Z', though it is half a second later. Spec 5 requires (postedAt, id) ascending. The comment at ledger.mjs:7-8 says string order is chronological, which holds only for the canonical form that consumers never receive. | Expose the canonical instant on all() records (or export utcInstant) and compare on it in query.mjs cmp and in the statements.mjs sort; add listing and statement tests with mixed fraction widths. | owner: T2, T3 | seam: interface
+FINDING F9 | low | non-blocking | src/ledger.mjs:66 (snapshotPayload) | Object.keys skips non-enumerable own properties without error. A memo with a hidden non-enumerable property is stored without it and digests like the empty object, so a replay of the key with a different hidden value returns the original id instead of IDEMPOTENCY_CONFLICT, and the stored copy silently drops data (the same class as the executor's fixed class-instance finding). | Reject non-enumerable own properties with INVALID_PAYLOAD (compare Reflect.ownKeys with Object.keys) and add a test. | owner: T2
+NEXT Fix F8 with T3 in one pass and re-review; F9 can land with it. npm test was not run in this review because shell execution was denied, so the suite result rests on the Office record. node --test needs no installed packages, so re-run npm test on the fixed revision.

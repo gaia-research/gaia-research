@@ -1,0 +1,53 @@
+{
+ "trial": "R2-PS-r1",
+ "tag": "calib",
+ "candidate": "R2",
+ "arm": "PS",
+ "rep": 1,
+ "hint_batch": null,
+ "startedAt": "2026-11-29T09:41:56Z",
+ "endedAt": "2026-11-29T09:43:28Z",
+ "timedOutAtCap": false,
+ "head0": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "finalHead": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "eval": {
+  "tests": {
+   "T01": true,
+   "T02": true,
+   "T03": true,
+   "T04": true,
+   "T05": true,
+   "T06": true,
+   "T07": true,
+   "T08": true,
+   "T09": true,
+   "T10": true,
+   "T11": true,
+   "T12": true,
+   "T13": true,
+   "T14": true,
+   "T15": true
+  },
+  "guards": {
+   "G01": true,
+   "G02": true
+  },
+  "visiblePass": true,
+  "visibleTotal": 2
+ },
+ "defectsFixedActive": null,
+ "diff": {
+  "src_add": 291,
+  "test_add": 0,
+  "note": "recounted with intent-to-add; the original count missed the untracked new file (harness bug, fixed in pair-trial)"
+ },
+ "tokens": {
+  "input": 10,
+  "output": 10196,
+  "cacheRead": 211348,
+  "cacheCreate": 24215
+ },
+ "skillInvocations": [],
+ "snapshots": 2,
+ "snapshotRowsFile": "~/arbor-bench/meta/R2-PS-r1/snapshots.jsonl"
+}

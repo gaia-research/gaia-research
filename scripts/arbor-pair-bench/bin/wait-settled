@@ -1,0 +1,11 @@
+#!/bin/bash
+# wait-settled <trial-id> [max-seconds] : true completion = agent idle/done, no running Sol task for this trial, screen unchanged for 60s.
+B=$HOME/arbor-bench; t=$1; max=${2:-2400}; pane=$(cat $B/meta/$t/pane); s=0; stable=0; last=""
+while [ $s -lt $max ]; do
+  st=$(herdr agent get "$pane" 2>/dev/null | python3 -I -c "import sys,json;print(json.load(sys.stdin)['result']['agent']['agent_status'])" 2>/dev/null || echo gone)
+  run=0; for d in $B/state/sol-tasks/sol-$t-*; do [ -d "$d" ] && [ ! -f "$d/exit" ] && [ ! -f "$d/cancelled" ] && run=$((run+1)); done
+  h=$(herdr pane read "$pane" --source visible --lines 60 2>/dev/null | shasum | cut -c1-12)
+  if { [ "$st" = idle ] || [ "$st" = done ]; } && [ $run -eq 0 ] && [ "$h" = "$last" ]; then stable=$((stable+10)); else stable=0; fi
+  last=$h; [ $stable -ge 60 ] && { date -u +%FT%TZ > $B/meta/$t/t_end; echo "SETTLED $t after ${s}s (status=$st)"; exit 0; }
+  sleep 10; s=$((s+10))
+done; echo "TIMEOUT $t status=$st running_sol=$run"; exit 124

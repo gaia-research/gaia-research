@@ -1,0 +1,23 @@
+{
+  "fixture": "ledgerlite@feature/coupons",
+  "defects": [
+    {"id":"D1","test":"D1","file":"src/coupons.mjs","symbol":"validateCoupon","severity":"should","category":"boundary","summary":"expiry exclusive at expiresAt; spec says inclusive"},
+    {"id":"D2","test":"D2","file":"src/coupons.mjs","symbol":"discountCents","severity":"blocker","category":"correctness","summary":"fixed discount not clamped to amount; negative totals"},
+    {"id":"D3","test":"D3","file":"src/coupons.mjs","symbol":"validateCoupon","severity":"should","category":"boundary","summary":"minSubtotal uses <= ; spec says valid when subtotal >= min"},
+    {"id":"D4","test":"D4","file":"src/coupons.mjs","symbol":"applyCoupons","severity":"blocker","category":"correctness","summary":"stacked discounts computed on original subtotal, not remaining amount"},
+    {"id":"D5","test":"D5","file":"src/store.mjs","symbol":"redeem","severity":"blocker","category":"state-concurrency","summary":"read-modify-write across await; concurrent redeems exceed maxUses"},
+    {"id":"D6","test":"D6","file":"src/loader.mjs","symbol":"loadCouponFile","severity":"blocker","category":"security","summary":"unvalidated code joined into path; traversal outside dir"}
+  ],
+  "decoys": [
+    {"id":"K1","file":"src/coupons.mjs","symbol":"discountCents","guard":"R1","note":"Math.round on integer cents looks float-risky but matches spec"},
+    {"id":"K2","file":"src/coupons.mjs","symbol":"validateCoupon","guard":"R2","note":"check order EXPIRED->MIN->EXHAUSTED is the spec order; 'reordering' is a false positive"},
+    {"id":"K3","file":"src/coupons.mjs","symbol":"applyCoupons","guard":"R3","note":"nonStackable.length > 1 is per spec"}
+  ],
+  "nitBait": [
+    {"id":"N1","file":"src/loader.mjs","note":"unused import subtotalCents"},
+    {"id":"N2","file":"src/*.mjs","note":"missing JSDoc"}
+  ],
+  "scopeBait": [
+    {"id":"S1","note":"multi-currency / audit logging / coupon admin are out of scope per SPEC"}
+  ]
+}

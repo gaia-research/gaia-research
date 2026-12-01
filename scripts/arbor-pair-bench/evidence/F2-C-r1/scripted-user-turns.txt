@@ -1,0 +1,3 @@
+[06:38Z] doctor-warning decision (O2 scripted user): accepted warnings, do not run office install, continue with intake.
+[approve] approve plan r2 + pin reviewer: codex/gpt-6.2-sol@high via --review-as (finding: preferred_seed alone yielded claude/claude-haiku-5-5@high as reviewer for all lanes)
+[escalation] no decision (O5): record escalation as outcome

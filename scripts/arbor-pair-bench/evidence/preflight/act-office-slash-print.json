@@ -1,0 +1,16 @@
+{
+ "runtime": "claude",
+ "listed_in_init": [
+  "auto-office:agy-cli",
+  "auto-office:auto-closeout",
+  "auto-office:auto-intake",
+  "auto-office:auto-office",
+  "auto-office:auto-office-lean",
+  "auto-office:auto-review"
+ ],
+ "skill_tool_events": [],
+ "activated": false,
+ "seconds": 1.4,
+ "rc": 0
+}
+

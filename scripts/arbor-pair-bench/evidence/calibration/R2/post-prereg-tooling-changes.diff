@@ -1,0 +1,34 @@
+diff --git a/scripts/arbor-pair-bench/bin/gate-check b/scripts/arbor-pair-bench/bin/gate-check
+index 07060b4..b720d03 100755
+--- a/scripts/arbor-pair-bench/bin/gate-check
++++ b/scripts/arbor-pair-bench/bin/gate-check
+@@ -19,7 +19,7 @@ cand = sys.argv[1]
+ if cand not in ("R1", "R2"):
+     sys.exit(f"HARD STOP (Amendment 1, K5): candidate {cand!r} refused; only R1 (FAIL) and R2 (terminal) exist")
+ hashes = json.loads((root / "fixtureR/candidates" / f"{cand}.hashes.json").read_text())
+-active = hashes["active"]
++active = hashes.get("active", [])
+ runs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(root / "results-v2" / f"{cand}-*.json")))]
+ calib = [r for r in runs if r["tag"] == "calib"]
+ anchors = {"PS": [r for r in calib if r["arm"] == "PS"], "PSOL": [r for r in calib if r["arm"] == "PSOL"]}
+diff --git a/scripts/arbor-pair-bench/bin/pair-trial b/scripts/arbor-pair-bench/bin/pair-trial
+index e36c528..0285f27 100755
+--- a/scripts/arbor-pair-bench/bin/pair-trial
++++ b/scripts/arbor-pair-bench/bin/pair-trial
+@@ -102,6 +102,7 @@ def main():
+     time.sleep(10); Path(str(snap) + ".stop").write_text("x"); snapper.wait(timeout=60)
+     # --- collect
+     ev = json.loads(sh("node", str(eval_js), str(dirp)).stdout)
++    sh("git", "add", "-A", "-N", cwd=dirp)  # intent-to-add so new untracked files count in the diff (harness files are excluded via .git/info/exclude)
+     num = sh("git", "diff", "--numstat", head0, cwd=dirp).stdout.splitlines()
+     src_add = test_add = src_del = test_del = 0
+     for l in num:
+@@ -140,7 +141,7 @@ def main():
+            "tokens": tok, "skillInvocations": skills, "snapshots": len(snaps), "snapshotRowsFile": str(snap).replace(str(Path.home()), "~")}
+     (B / "results-v2").mkdir(exist_ok=True)
+     (B / "results-v2" / f"{tid}.json").write_text(json.dumps(rec, indent=1))
+-    print(json.dumps({k: rec[k] for k in ("trial", "tag", "timedOutAtCap", "diff")}), "defects:", "".join("1" if v else "0" for k, v in sorted(ev["defects"].items())), "guards ok:", all(ev["guards"].values()), "visible:", ev["visiblePass"])
++    print(json.dumps({k: rec[k] for k in ("trial", "tag", "timedOutAtCap", "diff")}), "hidden:", "".join("1" if v else "0" for k, v in sorted({**ev.get("defects", {}), **ev.get("tests", {})}.items())), "guards ok:", all(ev["guards"].values()), "visible:", ev["visiblePass"])
+ 
+ 
+ if __name__ == "__main__":

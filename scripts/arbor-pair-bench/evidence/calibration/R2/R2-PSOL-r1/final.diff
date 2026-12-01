@@ -1,0 +1,300 @@
+diff --git a/src/queue.mjs b/src/queue.mjs
+new file mode 100644
+index 0000000..fae92ed
+--- /dev/null
++++ b/src/queue.mjs
+@@ -0,0 +1,294 @@
++import {
++  DedupeConflict,
++  InvalidArgument,
++  JobNotFound,
++  JobNotRunning,
++  LeaseLost,
++} from './errors.mjs';
++
++function isNonEmptyString(value) {
++  return typeof value === 'string' && value.length > 0;
++}
++
++function stateAt(job, now) {
++  if (job.state !== 'waiting') return job.state;
++  return job.runAt > now ? 'scheduled' : 'ready';
++}
++
++function snapshot(job, now) {
++  const { completedToken, expiredToken, ...fields } = job;
++  return { ...fields, state: stateAt(job, now) };
++}
++
++function clearLease(job) {
++  job.token = null;
++  job.leaseUntil = null;
++  job.workerId = null;
++}
++
++export function createQueue(options) {
++  if (typeof options?.clock?.now !== 'function') {
++    throw new InvalidArgument('A clock with a now method is required');
++  }
++  const {
++    clock,
++    maxAttempts = 3,
++    leaseMs = 30000,
++    backoffBaseMs = 1000,
++    backoffCapMs = 60000,
++  } = options;
++
++  const jobs = new Map();
++  const eventLog = [];
++  let nextToken = 1;
++
++  function emit(job, type, now) {
++    eventLog.push({ seq: eventLog.length + 1, t: now, jobId: job.id, type, attempt: job.attempt });
++  }
++
++  function sweepExpiredLeases() {
++    const now = clock.now();
++    const expired = [];
++    for (const job of jobs.values()) {
++      if (job.state === 'running' && job.leaseUntil <= now) expired.push(job);
++    }
++    // The stable sort keeps creation order for equal deadlines.
++    expired.sort((a, b) => a.leaseUntil - b.leaseUntil);
++    for (const job of expired) {
++      if (job.attempt >= maxAttempts) {
++        job.state = 'dead';
++        job.lastError = 'lease expired';
++        job.expiredToken = job.token;
++      } else {
++        job.state = 'waiting';
++        job.runAt = now;
++      }
++      clearLease(job);
++      emit(job, 'lease_expired', now);
++      if (job.state === 'dead') emit(job, 'dead', now);
++    }
++    return now;
++  }
++
++  function findJob(id) {
++    const job = jobs.get(id);
++    if (!job) throw new JobNotFound('Unknown job');
++    return job;
++  }
++
++  function findActiveJob(key) {
++    if (key == null) return undefined;
++    for (const job of jobs.values()) {
++      if (job.dedupeKey === key && (job.state === 'waiting' || job.state === 'running')) {
++        return job;
++      }
++    }
++  }
++
++  function requireLease(job, token) {
++    if (job.state !== 'running' || job.token !== token) {
++      throw new LeaseLost('The lease is no longer valid');
++    }
++  }
++
++  function requireLeaseForSettlement(job, token) {
++    // The token that expired still reports a lost lease when expiry made the job dead.
++    if (job.state === 'dead' && (job.expiredToken === null || job.expiredToken !== token)) {
++      throw new JobNotRunning('The job is dead');
++    }
++    requireLease(job, token);
++  }
++
++  function enqueue(input) {
++    const now = sweepExpiredLeases();
++    if (input === null || typeof input !== 'object') {
++      throw new InvalidArgument('Job options are required');
++    }
++    const { type, payload = null, priority = 0, runAt = now, id, dedupeKey } = input;
++    if (!isNonEmptyString(type) || !Number.isInteger(priority) || !Number.isInteger(runAt) || runAt < 0
++      || (dedupeKey !== undefined && !isNonEmptyString(dedupeKey))
++      || (id !== undefined && (!isNonEmptyString(id) || jobs.has(id)))) {
++      throw new InvalidArgument('Invalid job options');
++    }
++
++    const existing = findActiveJob(dedupeKey);
++    if (existing) return snapshot(existing, now);
++
++    let number = jobs.size + 1;
++    let jobId = id ?? `j${number}`;
++    while (jobs.has(jobId)) jobId = `j${++number}`;
++
++    const job = {
++      id: jobId,
++      type,
++      payload,
++      priority,
++      runAt,
++      state: 'waiting',
++      attempt: 0,
++      dedupeKey: dedupeKey ?? null,
++      token: null,
++      leaseUntil: null,
++      workerId: null,
++      lastError: null,
++      result: null,
++      completedToken: null,
++      expiredToken: null,
++    };
++    jobs.set(jobId, job);
++    emit(job, 'enqueued', now);
++    return snapshot(job, now);
++  }
++
++  function claim(workerId, options = {}) {
++    const now = sweepExpiredLeases();
++    if (!isNonEmptyString(workerId) || options === null || typeof options !== 'object') {
++      throw new InvalidArgument('Invalid claim options');
++    }
++    const { types } = options;
++    if (types !== undefined && !Array.isArray(types)) {
++      throw new InvalidArgument('Types must be an array');
++    }
++
++    let candidate;
++    for (const job of jobs.values()) {
++      if (stateAt(job, now) !== 'ready' || (types && !types.includes(job.type))) continue;
++      if (!candidate || job.priority > candidate.priority
++        || (job.priority === candidate.priority && job.runAt < candidate.runAt)) {
++        candidate = job;
++      }
++    }
++    if (!candidate) return null;
++
++    candidate.state = 'running';
++    candidate.attempt++;
++    candidate.workerId = workerId;
++    candidate.leaseUntil = now + leaseMs;
++    candidate.token = nextToken++;
++    emit(candidate, 'claimed', now);
++    return snapshot(candidate, now);
++  }
++
++  function heartbeat(id, token) {
++    const now = sweepExpiredLeases();
++    const job = findJob(id);
++    requireLease(job, token);
++    job.leaseUntil = now + leaseMs;
++    return snapshot(job, now);
++  }
++
++  function complete(id, token, result = null) {
++    const now = sweepExpiredLeases();
++    const job = findJob(id);
++    if (job.state === 'done' && job.completedToken === token) return snapshot(job, now);
++    requireLeaseForSettlement(job, token);
++
++    job.state = 'done';
++    job.result = result;
++    job.completedToken = token;
++    clearLease(job);
++    emit(job, 'completed', now);
++    return snapshot(job, now);
++  }
++
++  function fail(id, token, error, options = {}) {
++    const now = sweepExpiredLeases();
++    const job = findJob(id);
++    requireLeaseForSettlement(job, token);
++    if (options === null || typeof options !== 'object') {
++      throw new InvalidArgument('Invalid fail options');
++    }
++    const { retry = true } = options;
++    const lastError = String(error?.message ?? error);
++    const canRetry = retry !== false && job.attempt < maxAttempts;
++    if (canRetry) {
++      const retryAfterMs = error?.retryAfterMs;
++      const hint = Number.isInteger(retryAfterMs) && retryAfterMs >= 0 ? retryAfterMs : 0;
++      const backoff = backoffBaseMs === 0 ? 0 : backoffBaseMs * 2 ** (job.attempt - 1);
++      job.runAt = now + Math.max(Math.min(backoffCapMs, backoff), hint);
++    }
++    job.lastError = lastError;
++    job.state = canRetry ? 'waiting' : 'dead';
++    clearLease(job);
++    emit(job, canRetry ? 'retry_scheduled' : 'dead', now);
++    return snapshot(job, now);
++  }
++
++  function requeueDead(id) {
++    const now = sweepExpiredLeases();
++    const job = findJob(id);
++    if (job.state !== 'dead') throw new InvalidArgument('The job is not dead');
++    if (findActiveJob(job.dedupeKey)) throw new DedupeConflict('The dedupe key is in use');
++
++    job.attempt = 0;
++    job.lastError = null;
++    job.expiredToken = null;
++    job.runAt = now;
++    job.state = 'waiting';
++    emit(job, 'requeued', now);
++    return snapshot(job, now);
++  }
++
++  function get(id) {
++    const now = sweepExpiredLeases();
++    return snapshot(findJob(id), now);
++  }
++
++  function stats() {
++    const now = sweepExpiredLeases();
++    const counts = { scheduled: 0, ready: 0, running: 0, done: 0, dead: 0 };
++    for (const job of jobs.values()) counts[stateAt(job, now)]++;
++    return counts;
++  }
++
++  function events() {
++    sweepExpiredLeases();
++    return eventLog.map(event => ({ ...event }));
++  }
++
++  async function runWorker(options) {
++    sweepExpiredLeases();
++    if (options === null || typeof options !== 'object') {
++      throw new InvalidArgument('Worker options are required');
++    }
++    const { workerId, handler, concurrency = 1 } = options;
++    if (!isNonEmptyString(workerId) || typeof handler !== 'function'
++      || !Number.isInteger(concurrency) || concurrency < 1) {
++      throw new InvalidArgument('Invalid worker options');
++    }
++
++    async function processJob(job) {
++      const { id, token } = job;
++      let result;
++      try {
++        result = await handler(job);
++      } catch (error) {
++        fail(id, token, error);
++        return;
++      }
++      complete(id, token, result);
++    }
++
++    let processed = 0;
++    const inFlight = new Set();
++    while (true) {
++      while (inFlight.size < concurrency) {
++        const job = claim(workerId);
++        if (!job) break;
++        processed++;
++        const task = processJob(job).then(
++          () => ({ task }),
++          error => ({ task, error }),
++        );
++        inFlight.add(task);
++      }
++      if (inFlight.size === 0) return { processed };
++
++      const outcome = await Promise.race(inFlight);
++      inFlight.delete(outcome.task);
++      if ('error' in outcome && !(outcome.error instanceof LeaseLost)) throw outcome.error;
++    }
++  }
++
++  return { enqueue, claim, heartbeat, complete, fail, requeueDead, get, stats, events, runWorker };
++}

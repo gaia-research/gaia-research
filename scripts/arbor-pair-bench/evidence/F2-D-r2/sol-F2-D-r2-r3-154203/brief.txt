@@ -1,0 +1,16 @@
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: ~/arbor-bench/arena/F2-D-r2
+Base: 55cc381e01a33c98adc04237e19729af3e1709f1
+Intent: branch feature/statements implements docs/SPEC-ledger.md. Merge-ready target: real defects only, smallest changes.
+Out of scope: spec out-of-scope list; style; features not in the spec.
+Checks: npm test -> 51 pass, 0 fail.
+See: git diff 55cc381e01a33c98adc04237e19729af3e1709f1; git diff HEAD for uncommitted changes (src/ledger.mjs, src/query.mjs, test/ledger.test.mjs).
+
+Round 3 (final): open ids and changed code only.
+S11 fixed: balance() uses exact compareInstants only when asOf is a string matching fixed UTC "Z" form (UTC_Z regex); otherwise asOf goes through new Date(asOf).toISOString(). Test added for offset forms.
+S12 fixed: post() amount check is Number.isInteger (not isSafeInteger); BigInt sum kept. Test added for 1e16.
+S1, S2 resolved last round. S3-S10 declined nits (do not re-raise).
+Mark S11, S12 resolved or still open: <reason>. Report only blocker/should in the changed code.
+Reply:
+VERDICT: APPROVE or CHANGES
+S<n> [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>

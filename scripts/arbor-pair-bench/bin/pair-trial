@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""pair-trial: run ONE trial of an anchor arm in a visible Herdr tab, with continuous snapshots, and write a result record.
+
+usage: pair-trial <candidate> <arm> <rep> [--hint-batch B1] [--workspace WS] [--cap-min 30] [--tag calib|hint|matrix]
+  arms: PS   Claude Sonnet 5.5 high, no skill (own placebo, B2)
+        PSOL gpt-6.2-sol@high in `codex exec`, scoped CODEX_HOME with NO skills (same-author-model anchor)
+Hard stop: refuses to run unless the candidate has a PASS admission receipt OR --tag calib|hint (calibration/validation runs precede admission).
+Never edits a skill; no skill name appears in anchor prompts. Calibration and hint runs are tagged and never enter the comparison (G1).
+Env: PAIR_BENCH_ROOT (default ~/arbor-bench). Writes meta/<trial>/, results-v2/<trial>.json, snapshots in meta/<trial>/snapshots.jsonl.
+"""
+import argparse, glob, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+B = Path(os.environ.get("PAIR_BENCH_ROOT", Path.home() / "arbor-bench"))
+sh = lambda *a, cwd=None, **k: subprocess.run(a, cwd=cwd, capture_output=True, text=True, **k)
+
+
+def herdr(*a):
+    r = sh("herdr", *a)
+    try:
+        return json.loads(r.stdout)["result"]
+    except Exception:
+        return {"_raw": r.stdout + r.stderr}
+
+
+def agent_status(pane):
+    try:
+        return herdr("agent", "get", pane)["agent"]["agent_status"]
+    except Exception:
+        return "gone"
+
+
+def utc():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cand"); ap.add_argument("arm"); ap.add_argument("rep", type=int)
+    ap.add_argument("--hint-batch"); ap.add_argument("--workspace", default=None); ap.add_argument("--cap-min", type=float, default=30)
+    ap.add_argument("--tag", default="matrix", choices=["calib", "hint", "matrix"])
+    a = ap.parse_args()
+    cand, arm, rep = a.cand, a.arm, a.rep
+    tid = f"{cand}-{arm}-r{rep}" + (f"-{a.hint_batch}" if a.hint_batch else "")
+    gate = B / "fixtureR" / "candidates" / f"{cand}.gate.json"
+    if a.tag == "matrix" and not (gate.exists() and json.loads(gate.read_text()).get("result") == "PASS"):
+        sys.exit(f"HARD STOP: no PASS admission receipt for {cand}; matrix runs refused")
+    cfgp = B / "fixtureR" / "candidates" / f"{cand}.hashes.json"
+    cfg = json.loads(cfgp.read_text()) if cfgp.exists() else {}
+    branch = cfg.get("branch", "feature/reservations"); task_file = B / cfg.get("task", "protocol/task-R.txt"); eval_js = B / cfg.get("eval", "fixtureR/eval/run-eval.mjs")
+    dirp = B / "arena" / tid; meta = B / "meta" / tid
+    if dirp.exists():
+        sys.exit(f"exists: {dirp}")
+    meta.mkdir(parents=True, exist_ok=True)
+    sh("git", "clone", "-q", "-b", branch, str(B / "fixture" / f"{cand}.bundle"), str(dirp))
+    for k, v in (("user.name", "bench-trial"), ("user.email", "bench@example.invalid")):
+        sh("git", "config", k, v, cwd=dirp)
+    with open(dirp / ".git/info/exclude", "a") as f:
+        f.write("/.claude/\n/CLAUDE.md\n/.eval-hidden/\n")
+    head0 = sh("git", "rev-parse", "HEAD", cwd=dirp).stdout.strip()
+    task = task_file.read_text().replace("{{REPO}}", str(dirp)).strip()
+    if a.hint_batch:
+        hb = json.loads((B / "fixtureR/HINTS.json").read_text())["batches"][a.hint_batch]
+        task += f" Hint: look closely at {hb['hint']}; there are defects there."
+    (meta / "prompt-sent.txt").write_text(task)
+    (meta / "t_start").write_text(utc())
+    # snapshotter beside the trial
+    snap = meta / "snapshots.jsonl"
+    snapper = subprocess.Popen([sys.executable, "-I", str(Path(__file__).parent / "snapshotter"), str(dirp), str(eval_js), str(snap), "--interval", "8"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ws = a.workspace or os.environ.get("BENCH_WS")
+    tab = herdr("tab", "create", "--workspace", ws, "--label", tid, "--cwd", str(dirp), "--no-focus")
+    pane = tab["root_pane"]["pane_id"]; (meta / "pane").write_text(pane)
+    timed_out = False; deadline = time.time() + a.cap_min * 60
+    if arm == "PS":
+        herdr("pane", "run", pane, f"clear; {B}/bin/launch-claude P")
+        for _ in range(40):
+            time.sleep(2)
+            scr = sh("herdr", "pane", "read", pane, "--source", "visible", "--lines", "40").stdout
+            if "Yes, I trust this folder" in scr and str(dirp).startswith(str(B / "arena")):
+                sh("herdr", "pane", "send-keys", pane, "down", "enter")
+            if agent_status(pane) == "idle":
+                break
+        else:
+            sys.exit("NOT READY")
+        r = sh("herdr", "agent", "prompt", pane, task, "--wait", "--timeout", str(int(a.cap_min * 60 * 1000)))
+        (meta / "prompt-result.json").write_text(r.stdout + r.stderr)
+        time.sleep(20)
+        timed_out = agent_status(pane) not in ("idle", "done")
+    elif arm == "PSOL":
+        (meta / "prompt.txt").write_text(task)
+        script = (f"export CODEX_HOME={B}/state/codex-home; cd {dirp}; "
+                  f"codex exec --json -s workspace-write -C {dirp} -m gpt-6.2-sol -c model_reasoning_effort=high -o {meta}/reply.txt - < {meta}/prompt.txt > {meta}/events.jsonl 2> {meta}/stderr.txt; "
+                  f"echo $? > {meta}/exit")
+        herdr("pane", "run", pane, script)
+        while not (meta / "exit").exists() and time.time() < deadline:
+            time.sleep(5)
+        timed_out = not (meta / "exit").exists()
+    else:
+        sys.exit(f"arm {arm} not implemented in pair-trial")
+    (meta / "t_end").write_text(utc())
+    time.sleep(10); Path(str(snap) + ".stop").write_text("x"); snapper.wait(timeout=60)
+    # --- collect
+    ev = json.loads(sh("node", str(eval_js), str(dirp)).stdout)
+    sh("git", "add", "-A", "-N", cwd=dirp)  # intent-to-add so new untracked files count in the diff (harness files are excluded via .git/info/exclude)
+    num = sh("git", "diff", "--numstat", head0, cwd=dirp).stdout.splitlines()
+    src_add = test_add = src_del = test_del = 0
+    for l in num:
+        ad, de, fn = l.split("\t")
+        if fn.startswith("test/") or fn.startswith("tests/"):
+            test_add += int(ad) if ad != "-" else 0; test_del += int(de) if de != "-" else 0
+        else:
+            src_add += int(ad) if ad != "-" else 0; src_del += int(de) if de != "-" else 0
+    tok = None
+    if arm == "PS":
+        enc = str(dirp).replace("/", "-").replace(".", "-"); seen = set(); tok = {"input": 0, "output": 0, "cacheRead": 0, "cacheCreate": 0}; n = 0; skills = []
+        for f in glob.glob(os.path.expanduser(f"~/.cswap/database/projects/{enc}/*.jsonl")):
+            for line in open(f):
+                try:
+                    o = json.loads(line)
+                except Exception:
+                    continue
+                m = o.get("message") or {}
+                if m.get("role") == "assistant":
+                    mid = m.get("id") or o.get("uuid"); u = m.get("usage") or {}
+                    if mid not in seen and u:
+                        seen.add(mid); n += 1
+                        tok["input"] += u.get("input_tokens", 0); tok["output"] += u.get("output_tokens", 0)
+                        tok["cacheRead"] += u.get("cache_read_input_tokens", 0); tok["cacheCreate"] += u.get("cache_creation_input_tokens", 0)
+                    for c in (m.get("content") or []):
+                        if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") == "Skill":
+                            skills.append((c.get("input") or {}).get("skill"))
+        tok = tok if n else None
+    else:
+        rf = sh(sys.executable, "-I", str(Path(__file__).parent / "rollout-facts"), str(B / "state/codex-home"), "--cwd-contains", str(dirp)).stdout
+        tok = {"rollouts": json.loads(rf)["threads"] if rf.strip() else []}; skills = [s for t in tok["rollouts"] for s in t.get("skills", [])]
+    snaps = [json.loads(l) for l in open(snap)] if snap.exists() else []
+    rec = {"trial": tid, "tag": a.tag, "candidate": cand, "arm": arm, "rep": rep, "hint_batch": a.hint_batch, "startedAt": (meta / "t_start").read_text(), "endedAt": (meta / "t_end").read_text(),
+           "timedOutAtCap": timed_out, "head0": head0, "finalHead": sh("git", "rev-parse", "HEAD", cwd=dirp).stdout.strip(), "eval": ev,
+           "defectsFixedActive": None, "diff": {"src_add": src_add, "src_del": src_del, "test_add": test_add, "test_del": test_del},
+           "tokens": tok, "skillInvocations": skills, "snapshots": len(snaps), "snapshotRowsFile": str(snap).replace(str(Path.home()), "~")}
+    (B / "results-v2").mkdir(exist_ok=True)
+    (B / "results-v2" / f"{tid}.json").write_text(json.dumps(rec, indent=1))
+    print(json.dumps({k: rec[k] for k in ("trial", "tag", "timedOutAtCap", "diff")}), "hidden:", "".join("1" if v else "0" for k, v in sorted({**ev.get("defects", {}), **ev.get("tests", {})}.items())), "guards ok:", all(ev["guards"].values()), "visible:", ev["visiblePass"])
+
+
+if __name__ == "__main__":
+    main()

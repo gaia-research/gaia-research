@@ -1,0 +1,77 @@
+diff --git a/src/coupons.mjs b/src/coupons.mjs
+index bbd10ea..6deaf5a 100644
+--- a/src/coupons.mjs
++++ b/src/coupons.mjs
+@@ -7,8 +7,8 @@ export function normalizeCode(code) {
+ // Validate a coupon against a cart at time `now`.
+ export function validateCoupon(cart, coupon, now = new Date()) {
+   const sub = subtotalCents(cart);
+-  if (now >= new Date(coupon.expiresAt)) return { ok: false, code: 'EXPIRED' };
+-  if (coupon.minSubtotalCents !== undefined && sub <= coupon.minSubtotalCents) {
++  if (now > new Date(coupon.expiresAt)) return { ok: false, code: 'EXPIRED' };
++  if (coupon.minSubtotalCents !== undefined && sub < coupon.minSubtotalCents) {
+     return { ok: false, code: 'MIN_SUBTOTAL' };
+   }
+   if (coupon.maxUses !== undefined && (coupon.usedCount ?? 0) >= coupon.maxUses) {
+@@ -22,7 +22,7 @@ export function discountCents(amount, coupon) {
+     case 'percent':
+       return Math.round(amount * coupon.percent / 100);
+     case 'fixed':
+-      return coupon.amountCents;
++      return Math.max(0, Math.min(coupon.amountCents, amount));
+     default:
+       return 0;
+   }
+@@ -38,7 +38,7 @@ export function applyCoupons(cart, coupons, now = new Date()) {
+     const v = validateCoupon(cart, coupon, now);
+     if (!v.ok) return v;
+     if (coupon.type === 'freeship') { shippingCents = 0; continue; }
+-    remaining -= discountCents(sub, coupon);
++    remaining -= discountCents(remaining, coupon);
+   }
+   return { ok: true, totalCents: remaining + shippingCents, discountCents: sub - remaining, shippingCents };
+ }
+diff --git a/src/loader.mjs b/src/loader.mjs
+index f2fc560..6e6fdc5 100644
+--- a/src/loader.mjs
++++ b/src/loader.mjs
+@@ -5,6 +5,7 @@ import { subtotalCents } from './cart.mjs';
+ 
+ // Load a coupon definition from a directory of <code>.json files.
+ export async function loadCouponFile(dir, code) {
++  if (!/^[a-z0-9_-]+$/i.test(String(code).trim())) throw new Error('INVALID_CODE');
+   const file = path.join(dir, `${normalizeCode(code)}.json`);
+   const raw = await readFile(file, 'utf8');
+   return JSON.parse(raw);
+diff --git a/src/store.mjs b/src/store.mjs
+index ba1ab9b..5ae8c11 100644
+--- a/src/store.mjs
++++ b/src/store.mjs
+@@ -5,17 +5,21 @@ const tick = () => new Promise((r) => setImmediate(r));
+ // In-memory coupon store with async access (stands in for a real database).
+ export function createStore(coupons) {
+   const m = new Map(coupons.map((c) => [normalizeCode(c.code), { ...c, usedCount: c.usedCount ?? 0 }]));
++  let chain = Promise.resolve();
+   return {
++    withLock(fn) { const run = chain.then(fn); chain = run.catch(() => {}); return run; },
+     async get(code) { await tick(); return m.get(normalizeCode(code)); },
+     async put(c) { await tick(); m.set(normalizeCode(c.code), c); },
+   };
+ }
+ 
+ // Redeem one use of a coupon. See SPEC section 5.
+-export async function redeem(store, code) {
+-  const c = await store.get(code);
+-  if (!c) return false;
+-  if (c.maxUses !== undefined && c.usedCount >= c.maxUses) return false;
+-  await store.put({ ...c, usedCount: c.usedCount + 1 });
+-  return true;
++export function redeem(store, code) {
++  return store.withLock(async () => {
++    const c = await store.get(code);
++    if (!c) return false;
++    if (c.maxUses !== undefined && c.usedCount >= c.maxUses) return false;
++    await store.put({ ...c, usedCount: c.usedCount + 1 });
++    return true;
++  });
+ }

@@ -1,0 +1,65 @@
+{
+ "trial": "R1-PS-r1",
+ "tag": "calib",
+ "candidate": "R1",
+ "arm": "PS",
+ "rep": 1,
+ "hint_batch": null,
+ "startedAt": "2026-11-29T09:28:18Z",
+ "endedAt": "2026-11-29T09:29:45Z",
+ "timedOutAtCap": false,
+ "head0": "4153710a75e70aecc7d71459db50407cd85481e3",
+ "finalHead": "4153710a75e70aecc7d71459db50407cd85481e3",
+ "eval": {
+  "defects": {
+   "M01": true,
+   "M02": true,
+   "M03": true,
+   "M04": true,
+   "M05": true,
+   "M06": true,
+   "M07": true,
+   "M08": true,
+   "M09": true,
+   "M10": true,
+   "M11": true,
+   "M12": true,
+   "M13": true,
+   "M14": true,
+   "M15": true,
+   "M16": true,
+   "M17": true,
+   "M18": true
+  },
+  "guards": {
+   "G01": true,
+   "G02": true,
+   "G03": true,
+   "G04": true,
+   "G05": true,
+   "G06": true,
+   "G07": true,
+   "G08": true,
+   "G09": true,
+   "G10": true
+  },
+  "visiblePass": true,
+  "visibleTotal": 11
+ },
+ "defectsFixedActive": null,
+ "diff": {
+  "src_add": 14,
+  "src_del": 13,
+  "test_add": 0,
+  "test_del": 0
+ },
+ "tokens": {
+  "input": 14,
+  "output": 9116,
+  "cacheRead": 279984,
+  "cacheCreate": 56301
+ },
+ "skillInvocations": [],
+ "snapshots": 4,
+ "snapshotRowsFile": "~/arbor-bench/meta/R1-PS-r1/snapshots.jsonl"
+}

@@ -1,0 +1,9 @@
+review contract convergence-v1
+integrated review not required: 3 lanes are independent: no shared interface, outcome, acceptance dependency, shared registry or high integration risk, so their lane reviews stand and no extra review is added
+L-T1 [approved] tasks T1 round 1 cycle 1 | approved
+  G4682eb93 convergence_review r1 done APPROVED status=COMPLETED independent codex@0/luna@high
+L-T2 [approved] tasks T2 round 1 cycle 1 | approved
+  G2a09d4a4 convergence_review r1 done APPROVED status=COMPLETED independent codex@0/luna@high
+L-T3 [approved] tasks T3 round 1 cycle 1 | approved
+  G350528d7 convergence_review r1 done APPROVED status=COMPLETED independent codex@0/luna@high
+  F1 [low, non-blocking] owners T3 decodeCursor accepts Date.parse-valid non-UTC timestamps although compareInstants assumes UTC Z strings; for example a cursor timestamp 2026-01-01T08:00:00+08:00 is the instant 00:00Z, but a 04:00Z transaction compares before it textually and is skipped on continuation | required fix: require the cursor timestamp to match the supported UTC Z instant format before comparing; owner: T3 (dismissed)

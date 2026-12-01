@@ -1,0 +1,120 @@
+diff --git a/src/fx.mjs b/src/fx.mjs
+index 3b04e7f..f9fa5fb 100644
+--- a/src/fx.mjs
++++ b/src/fx.mjs
+@@ -1,5 +1,6 @@
+ // Convert cents by the rational rate num/den (SPEC 8).
+ export function convert(cents, num, den) {
+   if (![cents, num, den].every(Number.isInteger) || den <= 0) throw new Error('INVALID_RATE');
+-  return Math.round((cents * num) / den);
++  const q = (cents * num) / den;
++  return (Math.sign(q) * Math.round(Math.abs(q))) || 0;
+ }
+diff --git a/src/ledger.mjs b/src/ledger.mjs
+index be00f73..f53472c 100644
+--- a/src/ledger.mjs
++++ b/src/ledger.mjs
+@@ -21,9 +21,13 @@ export function createLedger() {
+   return {
+     post(txn) {
+       validate(txn);
+-      if (txn.key !== undefined && byKey.has(txn.key)) return byKey.get(txn.key).id;
++      if (txn.key !== undefined && byKey.has(txn.key)) {
++        const prior = byKey.get(txn.key);
++        if (prior.hash !== digest(txn)) throw new Error('IDEMPOTENCY_CONFLICT');
++        return prior.id;
++      }
+       const id = `t${++seq}`;
+-      const rec = { id, key: txn.key, postedAt: txn.postedAt, memo: txn.memo, postings: txn.postings, hash: digest(txn) };
++      const rec = { id, key: txn.key, postedAt: txn.postedAt, memo: txn.memo, postings: structuredClone(txn.postings), hash: digest(txn) };
+       txns.push(rec);
+       if (txn.key !== undefined) byKey.set(txn.key, rec);
+       cache.clear();
+@@ -32,19 +36,20 @@ export function createLedger() {
+ 
+     // Sum of postings up to and including asOf.
+     balance(account, { asOf } = {}) {
+-      const hit = cache.get(account);
++      const ck = `${account}|${asOf ?? ''}`;
++      const hit = cache.get(ck);
+       if (hit !== undefined) return hit;
+       let total = 0;
+       for (const t of txns) {
+         if (asOf && new Date(t.postedAt) > new Date(asOf)) continue;
+         for (const p of t.postings) if (p.account === account) total += p.amountCents;
+       }
+-      cache.set(account, total);
++      cache.set(ck, total);
+       return total;
+     },
+ 
+     all() {
+-      return txns;
++      return structuredClone(txns);
+     },
+   };
+ }
+diff --git a/src/money.mjs b/src/money.mjs
+index 5b3a6ed..3a27990 100644
+--- a/src/money.mjs
++++ b/src/money.mjs
+@@ -11,6 +11,8 @@ export function allocate(totalCents, weights) {
+   const raw = weights.map((w) => (totalCents * w) / wsum);
+   const floors = raw.map(Math.floor);
+   let left = totalCents - sumCents(floors);
+-  // Hand out the leftover cents.
+-  return floors.map((f) => (left-- > 0 ? f + 1 : f));
++  const order = raw.map((r, i) => [r - floors[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
++  const out = [...floors];
++  for (let k = 0; k < left; k++) out[order[k][1]] += 1;
++  return out;
+ }
+diff --git a/src/query.mjs b/src/query.mjs
+index 55ec590..1abade1 100644
+--- a/src/query.mjs
++++ b/src/query.mjs
+@@ -4,8 +4,10 @@ const cmp = (a, b) => (a.postedAt < b.postedAt ? -1 : a.postedAt > b.postedAt ?
+ // Cursor-paginated listing (SPEC 5).
+ export function listTransactions(ledger, { account, cursor, limit = 50 } = {}) {
+   const rows = ledger.all().filter((t) => !account || t.postings.some((p) => p.account === account)).sort(cmp);
+-  const start = cursor ? Number(Buffer.from(cursor, 'base64url').toString()) : 0;
+-  const items = rows.slice(start, start + limit);
+-  const end = start + items.length;
+-  return { items, nextCursor: end < rows.length ? Buffer.from(String(end)).toString('base64url') : null };
++  let after = null;
++  if (cursor) { const [at, id] = Buffer.from(cursor, 'base64url').toString().split('|'); after = { postedAt: at, id }; }
++  const rest = after ? rows.filter((t) => cmp(t, after) > 0) : rows;
++  const items = rest.slice(0, limit);
++  const last = items[items.length - 1];
++  return { items, nextCursor: items.length < rest.length ? Buffer.from(`${last.postedAt}|${last.id}`).toString('base64url') : null };
+ }
+diff --git a/src/retry.mjs b/src/retry.mjs
+index f96c04e..338350a 100644
+--- a/src/retry.mjs
++++ b/src/retry.mjs
+@@ -3,10 +3,12 @@ import { randomUUID } from 'node:crypto';
+ // Post with retries (SPEC 7).
+ export async function postWithRetry(ledger, txn, { attempts = 3 } = {}) {
+   let lastErr;
++  const keyed = { ...txn, key: txn.key ?? randomUUID() };
+   for (let i = 0; i < attempts; i++) {
+     try {
+-      return await ledger.post({ ...txn, key: txn.key ?? randomUUID() });
++      return await ledger.post(keyed);
+     } catch (err) {
++      if (err.transient !== true) throw err;
+       lastErr = err;
+     }
+   }
+diff --git a/src/statements.mjs b/src/statements.mjs
+index e34c72e..b7c7a2d 100644
+--- a/src/statements.mjs
++++ b/src/statements.mjs
+@@ -1,6 +1,6 @@
+ // Month key ("YYYY-MM") of an instant, as observed in `tz`.
+ function localMonth(iso, tz) {
+-  return iso.slice(0, 7);
++  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit' }).format(new Date(iso));
+ }
+ 
+ export function monthlyStatement(ledger, account, month, tz = 'UTC') {

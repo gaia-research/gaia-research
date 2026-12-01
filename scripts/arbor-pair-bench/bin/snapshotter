@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""snapshotter: continuous per-defect attribution record for one trial (Opus gate G4).
+
+usage: snapshotter <trial-dir> <eval-script.mjs> <out.jsonl> [--interval 10]   (stops when <out>.stop exists)
+
+Every <interval> s it hashes the working tree (tracked + untracked, honouring .git/info/exclude so harness files are invisible) and,
+ONLY when the hash changed, runs the hidden evaluator on a PRIVATE COPY (the arm never sees evaluator files or runs). One JSONL row per change:
+{t, tree_sha, defects:{Mxx:bool}, guards:{Gxx:bool}, visiblePass}. Reviewer-turn boundaries are joined later from each route's own record,
+so "fixed-before-review / fixed-after-finding / never" and the reviewer-write check (tree hash unchanged across a reviewer turn) fall out of the rows.
+"""
+import hashlib, json, subprocess, sys, time, os
+from pathlib import Path
+
+
+def tree_hash(d):
+    r = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=d, capture_output=True)
+    h = hashlib.sha256()
+    for f in sorted(x for x in r.stdout.split(b"\0") if x):
+        p = Path(d, f.decode())
+        if p.is_file():
+            h.update(f + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def main():
+    d, ev, out = sys.argv[1:4]
+    interval = float(sys.argv[sys.argv.index("--interval") + 1]) if "--interval" in sys.argv else 10.0
+    stop = Path(out + ".stop"); last = None
+    with open(out, "a") as fh:
+        while True:
+            th = tree_hash(d)
+            if th != last:
+                p = subprocess.run(["node", ev, d], capture_output=True, text=True)
+                try:
+                    r = json.loads(p.stdout)
+                except Exception:
+                    r = {"error": (p.stderr or p.stdout)[:200]}
+                fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tree_sha": th, **r}) + "\n"); fh.flush()
+                last = th
+            if stop.exists():
+                break
+            time.sleep(interval)
+
+
+if __name__ == "__main__":
+    main()

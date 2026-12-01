@@ -1,0 +1,156 @@
+{
+ "codex_home": "<scoped>",
+ "threads": [
+  {
+   "file": "rollout-2026-11-29T17-16-50-01a22697-c167-7690-b36e-e67e6918372d.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "high"
+    ]
+   ],
+   "sandbox": "read-only",
+   "skills": [],
+   "tool_calls": {
+    "spawn_agent": 1,
+    "wait_agent": 1
+   },
+   "spawn": [
+    {
+     "tool": "spawn_agent",
+     "task_name": "reply",
+     "fork_turns": "none",
+     "model": "gpt-6.2-sol",
+     "message": "<encrypted>"
+    }
+   ],
+   "tokens": {
+    "input_tokens": 78968,
+    "cached_input_tokens": 53888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 91,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 79059
+   },
+   "skill_path_reads": [],
+   "parent": null,
+   "depth": 0,
+   "nickname": null,
+   "cwd": "~/arbor-bench/probes/native/e1",
+   "ts": [
+    "2026-11-29T09:16:51.272Z",
+    "2026-11-29T09:17:01.221Z"
+   ],
+   "encrypted_bodies": true,
+   "id": "01a22697-c167-7690-b36e-e67e6918372d"
+  },
+  {
+   "file": "rollout-2026-11-29T17-16-56-01a22697-dbb2-7ed3-acab-e8f941c59d95.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "low"
+    ]
+   ],
+   "sandbox": "read-only",
+   "skills": [],
+   "tool_calls": {},
+   "spawn": [],
+   "tokens": {
+    "input_tokens": 25854,
+    "cached_input_tokens": 6784,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 25859
+   },
+   "skill_path_reads": [],
+   "parent": "01a22697-c167-7690-b36e-e67e6918372d",
+   "depth": 1,
+   "nickname": "Leibniz",
+   "cwd": "~/arbor-bench/probes/native/e1",
+   "ts": [
+    "2026-11-29T09:16:56.219Z",
+    "2026-11-29T09:16:59.403Z"
+   ],
+   "encrypted_bodies": false,
+   "id": "01a22697-dbb2-7ed3-acab-e8f941c59d95"
+  },
+  {
+   "file": "rollout-2026-11-29T17-17-02-01a22697-f4cb-72d0-9fe1-45e12ec98017.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "high"
+    ]
+   ],
+   "sandbox": "read-only",
+   "skills": [],
+   "tool_calls": {
+    "spawn_agent": 1,
+    "wait_agent": 1
+   },
+   "spawn": [
+    {
+     "tool": "spawn_agent",
+     "task_name": "reply",
+     "fork_turns": "none",
+     "model": "gpt-6.2-sol",
+     "reasoning_effort": "high",
+     "message": "<encrypted>"
+    }
+   ],
+   "tokens": {
+    "input_tokens": 79065,
+    "cached_input_tokens": 66432,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 158,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 79223
+   },
+   "skill_path_reads": [],
+   "parent": null,
+   "depth": 0,
+   "nickname": null,
+   "cwd": "~/arbor-bench/probes/native/e1",
+   "ts": [
+    "2026-11-29T09:17:03.921Z",
+    "2026-11-29T09:17:14.168Z"
+   ],
+   "encrypted_bodies": true,
+   "id": "01a22697-f4cb-72d0-9fe1-45e12ec98017"
+  },
+  {
+   "file": "rollout-2026-11-29T17-17-08-01a22698-0c37-7d70-8ce6-a500a737352f.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "high"
+    ]
+   ],
+   "sandbox": "read-only",
+   "skills": [],
+   "tool_calls": {},
+   "spawn": [],
+   "tokens": {
+    "input_tokens": 25854,
+    "cached_input_tokens": 13440,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 25859
+   },
+   "skill_path_reads": [],
+   "parent": "01a22697-f4cb-72d0-9fe1-45e12ec98017",
+   "depth": 1,
+   "nickname": "Bernoulli",
+   "cwd": "~/arbor-bench/probes/native/e1",
+   "ts": [
+    "2026-11-29T09:17:08.620Z",
+    "2026-11-29T09:17:11.867Z"
+   ],
+   "encrypted_bodies": false,
+   "id": "01a22698-0c37-7d70-8ce6-a500a737352f"
+  }
+ ]
+}

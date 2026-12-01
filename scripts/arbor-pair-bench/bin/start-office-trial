@@ -1,0 +1,19 @@
+#!/bin/bash
+# start-office-trial <fixture> <arm B|C> <rep> : fresh fixture clone + per-trial Office state + dedicated visible Herdr workspace + Claude orchestrator (auto-office plugin).
+set -eu; B=$HOME/arbor-bench; fx=$1; arm=$2; rep=$3; t="$fx-$arm-r$rep"
+dir=$($B/bin/new-trial $fx $arm $rep); S=$B/state/office/$t; mkdir -p $S/data $S/state
+ENVV=(CODEX_HOME=$B/state/codex-home OFFICE_DATA_HOME=$S/data OFFICE_STATE_HOME=$S/state OFFICE_USER_CONFIG=$S/config.yaml PATH=$B/tools/bin:$B/bin:$PATH)
+( export "${ENVV[@]}"; cd $B/probes/sol; office install --no-hooks | head -1
+  for role in executor planner; do for r in agy/claude-sonnet-5-5@low agy/claude-sonnet-5-5@medium agy/claude-sonnet-5-5@high agy/claude-opus-5-5@medium agy/claude-opus-5-5@high agy/gemini-4-neon@medium agy/gemini-4-neon@high; do office route deny $r --role $role >/dev/null 2>&1; done; done   # O4: no other providers
+  if [ "$arm" = C ]; then office config roles.code_reviewer.preferred_seed codex/gpt-6.2-sol@high | head -2; office route policy --effective --role code_reviewer | grep -E 'gpt-6.2-sol@high|codex/luna@high|claude/opus@low' | head -4; fi ) 
+ARGS=(); for e in "${ENVV[@]}"; do ARGS+=(--env "$e"); done
+R=$(herdr workspace create --cwd "$dir" --label "$t" "${ARGS[@]}" --no-focus)
+ws=$(echo "$R" | python3 -I -c "import sys,json; print(json.load(sys.stdin)['result']['workspace']['workspace_id'])"); pane=$(echo "$R" | python3 -I -c "import sys,json; print(json.load(sys.stdin)['result']['root_pane']['pane_id'])")
+echo "$pane" > $B/meta/$t/pane; echo "$ws" > $B/meta/$t/workspace; sleep 2
+herdr pane run "$pane" "clear; $B/bin/launch-claude $arm" >/dev/null
+for i in $(seq 1 30); do
+  sleep 2; scr=$(herdr pane read "$pane" --source visible --lines 40 2>/dev/null || true)
+  if echo "$scr" | grep -q "Yes, I trust this folder"; then case "$dir" in $B/arena/*) herdr pane send-keys "$pane" down enter >/dev/null; echo "accepted folder trust (arena dir only)";; *) echo REFUSING; exit 2;; esac; fi
+  st=$(herdr agent get "$pane" 2>/dev/null | python3 -I -c "import sys,json; print(json.load(sys.stdin)['result']['agent']['agent_status'])" 2>/dev/null || echo none)
+  [ "$st" = idle ] && { echo "ready trial=$t ws=$ws pane=$pane dir=$dir state=$S"; exit 0; }
+done; echo "NOT READY"; exit 1

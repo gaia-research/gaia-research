@@ -1,0 +1,32 @@
+{
+ "candidate": "R2",
+ "construct": "Q1-build",
+ "branch": "main",
+ "task": "protocol/task-R2.txt",
+ "eval": "fixtureB/eval/run-eval.mjs",
+ "tests": [
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T08",
+  "T09",
+  "T10",
+  "T11",
+  "T12",
+  "T13",
+  "T14",
+  "T15"
+ ],
+ "baseSha": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "headSha": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "bundleSha256": "d74b6e6a07517b2da34ce070ab83daafd57484a88191f5174307f5772505cb22",
+ "evaluatorConcatSha256": "7c1d7f4144b6b38bbdba60324dcf09d9c81a7e8db02a88e1704367d68d53833d",
+ "specSha256": "c33b10a1db6d3f4cadb47dd0295d0068d3112126d871abc009ba0338156c4b3f",
+ "referenceTreeSha256": "8cf56b128d56d01617f7104c95c14ea27125634d8f7027db3688a787a597359d",
+ "traceSha256": "a8cddd7861ce08c9817e4197f0e36bb13bf3642e2ca6dee5e2fb706e70a36385",
+ "taskSha256": "c5d27df61fba4a5fe62726736c482b2f9490db2ddd4ee522ec84418faba04a2a"
+}

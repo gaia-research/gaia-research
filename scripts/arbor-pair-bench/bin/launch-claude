@@ -1,0 +1,14 @@
+#!/bin/bash
+# launch-claude <arm>  (run inside the trial pane, cwd = trial dir). Records the exact launch command.
+arm=$1; B=$HOME/arbor-bench
+export PATH=$B/tools/bin:$B/bin:$PATH
+TOOLS='Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(npm:*),Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(sed:*),Bash(grep:*),Bash(rg:*),Bash(mkdir:*),Bash(wc:*),Bash(diff:*)'
+EXTRA=()
+case "$arm" in
+  A|D) TOOLS="$TOOLS,Bash($B/bin/sol-delegate:*),Bash(herdr:*)"; EXTRA=(--add-dir $B/briefs --add-dir $B/bin);;
+  B|C) TOOLS="$TOOLS,Bash(office:*),Bash($B/tools/bin/office:*),Bash(herdr:*),Bash(python3:*),Bash(command:*),Bash(test:*),Bash(echo:*),Bash(printf:*),Bash(head:*),Bash(tail:*),Bash(date:*),Bash(which:*),Bash(cd:*),Bash(sort:*),Bash(uniq:*)"; EXTRA=(--plugin-dir $B/upstream/auto-office/plugin-dist --add-dir $B/state/office/$(basename "$PWD"));;
+esac
+MODEL=claude-sonnet-5-5; EFFORT=high; [ "$arm" = PH ] && { MODEL=claude-haiku-5-5; EFFORT=low; }
+ARGS=(--model $MODEL --effort $EFFORT --setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools "$TOOLS" "${EXTRA[@]}")
+{ printf 'cswap database'; printf ' %q' "${ARGS[@]}"; printf '\n'; } > $B/meta/$(basename "$PWD")/launch-cmd.txt
+exec cswap database "${ARGS[@]}"

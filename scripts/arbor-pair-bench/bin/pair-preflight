@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""pair-preflight: machine-readable preflight receipt for an Arbor skill-pair run.
+
+Reads a manifest (JSON; see protocol/pair-manifest.example.json), runs the checks that need no model call by
+default, and with --live adds one minimal real call per route. Writes a receipt and exits non-zero if any
+required check FAILs. A FAIL blocks a measured run; it is never skipped. Secrets are never read or printed:
+auth is checked through each CLI's own status command and through the *names* of environment variables.
+
+Reuses existing Arbor material instead of building a competing dependency map: the registry named record and
+its pinned `links.github` blob are read for the pin comparison; installability observations
+(registry/installability) remain the owner of 'materializable'. This tool records, it does not decide.
+"""
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+RECEIPT_SCHEMA = "gaia-research/arbor-pair-bench/preflight-receipt/v1"
+API_KEY_VARS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CODEX_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY")
+checks = []
+
+
+def rec(cid, status, what, evidence=None, required=True):
+    checks.append({"id": cid, "status": status, "required": required, "what": what, "evidence": evidence if evidence is not None else {}})
+    return status == "PASS"
+
+
+def sh(cmd, timeout=60, env=None, **kw):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env, **kw)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except Exception as e:  # noqa
+        return 99, f"{type(e).__name__}: {e}"
+
+
+def sha256_file(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def redact(s):
+    s = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", "<email>", s)
+    return s.replace(str(Path.home()), "~")
+
+
+def check_versions(m):
+    out = {}
+    for name, cmd in (m.get("version_cmds") or {}).items():
+        cmd = [os.path.expanduser(c) for c in (cmd if isinstance(cmd, list) else cmd.split())]
+        rc, txt = sh(cmd)
+        out[name] = {"rc": rc, "text": redact(txt.strip().splitlines()[0] if txt.strip() else "")}
+    rec("C01-versions", "PASS" if all(v["rc"] == 0 for v in out.values()) else "FAIL", "runtime versions", out)
+
+
+def check_pins(m):
+    for s in m.get("skills", []):
+        ev = {"repo": s["repo"], "path": s["path"], "expected_commit": s["commit"], "expected_sha256": s["sha256"]}
+        src = Path(os.path.expanduser(s["source_file"]))
+        if not src.exists():
+            rec(f"C02-pin-{s['id']}", "FAIL", "pinned source file exists", {**ev, "missing": str(src)}); continue
+        ev["actual_sha256"] = sha256_file(src)
+        repo_dir = os.path.expanduser(s.get("source_repo", str(src.parent)))
+        rc, head = sh(["git", "-C", repo_dir, "rev-parse", "HEAD"])
+        ev["actual_head"] = head.strip() if rc == 0 else None
+        ev["dirty"] = bool(sh(["git", "-C", repo_dir, "status", "--porcelain", "--", s["path"]])[1].strip()) if rc == 0 else None
+        ok = ev["actual_sha256"] == s["sha256"] and ev["actual_head"] == s["commit"] and not ev["dirty"]
+        # registry pin comparison: recorded as a gap, not a failure (the run may deliberately test a newer release)
+        reg = s.get("registry_record")
+        if reg and Path(os.path.expanduser(reg)).exists():
+            txt = Path(os.path.expanduser(reg)).read_text()
+            mm = re.search(r"github:\s*\S+/blob/([0-9a-f]{7,40})/", txt)
+            ev["registry_pin"] = mm.group(1) if mm else None
+            ev["registry_pin_matches_tested"] = bool(mm and s["commit"].startswith(mm.group(1)[:7]))
+            # NB: Arbor's endpoint contentSha256 is the sha256 of the registry *record* file, not of the upstream SKILL.md bytes.
+            ev["registry_record_sha256"] = sha256_file(os.path.expanduser(reg))
+        for inst in s.get("installed_copies", []):
+            ip = Path(os.path.expanduser(inst))
+            ev.setdefault("installed", {})[redact(str(ip))] = (ip.exists() and sha256_file(ip) == s["sha256"])
+            ok = ok and ip.exists() and sha256_file(ip) == s["sha256"]
+        rec(f"C02-pin-{s['id']}", "PASS" if ok else "FAIL", "skill source pin, content hash, clean tree, byte-identical installed copies", ev)
+
+
+def check_auth(m):
+    leaked = [v for v in API_KEY_VARS if os.environ.get(v)]
+    rec("C03a-no-api-keys", "FAIL" if leaked else "PASS", "no pay-as-you-go API key variables in the environment (names only)", {"present_names": leaked})
+    ch = m.get("codex_home")
+    if ch:
+        env = {**os.environ, "CODEX_HOME": os.path.expanduser(ch)}
+        rc, txt = sh(["codex", "login", "status"], env=env)
+        rec("C03b-codex-auth", "PASS" if rc == 0 and "chatgpt" in txt.lower() else "FAIL", "Codex login is the ChatGPT subscription", {"status": redact(txt.strip()[:120])})
+    if m.get("claude_account"):
+        rc, txt = sh(["bash", "-lc", f"cswap {m['claude_account']} auth status"])
+        try:
+            j = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+            ok = j.get("loggedIn") and j.get("authMethod") == "claude.ai" and j.get("apiProvider") == "firstParty"
+            rec("C03c-claude-auth", "PASS" if ok else "FAIL", "Claude login is the claude.ai subscription (not an API key or cloud provider)", {"authMethod": j.get("authMethod"), "apiProvider": j.get("apiProvider"), "loggedIn": j.get("loggedIn")})
+        except Exception as e:  # noqa
+            rec("C03c-claude-auth", "FAIL", "Claude login status parse", {"error": str(e)})
+
+
+def check_scoped_homes(m):
+    for h in m.get("scoped_codex_homes", []):
+        p = Path(os.path.expanduser(h["path"])); ev = {"path": redact(str(p))}
+        a = p / "auth.json"
+        ev["auth_is_symlink"] = a.is_symlink()
+        ev["has_agents_md"] = (p / "AGENTS.md").exists()
+        ev["has_hooks"] = (p / "hooks.json").exists() or (p / "hooks").exists()
+        sk = sorted(x.name for x in (p / "skills").iterdir() if x.is_dir() and not x.name.startswith(".")) if (p / "skills").exists() else []
+        ev["skills"] = sk; ev["expected_skills"] = sorted(h.get("skills", []))
+        ok = ev["auth_is_symlink"] and not ev["has_agents_md"] and not ev["has_hooks"] and sk == ev["expected_skills"]
+        rec(f"C04-scoped-home-{p.name}", "PASS" if ok else "FAIL", "scoped CODEX_HOME: auth is a symlink (no credential copy), no AGENTS.md/hooks, exactly the declared skills", ev)
+    # shared discovery that scoping cannot remove: recorded as a known contamination surface
+    shared = Path.home() / ".agents" / "skills"
+    names = sorted(x.name for x in shared.iterdir()) if shared.exists() else []
+    rec("C04b-shared-skill-surface", "PASS" if True else "FAIL", "shared ~/.agents/skills surface that a scoped CODEX_HOME does not remove (recorded, not changed)", {"count": len(names), "names": names[:60]}, required=False)
+
+
+def check_herdr(m):
+    rc, txt = sh(["herdr", "--version"]); ev = {"version": txt.strip()[:40]}
+    rc2, txt2 = sh(["herdr", "workspace", "list"]); ev["server_reachable"] = rc2 == 0
+    rec("C05-herdr", "PASS" if rc == 0 and rc2 == 0 else "FAIL", "Herdr present and the user's visible session server reachable", ev)
+
+
+def check_env_propagation(m):
+    """Child-process environment, read from the child itself: a Herdr pane started with --env, and a PATH shim."""
+    probe = m.get("env_probe")
+    if not probe:
+        return
+    out = Path(os.path.expanduser(probe["out_dir"])); out.mkdir(parents=True, exist_ok=True)
+    f = out / f"env-{int(time.time())}.txt"
+    rc, txt = sh(["herdr", "workspace", "create", "--cwd", str(out), "--label", "pair-preflight-env", "--env", f"PAIR_PROBE={probe['value']}", "--no-focus"])
+    try:
+        j = json.loads(txt); ws = j["result"]["workspace"]["workspace_id"]; pane = j["result"]["root_pane"]["pane_id"]
+    except Exception:
+        rec("C06a-herdr-env", "FAIL", "Herdr workspace --env reaches the pane child", {"error": redact(txt[:200])}); return
+    sh(["herdr", "pane", "run", pane, f"printf '%s' \"$PAIR_PROBE\" > {f}"])
+    for _ in range(20):
+        if f.exists() and f.read_text():
+            break
+        time.sleep(0.5)
+    got = f.read_text() if f.exists() else None
+    sh(["herdr", "workspace", "close", ws])
+    rec("C06a-herdr-env", "PASS" if got == probe["value"] else "FAIL", "Herdr workspace --env reaches the pane child (read from the child's own shell)", {"expected": probe["value"], "got": got})
+    # PATH shim: a wrapper placed first on PATH sets CODEX_HOME for a child that only inherits PATH (the Office launcher's contract)
+    shim_dir = Path(os.path.expanduser(probe["shim_dir"]))
+    shim = shim_dir / "codex"
+    if shim.exists():
+        e = {"PATH": f"{shim_dir}:/usr/bin:/bin", "HOME": str(Path.home()), "PAIR_SHIM_PROBE": "1"}
+        rc, txt = sh(["bash", "-c", "command -v codex; codex --pair-shim-selftest"], env=e)
+        rec("C06b-path-shim", "PASS" if "CODEX_HOME=" in txt and str(shim) in txt else "FAIL", "PATH-only child resolves the scoped-CODEX_HOME shim (Office propagates PATH but not CODEX_HOME)", {"out": redact(txt.strip()[:300])})
+    else:
+        rec("C06b-path-shim", "SKIP", "no shim configured", {}, required=False)
+
+
+def check_live(m):
+    sol = m.get("sol", {})
+    ch = os.path.expanduser(sol.get("codex_home", "")) or None
+    if ch:
+        env = {**os.environ, "CODEX_HOME": ch}
+        rc, txt = sh(["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check", "-m", sol["model"], "-c", f"model_reasoning_effort={sol['effort']}", "Reply with the single word OK."], timeout=180, env=env, cwd="/tmp")
+        tid = None
+        for line in txt.splitlines():
+            if line.startswith('{"type":"thread.started"'):
+                tid = json.loads(line).get("thread_id")
+        model = effort = None
+        if tid:
+            for r in Path(ch, "sessions").rglob(f"rollout-*{tid}.jsonl"):
+                for l in r.read_text().splitlines():
+                    e = json.loads(l)
+                    if e.get("type") == "turn_context":
+                        model, effort = e["payload"].get("model"), e["payload"].get("effort"); break
+        ok = rc == 0 and model == sol["model"] and effort == sol["effort"]
+        rec("C07a-live-sol", "PASS" if ok else "FAIL", "one real call reaches the declared model at the declared effort (read from the rollout, not from the request)", {"requested": sol["model"] + "@" + sol["effort"], "observed": f"{model}@{effort}", "thread": tid})
+    cl = m.get("claude", {})
+    if cl:
+        rc, txt = sh(["bash", "-lc", f"cd /tmp && cswap {cl['account']} -p 'Reply with the single word OK.' --model {cl['model']} --effort {cl['effort']} --output-format json --setting-sources project --strict-mcp-config"], timeout=180)
+        try:
+            j = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+            models = sorted((j.get("modelUsage") or {}).keys())
+            ok = rc == 0 and any(cl["model"] in k for k in models)
+            rec("C07b-live-claude", "PASS" if ok else "FAIL", "one real call reaches the declared Claude model", {"requested": cl["model"] + "@" + cl["effort"], "observed_models": models})
+        except Exception as e:  # noqa
+            rec("C07b-live-claude", "FAIL", "Claude live call parse", {"error": str(e), "rc": rc, "head": redact(txt[:200])})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("manifest"); ap.add_argument("--out", required=True); ap.add_argument("--live", action="store_true")
+    a = ap.parse_args()
+    m = json.loads(Path(a.manifest).read_text())
+    for fn in (check_versions, check_pins, check_auth, check_scoped_homes, check_herdr, check_env_propagation):
+        fn(m)
+    if a.live:
+        check_live(m)
+    else:
+        rec("C07-live", "SKIP", "live route calls not requested (--live)", {}, required=False)
+    failed = [c["id"] for c in checks if c["required"] and c["status"] == "FAIL"]
+    body = {"schema": RECEIPT_SCHEMA, "run": m.get("run_id"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "result": "FAIL" if failed else "PASS", "failed": failed, "checks": checks}
+    raw = json.dumps(body, indent=2, sort_keys=True)
+    body["receipt_sha256"] = hashlib.sha256(raw.encode()).hexdigest()
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(body, indent=2, sort_keys=True) + "\n")
+    for c in checks:
+        print(f"{c['status']:4} {c['id']:24} {c['what']}")
+    print("RESULT", body["result"], "->", a.out)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

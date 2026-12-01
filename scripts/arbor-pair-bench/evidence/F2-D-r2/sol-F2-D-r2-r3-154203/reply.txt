@@ -1,0 +1,5 @@
+VERDICT: CHANGES
+
+S11 [should] src/ledger.mjs:54 Still open. `toISOString()` truncates sub-millisecond digits in offset cutoffs. A posting at `00:00:00.0009Z` is excluded by the equivalent inclusive cutoff `02:00:00.0009+02:00`. Fix: Normalize the offset to UTC while preserving all fractional digits.
+
+S12 resolved. Verified that `post()` accepts balanced `1e16` postings and rejects a one-cent imbalance at that magnitude.

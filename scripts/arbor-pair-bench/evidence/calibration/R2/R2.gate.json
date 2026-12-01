@@ -1,0 +1,33 @@
+{
+ "schema": "gaia-research/arbor-pair-bench/gate-receipt/v1",
+ "candidate": "R2",
+ "construct": "Q1-build",
+ "result": "FAIL",
+ "reasons": [
+  "R2 band (fail>=3 and pass>=40%) violated by ['R2-PS-r1', 'R2-PSOL-r1']"
+ ],
+ "anchor_rows": [
+  {
+   "trial": "R2-PS-r1",
+   "arm": "PS",
+   "passed": 15,
+   "failed": 0,
+   "open": [],
+   "timedOut": false
+  },
+  {
+   "trial": "R2-PSOL-r1",
+   "arm": "PSOL",
+   "passed": 15,
+   "failed": 0,
+   "open": [],
+   "timedOut": false
+  }
+ ],
+ "hard_core_failing_in_all_runs": [],
+ "counts": {
+  "PS": 1,
+  "PSOL": 1
+ },
+ "protocol": "AMENDMENT-1-v2.md#D"
+}

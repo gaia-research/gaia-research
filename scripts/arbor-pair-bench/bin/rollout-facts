@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""rollout-facts: runtime-evidence extractor for Codex rollouts (the runtime's own record, not the agent's claims).
+
+usage: rollout-facts <CODEX_HOME> [--since-thread <id>] [--cwd-contains <str>]
+Emits JSON: per thread -> model/effort/sandbox (turn_context), parent/depth/nickname (subagent threads), skill injections
+(<skill><name>), orchestration tool calls (spawn_agent/followup_task/send_message names + args *shape* only; bodies are
+encrypted and never decoded), token totals, first/last timestamps. Never prints credentials; message bodies are not emitted.
+"""
+import json, sys, re
+from pathlib import Path
+
+
+def facts(path):
+    t = {"file": path.name, "model_effort": [], "sandbox": None, "skills": [], "tool_calls": {}, "spawn": [], "tokens": None,
+         "skill_path_reads": [], "parent": None, "depth": 0, "nickname": None, "cwd": None, "ts": [None, None], "encrypted_bodies": False}
+    for line in path.read_text().splitlines():
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        ty, p = e.get("type"), e.get("payload", {})
+        if e.get("timestamp"):
+            t["ts"][0] = t["ts"][0] or e["timestamp"]; t["ts"][1] = e["timestamp"]
+        if ty == "session_meta":
+            src = p.get("source")
+            t["id"] = p.get("id"); t["cwd"] = p.get("cwd")
+            if isinstance(src, dict) and "subagent" in src:
+                sp = src["subagent"]["thread_spawn"]
+                t["parent"], t["depth"], t["nickname"] = sp.get("parent_thread_id"), sp.get("depth"), sp.get("agent_nickname")
+        elif ty == "turn_context":
+            me = (p.get("model"), p.get("effort"))
+            if me not in t["model_effort"]:
+                t["model_effort"].append(me)
+            sp = p.get("sandbox_policy") or {}
+            t["sandbox"] = sp.get("type") if isinstance(sp, dict) else str(sp)
+        elif ty == "response_item":
+            if p.get("type") in ("function_call", "custom_tool_call"):
+                n = p.get("name"); t["tool_calls"][n] = t["tool_calls"].get(n, 0) + 1
+                body = str(p.get("input") or p.get("arguments") or "")
+                for m in re.finditer(r"[\w./~-]*/skills/[\w.-]+/SKILL\.md|find [^\"]*-i?name [^\"]*skill[^\"]*|rg [^\"]*SKILL\.md", body):
+                    t["skill_path_reads"].append(m.group(0)[:160].replace(str(Path.home()), "~"))
+                if n in ("spawn_agent", "followup_task", "send_message"):
+                    a = p.get("arguments")
+                    try:
+                        a = json.loads(a) if isinstance(a, str) else a
+                    except Exception:
+                        a = {}
+                    shape = {k: ("<encrypted>" if isinstance(v, str) and v.startswith("gAAAA") else v) for k, v in (a or {}).items()}
+                    if any(v == "<encrypted>" for v in shape.values()):
+                        t["encrypted_bodies"] = True
+                    t["spawn"].append({"tool": n, **shape})
+            elif p.get("type") == "message" and p.get("role") == "user":
+                for c in p.get("content", []):
+                    m = re.search(r"<skill>\s*<name>([^<]+)</name>", c.get("text", "") if isinstance(c, dict) else "")
+                    if m:
+                        t["skills"].append(m.group(1))
+        elif ty == "event_msg" and p.get("type") == "token_count" and p.get("info"):
+            t["tokens"] = p["info"].get("total_token_usage")
+    return t
+
+
+def main():
+    home = Path(sys.argv[1]).expanduser()
+    since = None; cwdf = None
+    if "--since-thread" in sys.argv:
+        since = sys.argv[sys.argv.index("--since-thread") + 1]
+    if "--cwd-contains" in sys.argv:
+        cwdf = sys.argv[sys.argv.index("--cwd-contains") + 1]
+    out = []
+    for f in sorted((home / "sessions").rglob("rollout-*.jsonl")):
+        t = facts(f)
+        if cwdf and cwdf not in (t.get("cwd") or ""):
+            continue
+        out.append(t)
+    json.dump({"codex_home": "<scoped>", "threads": out}, sys.stdout, indent=1)
+    print()
+
+
+if __name__ == "__main__":
+    main()
