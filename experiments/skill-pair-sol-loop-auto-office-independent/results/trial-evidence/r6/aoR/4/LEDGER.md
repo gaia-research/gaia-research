@@ -1,0 +1,14 @@
+# Review ledger: 4969e56 fix(bigquery): translate ISO week and year extraction
+
+Fixes are two commits on top of 4969e56 (dd93407, 50ea829), on the local integration branch `office/9348b03f/integration` (verified at b72576c628). Nothing was pushed.
+
+- sqlglot/dialects/postgres.py:33 | medium | executor (claude-sonnet-5-5) | The commit never mapped ISOWEEK for Postgres, so EXTRACT(ISOWEEK FROM d) was emitted verbatim. Fixed in dd93407 (ISOWEEK -> WEEK), with tests.
+- sqlglot/generators/snowflake.py:488 | medium | executor (claude-sonnet-5-5) | The Snowflake `exp.Extract` lambda called `map_date_part` directly. As I read the diff, it bypassed the new `EXTRACT_DATE_PART_MAPPING`, so the ISOYEAR -> YEAROFWEEKISO mapping was dead code for Snowflake. Fixed in dd93407 by replacing it with `extract_sql` using `extract_date_part`, plus `NORMALIZE_EXTRACT_DATE_PARTS = True`.
+- sqlglot/dialects/snowflake.py:115 | medium | independent reviewer (claude-sonnet-5-5), round 1 | ISODOW from DuckDB/Postgres was written to Snowflake as DATE_PART(ISODOW, d), which Snowflake does not accept. Fixed in 50ea829 (ISODOW -> DAYOFWEEKISO), with a test. The round 2 review confirmed the fix.
+- sqlglot/generators/bigquery.py:897 | medium | independent reviewer (claude-sonnet-5-5), round 1 | ISODOW was written to BigQuery unchanged, and BigQuery has no ISODOW part. Fixed in 50ea829 by rewriting it to (MOD(EXTRACT(DAYOFWEEK FROM d) + 5, 7) + 1). A test also checks that the source tree is not mutated. The round 2 review confirmed the fix.
+- tests/dialects/test_bigquery.py:4849, test_snowflake.py:7704, test_postgres.py:2623 | low | independent reviewer, round 1, restated in round 2 | The tests use parse_one/subTest instead of validate_all, and there are no regression cases for unchanged WEEK/YEAR/DOW output. Left as follow-up; the required matrix is covered and passes.
+- sqlglot/dialects/redshift.py:21 | low | independent reviewer | Redshift resets `EXTRACT_DATE_PART_MAPPING` to {}, so ISOWEEK is emitted verbatim. This matches the behaviour before the commit. I did not check which parts Redshift accepts. Left as follow-up and not tested.
+- sqlglot/dialects/postgres.py:33, sqlglot/generators/bigquery.py | low | independent reviewer | Snowflake-only parts (WEEKISO, YEAROFWEEKISO, DAYOFWEEKISO) are not mapped back into Postgres or BigQuery. This is outside the named ISOWEEK/ISOYEAR/ISODOW scope. Left as follow-up.
+- Caveat | n/a | independent reviewer | The reviewer could not run pytest (Bash was disabled for it), so its verdicts rest on reading the code. The full suite was run by the Office checks gate, which approved both submissions, and by the executor.
+
+Review rounds: 2 (round 1 RECHECK, round 2 APPROVED); reviewer model claude-sonnet-5-5 (a fresh session, but the same model as the executor).

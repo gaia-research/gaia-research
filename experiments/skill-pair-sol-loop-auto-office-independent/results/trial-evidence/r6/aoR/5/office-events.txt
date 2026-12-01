@@ -1,0 +1,11 @@
+run d57c2935-bc6bd725fc860c3bb5a323f4 (closed) office 3.4 | review contract convergence-v1
+goal: Review and fix commit 4969e56 (ISO week/year extraction transpile) so it is correct; tests: ~/arbor-indep/testvenv/bin/python -m pytest tests -q; offline, no push
+gear direct+review | planner inline | base 4969e56000d5
+requirements r2: {"blast_radius": "local", "done_criteria": ["EXTRACT(ISOWEEK FROM d) and EXTRACT(ISOYEAR FROM d) (and ISODOW) transpile correctly from BigQuery (and each other) to duckdb, snowflake, spark, databricks, postgres, presto, mysql, with each target using a valid, semantically-ISO equivalent.", "Every def
+plan p1 (initial, 6d389be530dd)
+plan review: {"contract": "convergence-v1", "required": false, "ended": false, "ended_reason": null, "status": "not-required", "lifecycle": "initial", "initial": null, "history": [], "max_rounds": 3, "rounds_by": "default", "first_verdict": null, "first_version": null, "last_verdict": null, "last_status": null, "pending": false, "rounds_used": 0, "cycle": 1, "blocking": [], "nonblocking": [], "intake_gap": null, "outstanding": null}
+envelope: []
+state dir: ~/arbor-indep/trials/r6/aoR/5/office-state/runs/d57c2935-bc6bd725fc860c3bb5a323f4
+policy sha256:666ffd715707 config sha256:7c696d94d588
+authority plan requirements r2: "Approve plan (Recommended)"
+T1 accepted rev R2-d57c2935 accepted R2-d57c2935

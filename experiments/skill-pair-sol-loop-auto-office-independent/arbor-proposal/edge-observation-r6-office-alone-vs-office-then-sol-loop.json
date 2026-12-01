@@ -19,7 +19,7 @@
     "version": "r6-confirmation-v1"
   },
   "control": {
-    "definition": "Arm aoR, 5 trials on held-out fixture r6 (sqlglot upstream fix e14b51023 with 4 dialect files omitted; 4 hidden defects): Auto Office with a gear that includes independent code review, Claude Sonnet executor, landed integration tree scored by hidden per-defect tests. All 5 landed; reviewer actually used was claude-sonnet-5-5@high in every trial.",
+    "definition": "Arm aoR, 5 trials on held-out fixture r6 (sqlglot upstream fix e14b51023 with 4 dialect files omitted; 4 hidden defects): Auto Office with a gear that includes independent code review, Claude Sonnet executor, landed integration tree scored by hidden per-defect tests. All 5 landed; trial 2 landed after an operator waiver of an unresolved RECHECK, the other four after reviewer approval. Reviewer dispatched by Office: Claude in every trial.",
     "environment": {
       "model": "orchestrator and executor claude-sonnet-5-5 (alias sonnet); Auto Office reviewer as routed by Office and recorded per trial; Sol Loop reviewer gpt-6-sol (gpt-6.2-sol) through codex exec, read-only sandbox",
       "harness": "claude-code 2.1.332 + codex-cli 0.172.0 inside herdr 0.9.5; auto-office runtime 3.4.0 (Hikari9/auto-office@da6aa9a9, the registry pin); sol-loop t3dotgg/tstack@11e37a74; workstation smoke evidence (B5); the Sol Loop stage (treatment only) reaches GPT Sol through the external adapter harness/adapter/sol-reviewer.md",
@@ -31,7 +31,7 @@
     }
   },
   "treatment": {
-    "definition": "Arm aoR then Sol Loop, 5 trials, paired: trial i starts from the landed integration tree of control trial i, then the original Sol Loop skill runs in Claude Code with GPT Sol reached through a custom subagent relaying to codex exec (external adapter, not shipped by either skill). Trials 3-5 ran under a second Claude account after the first lost access; same model alias.",
+    "definition": "Arm aoR then Sol Loop, 5 trials, paired: trial i starts from the landed integration tree of control trial i, then the original Sol Loop skill runs in Claude Code with GPT Sol reached through a custom subagent relaying to codex exec (external adapter, not shipped by either skill). Trials 3-5 ran under a second Claude account after the first lost access; same model alias. Sol review rounds are taken from each trial's executor-written ledger.",
     "environment": {
       "model": "orchestrator and executor claude-sonnet-5-5 (alias sonnet); Auto Office reviewer as routed by Office and recorded per trial; Sol Loop reviewer gpt-6-sol (gpt-6.2-sol) through codex exec, read-only sandbox",
       "harness": "claude-code 2.1.332 + codex-cli 0.172.0 inside herdr 0.9.5; auto-office runtime 3.4.0 (Hikari9/auto-office@da6aa9a9, the registry pin); sol-loop t3dotgg/tstack@11e37a74; workstation smoke evidence (B5); the Sol Loop stage (treatment only) reaches GPT Sol through the external adapter harness/adapter/sol-reviewer.md",
@@ -52,11 +52,19 @@
       },
       {
         "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/results/stats.txt",
-        "sha256": "c9dc0c5cd362247e5691e1229408dd04a8cec9ac9bf1ded82baae083fef038d8"
+        "sha256": "c27e2ca674d95c8aac88dbb6bc43937236bf17c23c3735feb9da66f7932e9c44"
+      },
+      {
+        "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/results/operator-log.md",
+        "sha256": "cf4efcdfa7ebd1d84811da94dc53e2812a54b49af77ad80f484b7303c2a0a935"
+      },
+      {
+        "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/results/trial-evidence/office-pane-dispatches.tsv",
+        "sha256": "0b4dd7f995f986dd301c4a2a0f0180bd18c39b1aa323b7cabd297a9564951833"
       },
       {
         "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/PREREG.md",
-        "sha256": "0e7f4bd7db94028905d0127f0b99120e43ecf297fdee5f62b3c27b20ace7dc2f"
+        "sha256": "566a310bf8aede9dd7af80850952196f1e27b522f97767cb7df6691ab3fe1bf9"
       },
       {
         "uri": "gaia-research/gaia-research:experiments/skill-pair-sol-loop-auto-office-independent/CONCLUSIONS.md",

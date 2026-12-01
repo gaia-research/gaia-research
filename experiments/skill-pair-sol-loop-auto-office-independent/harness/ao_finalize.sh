@@ -6,4 +6,4 @@ B=$(git branch --format='%(refname:short)' | grep -E '^office/.*/integration$' |
 RUN=$(ls $T/office-state/runs | head -1)
 OFFICE_DATA_HOME=$T/office-data OFFICE_STATE_HOME=$T/office-state ~/arbor-indep/venv/bin/office --run ${RUN%%-*} --verbose inspect > $T/out/office-events.txt 2>&1
 git diff origin/change $B > $T/out/integration_vs_change.diff
-git checkout -q --detach $B && bash /tmp/sc.sh $FXN $ARM $N >/dev/null 2>&1; cat $T/score.json | tr -d '\n' | cut -c1-900; echo
+git checkout -q --detach $B && ~/arbor-indep/harness/score_trial.sh $FXN $ARM $N >/dev/null; cat $T/score.json | tr -d '\n' | cut -c1-900; echo

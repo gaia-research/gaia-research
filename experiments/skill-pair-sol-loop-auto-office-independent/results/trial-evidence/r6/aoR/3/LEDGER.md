@@ -1,0 +1,9 @@
+# LEDGER
+- sqlglot/generators/snowflake.py:487 | high | orchestrator (me) | Snowflake's exp.Extract lambda bypassed Generator.extract_date_part, so EXTRACT(ISOYEAR FROM d) emitted invalid DATE_PART(ISOYEAR, d) and the commit's Snowflake mapping was dead code. Fixed by claude-sonnet-5-5 executor: replaced the lambda with extract_sql using extract_date_part, set NORMALIZE_EXTRACT_DATE_PARTS = True. Now DATE_PART(YEAROFWEEKISO, d).
+- tests/dialects/test_dialect.py:6184 | medium | orchestrator (me) | The commit added no tests for ISOWEEK/ISOYEAR (only a custom-mapping test). Fixed: executor added test_extract_iso_week_and_year covering bigquery/snowflake/duckdb/spark/databricks.
+- tests/dialects/test_dialect.py:6184 (F1) | low | independent reviewer (claude-sonnet-5-5@high) | Only one new test, in test_dialect.py, not per-dialect files. Dismissed: one cross-dialect test covers all four dialects.
+- sqlglot/generators/snowflake.py:992 (F2) | low | independent reviewer | Snowflake extract_sql now prefers the EXTRACT mapping, else DATE_PART_MAPPING. Dismissed: intended; full suite passes (1683 passed).
+- sqlglot/dialects/snowflake.py:115 (F3) | low | independent reviewer | Mapping only covers the four named dialects; others (postgres, presto, trino, oracle, mysql, hive) still emit ISOWEEK/ISOYEAR unchanged. Follow-up, out of plan scope (not fixed; not verified as wrong in those dialects).
+- OFFICE_SELF_REVIEW.md (F4) | low | independent reviewer | Process note on executor self-review reporting. Dismissed, no code defect.
+- Not independently verified: I did not check ISOWEEK->WEEK semantics for DuckDB/Spark against a live engine (offline); relied on documented behaviour.
+- Rounds: 1 review round (lane convergence, approved); reviewer was claude-sonnet-5-5@high, an independent session but the same model as the executor. No plan review ran (gear direct+review).

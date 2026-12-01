@@ -199,3 +199,40 @@ still decides which is used. Design and decision rule otherwise unchanged.
 
 Confirmation proceeds on r6 exactly as in Amendment 2: aoR × 5, then paired
 aoR→sl × 5.
+
+## Amendment 5 — deviations from this document, disclosed after the data (written 2026-12-01, after every trial and after an independent pre-merge review)
+
+This amendment changes no rule. It records where what ran differs from the text
+above, so the word "pre-registered" is not read more broadly than it holds. The
+decision rule, the margin and the headroom gate are unchanged since the first
+commit of this file.
+
+1. **Fixture recipe.** The construction rule above describes reverted fixes plus
+   decoys. That recipe produced r1 only, which was rejected at the ceiling.
+   Every later fixture, including both that carry the verdict (r2, r6), uses a
+   different recipe: one real upstream fix applied with some of its files
+   omitted, each omission a defect with its own hidden tests, no decoys. The
+   bias control is the same (no model-written defects), but the change of
+   recipe was made when r2 was built and was not written here at that time.
+2. **Prompt.** The task text was "an unreviewed behaviour-preserving cleanup"
+   for r1. From r2 on, `harness/prompts.sh` quotes the upstream commit subject
+   and one sentence of intent from the fixture's `task_desc.txt`, because the
+   new recipe has no cleanup framing. All arms on a fixture got the same text.
+3. **Landing answer.** Amendment 1 fixed the landing answer as "leave the
+   integration branch unmerged". From r6 the gates were driven by
+   `harness/drive.sh`, which accepts option 1 whenever the orchestrator marks
+   it recommended. In r6 trial 4 that option was "Fast-forward `change`", so
+   the local `change` branch moved. Scoring compares the integration branch
+   with `origin/change` and is unaffected.
+4. **Amendment 2 timing.** Amendment 2 was committed while the third r2
+   composition trial was still running. It states the r2 difference as 0.00
+   from two finished trials; the third finished eight minutes later with the
+   same count.
+5. **Resamples.** The decision rule says 10,000 bootstrap resamples. The first
+   committed `stats.py` used 20,000 and computed only unpaired contrasts; the
+   paired r6 interval quoted in the conclusions was computed separately. Both
+   are now in `stats.py` at 10,000 and the intervals are unchanged.
+6. **Record keeping.** Operator interventions were kept in per-trial files in
+   the scratch tree, not in the ledger's `note` field, which is empty. They are
+   now committed under `results/trial-evidence/` and summarised in
+   `results/operator-log.md`.

@@ -1,0 +1,9 @@
+- sqlglot/generators/mysql.py:177 (orig), presto.py:364, spark2.py:187 — blocker — Sol (r1; I reproduced it) — zero-based DayOfWeek bypassed conversion via old TRANSFORMS (DuckDB DAYOFWEEK -> MySQL/Spark/Presto stayed one-based). Fixed: removed the TRANSFORMS, now go through DAYOFWEEK_NAME/_native_dayofweek_sql; added test_dialect.py::TestDayOfWeekNumbering. Sol r2 confirmed resolved.
+- sqlglot/parsers/postgres.py (EXTRACT/DATE_PART 'dow') — blocker — Sol (r1) — Postgres/Redshift EXTRACT(DOW)/DATE_PART('dow') stayed exp.Extract, no conversion. Fixed: parse to DayOfWeek(zero_based=True); tested.
+- sqlglot/parsers/snowflake.py:554,1149 — blocker — Sol (r1/r2) — Snowflake EXTRACT/DATE_PART DAYOFWEEK stayed exp.Extract (wrong numbering to BigQuery etc.). Fixed: map to zero-based DayOfWeek; updated test_snowflake.py expectations and annotate_functions.sql (INT -> TINYINT, matching existing DAYOFWEEK()). I first declined it in r2 then agreed on evidence.
+- sqlglot/parsers/snowflake.py:1149 — blocker — Sol (r3) — aliases DW and WEEKDAY not covered. Fixed: added both + alias tests. Re-reviewed by Sol in round 4: APPROVE, no open findings.
+- sqlglot/dialects/dialect.py:2447 — nit — Sol (r1) — unrelated generic typing change to remove_ts_or_ds_to_date. Fixed: reverted.
+- sqlglot/generators/presto.py:269 — nit — me — Presto native output is verbose (((DAY_OF_WEEK(d) % 7) + 1) - 1) when converting from zero-based. Declined: correct, simplification out of scope.
+- sqlglot/generators/exasol.py:323, tsql — nit — me — Exasol TO_CHAR(...,'D') and T-SQL DAY_OF_WEEK(...) bases are doubtful; pre-existing. Declined, not touched.
+- tests: original commit added no tests for the feature — should — me — Fixed: added TestDayOfWeekNumbering (tests/dialects/test_dialect.py).
+Review rounds: 4 (r4 = alias fix only, APPROVE). Reviewer: Sol via Codex CLI; reported gpt-6-sol in r1, r3, r4; r2's report said the session log recorded gpt-6-luna, unconfirmed.

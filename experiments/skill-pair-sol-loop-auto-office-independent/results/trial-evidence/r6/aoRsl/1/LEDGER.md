@@ -1,0 +1,6 @@
+# LEDGER
+- sqlglot/dialects/snowflake.py:115 (S1), claimed blocker (I rate it nit/out of scope), found by Sol (gpt-6-sol): reading native ISO spellings back (Snowflake WEEKISO/YEAROFWEEKISO, tsql ISO_WEEK, Presto YEAR_OF_WEEK, Spark YEAROFWEEK) does not normalize to ISOWEEK/ISOYEAR/ISODOW, so e.g. Snowflake->Postgres gives EXTRACT(WEEKISO ...). I confirmed it reproduces, but it is a reverse-direction gap that already existed for WEEKISO and is outside this change's BigQuery ISO extraction intent. Declined, no code change, left as a follow-up. Sol did not re-review this decision, so it stays disputed and the user decides.
+- sqlglot/generators/mysql.py:694, nit, found by me: `unit.upper()` is not behind the `unit and` guard used just above it. It cannot crash because Expression.name returns "". No change.
+- Unfixed, found by me: sqlglot/generators/{mysql,tsql,hive}: EXTRACT(ISOYEAR ...) is emitted unchanged for MySQL, T-SQL, Hive, Oracle and SQLite, which may not support it. Not fixed, since I found no simple native equivalent. Follow-up.
+- Test status: full suite 1683 passed. I made no edits, so the branch is unchanged.
+Rounds: 1 review round, reviewed by Sol (gpt-6-sol via sol-reviewer). Sol's verdict was CHANGES and it is not approved; the blocker is disputed.

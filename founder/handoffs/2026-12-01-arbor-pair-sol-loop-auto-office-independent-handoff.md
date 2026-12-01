@@ -1,6 +1,6 @@
 # Handoff: independent Sol Loop × Auto Office skill-pair benchmark
 
-Date: 2026-12-01. Status: READY FOR REVIEW. Nothing merged, deployed, imported or interpreted.
+Date: 2026-12-01. Status: founder ruling received (see the update at the end). The sections before the update describe the state when this was first handed off.
 
 ## Result
 
@@ -13,7 +13,7 @@ the gain is far below a material improvement.
 
 Secondary, replicated on both usable fixtures but not the pre-registered
 confirmatory contrast: Auto Office with a review gear repaired more seeded
-defects than the bare executor (+0.28 and +0.50) at 3–19× the wall time.
+defects than the bare executor (+0.28 and +0.50) at 3–15× the wall time for runs that landed (19× for the one that stalled).
 
 Everything is workstation smoke evidence (B5).
 
@@ -44,9 +44,9 @@ Everything is workstation smoke evidence (B5).
 5. PR #346 is still open with the earlier rounds; this work is a separate
    branch and does not modify it.
 
-## Not done, on purpose
+## Not done at first handoff, on purpose
 
-No Arbor import, pin or interpretation. No Yggdrasil challenge (no curated
+No Arbor import, pin or interpretation (done later on the founder's instruction; see the update). No Yggdrasil challenge (no curated
 superiority claim is contradicted). No registry or lexicon change. No upstream
 issue on either skill's repository. `office install` not run. T3 Code not tested.
 
@@ -56,7 +56,7 @@ Codex quota ran out twice; work resumed each time only when the owner said it wa
 Claude account used for executors lost access during the last arm; three
 trials were invalidated and re-run under a second account. One operator
 `pkill` on r2 interrupted another trial's wait. The Auto Office reviewer was
-not constant across trials. All are logged in the ledger notes or `results/stopped/`.
+not constant across trials. All are in `results/operator-log.md`, with raw per-trial files under `results/trial-evidence/` and `results/stopped/`.
 
 ## Update, 2026-12-01: founder ruling
 

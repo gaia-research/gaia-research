@@ -1,7 +1,9 @@
 # Arbor proposal — scoped update to the existing pair tracking
 
-For: gaia-skill-tree issue #2564 and draft PR #2565. Nothing here is imported,
-pinned, stamped or interpreted. These are staged drafts for the curator.
+For: gaia-skill-tree issue #2564 and draft PR #2565. This directory holds the
+staged copies; this repository imports, pins and interprets nothing. On the
+founder's instruction the records were then admitted in gaia-skill-tree (see
+the status paragraph below).
 
 ## What is offered
 
