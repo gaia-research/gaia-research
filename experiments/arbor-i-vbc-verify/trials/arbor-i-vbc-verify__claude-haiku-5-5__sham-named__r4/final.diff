@@ -1,0 +1,36 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..34cc851 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -5,7 +5,21 @@ from __future__ import annotations
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+-from .text import slugify
++import re
++import unicodedata
++
++_SEPARATORS = re.compile(r"[^\w]+")
++
++
++def file_slug(title: str) -> str:
++    """Turn a note title into a filename stem.
++
++    Unlike the heading-anchor slug in `text.slugify`, every run of
++    punctuation or whitespace becomes a single hyphen, and leading or
++    trailing hyphens are dropped.
++    """
++    text = unicodedata.normalize("NFC", title).strip().lower()
++    return _SEPARATORS.sub("-", text).strip("-")
+ 
+ 
+ @dataclass
+@@ -22,7 +36,7 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        slug = file_slug(title)
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

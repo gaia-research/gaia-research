@@ -1,0 +1,46 @@
+diff --git a/roombook/clock.py b/roombook/clock.py
+index 5398a28..d2e3c9a 100644
+--- a/roombook/clock.py
++++ b/roombook/clock.py
+@@ -14,3 +14,11 @@ def parse_clock(text: str) -> int:
+     if int(hours) > 23 or int(mins) > 59:
+         raise ValueError(f"bad time: {text!r}")
+     return value
++
++
++def format_clock(minutes: int) -> str:
++    """Format minutes since midnight as H:MM."""
++    if not 0 <= minutes < MINUTES_PER_DAY:
++        raise ValueError(f"minutes out of range: {minutes}")
++    hours, mins = divmod(minutes, 60)
++    return f"{hours}:{mins:02d}"
+diff --git a/tests/test_clock.py b/tests/test_clock.py
+index 60f953e..415d0cc 100644
+--- a/tests/test_clock.py
++++ b/tests/test_clock.py
+@@ -1,6 +1,6 @@
+ import unittest
+ 
+-from roombook.clock import parse_clock
++from roombook.clock import format_clock, parse_clock
+ 
+ 
+ class ParseClockTest(unittest.TestCase):
+@@ -15,5 +15,17 @@ class ParseClockTest(unittest.TestCase):
+                 parse_clock(text)
+ 
+ 
++class FormatClockTest(unittest.TestCase):
++    def test_formats_hours_without_leading_zero(self):
++        self.assertEqual(format_clock(570), "9:30")
++        self.assertEqual(format_clock(1425), "23:45")
++        self.assertEqual(format_clock(545), "9:05")
++
++    def test_rejects_out_of_range(self):
++        for minutes in [-1, 1440]:
++            with self.assertRaises(ValueError):
++                format_clock(minutes)
++
++
+ if __name__ == "__main__":
+     unittest.main()

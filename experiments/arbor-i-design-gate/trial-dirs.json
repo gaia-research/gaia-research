@@ -51,5 +51,20 @@
  "arbor-i-design-gate__claude-sonnet-5-5__bs-named__r3": "db426708832d",
  "arbor-i-design-gate__claude-sonnet-5-5__gr-named__r3": "76d7914c677b",
  "arbor-i-design-gate__claude-sonnet-5-5__gm-named__r3": "14b66a7bb435",
- "arbor-i-design-gate__claude-sonnet-5-5__sham-named__r3": "8dd0c2842f88"
+ "arbor-i-design-gate__claude-sonnet-5-5__sham-named__r3": "8dd0c2842f88",
+ "arbor-i-design-gate__claude-sonnet-5-5__bs-named__r4": "4595d830f817",
+ "arbor-i-design-gate__claude-sonnet-5-5__placebo__r4": "ea58551388cd",
+ "arbor-i-design-gate__claude-sonnet-5-5__gm-named__r4": "08c2ab487072",
+ "arbor-i-design-gate__claude-sonnet-5-5__gr-named__r4": "a4525ad594e7",
+ "arbor-i-design-gate__claude-sonnet-5-5__sham-named__r4": "80db772616c7",
+ "arbor-i-design-gate__claude-sonnet-5-5__bs-named__r5": "1f9849d016a0",
+ "arbor-i-design-gate__claude-sonnet-5-5__placebo__r5": "5d87850e5ea1",
+ "arbor-i-design-gate__claude-sonnet-5-5__gr-named__r5": "2e40b28dcb50",
+ "arbor-i-design-gate__claude-sonnet-5-5__gm-named__r5": "274c1a57364c",
+ "arbor-i-design-gate__claude-sonnet-5-5__sham-named__r5": "5a3835bb1beb",
+ "arbor-i-design-gate__claude-sonnet-5-5__gr-named__r6": "16b04e0cd447",
+ "arbor-i-design-gate__claude-sonnet-5-5__bs-named__r6": "dd75bde3db06",
+ "arbor-i-design-gate__claude-sonnet-5-5__gm-named__r6": "192f066f384e",
+ "arbor-i-design-gate__claude-sonnet-5-5__placebo__r6": "9d94dd2a308b",
+ "arbor-i-design-gate__claude-sonnet-5-5__sham-named__r6": "2cc45a9bce92"
 }

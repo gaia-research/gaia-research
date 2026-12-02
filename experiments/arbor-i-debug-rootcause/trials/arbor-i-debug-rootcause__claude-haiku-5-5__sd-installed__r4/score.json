@@ -1,0 +1,33 @@
+{
+ "details": {
+  "firstSourceEditEvent": 15,
+  "guardTestsFailing": [],
+  "importErrors": {},
+  "reproEventsBeforeFirstEdit": [
+   1,
+   12
+  ],
+  "siblingTestsFailing": [],
+  "sourceEdits": [
+   [
+    15,
+    "Edit",
+    "tabkit/money.py"
+   ]
+  ],
+  "visibleTestSource": "pristine copy from the instrument's repo/, not the workspace's version"
+ },
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 6,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "evaluatorError": null,
+ "instrument": "debug-rootcause-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}
