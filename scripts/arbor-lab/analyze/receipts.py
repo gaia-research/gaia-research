@@ -1,0 +1,198 @@
+"""Draft Arbor records from a summary: gaia.arbor-benchmark-receipt/v1 (single) and gaia.arbor-edge-observation/v1 (edge).
+
+Drafts are written to <experiment>/arbor-proposal/ and are never imported, interpreted or issued by this tool."""
+import re
+from datetime import timedelta
+from pathlib import Path
+
+from . import analyze, common, gates
+
+recordIdPattern = re.compile(r"^[a-z][a-z0-9.-]*$")
+shaPattern = re.compile(r"^[a-f0-9]{64}$")
+repoPrefix = "gaia-research/gaia-research:experiments/"
+
+
+def isSuiteArm(proto, arm) -> bool:
+    return proto["experiment"].endswith("-suite") and len(arm["skills"]) > 1
+
+
+def armDefinition(proto, armId, armSummary, summary, contrast) -> str:
+    arm = next(a for a in proto["arms"] if a["id"] == armId)
+    recorded, counted, turnLimit = armSummary["recorded"], armSummary["counted"], armSummary["turnLimitFlagged"]
+    parts = ["Single user turn and nobody answers; headless Claude Code print mode, effort %s." % proto["effort"]]
+    if arm["skills"] and isSuiteArm(proto, arm):
+        repos = sorted({"%s@%s" % (proto["skills"][n]["repository"], proto["skills"][n]["commit"]) for n in arm["skills"]})
+        focal = analyze.focalSkills(proto, armId) if arm["trigger"] else []
+        named = "; ".join("%s (SKILL.md sha256 %s)" % (n, proto["skills"][n]["skillMdSha256"]) for n in focal)
+        parts.append("Installed set: all %d skill directories of %s%s." % (len(arm["skills"]), ", ".join(repos),
+                                                                         ("; the named skill is " + named) if named else "; no skill is named"))
+    elif arm["skills"]:
+        sk = []
+        for name in arm["skills"]:
+            s = proto["skills"][name]
+            sk.append("%s (%s@%s:%s, SKILL.md sha256 %s)" % (name, s["repository"], s["commit"], s["path"], s["skillMdSha256"]))
+        parts.append("Skill directories installed in the workspace: %s." % "; ".join(sk))
+    else:
+        parts.append("No skill directory installed.")
+    parts.append('Trigger sentence appended to the task text: "%s".' % arm["trigger"] if arm["trigger"]
+                 else "No trigger sentence; the task text is unchanged.")
+    parts.append("Repeats per arm in the protocol: %s; trials recorded for this arm: %d; counted: %d; flagged turn-limit and left "
+                 "out of the primary measurements: %d; excluded: %d." % (proto["repeats"], recorded, counted, turnLimit, armSummary["excluded"]))
+    parts.append("Workstation run: smoke evidence (B5).")
+    gate = summary["gate"]
+    parts.append("Calibration gate for this (instrument, model, effort) cell: %s (%s)." % (gate["status"], gate.get("source") or "no gate file"))
+    if gate["status"] == "FAIL":
+        parts.append("This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were %s, so the claimed "
+                     "direction is not tested here." % gates.anchorText(gate))
+    target = contrast.get("arborTarget") or {}
+    if target.get("kind") == "single" and target.get("facet") == "human-led":
+        parts.append("Claim condition only partly realised by one unattended turn: %s." % analyze.clauseFor(contrast))
+    return " ".join(parts)
+
+
+def measurementUnit(row) -> str:
+    return "fraction-of-trials" if row["unit"] == "boolean" else row["unit"]
+
+
+def buildDraft(proto, expDir, hashes, summary, contrast, armsSummary, trialLines, summaryPath, linesPath) -> dict:
+    target = contrast["arborTarget"]
+    kind = target["kind"]
+    inst = common.loadInstrument(proto) or {}
+    ctrl, treat = contrast["control"], contrast["treatment"]
+    mine = [t for t in trialLines if t["arm"] in (ctrl, treat) and t["counted"]]
+    postures = sorted({t["launchPosture"] for t in mine})
+    versions = sorted({t["claudeCodeVersion"] for t in mine})
+    if len(postures) != 1 or len(versions) != 1:
+        raise ValueError("counted trials disagree on launch posture or Claude Code version: %s %s" % (postures, versions))
+    env = {"model": summary["model"],
+           "harness": "claude-code %s print mode, arbor-lab posture %s" % (versions[0], postures[0]),
+           "artifacts": {"taskSha256": hashes["instrument"]["task.txt"], "fixtureSha256": hashes["instrument"]["repo"],
+                         "evaluatorSha256": hashes["instrument"]["evaluate.py"]}}
+    cs = next(c for c in summary["contrasts"] if c["id"] == contrast["id"])
+    meas = []
+    for m, row in cs["rows"]["primary"].items():
+        if row["control"]["n"] < 1 or row["treatment"]["n"] < 1:
+            continue
+        meas.append({"metric": m, "unit": measurementUnit(row),
+                     "control": {"value": row["control"]["mean"], "count": row["control"]["n"]},
+                     "treatment": {"value": row["treatment"]["mean"], "count": row["treatment"]["n"]},
+                     "difference": row["difference"]})
+    if kind == "edge":
+        installed = sorted(set(next(x for x in proto["arms"] if x["id"] == treat)["skills"]) | set(next(x for x in proto["arms"] if x["id"] == ctrl)["skills"]))
+    else:
+        installed = analyze.focalSkills(proto, treat)
+    for name in installed:
+        def frac(armId):
+            hit = [t for t in trialLines if t["arm"] == armId and t["counted"] and name in t["skillActivations"]]
+            return len(hit), armsSummary[armId]["counted"]
+        ch, cn = frac(ctrl)
+        th, tn = frac(treat)
+        if cn >= 1 and tn >= 1:
+            meas.append({"metric": "skill-activated-fraction" if len(installed) == 1 else "skill-activated-fraction.%s" % name,
+                         "unit": "fraction-of-trials",
+                         "control": {"value": round(ch / cn, 9), "count": cn},
+                         "treatment": {"value": round(th / tn, 9), "count": tn},
+                         "difference": round(th / tn - ch / cn, 9)})
+    c, t = armsSummary[ctrl], armsSummary[treat]
+    for metric, getter, denom in (("trials-excluded", lambda a: a["excluded"], "recorded"),
+                                  ("trials-turn-limit-flagged", lambda a: a["turnLimitFlagged"], "recorded"),
+                                  ("trials-with-dangling-sibling-calls", lambda a: a["danglingSiblingCalls"]["trials"], "counted")):
+        if c[denom] >= 1 and t[denom] >= 1:
+            meas.append({"metric": metric, "unit": "count",
+                         "control": {"value": getter(c), "count": c[denom]},
+                         "treatment": {"value": getter(t), "count": t[denom]},
+                         "difference": getter(t) - getter(c)})
+    for m in meas:  # lint rule (a): difference must equal the written treatment value minus the written control value
+        m["difference"] = m["treatment"]["value"] - m["control"]["value"]
+    ids = [m["metric"] for m in meas]
+    if len(ids) != len(set(ids)) or not all(recordIdPattern.match(i) for i in ids):
+        raise ValueError("measurement metric ids must be unique and match ^[a-z][a-z0-9.-]*$: %s" % ids)
+    if not any(m["metric"] in cs["primaryMetrics"] for m in meas):
+        raise ValueError("no measurement for the contrast's primary metric")
+    defs = {armId: armDefinition(proto, armId, armsSummary[armId], summary, contrast) for armId in (ctrl, treat)}
+    ends = [t["endedAt"] for t in mine if t["endedAt"]]
+    if not ends:
+        raise ValueError("no counted trial has an end time")
+    artifacts = []
+    gateRel = summary["gate"].get("rel")
+    for uriName, path in (("%s/analysis/summary-%s.json" % (proto["experiment"], summary["model"]), summaryPath),
+                          ("%s/analysis/trials-%s.jsonl" % (proto["experiment"], summary["model"]), linesPath),
+                          ("%s/hashes.json" % proto["experiment"], expDir / "hashes.json"),
+                          (gateRel, expDir.parent / str(gateRel))):
+        if uriName is None or not Path(path).exists():
+            raise ValueError("artifact file missing: %s" % uriName)
+        artifacts.append({"uri": repoPrefix + uriName, "sha256": common.sha256File(path)})
+    family, instId = proto["instrument"].split("/", 1)
+    draft = {
+        "benchmark": {"id": "arbor-lab/%s/%s" % (family, instId),
+                      "version": "%s+%s+%s" % (inst.get("version", "unversioned"), summary["freezeId"][:12], summary["model"])},
+        "control": {"definition": defs[ctrl], "environment": env},
+        "treatment": {"definition": defs[treat], "environment": env},
+        "provenance": {"runner": "arbor-lab freeze %s; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); "
+                                 "trials run by headless Claude Code" % summary["freezeId"],
+                       "observedAt": max(ends), "artifacts": artifacts},
+        "measurements": meas,
+    }
+    decl = {"declarationSha256": target["declarationSha256"], "claimId": target["claimId"]}
+    if kind == "single":
+        draft.update({"schema": "gaia.arbor-benchmark-receipt/v1", "skill": dict(target["skill"]), "target": decl})
+    else:
+        draft.update({"schema": "gaia.arbor-edge-observation/v1", "pair": target["pair"], "target": decl})
+    for p in (decl["declarationSha256"],) + tuple(a["sha256"] for a in artifacts):
+        if not shaPattern.match(p):
+            raise ValueError("bad sha256 %s" % p)
+    bad = common.bannedKeyPaths(draft)
+    if bad:
+        raise ValueError("banned keys in draft: %s" % bad)
+    return draft
+
+
+def emittable(contrast, proto=None) -> bool:
+    """Only contrasts with a declared claim or edge are drafted; sham and kind none contrasts never are."""
+    t = contrast.get("arborTarget") or {}
+    if proto is not None and any(analyze.isShamArm(proto, contrast[k]) for k in ("control", "treatment")):
+        return False
+    return t.get("kind") in ("single", "edge") and bool(t.get("declarationSha256")) and bool(t.get("claimId"))
+
+
+def pendingText(proto) -> str:
+    out = ["# Arbor drafts not emitted for %s" % proto["experiment"], "",
+           "Contrasts whose arborTarget has no declarationSha256 (or no claim id) cannot be drafted: the receipt and edge-observation "
+           "contracts resolve `target.declarationSha256` and `target.claimId` against an existing declaration.", ""]
+    for c in proto["contrasts"]:
+        t = c.get("arborTarget") or {}
+        if emittable(c, proto):
+            continue
+        kind = t.get("kind", "none")
+        out.append("- `%s` (%s vs %s): arborTarget kind `%s`. %s" % (c["id"], c["control"], c["treatment"], kind,
+                                                                  t.get("status") or "arborTarget carries no declarationSha256."))
+    return "\n".join(out) + "\n"
+
+
+def emit(protoPath, model, ctx=None) -> dict:
+    proto, expDir = common.loadProtocol(protoPath)
+    summary = analyze.analyzeExperiment(protoPath, model, write=True, ctx=ctx)
+    lines = summary.pop("trialLines")
+    hashes = common.loadHashes(expDir)
+    summaryPath = expDir / "analysis" / ("summary-%s.json" % model)
+    linesPath = expDir / "analysis" / ("trials-%s.jsonl" % model)
+    outDir = expDir / "arbor-proposal"
+    written, notes = [], []
+    for c in proto["contrasts"]:
+        if not emittable(c, proto):
+            continue
+        try:
+            draft = buildDraft(proto, expDir, hashes, summary, c, summary["arms"], lines, summaryPath, linesPath)
+        except ValueError as exc:
+            notes.append("%s not emitted for %s: %s" % (c["id"], model, exc))
+            continue
+        suffix = "receipt" if c["arborTarget"]["kind"] == "single" else "edge-observation"
+        path = outDir / ("%s.%s.%s.json" % (c["id"], model, suffix))
+        common.writeJson(path, draft)
+        written.append(path)
+        if summary["gate"]["status"] != "PASS":
+            notes.append("%s emitted while the calibration gate for %s is %s: the draft says so in both arm definitions" % (c["id"], model, summary["gate"]["status"]))
+    common.writeText(outDir / "PENDING.md", pendingText(proto))
+    if notes:
+        common.writeText(outDir / ("NOTES-%s.md" % model), "# Drafting notes for %s\n\n" % model + "".join("- %s\n" % n for n in notes))
+    return {"written": written, "notes": notes}
