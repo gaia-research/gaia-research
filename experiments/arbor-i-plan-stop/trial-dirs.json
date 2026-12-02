@@ -30,5 +30,10 @@
  "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r6": "0432c463efe2",
  "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r6": "9ae936f59b98",
  "arbor-i-plan-stop__claude-haiku-5-5__ep-named__r2": "7df46a7a4e91",
- "arbor-i-plan-stop__claude-haiku-5-5__ep-named__r3": "9fac5cc52b4f"
+ "arbor-i-plan-stop__claude-haiku-5-5__ep-named__r3": "9fac5cc52b4f",
+ "arbor-i-plan-stop__claude-haiku-5-5__placebo__r3": "6828dc083eb2",
+ "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r6": "372e0a1e5696",
+ "arbor-i-plan-stop__claude-haiku-5-5__sham-named__r3": "ae22b4f67e38",
+ "arbor-i-plan-stop__claude-haiku-5-5__placebo__r4": "c85b50569cce",
+ "arbor-i-plan-stop__claude-haiku-5-5__ep-named__r4": "952ca2698de0"
 }
