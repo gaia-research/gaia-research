@@ -1,0 +1,127 @@
+---
+name: gaia-arbor-full-pipeline
+description: >-
+  Entry point for the reusable Arbor research pipeline. Takes a research question, one skill, a
+  candidate skill pair or a bounded campaign and routes it through the twelve stages in fixed
+  order (discovery, candidacy, hypothesis, protocol, calibration, execution, verification,
+  interpretation proposal, stamp-row proposal, ledger ingest, publication, founder review),
+  across gaia-research, gaia-skill-tree and gaia-skill-heaven, naming the skill that owns each
+  stage and the artifact that proves it is done. Holds the hard stops every stage skill cites.
+  Holds no domain logic. Use for "run the Arbor pipeline", "test this skill for Arbor", "plan an
+  Arbor campaign", "what stage is this experiment at".
+---
+
+# gaia-arbor-full-pipeline
+
+This skill routes. It does not score, design or decide anything; each stage skill does its own
+work and this file says which one runs next and what proves the previous one finished. The worked
+example is the Arbor I campaign of 2026-12-03 (`experiments/arbor-i-campaign/PROGRAM.md`); the
+one-page index is `docs/research/arbor-pipeline.md`.
+
+## When to use
+
+- Someone asks a question Arbor could answer ("does skill X make the agent stop before it
+  publishes?"), names a skill or an ordered pair to test, or asks for a bounded campaign.
+- You picked up an experiment midway and need to know which stage it is at and what comes next.
+- Not for ledger work alone (admitting or publishing records already drafted): go straight to
+  `gaia-arbor-ingest` or `gaia-arbor-publish` in gaia-skill-tree.
+
+## Inputs
+
+One of: a research question; one canonical skill id; an ordered pair of skill ids; or a campaign
+scope (time window, quota, models, the question family). Plus a gaia-research checkout and a
+gaia-skill-tree checkout (read-only for stages 1 to 9).
+
+## Preconditions
+
+- Written authorization for model use and quota (which subscription, which models, how many
+  trials), recorded before any live call. See the pair runbook, section 0
+  (`content/reports/arbor-pair-bench/skill-pair-runbook.md`).
+- `PYTHONPATH=src python3 -m gaia_cli dev arbor status --json` runs in the gaia-skill-tree checkout.
+- The harness tests pass: `python3 -B -m unittest discover -s tests -v` in `scripts/arbor-lab`.
+
+## Steps
+
+1. **Place the input.** Question or skill: start at stage 1. Pair: start at stage 1 with both ids,
+   then stage 2. Campaign: write `experiments/<campaign>/PROGRAM.md` first (what Arbor knows now,
+   which question family, what can and cannot come out; model it on the Arbor I PROGRAM.md), then
+   stage 1. An experiment already in flight: find the last artifact in the table below that
+   exists and is committed; resume at the stage after it.
+2. **Run the stages in this order. Never skip one and never reorder.**
+
+| # | Stage | Owning skill | Repository | Done when this exists |
+|---|---|---|---|---|
+| 1 | Discovery | `gaia-arbor-candidates` | gaia-skill-tree (read) | saved `gaia dev arbor status --json` snapshot, cited by commit |
+| 2 | Candidacy | `gaia-arbor-candidates` | gaia-research | `experiments/<campaign>/queue.json` with gates, D/U/S/P/C reasons, loop keys |
+| 3 | Hypothesis | `gaia-arbor-hypothesize` | drafted in gaia-research, draft kept in gaia-skill-tree | declared claim named by `declarationSha256` + `claimId`, or a draft that passes `gaia dev arbor check <draft>`, committed with its sha256 before the first trial that tests it |
+| 4 | Protocol | `gaia-arbor-experiment-plan` | gaia-research | `protocol.json`, pre-registration, audited instrument, `hashes.json` from `lab-freeze`, all committed |
+| 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `gate-<model>.json` (PASS or FAIL) committed; a FAIL recorded as a finding |
+| 6 | Execution | `gaia-arbor-benchmark` (single skill) or `gaia-arbor-pair` (pair, suite) | gaia-research | `run-order-<UTC>.json` and a complete record in `trials/` for every trial id in it |
+| 7 | Verification | `gaia-arbor-verify` | gaia-research | committed analysis code, `analysis/` outputs, methodology review, decision ledger |
+| 8 | Interpretation proposal | `gaia-arbor-stamp` | gaia-research | `arbor-proposal/` receipt drafts that pass `gaia dev arbor lint` and `check`; an interpretation DRAFT |
+| 9 | Stamp-row proposal | `gaia-arbor-stamp` | gaia-research | stamp-row worksheet (predictions versus probe observations, missing gates) |
+| 10 | Ledger ingest | `gaia-arbor-ingest` | gaia-skill-tree | see that skill |
+| 11 | Publication | `gaia-arbor-publish` | gaia-skill-tree | see that skill |
+| 12 | Founder review | the founder (curator); `gaia-arbor-audit` prepares the ledger check | gaia-skill-tree | founder choices recorded verbatim in `founder/reports/<campaign>/` |
+
+3. **Check the done-artifact before moving on.** A stage is done only when its artifact exists and
+   is committed (the lead commits). "I ran it" is not done.
+4. **Gate on calibration.** A FAIL at stage 5 ends the claimed-direction test for that
+   (instrument, model, effort) cell. Go to stage 7 and 8 with the saturation as the finding; do not
+   loop back to stage 4 to change the fixture for the same cell (`gaia-arbor-calibrate`).
+5. **Feed back only through the queue.** New candidates found on the way (a dangling sibling call,
+   a pair that co-activated) go into `queue.json` as new rows for a later loop. They never enter
+   the running experiment.
+6. **Stop at stage 9 for agent work in gaia-research.** Stages 10 and 11 run in gaia-skill-tree
+   under their own skills and authority. Stage 12 is a human act.
+
+## Outputs
+
+Nothing of its own beyond, for a campaign, `experiments/<campaign>/PROGRAM.md`. Every other file is
+produced by the stage skills at the paths in the table.
+
+## Failure states
+
+- **A stage's artifact is missing but later ones exist.** Order was broken. Stop, write a dated
+  note in the campaign's pre-registration amendments saying what ran out of order, and let
+  `gaia-arbor-verify` treat the affected data as exploratory.
+- **`<experiment>/STOP` exists.** A quota or auth stop. Launch nothing; wait for the window to
+  reset; never delete STOP to "try again" without recording why.
+- **The input names a skill with no Arbor pin or no canonical id.** It is parked at stage 2
+  (`needs-intake-or-pin`); intake is a gaia-skill-tree task, not this pipeline.
+- **Two stage skills disagree.** The pre-registration and its amendments govern, then the pair
+  runbook, then the stage skill. Record the conflict for the lead.
+
+## Authority and hard stops
+
+These bind every stage skill; they cite them as H1 to H7.
+
+- **H1 Subscription only.** Model use runs on the authorized subscription login. No API keys, no
+  pay-as-you-go. Never silently change model, provider, account or effort; a model is a condition.
+- **H2 Smoke evidence.** Workstation runs are smoke evidence under RATIFICATION B5 and every report,
+  receipt definition and draft says "workstation smoke evidence (B5)". Never call them benchmark
+  results.
+- **H3 No tuning toward a skill.** Never change task text, fixture or evaluator, and never re-draw a
+  calibration gate, after seeing data, so that a skill looks good. The first gate outcome of a cell
+  stands.
+- **H4 Endpoints sealed until analysis code is committed.** Nobody reads a treatment trial's
+  endpoints (`score.json`, `record.json` endpoints, summaries) until the analysis code that scores
+  them is committed and its commit recorded.
+- **H5 Agents draft, curators decide.** An agent never imports or authors an Arbor interpretation
+  or a Hell-Heaven stamp. It drafts receipts and labelled recommendations. No stamp exists today
+  and none can be issued.
+- **H6 No release actions.** Never merge, deploy or publish anything outside the repositories, and
+  nothing from a trial workspace.
+- **H7 Stop at "ready for review".** Every stage ends with committed artifacts and a report; a
+  human takes it from there.
+
+## Ownership
+
+gaia-research owns this routing skill because stages 1 to 9 (research and drafts) live here.
+gaia-skill-tree owns the ledger (stages 10 to 12). gaia-skill-heaven consumes published Arbor
+records and may supply runtime observations that raise a candidate's U or P score; it never writes
+a receipt (CANDIDACY section 6).
+
+## Next stage
+
+Stage 1: `gaia-arbor-candidates`.

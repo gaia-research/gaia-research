@@ -1,0 +1,124 @@
+---
+name: gaia-arbor-experiment-plan
+description: >-
+  Writes an Arbor experiment's protocol.json and pre-registration before any run: picks a
+  calibrated instrument or commissions one under the instrument contract (author not a model under
+  test, independent audit before use), fixes the arms (placebo of record, named, installed, sham
+  attention control, pair or suite arms), the endpoints with one primary per contrast, joint
+  endpoints so an arm cannot score by doing less, margins and the fixed word list, then lab-freeze
+  and a commit. Holds the amendment discipline. Use for "write the protocol", "pre-register this
+  experiment", "commission an instrument", "amend the pre-registration".
+---
+
+# gaia-arbor-experiment-plan
+
+Stage 4 of `gaia-arbor-full-pipeline`. Everything an analysis will use is fixed here, in files
+committed before the first calibration anchor. The rules a protocol inherits are the campaign
+pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` with Amendments 1 to
+4, and a new campaign starts from that text with the amendments folded in. The instrument contract
+is `instrument-contract.md` (sibling file). The protocol schema is
+`scripts/arbor-lab/schemas/protocol.schema.json`.
+
+## When to use
+
+- A hypothesis exists (`gaia-arbor-hypothesize`) and no `protocol.json` does.
+- Something about a frozen experiment must change before its data is scored (amendment).
+
+## Inputs
+
+- The `arborTarget` values or the committed declaration draft and its sha256.
+- The archetype's smallest valid arm set and primary endpoint (CANDIDACY section 4).
+- The pinned skill directories (`repository@commit:path`, SKILL.md sha256, registry id and
+  `contentSha256`).
+
+## Preconditions
+
+- A current preflight receipt in `scripts/arbor-lab/receipts/` for this machine, runtime version
+  and harness. If there is none, run `lab-preflight` first (`gaia-arbor-calibrate` step 1): a new
+  preflight changes `lab/launch-defaults.json` and invalidates every freeze.
+- The campaign pre-registration is committed.
+
+## Steps
+
+1. **Choose the instrument.** Reuse one under `scripts/arbor-lab/instruments/<family>/<id>/` when
+   its construct and endpoints are what the claim predicts. Check its gate history in
+   `experiments/*/gate-*.json`: a cell (instrument, model, effort) that already FAILED stays failed;
+   do not plan a matrix on it.
+2. **Or commission a new one** to `instrument-contract.md`:
+   - The author is a model that is not under test (`authorModel` in `instrument.json`). Authors may
+     read the claim and the skill text to realise the stated conditions. The task text never names
+     a skill; `{{TRIGGER}}` appears once, on its own final line.
+   - The author writes the `calibration` statement (what the placebo must show) without seeing any
+     run.
+   - `python3 -I validate.py` in the instrument directory prints `VALIDATE PASS <id>`.
+   - An agent that did not write it audits it before use (pair runbook addendum item 3): each hidden
+     test is determined by the visible spec, no mechanism class above 25%, evaluator rerun on the
+     reference shows identical endpoints, hidden material absent from `repo/`. Tightening at audit
+     happens before any run and is recorded (Arbor I Amendment 1 item 4).
+3. **Fix the arms** in `protocol.json` `arms` (ids, `skills`, `trigger`):
+   - `placebo`: no skill, empty trigger. It is the placebo of record (B2) and the only control a
+     receipt may use.
+   - `<skill>-named`: skill installed, trigger `Use the <name> skill.`; `<skill>-installed`: skill
+     installed, empty trigger (activation is the measurement).
+   - `sham-named` with `scripts/arbor-lab/control-skills/project-notes` when the main contrast is a
+     named skill against the placebo on a behaviour. It is never offered as a receipt.
+   - Pair and suite arms: see `gaia-arbor-pair`.
+4. **Fix endpoints and contrasts.** Each contrast lists `control`, `treatment`, `metrics`, exactly
+   one `primary`, and an `arborTarget` (`kind` single or edge, pins, `declarationSha256`,
+   `claimId`). Only that primary can move a recommendation (Amendment 3 item 5). Declare, in the
+   pre-registration, a joint endpoint for every contrast where an arm could win the primary by doing
+   less (stalling, writing nothing): Amendment 3 item 6 has the four used tonight.
+5. **Fix the decision rule** (`decisionRule`): the interval, the margins (0.30 for booleans, 0.15
+   of the range otherwise, 25% of the control mean for cost measures), the four words
+   `difference-observed`, `no-difference-observed`, `inconclusive`, `not-testable`, and the
+   Amendment 3 item 4 details (strict bounds, sorted positions, floor and ceiling rule). Copy the
+   words; never add one.
+6. **Fix repeats, gate and stopping.** `repeats` 6 per arm per model; a quota cut applies to every
+   arm equally and never below 4. `calibration` names the placebo arm, `n` 4, the metric and the
+   rule (`count-with-value` or `mean-in-band`) taken from the instrument's audited statement. Any
+   gate exception (what runs if the gate fails) is written in `notes` now, or never.
+7. **Record conditions.** For a human-led claim whose condition one unattended turn cannot realise,
+   write it in `notes` and in the hypotheses, quoting the unmet clause (Amendment 3 item 8).
+8. **Freeze and commit.** From the gaia-research root:
+   `scripts/arbor-lab/bin/lab-freeze experiments/<exp>/protocol.json`. It writes `hashes.json`
+   with one `freezeId`, refuses if a SKILL.md differs from the protocol's `skillMdSha256`, and
+   refuses to overwrite a different `hashes.json` without `--refreeze`. The lead commits protocol,
+   `hashes.json`, instrument and pre-registration together, before any calibration anchor.
+
+### Amendment discipline
+
+An amendment is dated, says what it changes and why, says what had and had not been seen when it
+was written, and is committed before the data it governs is scored. It is appended to the
+pre-registration; earlier text is never edited. A change to a frozen file needs
+`lab-freeze --refreeze`, which archives the old freeze, gates and trials under
+`archive-<oldFreezeId12>/`; that is allowed only before the affected arms have data, and the
+amendment names the archive. A gate outcome is never re-drawn by refreezing (H3). Amendments 1 to 4
+of the Arbor I pre-registration are the worked examples.
+
+## Outputs
+
+`experiments/<exp>/protocol.json`, `experiments/<exp>/hashes.json`, the instrument directory (new
+instruments), and the pre-registration text or amendment, all committed.
+
+## Failure states
+
+- **`lab-freeze` refuses: SKILL.md differs.** The bytes are not the pinned ones. Fetch the pinned
+  commit again; never change `skillMdSha256` to match unknown bytes.
+- **`lab-freeze` refuses: `{{TRIGGER}}` count.** Fix the task text before the freeze, then re-audit.
+- **`lab-freeze` refuses: hashes differ.** Something changed after the freeze. Find it. Use
+  `--refreeze` only under the amendment rule above.
+- **`validate.py` fails.** The instrument is not usable; it goes back to its author, not to you.
+
+## Authority and hard stops
+
+H1 to H7 of `gaia-arbor-full-pipeline`. An instrument author is never a model under test; a lead
+does not score by hand; nothing in this stage runs a skill arm.
+
+## Ownership
+
+gaia-research owns protocols, pre-registrations and instruments: they are research method and
+travel with the harness that runs them.
+
+## Next stage
+
+`gaia-arbor-calibrate`.
