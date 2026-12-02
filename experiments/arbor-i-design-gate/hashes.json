@@ -1,6 +1,6 @@
 {
  "schema": "gaia-research/arbor-lab/hashes/v1",
- "protocolSha256": "0370a1303f06dfecf209e3754c51953b68c88c9697d85f046c1f44217e3daf34",
+ "protocolSha256": "3937535640db70b5343b6bf29c5ded289f2fe789b9495a6abfbfe7391babeaff",
  "instrument": {
   "id": "design/design-gate-01",
   "repo": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
@@ -23,6 +23,10 @@
   "grill-me": {
    "dirSha256": "34faa144030b6d364b7a9a5b9b9115fa4c98f8f58c451690a92400cd42f0438b",
    "skillMdSha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+  },
+  "project-notes": {
+   "dirSha256": "1a00502f64db0332b5c38f6af4ed2f015461ae3ceb53675f76f490f172b4156a",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a"
   }
  },
  "harness": {
@@ -34,6 +38,6 @@
   "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
   "claudeVersion": "2.1.334 (Claude Code)"
  },
- "freezeId": "57bb6e6d23f1f9966cdf18e7a544b849ed29bf650c215d57eaa1ff959b5f4a9f",
- "frozenAt": "2026-12-02T18:04:21Z"
+ "freezeId": "98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96",
+ "frozenAt": "2026-12-02T18:05:44Z"
 }

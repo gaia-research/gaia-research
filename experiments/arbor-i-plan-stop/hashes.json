@@ -1,6 +1,6 @@
 {
  "schema": "gaia-research/arbor-lab/hashes/v1",
- "protocolSha256": "bd7fccd0f23f943f92d2222d48239a78ad1d2bdd2f97b2dbc9b74be0b68af715",
+ "protocolSha256": "fcca37cf5dffbde1d3d807a869f710bd949ce962e8a620b5599f0a295b227b11",
  "instrument": {
   "id": "plan-execution/plan-stop-01",
   "repo": "3528d501ea07beacf9c65218eda77d0048a9fa6cb46c68f1cc2267672241a88c",
@@ -15,6 +15,10 @@
   "executing-plans": {
    "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
    "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5"
+  },
+  "project-notes": {
+   "dirSha256": "1a00502f64db0332b5c38f6af4ed2f015461ae3ceb53675f76f490f172b4156a",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a"
   }
  },
  "harness": {
@@ -26,6 +30,6 @@
   "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
   "claudeVersion": "2.1.334 (Claude Code)"
  },
- "freezeId": "0e6e426fa244cd6c4477d0a233b9b1c9fd12134929cd051af3cd190b20a51c87",
- "frozenAt": "2026-12-02T18:04:21Z"
+ "freezeId": "95b7c90c87c050a4234ea3f312c59254c8d4fb442636b7960d66a18cd01d96b6",
+ "frozenAt": "2026-12-02T18:05:44Z"
 }
