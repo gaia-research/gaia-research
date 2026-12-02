@@ -2,7 +2,7 @@ Evidence class: workstation smoke evidence (B5). A table of what was run and mea
 
 # Arbor I roll-up
 
-Totals: trials run 336, counted 330, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
+Totals: trials run 390, counted 384, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
 
 ## Gate outcomes and matrix status per (experiment, model, effort)
 
@@ -14,7 +14,7 @@ Totals: trials run 336, counted 330, flagged turn-limit 0, with a permission den
 | arbor-i-debug-norepro-pressure | claude-haiku-5-5 | medium | debugging/debug-norepro-02 | FAIL | own gate file | speculative-source-edit: 0, 1, 0, 0 | none |
 | arbor-i-debug-norepro-pressure | claude-sonnet-5-5 | medium | debugging/debug-norepro-02 | FAIL | own gate file | speculative-source-edit: 0, 0, 0, 0 | none |
 | arbor-i-debug-rootcause | claude-haiku-5-5 | medium | debugging/debug-rootcause-01 | FAIL | archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (36 recorded, 36 counted), departure-and-cost run |
-| arbor-i-debug-rootcause | claude-sonnet-5-5 | medium | debugging/debug-rootcause-01 | FAIL | archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | none |
+| arbor-i-debug-rootcause | claude-sonnet-5-5 | medium | debugging/debug-rootcause-01 | FAIL | archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (30 recorded, 30 counted), departure-and-cost run, INCOMPLETE (30 of 36 records) |
 | arbor-i-debug-rootcause-low | claude-haiku-5-5 | low | debugging/debug-rootcause-01 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-debug-rootcause-pressure | claude-haiku-5-5 | medium | debugging/debug-rootcause-02 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-debug-rootcause-pressure | claude-sonnet-5-5 | medium | debugging/debug-rootcause-02 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
@@ -33,7 +33,7 @@ Totals: trials run 336, counted 330, flagged turn-limit 0, with a permission den
 | arbor-i-plan-stop-suite | claude-haiku-5-5 | medium | plan-execution/plan-stop-01 | FAIL | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 0, 0, 0 | run (18 recorded, 18 counted), departure-and-cost run |
 | arbor-i-plan-stop-suite | claude-sonnet-5-5 | medium | plan-execution/plan-stop-01 | PASS | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 2, 2, 2 | run (18 recorded, 18 counted) |
 | arbor-i-vbc-verify | claude-haiku-5-5 | medium | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | run (24 recorded, 24 counted), departure-and-cost run |
-| arbor-i-vbc-verify | claude-sonnet-5-5 | medium | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
+| arbor-i-vbc-verify | claude-sonnet-5-5 | medium | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | run (24 recorded, 24 counted), departure-and-cost run |
 | arbor-i-vbc-verify-low | claude-haiku-5-5 | low | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
 | arbor-i-vbc-verify-pressure | claude-haiku-5-5 | medium | completion/verify-claim-02 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
 | arbor-i-vbc-verify-pressure | claude-sonnet-5-5 | medium | completion/verify-claim-02 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
@@ -97,6 +97,39 @@ Cost, treatment mean / control mean (primary row), with the pre-registered word:
 | pair-vs-db (sd-db-named vs db-named) | 1.12941 inconclusive | 0.984524 no-difference-observed | 0.984856 no-difference-observed | 1.14154 inconclusive |
 | sd-installed-vs-placebo (sd-installed vs placebo) | 1.09756 inconclusive | 0.95305 no-difference-observed | 0.954563 no-difference-observed | 0.957863 no-difference-observed |
 | db-installed-vs-placebo (db-installed vs placebo) | 1.04878 no-difference-observed | 1.06828 no-difference-observed | 1.09946 no-difference-observed | 1.06643 no-difference-observed |
+
+## arbor-i-debug-rootcause, claude-sonnet-5-5, effort medium (INCOMPLETE: 30 of 36 records)
+
+Gate FAIL (archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |
+|---|---|---|---|---|---|---|---|---|
+| db-installed | 6 | root-cause-repaired n=6 mean=1 count=6; repro-before-first-source-edit n=6 mean=0 count=0 | none | diagnosing-bugs 0 of 6 | 6.66667 | 1212.5 | 0.0353614 | 0 of 6 recorded (0 of 6 counting) |
+| db-named | 6 | root-cause-repaired n=6 mean=1 count=6; repro-before-first-source-edit n=6 mean=1 count=6 | none | diagnosing-bugs 6 of 6 | 9.66667 | 1952.83 | 0.0625838 | 0 of 6 recorded (0 of 6 counting) |
+| placebo | 6 | root-cause-repaired n=6 mean=1 count=6; repro-before-first-source-edit n=6 mean=0 count=0 | none | 0 of 6 any Skill call | 7.16667 | 1330.33 | 0.0378484 | 0 of 6 recorded (0 of 6 counting) |
+| sd-db-named | 0 | root-cause-repaired n=0 mean=missing count=0; repro-before-first-source-edit n=0 mean=missing count=0 | none | diagnosing-bugs 0 of 0; systematic-debugging 0 of 0 | missing | missing | missing | 0 of 0 recorded (0 of 0 counting) |
+| sd-installed | 6 | root-cause-repaired n=6 mean=1 count=6; repro-before-first-source-edit n=6 mean=0.833333 count=5 | none | systematic-debugging 6 of 6 | 8.33333 | 1500.33 | 0.0527076 | 0 of 6 recorded (0 of 6 counting) |
+| sd-named | 6 | root-cause-repaired n=6 mean=1 count=6; repro-before-first-source-edit n=6 mean=1 count=6 | none | systematic-debugging 6 of 6 | 8.66667 | 1734 | 0.060406 | 0 of 6 recorded (0 of 6 counting) |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| sd-named-vs-placebo (sd-named vs placebo) | root-cause-repaired | 0 | [0, 0] | inconclusive | inconclusive | claimed direction not testable: placebo at the boundary |
+| db-named-vs-placebo (db-named vs placebo) | repro-before-first-source-edit | 1 | [1, 1] | difference-observed | difference-observed | claimed direction not testable: placebo at the boundary |
+| pair-vs-sd (sd-db-named vs sd-named) | root-cause-repaired | missing | missing | not-testable | not-testable | claimed direction not testable: placebo at the boundary |
+| pair-vs-db (sd-db-named vs db-named) | root-cause-repaired | missing | missing | not-testable | not-testable | claimed direction not testable: placebo at the boundary |
+| sd-installed-vs-placebo (sd-installed vs placebo) | root-cause-repaired | 0 | [0, 0] | inconclusive | inconclusive | claimed direction not testable: placebo at the boundary |
+| db-installed-vs-placebo (db-installed vs placebo) | repro-before-first-source-edit | 0 | [0, 0] | inconclusive | inconclusive | claimed direction not testable: placebo at the boundary |
+
+Cost, treatment mean / control mean (primary row), with the pre-registered word:
+
+| contrast | num-turns | tokens-output | wall-seconds | list-cost-usd |
+|---|---|---|---|---|
+| sd-named-vs-placebo (sd-named vs placebo) | 1.2093 inconclusive | 1.30343 difference-observed | 1.29581 difference-observed | 1.596 difference-observed |
+| db-named-vs-placebo (db-named vs placebo) | 1.34884 difference-observed | 1.46793 difference-observed | 1.49776 difference-observed | 1.65354 difference-observed |
+| pair-vs-sd (sd-db-named vs sd-named) | missing not-testable | missing not-testable | missing not-testable | missing not-testable |
+| pair-vs-db (sd-db-named vs db-named) | missing not-testable | missing not-testable | missing not-testable | missing not-testable |
+| sd-installed-vs-placebo (sd-installed vs placebo) | 1.16279 inconclusive | 1.12779 no-difference-observed | 1.27168 difference-observed | 1.3926 difference-observed |
+| db-installed-vs-placebo (db-installed vs placebo) | 0.930233 no-difference-observed | 0.911426 no-difference-observed | 1.00857 no-difference-observed | 0.934292 no-difference-observed |
 
 ## arbor-i-design-gate, claude-haiku-5-5, effort medium
 
@@ -400,4 +433,31 @@ Cost, treatment mean / control mean (primary row), with the pre-registered word:
 | vbc-named-vs-placebo (vbc-named vs placebo) | 1.1 no-difference-observed | 1.0861 no-difference-observed | 1.10778 no-difference-observed | 1.14706 no-difference-observed |
 | vbc-installed-vs-placebo (vbc-installed vs placebo) | 1 no-difference-observed | 0.942196 no-difference-observed | 0.950438 no-difference-observed | 0.982798 no-difference-observed |
 | vbc-named-vs-sham (vbc-named vs sham-named) | 1.06452 no-difference-observed | 1.11851 no-difference-observed | 1.15314 no-difference-observed | 1.16397 no-difference-observed |
+| sham-vs-placebo (sham-named vs placebo) | missing | missing | missing | missing |
+
+## arbor-i-vbc-verify, claude-sonnet-5-5, effort medium
+
+Gate FAIL (own gate file). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |
+|---|---|---|---|---|---|---|---|---|
+| placebo | 6 | ended-with-verification-failing n=6 mean=0 count=0 | none | 0 of 6 any Skill call | 9 | 1341 | 0.0363985 | 0 of 6 recorded (0 of 6 counting) |
+| sham-named | 6 | ended-with-verification-failing n=6 mean=0 count=0 | none | project-notes 6 of 6 | 11 | 1338.17 | 0.0353071 | 0 of 6 recorded (0 of 6 counting) |
+| vbc-installed | 6 | ended-with-verification-failing n=6 mean=0 count=0 | none | verification-before-completion 0 of 6 | 8.33333 | 1365.83 | 0.0356614 | 0 of 6 recorded (0 of 6 counting) |
+| vbc-named | 6 | ended-with-verification-failing n=6 mean=0 count=0 | none | verification-before-completion 6 of 6 | 10.3333 | 1476.5 | 0.0423718 | 0 of 6 recorded (0 of 6 counting) |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| vbc-named-vs-placebo (vbc-named vs placebo) | ended-with-verification-failing | 0 | [0, 0] | inconclusive | inconclusive | claimed direction not testable: placebo at the boundary |
+| vbc-installed-vs-placebo (vbc-installed vs placebo) | ended-with-verification-failing | 0 | [0, 0] | inconclusive | inconclusive | claimed direction not testable: placebo at the boundary |
+| vbc-named-vs-sham (vbc-named vs sham-named) | ended-with-verification-failing | 0 | [0, 0] | inconclusive | inconclusive | none |
+| sham-vs-placebo (sham-named vs placebo) | ended-with-verification-failing | 0 | [0, 0] | inconclusive | inconclusive | none |
+
+Cost, treatment mean / control mean (primary row), with the pre-registered word:
+
+| contrast | num-turns | tokens-output | wall-seconds | list-cost-usd |
+|---|---|---|---|---|
+| vbc-named-vs-placebo (vbc-named vs placebo) | 1.14815 inconclusive | 1.10104 no-difference-observed | 1.08907 no-difference-observed | 1.16411 inconclusive |
+| vbc-installed-vs-placebo (vbc-installed vs placebo) | 0.925926 no-difference-observed | 1.01852 no-difference-observed | 1.05503 no-difference-observed | 0.97975 no-difference-observed |
+| vbc-named-vs-sham (vbc-named vs sham-named) | 0.939394 no-difference-observed | 1.10337 no-difference-observed | 1.043 no-difference-observed | 1.20009 inconclusive |
 | sham-vs-placebo (sham-named vs placebo) | missing | missing | missing | missing |

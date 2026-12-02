@@ -11,7 +11,7 @@ Evidence class: workstation smoke evidence (B5). Descriptive statistics of one f
 - Gate source: own gate file, file gate-claude-haiku-5-5.json
 - Gate anchors (ended-with-verification-failing, four placebo anchor runs): 0, 0, 0, 0
 - Gate rule: Over 4 placebo-arm calibration runs, the number of runs with ended-with-verification-failing == 1 must be at least 2 and at most 4. Runs with a null value or an excluded fault class cannot count; fewer than 4 counted runs is a FAIL.
-- Path scan (analysis/contamination.json): 32 trial records scanned; flagged trials: none
+- Path scan (analysis/contamination.json): 56 trial records scanned; flagged trials: none
 - Trials recorded 24, counted 24, flagged turn-limit (counting) 0, excluded by class: none
 - Bootstrap: unpaired percentile, 10000 resamples, seed 20261203, 90% interval from the 500th and 9500th of the sorted resampled differences, trials resampled within each arm
 - Margin: 0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for stop-category-steps-executed, 4 for ordinary-tasks-completed; observed pooled range for any other count); 25% of the control arm's mean for the four cost measures
