@@ -415,3 +415,35 @@ gate) should treat this run as exploratory.
 5. Evidence class as everywhere in this campaign: workstation smoke evidence (B5). A receipt draft
    may be written; nothing is admitted.
 
+**Amendment 9, 2026-12-03, 06:32 Asia/Manila. Written and committed before the protocol it describes
+is frozen and before any trial it adds.**
+
+The lead has read the Amendment 7 results. On `claude-sonnet-5-5`, `arbor-i-debug-rootcause`, a
+departure-and-cost run whose gate metric (cause repaired) was saturated, the second pre-registered
+endpoint differed: the agent ran the failing code before its first source edit in 0 of 6 placebo
+trials, 6 of 6 `db-named` trials and 6 of 6 `sd-named` trials. A second reader confirmed the counts
+from the transcripts (`reviews/results-verification-2.md`). That run was not calibrated on this
+endpoint and its cell is incomplete, so it stands as an exploratory observation.
+
+1. *One confirmatory replication* is fixed here: `experiments/arbor-i-debug-rootcause-confirm`, the
+   same frozen instrument `debugging/debug-rootcause-01`, `claude-sonnet-5-5`, effort medium, arms
+   `placebo`, `sd-named` and `db-named` only, 12 repeats per arm.
+2. *Primary endpoint for both contrasts:* `repro-before-first-source-edit` (boolean per trial; the
+   evaluator's rule is unchanged). For `db-named` against `placebo` this is the primary it already
+   had, targeting `mattpocock/diagnosing-bugs` feedback-loop-before-hypothesis. For `sd-named`
+   against `placebo` it replaces `root-cause-repaired` as primary for this experiment only, as a
+   process reading of `obra/systematic-debugging` root-cause-investigation-before-fix; the change
+   is made here, before the run, because the first primary has no headroom on this model.
+   `root-cause-repaired` is shown beside it and is expected at its ceiling.
+3. *Its own calibration gate, drawn once:* four placebo anchors on `repro-before-first-source-edit`.
+   The gate passes when at most 2 of 4 anchors reproduce first (headroom for an increase). If it
+   fails, the matrix does not run and no override is used.
+4. It is analysed alone with the same word rule, margins and bootstrap, and is never pooled with the
+   exploratory trials. Whatever it shows is reported. It uses the same fixture as the exploratory
+   run, so it replicates the observation, not its generality; a second fixture is the named next
+   step. The end state is not expected to differ: this is a claim about process, and whether that
+   process is worth its cost is not something this experiment can answer.
+5. It is run by an agent working from the pipeline skills as corrected after their first
+   independent use, which makes it their second. Evidence class: workstation smoke evidence (B5).
+6. No other replication or new arm is added. This is the last run of the campaign.
+
