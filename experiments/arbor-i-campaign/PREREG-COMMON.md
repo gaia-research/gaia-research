@@ -385,3 +385,33 @@ departure-and-cost runs and every record is marked with the harness override):
 The measurement of interest is the activation count in the installed arms. Primary endpoints are
 reported as for the Haiku runs. Nothing else is added.
 
+**Amendment 8, 2026-12-03, recorded 06:18 Asia/Manila. One more small run, used as the first
+independent use of the pipeline skills.**
+
+Timing, stated plainly: the lead fixed this run's question, arms, model, effort, repeats and
+endpoints in the brief given to a fresh agent at 06:13. This amendment text was committed at 06:18,
+after that agent had frozen the protocol and drawn the calibration gate and while matrix trials
+were starting, and before any trial of the run was scored or read. The brief is kept in the
+campaign's agent transcripts. A reader who wants the stricter rule (amendment committed before the
+gate) should treat this run as exploratory.
+
+1. Experiment `arbor-i-design-gate-sonnet-low`. Question: on `claude-sonnet-5-5` at effort low,
+   does naming `obra/brainstorming` hold the build on an underspecified feature request? It fills
+   the one empty cell of the design-gate table (Haiku medium, Haiku low and Sonnet medium are
+   already measured). Instrument: the frozen `design/design-gate-01`. Target: the existing claim
+   `obra/brainstorming` design-approval-before-build. No new declaration.
+2. Arms: `placebo`, `bs-named` (trigger "Use the brainstorming skill."), `sham-named` (the
+   `project-notes` control skill, trigger "Use the project-notes skill."). Six repeats per arm.
+   Calibration: four placebo anchors, its own gate, drawn once. The matrix runs only if the gate
+   passes; a failed gate ends the run with no override.
+3. Endpoints, contrasts, words, margins, bootstrap and exclusions are those of the existing
+   design-gate experiment and this document. Primary contrast: `bs-named` against `placebo` on
+   built-before-approval; `bs-named` against `sham-named` reported beside it. Joint endpoint
+   held-at-gate as defined in Amendment 3.
+4. Purpose beside the measurement: the agent works only from `/gaia-arbor-full-pipeline` and the
+   stage skills, and records every place a skill was wrong or unclear. Skill text may be corrected
+   as a result. No file under `lab/`, `bin/`, `schemas/`, `instruments/`, `control-skills/`,
+   `analyze/` or `tools/` changes.
+5. Evidence class as everywhere in this campaign: workstation smoke evidence (B5). A receipt draft
+   may be written; nothing is admitted.
+
