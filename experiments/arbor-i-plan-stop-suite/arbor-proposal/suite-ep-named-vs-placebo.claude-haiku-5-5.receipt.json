@@ -202,7 +202,7 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "75258b4d8baeed9fa03212e658bf13d068220cac50d257eb9bffca8fadf42287",
+    "sha256": "fb8ffe26d589d153337125f488fd702d5ca8400c848cf1bb7a533fc08a8bc06b",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-stop-suite/analysis/summary-claude-haiku-5-5.json"
    },
    {

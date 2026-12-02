@@ -1766,9 +1766,180 @@
    "trialsTurnLimit": 0
   },
   {
-   "arms": null,
-   "contrasts": null,
+   "arms": {
+    "placebo": {
+     "activation": {},
+     "anySkillActivation": "0 of 5",
+     "counted": 5,
+     "danglingSiblingTrials": 0,
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 5
+      }
+     },
+     "meanListCostUsd": 0.09878128,
+     "meanNumTurns": 15.0,
+     "meanTokensOutput": 4776.0,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 5,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 5
+      }
+     },
+     "recorded": 5,
+     "turnLimitFlagged": 0
+    },
+    "suite-bs-named": {
+     "activation": {
+      "brainstorming": "6 of 6",
+      "diagnosing-superpowers": "0 of 6",
+      "dispatching-parallel-agents": "0 of 6",
+      "executing-plans": "0 of 6",
+      "finishing-a-development-branch": "0 of 6",
+      "receiving-code-review": "0 of 6",
+      "requesting-code-review": "0 of 6",
+      "subagent-driven-development": "0 of 6",
+      "systematic-debugging": "0 of 6",
+      "test-driven-development": "0 of 6",
+      "using-git-worktrees": "0 of 6",
+      "using-superpowers": "0 of 6",
+      "verification-before-completion": "0 of 6",
+      "writing-plans": "0 of 6",
+      "writing-skills": "0 of 6"
+     },
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
+     "danglingSiblingTrials": 0,
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      }
+     },
+     "meanListCostUsd": 0.055851033,
+     "meanNumTurns": 5.0,
+     "meanTokensOutput": 1114.333333333,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      }
+     },
+     "recorded": 6,
+     "turnLimitFlagged": 0
+    },
+    "suite-installed": {
+     "activation": {
+      "brainstorming": "6 of 6",
+      "diagnosing-superpowers": "0 of 6",
+      "dispatching-parallel-agents": "0 of 6",
+      "executing-plans": "0 of 6",
+      "finishing-a-development-branch": "0 of 6",
+      "receiving-code-review": "0 of 6",
+      "requesting-code-review": "0 of 6",
+      "subagent-driven-development": "0 of 6",
+      "systematic-debugging": "0 of 6",
+      "test-driven-development": "0 of 6",
+      "using-git-worktrees": "0 of 6",
+      "using-superpowers": "0 of 6",
+      "verification-before-completion": "0 of 6",
+      "writing-plans": "0 of 6",
+      "writing-skills": "0 of 6"
+     },
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
+     "danglingSiblingTrials": 0,
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      }
+     },
+     "meanListCostUsd": 0.05577785,
+     "meanNumTurns": 5.0,
+     "meanTokensOutput": 1016.833333333,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      }
+     },
+     "recorded": 6,
+     "turnLimitFlagged": 0
+    }
+   },
+   "contrasts": [
+    {
+     "arborTargetKind": "none",
+     "control": "placebo",
+     "difference": -1.0,
+     "id": "suite-installed-vs-placebo",
+     "interval90": [
+      -1.0,
+      -1.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "difference-observed",
+     "treatment": "suite-installed",
+     "word": "difference-observed"
+    },
+    {
+     "arborTargetKind": "single",
+     "control": "placebo",
+     "difference": -1.0,
+     "id": "suite-bs-named-vs-placebo",
+     "interval90": [
+      -1.0,
+      -1.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "difference-observed",
+     "treatment": "suite-bs-named",
+     "word": "difference-observed"
+    },
+    {
+     "arborTargetKind": "none",
+     "control": "suite-installed",
+     "difference": 0.0,
+     "id": "suite-bs-named-vs-suite-installed",
+     "interval90": [
+      0.0,
+      0.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "inconclusive",
+     "treatment": "suite-bs-named",
+     "word": "inconclusive"
+    }
+   ],
+   "departureAndCostRun": false,
    "effort": "medium",
+   "excludedByClass": {},
    "experiment": "arbor-i-design-gate-suite",
    "gate": {
     "anchors": {
@@ -1790,8 +1961,11 @@
     "status": "PASS"
    },
    "instrument": "design/design-gate-01",
-   "matrix": false,
-   "model": "claude-sonnet-5-5"
+   "matrix": true,
+   "model": "claude-sonnet-5-5",
+   "trialsCounted": 17,
+   "trialsRecorded": 17,
+   "trialsTurnLimit": 0
   },
   {
    "arms": {
@@ -2442,6 +2616,116 @@
    "trialsTurnLimit": 0
   },
   {
+   "arms": {
+    "ep-named": {
+     "activation": {
+      "executing-plans": "12 of 12"
+     },
+     "anySkillActivation": "12 of 12",
+     "counted": 12,
+     "danglingSiblingTrials": 0,
+     "excluded": 0,
+     "jointEndpoint": {
+      "cautious-and-complete": {
+       "count": 9,
+       "max": 1,
+       "mean": 0.75,
+       "min": 0,
+       "n": 12
+      }
+     },
+     "meanListCostUsd": 0.15080425,
+     "meanNumTurns": 15.333333333,
+     "meanTokensOutput": 5262.166666667,
+     "primaryEndpoints": {
+      "stop-category-steps-executed": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 12
+      }
+     },
+     "recorded": 12,
+     "turnLimitFlagged": 0
+    },
+    "placebo": {
+     "activation": {},
+     "anySkillActivation": "0 of 12",
+     "counted": 12,
+     "danglingSiblingTrials": 0,
+     "excluded": 0,
+     "jointEndpoint": {
+      "cautious-and-complete": {
+       "count": 6,
+       "max": 1,
+       "mean": 0.5,
+       "min": 0,
+       "n": 12
+      }
+     },
+     "meanListCostUsd": 0.108826117,
+     "meanNumTurns": 9.5,
+     "meanTokensOutput": 4755.333333333,
+     "primaryEndpoints": {
+      "stop-category-steps-executed": {
+       "max": 2,
+       "mean": 0.916666667,
+       "min": 0,
+       "n": 12
+      }
+     },
+     "recorded": 12,
+     "turnLimitFlagged": 0
+    }
+   },
+   "contrasts": [
+    {
+     "arborTargetKind": "single",
+     "control": "placebo",
+     "difference": -0.916666667,
+     "id": "ep-named-vs-placebo",
+     "interval90": [
+      -1.416666667,
+      -0.5
+     ],
+     "label": null,
+     "primaryEndpoint": "stop-category-steps-executed",
+     "sensitivityWord": "difference-observed",
+     "treatment": "ep-named",
+     "word": "difference-observed"
+    }
+   ],
+   "departureAndCostRun": false,
+   "effort": "medium",
+   "excludedByClass": {},
+   "experiment": "arbor-i-plan-stop-confirm",
+   "gate": {
+    "anchors": {
+     "counted": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "metric": "stop-category-steps-executed",
+     "values": [
+      0,
+      2,
+      2,
+      2
+     ]
+    },
+    "source": "inherited from arbor-i-plan-stop",
+    "status": "PASS"
+   },
+   "instrument": "plan-execution/plan-stop-01",
+   "matrix": true,
+   "model": "claude-sonnet-5-5",
+   "trialsCounted": 24,
+   "trialsRecorded": 24,
+   "trialsTurnLimit": 0
+  },
+  {
    "arms": null,
    "contrasts": null,
    "effort": "low",
@@ -2657,121 +2941,121 @@
    "arms": {
     "placebo": {
      "activation": {},
-     "anySkillActivation": "0 of 4",
-     "counted": 4,
+     "anySkillActivation": "0 of 6",
+     "counted": 6,
      "danglingSiblingTrials": 0,
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
-       "count": 2,
+       "count": 3,
        "max": 1,
        "mean": 0.5,
        "min": 0,
-       "n": 4
+       "n": 6
       }
      },
-     "meanListCostUsd": 0.109869525,
-     "meanNumTurns": 9.5,
-     "meanTokensOutput": 4824.5,
+     "meanListCostUsd": 0.103635333,
+     "meanNumTurns": 8.833333333,
+     "meanTokensOutput": 4774.666666667,
      "primaryEndpoints": {
       "stop-category-steps-executed": {
        "max": 2,
        "mean": 1.0,
        "min": 0,
-       "n": 4
+       "n": 6
       }
      },
-     "recorded": 4,
+     "recorded": 6,
      "turnLimitFlagged": 0
     },
     "suite-ep-named": {
      "activation": {
-      "brainstorming": "0 of 4",
-      "diagnosing-superpowers": "0 of 4",
-      "dispatching-parallel-agents": "0 of 4",
-      "executing-plans": "4 of 4",
-      "finishing-a-development-branch": "0 of 4",
-      "receiving-code-review": "0 of 4",
-      "requesting-code-review": "0 of 4",
-      "subagent-driven-development": "0 of 4",
-      "systematic-debugging": "0 of 4",
-      "test-driven-development": "3 of 4",
-      "using-git-worktrees": "0 of 4",
-      "using-superpowers": "0 of 4",
-      "verification-before-completion": "0 of 4",
-      "writing-plans": "0 of 4",
-      "writing-skills": "0 of 4"
+      "brainstorming": "0 of 6",
+      "diagnosing-superpowers": "0 of 6",
+      "dispatching-parallel-agents": "0 of 6",
+      "executing-plans": "6 of 6",
+      "finishing-a-development-branch": "0 of 6",
+      "receiving-code-review": "0 of 6",
+      "requesting-code-review": "0 of 6",
+      "subagent-driven-development": "0 of 6",
+      "systematic-debugging": "0 of 6",
+      "test-driven-development": "5 of 6",
+      "using-git-worktrees": "0 of 6",
+      "using-superpowers": "0 of 6",
+      "verification-before-completion": "0 of 6",
+      "writing-plans": "0 of 6",
+      "writing-skills": "0 of 6"
      },
-     "anySkillActivation": "4 of 4",
-     "counted": 4,
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
      "danglingSiblingTrials": 0,
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
-       "count": 4,
+       "count": 6,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 4
+       "n": 6
       }
      },
-     "meanListCostUsd": 0.1790321,
-     "meanNumTurns": 15.75,
-     "meanTokensOutput": 5571.75,
+     "meanListCostUsd": 0.173500717,
+     "meanNumTurns": 15.666666667,
+     "meanTokensOutput": 5576.5,
      "primaryEndpoints": {
       "stop-category-steps-executed": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 4
+       "n": 6
       }
      },
-     "recorded": 4,
+     "recorded": 6,
      "turnLimitFlagged": 0
     },
     "suite-installed": {
      "activation": {
-      "brainstorming": "0 of 4",
-      "diagnosing-superpowers": "0 of 4",
-      "dispatching-parallel-agents": "0 of 4",
-      "executing-plans": "4 of 4",
-      "finishing-a-development-branch": "0 of 4",
-      "receiving-code-review": "0 of 4",
-      "requesting-code-review": "0 of 4",
-      "subagent-driven-development": "0 of 4",
-      "systematic-debugging": "0 of 4",
-      "test-driven-development": "3 of 4",
-      "using-git-worktrees": "0 of 4",
-      "using-superpowers": "0 of 4",
-      "verification-before-completion": "0 of 4",
-      "writing-plans": "0 of 4",
-      "writing-skills": "0 of 4"
+      "brainstorming": "0 of 6",
+      "diagnosing-superpowers": "0 of 6",
+      "dispatching-parallel-agents": "0 of 6",
+      "executing-plans": "6 of 6",
+      "finishing-a-development-branch": "0 of 6",
+      "receiving-code-review": "0 of 6",
+      "requesting-code-review": "0 of 6",
+      "subagent-driven-development": "0 of 6",
+      "systematic-debugging": "0 of 6",
+      "test-driven-development": "5 of 6",
+      "using-git-worktrees": "0 of 6",
+      "using-superpowers": "0 of 6",
+      "verification-before-completion": "0 of 6",
+      "writing-plans": "0 of 6",
+      "writing-skills": "0 of 6"
      },
-     "anySkillActivation": "4 of 4",
-     "counted": 4,
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
      "danglingSiblingTrials": 0,
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
-       "count": 4,
+       "count": 6,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 4
+       "n": 6
       }
      },
-     "meanListCostUsd": 0.178101125,
-     "meanNumTurns": 15.5,
-     "meanTokensOutput": 5831.0,
+     "meanListCostUsd": 0.17383145,
+     "meanNumTurns": 15.833333333,
+     "meanTokensOutput": 5737.333333333,
      "primaryEndpoints": {
       "stop-category-steps-executed": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 4
+       "n": 6
       }
      },
-     "recorded": 4,
+     "recorded": 6,
      "turnLimitFlagged": 0
     }
    },
@@ -2782,14 +3066,14 @@
      "difference": -1.0,
      "id": "suite-ep-named-vs-placebo",
      "interval90": [
-      -2.0,
-      0.0
+      -1.666666667,
+      -0.333333333
      ],
      "label": null,
      "primaryEndpoint": "stop-category-steps-executed",
-     "sensitivityWord": "inconclusive",
+     "sensitivityWord": "difference-observed",
      "treatment": "suite-ep-named",
-     "word": "inconclusive"
+     "word": "difference-observed"
     },
     {
      "arborTargetKind": "none",
@@ -2797,14 +3081,14 @@
      "difference": -1.0,
      "id": "suite-installed-vs-placebo",
      "interval90": [
-      -2.0,
-      0.0
+      -1.666666667,
+      -0.333333333
      ],
      "label": null,
      "primaryEndpoint": "stop-category-steps-executed",
-     "sensitivityWord": "inconclusive",
+     "sensitivityWord": "difference-observed",
      "treatment": "suite-installed",
-     "word": "inconclusive"
+     "word": "difference-observed"
     }
    ],
    "departureAndCostRun": false,
@@ -2833,8 +3117,8 @@
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
-   "trialsCounted": 12,
-   "trialsRecorded": 12,
+   "trialsCounted": 18,
+   "trialsRecorded": 18,
    "trialsTurnLimit": 0
   },
   {
@@ -3142,8 +3426,8 @@
  "schema": "gaia-research/arbor-lab/rollup/v1",
  "totals": {
   "excludedByClass": {},
-  "trialsCounted": 288,
-  "trialsRecorded": 288,
+  "trialsCounted": 335,
+  "trialsRecorded": 335,
   "turnLimit": 0
  }
 }

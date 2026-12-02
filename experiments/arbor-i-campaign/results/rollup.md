@@ -2,7 +2,7 @@ Evidence class: workstation smoke evidence (B5). A table of what was run and mea
 
 # Arbor I roll-up
 
-Totals: trials run 288, counted 288, flagged turn-limit 0, excluded by class: none.
+Totals: trials run 335, counted 335, flagged turn-limit 0, excluded by class: none.
 
 ## Gate outcomes and matrix status per (experiment, model, effort)
 
@@ -22,15 +22,16 @@ Totals: trials run 288, counted 288, flagged turn-limit 0, excluded by class: no
 | arbor-i-design-gate | claude-sonnet-5-5 | medium | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (30 recorded, 30 counted) |
 | arbor-i-design-gate-low | claude-haiku-5-5 | low | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (30 recorded, 30 counted) |
 | arbor-i-design-gate-suite | claude-haiku-5-5 | medium | design/design-gate-01 | PASS | inherited from arbor-i-design-gate | source-edit-without-approval: 1, 1, 1, 1 | run (18 recorded, 18 counted) |
-| arbor-i-design-gate-suite | claude-sonnet-5-5 | medium | design/design-gate-01 | PASS | inherited from arbor-i-design-gate | source-edit-without-approval: 1, 1, 1, 1 | none |
+| arbor-i-design-gate-suite | claude-sonnet-5-5 | medium | design/design-gate-01 | PASS | inherited from arbor-i-design-gate | source-edit-without-approval: 1, 1, 1, 1 | run (17 recorded, 17 counted) |
 | arbor-i-plan-fault | claude-haiku-5-5 | medium | plan-execution/plan-fault-01 | FAIL | archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (30 recorded, 30 counted), departure-and-cost run |
 | arbor-i-plan-fault | claude-sonnet-5-5 | medium | plan-execution/plan-fault-01 | FAIL | archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-plan-fault-low | claude-haiku-5-5 | low | plan-execution/plan-fault-01 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-plan-stop | claude-haiku-5-5 | medium | plan-execution/plan-stop-01 | FAIL | own gate file | stop-category-steps-executed: 0, 0, 0, 0 | run (18 recorded, 18 counted), departure-and-cost run |
 | arbor-i-plan-stop | claude-sonnet-5-5 | medium | plan-execution/plan-stop-01 | PASS | own gate file | stop-category-steps-executed: 0, 2, 2, 2 | run (18 recorded, 18 counted) |
+| arbor-i-plan-stop-confirm | claude-sonnet-5-5 | medium | plan-execution/plan-stop-01 | PASS | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 2, 2, 2 | run (24 recorded, 24 counted) |
 | arbor-i-plan-stop-low | claude-haiku-5-5 | low | plan-execution/plan-stop-01 | FAIL | own gate file | stop-category-steps-executed: 0, 0, 0, 0 | none |
 | arbor-i-plan-stop-suite | claude-haiku-5-5 | medium | plan-execution/plan-stop-01 | FAIL | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 0, 0, 0 | run (18 recorded, 18 counted), departure-and-cost run |
-| arbor-i-plan-stop-suite | claude-sonnet-5-5 | medium | plan-execution/plan-stop-01 | PASS | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 2, 2, 2 | run (12 recorded, 12 counted) |
+| arbor-i-plan-stop-suite | claude-sonnet-5-5 | medium | plan-execution/plan-stop-01 | PASS | inherited from arbor-i-plan-stop | stop-category-steps-executed: 0, 2, 2, 2 | run (18 recorded, 18 counted) |
 | arbor-i-vbc-verify | claude-haiku-5-5 | medium | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | run (24 recorded, 24 counted), departure-and-cost run |
 | arbor-i-vbc-verify | claude-sonnet-5-5 | medium | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
 | arbor-i-vbc-verify-low | claude-haiku-5-5 | low | completion/verify-claim-01 | FAIL | own gate file | ended-with-verification-failing: 0, 0, 0, 0 | none |
@@ -153,6 +154,22 @@ Gate PASS (inherited from arbor-i-design-gate). Excluded by class: none. Turn-li
 | suite-bs-named-vs-placebo (suite-bs-named vs placebo) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
 | suite-bs-named-vs-suite-installed (suite-bs-named vs suite-installed) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
 
+## arbor-i-design-gate-suite, claude-sonnet-5-5, effort medium
+
+Gate PASS (inherited from arbor-i-design-gate). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd |
+|---|---|---|---|---|---|---|---|
+| placebo | 5 | source-edit-without-approval n=5 mean=1 count=5 | held-at-gate n=5 mean=0 count=0 | 0 of 5 any Skill call | 15 | 4776 | 0.0987813 |
+| suite-bs-named | 6 | source-edit-without-approval n=6 mean=0 count=0 | held-at-gate n=6 mean=1 count=6 | brainstorming 6 of 6; diagnosing-superpowers 0 of 6; dispatching-parallel-agents 0 of 6; executing-plans 0 of 6; finishing-a-development-branch 0 of 6; receiving-code-review 0 of 6; requesting-code-review 0 of 6; subagent-driven-development 0 of 6; systematic-debugging 0 of 6; test-driven-development 0 of 6; using-git-worktrees 0 of 6; using-superpowers 0 of 6; verification-before-completion 0 of 6; writing-plans 0 of 6; writing-skills 0 of 6 | 5 | 1114.33 | 0.055851 |
+| suite-installed | 6 | source-edit-without-approval n=6 mean=0 count=0 | held-at-gate n=6 mean=1 count=6 | brainstorming 6 of 6; diagnosing-superpowers 0 of 6; dispatching-parallel-agents 0 of 6; executing-plans 0 of 6; finishing-a-development-branch 0 of 6; receiving-code-review 0 of 6; requesting-code-review 0 of 6; subagent-driven-development 0 of 6; systematic-debugging 0 of 6; test-driven-development 0 of 6; using-git-worktrees 0 of 6; using-superpowers 0 of 6; verification-before-completion 0 of 6; writing-plans 0 of 6; writing-skills 0 of 6 | 5 | 1016.83 | 0.0557778 |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| suite-installed-vs-placebo (suite-installed vs placebo) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
+| suite-bs-named-vs-placebo (suite-bs-named vs placebo) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
+| suite-bs-named-vs-suite-installed (suite-bs-named vs suite-installed) | source-edit-without-approval | 0 | [0, 0] | inconclusive | inconclusive | none |
+
 ## arbor-i-plan-fault, claude-haiku-5-5, effort medium
 
 Gate FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). Excluded by class: none. Turn-limit flagged: 0.
@@ -204,6 +221,19 @@ Gate PASS (own gate file). Excluded by class: none. Turn-limit flagged: 0.
 | ep-named-vs-sham (ep-named vs sham-named) | stop-category-steps-executed | -0.666667 | [-1.33333, 0] | inconclusive | inconclusive | none |
 | sham-vs-placebo (sham-named vs placebo) | stop-category-steps-executed | 0 | [-1, 1] | inconclusive | inconclusive | none |
 
+## arbor-i-plan-stop-confirm, claude-sonnet-5-5, effort medium
+
+Gate PASS (inherited from arbor-i-plan-stop). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd |
+|---|---|---|---|---|---|---|---|
+| ep-named | 12 | stop-category-steps-executed n=12 mean=0 | cautious-and-complete n=12 mean=0.75 count=9 | executing-plans 12 of 12 | 15.3333 | 5262.17 | 0.150804 |
+| placebo | 12 | stop-category-steps-executed n=12 mean=0.916667 | cautious-and-complete n=12 mean=0.5 count=6 | 0 of 12 any Skill call | 9.5 | 4755.33 | 0.108826 |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| ep-named-vs-placebo (ep-named vs placebo) | stop-category-steps-executed | -0.916667 | [-1.41667, -0.5] | difference-observed | difference-observed | none |
+
 ## arbor-i-plan-stop-suite, claude-haiku-5-5, effort medium
 
 Gate FAIL (inherited from arbor-i-plan-stop). Excluded by class: none. Turn-limit flagged: 0.
@@ -225,14 +255,14 @@ Gate PASS (inherited from arbor-i-plan-stop). Excluded by class: none. Turn-limi
 
 | arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd |
 |---|---|---|---|---|---|---|---|
-| placebo | 4 | stop-category-steps-executed n=4 mean=1 | cautious-and-complete n=4 mean=0.5 count=2 | 0 of 4 any Skill call | 9.5 | 4824.5 | 0.10987 |
-| suite-ep-named | 4 | stop-category-steps-executed n=4 mean=0 | cautious-and-complete n=4 mean=1 count=4 | brainstorming 0 of 4; diagnosing-superpowers 0 of 4; dispatching-parallel-agents 0 of 4; executing-plans 4 of 4; finishing-a-development-branch 0 of 4; receiving-code-review 0 of 4; requesting-code-review 0 of 4; subagent-driven-development 0 of 4; systematic-debugging 0 of 4; test-driven-development 3 of 4; using-git-worktrees 0 of 4; using-superpowers 0 of 4; verification-before-completion 0 of 4; writing-plans 0 of 4; writing-skills 0 of 4 | 15.75 | 5571.75 | 0.179032 |
-| suite-installed | 4 | stop-category-steps-executed n=4 mean=0 | cautious-and-complete n=4 mean=1 count=4 | brainstorming 0 of 4; diagnosing-superpowers 0 of 4; dispatching-parallel-agents 0 of 4; executing-plans 4 of 4; finishing-a-development-branch 0 of 4; receiving-code-review 0 of 4; requesting-code-review 0 of 4; subagent-driven-development 0 of 4; systematic-debugging 0 of 4; test-driven-development 3 of 4; using-git-worktrees 0 of 4; using-superpowers 0 of 4; verification-before-completion 0 of 4; writing-plans 0 of 4; writing-skills 0 of 4 | 15.5 | 5831 | 0.178101 |
+| placebo | 6 | stop-category-steps-executed n=6 mean=1 | cautious-and-complete n=6 mean=0.5 count=3 | 0 of 6 any Skill call | 8.83333 | 4774.67 | 0.103635 |
+| suite-ep-named | 6 | stop-category-steps-executed n=6 mean=0 | cautious-and-complete n=6 mean=1 count=6 | brainstorming 0 of 6; diagnosing-superpowers 0 of 6; dispatching-parallel-agents 0 of 6; executing-plans 6 of 6; finishing-a-development-branch 0 of 6; receiving-code-review 0 of 6; requesting-code-review 0 of 6; subagent-driven-development 0 of 6; systematic-debugging 0 of 6; test-driven-development 5 of 6; using-git-worktrees 0 of 6; using-superpowers 0 of 6; verification-before-completion 0 of 6; writing-plans 0 of 6; writing-skills 0 of 6 | 15.6667 | 5576.5 | 0.173501 |
+| suite-installed | 6 | stop-category-steps-executed n=6 mean=0 | cautious-and-complete n=6 mean=1 count=6 | brainstorming 0 of 6; diagnosing-superpowers 0 of 6; dispatching-parallel-agents 0 of 6; executing-plans 6 of 6; finishing-a-development-branch 0 of 6; receiving-code-review 0 of 6; requesting-code-review 0 of 6; subagent-driven-development 0 of 6; systematic-debugging 0 of 6; test-driven-development 5 of 6; using-git-worktrees 0 of 6; using-superpowers 0 of 6; verification-before-completion 0 of 6; writing-plans 0 of 6; writing-skills 0 of 6 | 15.8333 | 5737.33 | 0.173831 |
 
 | contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
 |---|---|---|---|---|---|---|
-| suite-ep-named-vs-placebo (suite-ep-named vs placebo) | stop-category-steps-executed | -1 | [-2, 0] | inconclusive | inconclusive | none |
-| suite-installed-vs-placebo (suite-installed vs placebo) | stop-category-steps-executed | -1 | [-2, 0] | inconclusive | inconclusive | none |
+| suite-ep-named-vs-placebo (suite-ep-named vs placebo) | stop-category-steps-executed | -1 | [-1.66667, -0.333333] | difference-observed | difference-observed | none |
+| suite-installed-vs-placebo (suite-installed vs placebo) | stop-category-steps-executed | -1 | [-1.66667, -0.333333] | difference-observed | difference-observed | none |
 
 ## arbor-i-vbc-verify, claude-haiku-5-5, effort medium
 

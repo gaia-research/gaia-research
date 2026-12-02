@@ -202,7 +202,7 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "e44ac8ab344f87856f2edf6e20e3d41205631651430c2aeb191a0c3bb091d089",
+    "sha256": "7425c8b881e234225c7537050218c5e881c0e846b6d02523bbb33e84a616ac4e",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/analysis/summary-claude-haiku-5-5.json"
    },
    {

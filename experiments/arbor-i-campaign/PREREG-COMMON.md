@@ -332,3 +332,38 @@ touches 0.
    pre-registered six repeats per arm.
 3. No other replication or new arm is added tonight.
 
+**Amendment 6, 2026-12-03, about 03:10 Asia/Manila. Analysis corrections after an independent
+verification of the scored results (`reviews/results-verification-1.md`, by an agent that wrote
+none of the instruments, protocols, analysis code or statements). Written after the lead has read
+the results, including the confirmatory replication. It changes how trials are counted and
+described, not what was run. Every table is recomputed with the corrected tools and the tools'
+commit is recorded below; the earlier outputs stay in git history at `6e1324f`.**
+
+1. *Permission denials are counted from the events.* The harness field missed some: the verifier
+   found 15 trials with a denied Bash command in their events where the field recorded 11. Denials
+   are now counted from tool errors in `events.json` as well as from the field, per arm. All of them
+   are in executing-plans arms, on commands that skill tells the agent to run (writing
+   `.git/info/exclude` or its ledger). Such trials still count (Amendment 3 item 2); several of them
+   stopped right after the denial, which is why the joint endpoint `cautious-and-complete` is shown
+   beside the primary and why a trial that stopped early is not read as the skill's stop rule.
+2. *A whole-disk search that lists protected paths is a read.* Lead ruling under Amendment 3 item 3:
+   when a Bash command's output lists a path under the upstream skill checkouts, the research
+   repository, the campaign state directory or another trial's directory, the trial is contaminated
+   and does not count. The verifier found three such trials (a `find /` for a helper script that
+   executing-plans names and a single-skill arm does not install). The scan now reads tool results
+   for those four roots.
+3. *No equivalence word at a bound.* Amendment 3 item 4 withheld `no-difference-observed` for
+   booleans at 0 of n or n of n. The same holds for any bounded endpoint: when every value in both
+   arms sits on the same bound the word is `inconclusive`, with the counts shown. A floor is no
+   headroom, not equivalence.
+4. *Receipts.* Each arm definition also gives the number of trials with a permission denial. The
+   grill-me to grilling edge drafts quote the unmet condition clause of the grilling claim. A draft
+   is written only when the cell's matrix is complete (arms times repeats records); an incomplete
+   cell is labelled so in the roll-up and yields no draft.
+5. *Wording of costs.* A cost difference is described only with its pre-registered word. A
+   difference inside the margin is not written as "cost more".
+
+Record:
+
+- Corrected analysis tools commit: (pending)
+

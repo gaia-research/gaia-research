@@ -30,7 +30,23 @@
   "arbor-i-design-gate-suite__claude-haiku-5-5__suite-installed__r3",
   "arbor-i-design-gate-suite__claude-haiku-5-5__suite-installed__r4",
   "arbor-i-design-gate-suite__claude-haiku-5-5__suite-installed__r5",
-  "arbor-i-design-gate-suite__claude-haiku-5-5__suite-installed__r6"
+  "arbor-i-design-gate-suite__claude-haiku-5-5__suite-installed__r6",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r1",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r2",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r3",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r4",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r5",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r1",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r2",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r3",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r4",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r5",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r1",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r2",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r3",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r4",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r5",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r6"
  ],
  "schema": "gaia-research/arbor-lab/contamination-scan/v1"
 }
