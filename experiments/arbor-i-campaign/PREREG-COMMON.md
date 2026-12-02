@@ -415,7 +415,7 @@ gate) should treat this run as exploratory.
 5. Evidence class as everywhere in this campaign: workstation smoke evidence (B5). A receipt draft
    may be written; nothing is admitted.
 
-**Amendment 9, 2026-12-03, 06:32 Asia/Manila. Written and committed before the protocol it describes
+**Amendment 9, 2026-12-03, 06:30 Asia/Manila. Written and committed before the protocol it describes
 is frozen and before any trial it adds.**
 
 The lead has read the Amendment 7 results. On `claude-sonnet-5-5`, `arbor-i-debug-rootcause`, a
