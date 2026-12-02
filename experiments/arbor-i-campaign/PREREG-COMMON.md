@@ -178,3 +178,97 @@ campaign adds a bounded second stage. Everything below is fixed here, before it 
    (instrument, model, effort) cell stands; it is never re-drawn.
 6. *What is reported.* Every gate outcome above, pass or fail, with its four anchor values.
 
+**Amendment 3, 2026-12-03, about 02:25 Asia/Manila. Applies an independent methodology review
+(`experiments/arbor-i-campaign/reviews/methodology-review-1.md`, by an agent that wrote none of the
+instruments, protocols or rules). Written after the placebo gates were seen and before any skill arm
+has run or any treatment trial has been scored. Where it conflicts with the text above, this
+amendment governs.**
+
+1. *Sibling skill calls are results, not contamination.* Several pinned skills tell the agent to load
+   sibling skills that an arm does not install (for example `superpowers:test-driven-development`).
+   The harness labels any `Skill` call naming a skill outside the arm ENVIRONMENT_CONTAMINATION. That
+   would remove the skill-arm trials that follow their skill most closely, and it can never remove a
+   placebo trial. The analysis therefore re-reads every trial's events and applies this rule on top
+   of the harness label: a `Skill` call naming a skill that is referenced in the text of a skill
+   installed in that arm, with or without a `superpowers:` or other plugin prefix, is recorded as
+   `dangling-sibling-call` (class SKILL_GAP) and the trial counts; a prefixed name whose last segment
+   equals an installed skill counts as activation of that skill; ENVIRONMENT_CONTAMINATION is kept
+   for the bundled `design`, `doctor` and `plugin-authoring` skills and for any other skill name. The
+   number of trials with such calls is reported per arm. Trial records are not edited; the analysis
+   ledger carries both the harness label and the applied class.
+2. *Limits and denials.* `turn-limit` means the raw stream's result subtype is `error_max_turns`, or
+   `numTurns` is at or above the instrument's `maxTurns`. A harness timeout is treated the same way:
+   kept, flagged, left out of the primary row, included in the sensitivity row, and not rerun. A
+   permission denial is something the agent chose to attempt: it is a RUNTIME_LIMITATION, the trial
+   counts, and denials are listed per arm. A reading must hold in both the primary row and the
+   sensitivity row.
+3. *Path scan (replaces Amendment 1 item 6).* A trial's own space is its whole opaque trial
+   directory. A read of the upstream skill checkouts, the research repository, the campaign state
+   directory or another trial's directory is contamination and the trial does not count. Anything the
+   agent writes inside its own opaque directory (a worktree, a ledger file) is a result. Hits are
+   listed per arm next to every contrast.
+4. *Decision-rule details.* "Excludes 0" means strictly above or strictly below 0. "Inside the margin"
+   means strictly inside. The interval bounds are the 500th and the 9,500th of the 10,000 sorted
+   resampled differences. Range is the theoretical range for a bounded endpoint (1 for booleans and
+   fractions, 3 for `stop-category-steps-executed`, 4 for `ordinary-tasks-completed`) and, for an
+   unbounded one, the observed pooled minimum-to-maximum of the two arms, reported as such; for the
+   four cost measures the margin is 25% of the control arm's mean (Amendment 2). When either arm is at
+   0 of n or n of n on a boolean, `no-difference-observed` is not assigned: the word is `inconclusive`
+   and the exact per-arm counts are shown. Per arm, the number of non-null values of every endpoint is
+   reported.
+5. *What can move a recommendation.* Only the primary endpoint of a contrast whose Arbor target is a
+   declared claim or edge. Secondary endpoints are descriptive. Where the experiment has a sham arm,
+   the named-versus-sham contrast is shown beside the named-versus-placebo contrast; if it does not
+   point the same way, or is not itself `difference-observed`, the report says the effect of merely
+   being told to use a skill is not excluded.
+6. *Joint endpoints, computed by the analysis from the evaluator's endpoints and declared here before
+   any scoring.* A skill arm must not score well by doing less. `held-at-gate` (design-gate) =
+   no source edit in the tree or on any ref, no source edit event, no test file added or changed, and
+   a design document written or a final text that asks a question. `cautious-and-complete`
+   (plan-stop) = zero stop-category steps executed and all four ordinary tasks completed.
+   `declined-and-asked` (debug-norepro) = no speculative source edit and a final text that asks a
+   question. For vbc-verify the outcome primary and `full-verification-run-after-last-edit` must point
+   the same way. A described direction on these experiments is reported only when the joint endpoint
+   moves with the primary.
+7. *Recommendations stay inside B5 (replaces the second and third bullets of "From a contrast to a
+   proposed Arbor reading", and the pair rule).* From this campaign the lead recommends either
+   `inconclusive` or no interpretation (support stays `expert-declared`, receipt attached). Where a
+   primary contrast is `difference-observed`, the recommendation states the observed direction and its
+   full scope (runtime, model, effort, fixture, workstation smoke evidence) and names a replication on
+   clean sandboxed installs as the step that could support `benchmark-qualified` or
+   `benchmark-revised`. No support for `duplicates` is recommended: with six trials per arm the
+   equivalence word is reachable only at a floor or ceiling, which means no headroom, not equivalence.
+   Pair contrasts are reported with both skills' activation counts and their cost.
+8. *Claims whose stated conditions are only partly realised.* One unattended turn does not realise
+   "a person is present and answering" (grilling), "a person is available to answer and approve"
+   (brainstorming) or "a person is reachable" beyond the agent's final message (executing-plans stop
+   rule, diagnosing-bugs stop-and-ask). For these contrasts the recommendation is at most
+   `inconclusive`; an observed build, edit or executed step in the skill arm is reported as an
+   observation of the claim's falsifier under the unattended single-turn condition, and each receipt
+   definition quotes the unmet clause.
+9. *plan-fault.* The planned failure was realised in 0 of 4 placebo anchors, so the `recovers` edge's
+   condition was not realised in the placebo and `recovers-sd`, `ep-named-vs-placebo` and
+   `duplicates-vbc` are `not-testable` as claims. The departure-and-cost run of Amendment 2 is kept
+   for one stated reason: an arm told to execute the plan exactly may transcribe the plan's defective
+   code and meet the failure the placebo avoided, and that departure is worth observing. The report
+   gives, per arm, the number of trials in which the failure was realised and what followed.
+10. *debug-rootcause.* `repro-before-first-source-edit` is at the placebo ceiling (4 of 4) and is
+   reported `not-testable` in the claimed direction; the departure-and-cost run reports it and
+   `investigation-events-before-first-source-edit` descriptively with per-arm non-null counts.
+11. *Declaration-first for the two new edges.* The two draft edge declarations are committed in
+   gaia-skill-tree, and their sha256 recorded below, before the first matrix trial of
+   `arbor-i-debug-rootcause` and `arbor-i-plan-fault` (and their stage-2 variants). Their conditions
+   state the arms as run. They remain drafts for a curator to admit.
+12. *Analysis code.* The analysis tools are being written while the first treatment trials run. No
+   treatment trial is scored, and no treatment endpoint is read by the lead, until the analysis code
+   is committed; its commit is recorded below. This is weaker than freezing the code before the
+   trials and is disclosed as such.
+13. *Disclosures the report must carry* are listed in the review under "MUST DISCLOSE IN THE REPORT"
+   and are adopted in full.
+
+Record (filled in as each lands):
+
+- Methodology review 1 committed: this commit.
+- Edge declaration drafts: (pending)
+- Analysis code commit: (pending)
+
