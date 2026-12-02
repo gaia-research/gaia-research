@@ -385,11 +385,11 @@ departure-and-cost runs and every record is marked with the harness override):
 The measurement of interest is the activation count in the installed arms. Primary endpoints are
 reported as for the Haiku runs. Nothing else is added.
 
-**Amendment 8, 2026-12-03, recorded 06:18 Asia/Manila. One more small run, used as the first
+**Amendment 8, 2026-12-03, recorded 06:17 Asia/Manila. One more small run, used as the first
 independent use of the pipeline skills.**
 
 Timing, stated plainly: the lead fixed this run's question, arms, model, effort, repeats and
-endpoints in the brief given to a fresh agent at 06:13. This amendment text was committed at 06:18,
+endpoints in the brief given to a fresh agent at 06:13. This amendment text was committed at 06:17,
 after that agent had frozen the protocol and drawn the calibration gate and while matrix trials
 were starting, and before any trial of the run was scored or read. The brief is kept in the
 campaign's agent transcripts. A reader who wants the stricter rule (amendment committed before the
