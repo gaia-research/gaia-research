@@ -118,6 +118,40 @@ def denialOnly(rec) -> bool:
             and bool(rec.get("permissionDenials")) and not isTimeout(rec) and any(v is not None for v in ends.values()))
 
 
+deniedPattern = re.compile(r"Permission to use (Bash|Read|Edit|Write|MultiEdit|Glob|Grep|NotebookEdit) has been denied")
+
+
+def eventDenials(events) -> list:
+    """Amendment 6 item 1: tool_result events that are errors showing a permission denial for a Bash or file tool, each with
+    the event index, the tool and the denied command (or path) of the tool call they answer."""
+    uses = {e.get("id"): e for e in events or [] if e.get("type") == "tool_use"}
+    out = []
+    for e in events or []:
+        if e.get("type") != "tool_result" or e.get("isError") is not True:
+            continue
+        m = deniedPattern.search(e.get("text") or "")
+        if not m:
+            continue
+        use = uses.get(e.get("forId")) or {}
+        out.append({"index": e.get("i"), "tool": m.group(1), "command": use.get("command") or use.get("filePath") or use.get("pattern") or ""})
+    return out
+
+
+def denialInfo(rec, events) -> dict:
+    """A trial has a permission denial when the record's permissionDenials is non-empty or the events show one."""
+    fromEvents = eventDenials(events)
+    fromField = rec.get("permissionDenials") or []
+    command = None
+    if fromEvents:
+        command = fromEvents[0]["command"]
+    elif fromField:
+        inp = (fromField[0] or {}).get("tool_input") or {}
+        command = inp.get("command") or inp.get("file_path") or inp.get("path") or inp.get("pattern") or ""
+    return {"denied": bool(fromEvents or fromField), "fromField": bool(fromField), "fromEvents": bool(fromEvents),
+            "tools": sorted({d["tool"] for d in fromEvents} | {d.get("tool_name") for d in fromField if d.get("tool_name")}),
+            "command": (command or "")[:200] if (fromEvents or fromField) else None}
+
+
 def appliedClassification(rec, calls, pathHits) -> dict:
     """The class this analysis applies on top of the harness label. Amendment 3 items 1 to 3."""
     harness = rec.get("failureClass")
@@ -192,7 +226,7 @@ def buildTrialRows(expDir, proto, model, instrument, scanData, ctxs) -> list:
                      "turnLimit": limit, "turnLimitBasis": basis, "timeout": isTimeout(rec) and cls["counted"],
                      "primaryIncluded": cls["counted"] and not limit, "why": cls["why"] or ["counted"], "flags": flags,
                      "appliedClass": cls["applied"], "appliedAll": cls["appliedAll"], "harnessClass": rec.get("failureClass"),
-                     "calls": calls, "pathHits": hits, "end": end, "joint": joint.compute(proto, rec.get("endpoints"))})
+                     "calls": calls, "pathHits": hits, "denial": denialInfo(rec, events), "end": end, "joint": joint.compute(proto, rec.get("endpoints"))})
     return rows
 
 
@@ -249,9 +283,11 @@ def armTable(proto, rows, metrics, table, jointNames, ctxs) -> dict:
             for n in names:
                 dangling[n] = dangling.get(n, 0) + 1
         info["danglingSiblingCalls"] = {"trials": trialsWith, "of": len(counted), "names": dangling}
-        denials = [{"trialId": r["trialId"], "tools": [d.get("tool_name") for d in r["record"].get("permissionDenials") or []]}
-                   for r in mine if r["record"].get("permissionDenials")]
-        info["permissionDenials"] = {"trials": len(denials), "list": denials}
+        denials = [{"trialId": r["trialId"], "tools": r["denial"]["tools"], "counted": r["counted"],
+                    "fromField": r["denial"]["fromField"], "fromEvents": r["denial"]["fromEvents"]}
+                   for r in mine if r["denial"]["denied"]]
+        info["permissionDenials"] = {"trials": len(denials), "countedTrials": sum(1 for d in denials if d["counted"]),
+                                     "of": len(mine), "countedOf": len(counted), "list": denials}
         hits = [{"trialId": r["trialId"], "events": [{"index": e["index"], "tool": e["tool"], "category": e["category"], "matched": e["matched"]} for e in r["pathHits"]]}
                 for r in mine if r["pathHits"]]
         info["pathScanHits"] = {"trials": len(hits), "list": hits}
@@ -271,6 +307,8 @@ def contrastRow(metric, ctrlRows, treatRows, table, gate, jointNames) -> dict:
     margin, basis = stats.marginFor(info["unit"], metric, vc, vt, cost=info["kind"] == "cost")
     sc, st = stats.summarise(vc, boolean), stats.summarise(vt, boolean)
     floor = stats.floorOrCeiling(info["unit"], sc, st)
+    bound = stats.sharedBound(info["unit"], metric, vc, vt, info["kind"])
+    floor = floor or bool(bound)
     reasons = []
     if not gateOk:
         reasons.append("gate status %s" % gate["status"])
@@ -286,6 +324,10 @@ def contrastRow(metric, ctrlRows, treatRows, table, gate, jointNames) -> dict:
         row["floorOrCeiling"] = floor
         if floor and diff is not None and interval and margin is not None and interval[0] > -margin and interval[1] < margin:
             row["wordNote"] = "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+    elif bound:
+        row["floorOrCeiling"] = True
+        row["exactCounts"] = "control %d values, treatment %d values; %s" % (sc["n"], st["n"], bound)
+        row["wordNote"] = "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
     return row
 
 
@@ -476,6 +518,7 @@ def trialLine(r, table) -> dict:
             "danglingSiblingCalls": sorted(set(r["calls"]["dangling"])) if r["calls"] else [],
             "skillCallsOutsideArm": sorted(set(r["calls"]["other"])) if r["calls"] else [],
             "permissionDenials": [d.get("tool_name") for d in rec.get("permissionDenials") or []],
+            "permissionDenial": r["denial"]["denied"], "deniedCommand": r["denial"]["command"],
             "pathScanHits": [{"index": e["index"], "tool": e["tool"], "category": e["category"], "matched": e["matched"]} for e in r["pathHits"]],
             "startedAt": rec.get("startedAt"),
             "endedAt": rfc3339(r["end"]) if r["end"] else None, "failureClass": rec.get("failureClass"),
@@ -521,7 +564,7 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
                             "stop-category-steps-executed, 4 for ordinary-tasks-completed; observed pooled range for any other count); 25% of the control arm's mean for the four cost measures",
                   "words": stats.words, "minimumCountingTrialsPerArm": stats.minTrials,
                   "interval": "excludes 0 means strictly above or strictly below 0; inside the margin means strictly inside",
-                  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean; the word is inconclusive and the exact counts are shown",
+                  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean, or when every non-null value of both arms equals the same bound of another bounded endpoint (fraction 0..1, stop-category-steps-executed 0..3, ordinary-tasks-completed 0..4; Amendment 6 item 3); the word is inconclusive and the counts are shown",
                   "nullEndpoints": "missing values: they reduce n for that metric and are never read as 0",
                   "source": "experiments/arbor-i-campaign/PREREG-COMMON.md"},
         "arms": arms,
@@ -529,6 +572,9 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
         "contrasts": contrasts,
         "trialsCounted": sum(1 for r in rows if r["counted"]), "trialsRecorded": len(rows),
         "trialsTurnLimit": sum(1 for r in rows if r["counted"] and r["turnLimit"]),
+        "trialsWithPermissionDenial": sum(1 for r in rows if r["denial"]["denied"]),
+        "trialsContaminated": sum(1 for r in rows if CONTAM in r["appliedAll"]),
+        "armsTimesRepeats": len(proto["arms"]) * proto["repeats"],
         "trialsExcludedByClass": {},
     }
     for r in rows:

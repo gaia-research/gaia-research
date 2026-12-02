@@ -84,6 +84,27 @@ def floorOrCeiling(unit, controlSummary, treatmentSummary) -> bool:
     return False
 
 
+def sharedBound(unit, metric, control, treatment, kind="endpoint") -> str:
+    """Amendment 6 item 3. For a bounded endpoint (boolean 0..1, fraction 0..1, stop-category-steps-executed 0..3,
+    ordinary-tasks-completed 0..4): returns a description when every non-null value of both arms equals the same bound,
+    else "". A floor is no headroom, not equivalence."""
+    if kind == "cost":
+        return ""
+    if unit in ("boolean", "fraction"):
+        bounds = (0, 1)
+    elif metric in theoreticalRange:
+        bounds = (0, theoreticalRange[metric])
+    else:
+        return ""
+    values = list(control) + list(treatment)
+    if not control or not treatment:
+        return ""
+    for b in bounds:
+        if all(v == b for v in values):
+            return "every value in both arms is %s, the %s bound of 0..%s" % (b, "lower" if b == bounds[0] else "upper", bounds[1])
+    return ""
+
+
 def wordFor(diff, interval, margin, nControl, nTreatment, gateOk, floorCeiling=False) -> str:
     """Amendment 3 item 4: 'excludes 0' is strictly above or below 0; 'inside the margin' is strictly inside; no
     equivalence word is given when a boolean arm is at 0 of n or n of n."""

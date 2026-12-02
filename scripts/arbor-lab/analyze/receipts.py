@@ -38,6 +38,10 @@ def armDefinition(proto, armId, armSummary, summary, contrast) -> str:
                  else "No trigger sentence; the task text is unchanged.")
     parts.append("Repeats per arm in the protocol: %s; trials recorded for this arm: %d; counted: %d; flagged turn-limit and left "
                  "out of the primary measurements: %d; excluded: %d." % (proto["repeats"], recorded, counted, turnLimit, armSummary["excluded"]))
+    pd = armSummary["permissionDenials"]
+    parts.append("Trials with a permission denial: %d of %d counting trials." % (pd["countedTrials"], counted))
+    if armSummary["excluded"]:
+        parts.append("n is the number of counting trials: %d trial(s) of this arm were contaminated or otherwise did not count and are left out of n." % armSummary["excluded"])
     parts.append("Workstation run: smoke evidence (B5).")
     gate = summary["gate"]
     parts.append("Calibration gate for this (instrument, model, effort) cell: %s (%s)." % (gate["status"], gate.get("source") or "no gate file"))
@@ -47,6 +51,9 @@ def armDefinition(proto, armId, armSummary, summary, contrast) -> str:
     target = contrast.get("arborTarget") or {}
     if target.get("kind") == "single" and target.get("facet") == "human-led":
         parts.append("Claim condition only partly realised by one unattended turn: %s." % analyze.clauseFor(contrast))
+    elif target.get("kind") == "edge" and "grilling" in ((target.get("pair") or {}).get("to") or {}).get("id", ""):
+        # Amendment 6 item 4: the grill-me to grilling edge quotes the unmet condition clause of the grilling claim.
+        parts.append("Claim condition only partly realised by one unattended turn: %s." % analyze.unmetClauses["grilling"])
     return " ".join(parts)
 
 
@@ -178,16 +185,27 @@ def emit(protoPath, model, ctx=None) -> dict:
     linesPath = expDir / "analysis" / ("trials-%s.jsonl" % model)
     outDir = expDir / "arbor-proposal"
     written, notes = [], []
+    expected = len(proto["arms"]) * proto["repeats"]
+    complete = summary["trialsRecorded"] == expected
     for c in proto["contrasts"]:
         if not emittable(c, proto):
+            continue
+        suffix = "receipt" if c["arborTarget"]["kind"] == "single" else "edge-observation"
+        path = outDir / ("%s.%s.%s.json" % (c["id"], model, suffix))
+        if not complete:
+            # Amendment 6 item 4: a draft is written only for a complete matrix; any stale draft of the cell is removed.
+            stale = path.exists()
+            if stale:
+                path.unlink()
+            notes.append("%s not emitted for %s: matrix incomplete, %d record(s) for %d arms x %d repeats = %d%s" % (
+                c["id"], model, summary["trialsRecorded"], len(proto["arms"]), proto["repeats"], expected,
+                "; stale draft removed" if stale else ""))
             continue
         try:
             draft = buildDraft(proto, expDir, hashes, summary, c, summary["arms"], lines, summaryPath, linesPath)
         except ValueError as exc:
             notes.append("%s not emitted for %s: %s" % (c["id"], model, exc))
             continue
-        suffix = "receipt" if c["arborTarget"]["kind"] == "single" else "edge-observation"
-        path = outDir / ("%s.%s.%s.json" % (c["id"], model, suffix))
         common.writeJson(path, draft)
         written.append(path)
         if summary["gate"]["status"] != "PASS":
@@ -195,4 +213,6 @@ def emit(protoPath, model, ctx=None) -> dict:
     common.writeText(outDir / "PENDING.md", pendingText(proto))
     if notes:
         common.writeText(outDir / ("NOTES-%s.md" % model), "# Drafting notes for %s\n\n" % model + "".join("- %s\n" % n for n in notes))
+    elif (outDir / ("NOTES-%s.md" % model)).exists():
+        (outDir / ("NOTES-%s.md" % model)).unlink()
     return {"written": written, "notes": notes}

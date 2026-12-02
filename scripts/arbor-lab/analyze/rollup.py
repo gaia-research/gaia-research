@@ -5,6 +5,7 @@ from pathlib import Path
 from . import analyze, common, gates, joint
 
 rollupSchema = "gaia-research/arbor-lab/rollup/v1"
+costMeasures = ["num-turns", "tokens-output", "wall-seconds", "list-cost-usd"]
 
 
 def fmt(v):
@@ -38,13 +39,15 @@ def armCells(summary, proto) -> dict:
                 "anySkillActivation": "%d of %d" % (a["anySkillActivation"], a["counted"]),
                 "meanNumTurns": m["num-turns"]["primary"]["mean"], "meanTokensOutput": m["tokens-output"]["primary"]["mean"],
                 "meanListCostUsd": m["list-cost-usd"]["primary"]["mean"],
-                "danglingSiblingTrials": a["danglingSiblingCalls"]["trials"]}
+                "danglingSiblingTrials": a["danglingSiblingCalls"]["trials"],
+                "denials": {"trials": a["permissionDenials"]["trials"], "of": a["recorded"],
+                            "countedTrials": a["permissionDenials"].get("countedTrials", 0), "countedOf": a["counted"]}}
         out[armId] = cell
     return out
 
 
 def build(expsDir, prefix="arbor-i-") -> dict:
-    rows, totals = [], {"trialsRecorded": 0, "trialsCounted": 0, "turnLimit": 0, "excludedByClass": {}}
+    rows, totals = [], {"trialsRecorded": 0, "trialsCounted": 0, "turnLimit": 0, "withPermissionDenial": 0, "contaminated": 0, "excludedByClass": {}}
     for d in experimentDirs(expsDir, prefix):
         proto = common.readJson(d / "protocol.json")
         for model in proto["models"]:
@@ -60,20 +63,32 @@ def build(expsDir, prefix="arbor-i-") -> dict:
                     row["trialsRecorded"], row["trialsCounted"], row["trialsTurnLimit"] = s["trialsRecorded"], s["trialsCounted"], s["trialsTurnLimit"]
                     row["excludedByClass"] = s["trialsExcludedByClass"]
                     row["departureAndCostRun"] = s["departureAndCostRun"]
+                    row["trialsWithPermissionDenial"] = s.get("trialsWithPermissionDenial", 0)
+                    row["trialsContaminated"] = s.get("trialsContaminated", 0)
+                    row["expectedRecords"] = s.get("armsTimesRepeats", len(proto["arms"]) * proto["repeats"])
+                    row["incomplete"] = s["trialsRecorded"] < row["expectedRecords"]
                     row["arms"] = armCells(s, proto)
                     row["contrasts"] = []
                     for c in s["contrasts"]:
                         prim = c["primaryMetrics"][0] if c["primaryMetrics"] else None
                         rp = c["rows"]["primary"].get(prim) if prim else None
                         rs = c["rows"]["sensitivity"].get(prim) if prim else None
+                        costs = {}
+                        for m in costMeasures:
+                            cr = c["rows"]["primary"].get(m)
+                            if cr:
+                                cm, tm = cr["control"]["mean"], cr["treatment"]["mean"]
+                                costs[m] = {"ratio": round(tm / cm, 6) if cm and tm is not None else None, "word": cr["word"]}
                         row["contrasts"].append({
-                            "id": c["id"], "control": c["control"], "treatment": c["treatment"], "primaryEndpoint": prim,
+                            "cost": costs, "id": c["id"], "control": c["control"], "treatment": c["treatment"], "primaryEndpoint": prim,
                             "difference": rp["difference"] if rp else None, "interval90": rp["interval90"] if rp else None,
                             "word": rp["word"] if rp else None, "sensitivityWord": rs["word"] if rs else None,
                             "label": c.get("claimDirectionLabel"), "arborTargetKind": c.get("arborTargetKind")})
                     totals["trialsRecorded"] += s["trialsRecorded"]
                     totals["trialsCounted"] += s["trialsCounted"]
                     totals["turnLimit"] += s["trialsTurnLimit"]
+                    totals["withPermissionDenial"] += row["trialsWithPermissionDenial"]
+                    totals["contaminated"] += row["trialsContaminated"]
                     for k, v in s["trialsExcludedByClass"].items():
                         totals["excludedByClass"][k] = totals["excludedByClass"].get(k, 0) + v
             rows.append(row)
@@ -83,8 +98,9 @@ def build(expsDir, prefix="arbor-i-") -> dict:
 def render(r) -> str:
     out = ["Evidence class: workstation smoke evidence (B5). A table of what was run and measured on one workstation; no Arbor stamp is issued or proposed.", "",
            "# Arbor I roll-up", "",
-           "Totals: trials run %d, counted %d, flagged turn-limit %d, excluded by class: %s." % (
+           "Totals: trials run %d, counted %d, flagged turn-limit %d, with a permission denial %d, contaminated %d; excluded by class: %s." % (
                r["totals"]["trialsRecorded"], r["totals"]["trialsCounted"], r["totals"]["turnLimit"],
+               r["totals"]["withPermissionDenial"], r["totals"]["contaminated"],
                ", ".join("%s %d" % kv for kv in sorted(r["totals"]["excludedByClass"].items())) or "none"), "",
            "## Gate outcomes and matrix status per (experiment, model, effort)", "",
            "| experiment | model | effort | instrument | gate | gate source | four anchors | matrix |", "|---|---|---|---|---|---|---|---|"]
@@ -93,25 +109,34 @@ def render(r) -> str:
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (
             x["experiment"], x["model"], fmt(x["effort"]), x["instrument"], x["gate"]["status"], x["gate"].get("source") or "none",
             ("%s: %s" % (a["metric"], ", ".join(fmt(v) for v in a["values"]))) if a else "none",
-            ("run (%d recorded, %d counted)%s" % (x["trialsRecorded"], x["trialsCounted"], ", departure-and-cost run" if x.get("departureAndCostRun") else "")) if x["matrix"] else "none"))
+            ("run (%d recorded, %d counted)%s%s" % (x["trialsRecorded"], x["trialsCounted"], ", departure-and-cost run" if x.get("departureAndCostRun") else "",
+                                                     ", INCOMPLETE (%d of %d records)" % (x["trialsRecorded"], x["expectedRecords"]) if x.get("incomplete") else "")) if x["matrix"] else "none"))
     for x in r["rows"]:
         if not x["matrix"]:
             continue
-        out += ["", "## %s, %s, effort %s" % (x["experiment"], x["model"], fmt(x["effort"])), "",
+        out += ["", "## %s, %s, effort %s%s" % (x["experiment"], x["model"], fmt(x["effort"]),
+                                               " (INCOMPLETE: %d of %d records)" % (x["trialsRecorded"], x["expectedRecords"]) if x.get("incomplete") else ""), "",
                 "Gate %s (%s). Excluded by class: %s. Turn-limit flagged: %d." % (
                     x["gate"]["status"], x["gate"].get("source") or "none", ", ".join("%s %d" % kv for kv in sorted(x["excludedByClass"].items())) or "none", x["trialsTurnLimit"]), "",
-                "| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd |", "|---|---|---|---|---|---|---|---|"]
+                "| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |", "|---|---|---|---|---|---|---|---|---|"]
         for armId, c in x["arms"].items():
             prim = "; ".join("%s n=%d mean=%s%s" % (k, v["n"], fmt(v["mean"]), (" count=%s" % v["count"]) if "count" in v else "") for k, v in c["primaryEndpoints"].items())
             jt = "; ".join("%s n=%d mean=%s count=%s" % (k, v["n"], fmt(v["mean"]), v.get("count")) for k, v in (c["jointEndpoint"] or {}).items()) or "none"
             act = "; ".join("%s %s" % kv for kv in c["activation"].items()) or c["anySkillActivation"] + " any Skill call"
-            out.append("| %s | %d | %s | %s | %s | %s | %s | %s |" % (armId, c["counted"], prim or "none", jt, act, fmt(c["meanNumTurns"]),
-                                                                        fmt(c["meanTokensOutput"]), fmt(c["meanListCostUsd"])))
+            dn = c["denials"]
+            out.append("| %s | %d | %s | %s | %s | %s | %s | %s | %d of %d recorded (%d of %d counting) |" % (
+                armId, c["counted"], prim or "none", jt, act, fmt(c["meanNumTurns"]), fmt(c["meanTokensOutput"]), fmt(c["meanListCostUsd"]),
+                dn["trials"], dn["of"], dn["countedTrials"], dn["countedOf"]))
         out += ["", "| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |", "|---|---|---|---|---|---|---|"]
         for c in x["contrasts"]:
             out.append("| %s (%s vs %s) | %s | %s | %s | %s | %s | %s |" % (
                 c["id"], c["treatment"], c["control"], fmt(c["primaryEndpoint"]), fmt(c["difference"]),
                 ("[%s, %s]" % tuple(fmt(v) for v in c["interval90"])) if c["interval90"] else "missing", fmt(c["word"]), fmt(c["sensitivityWord"]), c["label"] or "none"))
+        out += ["", "Cost, treatment mean / control mean (primary row), with the pre-registered word:", "",
+                "| contrast | " + " | ".join(costMeasures) + " |", "|---|" + "---|" * len(costMeasures)]
+        for c in x["contrasts"]:
+            out.append("| %s (%s vs %s) | %s |" % (c["id"], c["treatment"], c["control"], " | ".join(
+                ("%s %s" % (fmt(c["cost"][m]["ratio"]), c["cost"][m]["word"])) if m in c["cost"] else "missing" for m in costMeasures)))
     return "\n".join(out).rstrip() + "\n"
 
 

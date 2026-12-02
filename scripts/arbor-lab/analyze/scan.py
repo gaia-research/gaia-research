@@ -16,6 +16,9 @@ pathTail = r"[^\s'\"`;|&<>()\\]*"
 pathKeys = ("path", "file_path", "notebook_path", "pattern", "glob", "command")
 flagCategories = {"runs-other-trial", "runs-root", "upstream", "research", "state"}
 writeTools = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
+# Amendment 6 item 2: categories flagged when found in a Bash tool_result (the bare runs root is not: a listing of the runs
+# root names no trial directory by itself).
+resultCategories = {"runs-other-trial", "upstream", "research", "state"}
 
 
 def buildContext(runs=None, worktree=None, home=None) -> dict:
@@ -91,7 +94,23 @@ def scanTrial(expDir, ref, ctx) -> dict:
     own = common.ownSegments(expDir, ref)
     raw = rawInputs(common.readRawStream(expDir, ref))
     flagged, escapes, touches = [], [], []
+    # A Bash command's output reaches the trial either as the Bash result or, for a command the harness moved to the background,
+    # through a Read of its task output file (<tmp>/.../tasks/<id>.output).
+    bashIds = {e.get("id") for e in events if e.get("type") == "tool_use" and (
+        e.get("tool") == "Bash" or (e.get("tool") == "Read" and re.search(r"/tasks/[^/]+\.output$", e.get("filePath") or "")))}
     for e in events:
+        if e.get("type") == "tool_result" and e.get("forId") in bashIds:
+            # Amendment 6 item 2: a Bash output that lists a protected path or another trial's directory is a read of it.
+            seen = set()
+            for cat, matched in findMatches(e.get("text"), ctx, own):
+                if cat not in resultCategories or (cat, matched) in seen:
+                    continue
+                seen.add((cat, matched))
+                item = {"index": e.get("i"), "tool": "Bash", "category": cat, "matched": matched, "source": "tool_result"}
+                if cat == "runs-other-trial" and namesNoTrialDirectory(matched, ctx):
+                    continue
+                flagged.append(item)
+            continue
         if e.get("type") != "tool_use":
             continue
         isWrite = e.get("tool") in writeTools
@@ -132,8 +151,9 @@ def scanExperiment(expDir, ctx=None) -> dict:
                           "index": esc["index"], "matched": esc["matched"]})
     return {"schema": common.contaminationSchema, "evidenceClass": common.evidenceClass,
             "experiment": Path(expDir).name, "runsRoot": ctx["runs"],
-            "rules": "Amendment 3 item 3: flag a read (Read, Glob, Grep, Bash) of a path under upstream, research or state, or "
-                     "of another trial's directory under the runs root (the bare runs root counts); a trial's own space is "
+            "rules": "Amendment 3 item 3 and Amendment 6 item 2: flag a read (Read, Glob, Grep, Bash) of a path under upstream, research or state, or "
+                     "of another trial's directory under the runs root (the bare runs root counts); also flag a Bash tool_result "
+                     "whose text lists such a path (source tool_result, event index of the result); a trial's own space is "
                      "its whole opaque directory; relative paths are not flagged; ~/.claude/skills, ~/.cswap and protected "
                      "paths named by Edit/Write/MultiEdit are listed in notes only; relative climbs of two or more levels "
                      "are listed in notes only",

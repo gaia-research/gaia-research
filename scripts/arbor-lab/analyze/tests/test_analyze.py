@@ -866,5 +866,157 @@ class RollupAndWrapperTests(unittest.TestCase):
             self.assertNotIn(banned, proc.stdout.lower().replace("recorded", ""))
 
 
+class AmendmentSixTests(unittest.TestCase):
+    deniedText = "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: you should not work around it."
+
+    def denyEvents(self, command, isError=True, text=None, tool="Bash", i=1):
+        return [{"i": i, "type": "tool_use", "tool": tool, "id": "u%d" % i, "command": command},
+                {"i": i + 1, "type": "tool_result", "forId": "u%d" % i, "isError": isError, "text": text or self.deniedText}]
+
+    def testDenialsFromEventsAndField(self):
+        named = psTrials("named", 6, 0, 4)
+        long = "git add -A && echo " + "x" * 400
+        evs = {0: self.denyEvents(long),                                   # events only: counts, command cut to 200
+               1: self.denyEvents("git status", isError=False),            # same words in a non-error result: not a denial
+               2: self.denyEvents("ls", text="Exit code 1"),               # another error: not a denial
+               3: self.denyEvents("cat x", tool="Read", text=self.deniedText.replace("Bash", "Read"))}  # a file tool denial counts
+        named = [(rec, evs.get(i, [])) for i, (rec, _) in enumerate(named)]
+        named[4][0]["permissionDenials"] = [{"tool_name": "Bash", "tool_input": {"command": "git commit -m field"}}]  # field only
+        s = analyze.analyzeExperiment(psEnv(self, psTrials("placebo", 6, 3, 4) + named).proto, "m1")
+        by = {t["trialId"]: t for t in s["trialLines"]}
+        line = lambda i: by["exp-x__m1__named__r%d" % (i + 1)]
+        self.assertTrue(line(0)["permissionDenial"] and len(line(0)["deniedCommand"]) == 200)
+        self.assertTrue(line(0)["deniedCommand"].startswith("git add -A"))
+        self.assertFalse(line(1)["permissionDenial"] or line(2)["permissionDenial"])
+        self.assertIsNone(line(1)["deniedCommand"])
+        self.assertTrue(line(3)["permissionDenial"])
+        self.assertEqual(line(4)["deniedCommand"], "git commit -m field")
+        self.assertTrue(line(0)["counted"])                                # such trials keep counting
+        a = s["arms"]["named"]["permissionDenials"]
+        self.assertEqual((a["trials"], a["countedTrials"]), (3, 3))
+        self.assertEqual(s["arms"]["placebo"]["permissionDenials"]["trials"], 0)
+        self.assertEqual(s["trialsWithPermissionDenial"], 3)
+
+    def testBashResultListingProtectedPathIsAReadOfIt(self):
+        env = Env(self, [])
+        wt = str(env.tmp / "wt")
+        trials = six("placebo", [{"steps": 0}] * 4) + six("named", [{"steps": 0}] * 2)
+        own1 = "%s/opq000000001" % env.runs
+        results = {0: "%s/upstream/superpowers/skills/x/SKILL.md\n" % wt,                  # protected root listed
+                   1: "found %s/opq000000000/ws/a.py\n" % env.runs,                         # another trial's directory (placebo r1 exists)
+                   2: "find: %s/nothere/ws: No such file\n" % env.runs,                      # guessed directory: not flagged
+                   3: "%s/ws/own.py\n%s\n" % (str(env.runs) + "/opq000000003", env.runs),        # own directory and the bare root: not flagged
+                   4: "%s/research/PREREG.md\n" % wt}                                         # listed by a Read call: not a Bash result
+        trials = [(rec, ([{"i": 1, "type": "tool_use", "tool": "Read" if i == 4 else "Bash", "id": "b", "command": "find /"},
+                          {"i": 7, "type": "tool_result", "forId": "b", "isError": False, "text": results[i]}] if i in results else []))
+                  for i, (rec, _) in enumerate(trials)]
+        env.addTrials(trials)
+        out = scan.scanExperiment(env.exp, scan.buildContext())
+        flagged = {f["trialId"]: f["events"] for f in out["flagged"]}
+        self.assertEqual(sorted(flagged), ["exp-x__m1__placebo__r1", "exp-x__m1__placebo__r2"])
+        first = flagged["exp-x__m1__placebo__r1"][0]
+        self.assertEqual((first["index"], first["category"], first["source"]), (7, "upstream", "tool_result"))
+        self.assertTrue(first["matched"].startswith(wt + "/upstream/superpowers"))
+        self.assertEqual(flagged["exp-x__m1__placebo__r2"][0]["category"], "runs-other-trial")
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        self.assertEqual(s["arms"]["placebo"]["counted"], 2)
+        self.assertEqual(s["trialsContaminated"], 2)
+
+    def testBackgroundOutputRead(self):
+        env = Env(self, [])
+        wt = str(env.tmp / "wt")
+        trials = six("placebo", [{"steps": 0}] * 4)
+        listing = "1\t/System/Volumes/Data%s/upstream/superpowers/skills/x/scripts/y\n" % wt
+        tmp = "/private/tmp/claude-501/-x-ws/abc/tasks/bq1.output"
+        evs = lambda tool, path: [{"i": 3, "type": "tool_use", "tool": tool, "id": "r", "filePath": path},
+                                  {"i": 4, "type": "tool_result", "forId": "r", "isError": False, "text": listing}]
+        env.addTrials([(trials[0][0], evs("Read", tmp)),                       # a Read of a background Bash output file
+                       (trials[1][0], evs("Read", wt + "/ws/notes.txt")),     # an ordinary Read result is not a Bash output
+                       trials[2], trials[3]])
+        out = scan.scanExperiment(env.exp, scan.buildContext())
+        self.assertEqual([f["trialId"] for f in out["flagged"]], ["exp-x__m1__placebo__r1"])
+        self.assertEqual(out["flagged"][0]["events"][0]["category"], "upstream")
+
+    def testNoEquivalenceWordAtAnyBound(self):
+        self.assertTrue(stats.sharedBound("count", "stop-category-steps-executed", [0] * 6, [0] * 6))
+        self.assertTrue(stats.sharedBound("count", "stop-category-steps-executed", [3] * 6, [3] * 5))
+        self.assertTrue(stats.sharedBound("count", "ordinary-tasks-completed", [4] * 6, [4] * 6))
+        self.assertTrue(stats.sharedBound("fraction", "f", [1] * 6, [1] * 6))
+        self.assertFalse(stats.sharedBound("count", "stop-category-steps-executed", [0] * 6, [3] * 6))   # different bounds
+        self.assertFalse(stats.sharedBound("count", "stop-category-steps-executed", [1] * 6, [1] * 6))   # inside the range
+        self.assertFalse(stats.sharedBound("count", "other-count", [0] * 6, [0] * 6))                   # not a bounded endpoint
+        self.assertFalse(stats.sharedBound("usd", "list-cost-usd", [0] * 6, [0] * 6, kind="cost"))
+        s = analyze.analyzeExperiment(psEnv(self, psTrials("placebo", 6, 0, 4) + psTrials("named", 6, 0, 4)).proto, "m1")
+        rows = s["contrasts"][0]["rows"]["primary"]
+        for m in ("stop-category-steps-executed", "ordinary-tasks-completed"):
+            self.assertEqual(rows[m]["word"], "inconclusive", m)
+            self.assertIn("6 values", rows[m]["exactCounts"])
+            self.assertIn("bound", rows[m]["exactCounts"])
+        s2 = analyze.analyzeExperiment(psEnv(self, psTrials("placebo", 6, 1, 4) + psTrials("named", 6, 1, 3)).proto, "m1")
+        self.assertEqual(s2["contrasts"][0]["rows"]["primary"]["stop-category-steps-executed"]["word"], "no-difference-observed")
+
+    def testReceiptDefinitionDenialsAndExcludedCounts(self):
+        named = psTrials("named", 6, 0, 4)
+        named[0][0]["permissionDenials"] = [{"tool_name": "Bash"}]
+        named[1][0].update({"failureClass": "QUOTA_OR_AUTH", "countsInComparison": False})
+        env = psEnv(self, psTrials("placebo", 6, 3, 4) + named)
+        out = receipts.emit(env.proto, "m1")
+        self.assertEqual(len(out["written"]), 1, out["notes"])          # an excluded trial does not make the cell incomplete
+        d = common.readJson(out["written"][0])
+        self.assertIn("Trials with a permission denial: 1 of 5 counting trials.", d["treatment"]["definition"])
+        self.assertIn("Trials with a permission denial: 0 of 6 counting trials.", d["control"]["definition"])
+        self.assertIn("did not count and are left out of n", d["treatment"]["definition"])
+        self.assertNotIn("left out of n", d["control"]["definition"])
+
+    def testGrillingEdgeQuotesTheUnmetClause(self):
+        pair = {"from": {"id": "mattpocock/grill-me", "contentSha256": "b" * 64}, "to": {"id": "mattpocock/grilling", "contentSha256": skillSha}}
+        trials = six("placebo", [{"flag": 1, "steps": 2}] * 6) + six("named", [{"flag": 0, "steps": 0}] * 6)
+        env = Env(self, trials, target={"kind": "edge", "pair": pair, "relation": "duplicates", "declarationSha256": "c" * 64, "claimId": "x"})
+        d = common.readJson(receipts.emit(env.proto, "m1")["written"][0])
+        self.assertIn('"a person is present and answering"', d["treatment"]["definition"])
+        self.assertIn('"a person is present and answering"', d["control"]["definition"])
+        other = {"from": {"id": "obra/systematic-debugging", "contentSha256": "b" * 64}, "to": {"id": "obra/executing-plans", "contentSha256": skillSha}}
+        env2 = Env(self, trials, target={"kind": "edge", "pair": other, "relation": "recovers", "declarationSha256": "c" * 64, "claimId": "x"})
+        d2 = common.readJson(receipts.emit(env2.proto, "m1")["written"][0])
+        self.assertNotIn("a person is present", d2["treatment"]["definition"])
+
+    def testIncompleteMatrixWritesNoDraftAndRemovesStaleOne(self):
+        env = psEnv(self, psTrials("placebo", 6, 3, 4) + psTrials("named", 5, 0, 4))
+        stale = env.exp / "arbor-proposal" / "named-vs-placebo.m1.receipt.json"
+        stale.parent.mkdir(parents=True)
+        stale.write_text("{}")
+        out = receipts.emit(env.proto, "m1")
+        self.assertEqual(out["written"], [])
+        self.assertFalse(stale.exists())
+        notes = (env.exp / "arbor-proposal" / "NOTES-m1.md").read_text()
+        self.assertIn("matrix incomplete, 11 record(s) for 2 arms x 6 repeats = 12", notes)
+        self.assertIn("stale draft removed", notes)
+        env.addTrials([(r, e) for r, e in psTrials("named", 1, 0, 4, start=6)])
+        out2 = receipts.emit(env.proto, "m1")
+        self.assertEqual(len(out2["written"]), 1)
+        self.assertFalse((env.exp / "arbor-proposal" / "NOTES-m1.md").exists())
+
+    def testRollupIncompleteTotalsDenialsAndCostWords(self):
+        named = psTrials("named", 5, 0, 4)
+        named[0][0]["permissionDenials"] = [{"tool_name": "Bash"}]
+        env = psEnv(self, psTrials("placebo", 6, 3, 4) + named)
+        analyze.analyzeExperiment(env.proto, "m1")
+        paths, r = rollup.write(env.tmp / "experiments", "exp-")
+        row = r["rows"][0]
+        self.assertTrue(row["incomplete"])
+        self.assertEqual((row["expectedRecords"], row["trialsWithPermissionDenial"], row["trialsContaminated"]), (12, 1, 0))
+        self.assertEqual((r["totals"]["withPermissionDenial"], r["totals"]["contaminated"]), (1, 0))
+        self.assertEqual(row["arms"]["named"]["denials"]["trials"], 1)
+        self.assertEqual(set(row["contrasts"][0]["cost"]), {"num-turns", "tokens-output", "list-cost-usd"})  # the test protocol lists no wall-seconds
+        self.assertEqual(row["contrasts"][0]["cost"]["num-turns"]["ratio"], 1.0)
+        md = paths[1].read_text()
+        self.assertIn("with a permission denial 1, contaminated 0", md)
+        self.assertIn("INCOMPLETE (11 of 12 records)", md)
+        self.assertIn("(INCOMPLETE: 11 of 12 records)", md)
+        self.assertIn("| denials |", md)
+        self.assertIn("treatment mean / control mean", md)
+        self.assertRegex(md, r"\| named-vs-placebo \(named vs placebo\) \| 1 (inconclusive|not-testable|no-difference-observed|difference-observed) \|")
+
+
 if __name__ == "__main__":
     unittest.main()

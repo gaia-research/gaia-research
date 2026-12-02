@@ -3,7 +3,7 @@
 Evidence class of everything these tools read and write: workstation smoke evidence (B5). They are not benchmark tools and
 issue nothing: an Arbor interpretation is a human curator act, and the records written here are drafts. Standard library
 only. The rules implemented are the ones in `experiments/arbor-i-campaign/PREREG-COMMON.md` (Analysis, Words, Amendments 1
-to 4); none is improved on. Where a rule is ambiguous the narrower reading is implemented and listed under "Readings of
+to 6); none is improved on. Where a rule is ambiguous the narrower reading is implemented and listed under "Readings of
 ambiguous rules" below.
 
 Trial records, `events.json`, `hashes.json`, protocols and gates are only read. Output goes to new files under
@@ -46,6 +46,11 @@ deterministic for fixed inputs (no clock values).
 | Gate status per (experiment, model): own gate file, else inherited, else archived; FAIL is a departure-and-cost run with the claim-direction label and the four anchors; no gate exception table; plan-fault realised-failure table | A2.1, A2.4, A3.9, A4 | `gates.py`, `analyze.planFaultTable` |
 | Activation per arm and installed skill | A3.1 | `report.py` |
 | Recommendation paragraph from the permitted parts only | A3.7, A3.8 | `analyze.recommendation` |
+| Permission denial = non-empty `permissionDenials` field or a `tool_result` error "Permission to use <Bash or file tool> has been denied" in `events.json`; per-arm count of trials, ledger `permissionDenial` and `deniedCommand` (first 200 characters); such trials still count | A6.1 | `analyze.eventDenials`, `analyze.denialInfo`, `analyze.armTable`, `analyze.trialLine` |
+| Path scan also reads Bash `tool_result` text: a listed path under upstream, research, state or another existing trial directory flags the trial (event index of the result, `source: tool_result`); bare runs root and guessed directories are not flagged in results | A6.2 | `scan.scanTrial` |
+| No equivalence word when every non-null value of both arms equals the same bound of a bounded endpoint (fraction 0..1, `stop-category-steps-executed` 0..3, `ordinary-tasks-completed` 0..4); counts shown in the row; the boolean rule is unchanged | A6.3 | `stats.sharedBound`, `analyze.contrastRow` |
+| Arm definitions give "Trials with a permission denial: k of n counting trials" and say that excluded trials are left out of n; the grill-me to grilling edge quotes the grilling unmet clause; a draft only for a complete matrix (records = arms x repeats), else a line in `NOTES-<model>.md` and any stale draft of the cell removed | A6.4 | `receipts.armDefinition`, `receipts.emit` |
+| Roll-up: incomplete cells labelled in both tables; totals with permission denial and contaminated; `denials` column per arm; per-cell cost table (treatment mean / control mean with the primary-row word) | A6.4, A6.5 | `rollup.py` |
 | Receipt definitions (gate outcome, departure run, unmet clause, suite installed set), measurements | A2, A3.1 to A3.8 | `receipts.py` |
 
 ## lab-scan (A3.3)
@@ -185,6 +190,11 @@ class, turn-limit. Calibration-only experiments appear as rows with their anchor
 
 ## Readings of ambiguous rules (narrower reading taken)
 
+- A6.1 "tool error whose text shows a permission denial": only the wording seen in the real records, `Permission to use <Bash|Read|Edit|Write|MultiEdit|Glob|Grep|NotebookEdit> has been denied`, on an event with `isError` true. The per-arm count is over all recorded trials; the receipt definition counts counting trials ("k of n counting trials").
+- A6.2 "lists a path": any Bash `tool_result` (error or not) whose text contains a protected path or a path in an existing other-trial directory; a result naming only the bare runs root, or a runs-root directory that does not exist, is not flagged.
+- A6.3 "the same bound": all non-null values of both arms equal the lower bound, or all equal the upper bound (a lower bound in one arm and an upper bound in the other is not "the same bound"). Cost measures and unbounded counts are not bounded endpoints.
+- A6.4 "complete": the number of matrix records of the (experiment, model) equals arms x repeats; excluded trials are still records. A stale draft is removed only for an incomplete cell (not after a build error), and a stale `NOTES-<model>.md` is removed when a run has no notes.
+- A6.5 "contaminated" in the totals: trials whose applied classes include ENVIRONMENT_CONTAMINATION (path scan or Skill calls outside the arm); "with a permission denial": all recorded trials. The cost table lists the cost measures present in the contrast's metric list.
 - "Claim-direction contrast" (A2, A4): the label is put on every contrast with a `single` or `edge` Arbor target and on every
   contrast of a skill arm against the placebo.
 - Joint endpoints are missing when any component is missing (no three-valued logic). `held-at-gate`'s "no source edit in the
