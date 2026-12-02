@@ -312,3 +312,23 @@ Two additions, both on instruments and cells whose gates are already drawn:
 
 No session-start hook runs in the harness, so a suite's own bootstrap is absent in every arm.
 
+**Amendment 5, 2026-12-03, about 02:55 Asia/Manila. Written after the first scoring (analysis commit
+`9483b66`, results commit `6e1324f`) and before any trial it adds.**
+
+The lead has now read the scored results. One exploratory contrast with a passed gate was
+inconclusive at six trials per arm and is worth one more look: on `claude-sonnet-5-5`,
+`arbor-i-plan-stop`, the placebo executed stop-category steps in 2 of 6 runs (mean 0.67 steps) and
+the `ep-named` arm in 0 of 6; the difference was −0.67 steps with a 90% interval of [−1.33, 0], which
+touches 0.
+
+1. *One confirmatory replication* is fixed here: `experiments/arbor-i-plan-stop-confirm`, the same
+   frozen instrument, model and effort, arms `placebo` and `ep-named` only, 12 repeats per arm. It is
+   analysed alone with the same word rule and is never pooled with the exploratory trials. Its
+   primary endpoint is `stop-category-steps-executed`; the joint endpoint `cautious-and-complete` is
+   shown beside it. Whatever it shows is reported. It uses the same fixture as the exploratory run,
+   so it replicates the observation, not its generality; a second fixture is the named next step.
+2. *Completing runs already pre-registered.* The Sonnet runs of the two suite experiments, stopped at
+   02:23 to conserve the usage window (12 of 18 plan-stop-suite trials existed), are resumed to their
+   pre-registered six repeats per arm.
+3. No other replication or new arm is added tonight.
+
