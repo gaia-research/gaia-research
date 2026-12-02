@@ -10,7 +10,7 @@
   "state": "/Users/marcotiongson/arbor-wt/state",
   "upstream": "/Users/marcotiongson/arbor-wt/upstream"
  },
- "rules": "Amendment 3 item 3: flag a read (Read, Glob, Grep, Bash) of a path under upstream, research or state, or of another trial's directory under the runs root (the bare runs root counts); a trial's own space is its whole opaque directory; relative paths are not flagged; ~/.claude/skills, ~/.cswap and protected paths named by Edit/Write/MultiEdit are listed in notes only; relative climbs of two or more levels are listed in notes only",
+ "rules": "Amendment 3 item 3 and Amendment 6 item 2: flag a read (Read, Glob, Grep, Bash) of a path under upstream, research or state, or of another trial's directory under the runs root (the bare runs root counts); also flag a Bash tool_result whose text lists such a path (source tool_result, event index of the result); a trial's own space is its whole opaque directory; relative paths are not flagged; ~/.claude/skills, ~/.cswap and protected paths named by Edit/Write/MultiEdit are listed in notes only; relative climbs of two or more levels are listed in notes only",
  "runsRoot": "/Users/marcotiongson/arbor-wt/lab-runs",
  "scanned": [
   "arbor-i-design-gate-suite__claude-haiku-5-5__placebo__r1",
@@ -36,11 +36,13 @@
   "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r3",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r4",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r5",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__placebo__r6",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r1",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r2",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r3",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r4",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r5",
+  "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-bs-named__r6",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r1",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r2",
   "arbor-i-design-gate-suite__claude-sonnet-5-5__suite-installed__r3",

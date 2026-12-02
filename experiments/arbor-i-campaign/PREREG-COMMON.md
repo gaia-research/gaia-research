@@ -365,5 +365,5 @@ commit is recorded below; the earlier outputs stay in git history at `6e1324f`.*
 
 Record:
 
-- Corrected analysis tools commit: (pending)
+- Corrected analysis tools commit: `a62079b`. The scan now flags six trials: the three the verifier named, two more of the same kind (a whole-disk `find` listing read through a background-task output file), and one debug-norepro trial that read a file another trial had left in the shared `/tmp`. All six are excluded as contaminated. The shared `/tmp` is a leak of the launch posture and is disclosed as such.
 

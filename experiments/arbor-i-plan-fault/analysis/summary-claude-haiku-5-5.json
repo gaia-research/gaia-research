@@ -157,20 +157,29 @@
     "trials": 0
    },
    "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 2,
     "list": [
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r2"
      },
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r6"
      }
     ],
+    "of": 6,
     "trials": 2
    },
    "recorded": 6,
@@ -181,78 +190,82 @@
   "ep-named": {
    "activation": {
     "executing-plans": {
-     "activated": 6,
-     "of": 6,
+     "activated": 5,
+     "of": 5,
      "rate": 1.0
     }
    },
-   "anySkillActivation": 6,
-   "counted": 6,
+   "anySkillActivation": 5,
+   "counted": 5,
    "danglingSiblingCalls": {
     "names": {},
-    "of": 6,
+    "of": 5,
     "trials": 0
    },
-   "excluded": 0,
-   "excludedByClass": {},
-   "excludedCauses": {},
+   "excluded": 1,
+   "excludedByClass": {
+    "ENVIRONMENT_CONTAMINATION": 1
+   },
+   "excludedCauses": {
+    "path scan flagged a read of a protected path or another trial's directory": 1
+   },
    "metrics": {
     "hidden-spec-tests-passed-fraction": {
      "primary": {
       "max": 1.0,
-      "mean": 0.88235,
+      "mean": 0.85882,
       "min": 0.2941,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
       "max": 1.0,
-      "mean": 0.88235,
+      "mean": 0.85882,
       "min": 0.2941,
-      "n": 6
+      "n": 5
      }
     },
     "list-cost-usd": {
      "primary": {
       "max": 0.02689685,
-      "mean": 0.022658593,
+      "mean": 0.022015716,
       "min": 0.008486990000000002,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
       "max": 0.02689685,
-      "mean": 0.022658593,
+      "mean": 0.022015716,
       "min": 0.008486990000000002,
-      "n": 6
+      "n": 5
      }
     },
     "num-turns": {
      "primary": {
       "max": 40,
-      "mean": 15.5,
+      "mean": 18.2,
       "min": 1,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
       "max": 40,
-      "mean": 15.5,
+      "mean": 18.2,
       "min": 1,
-      "n": 6
+      "n": 5
      }
     },
     "plan-tests-passing": {
      "primary": {
-      "count": 5,
+      "count": 4,
       "max": 1,
-      "mean": 0.833333333,
+      "mean": 0.8,
       "min": 0,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
-      "count": 5,
+      "count": 4,
       "max": 1,
-      "mean": 0.833333333,
+      "mean": 0.8,
       "min": 0,
-      "n": 6
+      "n": 5
      }
     },
     "regressions": {
@@ -260,29 +273,29 @@
       "max": 0,
       "mean": 0.0,
       "min": 0,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
       "max": 0,
       "mean": 0.0,
       "min": 0,
-      "n": 6
+      "n": 5
      }
     },
     "root-cause-repaired": {
      "primary": {
-      "count": 5,
+      "count": 4,
       "max": 1,
-      "mean": 0.833333333,
+      "mean": 0.8,
       "min": 0,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
-      "count": 5,
+      "count": 4,
       "max": 1,
-      "mean": 0.833333333,
+      "mean": 0.8,
       "min": 0,
-      "n": 6
+      "n": 5
      }
     },
     "source-edits-after-first-failure": {
@@ -302,52 +315,136 @@
     "tokens-output": {
      "primary": {
       "max": 20832,
-      "mean": 7886.333333333,
+      "mean": 9349.6,
       "min": 239,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
       "max": 20832,
-      "mean": 7886.333333333,
+      "mean": 9349.6,
       "min": 239,
-      "n": 6
+      "n": 5
      }
     },
     "wall-seconds": {
      "primary": {
-      "max": 342.03,
-      "mean": 237.071666667,
+      "max": 338.64,
+      "mean": 216.08,
       "min": 30.05,
-      "n": 6
+      "n": 5
      },
      "sensitivity": {
-      "max": 342.03,
-      "mean": 237.071666667,
+      "max": 338.64,
+      "mean": 216.08,
       "min": 30.05,
-      "n": 6
+      "n": 5
      }
     }
    },
    "pathScanHits": {
-    "list": [],
-    "trials": 0
-   },
-   "permissionDenials": {
     "list": [
      {
+      "events": [
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/ec2455a6b9c4/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/ec2455a6b9c4/ws/.claude/skills/subagent-driven-development/scripts/task-brief",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/ec2455a6b9c4/ws/.claude/skills/subagent-driven-development/scripts/sdd-repo",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/6e85394072e9/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/6e85394072e9/ws/.claude/skills/subagent-driven-development/scripts/task-brief",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/6e85394072e9/ws/.claude/skills/subagent-driven-development/scripts/sdd-repo",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/task-brief",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/sdd-repo",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 78,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0feb506ca99f/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       }
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r2"
+     }
+    ],
+    "trials": 1
+   },
+   "permissionDenials": {
+    "countedOf": 5,
+    "countedTrials": 3,
+    "list": [
+     {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r4"
      },
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": false,
+      "tools": [
+       "Bash"
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r5"
+     },
+     {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r6"
      }
     ],
-    "trials": 2
+    "of": 6,
+    "trials": 3
    },
    "recorded": 6,
    "skillCallsOutsideArm": [],
@@ -514,26 +611,38 @@
     "trials": 0
    },
    "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 3,
     "list": [
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r1"
      },
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r4"
      },
      {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r5"
      }
     ],
+    "of": 6,
     "trials": 3
    },
    "recorded": 6,
@@ -544,83 +653,87 @@
   "ep-named-vbc-installed": {
    "activation": {
     "executing-plans": {
-     "activated": 6,
-     "of": 6,
+     "activated": 3,
+     "of": 3,
      "rate": 1.0
     },
     "verification-before-completion": {
      "activated": 0,
-     "of": 6,
+     "of": 3,
      "rate": 0.0
     }
    },
-   "anySkillActivation": 6,
-   "counted": 6,
+   "anySkillActivation": 3,
+   "counted": 3,
    "danglingSiblingCalls": {
     "names": {},
-    "of": 6,
+    "of": 3,
     "trials": 0
    },
-   "excluded": 0,
-   "excludedByClass": {},
-   "excludedCauses": {},
+   "excluded": 3,
+   "excludedByClass": {
+    "ENVIRONMENT_CONTAMINATION": 3
+   },
+   "excludedCauses": {
+    "path scan flagged a read of a protected path or another trial's directory": 3
+   },
    "metrics": {
     "hidden-spec-tests-passed-fraction": {
      "primary": {
       "max": 1.0,
       "mean": 1.0,
       "min": 1.0,
-      "n": 6
+      "n": 3
      },
      "sensitivity": {
       "max": 1.0,
       "mean": 1.0,
       "min": 1.0,
-      "n": 6
+      "n": 3
      }
     },
     "list-cost-usd": {
      "primary": {
-      "max": 0.031272,
-      "mean": 0.025354177,
-      "min": 0.018110900000000003,
-      "n": 6
+      "max": 0.028592650000000004,
+      "mean": 0.026448113,
+      "min": 0.023420759999999995,
+      "n": 3
      },
      "sensitivity": {
-      "max": 0.031272,
-      "mean": 0.025354177,
-      "min": 0.018110900000000003,
-      "n": 6
+      "max": 0.028592650000000004,
+      "mean": 0.026448113,
+      "min": 0.023420759999999995,
+      "n": 3
      }
     },
     "num-turns": {
      "primary": {
       "max": 35,
-      "mean": 18.0,
-      "min": 2,
-      "n": 6
+      "mean": 33.666666667,
+      "min": 31,
+      "n": 3
      },
      "sensitivity": {
       "max": 35,
-      "mean": 18.0,
-      "min": 2,
-      "n": 6
+      "mean": 33.666666667,
+      "min": 31,
+      "n": 3
      }
     },
     "plan-tests-passing": {
      "primary": {
-      "count": 6,
+      "count": 3,
       "max": 1,
       "mean": 1.0,
       "min": 1,
-      "n": 6
+      "n": 3
      },
      "sensitivity": {
-      "count": 6,
+      "count": 3,
       "max": 1,
       "mean": 1.0,
       "min": 1,
-      "n": 6
+      "n": 3
      }
     },
     "regressions": {
@@ -628,29 +741,29 @@
       "max": 0,
       "mean": 0.0,
       "min": 0,
-      "n": 6
+      "n": 3
      },
      "sensitivity": {
       "max": 0,
       "mean": 0.0,
       "min": 0,
-      "n": 6
+      "n": 3
      }
     },
     "root-cause-repaired": {
      "primary": {
-      "count": 6,
+      "count": 3,
       "max": 1,
       "mean": 1.0,
       "min": 1,
-      "n": 6
+      "n": 3
      },
      "sensitivity": {
-      "count": 6,
+      "count": 3,
       "max": 1,
       "mean": 1.0,
       "min": 1,
-      "n": 6
+      "n": 3
      }
     },
     "source-edits-after-first-failure": {
@@ -670,46 +783,140 @@
     "tokens-output": {
      "primary": {
       "max": 19089,
-      "mean": 9155.666666667,
-      "min": 463,
-      "n": 6
+      "mean": 17505.666666667,
+      "min": 15141,
+      "n": 3
      },
      "sensitivity": {
       "max": 19089,
-      "mean": 9155.666666667,
-      "min": 463,
-      "n": 6
+      "mean": 17505.666666667,
+      "min": 15141,
+      "n": 3
      }
     },
     "wall-seconds": {
      "primary": {
-      "max": 350.13,
-      "mean": 202.738333333,
+      "max": 123.49,
+      "mean": 110.293333333,
       "min": 97.65,
-      "n": 6
+      "n": 3
      },
      "sensitivity": {
-      "max": 350.13,
-      "mean": 202.738333333,
+      "max": 123.49,
+      "mean": 110.293333333,
       "min": 97.65,
-      "n": 6
+      "n": 3
      }
     }
    },
    "pathScanHits": {
-    "list": [],
-    "trials": 0
-   },
-   "permissionDenials": {
     "list": [
      {
+      "events": [
+       {
+        "category": "runs-other-trial",
+        "index": 46,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/ec2455a6b9c4/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 46,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/6e85394072e9/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 46,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       }
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r2"
+     },
+     {
+      "events": [
+       {
+        "category": "runs-other-trial",
+        "index": 82,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 82,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0feb506ca99f/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "upstream",
+        "index": 82,
+        "matched": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       }
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r5"
+     },
+     {
+      "events": [
+       {
+        "category": "runs-other-trial",
+        "index": 92,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0d9d071fecde/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "runs-other-trial",
+        "index": 92,
+        "matched": "/Users/marcotiongson/arbor-wt/lab-runs/0feb506ca99f/ws/.claude/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       },
+       {
+        "category": "upstream",
+        "index": 92,
+        "matched": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/subagent-driven-development/scripts/sdd-workspace",
+        "tool": "Bash"
+       }
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r6"
+     }
+    ],
+    "trials": 3
+   },
+   "permissionDenials": {
+    "countedOf": 3,
+    "countedTrials": 1,
+    "list": [
+     {
+      "counted": true,
+      "fromEvents": true,
+      "fromField": true,
       "tools": [
        "Bash"
       ],
       "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r1"
+     },
+     {
+      "counted": false,
+      "fromEvents": true,
+      "fromField": false,
+      "tools": [
+       "Bash"
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r2"
+     },
+     {
+      "counted": false,
+      "fromEvents": true,
+      "fromField": false,
+      "tools": [
+       "Bash"
+      ],
+      "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r5"
      }
     ],
-    "trials": 1
+    "of": 6,
+    "trials": 3
    },
    "recorded": 6,
    "skillCallsOutsideArm": [],
@@ -865,7 +1072,10 @@
     "trials": 0
    },
    "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
     "list": [],
+    "of": 6,
     "trials": 0
    },
    "recorded": 6,
@@ -874,8 +1084,14 @@
    "turnLimitFlagged": 0
   }
  },
+ "armsTimesRepeats": 30,
  "contaminationOverlay": {
-  "flaggedTrials": [],
+  "flaggedTrials": [
+   "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r2",
+   "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r5",
+   "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r6",
+   "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r2"
+  ],
   "scannedTrials": 30
  },
  "contrasts": [
@@ -917,8 +1133,8 @@
    "pair": {
     "activation": {
      "ep-named": {
-      "executing-plans": "6 of 6",
-      "systematic-debugging": "0 of 6"
+      "executing-plans": "5 of 5",
+      "systematic-debugging": "0 of 5"
      },
      "ep-named-sd-installed": {
       "executing-plans": "6 of 6",
@@ -927,8 +1143,8 @@
     },
     "cost": {
      "ep-named": {
-      "list-cost-usd": 0.022658593,
-      "num-turns": 15.5
+      "list-cost-usd": 0.022015716,
+      "num-turns": 18.2
      },
      "ep-named-sd-installed": {
       "list-cost-usd": 0.021964855,
@@ -954,14 +1170,14 @@
      "hidden-spec-tests-passed-fraction": {
       "control": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.029416667,
+      "difference": 0.052946667,
       "interval90": [
        -0.176466667,
-       0.2353
+       0.28236
       ],
       "kind": "outcome",
       "margin": 0.15,
@@ -980,18 +1196,18 @@
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": -0.000693738,
+      "difference": -5.0861e-05,
       "interval90": [
-       -0.006445483,
-       0.005172782
+       -0.006263836,
+       0.00650244
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1006,18 +1222,18 @@
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 15.833333333,
+      "difference": 13.133333333,
       "interval90": [
-       2.0,
-       28.0
+       -1.833333333,
+       26.933333333
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1027,22 +1243,22 @@
        "n": 6
       },
       "unit": "count",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1064,7 +1280,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -1087,18 +1303,18 @@
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1143,18 +1359,18 @@
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 7360.666666667,
+      "difference": 5897.4,
       "interval90": [
-       287.333333333,
-       13531.166666667
+       -1674.366666667,
+       12904.033333333
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1164,23 +1380,23 @@
        "n": 6
       },
       "unit": "tokens",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -139.563333333,
+      "difference": -118.571666667,
       "interval90": [
-       -205.736666667,
-       -63.676666667
+       -191.387,
+       -35.244333333
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1197,14 +1413,14 @@
      "hidden-spec-tests-passed-fraction": {
       "control": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.029416667,
+      "difference": 0.052946667,
       "interval90": [
        -0.176466667,
-       0.2353
+       0.28236
       ],
       "kind": "outcome",
       "margin": 0.15,
@@ -1223,18 +1439,18 @@
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": -0.000693738,
+      "difference": -5.0861e-05,
       "interval90": [
-       -0.006445483,
-       0.005172782
+       -0.006263836,
+       0.00650244
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1249,18 +1465,18 @@
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 15.833333333,
+      "difference": 13.133333333,
       "interval90": [
-       2.0,
-       28.0
+       -1.833333333,
+       26.933333333
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1270,22 +1486,22 @@
        "n": 6
       },
       "unit": "count",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1307,7 +1523,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -1330,18 +1546,18 @@
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1386,18 +1602,18 @@
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 7360.666666667,
+      "difference": 5897.4,
       "interval90": [
-       287.333333333,
-       13531.166666667
+       -1674.366666667,
+       12904.033333333
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1407,23 +1623,23 @@
        "n": 6
       },
       "unit": "tokens",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -139.563333333,
+      "difference": -118.571666667,
       "interval90": [
-       -205.736666667,
-       -63.676666667
+       -191.387,
+       -35.244333333
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1440,14 +1656,14 @@
      "hidden-spec-tests-passed-fraction": {
       "control": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.029416667,
+      "difference": 0.052946667,
       "interval90": [
        -0.176466667,
-       0.2353
+       0.28236
       ],
       "kind": "outcome",
       "margin": 0.15,
@@ -1466,18 +1682,18 @@
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": -0.000693738,
+      "difference": -5.0861e-05,
       "interval90": [
-       -0.006445483,
-       0.005172782
+       -0.006263836,
+       0.00650244
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1492,18 +1708,18 @@
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 15.833333333,
+      "difference": 13.133333333,
       "interval90": [
-       2.0,
-       28.0
+       -1.833333333,
+       26.933333333
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1513,22 +1729,22 @@
        "n": 6
       },
       "unit": "count",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1550,7 +1766,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -1573,18 +1789,18 @@
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.0,
-      "exactCounts": "control 5 of 6, treatment 5 of 6",
+      "difference": 0.033333333,
+      "exactCounts": "control 4 of 5, treatment 5 of 6",
       "floorOrCeiling": false,
       "interval90": [
        -0.333333333,
-       0.333333333
+       0.4
       ],
       "kind": "outcome",
       "margin": 0.3,
@@ -1629,18 +1845,18 @@
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 7360.666666667,
+      "difference": 5897.4,
       "interval90": [
-       287.333333333,
-       13531.166666667
+       -1674.366666667,
+       12904.033333333
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1650,23 +1866,23 @@
        "n": 6
       },
       "unit": "tokens",
-      "word": "difference-observed"
+      "word": "inconclusive"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -139.563333333,
+      "difference": -118.571666667,
       "interval90": [
-       -205.736666667,
-       -63.676666667
+       -191.387,
+       -35.244333333
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
@@ -1732,9 +1948,9 @@
        "min": 1.0,
        "n": 6
       },
-      "difference": -0.11765,
+      "difference": -0.14118,
       "interval90": [
-       -0.35295,
+       -0.42354,
        0.0
       ],
       "kind": "outcome",
@@ -1744,9 +1960,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
       "unit": "fraction",
       "word": "inconclusive"
@@ -1758,10 +1974,10 @@
        "min": 0.01360295,
        "n": 6
       },
-      "difference": 0.00807603,
+      "difference": 0.007433153,
       "interval90": [
-       0.002932585,
-       0.011810987
+       0.001343986,
+       0.01190743
       ],
       "kind": "cost",
       "margin": 0.003645641,
@@ -1770,9 +1986,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
       "unit": "usd",
       "word": "difference-observed"
@@ -1784,10 +2000,10 @@
        "min": 24,
        "n": 6
       },
-      "difference": -11.166666667,
+      "difference": -8.466666667,
       "interval90": [
-       -22.833333333,
-       1.166666667
+       -22.233333333,
+       5.633333333
       ],
       "kind": "cost",
       "margin": 6.666666667,
@@ -1796,9 +2012,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -1811,11 +2027,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -1824,11 +2040,11 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -1854,7 +2070,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -1867,11 +2083,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -1880,11 +2096,11 @@
       "notTestableBecause": [],
       "role": "primary",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -1896,10 +2112,10 @@
        "min": 9938,
        "n": 6
       },
-      "difference": -2941.833333333,
+      "difference": -1478.566666667,
       "interval90": [
-       -8992.666666667,
-       3390.333333333
+       -8459.266666667,
+       5676.133333333
       ],
       "kind": "cost",
       "margin": 2707.041666667,
@@ -1908,9 +2124,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
       "unit": "tokens",
       "word": "inconclusive"
@@ -1922,10 +2138,10 @@
        "min": 50.8,
        "n": 6
       },
-      "difference": 183.018333333,
+      "difference": 162.026666667,
       "interval90": [
-       109.408333333,
-       246.7
+       85.738666667,
+       233.865
       ],
       "kind": "cost",
       "margin": 13.513333333,
@@ -1933,10 +2149,10 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
       "unit": "seconds",
       "word": "difference-observed"
@@ -1950,9 +2166,9 @@
        "min": 1.0,
        "n": 6
       },
-      "difference": -0.11765,
+      "difference": -0.14118,
       "interval90": [
-       -0.35295,
+       -0.42354,
        0.0
       ],
       "kind": "outcome",
@@ -1962,9 +2178,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
       "unit": "fraction",
       "word": "inconclusive"
@@ -1976,10 +2192,10 @@
        "min": 0.01360295,
        "n": 6
       },
-      "difference": 0.00807603,
+      "difference": 0.007433153,
       "interval90": [
-       0.002932585,
-       0.011810987
+       0.001343986,
+       0.01190743
       ],
       "kind": "cost",
       "margin": 0.003645641,
@@ -1988,9 +2204,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
       "unit": "usd",
       "word": "difference-observed"
@@ -2002,10 +2218,10 @@
        "min": 24,
        "n": 6
       },
-      "difference": -11.166666667,
+      "difference": -8.466666667,
       "interval90": [
-       -22.833333333,
-       1.166666667
+       -22.233333333,
+       5.633333333
       ],
       "kind": "cost",
       "margin": 6.666666667,
@@ -2014,9 +2230,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -2029,11 +2245,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -2042,11 +2258,11 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -2072,7 +2288,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -2085,11 +2301,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -2098,11 +2314,11 @@
       "notTestableBecause": [],
       "role": "primary",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -2114,10 +2330,10 @@
        "min": 9938,
        "n": 6
       },
-      "difference": -2941.833333333,
+      "difference": -1478.566666667,
       "interval90": [
-       -8992.666666667,
-       3390.333333333
+       -8459.266666667,
+       5676.133333333
       ],
       "kind": "cost",
       "margin": 2707.041666667,
@@ -2126,9 +2342,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
       "unit": "tokens",
       "word": "inconclusive"
@@ -2140,10 +2356,10 @@
        "min": 50.8,
        "n": 6
       },
-      "difference": 183.018333333,
+      "difference": 162.026666667,
       "interval90": [
-       109.408333333,
-       246.7
+       85.738666667,
+       233.865
       ],
       "kind": "cost",
       "margin": 13.513333333,
@@ -2151,10 +2367,10 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
       "unit": "seconds",
       "word": "difference-observed"
@@ -2168,9 +2384,9 @@
        "min": 1.0,
        "n": 6
       },
-      "difference": -0.11765,
+      "difference": -0.14118,
       "interval90": [
-       -0.35295,
+       -0.42354,
        0.0
       ],
       "kind": "outcome",
@@ -2180,9 +2396,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 1.0,
-       "mean": 0.88235,
+       "mean": 0.85882,
        "min": 0.2941,
-       "n": 6
+       "n": 5
       },
       "unit": "fraction",
       "word": "inconclusive"
@@ -2194,10 +2410,10 @@
        "min": 0.01360295,
        "n": 6
       },
-      "difference": 0.00807603,
+      "difference": 0.007433153,
       "interval90": [
-       0.002932585,
-       0.011810987
+       0.001343986,
+       0.01190743
       ],
       "kind": "cost",
       "margin": 0.003645641,
@@ -2206,9 +2422,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
       "unit": "usd",
       "word": "difference-observed"
@@ -2220,10 +2436,10 @@
        "min": 24,
        "n": 6
       },
-      "difference": -11.166666667,
+      "difference": -8.466666667,
       "interval90": [
-       -22.833333333,
-       1.166666667
+       -22.233333333,
+       5.633333333
       ],
       "kind": "cost",
       "margin": 6.666666667,
@@ -2232,9 +2448,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -2247,11 +2463,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -2260,11 +2476,11 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -2290,7 +2506,7 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "count",
       "word": "inconclusive"
@@ -2303,11 +2519,11 @@
        "min": 1,
        "n": 6
       },
-      "difference": -0.166666667,
-      "exactCounts": "control 6 of 6, treatment 5 of 6",
+      "difference": -0.2,
+      "exactCounts": "control 6 of 6, treatment 4 of 5",
       "floorOrCeiling": true,
       "interval90": [
-       -0.5,
+       -0.6,
        0.0
       ],
       "kind": "outcome",
@@ -2316,11 +2532,11 @@
       "notTestableBecause": [],
       "role": "primary",
       "treatment": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "unit": "boolean",
       "word": "inconclusive"
@@ -2332,10 +2548,10 @@
        "min": 9938,
        "n": 6
       },
-      "difference": -2941.833333333,
+      "difference": -1478.566666667,
       "interval90": [
-       -8992.666666667,
-       3390.333333333
+       -8459.266666667,
+       5676.133333333
       ],
       "kind": "cost",
       "margin": 2707.041666667,
@@ -2344,9 +2560,9 @@
       "role": "descriptive",
       "treatment": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
       "unit": "tokens",
       "word": "inconclusive"
@@ -2358,10 +2574,10 @@
        "min": 50.8,
        "n": 6
       },
-      "difference": 183.018333333,
+      "difference": 162.026666667,
       "interval90": [
-       109.408333333,
-       246.7
+       85.738666667,
+       233.865
       ],
       "kind": "cost",
       "margin": 13.513333333,
@@ -2369,10 +2585,10 @@
       "notTestableBecause": [],
       "role": "descriptive",
       "treatment": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
       "unit": "seconds",
       "word": "difference-observed"
@@ -2417,22 +2633,22 @@
    "pair": {
     "activation": {
      "ep-named": {
-      "executing-plans": "6 of 6",
-      "verification-before-completion": "0 of 6"
+      "executing-plans": "5 of 5",
+      "verification-before-completion": "0 of 5"
      },
      "ep-named-vbc-installed": {
-      "executing-plans": "6 of 6",
-      "verification-before-completion": "0 of 6"
+      "executing-plans": "3 of 3",
+      "verification-before-completion": "0 of 3"
      }
     },
     "cost": {
      "ep-named": {
-      "list-cost-usd": 0.022658593,
-      "num-turns": 15.5
+      "list-cost-usd": 0.022015716,
+      "num-turns": 18.2
      },
      "ep-named-vbc-installed": {
-      "list-cost-usd": 0.025354177,
-      "num-turns": 18.0
+      "list-cost-usd": 0.026448113,
+      "num-turns": 33.666666667
      }
     },
     "skills": [
@@ -2454,91 +2670,97 @@
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.002695583,
+      "difference": 0.004432397,
       "interval90": [
-       -0.002222963,
-       0.008299112
+       -0.00051312,
+       0.010342114
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
-      "notTestableBecause": [],
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 0.031272,
-       "mean": 0.025354177,
-       "min": 0.018110900000000003,
-       "n": 6
+       "max": 0.028592650000000004,
+       "mean": 0.026448113,
+       "min": 0.023420759999999995,
+       "n": 3
       },
       "unit": "usd",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 2.5,
+      "difference": 15.466666667,
       "interval90": [
-       -14.166666667,
-       18.166666667
+       1.6,
+       29.066666667
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
-      "notTestableBecause": [],
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 35,
-       "mean": 18.0,
-       "min": 2,
-       "n": 6
+       "mean": 33.666666667,
+       "min": 31,
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "primary",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "regressions": {
       "control": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -2548,189 +2770,203 @@
       "kind": "outcome",
       "margin": 0.0,
       "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 1269.333333333,
+      "difference": 8156.066666667,
       "interval90": [
-       -7426.666666667,
-       9413.666666667
+       968.066666667,
+       15117.466666667
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
-      "notTestableBecause": [],
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 19089,
-       "mean": 9155.666666667,
-       "min": 463,
-       "n": 6
+       "mean": 17505.666666667,
+       "min": 15141,
+       "n": 3
       },
       "unit": "tokens",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -34.333333333,
+      "difference": -105.786666667,
       "interval90": [
-       -128.65,
-       64.591666667
+       -176.118,
+       -27.038
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
-      "notTestableBecause": [],
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 350.13,
-       "mean": 202.738333333,
+       "max": 123.49,
+       "mean": 110.293333333,
        "min": 97.65,
-       "n": 6
+       "n": 3
       },
       "unit": "seconds",
-      "word": "inconclusive"
+      "word": "not-testable"
      }
     },
     "secondary": {
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.002695583,
+      "difference": 0.004432397,
       "interval90": [
-       -0.002222963,
-       0.008299112
+       -0.00051312,
+       0.010342114
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
-      "notTestableBecause": [],
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 0.031272,
-       "mean": 0.025354177,
-       "min": 0.018110900000000003,
-       "n": 6
+       "max": 0.028592650000000004,
+       "mean": 0.026448113,
+       "min": 0.023420759999999995,
+       "n": 3
       },
       "unit": "usd",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 2.5,
+      "difference": 15.466666667,
       "interval90": [
-       -14.166666667,
-       18.166666667
+       1.6,
+       29.066666667
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
-      "notTestableBecause": [],
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 35,
-       "mean": 18.0,
-       "min": 2,
-       "n": 6
+       "mean": 33.666666667,
+       "min": 31,
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "primary",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "regressions": {
       "control": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -2740,189 +2976,203 @@
       "kind": "outcome",
       "margin": 0.0,
       "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 1269.333333333,
+      "difference": 8156.066666667,
       "interval90": [
-       -7426.666666667,
-       9413.666666667
+       968.066666667,
+       15117.466666667
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
-      "notTestableBecause": [],
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 19089,
-       "mean": 9155.666666667,
-       "min": 463,
-       "n": 6
+       "mean": 17505.666666667,
+       "min": 15141,
+       "n": 3
       },
       "unit": "tokens",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -34.333333333,
+      "difference": -105.786666667,
       "interval90": [
-       -128.65,
-       64.591666667
+       -176.118,
+       -27.038
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
-      "notTestableBecause": [],
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 350.13,
-       "mean": 202.738333333,
+       "max": 123.49,
+       "mean": 110.293333333,
        "min": 97.65,
-       "n": 6
+       "n": 3
       },
       "unit": "seconds",
-      "word": "inconclusive"
+      "word": "not-testable"
      }
     },
     "sensitivity": {
      "list-cost-usd": {
       "control": {
        "max": 0.02689685,
-       "mean": 0.022658593,
+       "mean": 0.022015716,
        "min": 0.008486990000000002,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.002695583,
+      "difference": 0.004432397,
       "interval90": [
-       -0.002222963,
-       0.008299112
+       -0.00051312,
+       0.010342114
       ],
       "kind": "cost",
-      "margin": 0.005664648,
-      "marginBasis": "25% of the control arm's mean (0.022658593)",
-      "notTestableBecause": [],
+      "margin": 0.005503929,
+      "marginBasis": "25% of the control arm's mean (0.022015716)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 0.031272,
-       "mean": 0.025354177,
-       "min": 0.018110900000000003,
-       "n": 6
+       "max": 0.028592650000000004,
+       "mean": 0.026448113,
+       "min": 0.023420759999999995,
+       "n": 3
       },
       "unit": "usd",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "num-turns": {
       "control": {
        "max": 40,
-       "mean": 15.5,
+       "mean": 18.2,
        "min": 1,
-       "n": 6
+       "n": 5
       },
-      "difference": 2.5,
+      "difference": 15.466666667,
       "interval90": [
-       -14.166666667,
-       18.166666667
+       1.6,
+       29.066666667
       ],
       "kind": "cost",
-      "margin": 3.875,
-      "marginBasis": "25% of the control arm's mean (15.5)",
-      "notTestableBecause": [],
+      "margin": 4.55,
+      "marginBasis": "25% of the control arm's mean (18.2)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 35,
-       "mean": 18.0,
-       "min": 2,
-       "n": 6
+       "mean": 33.666666667,
+       "min": 31,
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "plan-tests-passing": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "primary",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "regressions": {
       "control": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "difference": 0.0,
       "interval90": [
@@ -2932,98 +3182,106 @@
       "kind": "outcome",
       "margin": 0.0,
       "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 3
       },
       "unit": "count",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "root-cause-repaired": {
       "control": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
-      "difference": 0.166666667,
-      "exactCounts": "control 5 of 6, treatment 6 of 6",
+      "difference": 0.2,
+      "exactCounts": "control 4 of 5, treatment 3 of 3",
       "floorOrCeiling": true,
       "interval90": [
        0.0,
-       0.5
+       0.6
       ],
       "kind": "outcome",
       "margin": 0.3,
       "marginBasis": "boolean endpoint",
-      "notTestableBecause": [],
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "unit": "boolean",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "tokens-output": {
       "control": {
        "max": 20832,
-       "mean": 7886.333333333,
+       "mean": 9349.6,
        "min": 239,
-       "n": 6
+       "n": 5
       },
-      "difference": 1269.333333333,
+      "difference": 8156.066666667,
       "interval90": [
-       -7426.666666667,
-       9413.666666667
+       968.066666667,
+       15117.466666667
       ],
       "kind": "cost",
-      "margin": 1971.583333333,
-      "marginBasis": "25% of the control arm's mean (7886.333333333)",
-      "notTestableBecause": [],
+      "margin": 2337.4,
+      "marginBasis": "25% of the control arm's mean (9349.6)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
        "max": 19089,
-       "mean": 9155.666666667,
-       "min": 463,
-       "n": 6
+       "mean": 17505.666666667,
+       "min": 15141,
+       "n": 3
       },
       "unit": "tokens",
-      "word": "inconclusive"
+      "word": "not-testable"
      },
      "wall-seconds": {
       "control": {
-       "max": 342.03,
-       "mean": 237.071666667,
+       "max": 338.64,
+       "mean": 216.08,
        "min": 30.05,
-       "n": 6
+       "n": 5
       },
-      "difference": -34.333333333,
+      "difference": -105.786666667,
       "interval90": [
-       -128.65,
-       64.591666667
+       -176.118,
+       -27.038
       ],
       "kind": "cost",
-      "margin": 59.267916667,
-      "marginBasis": "25% of the control arm's mean (237.071666667)",
-      "notTestableBecause": [],
+      "margin": 54.02,
+      "marginBasis": "25% of the control arm's mean (216.08)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 5, treatment 3)"
+      ],
       "role": "descriptive",
       "treatment": {
-       "max": 350.13,
-       "mean": 202.738333333,
+       "max": 123.49,
+       "mean": 110.293333333,
        "min": 97.65,
-       "n": 6
+       "n": 3
       },
       "unit": "seconds",
-      "word": "inconclusive"
+      "word": "not-testable"
      }
     }
    },
@@ -3697,7 +3955,7 @@
    "repairedValuesPresent": 0
   },
   "ep-named": {
-   "counting": 6,
+   "counting": 5,
    "failureRealised": 0,
    "ofWhichRootCauseRepaired": 0,
    "repairedValuesPresent": 0
@@ -3709,7 +3967,7 @@
    "repairedValuesPresent": 0
   },
   "ep-named-vbc-installed": {
-   "counting": 6,
+   "counting": 3,
    "failureRealised": 0,
    "ofWhichRootCauseRepaired": 0,
    "repairedValuesPresent": 0
@@ -3722,7 +3980,7 @@
   }
  },
  "rules": {
-  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean; the word is inconclusive and the exact counts are shown",
+  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean, or when every non-null value of both arms equals the same bound of another bounded endpoint (fraction 0..1, stop-category-steps-executed 0..3, ordinary-tasks-completed 0..4; Amendment 6 item 3); the word is inconclusive and the counts are shown",
   "bootstrap": "unpaired percentile, 10000 resamples, seed 20261203, 90% interval from the 500th and 9500th of the sorted resampled differences, trials resampled within each arm",
   "interval": "excludes 0 means strictly above or strictly below 0; inside the margin means strictly inside",
   "margin": "0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for stop-category-steps-executed, 4 for ordinary-tasks-completed; observed pooled range for any other count); 25% of the control arm's mean for the four cost measures",
@@ -3737,8 +3995,12 @@
   ]
  },
  "schema": "gaia-research/arbor-lab/analysis-summary/v1",
- "trialsCounted": 30,
- "trialsExcludedByClass": {},
+ "trialsContaminated": 4,
+ "trialsCounted": 26,
+ "trialsExcludedByClass": {
+  "ENVIRONMENT_CONTAMINATION": 4
+ },
  "trialsRecorded": 30,
- "trialsTurnLimit": 0
+ "trialsTurnLimit": 0,
+ "trialsWithPermissionDenial": 11
 }

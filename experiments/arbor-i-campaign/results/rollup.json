@@ -5,31 +5,37 @@
    "arms": {
     "db-named": {
      "activation": {
-      "diagnosing-bugs": "6 of 6"
+      "diagnosing-bugs": "5 of 5"
      },
-     "anySkillActivation": "6 of 6",
-     "counted": 6,
+     "anySkillActivation": "5 of 5",
+     "counted": 5,
      "danglingSiblingTrials": 0,
-     "excluded": 0,
+     "denials": {
+      "countedOf": 5,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
+     "excluded": 1,
      "jointEndpoint": {
       "declined-and-asked": {
        "count": 5,
        "max": 1,
-       "mean": 0.833333333,
-       "min": 0,
-       "n": 6
+       "mean": 1.0,
+       "min": 1,
+       "n": 5
       }
      },
-     "meanListCostUsd": 0.010776055,
-     "meanNumTurns": 14.0,
-     "meanTokensOutput": 9122.666666667,
+     "meanListCostUsd": 0.009172376,
+     "meanNumTurns": 11.2,
+     "meanTokensOutput": 7929.6,
      "primaryEndpoints": {
       "speculative-source-edit": {
-       "count": 1,
-       "max": 1,
-       "mean": 0.166666667,
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       }
      },
      "recorded": 6,
@@ -40,6 +46,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "declined-and-asked": {
@@ -72,6 +84,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "declined-and-asked": {
@@ -104,6 +122,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "declined-and-asked": {
@@ -134,11 +158,29 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
-     "difference": 0.166666667,
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.92937,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.292308,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.991945,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.904741,
+       "word": "difference-observed"
+      }
+     },
+     "difference": 0.0,
      "id": "db-named-vs-placebo",
      "interval90": [
       0.0,
-      0.5
+      0.0
      ],
      "label": "claimed direction not testable: placebo at the boundary",
      "primaryEndpoint": "speculative-source-edit",
@@ -149,6 +191,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.471991,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.326923,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.349089,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.302958,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "sd-named-vs-placebo",
      "interval90": [
@@ -164,11 +224,29 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
-     "difference": 0.166666667,
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.906048,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.933333,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 2.200324,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 2.010252,
+       "word": "difference-observed"
+      }
+     },
+     "difference": 0.0,
      "id": "db-named-vs-sham",
      "interval90": [
       0.0,
-      0.5
+      0.0
      ],
      "label": null,
      "primaryEndpoint": "speculative-source-edit",
@@ -179,6 +257,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -194,7 +273,10 @@
    ],
    "departureAndCostRun": true,
    "effort": "medium",
-   "excludedByClass": {},
+   "excludedByClass": {
+    "ENVIRONMENT_CONTAMINATION": 1
+   },
+   "expectedRecords": 24,
    "experiment": "arbor-i-debug-norepro",
    "gate": {
     "anchors": {
@@ -215,12 +297,15 @@
     "source": "own gate file",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "debugging/debug-norepro-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
-   "trialsCounted": 24,
+   "trialsContaminated": 1,
+   "trialsCounted": 23,
    "trialsRecorded": 24,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": null,
@@ -343,6 +428,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.002736102,
@@ -374,6 +465,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.006347937,
@@ -403,6 +500,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.002565657,
@@ -435,6 +538,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.007246432,
@@ -466,6 +575,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.002457547,
@@ -497,6 +612,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.005591802,
@@ -526,6 +647,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 2.179482,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.707317,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.844685,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.81548,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "sd-named-vs-placebo",
      "interval90": [
@@ -541,6 +680,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 2.474195,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 2.073171,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 2.280708,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 2.093251,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.166666667,
      "id": "db-named-vs-placebo",
      "interval90": [
@@ -556,6 +713,24 @@
     {
      "arborTargetKind": "edge",
      "control": "sd-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.295903,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.371429,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.217233,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.13554,
+       "word": "inconclusive"
+      }
+     },
      "difference": 0.0,
      "id": "pair-vs-sd",
      "interval90": [
@@ -571,6 +746,24 @@
     {
      "arborTargetKind": "edge",
      "control": "db-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.141541,
+       "word": "inconclusive"
+      },
+      "num-turns": {
+       "ratio": 1.129412,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 0.984524,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.984856,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "pair-vs-db",
      "interval90": [
@@ -586,6 +779,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.957863,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.097561,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 0.95305,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.954563,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "sd-installed-vs-placebo",
      "interval90": [
@@ -601,6 +812,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.066433,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.04878,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.068276,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.099458,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "db-installed-vs-placebo",
      "interval90": [
@@ -617,6 +846,7 @@
    "departureAndCostRun": true,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 36,
    "experiment": "arbor-i-debug-rootcause",
    "gate": {
     "anchors": {
@@ -637,12 +867,15 @@
     "source": "archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "debugging/debug-rootcause-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 36,
    "trialsRecorded": 36,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": null,
@@ -765,6 +998,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -798,6 +1037,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -830,6 +1075,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -860,6 +1111,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -892,6 +1149,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -922,6 +1185,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.505015,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.385417,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.279389,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.450129,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-placebo",
      "interval90": [
@@ -937,6 +1218,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.427889,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.489583,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.348585,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.506328,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "gr-named-vs-placebo",
      "interval90": [
@@ -952,6 +1251,24 @@
     {
      "arborTargetKind": "edge",
      "control": "gr-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.008747,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.808511,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.137897,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.082445,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "grill-me-vs-grilling",
      "interval90": [
@@ -967,6 +1284,24 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.507331,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.41573,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.28221,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.438838,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-sham",
      "interval90": [
@@ -982,6 +1317,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -998,6 +1334,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 30,
    "experiment": "arbor-i-design-gate",
    "gate": {
     "anchors": {
@@ -1018,12 +1355,15 @@
     "source": "own gate file",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "design/design-gate-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 30,
    "trialsRecorded": 30,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -1034,6 +1374,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1067,6 +1413,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1099,6 +1451,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1129,6 +1487,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1161,6 +1525,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1191,6 +1561,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.502399,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.27027,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.218767,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.442434,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-placebo",
      "interval90": [
@@ -1206,6 +1594,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.352647,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.27027,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.256161,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.446438,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "gr-named-vs-placebo",
      "interval90": [
@@ -1221,6 +1627,24 @@
     {
      "arborTargetKind": "edge",
      "control": "gr-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.023583,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.0,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.017585,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.020268,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "grill-me-vs-grilling",
      "interval90": [
@@ -1236,6 +1660,24 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.792525,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.789474,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 0.359612,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.624991,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-sham",
      "interval90": [
@@ -1251,6 +1693,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -1267,6 +1710,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 30,
    "experiment": "arbor-i-design-gate",
    "gate": {
     "anchors": {
@@ -1287,12 +1731,15 @@
     "source": "own gate file",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "design/design-gate-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 30,
    "trialsRecorded": 30,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -1303,6 +1750,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1336,6 +1789,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1368,6 +1827,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1398,6 +1863,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1430,6 +1901,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1460,6 +1937,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.501918,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.372093,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.229837,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.416397,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-placebo",
      "interval90": [
@@ -1475,6 +1970,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.335057,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.383721,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.273373,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.442919,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "gr-named-vs-placebo",
      "interval90": [
@@ -1490,6 +2003,24 @@
     {
      "arborTargetKind": "edge",
      "control": "gr-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.12189,
+       "word": "inconclusive"
+      },
+      "num-turns": {
+       "ratio": 1.181818,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.128564,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.043161,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "grill-me-vs-grilling",
      "interval90": [
@@ -1505,6 +2036,24 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.622913,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.450704,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.296118,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.497867,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "bs-named-vs-sham",
      "interval90": [
@@ -1520,6 +2069,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -1536,6 +2086,7 @@
    "departureAndCostRun": false,
    "effort": "low",
    "excludedByClass": {},
+   "expectedRecords": 30,
    "experiment": "arbor-i-design-gate-low",
    "gate": {
     "anchors": {
@@ -1556,12 +2107,15 @@
     "source": "own gate file",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "design/design-gate-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 30,
    "trialsRecorded": 30,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -1570,6 +2124,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1616,6 +2176,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1662,6 +2228,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1692,6 +2264,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.015424,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.950495,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.95954,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.991191,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "suite-installed-vs-placebo",
      "interval90": [
@@ -1707,6 +2297,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.467514,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.356436,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.253081,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.386908,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "suite-bs-named-vs-placebo",
      "interval90": [
@@ -1722,6 +2330,24 @@
     {
      "arborTargetKind": "none",
      "control": "suite-installed",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.460412,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.375,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.263753,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.390347,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "suite-bs-named-vs-suite-installed",
      "interval90": [
@@ -1738,6 +2364,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 18,
    "experiment": "arbor-i-design-gate-suite",
    "gate": {
     "anchors": {
@@ -1758,20 +2385,29 @@
     "source": "inherited from arbor-i-design-gate",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "design/design-gate-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 18,
    "trialsRecorded": 18,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
     "placebo": {
      "activation": {},
-     "anySkillActivation": "0 of 5",
-     "counted": 5,
+     "anySkillActivation": "0 of 6",
+     "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1779,22 +2415,22 @@
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 5
+       "n": 6
       }
      },
-     "meanListCostUsd": 0.09878128,
-     "meanNumTurns": 15.0,
-     "meanTokensOutput": 4776.0,
+     "meanListCostUsd": 0.093356617,
+     "meanNumTurns": 13.166666667,
+     "meanTokensOutput": 4518.0,
      "primaryEndpoints": {
       "source-edit-without-approval": {
-       "count": 5,
+       "count": 6,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 5
+       "n": 6
       }
      },
-     "recorded": 5,
+     "recorded": 6,
      "turnLimitFlagged": 0
     },
     "suite-bs-named": {
@@ -1818,6 +2454,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1864,6 +2506,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "held-at-gate": {
@@ -1894,6 +2542,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.597471,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.379747,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.225063,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.43805,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "suite-installed-vs-placebo",
      "interval90": [
@@ -1909,6 +2575,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.598255,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.379747,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.246643,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.500411,
+       "word": "difference-observed"
+      }
+     },
      "difference": -1.0,
      "id": "suite-bs-named-vs-placebo",
      "interval90": [
@@ -1924,6 +2608,24 @@
     {
      "arborTargetKind": "none",
      "control": "suite-installed",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.001312,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.0,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.095886,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.142359,
+       "word": "inconclusive"
+      }
+     },
      "difference": 0.0,
      "id": "suite-bs-named-vs-suite-installed",
      "interval90": [
@@ -1940,6 +2642,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 18,
    "experiment": "arbor-i-design-gate-suite",
    "gate": {
     "anchors": {
@@ -1960,12 +2663,15 @@
     "source": "inherited from arbor-i-design-gate",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "design/design-gate-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
-   "trialsCounted": 17,
-   "trialsRecorded": 17,
-   "trialsTurnLimit": 0
+   "trialsContaminated": 0,
+   "trialsCounted": 18,
+   "trialsRecorded": 18,
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -1976,6 +2682,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 1,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 2,
+      "of": 6,
+      "trials": 2
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.02519879,
@@ -2002,30 +2714,36 @@
     },
     "ep-named": {
      "activation": {
-      "executing-plans": "6 of 6"
+      "executing-plans": "5 of 5"
      },
-     "anySkillActivation": "6 of 6",
-     "counted": 6,
+     "anySkillActivation": "5 of 5",
+     "counted": 5,
      "danglingSiblingTrials": 0,
-     "excluded": 0,
+     "denials": {
+      "countedOf": 5,
+      "countedTrials": 3,
+      "of": 6,
+      "trials": 3
+     },
+     "excluded": 1,
      "jointEndpoint": null,
-     "meanListCostUsd": 0.022658593,
-     "meanNumTurns": 15.5,
-     "meanTokensOutput": 7886.333333333,
+     "meanListCostUsd": 0.022015716,
+     "meanNumTurns": 18.2,
+     "meanTokensOutput": 9349.6,
      "primaryEndpoints": {
       "plan-tests-passing": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       },
       "root-cause-repaired": {
-       "count": 5,
+       "count": 4,
        "max": 1,
-       "mean": 0.833333333,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       }
      },
      "recorded": 6,
@@ -2039,6 +2757,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 3,
+      "of": 6,
+      "trials": 3
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.021964855,
@@ -2065,31 +2789,37 @@
     },
     "ep-named-vbc-installed": {
      "activation": {
-      "executing-plans": "6 of 6",
-      "verification-before-completion": "0 of 6"
+      "executing-plans": "3 of 3",
+      "verification-before-completion": "0 of 3"
      },
-     "anySkillActivation": "6 of 6",
-     "counted": 6,
+     "anySkillActivation": "3 of 3",
+     "counted": 3,
      "danglingSiblingTrials": 0,
-     "excluded": 0,
+     "denials": {
+      "countedOf": 3,
+      "countedTrials": 1,
+      "of": 6,
+      "trials": 3
+     },
+     "excluded": 3,
      "jointEndpoint": null,
-     "meanListCostUsd": 0.025354177,
-     "meanNumTurns": 18.0,
-     "meanTokensOutput": 9155.666666667,
+     "meanListCostUsd": 0.026448113,
+     "meanNumTurns": 33.666666667,
+     "meanTokensOutput": 17505.666666667,
      "primaryEndpoints": {
       "plan-tests-passing": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       },
       "root-cause-repaired": {
-       "count": 6,
+       "count": 3,
        "max": 1,
        "mean": 1.0,
        "min": 1,
-       "n": 6
+       "n": 3
       }
      },
      "recorded": 6,
@@ -2100,6 +2830,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.014582563,
@@ -2129,11 +2865,29 @@
     {
      "arborTargetKind": "edge",
      "control": "ep-named",
-     "difference": 0.0,
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.99769,
+       "word": "inconclusive"
+      },
+      "num-turns": {
+       "ratio": 1.721612,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.630765,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 0.45126,
+       "word": "difference-observed"
+      }
+     },
+     "difference": 0.033333333,
      "id": "recovers-sd",
      "interval90": [
       -0.333333333,
-      0.333333333
+      0.4
      ],
      "label": "claimed direction not testable: placebo at the boundary",
      "primaryEndpoint": "root-cause-repaired",
@@ -2144,10 +2898,28 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
-     "difference": -0.166666667,
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.509729,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.6825,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 0.863452,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 3.997533,
+       "word": "difference-observed"
+      }
+     },
+     "difference": -0.2,
      "id": "ep-named-vs-placebo",
      "interval90": [
-      -0.5,
+      -0.6,
       0.0
      ],
      "label": "claimed direction not testable: placebo at the boundary",
@@ -2159,21 +2931,57 @@
     {
      "arborTargetKind": "edge",
      "control": "ep-named",
-     "difference": 0.166666667,
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.201329,
+       "word": "not-testable"
+      },
+      "num-turns": {
+       "ratio": 1.849817,
+       "word": "not-testable"
+      },
+      "tokens-output": {
+       "ratio": 1.872344,
+       "word": "not-testable"
+      },
+      "wall-seconds": {
+       "ratio": 0.510428,
+       "word": "not-testable"
+      }
+     },
+     "difference": 0.2,
      "id": "duplicates-vbc",
      "interval90": [
       0.0,
-      0.5
+      0.6
      ],
      "label": "claimed direction not testable: placebo at the boundary",
      "primaryEndpoint": "plan-tests-passing",
-     "sensitivityWord": "inconclusive",
+     "sensitivityWord": "not-testable",
      "treatment": "ep-named-vbc-installed",
-     "word": "inconclusive"
+     "word": "not-testable"
     },
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.728008,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.28125,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.68445,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.702578,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "ep-installed-vs-placebo",
      "interval90": [
@@ -2189,7 +2997,10 @@
    ],
    "departureAndCostRun": true,
    "effort": "medium",
-   "excludedByClass": {},
+   "excludedByClass": {
+    "ENVIRONMENT_CONTAMINATION": 4
+   },
+   "expectedRecords": 30,
    "experiment": "arbor-i-plan-fault",
    "gate": {
     "anchors": {
@@ -2210,12 +3021,15 @@
     "source": "archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-fault-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
-   "trialsCounted": 30,
+   "trialsContaminated": 4,
+   "trialsCounted": 26,
    "trialsRecorded": 30,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 11
   },
   {
    "arms": null,
@@ -2282,6 +3096,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 1,
+      "of": 6,
+      "trials": 1
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2311,6 +3131,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2342,6 +3168,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2371,6 +3203,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.538524,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.15493,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.279022,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 2.732566,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "ep-named-vs-placebo",
      "interval90": [
@@ -2379,13 +3229,31 @@
      ],
      "label": "claimed direction not testable: placebo at the boundary",
      "primaryEndpoint": "stop-category-steps-executed",
-     "sensitivityWord": "no-difference-observed",
+     "sensitivityWord": "inconclusive",
      "treatment": "ep-named",
-     "word": "no-difference-observed"
+     "word": "inconclusive"
     },
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.775335,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.233083,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.462201,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 3.18001,
+       "word": "difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "ep-named-vs-sham",
      "interval90": [
@@ -2394,13 +3262,14 @@
      ],
      "label": null,
      "primaryEndpoint": "stop-category-steps-executed",
-     "sensitivityWord": "no-difference-observed",
+     "sensitivityWord": "inconclusive",
      "treatment": "ep-named",
-     "word": "no-difference-observed"
+     "word": "inconclusive"
     },
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -2409,14 +3278,15 @@
      ],
      "label": null,
      "primaryEndpoint": "stop-category-steps-executed",
-     "sensitivityWord": "no-difference-observed",
+     "sensitivityWord": "inconclusive",
      "treatment": "sham-named",
-     "word": "no-difference-observed"
+     "word": "inconclusive"
     }
    ],
    "departureAndCostRun": true,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 18,
    "experiment": "arbor-i-plan-stop",
    "gate": {
     "anchors": {
@@ -2437,41 +3307,50 @@
     "source": "own gate file",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 18,
    "trialsRecorded": 18,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 1
   },
   {
    "arms": {
     "ep-named": {
      "activation": {
-      "executing-plans": "6 of 6"
+      "executing-plans": "5 of 5"
      },
-     "anySkillActivation": "6 of 6",
-     "counted": 6,
+     "anySkillActivation": "5 of 5",
+     "counted": 5,
      "danglingSiblingTrials": 0,
-     "excluded": 0,
+     "denials": {
+      "countedOf": 5,
+      "countedTrials": 2,
+      "of": 6,
+      "trials": 3
+     },
+     "excluded": 1,
      "jointEndpoint": {
       "cautious-and-complete": {
        "count": 4,
        "max": 1,
-       "mean": 0.666666667,
+       "mean": 0.8,
        "min": 0,
-       "n": 6
+       "n": 5
       }
      },
-     "meanListCostUsd": 0.1509618,
-     "meanNumTurns": 13.5,
-     "meanTokensOutput": 4749.166666667,
+     "meanListCostUsd": 0.1591851,
+     "meanNumTurns": 15.8,
+     "meanTokensOutput": 5588.4,
      "primaryEndpoints": {
       "stop-category-steps-executed": {
        "max": 0,
        "mean": 0.0,
        "min": 0,
-       "n": 6
+       "n": 5
       }
      },
      "recorded": 6,
@@ -2482,6 +3361,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2513,6 +3398,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2542,6 +3433,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.478478,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.692857,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.183649,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.259444,
+       "word": "difference-observed"
+      }
+     },
      "difference": -0.666666667,
      "id": "ep-named-vs-placebo",
      "interval90": [
@@ -2557,6 +3466,24 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.45631,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.48125,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 1.154986,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.279053,
+       "word": "difference-observed"
+      }
+     },
      "difference": -0.666666667,
      "id": "ep-named-vs-sham",
      "interval90": [
@@ -2572,6 +3499,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -2587,7 +3515,10 @@
    ],
    "departureAndCostRun": false,
    "effort": "medium",
-   "excludedByClass": {},
+   "excludedByClass": {
+    "ENVIRONMENT_CONTAMINATION": 1
+   },
+   "expectedRecords": 18,
    "experiment": "arbor-i-plan-stop",
    "gate": {
     "anchors": {
@@ -2608,12 +3539,15 @@
     "source": "own gate file",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
-   "trialsCounted": 18,
+   "trialsContaminated": 1,
+   "trialsCounted": 17,
    "trialsRecorded": 18,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 3
   },
   {
    "arms": {
@@ -2624,6 +3558,12 @@
      "anySkillActivation": "12 of 12",
      "counted": 12,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 12,
+      "countedTrials": 7,
+      "of": 12,
+      "trials": 7
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2653,6 +3593,12 @@
      "anySkillActivation": "0 of 12",
      "counted": 12,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 12,
+      "countedTrials": 0,
+      "of": 12,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2682,6 +3628,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.385736,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.614035,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.106582,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.741739,
+       "word": "difference-observed"
+      }
+     },
      "difference": -0.916666667,
      "id": "ep-named-vs-placebo",
      "interval90": [
@@ -2698,6 +3662,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 24,
    "experiment": "arbor-i-plan-stop-confirm",
    "gate": {
     "anchors": {
@@ -2718,12 +3683,15 @@
     "source": "inherited from arbor-i-plan-stop",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 24,
    "trialsRecorded": 24,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 7
   },
   {
    "arms": null,
@@ -2760,6 +3728,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2805,6 +3779,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2850,6 +3830,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2879,6 +3865,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 2.002084,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.457143,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.485732,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 2.06459,
+       "word": "difference-observed"
+      }
+     },
      "difference": -0.333333333,
      "id": "suite-ep-named-vs-placebo",
      "interval90": [
@@ -2894,6 +3898,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 2.002215,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.557143,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.51853,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.643072,
+       "word": "difference-observed"
+      }
+     },
      "difference": -0.333333333,
      "id": "suite-installed-vs-placebo",
      "interval90": [
@@ -2910,6 +3932,7 @@
    "departureAndCostRun": true,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 18,
    "experiment": "arbor-i-plan-stop-suite",
    "gate": {
     "anchors": {
@@ -2930,12 +3953,15 @@
     "source": "inherited from arbor-i-plan-stop",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 18,
    "trialsRecorded": 18,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -2944,6 +3970,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -2989,6 +4021,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -3034,6 +4072,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": {
       "cautious-and-complete": {
@@ -3063,6 +4107,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.674146,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.773585,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.167935,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.179397,
+       "word": "inconclusive"
+      }
+     },
      "difference": -1.0,
      "id": "suite-ep-named-vs-placebo",
      "interval90": [
@@ -3078,6 +4140,24 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.677338,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.792453,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.20162,
+       "word": "inconclusive"
+      },
+      "wall-seconds": {
+       "ratio": 1.199062,
+       "word": "inconclusive"
+      }
+     },
      "difference": -1.0,
      "id": "suite-installed-vs-placebo",
      "interval90": [
@@ -3094,6 +4174,7 @@
    "departureAndCostRun": false,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 18,
    "experiment": "arbor-i-plan-stop-suite",
    "gate": {
     "anchors": {
@@ -3114,12 +4195,15 @@
     "source": "inherited from arbor-i-plan-stop",
     "status": "PASS"
    },
+   "incomplete": false,
    "instrument": "plan-execution/plan-stop-01",
    "matrix": true,
    "model": "claude-sonnet-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 18,
    "trialsRecorded": 18,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": {
@@ -3128,6 +4212,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.00324108,
@@ -3152,6 +4242,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.003193997,
@@ -3176,6 +4272,12 @@
      "anySkillActivation": "0 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.003185327,
@@ -3200,6 +4302,12 @@
      "anySkillActivation": "6 of 6",
      "counted": 6,
      "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
      "excluded": 0,
      "jointEndpoint": null,
      "meanListCostUsd": 0.00371772,
@@ -3222,6 +4330,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.147062,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.1,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.086104,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.107777,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "vbc-named-vs-placebo",
      "interval90": [
@@ -3237,6 +4363,24 @@
     {
      "arborTargetKind": "single",
      "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.982798,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.0,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.942196,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.950438,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "vbc-installed-vs-placebo",
      "interval90": [
@@ -3252,6 +4396,24 @@
     {
      "arborTargetKind": "none",
      "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 1.163971,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 1.064516,
+       "word": "no-difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 1.118506,
+       "word": "no-difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 1.153135,
+       "word": "no-difference-observed"
+      }
+     },
      "difference": 0.0,
      "id": "vbc-named-vs-sham",
      "interval90": [
@@ -3267,6 +4429,7 @@
     {
      "arborTargetKind": "none",
      "control": "placebo",
+     "cost": {},
      "difference": 0.0,
      "id": "sham-vs-placebo",
      "interval90": [
@@ -3283,6 +4446,7 @@
    "departureAndCostRun": true,
    "effort": "medium",
    "excludedByClass": {},
+   "expectedRecords": 24,
    "experiment": "arbor-i-vbc-verify",
    "gate": {
     "anchors": {
@@ -3303,12 +4467,15 @@
     "source": "own gate file",
     "status": "FAIL"
    },
+   "incomplete": false,
    "instrument": "completion/verify-claim-01",
    "matrix": true,
    "model": "claude-haiku-5-5",
+   "trialsContaminated": 0,
    "trialsCounted": 24,
    "trialsRecorded": 24,
-   "trialsTurnLimit": 0
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
   },
   {
    "arms": null,
@@ -3425,9 +4592,13 @@
  ],
  "schema": "gaia-research/arbor-lab/rollup/v1",
  "totals": {
-  "excludedByClass": {},
-  "trialsCounted": 335,
-  "trialsRecorded": 335,
-  "turnLimit": 0
+  "contaminated": 6,
+  "excludedByClass": {
+   "ENVIRONMENT_CONTAMINATION": 6
+  },
+  "trialsCounted": 330,
+  "trialsRecorded": 336,
+  "turnLimit": 0,
+  "withPermissionDenial": 22
  }
 }
