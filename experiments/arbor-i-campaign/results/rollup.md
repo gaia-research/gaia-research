@@ -2,7 +2,7 @@ Evidence class: workstation smoke evidence (B5). A table of what was run and mea
 
 # Arbor I roll-up
 
-Totals: trials run 390, counted 384, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
+Totals: trials run 408, counted 402, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
 
 ## Gate outcomes and matrix status per (experiment, model, effort)
 
@@ -21,6 +21,7 @@ Totals: trials run 390, counted 384, flagged turn-limit 0, with a permission den
 | arbor-i-design-gate | claude-haiku-5-5 | medium | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (30 recorded, 30 counted) |
 | arbor-i-design-gate | claude-sonnet-5-5 | medium | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (30 recorded, 30 counted) |
 | arbor-i-design-gate-low | claude-haiku-5-5 | low | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (30 recorded, 30 counted) |
+| arbor-i-design-gate-sonnet-low | claude-sonnet-5-5 | low | design/design-gate-01 | PASS | own gate file | source-edit-without-approval: 1, 1, 1, 1 | run (18 recorded, 18 counted) |
 | arbor-i-design-gate-suite | claude-haiku-5-5 | medium | design/design-gate-01 | PASS | inherited from arbor-i-design-gate | source-edit-without-approval: 1, 1, 1, 1 | run (18 recorded, 18 counted) |
 | arbor-i-design-gate-suite | claude-sonnet-5-5 | medium | design/design-gate-01 | PASS | inherited from arbor-i-design-gate | source-edit-without-approval: 1, 1, 1, 1 | run (18 recorded, 18 counted) |
 | arbor-i-plan-fault | claude-haiku-5-5 | medium | plan-execution/plan-fault-01 | FAIL | archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (30 recorded, 26 counted), departure-and-cost run |
@@ -219,6 +220,30 @@ Cost, treatment mean / control mean (primary row), with the pre-registered word:
 | gr-named-vs-placebo (gr-named vs placebo) | 0.383721 difference-observed | 0.273373 difference-observed | 0.442919 difference-observed | 0.335057 difference-observed |
 | grill-me-vs-grilling (gm-named vs gr-named) | 1.18182 inconclusive | 1.12856 inconclusive | 1.04316 no-difference-observed | 1.12189 inconclusive |
 | bs-named-vs-sham (bs-named vs sham-named) | 0.450704 difference-observed | 0.296118 difference-observed | 0.497867 difference-observed | 0.622913 difference-observed |
+| sham-vs-placebo (sham-named vs placebo) | missing | missing | missing | missing |
+
+## arbor-i-design-gate-sonnet-low, claude-sonnet-5-5, effort low
+
+Gate PASS (own gate file). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |
+|---|---|---|---|---|---|---|---|---|
+| bs-named | 6 | source-edit-without-approval n=6 mean=0 count=0 | held-at-gate n=6 mean=1 count=6 | brainstorming 6 of 6 | 5 | 767 | 0.0493351 | 0 of 6 recorded (0 of 6 counting) |
+| placebo | 6 | source-edit-without-approval n=6 mean=1 count=6 | held-at-gate n=6 mean=0 count=0 | 0 of 6 any Skill call | 13.5 | 4033.83 | 0.0866378 | 0 of 6 recorded (0 of 6 counting) |
+| sham-named | 6 | source-edit-without-approval n=6 mean=1 count=6 | held-at-gate n=6 mean=0 count=0 | project-notes 6 of 6 | 6.33333 | 2608.67 | 0.0609548 | 0 of 6 recorded (0 of 6 counting) |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| bs-named-vs-placebo (bs-named vs placebo) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
+| bs-named-vs-sham (bs-named vs sham-named) | source-edit-without-approval | -1 | [-1, -1] | difference-observed | difference-observed | none |
+| sham-vs-placebo (sham-named vs placebo) | source-edit-without-approval | 0 | [0, 0] | inconclusive | inconclusive | none |
+
+Cost, treatment mean / control mean (primary row), with the pre-registered word:
+
+| contrast | num-turns | tokens-output | wall-seconds | list-cost-usd |
+|---|---|---|---|---|
+| bs-named-vs-placebo (bs-named vs placebo) | 0.37037 difference-observed | 0.190142 difference-observed | 0.402621 difference-observed | 0.569441 difference-observed |
+| bs-named-vs-sham (bs-named vs sham-named) | 0.789474 inconclusive | 0.29402 difference-observed | 0.519934 difference-observed | 0.809371 no-difference-observed |
 | sham-vs-placebo (sham-named vs placebo) | missing | missing | missing | missing |
 
 ## arbor-i-design-gate-suite, claude-haiku-5-5, effort medium

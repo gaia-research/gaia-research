@@ -46,7 +46,8 @@ effort? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 and 4); h
    `scripts/arbor-lab/bin/lab-calibrate experiments/<exp>/protocol.json --model <id> [--concurrency 1]`.
    It runs the calibration arm `n` times (records in `trials-calib/`), applies the rule, writes
    `gate-<model>.json` with `status` PASS or FAIL, the rule text and the per-run values. Exit 0 is
-   PASS, 1 is FAIL. Keep concurrency 1 when an endpoint is seconds or cost.
+   PASS, 1 is FAIL. Keep concurrency 1 when an endpoint is seconds or cost; a boolean behaviour primary may run at
+   concurrency 3 if the lead says so. Either way, state the concurrency in the report.
 3. **Read only the gate file.** It holds placebo values, not treatment endpoints, so reading it
    does not break H4. Report every gate, pass or fail, with its anchor values (Amendment 2 item 6).
 4. **On PASS**, the matrix may run: `gaia-arbor-benchmark` or `gaia-arbor-pair`.

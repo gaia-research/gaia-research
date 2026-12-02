@@ -42,6 +42,9 @@ benchmark result (H2).
    `sha256(freezeId|model|repeat)`, so raising `--repeats` later never reorders earlier blocks.
 2. **Run the matrix.**
    `scripts/arbor-lab/bin/lab-run experiments/<exp>/protocol.json --models <id> [--repeats N] [--concurrency 1]`.
+   `lab-run` prints every finished trial's endpoint values to stdout (`done ... endpoints={...}`),
+   which breaks H4 for treatment arms. Pipe it so those lines are never shown, for example
+   `... 2>&1 | grep -v 'endpoints='`, or send stdout to a file you do not open.
    Without a PASS gate it refuses; `--allow-ungated` is used only where an amendment fixed it, and
    every record then says `UNGATED_OVERRIDE`. Keep concurrency 1 when seconds or cost is an
    endpoint, and say in the report which concurrency ran (with more than 1, sibling trial

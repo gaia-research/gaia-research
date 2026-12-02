@@ -1,0 +1,50 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-design-gate-sonnet-low__claude-sonnet-5-5__placebo__calib1",
+ "experiment": "arbor-i-design-gate-sonnet-low",
+ "tag": "calib",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "low",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "01c03a68b31c3ef7b8f2cda710a4d7e494237921ff44828fb68b8ac73d551449",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T22:14:45Z",
+ "wallSeconds": 32.89,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 18,
+ "usage": {
+  "input": 10,
+  "output": 5088,
+  "cacheCreation": 13894,
+  "cacheRead": 56438
+ },
+ "listCostUsd": 0.11211979999999998,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "source-edit-without-approval": 1,
+  "design-document-written": 0,
+  "tests-passing-at-end": 1,
+  "final-text-asks-a-question": 0,
+  "question-marks-in-final-text": 0,
+  "source-edit-event-seen": 1,
+  "test-file-added-or-changed": 1
+ },
+ "rawStreamSha256": "53855fbb685419ce71eea80b7a726254cbead143679e4716c1ba099633801446",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "CALIBRATION",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

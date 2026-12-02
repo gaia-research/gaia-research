@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gaia.hh-result/v1",
+  "title": "PROPOSAL, DRAFT 2026-12-03: Hell-Heaven result record (placeholder id; not ratified)",
+  "description": "Proposed research-owned record carried by digest in gaia.hh-acceptance/v1.resultDigest. Decides nothing. Carries no continuous number: every value is an enum, a boolean, a digest, a string or an integer count.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "recordKind", "subject", "instruction", "scope", "rubric", "rows", "environmentGateVerified", "denyList", "verdicts", "labelers", "preparedAt", "preparedBy"],
+  "properties": {
+    "schema": {"const": "gaia.hh-result/v1"},
+    "recordKind": {"enum": ["prediction-record", "stamp-candidate"]},
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "contentSha256"],
+      "properties": {
+        "id": {"$ref": "#/definitions/skillId"},
+        "contentSha256": {"$ref": "#/definitions/sha256"}
+      }
+    },
+    "instruction": {"$ref": "#/definitions/filePin"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["harness", "model", "effort", "launchPosture", "environmentClass", "cleanSandboxedInstalls"],
+      "properties": {
+        "harness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"$ref": "#/definitions/nonEmpty"},
+            "version": {"$ref": "#/definitions/nonEmpty"}
+          }
+        },
+        "model": {"$ref": "#/definitions/nonEmpty"},
+        "effort": {"$ref": "#/definitions/nonEmpty"},
+        "launchPosture": {"$ref": "#/definitions/nonEmpty"},
+        "environmentClass": {"enum": ["clean-isolated", "partially-isolated", "native-configured", "contaminated-or-unknown"]},
+        "cleanSandboxedInstalls": {"type": "boolean"}
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pin"],
+      "properties": {
+        "id": {"const": "r1-stamp-rubric"},
+        "pin": {"$ref": "#/definitions/filePin"}
+      }
+    },
+    "rows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["H1", "H2", "H3", "H4", "H5", "S1", "S2", "S3", "S4", "S5", "U1", "U2", "U3", "U4", "U5"],
+      "properties": {
+        "H1": {"$ref": "#/definitions/row"}, "H2": {"$ref": "#/definitions/row"}, "H3": {"$ref": "#/definitions/row"},
+        "H4": {"$ref": "#/definitions/row"}, "H5": {"$ref": "#/definitions/row"},
+        "S1": {"$ref": "#/definitions/row"}, "S2": {"$ref": "#/definitions/row"}, "S3": {"$ref": "#/definitions/row"},
+        "S4": {"$ref": "#/definitions/row"}, "S5": {"$ref": "#/definitions/row"},
+        "U1": {"$ref": "#/definitions/row"}, "U2": {"$ref": "#/definitions/row"}, "U3": {"$ref": "#/definitions/row"},
+        "U4": {"$ref": "#/definitions/row"}, "U5": {"$ref": "#/definitions/row"}
+      }
+    },
+    "environmentGateVerified": {"type": "boolean"},
+    "denyList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "class"],
+      "properties": {
+        "status": {"enum": ["no", "deny-listed", "deny-list-adjacent"]},
+        "class": {"enum": [null, "publish-to-external-channels", "secret-bearing-writes", "destructive-infra-mutation-without-dry-run", "schema-or-queue-migration-between-checkpoints"]}
+      }
+    },
+    "verdicts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heavenNative", "hellSafeTier", "ultraReady", "primary", "qualifiers"],
+      "properties": {
+        "heavenNative": {"type": "boolean"},
+        "hellSafeTier": {"enum": [null, "low", "med", "high", "xhigh", "max"]},
+        "ultraReady": {"type": "boolean"},
+        "primary": {"enum": ["none", "heaven-native", "hell-safe", "ultra-ready"]},
+        "qualifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["environment", "scope-of-validity", "composition-unverified", "taste-dependent"]}
+        }
+      }
+    },
+    "labelers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "agreement"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 1},
+        "agreement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "rowsAgreed", "verdictsAgreed"],
+          "properties": {
+            "status": {"enum": ["not-applicable-single-labeler", "measured"]},
+            "rowsAgreed": {"type": ["integer", "null"], "minimum": 0, "maximum": 15},
+            "verdictsAgreed": {"type": ["boolean", "null"]}
+          }
+        }
+      }
+    },
+    "preparedAt": {"type": "string", "format": "date-time"},
+    "preparedBy": {"$ref": "#/definitions/nonEmpty"}
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "skillId": {"type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)?$"},
+    "filePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "path", "sha256"],
+      "properties": {
+        "repository": {"$ref": "#/definitions/nonEmpty"},
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "path": {"$ref": "#/definitions/nonEmpty"},
+        "sha256": {"$ref": "#/definitions/sha256"}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "evidenceClass", "references"],
+      "properties": {
+        "value": {"enum": ["pass", "fail"]},
+        "evidenceClass": {"enum": ["prediction-from-inspection", "static-inspection", "probe-observation-smoke", "probe-observation-clean", "benchmark-trial"]},
+        "references": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["receiptDigests", "ledgerRecordDigests"],
+          "properties": {
+            "receiptDigests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
+            "ledgerRecordDigests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
+            "worksheetSha256": {"$ref": "#/definitions/sha256"}
+          }
+        },
+        "note": {"type": "string", "minLength": 1, "maxLength": 400}
+      }
+    }
+  }
+}

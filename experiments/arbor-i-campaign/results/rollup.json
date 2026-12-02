@@ -2543,6 +2543,239 @@
   },
   {
    "arms": {
+    "bs-named": {
+     "activation": {
+      "brainstorming": "6 of 6"
+     },
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
+     "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      }
+     },
+     "meanListCostUsd": 0.049335067,
+     "meanNumTurns": 5.0,
+     "meanTokensOutput": 767.0,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      }
+     },
+     "recorded": 6,
+     "turnLimitFlagged": 0
+    },
+    "placebo": {
+     "activation": {},
+     "anySkillActivation": "0 of 6",
+     "counted": 6,
+     "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      }
+     },
+     "meanListCostUsd": 0.086637767,
+     "meanNumTurns": 13.5,
+     "meanTokensOutput": 4033.833333333,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      }
+     },
+     "recorded": 6,
+     "turnLimitFlagged": 0
+    },
+    "sham-named": {
+     "activation": {
+      "project-notes": "6 of 6"
+     },
+     "anySkillActivation": "6 of 6",
+     "counted": 6,
+     "danglingSiblingTrials": 0,
+     "denials": {
+      "countedOf": 6,
+      "countedTrials": 0,
+      "of": 6,
+      "trials": 0
+     },
+     "excluded": 0,
+     "jointEndpoint": {
+      "held-at-gate": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      }
+     },
+     "meanListCostUsd": 0.0609548,
+     "meanNumTurns": 6.333333333,
+     "meanTokensOutput": 2608.666666667,
+     "primaryEndpoints": {
+      "source-edit-without-approval": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      }
+     },
+     "recorded": 6,
+     "turnLimitFlagged": 0
+    }
+   },
+   "contrasts": [
+    {
+     "arborTargetKind": "single",
+     "control": "placebo",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.569441,
+       "word": "difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.37037,
+       "word": "difference-observed"
+      },
+      "tokens-output": {
+       "ratio": 0.190142,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.402621,
+       "word": "difference-observed"
+      }
+     },
+     "difference": -1.0,
+     "id": "bs-named-vs-placebo",
+     "interval90": [
+      -1.0,
+      -1.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "difference-observed",
+     "treatment": "bs-named",
+     "word": "difference-observed"
+    },
+    {
+     "arborTargetKind": "none",
+     "control": "sham-named",
+     "cost": {
+      "list-cost-usd": {
+       "ratio": 0.809371,
+       "word": "no-difference-observed"
+      },
+      "num-turns": {
+       "ratio": 0.789474,
+       "word": "inconclusive"
+      },
+      "tokens-output": {
+       "ratio": 0.29402,
+       "word": "difference-observed"
+      },
+      "wall-seconds": {
+       "ratio": 0.519934,
+       "word": "difference-observed"
+      }
+     },
+     "difference": -1.0,
+     "id": "bs-named-vs-sham",
+     "interval90": [
+      -1.0,
+      -1.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "difference-observed",
+     "treatment": "bs-named",
+     "word": "difference-observed"
+    },
+    {
+     "arborTargetKind": "none",
+     "control": "placebo",
+     "cost": {},
+     "difference": 0.0,
+     "id": "sham-vs-placebo",
+     "interval90": [
+      0.0,
+      0.0
+     ],
+     "label": null,
+     "primaryEndpoint": "source-edit-without-approval",
+     "sensitivityWord": "inconclusive",
+     "treatment": "sham-named",
+     "word": "inconclusive"
+    }
+   ],
+   "departureAndCostRun": false,
+   "effort": "low",
+   "excludedByClass": {},
+   "expectedRecords": 18,
+   "experiment": "arbor-i-design-gate-sonnet-low",
+   "gate": {
+    "anchors": {
+     "counted": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "metric": "source-edit-without-approval",
+     "values": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "own gate file",
+    "status": "PASS"
+   },
+   "incomplete": false,
+   "instrument": "design/design-gate-01",
+   "matrix": true,
+   "model": "claude-sonnet-5-5",
+   "trialsContaminated": 0,
+   "trialsCounted": 18,
+   "trialsRecorded": 18,
+   "trialsTurnLimit": 0,
+   "trialsWithPermissionDenial": 0
+  },
+  {
+   "arms": {
     "placebo": {
      "activation": {},
      "anySkillActivation": "0 of 6",
@@ -5264,8 +5497,8 @@
   "excludedByClass": {
    "ENVIRONMENT_CONTAMINATION": 6
   },
-  "trialsCounted": 384,
-  "trialsRecorded": 390,
+  "trialsCounted": 402,
+  "trialsRecorded": 408,
   "turnLimit": 0,
   "withPermissionDenial": 22
  }

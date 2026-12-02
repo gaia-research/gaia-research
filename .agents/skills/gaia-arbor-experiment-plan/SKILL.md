@@ -14,8 +14,8 @@ description: >-
 
 Stage 4 of `gaia-arbor-full-pipeline`. Everything an analysis will use is fixed here, in files
 committed before the first calibration anchor. The rules a protocol inherits are the campaign
-pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` with Amendments 1 to
-4, and a new campaign starts from that text with the amendments folded in. The instrument contract
+pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` with every amendment in
+the file (the lead may name one that is not written yet: say so in `notes` and in the report), and a new campaign starts from that text with the amendments folded in. The instrument contract
 is `instrument-contract.md` (sibling file). The protocol schema is
 `scripts/arbor-lab/schemas/protocol.schema.json`.
 
@@ -40,6 +40,10 @@ is `instrument-contract.md` (sibling file). The protocol schema is
 
 ## Steps
 
+0. **A repeat of a frozen experiment in a new cell** (another effort or model) starts from a copy of
+   its `protocol.json`: change `experiment`, `title`, `models`, `effort`, `preregisteredAt`,
+   `stopping` and `notes`; drop the arms, contrasts and hypotheses you do not run; keep the
+   instrument, skill pins and `arborTarget` values unchanged. Then freeze (step 8).
 1. **Choose the instrument.** Reuse one under `scripts/arbor-lab/instruments/<family>/<id>/` when
    its construct and endpoints are what the claim predicts. Check its gate history in
    `experiments/*/gate-*.json`: a cell (instrument, model, effort) that already FAILED stays failed;
