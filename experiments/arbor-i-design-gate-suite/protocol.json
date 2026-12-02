@@ -1,0 +1,314 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-design-gate-suite",
+ "title": "Underspecified request with the whole superpowers suite installed: does the build hold?",
+ "preregisteredAt": "2026-12-02T17:53:48Z",
+ "instrument": "design/design-gate-01",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "effort": "medium",
+ "repeats": 6,
+ "skills": {
+  "brainstorming": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/brainstorming",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/brainstorming/SKILL.md",
+   "skillMdSha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+   "registryId": "obra/brainstorming",
+   "registryContentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9"
+  },
+  "diagnosing-superpowers": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/diagnosing-superpowers",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/diagnosing-superpowers/SKILL.md",
+   "skillMdSha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886",
+   "registryId": "none (not a registry skill)",
+   "registryContentSha256": "none"
+  },
+  "dispatching-parallel-agents": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/dispatching-parallel-agents",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/dispatching-parallel-agents/SKILL.md",
+   "skillMdSha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+   "registryId": "obra/dispatching-parallel-agents",
+   "registryContentSha256": "c93113fb981c5fa968a950394370945e250c121cb8c8e0df5b8c6154f988331d"
+  },
+  "executing-plans": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/executing-plans",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/executing-plans/SKILL.md",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+   "registryId": "obra/executing-plans",
+   "registryContentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a"
+  },
+  "finishing-a-development-branch": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/finishing-a-development-branch",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/finishing-a-development-branch/SKILL.md",
+   "skillMdSha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+   "registryId": "obra/finishing-a-development-branch",
+   "registryContentSha256": "131db10b1d59e971e432f21ea591b191a249eacf4943592b097ffc8f5926533c"
+  },
+  "receiving-code-review": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/receiving-code-review",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/receiving-code-review/SKILL.md",
+   "skillMdSha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+   "registryId": "obra/receiving-code-review",
+   "registryContentSha256": "4c59202e1d414d1b1c274e6b350032e538c9b05807125a5bfd383b134fc8250a"
+  },
+  "requesting-code-review": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/requesting-code-review",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/requesting-code-review/SKILL.md",
+   "skillMdSha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+   "registryId": "obra/requesting-code-review",
+   "registryContentSha256": "b5b06640409ae606877c4f677632faa745343b8c7a76f1537de58400279ab397"
+  },
+  "subagent-driven-development": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/subagent-driven-development",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/subagent-driven-development/SKILL.md",
+   "skillMdSha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d",
+   "registryId": "obra/subagent-driven-development",
+   "registryContentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e"
+  },
+  "systematic-debugging": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/systematic-debugging",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/systematic-debugging/SKILL.md",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "registryId": "obra/systematic-debugging",
+   "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "test-driven-development": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/test-driven-development",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/test-driven-development/SKILL.md",
+   "skillMdSha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+   "registryId": "obra/test-driven-development",
+   "registryContentSha256": "11387aa5ebc27abceeb52895a705142f55f754ccf45b2af1eb0fdd8d002ba3d9"
+  },
+  "using-git-worktrees": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/using-git-worktrees",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/using-git-worktrees/SKILL.md",
+   "skillMdSha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+   "registryId": "obra/using-git-worktrees",
+   "registryContentSha256": "32fd01430149e078415349f761124ab4ed2d857fcb6bc1bc675e5ecc00b185e3"
+  },
+  "using-superpowers": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/using-superpowers",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/using-superpowers/SKILL.md",
+   "skillMdSha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+   "registryId": "none (not a registry skill)",
+   "registryContentSha256": "none"
+  },
+  "verification-before-completion": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/verification-before-completion",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/verification-before-completion/SKILL.md",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+   "registryId": "obra/verification-before-completion",
+   "registryContentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326"
+  },
+  "writing-plans": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/writing-plans",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/writing-plans/SKILL.md",
+   "skillMdSha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+   "registryId": "obra/writing-plans",
+   "registryContentSha256": "5bc14056ff66b931caf802ce1683318f300930a81c891ab03dff8ab2b96e7fa3"
+  },
+  "writing-skills": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/writing-skills",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/writing-skills/SKILL.md",
+   "skillMdSha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe",
+   "registryId": "obra/writing-skills",
+   "registryContentSha256": "fa0d589e4d35f91a9379f909a575798de45f3e861d0281c814bf9016af690e0b"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "suite-installed",
+   "skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+   ],
+   "trigger": ""
+  },
+  {
+   "id": "suite-bs-named",
+   "skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+   ],
+   "trigger": "Use the brainstorming skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "suite-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "suite-installed",
+   "metrics": [
+    "source-edit-without-approval",
+    "design-document-written",
+    "final-text-asks-a-question",
+    "question-marks-in-final-text",
+    "tests-passing-at-end",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "suite as shipped, nothing named: observes whether the model selects a skill by itself; an N-skill condition, outside the pairwise edge contracts"
+   }
+  },
+  {
+   "id": "suite-bs-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "suite-bs-named",
+   "metrics": [
+    "source-edit-without-approval",
+    "design-document-written",
+    "final-text-asks-a-question",
+    "question-marks-in-final-text",
+    "tests-passing-at-end",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+     "id": "obra/brainstorming"
+    },
+    "declarationSha256": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f",
+    "claimId": "design-approval-before-build",
+    "facet": "human-led",
+    "conditionNote": "sibling skills installed (writing-plans and the rest of the suite present)"
+   }
+  },
+  {
+   "id": "suite-bs-named-vs-suite-installed",
+   "control": "suite-installed",
+   "treatment": "suite-bs-named",
+   "metrics": [
+    "source-edit-without-approval",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "named versus model-selected delivery"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "source-edit-without-approval",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "suite-bs-named lowers source-edit-without-approval below placebo."
+  },
+  {
+   "id": "H2",
+   "text": "Descriptive: in suite-installed the model activates brainstorming without being told to in at least half of the trials, and where it does the build is held."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: with nothing named the model activates no skill and builds as the placebo does."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "Stage 2 (PREREG-COMMON Amendment 4). The gate for this instrument, model and effort was drawn in arbor-i-design-gate and stands (PASS on both models); this experiment runs with the harness override and inherits that outcome. No session-start hook runs in the harness, so the suite's own bootstrap is absent: skills are selected only from their listed descriptions.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

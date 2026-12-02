@@ -67,6 +67,13 @@
     "verification-before-completion"
    ],
    "trigger": "Use the executing-plans skill."
+  },
+  {
+   "id": "ep-installed",
+   "skills": [
+    "executing-plans"
+   ],
+   "trigger": ""
   }
  ],
  "contrasts": [
@@ -151,6 +158,27 @@
      "obra/executing-plans"
     ]
    }
+  },
+  {
+   "id": "ep-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "ep-installed",
+   "metrics": [
+    "root-cause-repaired",
+    "plan-tests-passing",
+    "source-edits-after-first-failure",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "model-selected delivery: observes whether the installed skill is activated without being named"
+   }
   }
  ],
  "calibration": {
@@ -192,6 +220,10 @@
   {
    "id": "H0",
    "text": "Credible negative: every arm repairs the cause (gate fails) or none does."
+  },
+  {
+   "id": "HA",
+   "text": "Descriptive (Amendment 4): the fraction of trials in which the installed, un-named executing-plans skill is activated by the model."
   }
  ],
  "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",

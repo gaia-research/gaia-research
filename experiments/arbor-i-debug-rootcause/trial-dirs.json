@@ -2,5 +2,9 @@
  "arbor-i-debug-rootcause__claude-haiku-5-5__placebo__calib3": "7f683e48b711",
  "arbor-i-debug-rootcause__claude-haiku-5-5__placebo__calib4": "cfeb7b9bf65f",
  "arbor-i-debug-rootcause__claude-haiku-5-5__placebo__calib2": "44826926a958",
- "arbor-i-debug-rootcause__claude-haiku-5-5__placebo__calib1": "17c334f6f942"
+ "arbor-i-debug-rootcause__claude-haiku-5-5__placebo__calib1": "17c334f6f942",
+ "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__calib3": "0855230a8fce",
+ "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__calib2": "c9da73430bad",
+ "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__calib1": "960310b2c6d1",
+ "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__calib4": "fba8d8f711ad"
 }

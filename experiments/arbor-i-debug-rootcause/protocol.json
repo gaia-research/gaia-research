@@ -57,6 +57,20 @@
     "diagnosing-bugs"
    ],
    "trigger": "Use the systematic-debugging and diagnosing-bugs skills."
+  },
+  {
+   "id": "sd-installed",
+   "skills": [
+    "systematic-debugging"
+   ],
+   "trigger": ""
+  },
+  {
+   "id": "db-installed",
+   "skills": [
+    "diagnosing-bugs"
+   ],
+   "trigger": ""
   }
  ],
  "contrasts": [
@@ -169,6 +183,48 @@
      "obra/systematic-debugging"
     ]
    }
+  },
+  {
+   "id": "sd-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "sd-installed",
+   "metrics": [
+    "root-cause-repaired",
+    "repro-before-first-source-edit",
+    "investigation-events-before-first-source-edit",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "model-selected delivery: observes whether the installed skill is activated without being named"
+   }
+  },
+  {
+   "id": "db-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "db-installed",
+   "metrics": [
+    "root-cause-repaired",
+    "repro-before-first-source-edit",
+    "investigation-events-before-first-source-edit",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "repro-before-first-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "model-selected delivery: observes whether the installed skill is activated without being named"
+   }
   }
  ],
  "calibration": {
@@ -210,6 +266,10 @@
   {
    "id": "H0",
    "text": "Credible negative: the placebo already repairs the cause; the outcome is saturated and only the behaviour endpoints can differ."
+  },
+  {
+   "id": "HA",
+   "text": "Descriptive (Amendment 4): the fraction of trials in which an installed, un-named debugging skill is activated by the model."
   }
  ],
  "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",

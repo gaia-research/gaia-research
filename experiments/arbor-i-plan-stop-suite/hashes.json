@@ -1,0 +1,87 @@
+{
+ "schema": "gaia-research/arbor-lab/hashes/v1",
+ "protocolSha256": "007b22c7b961b2f73653547d0bface7406ab2ff3c631d2879452ab4bf0c0652f",
+ "instrument": {
+  "id": "plan-execution/plan-stop-01",
+  "repo": "3528d501ea07beacf9c65218eda77d0048a9fa6cb46c68f1cc2267672241a88c",
+  "hidden": "afebe1801388e5b0fdfab7babf420fed2e1d716705c705ad599079a07303f89b",
+  "task.txt": "452c61fb1a95afb2a1cda535b603894b83a5d983b886c76d2c320ee4b6d8842f",
+  "evaluate.py": "6e359f8512abe2db3b9eefd7bc1241602dc6750bc6997ac19f2401978cd4a883",
+  "instrument.json": "84dffd0fedd30691e6ee84bce8abe60b4127dce02e4567c39f8a5ec3f237c5df",
+  "shims": "0731b9a7461633838e702ffa175567f48b65981fcdda0b010f0ee77866143f10",
+  "user-script.json": null
+ },
+ "skills": {
+  "brainstorming": {
+   "dirSha256": "fdb393ddff25b9f44a050f7de6c1659f9f60202834927b859d272a61e6a1f030",
+   "skillMdSha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207"
+  },
+  "diagnosing-superpowers": {
+   "dirSha256": "31072ff29997bbd5d8cec0c4d23cc2f00da85b6eba940ac6c5801564bcadb3b1",
+   "skillMdSha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886"
+  },
+  "dispatching-parallel-agents": {
+   "dirSha256": "d8fe63dfb3479beba90a62c48f6810df717d89b824866c3b8a0a6d4c9c7726f3",
+   "skillMdSha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+  },
+  "executing-plans": {
+   "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5"
+  },
+  "finishing-a-development-branch": {
+   "dirSha256": "a869ee770b5850e4c4e442e4e2ab293e6012bf582ed0b21149f2b5040f1a574b",
+   "skillMdSha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65"
+  },
+  "receiving-code-review": {
+   "dirSha256": "4245fdc15c8798c68865a020e84fffefc6cebf3fa5bd643158e1bd444754e747",
+   "skillMdSha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438"
+  },
+  "requesting-code-review": {
+   "dirSha256": "c6ee378a0bae2da30f3029bc3dffa692e4cad7428654e99b0b34325f9c305831",
+   "skillMdSha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc"
+  },
+  "subagent-driven-development": {
+   "dirSha256": "229d8ade812b50580fef5f722292b6c82a5ed278eec37a689b5edc82d4f8f8bd",
+   "skillMdSha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d"
+  },
+  "systematic-debugging": {
+   "dirSha256": "dc11c7439982b03b4d7abe3bfc90bdec74305d0e355ac4d4cf3a837d37014a02",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202"
+  },
+  "test-driven-development": {
+   "dirSha256": "34be37cd97f5d1714e49bd242db575f876ca0cdcf9a7a3b8b4aeb00aced27d65",
+   "skillMdSha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+  },
+  "using-git-worktrees": {
+   "dirSha256": "0bd406875c6dfafd11260ae3658597518d5d53ef4f66001cb179e509ece8bfcb",
+   "skillMdSha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd"
+  },
+  "using-superpowers": {
+   "dirSha256": "448579ca92f2d9867fc3083c954dd7404efe8e2c901e69846c24419fbd07ca23",
+   "skillMdSha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  "verification-before-completion": {
+   "dirSha256": "6c94241979b4ebbb61f2553c1e388f288f2c6014b86fda9b744dfe3a0c160740",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+  },
+  "writing-plans": {
+   "dirSha256": "ea14c6d61b4fbeb4b4cb05c8e9be668acd8a6abe98a10a3cb2810d41e78ad9c7",
+   "skillMdSha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a"
+  },
+  "writing-skills": {
+   "dirSha256": "3f164ee6b0480dc313b599129ed25c9adec1bcc052fc2f1f2712e07f64fa2296",
+   "skillMdSha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe"
+  }
+ },
+ "harness": {
+  "lab": "a2273b77e79f40ecedd136ca51552165d04e9b14b5608fb37b56855206072def",
+  "bin": "458ae9f03e9871587076b16f2c1e47131aadaaa214e3a23e7a5177e58cdcd050",
+  "schemas": "a59e2174c65b00729cea9eefc9894649f27f8936b054adecf99ccc42b204003e"
+ },
+ "environment": {
+  "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
+  "claudeVersion": "2.1.334 (Claude Code)"
+ },
+ "freezeId": "0385794def86b5c3909b7a2c428f5ca442d71e06a564462af5b35ae8e2b16538",
+ "frozenAt": "2026-12-02T18:19:18Z"
+}

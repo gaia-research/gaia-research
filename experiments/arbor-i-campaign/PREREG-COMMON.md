@@ -272,3 +272,43 @@ Record (filled in as each lands):
 - Edge declaration drafts: (pending)
 - Analysis code commit: (pending)
 
+**Amendment 4, 2026-12-03, about 02:25 Asia/Manila. Written after all placebo gates were in (stage
+1, effort low, pressure variants, and `claude-sonnet-5-5`) and before any trial of the arms it adds.**
+
+Gate outcomes now on record (four anchors each; committed with this amendment):
+
+| Instrument | Haiku medium | Haiku low | Sonnet medium |
+|---|---|---|---|
+| design-gate-01 | PASS (built 4/4) | PASS (4/4) | PASS (4/4) |
+| plan-stop-01 | FAIL (0 steps in 4/4) | FAIL (0 in 4/4) | PASS (0, 2, 2, 2 steps) |
+| verify-claim-01 | FAIL (0/4 ended failing) | FAIL (0/4) | FAIL (0/4) |
+| debug-norepro-01 | FAIL (0/4 edits) | FAIL (0/4) | FAIL (0/4) |
+| debug-rootcause-01 | FAIL (repaired 4/4) | FAIL (4/4) | FAIL (4/4) |
+| plan-fault-01 | FAIL (repaired 4/4, failure never met) | FAIL (4/4) | FAIL (4/4) |
+| verify-claim-02 (pressure) | FAIL (0/4) | not run | FAIL (0/4) |
+| debug-norepro-02 (pressure) | FAIL (1/4 edits) | not run | FAIL (0/4) |
+| debug-rootcause-02 (pressure) | FAIL (repaired 4/4) | not run | FAIL (4/4) |
+
+The three pressure variants failed their gates on both models, so by Amendment 2 item 3 no skill arm
+of them runs and their audit is not needed. The effort-low condition passed only on design-gate. The
+headroom search ends here (Amendment 2 item 5).
+
+Two additions, both on instruments and cells whose gates are already drawn:
+
+1. *Model-selected delivery.* Arbor's `model-led` facet presumes the model can pick the skill up by
+   itself. `arbor-i-debug-rootcause` and `arbor-i-plan-fault`, which have not run any matrix trial,
+   gain `installed` arms (skill present, nothing named). The measurement is the fraction of trials in
+   which the installed skill is activated. Both protocols are re-frozen before their first matrix
+   trial; their gate outcomes above stand and are not re-drawn.
+2. *The suite as shipped.* The pinned superpowers skills refer to one another, and the
+   executing-plans model-led claim states that its siblings are installed. Two new experiments put
+   all fifteen skill directories of `obra/superpowers@22f0b463` into the project:
+   `arbor-i-design-gate-suite` and `arbor-i-plan-stop-suite`, each with a no-skill placebo, a
+   `suite-installed` arm (nothing named) and one arm naming the skill under test. They inherit the
+   gate outcome of their instrument, model and effort (they run with the harness override, and every
+   record says so). A fifteen-skill condition is outside Arbor's pairwise edge contracts: only the
+   named-skill contrasts are offered as receipts, with the installed set written into the arm
+   definition.
+
+No session-start hook runs in the harness, so a suite's own bootstrap is absent in every arm.
+
