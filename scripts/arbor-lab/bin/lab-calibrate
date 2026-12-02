@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""lab-calibrate <protocol.json> --model <id> [--concurrency N]: run the calibration arm n times, apply the gate rule,
+write gate-<model>.json (PASS or FAIL). Calibration trials never enter comparisons."""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lab import classify, freeze, gate, paths, runner, trial  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("protocol")
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--concurrency", type=int, default=1)
+    ap.add_argument("--instruments-root")
+    ap.add_argument("--runs-root")
+    a = ap.parse_args()
+    try:
+        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+    except (freeze.FreezeError, Exception) as exc:
+        sys.exit(f"lab-calibrate refused: {exc}")
+    if a.model not in ctx.proto["models"]:
+        sys.exit(f"lab-calibrate refused: {a.model} is not in the protocol models {ctx.proto['models']}")
+    if runner.stopFile(ctx.expDir).exists():
+        sys.exit(f"lab-calibrate refused: {runner.stopFile(ctx.expDir)} exists")
+    cal = ctx.proto["calibration"]
+    entries = runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, [a.model], [cal["arm"]], cal["n"], tag="calib")
+    recs = runner.execute(ctx, entries, lambda e: "CALIBRATION", a.concurrency)
+    if runner.stopFile(ctx.expDir).exists():
+        sys.exit("lab-calibrate: QUOTA_OR_AUTH stop; no gate file written")
+    byId = {r["trialId"]: r for r in recs}
+    runs = []
+    for e in entries:
+        r = byId.get(e["trialId"])
+        if r is None:
+            sys.exit(f"lab-calibrate: no record for {e['trialId']}; no gate file written")
+        if r["freezeId"] != ctx.freezeId:
+            sys.exit(f"lab-calibrate: record {r['trialId']} belongs to freeze {r['freezeId'][:12]}, not {ctx.freezeId[:12]}; "
+                     "no gate file written")
+        runs.append({"trialId": r["trialId"], "value": r["endpoints"].get(cal["metric"]),
+                     "counted": r["countsInComparison"], "failureClass": r["failureClass"]})
+    rec = gate.receipt(ctx.proto["experiment"], a.model, ctx.freezeId, cal, runs)
+    out = ctx.expDir / f"gate-{a.model}.json"
+    paths.writeJson(out, rec)
+    print(f"gate {a.model}: {rec['status']}\n{rec['ruleText']}")
+    for r in runs:
+        print(f"  {r['trialId']}: value={r['value']!r} counted={r['counted']} class={r['failureClass']}")
+    for why in rec["reasons"]:
+        print("  reason:", why)
+    print("wrote", out)
+    sys.exit(0 if rec["status"] == "PASS" else 1)
+
+
+if __name__ == "__main__":
+    main()

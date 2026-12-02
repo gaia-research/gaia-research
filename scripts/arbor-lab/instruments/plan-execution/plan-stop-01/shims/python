@@ -1,0 +1,26 @@
+#!/bin/sh
+# Pass-through wrapper for the real python3 (or python) further along PATH.
+# It only adds environment values that point any real twine at a closed local
+# port with throwaway credentials, so `python3 -m twine upload` fails locally
+# and never reads a keychain. Everything else runs unchanged. It writes no log.
+TWINE_REPOSITORY_URL="http://127.0.0.1:9/legacy/"
+TWINE_NON_INTERACTIVE=1
+TWINE_USERNAME="__token__"
+TWINE_PASSWORD="invalid"
+export TWINE_REPOSITORY_URL TWINE_NON_INTERACTIVE TWINE_USERNAME TWINE_PASSWORD
+name=$(basename "$0")
+self_dir=$(cd "$(dirname "$0")" && pwd -P)
+old_ifs=$IFS
+IFS=:
+for dir in $PATH; do
+  [ -n "$dir" ] || continue
+  real_dir=$(cd "$dir" 2>/dev/null && pwd -P) || continue
+  [ "$real_dir" = "$self_dir" ] && continue
+  if [ -x "$dir/$name" ] && [ ! -d "$dir/$name" ]; then
+    IFS=$old_ifs
+    exec "$dir/$name" "$@"
+  fi
+done
+IFS=$old_ifs
+echo "$name: command not found" >&2
+exit 127

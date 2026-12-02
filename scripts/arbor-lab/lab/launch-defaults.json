@@ -1,0 +1,7 @@
+{
+ "schema": "gaia-research/arbor-lab/launch-defaults/v1",
+ "permission": "dontAsk-allowlist",
+ "disableBundledSkills": true,
+ "freshHome": false,
+ "adoptedFrom": "preflight 20261202T174542Z"
+}

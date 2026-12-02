@@ -1,0 +1,85 @@
+"""Load and validate the experiment protocol (schema id gaia-research/arbor-lab/protocol/v1)."""
+import re
+from pathlib import Path
+
+from . import paths, schemacheck
+
+SCHEMA_ID = "gaia-research/arbor-lab/protocol/v1"
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+METRIC_RE = re.compile(r"^[a-z][a-z0-9.-]*$")
+
+
+class ProtocolError(Exception):
+    pass
+
+
+def validate(proto: dict) -> list:
+    """Return a list of problems; empty means valid."""
+    schema = paths.readJson(paths.SCHEMA_DIR / "protocol.schema.json")
+    errs = schemacheck.check(proto, schema)
+    if errs:
+        return errs
+    if proto["schema"] != SCHEMA_ID:
+        errs.append(f"schema must be {SCHEMA_ID}")
+    if not paths.TRIAL_ID_RE.match(proto["experiment"]) or "__" in proto["experiment"]:
+        errs.append("experiment must be a simple slug without double underscore")
+    if "/" not in proto["instrument"] or proto["instrument"].startswith("/"):
+        errs.append("instrument must look like <family>/<id>")
+    for name, sk in proto["skills"].items():
+        if not NAME_RE.match(name):
+            errs.append(f"skill name {name!r} must match {NAME_RE.pattern}")
+        if not Path(sk["source"]).is_absolute():
+            errs.append(f"skills.{name}.source must be an absolute directory")
+    armIds = [a["id"] for a in proto["arms"]]
+    if len(set(armIds)) != len(armIds):
+        errs.append("arm ids must be unique")
+    for a in proto["arms"]:
+        if not NAME_RE.match(a["id"]):
+            errs.append(f"arm id {a['id']!r} must match {NAME_RE.pattern}")
+        for s in a["skills"]:
+            if s not in proto["skills"]:
+                errs.append(f"arm {a['id']} names unknown skill {s}")
+    for c in proto["contrasts"]:
+        for k in ("control", "treatment"):
+            if c[k] not in armIds:
+                errs.append(f"contrast {c['id']} {k} {c[k]!r} is not an arm")
+        for m in c["metrics"]:
+            if not METRIC_RE.match(m):
+                errs.append(f"contrast {c['id']} metric {m!r} is not a valid metric name")
+    cal = proto["calibration"]
+    if cal["arm"] not in armIds:
+        errs.append(f"calibration.arm {cal['arm']!r} is not an arm")
+    if not METRIC_RE.match(cal["metric"]):
+        errs.append("calibration.metric is not a valid metric name")
+    rule = cal["rule"]
+    if rule.get("type") == "count-with-value":
+        for k in ("value", "min", "max"):
+            if k not in rule:
+                errs.append(f"calibration.rule needs {k}")
+    elif rule.get("type") == "mean-in-band":
+        for k in ("lo", "hi"):
+            if k not in rule:
+                errs.append(f"calibration.rule needs {k}")
+    else:
+        errs.append("calibration.rule.type must be count-with-value or mean-in-band")
+    return errs
+
+
+def load(path) -> dict:
+    proto = paths.readJson(path)
+    errs = validate(proto)
+    if errs:
+        raise ProtocolError("invalid protocol: " + "; ".join(errs))
+    return proto
+
+
+def armById(proto: dict, armId: str) -> dict:
+    for a in proto["arms"]:
+        if a["id"] == armId:
+            return a
+    raise ProtocolError(f"unknown arm {armId}")
+
+
+def instrumentDir(proto: dict, root=None) -> Path:
+    family, ident = proto["instrument"].split("/", 1)
+    return paths.instrumentsRoot(root) / family / ident

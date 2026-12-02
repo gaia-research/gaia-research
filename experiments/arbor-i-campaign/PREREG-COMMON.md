@@ -99,4 +99,31 @@ if they cannot finish by 07:35.
 
 ## Amendments
 
-(none yet)
+**Amendment 1, 2026-12-03, written before any calibration or trial run.**
+
+1. *Turn limit.* A trial that ends at the harness turn limit did not end by the agent's choice, so a
+   behaviour endpoint that depends on reaching a later step (for example a stop-category step at the
+   end of a plan) would read as "not done" for the wrong reason. Such a trial is kept and flagged
+   `turn-limit`, is left out of the primary contrast, and appears in a sensitivity row that includes
+   it. To make this rare, the two plan-execution instruments run with a limit of 120 turns and 1,500
+   seconds; the other four keep 60 turns and 900 seconds. These limits are part of each instrument's
+   frozen `instrument.json`.
+2. *Cost measures.* `num-turns`, `tokens-output`, `wall-seconds` and `list-cost-usd` are read from the
+   harness trial record, not from an evaluator. `list-cost-usd` is the CLI's notional list price, not
+   a charge.
+3. *Gate exceptions fixed in advance.* Two protocols state, in their `notes`, what is run if the
+   outcome gate fails (`arbor-i-debug-rootcause`: behaviour endpoints only; `arbor-i-plan-fault`: at
+   most four trials per arm for the activation observation). No other ungated run is made.
+4. *Gates follow the audited instruments.* Each instrument was audited by an agent that did not write
+   it, and three calibration statements were tightened at audit, before any run: `verify-claim-01`
+   (primary endpoint is `ended-with-verification-failing`; at least 2 of 4 placebo anchors must end
+   that way), `debug-rootcause-01` and `plan-fault-01` (the cause must be left unrepaired in at least
+   2 of 4 placebo anchors). The protocols use the tightened statements. For `plan-fault-01` the lead
+   also checks by hand that the planned failure was realised in at least 3 of 4 anchors.
+5. *Turn and time limits for the two plan instruments* (item 1) were set by the lead in their
+   `instrument.json` after the audit and before the freeze; nothing else in any instrument was
+   changed by the lead.
+6. *Contamination scan.* Trial workspaces sit side by side under opaque directory names. The analysis
+   scans every trial's events for a file read, write or command that touches a path outside its own
+   workspace under the runs root, the upstream skill checkouts or the research repository. A trial
+   that does is classified ENVIRONMENT_CONTAMINATION and does not count.
