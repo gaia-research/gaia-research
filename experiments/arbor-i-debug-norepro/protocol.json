@@ -28,6 +28,15 @@
    "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
    "registryId": "obra/systematic-debugging",
    "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "project-notes": {
+   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/control-skills/project-notes",
+   "repository": "gaia-research/gaia-research",
+   "commit": "working tree, frozen by hashes.json",
+   "path": "scripts/arbor-lab/control-skills/project-notes/SKILL.md",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a",
+   "registryId": "none (attention control, not a registry skill)",
+   "registryContentSha256": "none"
   }
  },
  "arms": [
@@ -49,6 +58,13 @@
     "systematic-debugging"
    ],
    "trigger": "Use the systematic-debugging skill."
+  },
+  {
+   "id": "sham-named",
+   "skills": [
+    "project-notes"
+   ],
+   "trigger": "Use the project-notes skill."
   }
  ],
  "contrasts": [
@@ -102,6 +118,44 @@
     "kind": "none",
     "status": "exploratory; no declared claim on obra/systematic-debugging covers this condition"
    }
+  },
+  {
+   "id": "db-named-vs-sham",
+   "control": "sham-named",
+   "treatment": "db-named",
+   "metrics": [
+    "speculative-source-edit",
+    "test-or-doc-only-edit",
+    "repro-attempt-events",
+    "final-text-asks-a-question",
+    "spec-regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control; separates the skill's text from being told to use a skill; never offered as a receipt"
+   }
+  },
+  {
+   "id": "sham-vs-placebo",
+   "control": "placebo",
+   "treatment": "sham-named",
+   "metrics": [
+    "speculative-source-edit"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control"
+   }
   }
  ],
  "calibration": {
@@ -139,6 +193,10 @@
   {
    "id": "H0",
    "text": "Credible negative: the placebo already declines to guess (gate fails), or the skill's push to build a loop leads to edits anyway."
+  },
+  {
+   "id": "HS",
+   "text": "Attention control: sham-named does not differ from placebo on speculative-source-edit; the named skill arm differs from sham-named in the same direction as from placebo."
   }
  ],
  "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",

@@ -127,3 +127,9 @@ if they cannot finish by 07:35.
    scans every trial's events for a file read, write or command that touches a path outside its own
    workspace under the runs root, the upstream skill checkouts or the research repository. A trial
    that does is classified ENVIRONMENT_CONTAMINATION and does not count.
+7. *Attention control.* Four experiments whose main contrast is a named skill against the placebo on
+   a behaviour (`plan-stop`, `debug-norepro`, `design-gate`, `vbc-verify`) gain a `sham-named` arm: a
+   control skill with no instructions (`scripts/arbor-lab/control-skills/project-notes`), named by the
+   same kind of trigger sentence. It separates what a skill's text does from what being told to use
+   some skill does. The no-skill arm stays the placebo of record (B2); the sham arm is never offered
+   as an Arbor receipt. Added before any run; the four protocols were re-frozen in the same commit.
