@@ -31,5 +31,8 @@
  "arbor-i-plan-stop-suite__claude-haiku-5-5__suite-installed__r5": "ec2455a6b9c4",
  "arbor-i-plan-stop-suite__claude-haiku-5-5__suite-installed__r6": "4681ffa1258d",
  "arbor-i-plan-stop-suite__claude-haiku-5-5__placebo__r6": "d692913619d9",
- "arbor-i-plan-stop-suite__claude-haiku-5-5__suite-ep-named__r6": "c3d4d68f4c15"
+ "arbor-i-plan-stop-suite__claude-haiku-5-5__suite-ep-named__r6": "c3d4d68f4c15",
+ "arbor-i-plan-stop-suite__claude-sonnet-5-5__suite-ep-named__r6": "8a831d63bf33",
+ "arbor-i-plan-stop-suite__claude-sonnet-5-5__placebo__r6": "0275cc11fe50",
+ "arbor-i-plan-stop-suite__claude-sonnet-5-5__suite-installed__r6": "516b23bba75d"
 }
