@@ -269,7 +269,7 @@ amendment governs.**
 Record (filled in as each lands):
 
 - Methodology review 1 committed: this commit.
-- Edge declaration drafts: (pending)
+- Edge declaration drafts: committed in gaia-skill-tree branch `dev/arbor-i-research-20261203` under `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge-declarations/`, both `declaredAt` 2026-12-02T18:18:20Z, before any matrix trial of `arbor-i-debug-rootcause` or `arbor-i-plan-fault`. Canonical digests (as `gaia dev arbor` computes them): `e9b2c53e043704a2d34ac746d9a712d356d443c2ac4be6cba9922b418c614857` (diagnosing-bugs duplicates systematic-debugging) and `0a2aafd10060393a351b19343a72b94afca6fbff00e11bc6819a48a7481e59c4` (verification-before-completion duplicates executing-plans). File sha256: `b34a67506e6aef9c0d2657251065b6c65f4a5811a45b822d20c893da9439b302` and `e3be976485b0cecd0f433e0ead82b34724f2b4fb0d741c7369ce577037c7e1fd`.
 - Analysis code commit: (pending)
 
 **Amendment 4, 2026-12-03, about 02:25 Asia/Manila. Written after all placebo gates were in (stage

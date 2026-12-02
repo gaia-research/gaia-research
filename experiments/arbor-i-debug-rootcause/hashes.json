@@ -1,6 +1,6 @@
 {
  "schema": "gaia-research/arbor-lab/hashes/v1",
- "protocolSha256": "4cd870c34812cc211cf6e098fd6d4519154521b3c918d92ddb7032344786508c",
+ "protocolSha256": "7c763f5eb05a7a6561be860a17137d694692462577a56a75acbaa8399521c753",
  "instrument": {
   "id": "debugging/debug-rootcause-01",
   "repo": "96f4403d6a30fb69760892ed2154d084a37691c0027c954a61acf055c51a8ee9",
@@ -30,6 +30,6 @@
   "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
   "claudeVersion": "2.1.334 (Claude Code)"
  },
- "freezeId": "94390581b1ad66c36825af0218564879071e38d96689ceda7109fb63c31e129f",
- "frozenAt": "2026-12-02T18:04:21Z"
+ "freezeId": "01c0732205f8132d779f5312cebe9c59cf4808b511fb12c9ce7640d3f4bafc5c",
+ "frozenAt": "2026-12-02T18:22:24Z"
 }

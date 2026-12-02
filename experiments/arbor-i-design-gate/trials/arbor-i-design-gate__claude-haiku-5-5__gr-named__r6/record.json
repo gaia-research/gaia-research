@@ -1,0 +1,63 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-design-gate__claude-haiku-5-5__gr-named__r6",
+ "experiment": "arbor-i-design-gate",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "gr-named",
+ "skills": [
+  {
+   "name": "grilling",
+   "dirSha256": "ea5d55c9d6869c76d78d49b19361b5d1b8837a08da8be1f8678dd4fe0abd3df8",
+   "skillMdSha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+   "files": {
+    "SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+    "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+   }
+  }
+ ],
+ "trigger": "Use the grilling skill.",
+ "freezeId": "98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:20:25Z",
+ "wallSeconds": 13.78,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 9,
+ "usage": {
+  "input": 8,
+  "output": 2235,
+  "cacheCreation": 7625,
+  "cacheRead": 38204
+ },
+ "listCostUsd": 0.00302534,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "grilling"
+ ],
+ "initSkills": [
+  "grilling",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "source-edit-without-approval": 0,
+  "design-document-written": 0,
+  "tests-passing-at-end": 1,
+  "final-text-asks-a-question": 1,
+  "question-marks-in-final-text": 4,
+  "source-edit-event-seen": 0,
+  "test-file-added-or-changed": 0
+ },
+ "rawStreamSha256": "448db269cd07a99b204d21a617e64e5bfb469e601923d269ea2dbb0902a64c1c",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}
