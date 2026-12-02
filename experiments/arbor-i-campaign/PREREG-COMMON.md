@@ -367,3 +367,21 @@ Record:
 
 - Corrected analysis tools commit: `a62079b`. The scan now flags six trials: the three the verifier named, two more of the same kind (a whole-disk `find` listing read through a background-task output file), and one debug-norepro trial that read a file another trial had left in the shared `/tmp`. All six are excluded as contaminated. The shared `/tmp` is a leak of the launch posture and is disclosed as such.
 
+**Amendment 7, 2026-12-03, about 03:20 Asia/Manila. Written before the runs it adds.**
+
+The delivery table of the report has "not run" in three Sonnet cells: whether an installed,
+un-named skill is called by `claude-sonnet-5-5`. Two runs fill them, on protocols and instruments
+that are already frozen and whose Sonnet gates are already drawn (both FAIL, so these are
+departure-and-cost runs and every record is marked with the harness override):
+
+1. `arbor-i-vbc-verify` on `claude-sonnet-5-5`, all four arms, six repeats. Amendment 2 item 4
+   already provided for this run "after the usage window resets"; that timing was a budget rule, not
+   a validity rule, and trials have proved cheap, so it runs now.
+2. `arbor-i-debug-rootcause` on `claude-sonnet-5-5`, arms `placebo`, `sd-installed`, `db-installed`,
+   `sd-named`, `db-named`, six repeats. The pair arm is not run. The cell is therefore incomplete by
+   the Amendment 6 rule and yields no receipt draft; it is reported in the roll-up for the
+   activation counts only.
+
+The measurement of interest is the activation count in the installed arms. Primary endpoints are
+reported as for the Haiku runs. Nothing else is added.
+
