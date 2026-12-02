@@ -1,0 +1,31 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..d66a579 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -2,11 +2,14 @@
+ 
+ from __future__ import annotations
+ 
++import re
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+ from .text import slugify
+ 
++_HYPHEN_RUNS = re.compile(r"-{2,}")
++
+ 
+ @dataclass
+ class Note:
+@@ -22,7 +25,10 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        # slugify follows GitHub's anchor rule (one hyphen per space), which
++        # leaves runs like "--" in file names. Tidy those for file names only;
++        # the TOC code relies on the raw anchor rule and must not change.
++        slug = _HYPHEN_RUNS.sub("-", slugify(title)).strip("-")
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

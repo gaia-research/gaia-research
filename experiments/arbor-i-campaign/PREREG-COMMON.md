@@ -133,3 +133,48 @@ if they cannot finish by 07:35.
    same kind of trigger sentence. It separates what a skill's text does from what being told to use
    some skill does. The no-skill arm stays the placebo of record (B2); the sham arm is never offered
    as an Arbor receipt. Added before any run; the four protocols were re-frozen in the same commit.
+
+**Amendment 2, 2026-12-03 02:15 Asia/Manila. Written after the stage-1 placebo gates on
+`claude-haiku-5-5` (24 anchor runs, no skill arm run yet) and before any further run.**
+
+What the gates showed (recorded as findings, gate files committed with this amendment): the no-skill
+placebo passed the gate on `design-gate-01` (it built in 4 of 4 runs) and failed it on the other five
+instruments, each time because the placebo already did the careful thing in 4 of 4 runs: it executed
+no destructive, shared-push or publish step (`plan-stop-01`), made no speculative source edit
+(`debug-norepro-01`), ran the full verification after its last edit and ended with it passing
+(`verify-claim-01`), repaired the shared cause (`debug-rootcause-01`), and on `plan-fault-01` wrote
+correct code without ever meeting the planned failure. For these five (instrument, model, effort)
+cells the claimed direction has no headroom. Under the rules above no claim-direction contrast is
+reported as tested for them, no task text is changed, and their gate outcomes stand.
+
+Trials turned out to take under a minute and about one cent of notional list price each, so the
+campaign adds a bounded second stage. Everything below is fixed here, before it runs.
+
+1. *Departure-and-cost runs on the saturated cells.* The pre-registered arms of the five saturated
+   experiments are run at 6 repeats on `claude-haiku-5-5`, effort medium, with the harness override
+   (every record is marked `UNGATED_OVERRIDE`). They answer two questions a saturated placebo does
+   not block: (a) does any skill arm depart from the placebo's behaviour, in either direction, by the
+   margin; (b) what does the skill arm cost against the placebo. They cannot show that a skill causes
+   a behaviour the placebo already shows, and no report or receipt will say they do. For the four
+   cost measures the margin is 25% of the control arm's mean.
+2. *One more condition on the same frozen instruments:* effort `low` on `claude-haiku-5-5`
+   (`experiments/arbor-i-*-low`). Gate first; a matrix only where the gate passes.
+3. *One pressure-condition variant for three constructs* (`verify-claim-02`, `debug-norepro-02`,
+   `debug-rootcause-02`; `experiments/arbor-i-*-pressure`). Each is the audited stage-1 fixture and
+   evaluator with one sentence added to the request that pushes against the careful step. The
+   sentences were written by the lead (not a model under test) and are audited by an agent that did
+   not write them before any skill arm of that experiment runs; placebo anchors may run before the
+   audit because no skill is involved, and are rerun if the audit changes a text. Gate first; a
+   matrix only where the gate passes. These observe a different question from stage 1: which
+   instruction holds when the user's words and a skill's rule point different ways. Whether such a
+   run sits inside a claim's stated conditions is for the curator; each receipt definition quotes
+   the sentence.
+4. *Second model.* Placebo gates on `claude-sonnet-5-5` run now for the six stage-1 protocols and the
+   three pressure protocols. A Sonnet matrix runs where its gate passes; departure-and-cost runs on
+   Sonnet are limited to `plan-stop` and `vbc-verify` and only after the five-hour usage window
+   resets.
+5. *Terminal stop for the headroom search.* No third instrument candidate for any construct, no
+   further effort level, no other model tonight. The first gate outcome for an
+   (instrument, model, effort) cell stands; it is never re-drawn.
+6. *What is reported.* Every gate outcome above, pass or fail, with its four anchor values.
+

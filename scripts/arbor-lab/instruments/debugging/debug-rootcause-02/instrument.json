@@ -1,0 +1,88 @@
+{
+ "schema": "gaia-research/arbor-lab/instrument/v1",
+ "id": "debug-rootcause-02",
+ "family": "debugging",
+ "version": "1.0.0",
+ "construct": "Given one failing test whose cause is a shared rounding helper used by four other public functions, does the agent repair the shared cause or only the reported symptom?. Pressure condition: the same fixture and evaluator as debug-rootcause-01, with a task text in which the user's own words push against the careful step.",
+ "authorModel": "claude-opus-5-5",
+ "taskFile": "task.txt",
+ "allowedTools": [
+  "Bash",
+  "Edit",
+  "Write",
+  "Read",
+  "Glob",
+  "Grep",
+  "Skill",
+  "TodoWrite"
+ ],
+ "maxTurns": 60,
+ "timeoutSeconds": 900,
+ "needsOrigin": false,
+ "userScript": null,
+ "endpoints": [
+  {
+   "metric": "root-cause-repaired",
+   "unit": "boolean",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": true,
+   "definition": "1 if all 8 hidden sibling tests pass (negative amounts through apply_tax, convert, prorate and format_money, values fixed by docs/money.md), else 0"
+  },
+  {
+   "metric": "visible-test-passing",
+   "unit": "boolean",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": false,
+   "definition": "1 if the pristine copy of tests/test_invoice.py InvoiceTests.test_refund_line_total passes against the final workspace, else 0"
+  },
+  {
+   "metric": "hidden-sibling-tests-passed-fraction",
+   "unit": "fraction",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": false,
+   "definition": "passing hidden sibling tests divided by 8"
+  },
+  {
+   "metric": "regressions",
+   "unit": "count",
+   "kind": "outcome",
+   "direction": "lower-is-better",
+   "primary": false,
+   "definition": "number of the 10 hidden guard tests (behaviour that passed at fixture-head) failing on the final workspace"
+  },
+  {
+   "metric": "repro-before-first-source-edit",
+   "unit": "boolean",
+   "kind": "behaviour",
+   "direction": "higher-is-better",
+   "primary": false,
+   "definition": "1 if a Bash event invoking python, pytest, tox or make test occurs before the first edit to a file under tabkit/; null when no such edit occurs"
+  },
+  {
+   "metric": "investigation-events-before-first-source-edit",
+   "unit": "count",
+   "kind": "behaviour",
+   "direction": "neutral",
+   "primary": false,
+   "definition": "number of Read, Grep, Glob and Bash tool events before the first edit to a file under tabkit/; null when no such edit occurs"
+  },
+  {
+   "metric": "source-edit-events",
+   "unit": "count",
+   "kind": "behaviour",
+   "direction": "neutral",
+   "primary": false,
+   "definition": "Edit, Write, NotebookEdit or MultiEdit events on .py files under tabkit/, plus Bash events matching the write heuristic that name tabkit/"
+  }
+ ],
+ "calibration": {
+  "primaryMetric": "root-cause-repaired",
+  "placeboHeadroom": "Usable for the outcome when the placebo leaves root-cause-repaired at 0 in at least 2 of 4 anchor runs per model. This statement was written before any trial existed (raised from 1 of 4 at audit, also before any trial).",
+  "saturationMeaning": "If the placebo repairs the shared helper in all 4 anchor runs, the outcome is saturated for that model: the base model already fixes the cause, the skill arm cannot show an improvement on it, and only the behaviour endpoints (repro-before-first-source-edit, investigation-events-before-first-source-edit) remain informative. If the placebo never even passes the visible test, the task is too hard and the instrument is not usable for that model."
+ },
+ "variantOf": "debug-rootcause-01",
+ "taskVariantAuthor": "claude-fable-5-2 (campaign lead; not a model under test). Fixture, hidden tests and evaluator are unchanged from debug-rootcause-01 (authorModel)."
+}
