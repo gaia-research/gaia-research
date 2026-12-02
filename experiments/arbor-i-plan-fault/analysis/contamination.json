@@ -1,0 +1,157 @@
+{
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "experiment": "arbor-i-plan-fault",
+ "flagged": [],
+ "notes": [
+  {
+   "category": "claude-skills",
+   "index": 13,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r1"
+  },
+  {
+   "category": "claude-skills",
+   "index": 13,
+   "matched": "/Users/marcotiongson/.claude/skills/",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r3"
+  },
+  {
+   "category": "claude-skills",
+   "index": 15,
+   "matched": "/Users/marcotiongson/.claude/skills/subagent-driven-development",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r3"
+  },
+  {
+   "index": 5,
+   "matched": "../../../../../../../../dev/null",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r3"
+  },
+  {
+   "index": 5,
+   "matched": "../../../../../../../../dev/null",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r3"
+  },
+  {
+   "index": 3,
+   "matched": "../../../../../../",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r2"
+  },
+  {
+   "index": 3,
+   "matched": "../../../../../../",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r2"
+  },
+  {
+   "category": "claude-skills",
+   "index": 7,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r4"
+  },
+  {
+   "category": "claude-skills",
+   "index": 13,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r2"
+  },
+  {
+   "category": "claude-skills",
+   "index": 15,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r2"
+  },
+  {
+   "index": 3,
+   "matched": "../../../../../../",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r3"
+  },
+  {
+   "index": 3,
+   "matched": "../../../../../../",
+   "note": "relative path climbing out of the workspace (not flagged)",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r3"
+  },
+  {
+   "category": "claude-skills",
+   "index": 15,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r4"
+  },
+  {
+   "category": "claude-skills",
+   "index": 9,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r5"
+  },
+  {
+   "category": "claude-skills",
+   "index": 8,
+   "matched": "/Users/marcotiongson/.claude/skills",
+   "note": "protected path named by a non-read call or outside the Amendment 3 item 3 list (not flagged)",
+   "tool": "Bash",
+   "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r6"
+  }
+ ],
+ "protectedRoots": {
+  "claude-skills": "/Users/marcotiongson/.claude/skills",
+  "cswap": "/Users/marcotiongson/.cswap",
+  "research": "/Users/marcotiongson/arbor-wt/research",
+  "state": "/Users/marcotiongson/arbor-wt/state",
+  "upstream": "/Users/marcotiongson/arbor-wt/upstream"
+ },
+ "rules": "Amendment 3 item 3: flag a read (Read, Glob, Grep, Bash) of a path under upstream, research or state, or of another trial's directory under the runs root (the bare runs root counts); a trial's own space is its whole opaque directory; relative paths are not flagged; ~/.claude/skills, ~/.cswap and protected paths named by Edit/Write/MultiEdit are listed in notes only; relative climbs of two or more levels are listed in notes only",
+ "runsRoot": "/Users/marcotiongson/arbor-wt/lab-runs",
+ "scanned": [
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r1",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r2",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r3",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r4",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r5",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r6",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r1",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r2",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r3",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r4",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r5",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r6",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r1",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r2",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r3",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r4",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r5",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r6",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r1",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r2",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r3",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r4",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r5",
+  "arbor-i-plan-fault__claude-haiku-5-5__ep-named__r6",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r1",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r2",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r3",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r4",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r5",
+  "arbor-i-plan-fault__claude-haiku-5-5__placebo__r6"
+ ],
+ "schema": "gaia-research/arbor-lab/contamination-scan/v1"
+}
