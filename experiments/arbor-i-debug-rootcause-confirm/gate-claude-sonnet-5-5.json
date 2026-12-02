@@ -1,0 +1,45 @@
+{
+ "schema": "gaia-research/arbor-lab/gate/v1",
+ "experiment": "arbor-i-debug-rootcause-confirm",
+ "model": "claude-sonnet-5-5",
+ "freezeId": "89748ba5e7a2aba5d5ad1138897f2e9df5a6e7c75c18f824e357b9f602e87ad6",
+ "status": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "ruleText": "Over 4 placebo-arm calibration runs, the number of runs with repro-before-first-source-edit == 1 must be at least 0 and at most 2. Runs with a null value or an excluded fault class cannot count; fewer than 4 counted runs is a FAIL.",
+ "rule": {
+  "type": "count-with-value",
+  "value": 1,
+  "min": 0,
+  "max": 2
+ },
+ "metric": "repro-before-first-source-edit",
+ "n": 4,
+ "runs": [
+  {
+   "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__placebo__calib1",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__placebo__calib2",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__placebo__calib3",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__placebo__calib4",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  }
+ ],
+ "reasons": [],
+ "generatedAt": "2026-12-02T22:31:31Z"
+}

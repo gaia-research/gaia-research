@@ -15,7 +15,7 @@ description: >-
 Stage 4 of `gaia-arbor-full-pipeline`. Everything an analysis will use is fixed here, in files
 committed before the first calibration anchor. The rules a protocol inherits are the campaign
 pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` with every amendment in
-the file (the lead may name one that is not written yet: say so in `notes` and in the report), and a new campaign starts from that text with the amendments folded in. The instrument contract
+the file (if the lead names an amendment that is not in the file yet, stop until it is committed: freeze nothing against a rule nobody can read), and a new campaign starts from that text with the amendments folded in. The instrument contract
 is `instrument-contract.md` (sibling file). The protocol schema is
 `scripts/arbor-lab/schemas/protocol.schema.json`.
 
@@ -43,7 +43,11 @@ is `instrument-contract.md` (sibling file). The protocol schema is
 0. **A repeat of a frozen experiment in a new cell** (another effort or model) starts from a copy of
    its `protocol.json`: change `experiment`, `title`, `models`, `effort`, `preregisteredAt`,
    `stopping` and `notes`; drop the arms, contrasts and hypotheses you do not run; keep the
-   instrument, skill pins and `arborTarget` values unchanged. Then freeze (step 8).
+   instrument, skill pins and `arborTarget` values unchanged. Also rewrite `hypotheses`, and
+   `calibration` (arm, `n`, metric, rule) and each contrast's `primary` when the amendment changes
+   them. Do not copy `stopping` or `notes` text from the source: it names the source's model and
+   repeats (the Arbor I protocols carry a stale "6 repeats on claude-haiku-5-5" line). Set
+   `preregisteredAt` to the current UTC time. Then freeze (step 8).
 1. **Choose the instrument.** Reuse one under `scripts/arbor-lab/instruments/<family>/<id>/` when
    its construct and endpoints are what the claim predicts. Check its gate history in
    `experiments/*/gate-*.json`: a cell (instrument, model, effort) that already FAILED stays failed;

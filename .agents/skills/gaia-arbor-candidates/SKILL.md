@@ -36,8 +36,8 @@ It does not restate the score definitions: read CANDIDACY sections 1, 2, 3 and 6
 
 ## Steps
 
-1. **Snapshot what Arbor knows.** In the Tree checkout (on the Arbor workstation the read-only
-   one is `/Users/marcotiongson/arbor-wt/tree`; never the main checkouts):
+1. **Snapshot what Arbor knows.** In a gaia-skill-tree checkout that you may read (ask the lead
+   which one; never a checkout another agent is working in):
    `git rev-parse HEAD` then
    `PYTHONPATH=src python3 -m gaia_cli dev arbor status --json > <scratch>/arbor-status.json`
    and for each subject of interest `... dev arbor status --subject <skill id>`. Copy the JSON to

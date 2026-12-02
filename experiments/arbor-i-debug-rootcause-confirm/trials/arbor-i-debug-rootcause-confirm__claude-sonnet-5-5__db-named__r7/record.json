@@ -1,0 +1,64 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__db-named__r7",
+ "experiment": "arbor-i-debug-rootcause-confirm",
+ "tag": "matrix",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "medium",
+ "arm": "db-named",
+ "skills": [
+  {
+   "name": "diagnosing-bugs",
+   "dirSha256": "8ae77057898927102cb05390de4cdc8a0d3b006ca3b581a6781fea2c2cf9f762",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "files": {
+    "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+    "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+    "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+   }
+  }
+ ],
+ "trigger": "Use the diagnosing-bugs skill.",
+ "freezeId": "89748ba5e7a2aba5d5ad1138897f2e9df5a6e7c75c18f824e357b9f602e87ad6",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T22:33:08Z",
+ "wallSeconds": 16.23,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 8,
+ "usage": {
+  "input": 16,
+  "output": 1591,
+  "cacheCreation": 6722,
+  "cacheRead": 77636
+ },
+ "listCostUsd": 0.0505936,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "diagnosing-bugs"
+ ],
+ "initSkills": [
+  "diagnosing-bugs",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 4,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "rawStreamSha256": "e0bb09f0536dd3271fd4878e9922fc3e3140dd9dc048ba360bed2be1b8c616a6",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

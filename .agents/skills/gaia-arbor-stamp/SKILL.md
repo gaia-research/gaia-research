@@ -91,6 +91,9 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
   Commit the draft there first (lead), or list the receipt as pending.
 - **`lint` warns about conclusion-style words.** A receipt must be conclusion-free; the source of
   the word is a definition string. Fix it in the tool or the protocol text with a dated note.
+- **`PENDING.md` says contrasts "cannot be drafted" although every draft was written.** It is a
+  fixed header the tool always writes; with no pending contrast it is empty of rows and means
+  nothing. List the drafts that exist in `arbor-proposal/`.
 - **`lab-receipts` writes no draft and a NOTES line.** Read the reason (no counting trial in an arm,
   launch posture differs between trials, missing artifact). Do not hand-build the draft.
 - **Pressure to recommend more than `inconclusive`.** The rule above is fixed; anything else is a

@@ -44,7 +44,10 @@ benchmark result (H2).
    `scripts/arbor-lab/bin/lab-run experiments/<exp>/protocol.json --models <id> [--repeats N] [--concurrency 1]`.
    `lab-run` prints every finished trial's endpoint values to stdout (`done ... endpoints={...}`),
    which breaks H4 for treatment arms. Pipe it so those lines are never shown, for example
-   `... 2>&1 | grep -v 'endpoints='`, or send stdout to a file you do not open.
+   `... 2>&1 | grep -v 'endpoints='`, or send stdout to a file you do not open. The pipe hides
+   `lab-run`'s exit code (3 means STOP): read the final `finished:` line and check that
+   `experiments/<exp>/STOP` does not exist. 36 trials at concurrency 3 took about 4 minutes, so
+   run it in the background.
    Without a PASS gate it refuses; `--allow-ungated` is used only where an amendment fixed it, and
    every record then says `UNGATED_OVERRIDE`. Keep concurrency 1 when seconds or cost is an
    endpoint, and say in the report which concurrency ran (with more than 1, sibling trial
