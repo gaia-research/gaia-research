@@ -29,6 +29,42 @@ def isNumber(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
+def harnessOf(rec) -> str:
+    """The recorded harness of a trial: Claude Code version from the stream, plus the binary sha256 from the launch
+    receipt when the record has one (trial/v2)."""
+    v = rec.get("claudeCodeVersion") or "unrecorded"
+    b = rec.get("harnessBinarySha256")
+    return "%s (binary %s)" % (v, b[:12]) if b else v
+
+
+def harnessMix(rows, contrasts) -> dict:
+    """None when every counted trial ran one recorded harness. Otherwise the counted trials per harness per arm and,
+    per contrast, whether its two arms ran a mix; such a contrast compares arms across harness versions and its words
+    carry that disclosure (founder ruling 2026-12-03: no pin, record the version, compare within one or report the mix)."""
+    counted = [r for r in rows if r["counted"]]
+    if len({harnessOf(r["record"]) for r in counted}) <= 1:
+        return None
+    perArm = {}
+    for r in counted:
+        a = perArm.setdefault(r["arm"], {})
+        h = harnessOf(r["record"])
+        a[h] = a.get(h, 0) + 1
+    mixed = [c["id"] for c in contrasts
+             if len(set(perArm.get(c["control"], {})) | set(perArm.get(c["treatment"], {}))) > 1]
+    return {"harnesses": sorted({h for a in perArm.values() for h in a}), "countedTrialsPerArm": perArm,
+            "contrastsAcrossHarnesses": mixed,
+            "note": "counted trials ran more than one recorded harness; the listed contrasts compare arms across harness versions"}
+
+
+def recordEvidenceClasses(rows) -> dict:
+    """None when every record carries the B5 class; otherwise the count of records per evidence class."""
+    out = {}
+    for r in rows:
+        k = r["record"].get("evidenceClass") or "unrecorded"
+        out[k] = out.get(k, 0) + 1
+    return None if set(out) <= {common.evidenceClass} else out
+
+
 def endpointTable(instrument) -> dict:
     return {e["metric"]: e for e in (instrument or {}).get("endpoints", [])}
 
@@ -593,6 +629,17 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
         if not r["counted"]:
             k = r["appliedClass"] or "not counted"
             summary["trialsExcludedByClass"][k] = summary["trialsExcludedByClass"].get(k, 0) + 1
+    # HARNESS-CHANGES 2026-12-03 (no harness pin): both keys appear only when there is something to flag, so a summary of
+    # one recorded harness version and B5 records keeps its bytes.
+    mix = harnessMix(rows, contrasts)
+    if mix:
+        summary["harnessVersionMix"] = mix
+        for c in contrasts:
+            if c["id"] in mix["contrastsAcrossHarnesses"]:
+                c["acrossHarnessVersions"] = True
+    classes = recordEvidenceClasses(rows)
+    if classes:
+        summary["recordEvidenceClasses"] = classes
     lines = [trialLine(r, table) for r in rows]
     if write:
         out = expDir / "analysis"

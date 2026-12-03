@@ -7,7 +7,9 @@ hashes.json that sits beside it."""
 import re
 from pathlib import Path
 
-from . import common
+from lab import suitability as suit
+
+from . import common, stats
 
 
 def locate(expDir, proto, model):
@@ -33,7 +35,8 @@ def locate(expDir, proto, model):
 def gateInfo(expDir, proto, model) -> dict:
     found = locate(expDir, proto, model)
     if not found:
-        return {"status": "ABSENT", "source": None, "file": None, "detail": "no gate file for this model", "anchors": None}
+        return {"status": "ABSENT", "source": None, "file": None, "detail": "no gate file for this model", "anchors": None,
+                "suitability": suit.retrospective([], [], "ABSENT", None)}
     label, srcDir, f = found
     g = common.readJson(f)
     status = g.get("status")
@@ -42,10 +45,30 @@ def gateInfo(expDir, proto, model) -> dict:
     if hashes and g.get("freezeId") != hashes.get("freezeId"):
         status, detail = "STALE-FREEZE", "gate freezeId differs from the hashes.json beside it"
     runs = g.get("runs") or []
+    anchors = {"metric": g.get("metric"), "values": [r.get("value") for r in runs], "counted": [bool(r.get("counted")) for r in runs]}
     return {"status": status, "source": label, "file": f.name, "path": str(f), "rel": str(f.relative_to(Path(expDir).parent)), "detail": detail, "ruleText": g.get("ruleText"),
-            "freezeId": g.get("freezeId"),
-            "anchors": {"metric": g.get("metric"), "values": [r.get("value") for r in runs],
-                        "counted": [bool(r.get("counted")) for r in runs]}}
+            "freezeId": g.get("freezeId"), "anchors": anchors, "suitability": suitabilityOf(g, status, anchors, proto)}
+
+
+def bounds(metric, proto):
+    """(low, high) of a bounded endpoint from the instrument's declared unit, else None: (0, 1) for a boolean or a
+    fraction, (0, r) for the bounded counts of PREREG-COMMON Amendment 3 item 4."""
+    unit = next((e.get("unit") for e in (common.loadInstrument(proto) or {}).get("endpoints", []) if e.get("metric") == metric), None)
+    if unit in ("boolean", "fraction"):
+        return (0, 1)
+    if metric in stats.theoreticalRange:
+        return (0, stats.theoreticalRange[metric])
+    return None
+
+
+def suitabilityOf(g, status, anchors, proto) -> dict:
+    """Exactly one of invalid / saturated / inconclusive / informative for the cell. A gate written by lab-calibrate
+    since 2026-12-03 carries its class (basis calibration); a stale or non-PASS/FAIL gate is invalid whatever it says.
+    Earlier gates are labelled retrospectively (lab.suitability.retrospective: never informative)."""
+    s = g.get("suitability")
+    if s and s.get("class") in suit.CLASSES and status in ("PASS", "FAIL"):
+        return {"class": s["class"], "basis": "calibration", "reasons": list(s.get("reasons") or [])}
+    return suit.retrospective(anchors["values"], anchors["counted"], status, bounds(anchors["metric"], proto))
 
 
 def anchorText(gate) -> str:

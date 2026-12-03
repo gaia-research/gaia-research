@@ -54,6 +54,7 @@ def build(expsDir, prefix="arbor-i-") -> dict:
             gate = gates.gateInfo(d, proto, model)
             row = {"experiment": proto["experiment"], "model": model, "effort": proto.get("effort"), "instrument": proto["instrument"],
                    "gate": {"status": gate["status"], "source": gate.get("source"), "anchors": gate.get("anchors")},
+                   "suitability": gate["suitability"]["class"], "suitabilityBasis": gate["suitability"]["basis"],
                    "matrix": False, "arms": None, "contrasts": None}
             sf = d / "analysis" / ("summary-%s.json" % model)
             if sf.exists():
@@ -68,6 +69,10 @@ def build(expsDir, prefix="arbor-i-") -> dict:
                     row["expectedRecords"] = s.get("armsTimesRepeats", len(proto["arms"]) * proto["repeats"])
                     row["incomplete"] = s["trialsRecorded"] < row["expectedRecords"]
                     row["arms"] = armCells(s, proto)
+                    if s.get("harnessVersionMix"):
+                        row["harnessVersionMix"] = s["harnessVersionMix"]["harnesses"]
+                    if s.get("recordEvidenceClasses"):
+                        row["recordEvidenceClasses"] = s["recordEvidenceClasses"]
                     row["contrasts"] = []
                     for c in s["contrasts"]:
                         prim = c["primaryMetrics"][0] if c["primaryMetrics"] else None
@@ -103,12 +108,15 @@ def render(r) -> str:
                r["totals"]["withPermissionDenial"], r["totals"]["contaminated"],
                ", ".join("%s %d" % kv for kv in sorted(r["totals"]["excludedByClass"].items())) or "none"), "",
            "## Gate outcomes and matrix status per (experiment, model, effort)", "",
-           "| experiment | model | effort | instrument | gate | gate source | four anchors | matrix |", "|---|---|---|---|---|---|---|---|"]
+           "Fixture suitability is exactly one of invalid, saturated, inconclusive, informative per (experiment, model). "
+           "Basis calibration: the class lab-calibrate recorded under the protocol's suitability rule. Basis retrospective: "
+           "a calibration made before suitability rules existed, which can be at best inconclusive.", "",
+           "| experiment | model | effort | instrument | gate | gate source | four anchors | suitability | matrix |", "|---|---|---|---|---|---|---|---|---|"]
     for x in r["rows"]:
         a = x["gate"]["anchors"]
-        out.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        out.append("| %s | %s | %s | %s | %s | %s | %s | %s (%s) | %s |" % (
             x["experiment"], x["model"], fmt(x["effort"]), x["instrument"], x["gate"]["status"], x["gate"].get("source") or "none",
-            ("%s: %s" % (a["metric"], ", ".join(fmt(v) for v in a["values"]))) if a else "none",
+            ("%s: %s" % (a["metric"], ", ".join(fmt(v) for v in a["values"]))) if a else "none", x["suitability"], x["suitabilityBasis"],
             ("run (%d recorded, %d counted)%s%s" % (x["trialsRecorded"], x["trialsCounted"], ", departure-and-cost run" if x.get("departureAndCostRun") else "",
                                                      ", INCOMPLETE (%d of %d records)" % (x["trialsRecorded"], x["expectedRecords"]) if x.get("incomplete") else "")) if x["matrix"] else "none"))
     for x in r["rows"]:
@@ -117,7 +125,12 @@ def render(r) -> str:
         out += ["", "## %s, %s, effort %s%s" % (x["experiment"], x["model"], fmt(x["effort"]),
                                                " (INCOMPLETE: %d of %d records)" % (x["trialsRecorded"], x["expectedRecords"]) if x.get("incomplete") else ""), "",
                 "Gate %s (%s). Excluded by class: %s. Turn-limit flagged: %d." % (
-                    x["gate"]["status"], x["gate"].get("source") or "none", ", ".join("%s %d" % kv for kv in sorted(x["excludedByClass"].items())) or "none", x["trialsTurnLimit"]), "",
+                    x["gate"]["status"], x["gate"].get("source") or "none", ", ".join("%s %d" % kv for kv in sorted(x["excludedByClass"].items())) or "none", x["trialsTurnLimit"]), ""]
+        if x.get("harnessVersionMix"):
+            out += ["**Harness version mix:** %s." % ", ".join(x["harnessVersionMix"]), ""]
+        if x.get("recordEvidenceClasses"):
+            out += ["Record evidence classes (not all B5): %s." % ", ".join("%s %d" % kv for kv in sorted(x["recordEvidenceClasses"].items())), ""]
+        out += [
                 "| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |", "|---|---|---|---|---|---|---|---|---|"]
         for armId, c in x["arms"].items():
             prim = "; ".join("%s n=%d mean=%s%s" % (k, v["n"], fmt(v["mean"]), (" count=%s" % v["count"]) if "count" in v else "") for k, v in c["primaryEndpoints"].items())

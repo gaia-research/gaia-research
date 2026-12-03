@@ -44,3 +44,39 @@ the sha256 of the summary artifact. No `trials-<model>.jsonl`, `contamination.js
 word, count, gate status or recommendation differs. The committed drafts were left as recorded; a draft that is to be
 admitted is regenerated with the corrected tool first, and its summary digest is then stable against later trials of
 other models.
+
+## 2026-12-03: fixture-suitability label, harness-version mix and record evidence classes in analysis and roll-up
+
+**What changed.** Every (experiment, model) now carries exactly one fixture-suitability class (invalid, saturated,
+inconclusive, informative) next to its gate: `summary-<model>.json` `.gate.suitability`, a "Fixture suitability" line in
+`summary-<model>.md`, and `rows[].suitability` / `rows[].suitabilityBasis` plus a column in `results/rollup.{json,md}`.
+A gate written by `lab-calibrate` since this date carries its class (basis `calibration`). Every Arbor I gate predates
+the suitability rule, so it is labelled retrospectively (`lab.suitability.retrospective`, basis `retrospective`): invalid
+when the gate is absent or stale or an anchor is missing or not counted; saturated when every anchor equals one bound of a
+bounded endpoint (boolean or fraction 0..1, the Amendment 3 item 4 ranges for the two bounded counts); otherwise
+inconclusive, because no band or minimum difference was fixed before those calibrations. Two keys are new and appear only
+when there is something to flag: `harnessVersionMix` (counted trials ran more than one recorded harness; per arm, and the
+contrasts across harness versions, which also get `acrossHarnessVersions` and a sentence in the markdown) and
+`recordEvidenceClasses` (records not all B5). Tests: `analyze/tests/test_analyze.py::SuitabilityLabelAndHarnessMixTests`.
+
+**Retrospective labels.** 15 cells saturated, 3 inconclusive (summaries); in the roll-up every gate whose four anchors sit
+at one bound is saturated, including the PASS gates of `arbor-i-design-gate*` (anchors 1, 1, 1, 1) and
+`arbor-i-debug-rootcause-confirm` (0, 0, 0, 0). The label does not change any gate status or word; it records that those
+fixtures had no headroom in one direction.
+
+**Invariance proof.** The committed experiments directory was copied twice into a scratch directory. The tools at
+`0ae7b7d` (`git archive`) ran `tools/lab-score-all` on copy A and the changed tools on copy B. `tools/lab-compare-outputs A B`:
+
+```
+files differing: 65
+JSON key paths that differ (number of files):
+  .gate.suitability  x18
+  .provenance.artifacts[summary].sha256  x27
+  .rows[0..31].suitability, .rows[0..31].suitabilityBasis  x1 each (results/rollup.json)
+```
+
+Markdown: the 18 summaries differ only by the added "- Fixture suitability:" line (removing it gives A byte for byte);
+`results/rollup.md` differs only in its gate table (lines 9 to 41: one added explanatory paragraph and the suitability
+column). No `harnessVersionMix` or `recordEvidenceClasses` key appears (every counted Arbor I trial recorded Claude Code
+2.1.334 and the B5 class). No `trials-<model>.jsonl`, `contamination.json`, measurement, interval, word, count, gate
+status or recommendation differs. Committed analysis files were left as recorded.

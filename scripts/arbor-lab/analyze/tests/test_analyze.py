@@ -1047,5 +1047,69 @@ class PerModelDigestTests(unittest.TestCase):
         self.assertEqual(s2["contaminationOverlay"]["flaggedTrials"], ["exp-x__m2__named__r1"])
 
 
+class SuitabilityLabelAndHarnessMixTests(unittest.TestCase):
+    """HARNESS-CHANGES 2026-12-03: every (experiment, model) carries exactly one fixture-suitability class in the summary
+    and the roll-up; a harness-version mix and non-B5 record classes are flagged, and only when present."""
+
+    def trials(self, **kw):
+        return six("placebo", [{"flag": 1, "steps": 2}] * 6, **kw) + six("named", [{"flag": 0, "steps": 0}] * 6, **kw)
+
+    def testRetrospectiveSaturatedOnABooleanAtOneBound(self):
+        env = Env(self, self.trials())
+        common.writeJson(env.exp / "gate-m1.json", {"status": "FAIL", "freezeId": freezeId, "metric": "flag", "ruleText": "rule",
+                                                     "runs": [{"value": 1, "counted": True}] * 4})
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        self.assertEqual(s["gate"]["suitability"]["class"], "saturated")
+        self.assertEqual(s["gate"]["suitability"]["basis"], "retrospective")
+        self.assertIn("- Fixture suitability: saturated (retrospective", (env.exp / "analysis" / "summary-m1.md").read_text())
+        paths, r = rollup.write(env.tmp / "experiments", "exp-")
+        self.assertEqual([(x["suitability"], x["suitabilityBasis"]) for x in r["rows"]], [("saturated", "retrospective")])
+        self.assertIn("| saturated (retrospective) |", paths[1].read_text())
+
+    def testRetrospectiveNeverInformativeAndAbsentIsInvalid(self):
+        env = Env(self, self.trials(), gateRuns=[0, 1, 2, 3])
+        self.assertEqual(analyze.analyzeExperiment(env.proto, "m1")["gate"]["suitability"]["class"], "inconclusive")
+        env2 = Env(self, self.trials(), gate=None)
+        self.assertEqual(analyze.analyzeExperiment(env2.proto, "m1")["gate"]["suitability"]["class"], "invalid")
+
+    def testCalibrationClassIsTakenFromTheGateFileUnlessStale(self):
+        env = Env(self, self.trials())
+        g = common.readJson(env.exp / "gate-m1.json")
+        g["suitability"] = {"class": "informative", "reasons": []}
+        common.writeJson(env.exp / "gate-m1.json", g)
+        su = analyze.analyzeExperiment(env.proto, "m1")["gate"]["suitability"]
+        self.assertEqual((su["class"], su["basis"]), ("informative", "calibration"))
+        g["freezeId"] = "f" * 64
+        common.writeJson(env.exp / "gate-m1.json", g)
+        self.assertEqual(analyze.analyzeExperiment(env.proto, "m1")["gate"]["suitability"]["class"], "invalid")
+
+    def testOneHarnessVersionAddsNoKeys(self):
+        s = analyze.analyzeExperiment(Env(self, self.trials()).proto, "m1")
+        self.assertNotIn("harnessVersionMix", s)
+        self.assertNotIn("recordEvidenceClasses", s)
+        self.assertNotIn("acrossHarnessVersions", s["contrasts"][0])
+
+    def testHarnessMixIsFlaggedPerArmAndContrast(self):
+        trials = self.trials()
+        for rec, _ in trials[6:9]:
+            rec["claudeCodeVersion"] = "2.1.335"
+            rec["harnessBinarySha256"] = "c" * 64
+            rec["evidenceClass"] = "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
+        env = Env(self, trials)
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        m = s["harnessVersionMix"]
+        self.assertEqual(m["harnesses"], ["2.1.334", "2.1.335 (binary cccccccccccc)"])
+        self.assertEqual(m["countedTrialsPerArm"]["named"], {"2.1.334": 3, "2.1.335 (binary cccccccccccc)": 3})
+        self.assertEqual(m["contrastsAcrossHarnesses"], ["named-vs-placebo"])
+        self.assertTrue(s["contrasts"][0]["acrossHarnessVersions"])
+        self.assertEqual(s["recordEvidenceClasses"], {common.evidenceClass: 9,
+                                                      "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder": 3})
+        md = (env.exp / "analysis" / "summary-m1.md").read_text()
+        self.assertIn("**Harness version mix:**", md)
+        self.assertIn("**Across harness versions.**", md)
+        _, r = rollup.write(env.tmp / "experiments", "exp-")
+        self.assertEqual(r["rows"][0]["harnessVersionMix"], m["harnesses"])
+
+
 if __name__ == "__main__":
     unittest.main()

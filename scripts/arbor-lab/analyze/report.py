@@ -25,6 +25,9 @@ def gateLines(summary):
         out.append("- Gate anchors (%s, four placebo anchor runs): %s" % (a.get("metric"), ", ".join(fmt(v) for v in a["values"])))
     if g.get("ruleText"):
         out.append("- Gate rule: %s" % g["ruleText"])
+    su = g.get("suitability")
+    if su:
+        out.append("- Fixture suitability: %s (%s%s)" % (su["class"], su["basis"], ("; " + "; ".join(su["reasons"])) if su.get("reasons") else ""))
     return out
 
 
@@ -58,6 +61,13 @@ def render(summary) -> str:
             "- Freeze id: %s" % fmt(summary["freezeId"]),
             "- Effort: %s" % fmt(summary["effort"])]
     out += gateLines(summary)
+    if summary.get("harnessVersionMix"):
+        m = summary["harnessVersionMix"]
+        out.append("- **Harness version mix:** %s. Counted trials per arm: %s. Contrasts across harness versions: %s." % (
+            m["note"], "; ".join("%s %s" % (a, ", ".join("%s x%d" % kv for kv in sorted(h.items()))) for a, h in m["countedTrialsPerArm"].items()),
+            ", ".join(m["contrastsAcrossHarnesses"]) or "none"))
+    if summary.get("recordEvidenceClasses"):
+        out.append("- Record evidence classes (not all B5): %s" % ", ".join("%s %d" % kv for kv in sorted(summary["recordEvidenceClasses"].items())))
     if summary.get("jointEndpoint"):
         out.append("- Joint endpoint (Amendment 3 item 6, computed from the evaluator's endpoints, boolean, missing when a component is missing): "
                    "%s = %s" % (summary["jointEndpoint"]["id"], summary["jointEndpoint"]["definition"]))
@@ -129,6 +139,9 @@ def render(summary) -> str:
             ", ".join(summary["rules"]["words"]), ""]
     for c in summary["contrasts"]:
         out += ["### %s (control %s, treatment %s)" % (c["id"], c["control"], c["treatment"]), ""]
+        if c.get("acrossHarnessVersions"):
+            out += ["**Across harness versions.** The two arms' counted trials ran more than one recorded harness version; "
+                    "the difference below mixes any harness effect with the arm effect.", ""]
         if c.get("claimDirectionLabel"):
             out += ["**%s.** Gate anchors: %s." % (c["claimDirectionLabel"], c["claimDirectionAnchors"]["text"]), ""]
         for name in ("primary", "sensitivity", "secondary"):
