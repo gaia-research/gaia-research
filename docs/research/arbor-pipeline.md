@@ -5,7 +5,7 @@
 The pipeline takes a question about how a skill changes what an agent does, and carries it from
 "what does Arbor already know" to a set of drafts a curator can admit or reject. Every stage has a
 skill in `.agents/skills/gaia-arbor-*` (research stages, this repository) or in gaia-skill-tree
-(ledger stages). The entry point is `gaia-arbor-full-pipeline`; its hard stops (H1 to H7) bind
+(ledger stages). The entry point is `gaia-arbor-full-pipeline`; its hard stops (H1 to H8) bind
 every stage. An Arbor interpretation is a human curator act; agents draft. No Hell-Heaven stamp
 exists or can be issued today.
 

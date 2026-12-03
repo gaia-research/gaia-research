@@ -1,0 +1,83 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v2",
+ "trialId": "czb-qualification-e2e__claude-haiku-5-5__placebo__r1",
+ "experiment": "czb-qualification-e2e",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": null,
+ "effort": "low",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "claudeCodeVersion": null,
+ "startedAt": null,
+ "wallSeconds": null,
+ "exitCode": null,
+ "timedOut": false,
+ "numTurns": null,
+ "usage": {
+  "input": null,
+  "output": null,
+  "cacheCreation": null,
+  "cacheRead": null
+ },
+ "listCostUsd": null,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [],
+ "permissionDenials": [],
+ "permissionDenialSplit": {
+  "posture": [],
+  "construct": []
+ },
+ "failureClass": "LAUNCH_FAULT",
+ "failureDetail": "launch receipt not verified: launcher execution status 'refused' (refusal AUTH_UNAVAILABLE); receipt carries no isolation checks; receipt does not assert a private TMPDIR (no met isolation check whose id names tmp); inventory verdict 'not-observed', not match; receipt trial directory is missing, out",
+ "countsInComparison": false,
+ "endpoints": {},
+ "rawStreamSha256": null,
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "gate": "NEGATIVE_CONTROL_OVERRIDE",
+ "evidenceClass": "unverified launch (excluded as a fault)",
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "948a54da377c3b73337de502cae62a97260387fc",
+  "gitDirty": false
+ },
+ "launchReceipt": {
+  "path": "trials/czb-qualification-e2e__claude-haiku-5-5__placebo__r1/launch-receipt.json",
+  "sha256": "8f279ea7a4bdd49af849dbefb0028c8b1c2bc101691b73292a736a67b6c8d9a2",
+  "schema": "gaia.claude-zero-bench.launch-receipt/v1",
+  "launcherEvidenceClass": "invalid",
+  "executionStatus": "refused"
+ },
+ "harnessVersion": "2.1.335",
+ "launchContrast": {
+  "route": "curated",
+  "placeboVariant": "route-matched",
+  "keySha256": "c974d71b9a3e103fb2851d3c7c683043bb8169d6ca522190032348c569e737aa",
+  "armKeySha256": "5afa5d4958d997755bdf44384c524f2e19355eb27f91e100cbbc19296ae897ce"
+ },
+ "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+ "isolation": {
+  "status": "not verified",
+  "contaminationStatus": "clean",
+  "tmpdirPrivate": false,
+  "checks": [],
+  "confinementStatus": "not confined",
+  "confinementBackend": "seatbelt",
+  "verified": false,
+  "reasons": [
+   "launcher execution status 'refused' (refusal AUTH_UNAVAILABLE)",
+   "receipt carries no isolation checks",
+   "receipt does not assert a private TMPDIR (no met isolation check whose id names tmp)",
+   "inventory verdict 'not-observed', not match",
+   "receipt trial directory is missing, outside this trial's root, or has no private tmp/",
+   "receipt workspace is missing or outside its trial directory",
+   "receipt names no stream artifact",
+   "launcher exited 3: ver refreshes it (that would rotate the operator's refresh token). Start any normal `claude` session for that account to refresh the login, or use --auth-token-file with a `claude setup-token` token.\n"
+  ]
+ }
+}
