@@ -2,7 +2,7 @@
   "lexicon": "2",
   "namespace": "gaia.zero",
   "extends": "core",
-  "updated": "2026-08-19",
+  "updated": "2026-11-30",
   "about": "Skill Zero launcher vocabulary: clean-slate boot composition, per-harness doors, postures, floors, context-source eviction, and the zero door/command names. Skill Zero lives inside the Skill Heaven umbrella (`gaia-skill-heaven`) and owns subtraction; Heaven/Hell/Ultra own summon direction and governance in `gaia.heaven`.",
   "terms": [
     {
@@ -167,9 +167,9 @@
       "term": "/skill-ultra",
       "state": "canonical",
       "group": "commands",
-      "oracle": "N13, N12, N11",
+      "oracle": "N14, N13, N12, N11",
       "definition": "The in-session command for Skill Ultra, the top of the one line. It picks the skill entropy per capability gap — direction and depth both.",
-      "note": "N13(3) (2026-08-19). The controller's heuristics are NOT BUILT: today the agent picks direction and depth unaided."
+      "note": "N13(3) (2026-08-19). N14 (2026-11-30): plans once from the skills it finds, the person approves once, then the agent runs the plan (see `ultra`). In Claude Code the plugin command appears as `/skill-heaven:skill-ultra`; other harnesses name it their own way."
     }
   ]
 }
