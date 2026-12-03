@@ -2,7 +2,7 @@
   "lexicon": "2",
   "namespace": "gaia.heaven",
   "extends": "core",
-  "updated": "2026-11-30",
+  "updated": "2026-12-04",
   "about": "Skill Heaven is the umbrella runtime brand (repo `gaia-skill-heaven`) and the Heaven/Hell/Ultra axis namespace: Heaven and Hell are summon directions, Ultra is the top of the line. The clean-slate launcher is Skill Zero (`gaia.zero`), not Heaven. What the line measures is `skill entropy`.",
   "terms": [
     {
@@ -116,7 +116,7 @@
       "group": "posture",
       "oracle": "N13, N12, N11, N1, N2",
       "definition": "The band a rung falls in, READ from the rung rather than chosen on a second dial (N13-2): Skill Zero at `zero`, Heaven (converge) at `low · med`, Hell (explore) at `high · xhigh · max`, Ultra at `ultra`.",
-      "note": "N13 (2026-08-19) collapsed N5's two dials into one. Selecting a surface selects into its band; selecting a rung fine-tunes within it. A session sits at exactly one rung, so it is in exactly one mode."
+      "note": "N13 (2026-08-19) collapsed N5's two dials into one. Selecting a surface selects into its band; selecting a rung fine-tunes within it. A session sits at exactly one rung, so it is in exactly one mode. In a Skill Ultra campaign, what the campaign is doing right now is its `direction` (N14(9)), not its mode."
     },
     {
       "term": "Heaven-0",
@@ -309,6 +309,14 @@
       "group": "axis",
       "oracle": "N14, N13, N11",
       "definition": "The higher-entropy summon direction along the one line (`high · xhigh · max`), interchangeable with `Hell` and `high skill entropy` (FD-6). In a Skill Ultra campaign, an explore phase is where the agent summons on its own, within what the approved plan pre-authorized."
+    },
+    {
+      "term": "direction",
+      "state": "canonical",
+      "group": "axis",
+      "oracle": "N14, N13",
+      "definition": "In a Skill Ultra campaign, which way the current part of the work is going, shown to the person on every reply and in the status line: `converging` (asking the person), `exploring` (summoning on its own within the approved plan) or `on hold` (waiting on the person).",
+      "note": "N14(9) (2026-12-04). Not `mode`: `mode` is the band a rung falls in (N13-2); `direction` is what a running campaign is doing right now. Older tool inputs still accept `mode` as an alias for it."
     },
     {
       "term": "polarity",
