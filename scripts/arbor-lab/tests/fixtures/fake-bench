@@ -18,7 +18,7 @@ inventory.residualSurface, and the launcher-commit-clean check.
 Shaped on release 7de342d (receipt v2): schema launch-receipt/v2, evidenceClass invalid | smoke, isolation.confinement
 {verdict, selftest}, no-host-mutation and cross-arm-isolation `asserted` under confinement, b5 {status: not-established},
 a seal over the canonical JSON (keys sorted) without the seal block, appended to a ledger ($CLAUDE_ZERO_BENCH_LEDGER, else
-fake-ledger.jsonl beside the trial root); `verify-receipt <receipt>` and `contrast <receipt>...` print {ok, errors, ...}
+fake-ledger.jsonl beside the trial root); `verify-receipt <receipt> [--ledger <path>]` and `contrast <receipt>...` print {ok, errors, ...}
 and exit 0 or 3. prompt.template/prompt.trigger are verified (PROMPT_COMPOSITION_MISMATCH) and keyed as
 promptTemplateSha256 with promptSha256 null; spec env names outside the reviewed allowlist are refused ENV_FORBIDDEN, and
 env values are hashed into the key (specEnvValueSha256).
@@ -87,7 +87,7 @@ def seal(receipt, rpath):
                        "prevEntrySha256": prev}
 
 
-def verifyReceipt(path):
+def verifyReceipt(path, ledger=None):
     errors = []
     r = json.loads(Path(path).read_text())
     if r.get("schema") != V2:
@@ -99,7 +99,8 @@ def verifyReceipt(path):
         body = {k: v for k, v in r.items() if k != "seal"}
         if sha(canonical(body)) != s["sealSha256"]:
             errors.append("seal does not match the receipt (edited after sealing)")
-        led = ledgerFor(path) if os.environ.get("CLAUDE_ZERO_BENCH_LEDGER") else Path(s.get("ledgerPath") or "/nonexistent")
+        led = Path(ledger) if ledger else ledgerFor(path) if os.environ.get("CLAUDE_ZERO_BENCH_LEDGER") else Path(
+            s.get("ledgerPath") or "/nonexistent")
         ids = [json.loads(x).get("receiptId") for x in (led.read_text().splitlines() if led.is_file() else [])]
         if ids.count(r.get("receiptId")) != 1:
             errors.append("receipt id is not in the ledger exactly once")
@@ -163,7 +164,7 @@ def main(argv):
         print("claude-zero-bench " + VERSION)
         return 0
     if argv[:1] == ["verify-receipt"] and len(argv) >= 2:
-        v = verifyReceipt(argv[1])
+        v = verifyReceipt(argv[1], argv[argv.index("--ledger") + 1] if "--ledger" in argv else None)
         print(json.dumps(v, indent=2))
         return 0 if v["ok"] else 3
     if argv[:1] == ["contrast"]:

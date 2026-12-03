@@ -196,3 +196,26 @@ instruments root): 2 files differ (summary markdown and roll-up markdown), only 
 which now reads "as written in each record; smoke is the top class a launcher-made trial carries and B5 is not
 established" and labels the v1 `sandboxed-candidate` class as an earlier-release class. No JSON key differs. Committed
 analysis files are not edited.
+
+## 2026-12-04: study-local ledger, calibration anchor count, gate reason wording (claude-zero-bench acceptance, item 7)
+
+From the independent verifier's acceptance report (gaia-research `research/czb-acceptance`,
+`experiments/claude-zero-bench-acceptance/ACCEPTANCE.md`, Item 7, "Where the docs were wrong, silent, or made me guess").
+Code commit cc4a71b; skills and docs in the commit after it.
+
+- **Ledger (lab/bench.py, lab/trial.py).** `bench.ledgerFor`: an explicit `CLAUDE_ZERO_BENCH_LEDGER` wins; otherwise a
+  qualification study (`study.kind: qualification`) seals into `<experiment>/ledger/receipts.jsonl`; otherwise the
+  launcher's default ledger, the operator's record of research launches. `launch` sets the variable for the launcher and
+  `verifySeal` passes `--ledger`. The record keeps `launchReceipt.ledgerPath` (schema trial/v2, optional).
+- **Calibration n (lab/protocol.py).** `calibration.n` below 1 (`MIN_CALIBRATION_N`) is a protocol error; a
+  qualification study with n other than 2 (`QUALIFICATION_CALIBRATION_N`) is warned.
+- **Gate reason (lab/gate.py, bin/lab-run).** A non-informative class now reads `suitability class <class>: lab-run will
+  refuse the treatment arms (arms with skills) for this cell; only a pre-registered --negative-control-override runs
+  them` (`gate.refusalReason`), so it describes the tool, not the model. Committed gate files keep their old wording
+  ("treatment arms refuse"); summaries copy reasons from the committed gate files, so historical outputs do not move.
+- **Loop key.** No code decides the skip (`loopkey.py` only computes); the skills now say qualification rows are exempt in
+  both directions.
+
+**Invariance proof.** As for the fourth entry, against the tools at 73a7ba2: `tools/lab-compare-outputs A B` after
+`lab-score-all` with prefixes `arbor-i-`, `czb-qualification-e2e` and `czb-acceptance-e2e` (the last two with the
+fixture instruments root): files differing: 0. Committed analysis and gate files are not edited.

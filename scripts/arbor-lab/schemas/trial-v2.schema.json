@@ -301,6 +301,13 @@
             "null"
           ],
           "description": "claude-zero-bench verify-receipt passed against the launcher's ledger at launch time"
+        },
+        "ledgerPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "receipt v2 seal.ledgerPath: the ledger the receipt was sealed into. Relative to the experiment directory for a qualification study's own ledger (ledger/receipts.jsonl), absolute for the launcher's default or an explicit CLAUDE_ZERO_BENCH_LEDGER"
         }
       }
     },

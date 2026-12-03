@@ -202,9 +202,10 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
         protocolRef={"id": proto["experiment"], "sha256": hashes.get("protocolSha256") or hashing.sha256Bytes(b"")})
     specPath = reqDir / f"{spec['trialId']}.json"
     paths.writeJson(specPath, spec_, checkBanned=False)
-    run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"], launchArgs)
+    ledger = bench.ledgerFor(proto, expDir)
+    run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"], launchArgs, ledger=ledger)
     receiptPath = bench.locateReceipt(trialRoot, run["stdoutTail"])
-    verdict = bench.verify(receiptPath, spec_, trialRoot, launcher=launcher["path"])
+    verdict = bench.verify(receiptPath, spec_, trialRoot, launcher=launcher["path"], ledger=ledger)
     if run["launcherTimedOut"]:
         verdict["ok"] = False
         verdict["reasons"].append("launcher did not return within the trial timeout plus 600 s")

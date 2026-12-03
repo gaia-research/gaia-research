@@ -24,7 +24,13 @@ launcher build (`launcher-commit-clean` not met) is LAUNCH_FAULT.
 **Receipt v2** (release 7de342d, `claude-zero-bench 0.1.0 (7de342d198c6)`). The launcher's classes are `invalid` and
 `smoke`; smoke is the top class on this workstation backend. Every receipt carries `b5.status: not-established` (B5,
 clean sandboxed installs, needs a boundary independent of the operator's workstation: a founder decision) and a seal that
-`claude-zero-bench verify-receipt` checks against the launcher's append-only ledger. The confinement self-test verdict
+`claude-zero-bench verify-receipt` checks against the launcher's append-only ledger (default
+`~/.local/share/claude-zero-bench/ledger/receipts.jsonl`, overridden by `CLAUDE_ZERO_BENCH_LEDGER`). The default ledger
+is the operator's record of research launches. A qualification study (`study.kind: qualification`) seals into its own
+`experiments/<exp>/ledger/receipts.jsonl`, which arbor-lab sets automatically and which is committed with the study;
+scratch and acceptance runs set `CLAUDE_ZERO_BENCH_LEDGER` to a study-local file themselves; an explicit value always
+wins; a research study uses the default. The trial record keeps `launchReceipt.ledgerPath`, and `verify-receipt
+<receipt> --ledger <that file>` checks a seal outside the default ledger. The confinement self-test verdict
 (`verified` or `partial`) is reported separately; checks the profile bounds but nothing measures (`no-host-mutation`,
 `cross-arm-isolation`) say `asserted`, which arbor-lab discloses and never counts as measured. A record's class is
 therefore `workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement <verdict>; b5 not-established)`,
@@ -59,8 +65,22 @@ bound or its 90% interval lies outside the discriminating band), `inconclusive` 
 straddles a band edge or the planned n cannot resolve the minimum difference) or `informative`.
 Treatment arms run only on `informative`; the single exception is a pre-registered
 negative-control study (`lab-run --negative-control-override "<reason>"`, recorded in every
-record). Analysis and roll-up label every (experiment, model) with its class; Arbor I cells are
-labelled retrospectively and are never informative.
+record). A FAIL gate's reason reads `suitability class <class>: lab-run will refuse the treatment
+arms (arms with skills) for this cell; ...`: it says what `lab-run` will do, not anything about the
+model (gate files written before 2026-12-04 say "treatment arms refuse", with the same meaning).
+Analysis and roll-up label every (experiment, model) with its class; Arbor I cells are labelled
+retrospectively and are never informative.
+
+**A fixture where the skill is necessary cannot pass the gate.** If the behaviour cannot happen
+without the skill (a codeword only the skill knows, say), the placebo sits at 0 of n, which is a
+bound: the class is `saturated` at any n, and more anchors do not change it. The only route to the
+treatment arms is the negative-control override, pre-registered (`negativeControl: true` and the
+reason, before any treatment arm) and reported as "saturated, run under
+`NEGATIVE_CONTROL_OVERRIDE`". Qualification fixtures are usually built this way.
+
+**Calibration anchors.** `calibration.n` must be at least 1 (`lab-freeze` refuses less). A
+qualification study calibrates with 2 anchors (any other count is warned and needs a deviations
+row); a research study takes its count from the audited statement (Arbor I: 4).
 
 **After the first fresh-agent end-to-end run** (`experiments/czb-qualification-e2e/E2E-REPORT.md`, 2026-12-03): a
 launcher refusal meaning no trial can run here (`AUTH_UNAVAILABLE`, `CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, ...)
@@ -131,8 +151,12 @@ and honest.
 
 - **Loop key.** `sha256` of the sorted endpoint pins, the claim, the instrument hash, the model and
   the effort (CANDIDACY section 6), computed by
-  `.agents/skills/gaia-arbor-candidates/loopkey.py`. A loop whose key already has a receipt is
-  skipped. A changed pin, instrument, model or effort is a new key and a new loop.
+  `.agents/skills/gaia-arbor-candidates/loopkey.py`. A loop whose key already has a research
+  receipt draft (or an admitted receipt) is skipped; the script only computes the key, and the
+  agent applies the skip. A changed pin, instrument, model or effort is a new key and a new loop.
+  Qualification rows are exempt in both directions: a qualification receipt never causes a skip,
+  and a qualification study runs even when another study shares its key (two qualification studies
+  on one fixture, instrument, model and effort have the same key by construction).
 - **Content-based invalidation.** When Arbor records an `instruction-changed` drift for a pinned
   subject (`gaia dev arbor upstream-check --record`, then shown in `gaia dev arbor status --json`
   under `subjects.inapplicable`), every loop on that pin is marked `stale` and re-queued with U

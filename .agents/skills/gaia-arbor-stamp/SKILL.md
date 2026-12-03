@@ -90,7 +90,10 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
    R1 prediction with its source and the probe observation labelled "workstation smoke", side by
    side, never merged; then the gates still missing for any stamp: no published result payload
    contract, no B5 clean sandboxed installs, fewer than two independent labelers, no curator
-   acceptance.
+   acceptance. A qualification study uses the worksheet's **qualification variant** (end of the
+   same file): subject `qualification/<fixture>`, no rows (a fixture has no R1 labels and maps to
+   no rubric row), one "pipeline record (not a row)" line, and the label-dependent gates marked
+   not applicable. An empty row table is then the complete answer, not a gap.
 5. **Stop at "ready for review"** (H7). List the drafts, their lint and check output, and open
    questions in the campaign report.
 
