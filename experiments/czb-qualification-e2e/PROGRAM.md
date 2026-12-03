@@ -12,7 +12,7 @@ total, every launch through `claude-zero-bench`, no API keys, no account or mode
 checkout read-only, no `gaia dev arbor import`.
 
 Scope: one fixture that already exists (`scripts/arbor-lab/tests/fixtures/`: instrument
-`dummy/dummy-01`, skill `kestrel-marker`), arms `placebo` and `kestrel-named`, n = 2 per arm.
+`dummy/dummy-01`, skill `kestrel-marker`), arms `placebo` and `kestrel-named`, n = 1 per arm (see PREREG.md; amended 2026-12-03 after review item a).
 
 What can come out: a chain of artifacts with launch receipts that verify, a calibration class, an
 analysis summary and a receipt draft. What cannot: any statement about any real skill. The fixture

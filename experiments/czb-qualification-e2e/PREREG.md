@@ -25,4 +25,17 @@ Treatment endpoints are not read until the analysis code in `scripts/arbor-lab/a
 
 ## Amendments
 
-(none yet)
+### Amendment 1 (2026-12-03, before any treatment launch; the reviewer's list 1 items b, c, d, e)
+
+Seen when written: the preflight (PASS) and the one placebo calibration run (class `saturated`, placebo value 0). No treatment trial exists and none was read.
+
+1. Declared deviations from PREREG-COMMON, which is therefore NOT inherited as to: repeats (1, floor of 4 not met), calibration anchors (1, not 4), effort (`low`), the launch posture (claude-zero-bench 948a54d, not the Arbor I native posture) and Amendment 2 item 1 (headroom-search override). Inherited as written: interval, margins, the four words, strict bounds, the recommendation rule.
+2. The only override is `lab-run --negative-control-override "QUALIFICATION negative control: placebo expected saturated; treatment run supports chain, departure and cost statements only"`, recorded verbatim in the run-order file.
+3. Rerun rule: a trial classed QUOTA_OR_AUTH, HARNESS_FAULT, ENVIRONMENT_CONTAMINATION, LAUNCH_FAULT or POSTURE_DENIAL is rerun at most once (`--rerun-faults`) and the rerun is disclosed. A completed trial with a wrong or missing marker, or without skill activation, is a result and is never rerun.
+4. H1 and H0 are not adjudicated. Reported: chain integrity, skill activation (yes or no), per-arm endpoint values with n = 1, cost as notional list price, no interval, no word other than `not-testable`.
+5. Analysis commands, exact, from the repository root with `ARBOR_LAB_INSTRUMENTS=$PWD/scripts/arbor-lab/tests/fixtures/instruments` set (the contrast-key check reads the task file through it; unset it and a matched contrast reads as `refused`):
+   `scripts/arbor-lab/tools/lab-scan experiments/czb-qualification-e2e/protocol.json`,
+   `scripts/arbor-lab/tools/lab-analyze experiments/czb-qualification-e2e/protocol.json --model claude-haiku-5-5`,
+   `scripts/arbor-lab/tools/lab-receipts experiments/czb-qualification-e2e/protocol.json --model claude-haiku-5-5`.
+   The analysis code under `scripts/arbor-lab/analyze/` is unchanged from base `abd3275776b77dda91425bba2f9f1eddee08601e` and is committed; this amendment's commit is the recorded analysis commit (H4).
+6. In the draft receipt, `provenance.runner` is hard-coded by the tool to a text naming "Claude Fable 5.2" and the Arbor I campaign; that is not true of this run. The skill forbids hand-editing a draft, so the draft is left as emitted and the discrepancy is disclosed here and in the report (decision ledger row 6). "Amendment 2" in the receipt's arm definitions means this run's negative-control override.
