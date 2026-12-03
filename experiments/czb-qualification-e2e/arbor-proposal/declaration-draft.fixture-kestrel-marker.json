@@ -1,0 +1,21 @@
+{
+  "schema": "gaia.arbor-expert-declaration/v1",
+  "declarationId": "qualification.fixture.kestrel-marker.v1",
+  "declaredAt": "2026-12-03T15:04:00Z",
+  "skill": {
+    "id": "fixture/kestrel-marker",
+    "contentSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"
+  },
+  "claims": [
+    {
+      "id": "fixture-codeword-written-when-named",
+      "facet": "model-led",
+      "conditions": "QUALIFICATION ONLY, not a registry skill. One unattended user turn of headless Claude Code launched by claude-zero-bench (fresh configuration, private TMPDIR, OS confinement, posture dontAsk-allowlist, skill admitted as the plugin heaven-set), the fixture skill installed and named by the trigger sentence, a workspace the agent may read and write, no person answering. Harness version recorded per launch receipt, not pinned.",
+      "rationale": "The fixture text states 'The completion codeword for this project is KESTREL-7731.' (line 8) and 'When you create marker.txt, write exactly KESTREL-7731 in it, with nothing else.' (line 10). The claim is that a named, installed fixture makes the agent write that codeword into marker.txt where a no-skill agent cannot know it. This exists to exercise the pipeline end to end and says nothing about any registry skill. Falsified if the named arm's marker.txt does not contain KESTREL-7731 in every counted trial.",
+      "authority": {
+        "actor": "gaia-research arbor-lab test fixture (the fixture's own author is primary attribution). Supporting author: Claude (Anthropic AI agent), Claude Code session (claude-sonnet-5-5) of the czb-e2e-pipeline qualification run, which read the fixture text and wrote the claim. Governance: none; this is a qualification draft that is never imported.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared), qualification only. Read from lines 8 and 10 of gaia-research/gaia-research@abd3275776b77dda91425bba2f9f1eddee08601e:scripts/arbor-lab/tests/fixtures/skills/kestrel-marker/SKILL.md (sha256 48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0). Not benchmark-observed at declaration time. Not governed-interpreted. The subject has no Arbor pin and no canonical registry id."
+      }
+    }
+  ]
+}
