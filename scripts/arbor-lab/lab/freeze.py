@@ -1,9 +1,7 @@
 """Freeze: hash protocol, instrument parts, skills and the harness itself; refuse to run when anything moved."""
 import hashlib
 import json
-import os
 import shutil
-import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,20 +15,11 @@ class FreezeError(Exception):
     pass
 
 
-def claudeEnvironment() -> dict:
-    """Pin the CLI the trials will run: resolved binary path and the text of `--version`. Fake or missing binaries
-    (tests) hash to a stable placeholder instead of raising."""
-    binary = paths.CLAUDE_BIN
-    real = os.path.realpath(binary)
-    try:
-        p = subprocess.run([binary, "--version"], capture_output=True, text=True, timeout=30,
-                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-                                "HOME": os.environ.get("HOME", ""),
-                                "CLAUDE_CONFIG_DIR": os.environ.get("CLAUDE_CONFIG_DIR", paths.DEFAULT_CONFIG_DIR)})
-        version = p.stdout.strip() if p.returncode == 0 and p.stdout.strip() else f"unavailable(exit {p.returncode})"
-    except (OSError, subprocess.SubprocessError):
-        version = "unavailable(not runnable)"
-    return {"claudeBinaryPath": real, "claudeVersion": version}
+# Founder ruling 2026-12-03 ("dont pin"): no harness version is pinned. The freeze records that fact; the exact Claude Code
+# version and binary hash are recorded per launch receipt, and analysis compares arms only within one recorded version or
+# reports the mix.
+ENVIRONMENT = {"launcher": "claude-zero-bench",
+               "harnessVersion": "not pinned; recorded per launch receipt (founder ruling 2026-12-03)"}
 
 
 def compute(protoPath, instrumentsRoot=None) -> dict:
@@ -59,7 +48,7 @@ def compute(protoPath, instrumentsRoot=None) -> dict:
         "skills": skills,
         "harness": {"lab": hashing.sha256Dir(paths.LAB_PKG), "bin": hashing.sha256Dir(paths.BIN_DIR),
                     "schemas": hashing.sha256Dir(paths.SCHEMA_DIR)},
-        "environment": claudeEnvironment(),
+        "environment": dict(ENVIRONMENT),
     }
     body["freezeId"] = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
     return body

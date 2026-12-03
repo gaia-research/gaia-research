@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import classify, freeze, launch, paths, protocol, trial
+from . import bench, classify, freeze, paths, protocol, trial
 
 
 def orderEntries(experiment, freezeId, models, arms, repeats, tag="matrix") -> list:
@@ -30,6 +30,9 @@ def stopFile(expDir) -> Path:
 
 
 class Context:
+    """Everything a batch needs. Resolving the canonical launcher is part of construction: without it nothing is built,
+    so lab-run, lab-calibrate and lab-preflight refuse before any trial (bench.LauncherUnavailable)."""
+
     def __init__(self, protoPath, instrumentsRoot=None, runsRoot=None):
         self.protoPath = Path(protoPath).resolve()
         self.expDir = self.protoPath.parent
@@ -41,7 +44,7 @@ class Context:
         self.proto = protocol.load(self.protoPath)
         self.instrDir = protocol.instrumentDir(self.proto, instrumentsRoot)
         self.meta = paths.readJson(self.instrDir / "instrument.json")
-        self.defaults = launch.loadDefaults()
+        self.launcher = bench.identity(bench.resolve())
 
 
 def archiveStale(expDir, tid, tag, oldFreezeId) -> Path:
@@ -52,9 +55,12 @@ def archiveStale(expDir, tid, tag, oldFreezeId) -> Path:
     return dest
 
 
-def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFaults=False, log=print) -> list:
+def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFaults=False, log=print, showEndpoints=False,
+            extraSpec=None) -> list:
     """Run the entries that lack a complete record for the CURRENT freeze. Stops launching after the first QUOTA_OR_AUTH
-    or the first time the freeze no longer matches the disk."""
+    or the first time the freeze no longer matches the disk. Quiet by default: progress lines carry the trial id, the
+    failure class and the wall time; endpoint values go only to files unless showEndpoints is set, so an orchestrating
+    agent's context is not exposed to results while it still steers the run."""
     stop = threading.Event()
     lock = threading.Lock()
     done = []
@@ -68,7 +74,7 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
         if trial.isComplete(ctx.expDir, tid, ctx.freezeId, tag):
             rdir = trial.recordDir(ctx.expDir, tag, tid)
             old = paths.readJson(rdir / "record.json")
-            if rerunFaults and old.get("failureClass") in (classify.HARNESS, classify.CONTAM):
+            if rerunFaults and old.get("failureClass") in (classify.HARNESS, classify.CONTAM, classify.LAUNCH):
                 n = len(list((ctx.expDir / "trials-excluded").glob(tid + ".*"))) + 1 if (ctx.expDir / "trials-excluded").exists() else 1
                 dest = ctx.expDir / "trials-excluded" / f"{tid}.{n}"
                 dest.parent.mkdir(exist_ok=True)
@@ -100,11 +106,13 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
             log(f"FREEZE CHANGED before {e['trialId']}: STOP file written, nothing further will launch")
             return None
         spec = {"trialId": e["trialId"], "experiment": ctx.proto["experiment"], "tag": e["tag"], "model": e["model"],
-                "arm": e["arm"], "effort": ctx.proto["effort"], "trigger": protocol.armById(ctx.proto, e["arm"])["trigger"]}
+                "arm": e["arm"], "effort": ctx.proto["effort"], "trigger": protocol.armById(ctx.proto, e["arm"])["trigger"],
+                **(extraSpec or {})}
         log(f"start {e['trialId']}")
-        rec = trial.run(spec, ctx.proto, ctx.expDir, ctx.instrDir, ctx.meta, ctx.freezeId, ctx.defaults,
-                        gateLabelFor(e), ctx.runsRoot, ctx.expectedSkills)
-        log(f"done  {e['trialId']} class={rec['failureClass']} wall={rec['wallSeconds']}s endpoints={rec['endpoints']}")
+        rec = trial.run(spec, ctx.proto, ctx.expDir, ctx.instrDir, ctx.meta, ctx.freezeId, gateLabelFor(e), ctx.launcher,
+                        ctx.runsRoot, ctx.expectedSkills)
+        line = f"done  {e['trialId']} class={rec['failureClass']} wall={rec['wallSeconds']}s"
+        log(line + (f" endpoints={rec['endpoints']}" if showEndpoints else ""))
         if rec["failureClass"] == classify.QUOTA:
             writeStop(f"{e['trialId']}: {rec['failureDetail']}")
             log(f"QUOTA_OR_AUTH on {e['trialId']}: STOP file written, nothing further will launch")
@@ -115,3 +123,22 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
             if rec is not None:
                 done.append(rec)
     return done
+
+
+def armSummary(recs) -> list:
+    """Per (model, arm): records, excluded from comparisons, trials with a posture denial and with a construct denial,
+    and the harness versions recorded. Counts only, never endpoint values."""
+    byArm = {}
+    for r in recs:
+        c = byArm.setdefault((r["model"], r["arm"]), {"records": 0, "excluded": 0, "posture": 0, "construct": 0,
+                                                      "versions": set()})
+        c["records"] += 1
+        c["excluded"] += 0 if r["countsInComparison"] else 1
+        split = r.get("permissionDenialSplit") or {}
+        c["posture"] += 1 if split.get("posture") else 0
+        c["construct"] += 1 if split.get("construct") else 0
+        if r.get("claudeCodeVersion"):
+            c["versions"].add(r["claudeCodeVersion"])
+    return [f"  {m} {x}: {c['records']} records, {c['excluded']} excluded from comparisons, "
+            f"{c['posture']} with a posture denial, {c['construct']} with a construct denial, "
+            f"Claude Code {', '.join(sorted(c['versions'])) or 'unknown'}" for (m, x), c in sorted(byArm.items())]

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-research/arbor-lab/trial/v2",
+  "title": "Arbor lab trial record v2 (launcher-made, 2026-12-03). Every v2 trial was launched by claude-zero-bench; the record references the launch receipt by path and sha256 and carries its verdicts. evidenceClass is derived from the receipt's isolation and confinement verdicts (lab/bench.evidenceClassFor), never asserted. v1 (trial.schema.json) stays valid for historical records. listCostUsd is a notional list price, not a charge.",
+  "type": "object",
+  "required": [
+    "schema",
+    "trialId",
+    "experiment",
+    "tag",
+    "model",
+    "modelReported",
+    "effort",
+    "arm",
+    "skills",
+    "trigger",
+    "freezeId",
+    "claudeCodeVersion",
+    "startedAt",
+    "wallSeconds",
+    "exitCode",
+    "timedOut",
+    "numTurns",
+    "usage",
+    "listCostUsd",
+    "listCostNote",
+    "skillActivations",
+    "initSkills",
+    "permissionDenials",
+    "failureClass",
+    "failureDetail",
+    "countsInComparison",
+    "endpoints",
+    "rawStreamSha256",
+    "launchPosture",
+    "gate",
+    "evidenceClass",
+    "permissionDenialSplit",
+    "launcher",
+    "launchReceipt",
+    "harnessVersion",
+    "harnessBinarySha256",
+    "isolation"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "gaia-research/arbor-lab/trial/v2"
+    },
+    "trialId": {
+      "type": "string"
+    },
+    "experiment": {
+      "type": "string"
+    },
+    "tag": {
+      "type": "string",
+      "enum": [
+        "calib",
+        "matrix",
+        "preflight"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "modelReported": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effort": {
+      "type": "string"
+    },
+    "arm": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "dirSha256",
+          "skillMdSha256",
+          "files"
+        ]
+      }
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "freezeId": {
+      "type": "string"
+    },
+    "claudeCodeVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "startedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "wallSeconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "exitCode": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "timedOut": {
+      "type": "boolean"
+    },
+    "numTurns": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "input",
+        "output",
+        "cacheCreation",
+        "cacheRead"
+      ]
+    },
+    "listCostUsd": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "listCostNote": {
+      "type": "string"
+    },
+    "skillActivations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "initSkills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permissionDenials": {
+      "type": "array"
+    },
+    "failureClass": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "QUOTA_OR_AUTH",
+        "HARNESS_FAULT",
+        "ENVIRONMENT_CONTAMINATION",
+        "LAUNCH_FAULT",
+        "POSTURE_DENIAL",
+        "CONSTRUCT_DENIAL",
+        null
+      ]
+    },
+    "failureDetail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "countsInComparison": {
+      "type": "boolean"
+    },
+    "endpoints": {
+      "type": "object"
+    },
+    "rawStreamSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "launchPosture": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "CALIBRATION",
+        "PREFLIGHT",
+        "NEGATIVE_CONTROL_OVERRIDE"
+      ]
+    },
+    "evidenceClass": {
+      "type": "string",
+      "enum": [
+        "workstation smoke evidence (B5)",
+        "unverified launch (excluded as a fault)"
+      ],
+      "description": "derived; an OS-confined launch yields a string naming the backend and 'pending founder ratification' and fails this enum on purpose until the founder rules"
+    },
+    "permissionDenialSplit": {
+      "type": "object",
+      "required": [
+        "posture",
+        "construct"
+      ],
+      "properties": {
+        "posture": {
+          "type": "array"
+        },
+        "construct": {
+          "type": "array"
+        }
+      }
+    },
+    "launcher": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "launchReceipt": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "harnessVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "harnessBinarySha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isolation": {
+      "type": "object",
+      "required": [
+        "status",
+        "contaminationStatus",
+        "tmpdirPrivate",
+        "verified",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contaminationStatus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tmpdirPrivate": {
+          "type": "boolean"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "confinementStatus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confinementBackend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

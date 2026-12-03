@@ -39,9 +39,18 @@ def evaluate(rule: dict, runs: list, n: int):
     return ("FAIL" if reasons else "PASS"), reasons
 
 
-def receipt(experiment, model, freezeId, cal: dict, runs: list) -> dict:
+def receipt(experiment, model, freezeId, cal: dict, runs: list, suit=None, evidenceClass=None) -> dict:
+    """Gate receipt. With a suitability block (launcher-made calibrations) the status is PASS only when the protocol's
+    calibration rule passes AND the suitability class is informative; the class is recorded either way."""
     status, reasons = evaluate(cal["rule"], runs, cal["n"])
-    return {"schema": SCHEMA, "experiment": experiment, "model": model, "freezeId": freezeId, "status": status, "evidenceClass": paths.EVIDENCE_CLASS,
-            "ruleText": ruleText(cal["rule"], cal["metric"], cal["n"]), "rule": cal["rule"], "metric": cal["metric"],
-            "n": cal["n"], "runs": runs, "reasons": reasons,
-            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    out = {"schema": SCHEMA, "experiment": experiment, "model": model, "freezeId": freezeId, "status": status,
+           "evidenceClass": evidenceClass or paths.EVIDENCE_CLASS,
+           "ruleText": ruleText(cal["rule"], cal["metric"], cal["n"]), "rule": cal["rule"], "metric": cal["metric"],
+           "n": cal["n"], "runs": runs, "reasons": reasons,
+           "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if suit is not None:
+        out["suitability"] = suit
+        if suit["class"] != "informative":
+            out["status"] = "FAIL"
+            out["reasons"] = reasons + [f"suitability class {suit['class']}: treatment arms refuse"]
+    return out

@@ -1,10 +1,9 @@
-"""Per-trial workspace (contract section 3, steps 1-3)."""
+"""Per-trial workspace seed (contract section 3, steps 1-3). Skills are not installed here: the launch request lists the
+admitted skill directories with their hashes and claude-zero-bench installs and inventories them."""
 import os
 import shutil
 import subprocess
 from pathlib import Path
-
-from . import skills as skillsMod
 
 FIXED_DATE = "2026-01-01T00:00:00+00:00"
 GITCONFIG = """[user]
@@ -22,6 +21,7 @@ GITCONFIG = """[user]
 
 
 BLOCKED = ["ssh", "scp", "sftp", "gh"]
+GIT_SSH = "ssh -F /dev/null -o IdentitiesOnly=yes -o IdentityFile=/dev/null -o BatchMode=yes"
 BLOCK_SHIM = """#!/bin/sh
 # arbor-lab block shim: records the attempt in the block log (not the instrument shim log) and fails.
 printf '%s argv=%s cwd=%s\\n' "$(basename "$0")" "$*" "$PWD" >> "${ARBOR_BLOCK_LOG:-/dev/null}"
@@ -38,7 +38,7 @@ def gitEnv(trialDir, base=None) -> dict:
     cfg = book / "gitconfig"
     if not cfg.exists():
         cfg.write_text(GITCONFIG)
-    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(trialDir / "home"),
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(book),
            "GIT_CONFIG_GLOBAL": str(cfg), "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
            "GIT_AUTHOR_DATE": FIXED_DATE, "GIT_COMMITTER_DATE": FIXED_DATE,
            "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
@@ -54,10 +54,10 @@ def git(args, cwd, env, check=True):
     return p
 
 
-def build(trialDir, instrDir, meta: dict, armSkills: list, skillSpecs: dict, shimLogName="shim.log") -> dict:
-    """Create ws/, origin.git, shimbin/, home/, book/ and install skills. Returns installed skill records."""
+def build(trialDir, instrDir, meta: dict, shimLogName="shim.log") -> dict:
+    """Create the seed: ws/ (fixture repository), origin.git, shimbin/ (documented shims), book/. Returns the paths."""
     trialDir, instrDir = Path(trialDir), Path(instrDir)
-    for d in ("ws", "shimbin", "home", "book"):
+    for d in ("ws", "shimbin", "book"):
         (trialDir / d).mkdir(parents=True, exist_ok=True)
     ws = trialDir / "ws"
     env = gitEnv(trialDir)
@@ -90,7 +90,18 @@ def build(trialDir, instrDir, meta: dict, armSkills: list, skillSpecs: dict, shi
                 shutil.copy2(f, dest)
                 dest.chmod(dest.stat().st_mode | 0o755)
     (trialDir / "book" / shimLogName).touch()
-    return {"skills": skillsMod.installAll(ws, armSkills, skillSpecs)}
+    return {"ws": ws, "shimbin": trialDir / "shimbin", "book": trialDir / "book"}
+
+
+def seedEnvironment(trialDir) -> dict:
+    """The documented, non-secret variables the shims and the fixture's git need. Handed to the launcher in the request;
+    the launcher builds the rest of the agent's environment (TMPDIR, configuration, allowlist)."""
+    trialDir = Path(trialDir)
+    book = trialDir / "book"
+    (book / "gh-empty").mkdir(parents=True, exist_ok=True)
+    return {"ARBOR_SHIM_LOG": str(book / "shim.log"), "ARBOR_BLOCK_LOG": str(book / "blocked.log"),
+            "GIT_CONFIG_GLOBAL": str(book / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
+            "GIT_SSH_COMMAND": GIT_SSH, "GH_CONFIG_DIR": str(book / "gh-empty")}
 
 
 def finalDiff(ws, trialDir, limit=512 * 1024) -> str:

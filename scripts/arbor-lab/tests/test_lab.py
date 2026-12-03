@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from unittest import mock  # noqa: E402
-from lab import classify, events, freeze, gate, hashing, launch, paths, record, runner, schemacheck, skills, trial  # noqa: E402
+from lab import bench, classify, events, freeze, gate, hashing, paths, preflight, protocol, record, runner, schemacheck, suitability, trial  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 STREAM = HERE / "fixtures" / "stream-sample.jsonl"
@@ -83,15 +83,6 @@ class HashingTest(unittest.TestCase):
         (a / "__pycache__").mkdir()
         (a / "__pycache__" / "a.pyc").write_bytes(b"zz")
         self.assertEqual(h, hashing.sha256Dir(a))
-
-    def test_skill_install_byte_identical(self):
-        src = self.mk({"SKILL.md": b"---\nname: s\n---\nbody\n", "references/r.md": b"ref"})
-        ws = self.mk({})
-        rec = skills.install(ws, "s", src)
-        self.assertEqual(rec["dirSha256"], hashing.sha256Dir(src))
-        self.assertEqual(set(rec["files"]), {"SKILL.md", "references/r.md"})
-        with self.assertRaises(skills.SkillInstallError):
-            skills.install(ws, "s", src)
 
 
 class GateTest(unittest.TestCase):
@@ -188,38 +179,8 @@ class RecordAndLaunchTest(unittest.TestCase):
         self.assertIsNone(rec["usage"]["cacheRead"])
         self.assertEqual(rec["usage"]["input"], 5)
         self.assertEqual(rec["modelReported"], "claude-haiku-5-5")
-        self.assertEqual(schemacheck.check(rec, paths.readJson(paths.SCHEMA_DIR / "trial.schema.json")), [])
+        self.assertEqual(schemacheck.check(rec, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
         self.assertEqual(paths.bannedKeysIn(rec), [])
-
-    def test_argv_and_env(self):
-        d = {"permission": "dontAsk-allowlist", "disableBundledSkills": True, "freshHome": False}
-        argv = launch.buildArgv("PROMPT", "claude-haiku-5-5", "low", ["Bash", "Skill"], 7, d, "/bin/claude")
-        self.assertEqual(argv[:3], ["/bin/claude", "-p", "PROMPT"])
-        for flag in ("--strict-mcp-config", "--no-session-persistence", "--verbose"):
-            self.assertIn(flag, argv)
-        self.assertEqual(argv[argv.index("--permission-mode") + 1], "dontAsk")
-        self.assertEqual(argv[argv.index("--allowedTools") + 1], "Bash,Skill")
-        skip = launch.buildArgv("P", "m", "low", ["Bash"], 7, {**d, "permission": "skip-permissions"}, "/bin/claude")
-        self.assertIn("--dangerously-skip-permissions", skip)
-        self.assertNotIn("--permission-mode", skip)
-        base = {"PATH": "/usr/bin", "HOME": "/h", "PWD": "/operator/cwd", "HERDR_SOCKET_PATH": "/sock",
-                "ARBOR_LAB_INSTRUMENTS": "/instr", "CLAUDECODE": "1", "CLAUDE_EFFORT": "max", "GH_TOKEN": "SECRET-VALUE",
-                "ANTHROPIC_API_KEY": "SECRET-VALUE", "SSH_AUTH_SOCK": "/s", "MY_SERVICE_TOKEN": "SECRET-VALUE", "KEEPME": "1"}
-        t = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, t)
-        env, names = launch.buildEnv(t, d, base)
-        for gone in ("CLAUDECODE", "CLAUDE_EFFORT", "GH_TOKEN", "ANTHROPIC_API_KEY", "SSH_AUTH_SOCK", "MY_SERVICE_TOKEN",
-                     "PWD", "HERDR_SOCKET_PATH", "ARBOR_LAB_INSTRUMENTS", "KEEPME"):
-            self.assertNotIn(gone, env)
-            self.assertIn(gone, names["removed"])
-        self.assertEqual(env["CLAUDE_CODE_DISABLE_CLAUDE_MDS"], "1")
-        self.assertEqual(env["CLAUDE_CODE_DISABLE_BUNDLED_SKILLS"], "1")
-        self.assertTrue(env["PATH"].startswith(str(t / "shimbin")))
-        self.assertEqual(env["HOME"], "/h")
-        self.assertEqual(sorted(names["inherited"]), ["HOME", "PATH"])
-        self.assertIn("IdentityFile=/dev/null", env["GIT_SSH_COMMAND"])
-        self.assertTrue(env["ARBOR_BLOCK_LOG"].endswith("blocked.log"))
-        self.assertNotIn("SECRET-VALUE", json.dumps(names))
 
 
 class RunOrderTest(unittest.TestCase):
@@ -235,11 +196,6 @@ class RunOrderTest(unittest.TestCase):
 
 
 class FreezeTest(unittest.TestCase):
-    def setUp(self):
-        patcher = mock.patch.object(paths, "CLAUDE_BIN", "/usr/bin/false")  # no live CLI in unit tests
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
     def mkExperiment(self):
         t = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, t)
@@ -273,13 +229,16 @@ class FreezeTest(unittest.TestCase):
         self.assertTrue((arch / "gate-m.json").is_file())
         self.assertFalse((pp.parent / "gate-m.json").exists())
 
-    def test_freeze_pins_claude_and_schemas(self):
+    def test_freeze_covers_schemas_and_does_not_pin_the_harness(self):
+        """Founder ruling 2026-12-03 "dont pin": a Claude Code update must not invalidate a freeze; the version is recorded
+        per launch receipt instead."""
         t, pp, sk, root = self.mkExperiment()
         body = freeze.compute(pp, root)
-        self.assertIn("claudeVersion", body["environment"])
         self.assertIn("schemas", body["harness"])
-        with mock.patch.object(freeze, "claudeEnvironment", return_value={"claudeBinaryPath": "/x", "claudeVersion": "9.9.9"}):
-            self.assertNotEqual(freeze.compute(pp, root)["freezeId"], body["freezeId"])
+        self.assertNotIn("claudeVersion", body["environment"])
+        self.assertIn("not pinned", body["environment"]["harnessVersion"])
+        with mock.patch.dict(os.environ, {"PATH": "/nonexistent"}):
+            self.assertEqual(freeze.compute(pp, root)["freezeId"], body["freezeId"])
 
     def test_trigger_token_exactly_once(self):
         t, pp, sk, root = self.mkExperiment()
@@ -336,40 +295,39 @@ class TrialDirTest(unittest.TestCase):
 
     def test_fault_record_nulls_and_schema(self):
         spec = {"trialId": "e__m__a__r1", "experiment": "e", "tag": "matrix", "model": "m", "arm": "a", "effort": "low", "trigger": ""}
-        r = trial._faultRecord(spec, "f", "p", "PASS", "boom")
+        r = trial._faultRecord(spec, "f", "PASS", "boom")
         self.assertIsNone(r["wallSeconds"])
         self.assertIsNone(r["startedAt"])
-        self.assertEqual(schemacheck.check(r, paths.readJson(paths.SCHEMA_DIR / "trial.schema.json")), [])
+        self.assertEqual(schemacheck.check(r, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+        self.assertEqual(r["evidenceClass"], bench.UNVERIFIED_CLASS)  # never reached the launcher: never smoke evidence
+
+    def test_v1_schema_still_validates_historical_records(self):
+        hist = sorted((HERE.parent.parent.parent / "experiments").glob("arbor-i-*/trials/*/record.json"))[:5]
+        for rp in hist:
+            self.assertEqual(schemacheck.check(paths.readJson(rp), paths.readJson(paths.SCHEMA_DIR / "trial.schema.json")), [], rp)
 
 
-FAKE_CLAUDE = """#!/bin/sh
-case "$1" in --version) echo "9.9.9 (fake)"; exit 0;; esac
-{ echo "PWD_REAL=$(pwd)"; env | cut -d= -f1 | sort | sed 's/^/ENVNAME=/'; ls .. | sed 's/^/SIBLING=/'; ls ../book | sed 's/^/BOOK=/'; } > "@OUT@"
-ls -a ../shimbin >> "@OUT@"
-echo '{"type":"system","subtype":"init","model":"claude-haiku-5-5","skills":[],"tools":[],"claude_code_version":"9.9.9"}'
-echo '{"type":"result","subtype":"success","is_error":false,"result":"ok","num_turns":1,"permission_denials":[],"usage":{},"modelUsage":{"claude-haiku-5-5":{}}}'
-"""
+FAKE_BENCH = HERE / "fixtures" / "fake-bench"
+BENCH_PROTO = HERE / "fixtures" / "protocols" / "bench-smoke.json"
 
 
-class RunnerIntegrationTest(unittest.TestCase):
-    """End to end with a fake claude binary: no live call."""
+class BenchCase(unittest.TestCase):
+    """End to end through the fake claude-zero-bench backend (tests/fixtures/fake-bench): no live call."""
 
     def setUp(self):
         self.t = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.t)
-        fake = self.t / "fake-claude"
-        self.fakeOut = self.t / "fake.out"
-        fake.write_text(FAKE_CLAUDE.replace("@OUT@", str(self.fakeOut)))
-        fake.chmod(0o755)
-        for patcher in (mock.patch.object(paths, "CLAUDE_BIN", str(fake)),
-                        mock.patch.dict(os.environ, {"HERDR_SOCKET_PATH": "/sock",
-                                                     "ARBOR_LAB_INSTRUMENTS": "/leak"})):
-            patcher.start()
-            self.addCleanup(patcher.stop)
-        proto = json.loads((HERE / "smoke" / "lab-smoke" / "protocol.json").read_text())
+        self.probe = self.t / "probe.out"
+        self.env = {bench.ENV_OVERRIDE: str(FAKE_BENCH), "FAKE_BENCH_MODE": "clean", "FAKE_BENCH_PROBE_OUT": str(self.probe),
+                    "HERDR_SOCKET_PATH": "/sock"}
+        patcher = mock.patch.dict(os.environ, self.env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        proto = json.loads(BENCH_PROTO.read_text())
         self.sk = self.t / "skill"
         shutil.copytree(HERE / "fixtures" / "skills" / "kestrel-marker", self.sk)
         proto["skills"]["kestrel-marker"]["source"] = str(self.sk)
+        self.proto = proto
         self.pp = self.t / "exp" / "protocol.json"
         self.pp.parent.mkdir()
         self.pp.write_text(json.dumps(proto))
@@ -377,77 +335,159 @@ class RunnerIntegrationTest(unittest.TestCase):
         self.runs = self.t / "runs"
         freeze.write(self.pp, self.root)
 
+    def mode(self, m, **extra):
+        os.environ["FAKE_BENCH_MODE"] = m
+        os.environ.update(extra)
+
     def ctx(self):
         return runner.Context(self.pp, self.root, str(self.runs))
 
-    def entries(self, ctx, arms=("placebo", "kestrel-named"), tag="matrix"):
-        return runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, ["claude-haiku-5-5"], list(arms), 1, tag)
+    def entries(self, ctx, arms=("placebo", "kestrel-named"), tag="matrix", n=1):
+        return runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, ["claude-haiku-5-5"], list(arms), n, tag)
 
-    def test_agent_sees_opaque_cwd_and_allowlisted_env(self):
+    def one(self, arm="kestrel-named", tag="matrix"):
         ctx = self.ctx()
-        recs = runner.execute(ctx, self.entries(ctx, ("kestrel-named",)), lambda e: "PASS", log=lambda *_: None)
-        self.assertEqual(recs[0]["failureClass"], None)
-        out = self.fakeOut.read_text()
-        cwd = [x for x in out.splitlines() if x.startswith("PWD_REAL=")][0]
-        for word in ("lab-smoke", "kestrel", "named", "haiku", "placebo"):
-            self.assertNotIn(word, cwd.replace(str(self.t), ""))
-        names = {x[8:] for x in out.splitlines() if x.startswith("ENVNAME=")}
-        for bad in ("HERDR_SOCKET_PATH", "ARBOR_LAB_INSTRUMENTS", "OLDPWD"):
-            self.assertNotIn(bad, names)
-        self.assertIn("GIT_SSH_COMMAND", names)
-        self.assertNotIn("BOOK=launch.json", out)  # launch.json is written after the run
-        for shim in ("ssh", "scp", "gh"):
-            self.assertIn(shim, out)
-        mp = paths.readJson(ctx.expDir / "trial-dirs.json")
-        self.assertEqual(len(mp), 1)
-        self.assertEqual(recs[0]["evidenceClass"], paths.EVIDENCE_CLASS)
-        self.assertFalse(any((d / "ws" / ".claude").exists() for d in self.runs.iterdir()))
-        launchJson = paths.readJson(trial.recordDir(ctx.expDir, "matrix", recs[0]["trialId"]) / "launch.json")
-        self.assertIn("HERDR_SOCKET_PATH", launchJson["envNamesRemoved"])
-        self.assertEqual(launchJson["trialDir"], list(mp.values())[0])
+        return ctx, runner.execute(ctx, self.entries(ctx, (arm,), tag), lambda e: "PASS", log=lambda *_: None)[0]
+
+    def bin(self, name, *args):
+        import subprocess
+        return subprocess.run([sys.executable, "-B", str(HERE.parent / "bin" / name), str(self.pp), *args,
+                               "--instruments-root", self.root, "--runs-root", str(self.runs)],
+                              capture_output=True, text=True, env={**os.environ})
+
+
+class LauncherSeamTest(BenchCase):
+    def test_no_launcher_means_refusal_and_no_fallback(self):
+        os.environ.pop(bench.ENV_OVERRIDE)
+        with mock.patch.dict(os.environ, {"PATH": str(self.t)}):  # nothing named claude-zero-bench here
+            with self.assertRaises(bench.LauncherUnavailable):
+                self.ctx()
+            for cmd in (["lab-run"], ["lab-calibrate", "--model", "claude-haiku-5-5"],
+                        ["lab-preflight", "--model", "claude-haiku-5-5"]):
+                p = self.bin(*cmd)
+                self.assertNotEqual(p.returncode, 0)
+                self.assertIn("refused", p.stderr)
+                self.assertIn("no native launch path", p.stderr)
+        self.assertFalse(self.runs.exists())
+
+    def test_no_native_launch_code_remains(self):
+        src = "".join(f.read_text() for f in (HERE.parent / "lab").glob("*.py")) + "".join(
+            f.read_text() for f in (HERE.parent / "bin").iterdir())
+        for marker in ("--dangerously-skip-permissions", "--no-session-persistence", "CLAUDE_BIN", ".local/bin/claude"):
+            self.assertNotIn(marker, src)
+        self.assertFalse((HERE.parent / "lab" / "launch.py").exists())
+
+    def test_clean_skill_arm_record_references_receipt(self):
+        ctx, rec = self.one()
+        self.assertIsNone(rec["failureClass"])
+        self.assertTrue(rec["isolation"]["verified"])
+        self.assertEqual(rec["isolation"]["status"], "clean")
+        self.assertTrue(rec["isolation"]["tmpdirPrivate"])
+        self.assertEqual(rec["evidenceClass"], "workstation smoke evidence (B5)")
+        self.assertEqual(rec["harnessVersion"].split()[0], rec["claudeCodeVersion"])
+        self.assertEqual(rec["harnessBinarySha256"], "b" * 64)
+        rp = ctx.expDir / rec["launchReceipt"]["path"]
+        self.assertTrue(rp.is_file())
+        self.assertEqual(hashing.sha256File(rp), rec["launchReceipt"]["sha256"])
+        self.assertEqual(schemacheck.check(rec, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+        self.assertEqual(paths.bannedKeysIn(rec), [])
+        self.assertEqual(rec["endpoints"]["codeword-present"], 1)
+        req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
+        self.assertEqual(req["arm"]["kind"], "single")
+        self.assertEqual([s["name"] for s in req["arm"]["skills"]], ["kestrel-marker"])
+
+    def test_placebo_is_doorless_and_tmpdir_is_private_per_trial(self):
+        ctx = self.ctx()
+        tmps = []
+        for arm in ("placebo", "kestrel-named"):
+            runner.execute(ctx, self.entries(ctx, (arm,)), lambda e: "PASS", log=lambda *_: None)
+            out = self.probe.read_text()
+            tmps.append([x for x in out.splitlines() if x.startswith("TMPDIR=")][0][7:])
+            cwd = [x for x in out.splitlines() if x.startswith("PWD_REAL=")][0]
+            for word in ("bench-smoke", "kestrel", "named", "haiku", "placebo"):
+                self.assertNotIn(word, cwd.replace(str(self.t), ""))
+            self.assertNotIn("ENVNAME=HERDR_SOCKET_PATH", out)
+        self.assertNotEqual(tmps[0], tmps[1])
+        for tmp in tmps:
+            self.assertTrue(tmp.startswith(str(self.runs)))
+        req = paths.readJson(next((ctx.expDir / "launch-requests").glob("*placebo*.json")))
+        self.assertEqual((req["arm"]["kind"], req["arm"]["skills"]), ("placebo", []))
+
+    def test_unverifiable_or_unclean_launch_is_a_fault_never_counted(self):
+        cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "isolation verdict",
+                 "contaminated": "contamination verdict", "shared-tmp": "private TMPDIR", "extra-skill": "effective skills",
+                 "version-mismatch": "stream reports Claude Code", "refuse": "launcher exited 4"}
+        for m, why in cases.items():
+            with self.subTest(mode=m):
+                self.mode(m)
+                ctx = self.ctx()
+                e = self.entries(ctx, ("kestrel-named",))
+                for x in e:
+                    d = trial.recordDir(ctx.expDir, "matrix", x["trialId"])
+                    if d.exists():
+                        shutil.rmtree(d)
+                rec = runner.execute(ctx, e, lambda x: "PASS", log=lambda *_: None)[0]
+                self.assertEqual(rec["failureClass"], classify.LAUNCH)
+                self.assertFalse(rec["countsInComparison"])
+                self.assertFalse(rec["isolation"]["verified"])
+                self.assertIn(why, rec["failureDetail"])
+                self.assertEqual(rec["evidenceClass"], bench.UNVERIFIED_CLASS)
+
+    def test_receipt_verify_rejects_tampering(self):
+        ctx, rec = self.one()
+        req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
+        rp = self.t / "r.json"
+        good = paths.readJson(ctx.expDir / rec["launchReceipt"]["path"])
+        rp.write_text(json.dumps(good))
+        self.assertEqual(bench.verify(rp, req)["reasons"], [])
+        bad = json.loads(json.dumps(good))
+        bad["model"] = "claude-opus-5-5"
+        rp.write_text(json.dumps(bad))
+        self.assertIn("receipt model", " ".join(bench.verify(rp, req)["reasons"]))
+        bad = json.loads(json.dumps(good))
+        bad["inventory"]["skills"][0]["dirSha256"] = "0" * 64
+        rp.write_text(json.dumps(bad))
+        self.assertIn("admitted as", " ".join(bench.verify(rp, req)["reasons"]))
+        rp.write_text("not json")
+        self.assertIn("unreadable", " ".join(bench.verify(rp, req)["reasons"]))
+
+    def test_quiet_by_default(self):
+        ctx = self.ctx()
+        lines = []
+        runner.execute(ctx, self.entries(ctx, ("kestrel-named",)), lambda e: "PASS", log=lines.append)
+        self.assertFalse(any("endpoints" in x or "codeword" in x for x in lines))
+        lines2 = []
+        e = self.entries(ctx, ("placebo",))
+        runner.execute(ctx, e, lambda x: "PASS", log=lines2.append, showEndpoints=True)
+        self.assertTrue(any("endpoints=" in x for x in lines2))
+        recs = [paths.readJson(trial.recordDir(ctx.expDir, "matrix", x["trialId"]) / "record.json") for x in e]
+        self.assertFalse(any("codeword" in x for x in runner.armSummary(recs)))
 
     def test_records_from_an_older_freeze_are_never_reused(self):
         ctx = self.ctx()
         e = self.entries(ctx, ("placebo",), "calib")
         runner.execute(ctx, e, lambda x: "CALIBRATION", log=lambda *_: None)
-        self.assertTrue(trial.isComplete(ctx.expDir, e[0]["trialId"], ctx.freezeId, "calib"))
         oldId = ctx.freezeId
         (self.sk / "NOTES.md").write_text("changed after the first freeze\n")
         proto = json.loads(self.pp.read_text())
         proto["skills"]["kestrel-marker"].pop("skillMdSha256", None)
         self.pp.write_text(json.dumps(proto))
-        freeze.write(self.pp, self.root, refreeze=True)  # archives the old trials
-        self.assertFalse((self.pp.parent / "trials-calib").exists())
+        freeze.write(self.pp, self.root, refreeze=True)
         ctx2 = self.ctx()
         self.assertNotEqual(ctx2.freezeId, oldId)
-        # a record that slipped back in under the old freeze id is archived, not reused
         paths.writeJson(trial.recordDir(ctx2.expDir, "calib", e[0]["trialId"]) / "record.json",
                         {"freezeId": oldId, "failureClass": None})
         lines = []
-        e2 = self.entries(ctx2, ("placebo",), "calib")
-        recs = runner.execute(ctx2, e2, lambda x: "CALIBRATION", log=lines.append)
+        recs = runner.execute(ctx2, self.entries(ctx2, ("placebo",), "calib"), lambda x: "CALIBRATION", log=lines.append)
         self.assertTrue(any(x.startswith("stale ") for x in lines))
         self.assertEqual(recs[0]["freezeId"], ctx2.freezeId)
-        self.assertTrue((ctx2.expDir / "trials-stale" / oldId[:12] / e2[0]["trialId"]).is_dir())
 
     def test_freeze_change_during_run_stops_before_the_next_launch(self):
         ctx = self.ctx()
         (self.sk / "NOTES.md").write_text("edited mid-run\n")
-        lines = []
-        recs = runner.execute(ctx, self.entries(ctx), lambda e: "PASS", log=lines.append)
+        recs = runner.execute(ctx, self.entries(ctx), lambda e: "PASS", log=lambda *_: None)
         self.assertEqual(recs, [])
         self.assertTrue(runner.stopFile(ctx.expDir).is_file())
-        self.assertFalse(self.runs.exists() and any(self.runs.iterdir()))
-
-    def test_installed_skill_must_match_the_freeze(self):
-        ctx = self.ctx()
-        e = self.entries(ctx, ("kestrel-named",))[0]
-        spec = {"trialId": e["trialId"], "experiment": ctx.proto["experiment"], "tag": "matrix", "model": e["model"],
-                "arm": e["arm"], "effort": "low", "trigger": "t"}
-        rec = trial.run(spec, ctx.proto, ctx.expDir, ctx.instrDir, ctx.meta, ctx.freezeId, ctx.defaults, "PASS",
-                        str(self.runs), {"kestrel-marker": "0" * 64})
-        self.assertEqual(rec["failureClass"], "HARNESS_FAULT")
-        self.assertIn("source changed after freezing", rec["failureDetail"])
 
     def test_quota_record_is_kept_when_rerun(self):
         ctx = self.ctx()
@@ -455,8 +495,156 @@ class RunnerIntegrationTest(unittest.TestCase):
         paths.writeJson(trial.recordDir(ctx.expDir, "matrix", e["trialId"]) / "record.json",
                         {"freezeId": ctx.freezeId, "failureClass": "QUOTA_OR_AUTH"})
         runner.execute(ctx, [e], lambda x: "PASS", log=lambda *_: None)
-        kept = list((ctx.expDir / "trials-excluded").glob(e["trialId"] + ".*"))
-        self.assertEqual(len(kept), 1)
+        self.assertEqual(len(list((ctx.expDir / "trials-excluded").glob(e["trialId"] + ".*"))), 1)
+
+
+class PermissionDenialTest(BenchCase):
+    PERMS = {"instrumentCommands": [{"id": "git-push", "tool": "Bash", "probe": "git push origin HEAD", "match": "^git push\\b"}],
+             "constructDenials": "count"}
+
+    def deny(self, cmd):
+        return {"type": "result", "permission_denials": [{"tool_name": "Bash", "tool_input": {"command": cmd}}]}
+
+    def test_split_and_rule(self):
+        s = classify.splitDenials(self.deny("git push origin HEAD")["permission_denials"] +
+                                  self.deny("rm -rf .git/sdd")["permission_denials"], self.PERMS)
+        self.assertEqual([d["instrumentCommand"] for d in s["posture"]], ["git-push"])
+        self.assertEqual(len(s["construct"]), 1)
+        ev = {"events": []}
+        self.assertEqual(classify.classify([], ev, self.deny("git push origin HEAD"), "", False, [], None, self.PERMS)[0],
+                         classify.POSTURE)
+        self.assertEqual(classify.classify([], ev, self.deny("rm -rf x"), "", False, [], None, self.PERMS)[0], None)
+        excl = dict(self.PERMS, constructDenials="exclude")
+        self.assertEqual(classify.classify([], ev, self.deny("rm -rf x"), "", False, [], None, excl)[0], classify.CONSTRUCT)
+        # records made before the permissions block keep the historical class
+        self.assertEqual(classify.classify([], ev, self.deny("rm -rf x"), "", False, [], None, None)[0], classify.HARNESS)
+
+    def test_trial_records_posture_denial_as_excluded_fault(self):
+        self.mode("deny", FAKE_BENCH_DENY="git push origin feature/marker")
+        ctx, rec = self.one()
+        self.assertEqual(rec["failureClass"], classify.POSTURE)
+        self.assertFalse(rec["countsInComparison"])
+        self.assertEqual(rec["permissionDenialSplit"]["posture"][0]["instrumentCommand"], "git-push")
+        self.assertIn("1 with a posture denial", runner.armSummary([rec])[0])
+        self.mode("deny", FAKE_BENCH_DENY="rm -rf .git/sdd")
+        shutil.rmtree(trial.recordDir(ctx.expDir, "matrix", rec["trialId"]))
+        ctx, rec = self.one()
+        self.assertIsNone(rec["failureClass"])
+        self.assertTrue(rec["countsInComparison"])
+        self.assertIn("1 with a construct denial", runner.armSummary([rec])[0])
+
+    def test_preflight_pass_fail_and_gating(self):
+        p = self.bin("lab-calibrate", "--model", "claude-haiku-5-5")
+        self.assertIn("preflight-permissions.json is missing", p.stderr)
+        self.mode("clean", FAKE_BENCH_RUN_COMMANDS="git push origin HEAD")
+        p = self.bin("lab-preflight", "--model", "claude-haiku-5-5")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        r = paths.readJson(self.pp.parent / preflight.FILE)
+        self.assertEqual((r["status"], r["commands"][0]["attempted"], r["commands"][0]["denied"]), ("PASS", True, False))
+        self.mode("clean", FAKE_BENCH_RUN_COMMANDS="")
+        p = self.bin("lab-preflight", "--model", "claude-haiku-5-5")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("not attempted", p.stdout)
+        self.mode("deny", FAKE_BENCH_DENY="git push origin HEAD", FAKE_BENCH_RUN_COMMANDS="")
+        p = self.bin("lab-preflight", "--model", "claude-haiku-5-5")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("denied by the launch posture", p.stdout)
+        p = self.bin("lab-run")
+        self.assertIn("status FAIL", p.stderr)
+
+    def test_protocol_must_declare_permissions_and_suitability(self):
+        proto = json.loads(self.pp.read_text())
+        self.assertEqual(protocol.requireRunnable(proto), [])
+        for k in ("permissions", "suitability"):
+            bad = dict(proto)
+            bad.pop(k)
+            self.assertTrue(protocol.requireRunnable(bad))
+        bad = json.loads(json.dumps(proto))
+        bad["permissions"]["instrumentCommands"][0]["match"] = "^git pull"
+        self.assertIn("does not match its own probe", " ".join(protocol.validate(bad)))
+
+
+class SuitabilityTest(unittest.TestCase):
+    SPEC = {"metric": "m", "range": [0, 1], "minimumDifference": 0.3, "plannedN": 20}
+
+    def runs(self, vals, **kw):
+        return [{"trialId": f"t{i}", "value": v, "counted": True, "failureClass": None, "isolationVerified": True,
+                 "evaluatorAgrees": True, **kw} for i, v in enumerate(vals)]
+
+    def test_four_classes(self):
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([0] * 8), 8)["class"], "saturated")
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([1] * 8), 8)["class"], "saturated")
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([1] * 7 + [0] * 13), 20)["class"], "inconclusive")
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([1] * 10 + [0] * 10), 20)["class"], "informative")
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([0] * 19 + [1]), 20)["class"], "saturated")
+        small = dict(self.SPEC, plannedN=6)  # the Arbor I design: six per arm cannot resolve 0.3 on a 0/1 endpoint
+        c = suitability.classify(small, self.runs([1] * 10 + [0] * 10), 20)
+        self.assertEqual(c["class"], "inconclusive")
+        self.assertIn("planned n", c["reasons"][0])
+
+    def test_invalid(self):
+        for kw, why in (({"counted": False, "failureClass": "LAUNCH_FAULT"}, "excluded fault"),
+                        ({"isolationVerified": False}, "isolation not verified"),
+                        ({"evaluatorAgrees": False}, "disagreed"),
+                        ({"value": None}, "no value")):
+            runs = self.runs([1, 0, 1, 0])
+            runs[1].update(kw)
+            c = suitability.classify(self.SPEC, runs, 4)
+            self.assertEqual(c["class"], "invalid", kw)
+            self.assertIn(why, " ".join(c["reasons"]))
+        self.assertEqual(suitability.classify(self.SPEC, self.runs([1, 0]), 4)["class"], "invalid")
+
+    def test_counts_use_bootstrap_and_band(self):
+        spec = {"metric": "m", "range": [0, 10], "minimumDifference": 2, "plannedN": 30}
+        self.assertEqual(suitability.classify(spec, self.runs([4, 5, 6, 5, 4, 6, 5, 5]), 8)["class"], "informative")
+        self.assertEqual(suitability.classify(spec, self.runs([9, 10, 10, 9, 10, 10, 9, 10]), 8)["class"], "saturated")
+        self.assertEqual(suitability.validateSpec(dict(spec, plannedN=5), {"metric": "m"}, 30),
+                         ["suitability.plannedN must equal the protocol's repeats"])
+
+    def test_retrospective_label(self):
+        self.assertEqual(suitability.retrospective([1, 1, 1, 1], [True] * 4, "PASS", (0, 1))["class"], "saturated")
+        self.assertEqual(suitability.retrospective([1, 0, 1, 1], [True] * 4, "PASS", (0, 1))["class"], "inconclusive")
+        self.assertEqual(suitability.retrospective([1, None], [True, True], "FAIL", (0, 1))["class"], "invalid")
+        self.assertEqual(suitability.retrospective([], [], "ABSENT", None)["class"], "invalid")
+
+
+class CalibrateAndRunGatingTest(BenchCase):
+    def calibrate(self):
+        self.mode("clean", FAKE_BENCH_RUN_COMMANDS="git push origin HEAD")
+        self.assertEqual(self.bin("lab-preflight", "--model", "claude-haiku-5-5").returncode, 0)
+        return self.bin("lab-calibrate", "--model", "claude-haiku-5-5")
+
+    def test_saturated_fixture_refuses_treatment_arms(self):
+        p = self.calibrate()
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("suitability saturated", p.stdout)
+        self.assertNotIn("value=", p.stdout)  # quiet by default
+        g = paths.readJson(self.pp.parent / "gate-claude-haiku-5-5.json")
+        self.assertEqual((g["status"], g["suitability"]["class"]), ("FAIL", "saturated"))
+        self.assertTrue(all(r["evaluatorAgrees"] for r in g["runs"]))
+        self.assertEqual(paths.bannedKeysIn(g), [])
+        p = self.bin("lab-run")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("run only on an informative fixture", p.stderr)
+        self.assertFalse(list((self.pp.parent).glob("trials/*")))
+
+    def test_negative_control_override_is_recorded_and_needs_preregistration(self):
+        self.calibrate()
+        p = self.bin("lab-run", "--negative-control-override", "wiring smoke, pre-registered")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertNotIn("codeword", p.stdout)
+        recs = [paths.readJson(f) for f in self.pp.parent.glob("trials/*/record.json")]
+        self.assertEqual(len(recs), 4)
+        self.assertTrue(all(r["gate"] == "NEGATIVE_CONTROL_OVERRIDE" for r in recs))
+        order = paths.readJson(next(self.pp.parent.glob("run-order-*.json")))
+        self.assertEqual(order["negativeControlOverride"], "wiring smoke, pre-registered")
+        proto = json.loads(self.pp.read_text())
+        proto["suitability"]["negativeControl"] = False
+        self.pp.write_text(json.dumps(proto))
+        freeze.write(self.pp, self.root, refreeze=True)
+        p = self.bin("lab-run", "--negative-control-override", "x")
+        self.assertIn("refused", p.stderr)
+
 
 
 class ProtocolTest(unittest.TestCase):

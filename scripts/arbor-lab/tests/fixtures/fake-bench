@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Fake claude-zero-bench backend for unit tests. No model, no network. It honours the launch request the way the real
+launcher is expected to (private TMPDIR inside the trial root, admitted skills installed and inventoried, environment from
+the request only) and writes a stream and a launch receipt.
+
+FAKE_BENCH_MODE (read from its own environment) selects a behaviour:
+  clean (default) | refuse | no-receipt | dirty-isolation | contaminated | shared-tmp | extra-skill | deny | version-mismatch
+FAKE_BENCH_DENY: the Bash command reported as denied in mode deny.
+FAKE_BENCH_PROBE_OUT: optional file the fake agent writes its cwd, TMPDIR and environment names to.
+FAKE_BENCH_RUN_COMMANDS: newline-separated Bash commands the fake agent reports as run (tool_use events)."""
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from lab import hashing  # noqa: E402
+
+VERSION = "claude-zero-bench 0.0.0-fake"
+
+
+def main(argv):
+    if argv[:1] == ["--version"]:
+        print(VERSION)
+        return 0
+    if argv[:2] != ["run", "--request"] or len(argv) != 3:
+        print("usage: fake-bench run --request <file>", file=sys.stderr)
+        return 2
+    req = json.loads(Path(argv[2]).read_text())
+    mode = os.environ.get("FAKE_BENCH_MODE", "clean")
+    root = Path(req["trialRoot"])
+    out = Path(req["output"]["dir"])
+    out.mkdir(parents=True, exist_ok=True)
+    receipt = {"schema": "gaia-skill-heaven/claude-zero-bench/launch-receipt/v0-fake",
+               "launcher": {"version": VERSION, "commit": "0" * 40},
+               "harness": {"version": "2.1.335 (Claude Code)", "binarySha256": "b" * 64},
+               "model": req["model"], "effort": req["effort"], "arm": {"kind": req["arm"]["kind"]},
+               "workspace": {"path": str(root / req["workspace"]["cwd"])},
+               "artifacts": {"stream": req["output"]["stream"], "stderr": req["output"]["stderr"]}}
+    if mode == "refuse":
+        receipt["isolation"] = {"verdict": "failed", "checks": [{"id": "config-fresh", "status": "failed"}]}
+        receipt["contamination"] = {"verdict": "not-run"}
+        Path(req["output"]["receipt"]).write_text(json.dumps(receipt))
+        print("claude-zero-bench: isolation could not be established; not launched", file=sys.stderr)
+        return 4
+    tmp = root / "tmp"
+    tmp.mkdir(exist_ok=True)
+    tmpdir = "/tmp" if mode == "shared-tmp" else str(tmp)
+    ws = root / req["workspace"]["cwd"]
+    inventory = []
+    for s in req["arm"]["skills"]:
+        dest = ws / ".claude" / "skills" / s["name"]
+        shutil.copytree(s["source"], dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+        inventory.append({"name": s["name"], "dirSha256": hashing.sha256Dir(dest)})
+    if mode == "extra-skill":
+        inventory.append({"name": "design", "dirSha256": "c" * 64})
+    env = {"PATH": os.pathsep.join(req["environment"]["pathPrepend"] + ["/usr/bin", "/bin"]), "TMPDIR": tmpdir,
+           **req["environment"]["set"]}
+    probe = os.environ.get("FAKE_BENCH_PROBE_OUT")
+    if probe:
+        Path(probe).write_text("PWD_REAL=%s\nTMPDIR=%s\n%s\nSIBLINGS=%s\n" % (
+            ws, tmpdir, "\n".join("ENVNAME=" + k for k in sorted(env)), ",".join(sorted(os.listdir(root)))))
+    names = [s["name"] for s in req["arm"]["skills"]]
+    if names:
+        (ws / "marker.txt").write_text("KESTREL-7731\n")
+    stream = [{"type": "system", "subtype": "init", "model": req["model"], "claude_code_version": "2.1.335",
+               "skills": names, "tools": req["permissions"]["tools"]}]
+    for i, cmd in enumerate(c for c in os.environ.get("FAKE_BENCH_RUN_COMMANDS", "").split("\n") if c):
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_run%d" % i, "name": "Bash", "input": {"command": cmd}}]}})
+        stream.append({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "toolu_run%d" % i, "content": "ok", "is_error": False}]}})
+    for n in names:
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_skill_" + n, "name": "Skill", "input": {"skill": n}}]}})
+    denials = []
+    if mode == "deny":
+        cmd = os.environ.get("FAKE_BENCH_DENY", "git push origin HEAD")
+        denials.append({"tool_name": "Bash", "tool_use_id": "toolu_denied", "tool_input": {"command": cmd}})
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_denied", "name": "Bash", "input": {"command": cmd}}]}})
+        stream.append({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "toolu_denied", "is_error": True,
+             "content": "Permission to use Bash has been denied."}]}})
+    stream.append({"type": "result", "subtype": "success", "is_error": False, "result": "done", "num_turns": 2,
+                   "usage": {"input_tokens": 10, "output_tokens": 20}, "total_cost_usd": 0.001,
+                   "permission_denials": denials, "modelUsage": {req["model"]: {}}})
+    Path(req["output"]["stream"]).write_text("".join(json.dumps(e) + "\n" for e in stream))
+    Path(req["output"]["stderr"]).write_text("")
+    receipt["isolation"] = {"verdict": "failed" if mode == "dirty-isolation" else "clean", "tmpdir": tmpdir,
+                            "tmpdirPrivate": mode != "shared-tmp",
+                            "checks": [{"id": "config-fresh", "status": "pass"}, {"id": "tmpdir-private", "status": "pass"}]}
+    receipt["contamination"] = {"verdict": "contaminated" if mode == "contaminated" else "clean"}
+    receipt["inventory"] = {"skills": inventory}
+    if mode == "version-mismatch":
+        receipt["harness"]["version"] = "2.1.999 (Claude Code)"
+    receipt["execution"] = {"exitStatus": 0, "timedOut": False, "startedAt": "2026-12-03T12:00:00Z", "wallSeconds": 1.5}
+    if mode != "no-receipt":
+        Path(req["output"]["receipt"]).write_text(json.dumps(receipt, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

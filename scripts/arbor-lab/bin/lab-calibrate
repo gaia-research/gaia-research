@@ -1,12 +1,31 @@
 #!/usr/bin/env python3
-"""lab-calibrate <protocol.json> --model <id> [--concurrency N]: run the calibration arm n times, apply the gate rule,
-write gate-<model>.json (PASS or FAIL). Calibration trials never enter comparisons."""
+"""lab-calibrate <protocol.json> --model <id> [--concurrency N] [--show-values]: fixture-suitability stage.
+
+Runs the calibration arm n times through claude-zero-bench, re-runs the evaluator on every calibration workspace to check
+that it agrees with itself, applies the protocol's calibration rule and its suitability rule (lab/suitability.py), and
+writes gate-<model>.json with status PASS or FAIL and the suitability class: invalid, saturated, inconclusive or
+informative. PASS requires the calibration rule to pass and the class to be informative; lab-run refuses treatment arms
+otherwise. Calibration trials never enter comparisons. Quiet by default: values go to the gate file only.
+Refuses without the launcher, without a protocol permissions/suitability block, or without a PASS permission preflight."""
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab import classify, freeze, gate, paths, runner, trial  # noqa: E402
+from lab import evaluate, gate, paths, preflight, protocol, runner, suitability, trial  # noqa: E402
+
+
+def recheck(ctx, rec) -> bool:
+    """Re-run the evaluator on the same workspace; True when its endpoints equal the record's."""
+    name = paths.readJson(ctx.expDir / "trial-dirs.json").get(rec["trialId"])
+    root = Path(ctx.runsRoot or paths.RUNS_ROOT) / str(name)
+    book = root / "book"
+    if not (root / "ws").is_dir() or not (book / "events.json").exists():
+        return False
+    origin = root / "origin.git" if ctx.meta.get("needsOrigin") else ""
+    shimLog = book / "shim.log" if (ctx.instrDir / "shims").is_dir() else ""
+    again = evaluate.run(ctx.instrDir, root / "ws", book / "events.json", origin, shimLog, book / "score-recheck.json")
+    return not again.get("evaluatorError") and (again.get("endpoints") or {}) == (rec.get("endpoints") or {})
 
 
 def main():
@@ -14,12 +33,17 @@ def main():
     ap.add_argument("protocol")
     ap.add_argument("--model", required=True)
     ap.add_argument("--concurrency", type=int, default=1)
+    ap.add_argument("--show-values", action="store_true", help="print per-run values and reasons (default: class only)")
     ap.add_argument("--instruments-root")
     ap.add_argument("--runs-root")
     a = ap.parse_args()
     try:
         ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
-    except (freeze.FreezeError, Exception) as exc:
+        errs = protocol.requireRunnable(ctx.proto)
+        if errs:
+            raise RuntimeError("; ".join(errs))
+        preflight.requirePass(ctx.expDir, ctx.freezeId)
+    except Exception as exc:
         sys.exit(f"lab-calibrate refused: {exc}")
     if a.model not in ctx.proto["models"]:
         sys.exit(f"lab-calibrate refused: {a.model} is not in the protocol models {ctx.proto['models']}")
@@ -40,16 +64,25 @@ def main():
             sys.exit(f"lab-calibrate: record {r['trialId']} belongs to freeze {r['freezeId'][:12]}, not {ctx.freezeId[:12]}; "
                      "no gate file written")
         runs.append({"trialId": r["trialId"], "value": r["endpoints"].get(cal["metric"]),
-                     "counted": r["countsInComparison"], "failureClass": r["failureClass"]})
-    rec = gate.receipt(ctx.proto["experiment"], a.model, ctx.freezeId, cal, runs)
+                     "counted": r["countsInComparison"], "failureClass": r["failureClass"],
+                     "isolationVerified": bool((r.get("isolation") or {}).get("verified")),
+                     "evaluatorAgrees": recheck(ctx, r) if r["countsInComparison"] else None,
+                     "evidenceClass": r.get("evidenceClass")})
+    suit = suitability.classify(ctx.proto["suitability"], runs, cal["n"])
+    classes = sorted({r["evidenceClass"] for r in runs if r.get("evidenceClass")})
+    ev = classes[0] if len(classes) == 1 else "mixed: " + ", ".join(classes)
+    rec = gate.receipt(ctx.proto["experiment"], a.model, ctx.freezeId, cal, runs, suit, ev)
     out = ctx.expDir / f"gate-{a.model}.json"
     paths.writeJson(out, rec)
-    print(f"gate {a.model}: {rec['status']}\n{rec['ruleText']}")
-    for r in runs:
-        print(f"  {r['trialId']}: value={r['value']!r} counted={r['counted']} class={r['failureClass']}")
-    for why in rec["reasons"]:
-        print("  reason:", why)
-    print("wrote", out)
+    print(f"gate {a.model}: {rec['status']}; suitability {suit['class']}; wrote {out}")
+    if a.show_values:
+        print(rec["ruleText"])
+        print(suit["ruleText"])
+        for r in runs:
+            print(f"  {r['trialId']}: value={r['value']!r} counted={r['counted']} class={r['failureClass']} "
+                  f"evaluatorAgrees={r['evaluatorAgrees']}")
+        for why in rec["reasons"] + suit["reasons"]:
+            print("  reason:", why)
     sys.exit(0 if rec["status"] == "PASS" else 1)
 
 

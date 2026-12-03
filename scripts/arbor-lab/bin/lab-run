@@ -1,33 +1,48 @@
 #!/usr/bin/env python3
-"""lab-run <protocol.json> [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1] [--allow-ungated] [--rerun-faults]
-Writes run-order-<UTC>.json (never overwritten) before the first trial, skips trial ids that already have a complete record, refuses a model
-without a PASS gate unless --allow-ungated, and writes a STOP file on the first QUOTA_OR_AUTH."""
+"""lab-run <protocol.json> [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1] [--rerun-faults] [--order-only]
+           [--show-endpoints] [--negative-control-override "<reason>"]
+
+Every trial is launched by claude-zero-bench; without it lab-run refuses (no native path, no fallback). Requires a PASS
+permission preflight and, for every model, a gate-<model>.json with status PASS for the current freeze, which implies the
+suitability class informative. Treatment arms (any arm with skills) refuse otherwise; the only override is
+--negative-control-override, accepted only when the protocol pre-registers suitability.negativeControl true, and recorded in
+the run-order file and in every affected record (gate NEGATIVE_CONTROL_OVERRIDE). Writes run-order-<UTC>.json (never
+overwritten) before the first trial, skips trial ids with a complete record, writes a STOP file on the first QUOTA_OR_AUTH.
+
+Quiet by default: progress lines and the closing summary carry trial ids, failure classes, wall time and per-arm counts of
+exclusions and denials; endpoint values go only to the record files unless --show-endpoints is given."""
 import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab import paths, runner  # noqa: E402
+from lab import paths, preflight, protocol, runner  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("protocol")
     ap.add_argument("--models")
     ap.add_argument("--arms")
     ap.add_argument("--repeats", type=int)
     ap.add_argument("--concurrency", type=int, default=1,
                     help="default 1: several trials on one subscription add contention and raise the 429 rate")
-    ap.add_argument("--allow-ungated", action="store_true")
     ap.add_argument("--rerun-faults", action="store_true",
-                    help="move HARNESS_FAULT/ENVIRONMENT_CONTAMINATION trials to trials-excluded/ and run them again")
+                    help="move HARNESS_FAULT/ENVIRONMENT_CONTAMINATION/LAUNCH_FAULT trials to trials-excluded/ and run them again")
     ap.add_argument("--order-only", action="store_true", help="write a run-order file and print it; launch nothing")
+    ap.add_argument("--show-endpoints", action="store_true", help="print endpoint values per trial (default: files only)")
+    ap.add_argument("--negative-control-override", metavar="REASON",
+                    help="run treatment arms without an informative gate; only for a protocol with suitability.negativeControl true")
     ap.add_argument("--instruments-root")
     ap.add_argument("--runs-root")
     a = ap.parse_args()
     try:
         ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+        errs = protocol.requireRunnable(ctx.proto)
+        if errs:
+            raise RuntimeError("; ".join(errs))
+        preflight.requirePass(ctx.expDir, ctx.freezeId)
     except Exception as exc:
         sys.exit(f"lab-run refused: {exc}")
     if runner.stopFile(ctx.expDir).exists():
@@ -41,22 +56,30 @@ def main():
     for x in arms:
         if x not in armIds:
             sys.exit(f"lab-run refused: arm {x} is not in the protocol")
+    treatment = [x for x in arms if protocol.armById(ctx.proto, x)["skills"]]
+    override = a.negative_control_override
+    if override and not ctx.proto["suitability"].get("negativeControl"):
+        sys.exit("lab-run refused: --negative-control-override needs suitability.negativeControl true in the frozen protocol")
     repeats = a.repeats or ctx.proto["repeats"]
-    gateLabel = {}
+    gateLabel, suit = {}, {}
     for m in models:
         gp = ctx.expDir / f"gate-{m}.json"
-        status = None
+        status, cls = None, None
         if gp.is_file():
             g = paths.readJson(gp)
             status = g["status"] if g.get("freezeId") == ctx.freezeId else "STALE"
-        if status == "PASS":
+            cls = (g.get("suitability") or {}).get("class") if status != "STALE" else None
+        suit[m] = cls
+        if status == "PASS" and cls == "informative":
             gateLabel[m] = "PASS"
-        elif a.allow_ungated:
-            gateLabel[m] = "UNGATED_OVERRIDE"
-            print(f"warning: {m} has no PASS gate (status {status}); --allow-ungated recorded in every affected record")
+        elif override and treatment:
+            gateLabel[m] = "NEGATIVE_CONTROL_OVERRIDE"
+            print(f"warning: {m} gate {status}, suitability {cls}; negative-control override recorded in every record")
+        elif not treatment and status is not None:
+            gateLabel[m] = "PASS" if status == "PASS" else "CALIBRATION"
         else:
-            sys.exit(f"lab-run refused: {m} has no PASS gate for this freezeId (gate status: {status}). "
-                     f"Run bin/lab-calibrate or pass --allow-ungated.")
+            sys.exit(f"lab-run refused: {m} has gate status {status} and suitability class {cls} for this freezeId; "
+                     f"treatment arms {treatment} run only on an informative fixture. Run bin/lab-calibrate first.")
     entries = runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, models, arms, repeats)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     orderPath = ctx.expDir / f"run-order-{stamp}.json"
@@ -67,23 +90,20 @@ def main():
     paths.writeJson(orderPath, {
         "schema": "gaia-research/arbor-lab/run-order/v1", "experiment": ctx.proto["experiment"], "freezeId": ctx.freezeId,
         "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
-        "models": models, "arms": arms, "repeats": repeats, "gate": gateLabel,
+        "models": models, "arms": arms, "repeats": repeats, "gate": gateLabel, "suitability": suit,
+        "negativeControlOverride": override, "launcher": ctx.launcher,
         "writtenAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "order": entries})
     print(f"{orderPath.name} written with {len(entries)} trials")
     if a.order_only:
         for e in entries:
             print(" ", e["trialId"])
         return
-    recs = runner.execute(ctx, entries, lambda e: gateLabel[e["model"]], a.concurrency, a.rerun_faults)
+    recs = runner.execute(ctx, entries, lambda e: gateLabel[e["model"]], a.concurrency, a.rerun_faults,
+                          showEndpoints=a.show_endpoints)
     bad = [r for r in recs if r["failureClass"]]
     print(f"finished: {len(recs)} records, {len(bad)} with a failure class")
-    byArm = {}
-    for r in recs:  # exclusions can fall unevenly across arms; always read them next to a contrast
-        c = byArm.setdefault((r["model"], r["arm"]), {"records": 0, "excluded": 0})
-        c["records"] += 1
-        c["excluded"] += 0 if r["countsInComparison"] else 1
-    for (m, x), c in sorted(byArm.items()):
-        print(f"  {m} {x}: {c['records']} records, {c['excluded']} excluded from comparisons")
+    for line in runner.armSummary(recs):  # exclusions and denials can fall unevenly across arms
+        print(line)
     sys.exit(3 if runner.stopFile(ctx.expDir).exists() else 0)
 
 
