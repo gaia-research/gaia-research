@@ -39,3 +39,9 @@ Seen when written: the preflight (PASS) and the one placebo calibration run (cla
    `scripts/arbor-lab/tools/lab-receipts experiments/czb-qualification-e2e/protocol.json --model claude-haiku-5-5`.
    The analysis code under `scripts/arbor-lab/analyze/` is unchanged from base `abd3275776b77dda91425bba2f9f1eddee08601e` and is committed; this amendment's commit is the recorded analysis commit (H4).
 6. In the draft receipt, `provenance.runner` is hard-coded by the tool to a text naming "Claude Fable 5.2" and the Arbor I campaign; that is not true of this run. The skill forbids hand-editing a draft, so the draft is left as emitted and the discrepancy is disclosed here and in the report (decision ledger row 6). "Amendment 2" in the receipt's arm definitions means this run's negative-control override.
+
+### Amendment 2 (2026-12-03, after the matrix ran and the first analysis pass; before any receipt draft existed)
+
+Seen when written: the matrix records (2 counted trials, one per arm) and `lab-analyze`/`lab-scan` output, including the treatment endpoint (the analysis code was committed in d93575d, Amendment 1 item 5). `lab-receipts` wrote NO draft: "no counted trial has an end time". Cause: `analyze/analyze.py` `endTime()` parses `startedAt` with a whole-second format; trial/v2 records carry milliseconds (`2026-12-03T15:12:31.704Z`), so `endedAt` is null for every launcher-made record and no receipt draft can ever be emitted.
+
+Change (tool defect, not a rule): `endTime()` accepts fractional seconds; regression test `EndTimeTests` added. No measured value changes. Invariance proof with `lab-compare-outputs` (copy analysed before the fix against the copy after): no JSON key path differs in `summary-<model>.json`; the only differences are `endedAt` in `trials-<model>.jsonl`, one line of `NOTES-<model>.md`, and the receipt draft that now exists. The full analyze test suite passes (65 tests).

@@ -92,7 +92,9 @@ def valueOf(row, metric):
 
 def endTime(rec):
     try:
-        start = datetime.strptime(rec["startedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        started = rec["startedAt"]
+        fmt = "%Y-%m-%dT%H:%M:%S.%fZ" if "." in started else "%Y-%m-%dT%H:%M:%SZ"  # trial/v2 records carry milliseconds
+        start = datetime.strptime(started, fmt).replace(tzinfo=timezone.utc)
         return start + timedelta(seconds=float(rec["wallSeconds"]))
     except (KeyError, TypeError, ValueError):
         return None

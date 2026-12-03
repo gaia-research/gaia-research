@@ -1177,5 +1177,15 @@ class ContrastKeyTests(unittest.TestCase):
         self.assertNotIn("contrastKey", s["contrasts"][0])
 
 
+class EndTimeTests(unittest.TestCase):
+    def testWholeSecondsAndMillisecondsParse(self):
+        # trial/v2 records written from launch receipts carry milliseconds; without this no receipt draft could be built
+        a = analyze.endTime({"startedAt": "2026-12-03T15:12:31Z", "wallSeconds": 8})
+        b = analyze.endTime({"startedAt": "2026-12-03T15:12:31.704Z", "wallSeconds": 8.151})
+        self.assertEqual(analyze.rfc3339(a), "2026-12-03T15:12:39Z")
+        self.assertEqual(analyze.rfc3339(b), "2026-12-03T15:12:40Z")
+        self.assertIsNone(analyze.endTime({"startedAt": "not a time", "wallSeconds": 1}))
+
+
 if __name__ == "__main__":
     unittest.main()
