@@ -89,6 +89,8 @@ def build(expsDir, prefix="arbor-i-") -> dict:
                             "difference": rp["difference"] if rp else None, "interval90": rp["interval90"] if rp else None,
                             "word": rp["word"] if rp else None, "sensitivityWord": rs["word"] if rs else None,
                             "label": c.get("claimDirectionLabel"), "arborTargetKind": c.get("arborTargetKind")})
+                        if c.get("contrastKey"):  # launcher-made trials only
+                            row["contrasts"][-1]["contrastKey"] = c["contrastKey"]["status"]
                     totals["trialsRecorded"] += s["trialsRecorded"]
                     totals["trialsCounted"] += s["trialsCounted"]
                     totals["turnLimit"] += s["trialsTurnLimit"]
@@ -144,7 +146,8 @@ def render(r) -> str:
         for c in x["contrasts"]:
             out.append("| %s (%s vs %s) | %s | %s | %s | %s | %s | %s |" % (
                 c["id"], c["treatment"], c["control"], fmt(c["primaryEndpoint"]), fmt(c["difference"]),
-                ("[%s, %s]" % tuple(fmt(v) for v in c["interval90"])) if c["interval90"] else "missing", fmt(c["word"]), fmt(c["sensitivityWord"]), c["label"] or "none"))
+                ("[%s, %s]" % tuple(fmt(v) for v in c["interval90"])) if c["interval90"] else "missing", fmt(c["word"]), fmt(c["sensitivityWord"]),
+                (c["label"] or "none") + ("; contrast key %s" % c["contrastKey"] if c.get("contrastKey") else "")))
         out += ["", "Cost, treatment mean / control mean (primary row), with the pre-registered word:", "",
                 "| contrast | " + " | ".join(costMeasures) + " |", "|---|" + "---|" * len(costMeasures)]
         for c in x["contrasts"]:

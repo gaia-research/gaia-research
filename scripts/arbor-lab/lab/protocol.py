@@ -105,7 +105,18 @@ def requireRunnable(proto: dict) -> list:
         if declared is not None and declared != name:
             errs.append(f"skill {name}: its SKILL.md declares name {declared!r}; the protocol name must equal it")
     if not any(not a["skills"] for a in proto["arms"]):
-        errs.append("protocol has no arm without skills (the doorless placebo used for calibration and preflight)")
+        errs.append("protocol has no arm without skills (the placebo used for calibration and preflight)")
+    from . import bench  # local import: bench imports hashing only, but keep protocol importable on its own
+    route = {a["id"]: bench.routeFor(bench.armKind(a, proto)) for a in proto["arms"]}
+    for a in proto["arms"]:
+        if a.get("placeboVariant") and a["skills"]:
+            errs.append(f"arm {a['id']}: placeboVariant applies only to an arm without skills")
+    for c in proto["contrasts"]:
+        rc, rt = route.get(c["control"]), route.get(c["treatment"])
+        if rc != rt and c.get("comparison") != "product-level":
+            errs.append(f"contrast {c['id']}: {c['control']} rides the {rc} route and {c['treatment']} the {rt} route; a "
+                        "skill-effect contrast must stay on one route (use the route-matched placebo, the default for an "
+                        "arm without skills) or declare comparison product-level")
     return errs
 
 

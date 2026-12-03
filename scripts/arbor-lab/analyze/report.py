@@ -139,6 +139,14 @@ def render(summary) -> str:
             ", ".join(summary["rules"]["words"]), ""]
     for c in summary["contrasts"]:
         out += ["### %s (control %s, treatment %s)" % (c["id"], c["control"], c["treatment"]), ""]
+        if c.get("contrastKey"):
+            k = c["contrastKey"]
+            if k["status"] == "refused":
+                out += ["**Contrast key refused.** %s. Every word below is not-testable and no receipt draft is written. Trials "
+                        "outside the largest key group (rerun them with lab-run --rerun-trials): %s." % (
+                            "; ".join(k["reasons"]), ", ".join(k["trialsOutsideLargestKey"]) or "none"), ""]
+            else:
+                out += ["- Contrast key: matched (%s comparison, arm key %s; %s)." % (k["comparison"], k["armKeySha256"][:12], k["basis"]), ""]
         if c.get("acrossHarnessVersions"):
             out += ["**Across harness versions.** The two arms' counted trials ran more than one recorded harness version; "
                     "the difference below mixes any harness effect with the arm effect.", ""]

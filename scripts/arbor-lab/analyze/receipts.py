@@ -201,6 +201,14 @@ def emit(protoPath, model, ctx=None) -> dict:
                 c["id"], model, summary["trialsRecorded"], len(proto["arms"]), proto["repeats"], expected,
                 "; stale draft removed" if stale else ""))
             continue
+        kc = next((x.get("contrastKey") for x in summary["contrasts"] if x["id"] == c["id"]), None)
+        if kc and kc["status"] == "refused":
+            stale = path.exists()
+            if stale:
+                path.unlink()
+            notes.append("%s not emitted for %s: %s%s" % (c["id"], model, "; ".join(kc["reasons"]),
+                                                          "; stale draft removed" if stale else ""))
+            continue
         try:
             draft = buildDraft(proto, expDir, hashes, summary, c, summary["arms"], lines, summaryPath, linesPath)
         except ValueError as exc:

@@ -415,11 +415,13 @@ class LauncherSeamTest(BenchCase):
         for tmp in tmps:
             self.assertTrue(tmp.startswith(str(self.runs.resolve())))
         req = paths.readJson(next(f for f in (ctx.expDir / "launch-requests").glob("*placebo*.json") if "prompt" not in f.name))
-        self.assertEqual((req["kind"], req.get("skills")), ("placebo", None))
+        self.assertEqual((req["kind"], req["route"], req.get("skills")), ("route-matched-placebo", "curated", None))
 
     def test_unverifiable_or_unclean_launch_is_a_fault_never_counted(self):
         cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "fresh-harness-config (harness-composition) is not-met",
                  "unmasked-ancestor": "not hidden by active confinement",
+                 "dirty-launcher": "launcher-commit-clean (provenance) is not-met",
+                 "key-tampered": "does not match its contrast.key",
                  "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
                  "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
                  "version-mismatch": "stream reports Claude Code", "refuse": "refusal CONFINEMENT_UNAVAILABLE"}
@@ -489,6 +491,46 @@ class LauncherSeamTest(BenchCase):
         self.assertIsNone(rec["failureClass"], rec["failureDetail"])
         self.assertEqual(rec["endpoints"]["codeword-present"], 1)
 
+    def test_placebo_variants_routes_and_one_arm_key_per_freeze(self):
+        # 948a54d: the default placebo is route-matched (curated route, empty heaven-set), so a skill arm and its placebo
+        # share every contrast-key field except the prompt; the seed is byte-identical across trials of one freeze
+        ctx = self.ctx()
+        recs = runner.execute(ctx, self.entries(ctx, ("placebo", "kestrel-named")), lambda e: "PASS", log=lambda *_: None)
+        by = {r["arm"]: r for r in recs}
+        self.assertEqual(by["placebo"]["launchContrast"]["placeboVariant"], "route-matched")
+        self.assertEqual({r["launchContrast"]["route"] for r in recs}, {"curated"})
+        self.assertEqual(by["placebo"]["launchContrast"]["armKeySha256"], by["kestrel-named"]["launchContrast"]["armKeySha256"])
+        self.assertNotEqual(by["placebo"]["launchContrast"]["keySha256"], by["kestrel-named"]["launchContrast"]["keySha256"])
+        for r in recs:
+            self.assertEqual(schemacheck.check(r, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+        # the doorless floor is asked for explicitly and rides the floor route
+        self.assertEqual(bench.armKind({"skills": [], "placeboVariant": "doorless-floor-of-record"}, self.proto), "placebo")
+        self.assertEqual(bench.routeFor("placebo"), "floor")
+
+    def test_varying_surface_is_reported_and_rerun_by_trial_id(self):
+        ctx = self.ctx()
+        e = self.entries(ctx, ("placebo", "kestrel-named"))
+        runner.execute(ctx, e[:1], lambda x: "PASS", log=lambda *_: None)
+        self.mode("surface-vary")  # a launch whose built-in slash-command list differs
+        runner.execute(ctx, e[1:], lambda x: "PASS", log=lambda *_: None)
+        recs = [paths.readJson(trial.recordDir(ctx.expDir, "matrix", x["trialId"]) / "record.json") for x in e]
+        lines = runner.keySummary(recs)
+        self.assertIn("2 contrast keys", lines[0])
+        odd = e[1]["trialId"] if e[1]["trialId"] in lines[0] else e[0]["trialId"]
+        self.assertIn("--rerun-trials " + odd, lines[0])
+        self.mode("clean")
+        runner.execute(ctx, e, lambda x: "PASS", log=lambda *_: None, rerunTrials={odd})
+        recs = [paths.readJson(trial.recordDir(ctx.expDir, "matrix", x["trialId"]) / "record.json") for x in e]
+        self.assertIn("one contrast key", runner.keySummary(recs)[0])
+        self.assertTrue(list((ctx.expDir / "trials-excluded").glob(odd + ".*")))  # the refused record is kept
+
+    def test_skill_effect_contrast_on_two_routes_is_refused_before_launch(self):
+        p = json.loads(json.dumps(self.proto))
+        p["arms"][0]["placeboVariant"] = "doorless-floor-of-record"
+        self.assertTrue(any("route" in e for e in protocol.requireRunnable(p)))
+        p["contrasts"][0]["comparison"] = "product-level"
+        self.assertFalse(any("route" in e for e in protocol.requireRunnable(p)))
+
     def test_receipt_verify_rejects_tampering(self):
         ctx, rec = self.one()
         req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
@@ -502,7 +544,10 @@ class LauncherSeamTest(BenchCase):
                             (lambda r: r.update(schema="other"), "receipt schema"),
                             (lambda r: r["trial"].update(dir="/tmp"), "outside this trial's root"),
                             (lambda r: r["auth"].update(credentialResidue="found"), "credential residue"),
-                            (lambda r: r["harness"].update(binarySha256=None), "binary sha256")):
+                            (lambda r: r["harness"].update(binarySha256=None), "binary sha256"),
+                            (lambda r: r["arm"].update(route="floor"), "receipt arm route"),
+                            (lambda r: r["arm"].update(placeboVariant="route-matched"), "placeboVariant"),
+                            (lambda r: r.pop("contrast"), "no contrast key")):
             bad = json.loads(json.dumps(good))
             mutate(bad)
             rp.write_text(json.dumps(bad))

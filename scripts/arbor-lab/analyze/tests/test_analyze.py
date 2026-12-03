@@ -2,6 +2,7 @@
 
 Run from scripts/arbor-lab:  python3 -B -m unittest discover -s analyze/tests -t . -v"""
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -15,7 +16,7 @@ from pathlib import Path
 labDir = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(labDir))
 
-from analyze import analyze, common, joint, receipts, rollup, scan, skills, stats  # noqa: E402
+from analyze import analyze, common, contrastkey, joint, receipts, rollup, scan, skills, stats  # noqa: E402
 
 treeDir = Path("/Users/marcotiongson/arbor-wt/tree")
 declSha = "973e324af76d23cbd7cf45e5e797f58def6b034798b414989915826640238012"
@@ -1109,6 +1110,71 @@ class SuitabilityLabelAndHarnessMixTests(unittest.TestCase):
         self.assertIn("**Across harness versions.**", md)
         _, r = rollup.write(env.tmp / "experiments", "exp-")
         self.assertEqual(r["rows"][0]["harnessVersionMix"], m["harnesses"])
+
+
+class ContrastKeyTests(unittest.TestCase):
+    """HARNESS-CHANGES 2026-12-03 (third entry): launcher-made trials are compared only within one launcher contrast key
+    (prompt excluded and checked against the pre-registered triggers); a mixed key is a recorded refusal."""
+
+    def build(self, mutate=None):
+        trials = six("placebo", [{"flag": 1, "steps": 2}] * 6) + [
+            (record("exp-x__m1__named__r%d" % i, "named", {"flag": 0, "steps": 0}), [skillEvent("executing-plans")]) for i in range(1, 7)]
+        env = Env(self, trials, target=dict(ReceiptTests.target))
+        task = "Do the task.\n{{TRIGGER}}\n"
+        (env.tmp / "instruments" / "fam" / "inst-01" / "task.txt").write_text(task)
+        trig = {a["id"]: a["trigger"] for a in env.protocol["arms"]}
+        for rec, _ in trials:
+            prompt = task.replace("{{TRIGGER}}", trig[rec["arm"]]).rstrip()
+            key = {"route": "curated", "launcherCommit": "0" * 40, "model": "m1", "promptSha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                   "workspaceSeedTreeSha256": "a" * 64,
+                   "residualSurface": {"skills": ["design", "doctor"], "slashCommands": ["compact", "context"]}}
+            if mutate:
+                mutate(rec["trialId"], key)
+            r = {"contrast": {"key": key, "keySha256": contrastkey.keySha(key)}}
+            # written like the launcher writes it (key order kept), not with writeJson's sorted keys
+            (env.exp / "trials" / rec["trialId"] / "launch-receipt.json").write_text(json.dumps(r, indent=2))
+        return env
+
+    def testOneKeyIsMatchedAndWordsStand(self):
+        env = self.build()
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        k = s["contrasts"][0]["contrastKey"]
+        self.assertEqual((k["status"], k["keys"], k["comparison"]), ("matched", 1, "skill-effect"))
+        self.assertNotEqual(s["contrasts"][0]["rows"]["primary"]["steps"]["word"], "not-testable")
+        self.assertIn("- Contrast key: matched", (env.exp / "analysis" / "summary-m1.md").read_text())
+        self.assertEqual(len(receipts.emit(env.proto, "m1")["written"]), 1)
+
+    def testVaryingSlashCommandsAreARecordedRefusal(self):
+        def vary(tid, key):
+            if tid.endswith("named__r3"):
+                key["residualSurface"]["slashCommands"] = ["compact", "context", "insights"]
+        env = self.build(vary)
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        c = s["contrasts"][0]
+        k = c["contrastKey"]
+        self.assertEqual(k["status"], "refused")
+        self.assertEqual(k["differingFields"], ["residualSurface (slashCommands)"])
+        self.assertEqual(k["trialsOutsideLargestKey"], ["exp-x__m1__named__r3"])
+        self.assertEqual(c["rows"]["primary"]["steps"]["word"], "not-testable")
+        self.assertIn("contrast key refused", " ".join(c["rows"]["primary"]["steps"]["notTestableBecause"]))
+        out = receipts.emit(env.proto, "m1")
+        self.assertEqual(out["written"], [])
+        self.assertIn("**Contrast key refused.**", (env.exp / "analysis" / "summary-m1.md").read_text())
+        _, r = rollup.write(env.tmp / "experiments", "exp-")
+        self.assertEqual(r["rows"][0]["contrasts"][0]["contrastKey"], "refused")
+
+    def testPromptMustBeTheTaskWithThePreregisteredTrigger(self):
+        def wrong(tid, key):
+            if tid.endswith("placebo__r1"):
+                key["promptSha256"] = "f" * 64
+        env = self.build(wrong)
+        k = analyze.analyzeExperiment(env.proto, "m1")["contrasts"][0]["contrastKey"]
+        self.assertEqual(k["status"], "refused")
+        self.assertIn("pre-registered trigger", " ".join(k["reasons"]))
+
+    def testHistoricalRecordsCarryNoKey(self):
+        s = analyze.analyzeExperiment(Env(self, six("placebo", [{"flag": 1, "steps": 2}] * 6) + six("named", [{"flag": 0, "steps": 0}] * 6)).proto, "m1")
+        self.assertNotIn("contrastKey", s["contrasts"][0])
 
 
 if __name__ == "__main__":

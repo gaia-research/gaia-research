@@ -345,6 +345,51 @@
           }
         }
       }
+    },
+    "launchContrast": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The launch receipt's contrast identity (claude-zero-bench 948a54d): route, placebo variant, the launcher's contrast keySha256, and armKeySha256 = sha256 of the key without promptSha256, which arbor-lab groups contrasts by.",
+      "properties": {
+        "route": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "floor",
+            "curated",
+            "product-floor",
+            null
+          ]
+        },
+        "placeboVariant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "doorless-floor-of-record",
+            "route-matched",
+            null
+          ]
+        },
+        "keySha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "armKeySha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

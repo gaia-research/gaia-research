@@ -3,7 +3,7 @@ from . import bench, classify, paths
 
 SCHEMA = "gaia-research/arbor-lab/trial/v2"
 # Launch fields of a record whose trial never reached the launcher (a setup failure before the launch request).
-NO_LAUNCH = {"launcher": None, "launchReceipt": None, "harnessVersion": None, "harnessBinarySha256": None,
+NO_LAUNCH = {"launcher": None, "launchReceipt": None, "harnessVersion": None, "harnessBinarySha256": None, "launchContrast": None,
              "isolation": {"status": None, "contaminationStatus": None, "tmpdirPrivate": False, "checks": None,
                            "confinementStatus": None, "confinementBackend": None,
                            "verified": False, "reasons": ["the trial never reached the launcher"]}}

@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import common, gates, joint, scan, skills, stats
+from . import common, contrastkey, gates, joint, scan, skills, stats
 
 costMeasures = {"num-turns": ("count", lambda r: r.get("numTurns")),
                 "tokens-output": ("tokens", lambda r: (r.get("usage") or {}).get("output")),
@@ -332,7 +332,7 @@ def armTable(proto, rows, metrics, table, jointNames, ctxs) -> dict:
     return out
 
 
-def contrastRow(metric, ctrlRows, treatRows, table, gate, jointNames) -> dict:
+def contrastRow(metric, ctrlRows, treatRows, table, gate, jointNames, refusal=None) -> dict:
     info = metricInfo(metric, table, jointNames)
     boolean = info["unit"] == "boolean"
     vc = [v for v in (valueOf(r, metric) for r in ctrlRows) if v is not None]
@@ -351,6 +351,9 @@ def contrastRow(metric, ctrlRows, treatRows, table, gate, jointNames) -> dict:
     if len(vc) < stats.minTrials or len(vt) < stats.minTrials:
         reasons.append("fewer than %d counting trials with a value in an arm (control %d, treatment %d)" % (stats.minTrials, len(vc), len(vt)))
     word = stats.wordFor(diff, interval, margin, len(vc), len(vt), gateOk, floor)
+    if refusal:  # launcher contrast key refused (analyze/contrastkey.py): arms are not comparable, whatever the numbers
+        reasons.append(refusal)
+        word = "not-testable"
     row = {"unit": info["unit"], "kind": info["kind"], "control": sc, "treatment": st, "difference": diff,
            "interval90": list(interval) if interval else None, "margin": margin, "marginBasis": basis, "word": word,
            "notTestableBecause": reasons if word == "not-testable" else []}
@@ -503,8 +506,12 @@ def buildContrast(proto, c, rows, table, gate, jointNames, instrumentJoint, summ
                             "skill (the skill named in its trigger, else every installed skill) was activated; an arm with "
                             "no skill is not restricted; descriptive"},
            "focalSkills": {"control": ctrlSkills, "treatment": treatSkills}, "rows": {}}
+    kc = contrastkey.check(proto, c, ctrl, treat)
+    refusal = contrastkey.refusalText(kc) if kc and kc["status"] == "refused" else None
+    if kc:  # launcher-made trials only; historical summaries carry no such key
+        out["contrastKey"] = kc
     for name, (cr, tr) in variants.items():
-        out["rows"][name] = {m: contrastRow(m, cr, tr, table, gate, jointNames) for m in metrics}
+        out["rows"][name] = {m: contrastRow(m, cr, tr, table, gate, jointNames, refusal) for m in metrics}
         for m, r in out["rows"][name].items():
             r["role"] = "primary" if m in c.get("primary", []) else "descriptive"
     out["metricRoles"] = {m: ("primary" if m in c.get("primary", []) else "descriptive") for m in metrics}
