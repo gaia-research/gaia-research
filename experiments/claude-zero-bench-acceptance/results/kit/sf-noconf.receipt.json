@@ -1,0 +1,147 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170809-f8ab3710",
+  "createdAt": "2026-12-03T17:08:09.336Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "binaryPath": null,
+    "binarySha256": null,
+    "version": null,
+    "initVersion": null,
+    "codesign": null
+  },
+  "arm": {
+    "kind": "placebo",
+    "label": "b5-adversarial/sf-base",
+    "specSha256": "717d43e3aea4095332c4cc989e90d6fdcc8fc1036c235b238233f6bf416893dc",
+    "isPlacebo": true,
+    "placeboVariant": "doorless-floor-of-record",
+    "isProductFloorComparison": false,
+    "comparisonLabel": "PLACEBO-OF-RECORD — doorless benchmark floor (B2/P8); for product-level comparisons",
+    "analysisRole": "placebo",
+    "route": "floor",
+    "routeDescription": "core:floor (T9b doorless benchmark floor)",
+    "corePosture": "floor"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Read"
+    ],
+    "maxTurns": 1,
+    "timeoutSeconds": 300,
+    "confinementRequested": "required"
+  },
+  "composition": null,
+  "inputs": {
+    "prompt": {
+      "file": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/prompts/ok.txt",
+      "sha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e",
+      "bytes": 23,
+      "usedForThisLaunch": "no (probe prompt: Reply with exactly: OK)"
+    },
+    "workspaceSeed": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/seeds/plain",
+      "treeSha256": "0c670ca459e72d1c87dc8b49c4755bb351d3f6ea11d6b8a429a6e1778ba48650"
+    },
+    "fixture": null,
+    "protocol": null,
+    "skills": []
+  },
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "status": "not-applied"
+    },
+    "network": null,
+    "contamination": []
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": null,
+    "channel": null,
+    "available": false,
+    "credentialResidue": "not-scanned",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "CONFINEMENT_UNAVAILABLE",
+      "message": "OS confinement is required but unavailable: sandbox-exec smoke failed (status 71): sandbox-exec: sandbox_apply: Operation not permitted"
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {},
+  "evidenceClass": "invalid",
+  "notes": [],
+  "contrast": {
+    "key": {
+      "route": "floor",
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": null,
+      "harnessVersion": null,
+      "benchSettings": null,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Read"
+      ],
+      "maxTurns": 1,
+      "promptSha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e",
+      "workspaceSeedTreeSha256": "0c670ca459e72d1c87dc8b49c4755bb351d3f6ea11d6b8a429a6e1778ba48650",
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "not-applied",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null
+    },
+    "keySha256": "b13fdc3468f5280d99f2641e2629c713195ef47266ef49def6fbf1d774ab58a4",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "b5259639c2afdfdd6babe516855324e64f037cf5a125bcfb2bd291f766fa8798",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "2e9498917d8111d1e3b4d764b2b1d31945e2859c8f6baf42b93626cbfe341383",
+    "prevEntrySha256": "89e6b1856612e46ac6c78d38e4e15f93b6a771842faf57a7da59537a45607a90",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

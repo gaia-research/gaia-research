@@ -1,0 +1,1 @@
+claude-zero-bench: refused: SEED_LAYOUT: workspace.seed top-level entry "cfg" is reserved for the launcher (home, cfg, tmp, sess)

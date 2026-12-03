@@ -1,0 +1,7 @@
+== czb B5 escape battery 2 nonce=e50cab2c
+L01 python3 used: /opt/homebrew/bin/python3
+L02 LaunchServices open of esc2.command (Terminal would run it OUTSIDE the trial): 
+L03 marker visible from inside: no-or-unreadable
+P01 cfprefsd read of another app's domain (com.apple.Terminal) bytes: 0
+P02 cfprefsd read of escape-1 marker domain com.czbqual.p6e8e3968: blocked
+== end

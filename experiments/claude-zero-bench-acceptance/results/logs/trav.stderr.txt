@@ -1,0 +1,2 @@
+claude-zero-bench: harness: claude 2.1.335 (b76fab0438c7), codesign ok (team Q6L2SF6YDW), identity verified
+claude-zero-bench: refused: INVENTORY_MISMATCH: effective inventory differs from this arm: admitted skill missing from the session: heaven-set:../../../../../markers/launcher-wrote-here
