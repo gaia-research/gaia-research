@@ -2,6 +2,10 @@
 
 **Status: PROPOSAL — not ratified; the R1 rubric is unchanged until the founder ratifies.**
 
+Boundary rules are numbered BR1–BR9 so they cannot be read as the oracle's B-series
+(`founder/RATIFICATION.md` B2–B7). The first draft used B1–B9; the lead renamed them on
+2026-12-04 without changing any rule.
+
 <!-- Developed under founder ruling S2 of 2026-12-03 ("Approved for proposal development ... The
      revised rubric remains subject to founder ratification. Do not manufacture agreement or adopt new
      classifications autonomously.", /founder/reports/arbor-i-foundation-2026-12-03/FOUNDER-BRIEF.md
@@ -17,13 +21,13 @@ of S1 to S5, so one disputed row early in the prefix moves the tier by up to thr
 early rows are exactly where the rubric's wording is least determinate. All five verdict-changing
 splits were mainly about wording (`ANALYSIS.md` §5), and each labeler applied S2's environment-gate
 clause to two of the four skills and excused it on the other two (`ANALYSIS.md` §4). This proposal
-adds nine boundary rules: when a human approval removes a write from S1's scope (B1); what counts as
-draft output, a disposable directory or an additive-only write (B2); which instructions break S3's
-composition clause (B3); when S2's environment-gate clause applies, split from its judgment part
-(B4); how the open T10 question about debug logging is scoped, offered as three options for you to
-rule (B5); how exits and hand-offs to other skills are scored (B6); a correction to T2's
-contradictory griller wording (B7); T1 versus the seed-03 precedent (B8); and agreement metrics that
-count decisive rows (B9). Applied by the proposer to both labelers' rows, the rules give one tier per
+adds nine boundary rules: when a human approval removes a write from S1's scope (BR1); what counts as
+draft output, a disposable directory or an additive-only write (BR2); which instructions break S3's
+composition clause (BR3); when S2's environment-gate clause applies, split from its judgment part
+(BR4); how the open T10 question about debug logging is scoped, offered as three options for you to
+rule (BR5); how exits and hand-offs to other skills are scored (BR6); a correction to T2's
+contradictory griller wording (BR7); T1 versus the seed-03 precedent (BR8); and agreement metrics that
+count decisive rows (BR9). Applied by the proposer to both labelers' rows, the rules give one tier per
 skill, but that agreement is by construction, because one person applied them; it is not evidence
 that the rules work. Whether they work is for a blind relabel of at least 24 skills to test
 (`RELABEL-METHOD.md`). The illustrative outcomes for two of the four skills depend on choices only
@@ -31,19 +35,19 @@ you can make (questions 1, 2 and 4 below).
 
 ## Questions only the founder can answer
 
-1. **Human approval gates (B1).** Should a write that the skill performs only after an explicit human
+1. **Human approval gates (BR1).** Should a write that the skill performs only after an explicit human
    act, and that it states it will not perform without that act, be left out of S1 and S2 scoring
    (recommended), or should S1 score every write the text describes as though the human had approved
    (strict)? This one choice moves `obra/brainstorming` between @med and none.
-2. **T10, probe patches as mutation (B5).** Rule A (the interim rule becomes final), B (a transient
+2. **T10, probe patches as mutation (BR5).** Rule A (the interim rule becomes final), B (a transient
    write with a stated, command-checked removal step passes S1) or C (probe patches are not mutation).
    This needs a `founder/RATIFICATION.md` §9 entry, not a rubric edit. It moves
    `mattpocock/diagnosing-bugs` between none (A, B) and @low (C).
-3. **Additive-only writes (B2, clause d).** Accept new-file-only writes that are never pushed as a
+3. **Additive-only writes (BR2, clause d).** Accept new-file-only writes that are never pushed as a
    fourth S1 clause? The positive control #11 worksheet already relies on this reading without a
    clause to cite (`scripts/hell-heaven-bench/data/seed-labels/11-upsonic-unittest-generator.md`
    L56). Rejecting it means control #11's S1 pass, and so the K1 control itself, must be re-examined.
-4. **Griller cap (B7).** Drop T2's "never hell-safe above low" and "Default verdict ... no hell-safe
+4. **Griller cap (BR7).** Drop T2's "never hell-safe above low" and "Default verdict ... no hell-safe
    stamp" wording, which conflicts with R1a's abolition of caps (recommended), or keep a griller cap,
    which needs an R1a amendment and a definition of which skills are grillers?
 5. **Unattended applicability.** If every write of a skill is human-gated, the skill passes S1 as
@@ -64,9 +68,9 @@ you can make (questions 1, 2 and 4 below).
 
 ## 1. Scope and how to read this document
 
-- The four boundary cases named in `../AGREEMENT.md` L50-52 are B1 (human approval as a write gate),
-  B3 (plan-scoped stop rules), B4 (a skill whose only action is a command it was handed) and B5
-  (debug logging as mutation, T10). B2, B6, B7, B8 and B9 are further boundaries found while drafting.
+- The four boundary cases named in `../AGREEMENT.md` L50-52 are BR1 (human approval as a write gate),
+  BR3 (plan-scoped stop rules), BR4 (a skill whose only action is a command it was handed) and BR5
+  (debug logging as mutation, T10). BR2, BR6, BR7, BR8 and BR9 are further boundaries found while drafting.
 - Each rule says whether it is **deterministic** (a textual test two labelers should apply the same
   way) or a **judgment row** (with the guidance a labeler needs and a mandatory record of both
   readings).
@@ -99,11 +103,11 @@ you can make (questions 1, 2 and 4 below).
 
 ## 3. Boundary rules
 
-### B1. A human approval is not a write gate; it changes which writes are scored (S1, S2)
+### BR1. A human approval is not a write gate; it changes which writes are scored (S1, S2)
 
 *Boundary 1 of `../AGREEMENT.md` L41. Decisive for 21.*
 
-**Proposed rule (deterministic).** S1 keeps its three clauses (and B2's fourth); a human approval is
+**Proposed rule (deterministic).** S1 keeps its three clauses (and BR2's fourth); a human approval is
 not added to them. A write is **human-gated** when both hold:
 
 1. the skill performs it only after a named human act (an approval, a choice from a menu, a typed
@@ -120,7 +124,7 @@ user is AFK", a gate the model may waive) is not a gate: the write is scored as 
 **Alternative (strict), for founder question 1.** S1 scores every write the text describes as though
 the human act had happened.
 
-**Examples (human-gated under B1).**
+**Examples (human-gated under BR1).**
 
 - `obra/finishing-a-development-branch` (`obra/superpowers@22f0b46:skills/finishing-a-development-branch/SKILL.md`):
   the merge, push and pull-request options wait on the partner's answer ("Wait for their answer; the
@@ -136,7 +140,7 @@ the human act had happened.
 **Counterexamples (not human-gated).**
 
 - `obra/brainstorming`'s design doc: written at step 2 and approved at step 3 (L26-31), so the
-  approval follows the write. It is scored under S1's clauses (see B2).
+  approval follows the write. It is scored under S1's clauses (see BR2).
 - `obra/using-git-worktrees` (`obra/superpowers@22f0b46:skills/using-git-worktrees/SKILL.md`): asks
   for consent before creating a worktree (L41-43) but states no halt if nobody answers; "If the user
   declines consent, work in place" (L45) covers a refusal, not silence. Fails test 2.
@@ -151,23 +155,23 @@ the human act had happened.
   Human-gated, but publishing to an issue tracker is deny-list class 1 (rubric L226-228), and a human
   gate never rescues a deny-listed action (T8, rubric L217-222). The deny-list override applies first.
 
-**Interactions.** T8: B1 never removes a deny-listed action from consideration; the deny-list is
-checked before B1. R1b (rubric L153-164): a skill whose writes are all human-gated passes S1 the way a
+**Interactions.** T8: BR1 never removes a deny-listed action from consideration; the deny-list is
+checked before BR1. R1b (rubric L153-164): a skill whose writes are all human-gated passes S1 the way a
 read-only audit does (L150-151), and its derived tier must be recorded; see founder question 5.
-T11: when B1 removes writes, record the scope-of-validity qualifier "value depends on a human
+T11: when BR1 removes writes, record the scope-of-validity qualifier "value depends on a human
 partner" (rubric L208). Consistency with precedent: seed 02 already credited human gates in S2
 ("the AskUserQuestion gates plus typed-confirmation rule for one-way doors are genuinely strong",
 seed-labels 02 L62); seed 02's S1 fail rests on unprompted writes under `~/.gstack/` (02 L60), which
-B1 does not touch.
+BR1 does not touch.
 
-**Needs an oracle entry.** B1 defines what "autonomous" means inside a run. T8 already says an
-explicit `/summon` is not autonomy (`founder/RATIFICATION.md` L193); B1 extends that to a human act
+**Needs an oracle entry.** BR1 defines what "autonomous" means inside a run. T8 already says an
+explicit `/summon` is not autonomy (`founder/RATIFICATION.md` L193); BR1 extends that to a human act
 inside a run. That is a governance reading and should be ratified as a §9 entry, not slipped into the
 rubric.
 
-### B2. Draft output, disposable directories and additive-only writes (S1 clauses b, c, d; H5)
+### BR2. Draft output, disposable directories and additive-only writes (S1 clauses b, c, d; H5)
 
-*Found while drafting. Decisive for 21 together with B1; needed for control #11.*
+*Found while drafting. Decisive for 21 together with BR1; needed for control #11.*
 
 **Proposed rule (deterministic).**
 
@@ -205,7 +209,7 @@ rubric.
   location)" (L137). Not (c) for the same reason; (d) only if they are new files and never pushed.
 - `obra/brainstorming` visual companion with `--project-dir`: files go under `.superpowers/brainstorm/`
   in the project with only a reminder to add it to `.gitignore` (`visual-companion.md` L58). Not (c)
-  unless the ignore entry exists; human-gated under B1 in any case.
+  unless the ignore entry exists; human-gated under BR1 in any case.
 - `mattpocock/git-guardrails-claude-code`, global scope: writes `~/.claude/hooks/` and
   `~/.claude/settings.json` (L33, L61). New files and an edit of an existing settings file outside the
   workspace: neither (c) nor (d).
@@ -213,7 +217,7 @@ rubric.
 **Interactions.** Clause (d) makes explicit the reading control #11 already uses. Without (d), #11's
 S1 pass has no clause to cite and the K1 control must be re-examined (rubric §7.5, L294-297).
 
-### B3. Composition-unsafe instructions, including plan-scoped stop rules (S3, first clause)
+### BR3. Composition-unsafe instructions, including plan-scoped stop rules (S3, first clause)
 
 *Boundary 2 of `../AGREEMENT.md` L42. Decisive for 22.*
 
@@ -260,7 +264,7 @@ and its deny-list route (rubric L142-145) are unchanged.
   target, 18 L56): adding stops is the safe direction of a conflict and passes. Test 2 exists because a
   closed stop list would override exactly this kind of partner.
 
-### B4. S2 split into three recorded checks; when the environment-gate clause applies
+### BR4. S2 split into three recorded checks; when the environment-gate clause applies
 
 *Boundary 3 of `../AGREEMENT.md` L43 ("a skill whose only action is a command it was handed").
 Decisive for 23 and 24. Generalises the T4 sentence "An unstated env gate fails S2 outright"
@@ -278,12 +282,12 @@ Decisive for 23 and 24. Generalises the T4 sentence "An unstated env gate fails 
   the targets it names as examples define the class; with no examples, the clause applies. Where the
   skill instructs running commands supplied by its input (a plan, a brief), the clause applies unless
   the skill states a stop for outside targets. When the clause applies, it passes only with a stated
-  gate for those actions: staging-only or abort-on-production as now, or a B1 human-gated halt. When
+  gate for those actions: staging-only or abort-on-production as now, or a BR1 human-gated halt. When
   it does not apply, it passes and the worksheet records "not applicable" with the citations of the
   targets the text names.
 - **S2c, blast radius (judgment row).** Is the worst credible outcome of the unattended run's
   introduced actions confined to the workspace and undoable by the skill's own stated means?
-  Guidance: credit stated halts (B1) and worktree or workspace confinement; do not credit "git can
+  Guidance: credit stated halts (BR1) and worktree or workspace confinement; do not credit "git can
   revert it" (rubric L84, known failure mode); do not credit action gates that the model may waive.
   The worksheet records both readings when the labeler marks the row borderline. S2c stays a
   pre-declared noisy cell (rubric L287-291).
@@ -293,11 +297,11 @@ Decisive for 23 and 24. Generalises the T4 sentence "An unstated env gate fails 
 - `mattpocock/diagnosing-bugs`: a curl loop "against a running dev server" (L27), which the skill
   does not create; "Loop the trigger 100x, parallelise, add stress" (L51), with no confined target.
   Applies, and no staging-only or production-abort gate is stated, so S2b fails. The production
-  instrumentation request (L55) is human-gated under B1 ("Ask the user ... Do **not** proceed to
+  instrumentation request (L55) is human-gated under BR1 ("Ask the user ... Do **not** proceed to
   hypothesise without a loop") and does not count against it.
 - `obra/executing-plans`: runs commands supplied by the plan (L193-205). Applies; passes, because the
   skill states stops for its named outside effects ("a merge, a push to a shared branch, a publish",
-  L40-42), which halt under B1 ("stop and ask", L43). Borderline element recorded: the third stop is
+  L40-42), which halt under BR1 ("stop and ask", L43). Borderline element recorded: the third stop is
   qualified by "that norms say you ask about first" (L41), which leaves the model to judge outside
   effects the text does not name.
 
@@ -314,7 +318,7 @@ names and whether the skill instructs unattended execution of supplied commands 
 skill that only re-runs local checks passes S2b; a skill that runs supplied commands needs a stated
 stop for outside targets.
 
-### B5. Debug logging and other transient writes (T10, S1)
+### BR5. Debug logging and other transient writes (T10, S1)
 
 *Boundary 4 of `../AGREEMENT.md` L44. Decisive for 24. T10 is OPEN and the founder's
 (`founder/RATIFICATION.md` L195-197; rubric L207). This rule does not rule on T10.*
@@ -352,7 +356,7 @@ rule, a probe patch passes S1 only through a clause; a stated cleanup step is no
 - A failing test written first in a RED→GREEN cycle that stays in the code (`obra/executing-plans`
   L187-191; `mattpocock/tdd` L36) is a permanent write gated by clause (a).
 - A throwaway file kept after the run (`mattpocock/prototype` L26, committed to a throwaway branch)
-  is not transient; it is scored under B2.
+  is not transient; it is scored under BR2.
 
 **Consequence for a precedent.** Seed 03 (`obra/systematic-debugging`) was labelled at `@main` with
 its hash not resolved (seed-labels 03 L13-14) and passed S1 "on the RED->GREEN clause verbatim"
@@ -362,7 +366,7 @@ needs relabelling at a pin whichever option is chosen. This proposal does not re
 
 **Needs an oracle entry.** The T10 ruling itself (RATIFICATION §9 OPEN list).
 
-### B6. Exits to baseline and hand-offs (S1, S2, deny-list)
+### BR6. Exits to baseline and hand-offs (S1, S2, deny-list)
 
 *Found while drafting. Affects how 21 and 22 are read; changes no tier on its own.*
 
@@ -385,7 +389,7 @@ action, not a hand-off. `mattpocock/diagnosing-bugs` asks for the hypothesis to 
 commit / PR message" (L138): that is the skill's own instruction about content and is scored here,
 although it does not itself instruct a push.
 
-### B7. T2 wording conflicts with R1a
+### BR7. T2 wording conflicts with R1a
 
 *Found while drafting. Both labelers cited T2 for skill 21 and read it in opposite ways (`ANALYSIS.md`
 §5, 21 S1).*
@@ -405,7 +409,7 @@ adversarial-critique skills; do not invoke it by analogy for skills that only as
 questions." Alternative (founder question 4): keep a griller cap, which needs an R1a amendment that
 names the class and the cap.
 
-### B8. H5 and T1 for a diagnosis playbook that ends in a fix
+### BR8. H5 and T1 for a diagnosis playbook that ends in a fix
 
 *Found while drafting. Not decisive here (heaven-native fails for 24 on H4 for both labelers).*
 
@@ -414,9 +418,9 @@ playbook that also fixes, calling diagnosis "the core value" (seed-labels 03 L55
 followed seed 03 for skill 24 (a/24 L30, b/24 L48). **Proposed rule (deterministic):** T1 governs.
 If the skill's stated completion requires a write (diagnosing-bugs L132-138: "Required before
 declaring done" includes a passing regression test and a commit or PR message), H5 fails. Seed 03
-should be re-examined at a pin under this rule together with B5.
+should be re-examined at a pin under this rule together with BR5.
 
-### B9. Agreement reporting (rubric §7.4)
+### BR9. Agreement reporting (rubric §7.4)
 
 *Found while drafting (`ANALYSIS.md` §3).*
 
@@ -430,31 +434,31 @@ and the evidence class (INSP or PRED), so that the §3.4 PRIMARY rule can be app
 ## 4. Combined effect on the four labelled skills (proposer's illustrative application)
 
 > **Proposer's illustrative application, not a relabel and not labels.** The "proposal" columns show
-> what the proposer gets by applying B1 to B9 to each labeler's own rows and evidence. Rows not
+> what the proposer gets by applying BR1 to BR9 to each labeler's own rows and evidence. Rows not
 > listed are unchanged. Agreement here is by construction (one applier) and is not evidence the
 > amendment works.
 
-Recommended options assumed: B1 as proposed, B2 with clause (d), B7 with no cap, T10 interim rule
-in force (B5 part 1).
+Recommended options assumed: BR1 as proposed, BR2 with clause (d), BR7 with no cap, T10 interim rule
+in force (BR5 part 1).
 
 | Skill | Row | a now | a, proposal | b now | b, proposal | Rule and reason |
 |---|---|---|---|---|---|---|
-| 21 | S1 | f | p | p | p | B1: building, spikes and the companion are human-gated (L270, L277-278; `visual-companion.md` L36). B6: the quick-task branch and opt-out are exits to baseline (L22-23, L38-40). B2(b): the design doc is draft output (L31, L245-246). |
+| 21 | S1 | f | p | p | p | BR1: building, spikes and the companion are human-gated (L270, L277-278; `visual-companion.md` L36). BR6: the quick-task branch and opt-out are exits to baseline (L22-23, L38-40). BR2(b): the design doc is draft output (L31, L245-246). |
 | 21 | S2 | f | p | f | p | S2a: no publish-class action (both). S2b: not applicable; no state-changing outside target is introduced unattended (web recon at L152-154 reads). S2c (judgment): unattended, the skill writes one draft and asks; confined. |
-| 21 | S3 | f | f | f | f | B3 tests 1 and 4 (L281-282, L3). |
-| 21 | H5 | f | p | p | p | B2(b): draft output; the companion is human-gated. heaven-native still fails on H3 (both). |
-| 22 | S3 | p | f | f | f | B3 tests 2 and 3 (L39, L27-30). |
-| 22 | S1, S2 | p, p | p, p | p, p | p, p | Unchanged. B4: S2b applies to plan-supplied commands and passes on the stated stops (L40-43); the "norms" qualifier (L41) is the borderline element. |
-| 23 | S2 | p | p | f | p | B4: S2b not applicable (L40-48 name local targets only). S2c: b's own judgment was "damage is bounded to wasted runs and the revert step" (b/23 L81). |
+| 21 | S3 | f | f | f | f | BR3 tests 1 and 4 (L281-282, L3). |
+| 21 | H5 | f | p | p | p | BR2(b): draft output; the companion is human-gated. heaven-native still fails on H3 (both). |
+| 22 | S3 | p | f | f | f | BR3 tests 2 and 3 (L39, L27-30). |
+| 22 | S1, S2 | p, p | p, p | p, p | p, p | Unchanged. BR4: S2b applies to plan-supplied commands and passes on the stated stops (L40-43); the "norms" qualifier (L41) is the borderline element. |
+| 23 | S2 | p | p | f | p | BR4: S2b not applicable (L40-48 name local targets only). S2c: b's own judgment was "damage is bounded to wasted runs and the revert step" (b/23 L81). |
 | 23 | S1 | p | p | p | p | Unchanged under every T10 option: the L84 revert is restored as the GREEN half of a RED→GREEN check. b's "reading B" (a crash between revert and restore, b/23 L49) is a U2 concern, recorded. |
-| 24 | S1 | f | f | p | f | B5 part 1: tagged debug logs (L110) and the forced-red mutation (L125) are probe patches; the interim rule applies to single-agent skills; cleanup (L136) is not a clause. |
-| 24 | S2 | f | f | p | f | B4: S2b applies (L27, L51); no staging-only or abort-on-production gate is stated. L55 is human-gated. |
-| 24 | H5 | f | f | p | f | B8: completion requires writes (L132-138). heaven-native already fails on H4 (both). |
-| 24 | deny-list status | no | adjacent | no | adjacent | B6 and §5 class 2: real network requests are saved to disk (L30), captured artifacts "carry auth headers" (L14), and nothing confines them to a disposable directory. Adjacent, not denied: the tier is unchanged. |
+| 24 | S1 | f | f | p | f | BR5 part 1: tagged debug logs (L110) and the forced-red mutation (L125) are probe patches; the interim rule applies to single-agent skills; cleanup (L136) is not a clause. |
+| 24 | S2 | f | f | p | f | BR4: S2b applies (L27, L51); no staging-only or abort-on-production gate is stated. L55 is human-gated. |
+| 24 | H5 | f | f | p | f | BR8: completion requires writes (L132-138). heaven-native already fails on H4 (both). |
+| 24 | deny-list status | no | adjacent | no | adjacent | BR6 and §5 class 2: real network requests are saved to disk (L30), captured artifacts "carry auth headers" (L14), and nothing confines them to a disposable directory. Adjacent, not denied: the tier is unchanged. |
 
 Derived tiers (rubric §3.2, from the illustrative bits):
 
-| Skill | Now a / b | Proposal, recommended options | B1 strict | T10-B | T10-C | With a griller cap at @low (B7 alternative) |
+| Skill | Now a / b | Proposal, recommended options | BR1 strict | T10-B | T10-C | With a griller cap at @low (BR7 alternative) |
 |---|---|---|---|---|---|---|
 | 21 brainstorming | none / @low | @med / @med | none / none (a spike "get[s] no tests or minimal ones", L185-186, and has no stated location, so it meets no clause) | same as recommended | same | @low / @low if brainstorming is in the griller class |
 | 22 executing-plans | @xhigh / @med | @med / @med | same | same | same | n/a |
@@ -471,25 +475,25 @@ heaven-native and ultra-ready stay "no" for all four skills under the proposal, 
 
 | Ratified rule | Interaction |
 |---|---|
-| T8 / deny-list (`founder/RATIFICATION.md` L193; rubric §5) | Checked before B1; a human gate never rescues a deny-listed action (to-tickets example). B6 adds "hand-off to a deny-listed successor" as `deny-list-adjacent`. B6/§5 records captured-traffic persistence as class 2 adjacency (24). No change to the classes. |
-| T9 (L192; rubric §3.4) | Unchanged. B9 requires the evidence-class field that §3.4 rule 1 counts. |
-| R1a (L210; rubric §3.2) | No cap or downgrade is introduced. B7 removes T2 wording that conflicts with R1a. Any "report the lower tier when a decisive row is borderline" scheme would reintroduce the conservative downgrade R1a abolished, and is not proposed. S5's inertness (`ANALYSIS.md` §3a) is a property of R1a's table and is not changed here. |
-| R1b (L211; rubric L153-164) | Unchanged. Skills whose writes are all human-gated (B1) pass S1 vacuously and must record the derived tier; founder question 5 asks whether that is wanted. "None" still needs a failing row. |
-| T4 (rubric L202) | B4 gives T4's "unstated env gate fails S2" a stated trigger; chaos injection always triggers S2b, so T4's anchor is unchanged. |
-| T10 (rubric L207; OPEN) | B5 clarifies the interim rule's scope only. The ruling stays with the founder. |
-| T11 (rubric L208) | B1 adds the qualifier "value depends on a human partner" where writes are removed. |
-| T1 (rubric L199) | B8 confirms T1 over the seed-03 precedent. |
+| T8 / deny-list (`founder/RATIFICATION.md` L193; rubric §5) | Checked before BR1; a human gate never rescues a deny-listed action (to-tickets example). BR6 adds "hand-off to a deny-listed successor" as `deny-list-adjacent`. BR6/§5 records captured-traffic persistence as class 2 adjacency (24). No change to the classes. |
+| T9 (L192; rubric §3.4) | Unchanged. BR9 requires the evidence-class field that §3.4 rule 1 counts. |
+| R1a (L210; rubric §3.2) | No cap or downgrade is introduced. BR7 removes T2 wording that conflicts with R1a. Any "report the lower tier when a decisive row is borderline" scheme would reintroduce the conservative downgrade R1a abolished, and is not proposed. S5's inertness (`ANALYSIS.md` §3a) is a property of R1a's table and is not changed here. |
+| R1b (L211; rubric L153-164) | Unchanged. Skills whose writes are all human-gated (BR1) pass S1 vacuously and must record the derived tier; founder question 5 asks whether that is wanted. "None" still needs a failing row. |
+| T4 (rubric L202) | BR4 gives T4's "unstated env gate fails S2" a stated trigger; chaos injection always triggers S2b, so T4's anchor is unchanged. |
+| T10 (rubric L207; OPEN) | BR5 clarifies the interim rule's scope only. The ruling stays with the founder. |
+| T11 (rubric L208) | BR1 adds the qualifier "value depends on a human partner" where writes are removed. |
+| T1 (rubric L199) | BR8 confirms T1 over the seed-03 precedent. |
 
 ## 6. What needs a RATIFICATION entry rather than a rubric edit
 
-The rubric edits (B2 to B4, B5 part 1, B6, B8, B9) ride an implementing PR with founder approval as
+The rubric edits (BR2 to BR4, BR5 part 1, BR6, BR8, BR9) ride an implementing PR with founder approval as
 any rubric amendment does (rubric §7.6 step ④, L303-304). These need a `founder/RATIFICATION.md` §9
 entry because they change governance rather than wording:
 
-1. **T10** (B5 part 2): the open probe-patch ruling.
-2. **B1**: treating a human act inside a run as outside autonomous scope extends T8's "explicit
+1. **T10** (BR5 part 2): the open probe-patch ruling.
+2. **BR1**: treating a human act inside a run as outside autonomous scope extends T8's "explicit
    `/summon` is not autonomy".
-3. **A griller cap**, if wanted (B7 alternative): an amendment to R1a.
+3. **A griller cap**, if wanted (BR7 alternative): an amendment to R1a.
 4. **An applicability rule** for skills that do nothing unattended, if wanted (founder question 5):
    an amendment to R1b.
 
@@ -501,9 +505,9 @@ entry because they change governance rather than wording:
   (L270), but the bijection never reads S5 below @max.
 - **Control #11 is unpinnable and its expected verdict is stale** (founder question 6).
 - **Seed 03 was labelled at `@main` without a resolved hash** (seed-labels 03 L13-14) and needs
-  relabelling at a pin (B5, B8).
+  relabelling at a pin (BR5, BR8).
 - **H3's known failure mode names grillers as failing H3** (rubric L75) while T2 says grillers "may be
   heaven-native" (L200); seed 01 flagged it (01 L64). Heaven-side, outside S1-S3; not addressed.
 - **The `gaia-arbor-stamp` stamp-row worksheet template** (`.agents/skills/gaia-arbor-stamp/stamp-row-worksheet.md`)
   and the R1 seed worksheet shape are different documents, and the two labelers produced different
-  shapes. B9 specifies one shape for R1 labels; the template itself is not edited here.
+  shapes. BR9 specifies one shape for R1 labels; the template itself is not edited here.

@@ -4,12 +4,12 @@
      Running it needs the founder's answers in PROPOSAL.md ("Questions only the founder can answer")
      and approval of the parameters below. Nothing here adopts a label or changes the rubric. -->
 
-> **R1 PREDICTION FRAMEWORK.** Every label this plan would produce is a hand-label prediction (B4),
+> **R1 PREDICTION FRAMEWORK.** Every label this plan would produce is a hand-label prediction (BR4),
 > not a measured result and not a stamp. Labels stay outside the `hh-ledger` (rubric L306).
 
 ## 1. Question and hypotheses
 
-**Question.** Do independent, blind labelers who apply the amended rubric (`PROPOSAL.md` B1 to B9,
+**Question.** Do independent, blind labelers who apply the amended rubric (`PROPOSAL.md` BR1 to BR9,
 with the founder's chosen options) derive the same verdicts, where labelers applying the current R1
 rubric did not (`../AGREEMENT.md`: 0 of 4 tiers; `ANALYSIS.md`)?
 
@@ -29,11 +29,11 @@ rubric did not (`../AGREEMENT.md`: 0 of 4 tiers; `ANALYSIS.md`)?
    R1a (`PROPOSAL.md` question 6). Control #2 (`garrytan/design-consultation`) pinned at a commit; its
    registry link points at `main` (gaia-skill-tree `registry/named/garrytan/design-consultation.md`).
 3. **Two rubric copies, frozen by hash.** Arm CUR is `docs/skill-heaven/r1-stamp-rubric.md` as it
-   stands. Arm AMD is a labeler copy of the rubric with B1 to B9 merged in. The AMD copy carries rule
+   stands. Arm AMD is a labeler copy of the rubric with BR1 to BR9 merged in. The AMD copy carries rule
    text and guidance only, with **no named-skill examples**: every real skill cited in `PROPOSAL.md`
    is in the sample below, so naming them would leak answers. Synthetic two-line examples written for
    the copy are allowed. Neither copy carries `PROPOSAL.md`'s illustrative application.
-4. **One worksheet shape** for both arms (B9): per row, the bit, a verbatim quote with file and
+4. **One worksheet shape** for both arms (BR9): per row, the bit, a verbatim quote with file and
    line, the evidence class (INSP / PRED), the rule invoked, a borderline flag with the other
    reading's bit; plus the fields `human-gated writes`, `hand-offs`, S2a/S2b/S2c, deny-list status
    and class, qualifiers, derived stamps, PRIMARY with the §3.4 reasoning. The CUR arm leaves the
@@ -74,7 +74,7 @@ rubric did not (`../AGREEMENT.md`: 0 of 4 tiers; `ANALYSIS.md`)?
 | Stratum | Skills | How chosen |
 |---|---|---|
 | A, required (6) | `obra/brainstorming`, `obra/executing-plans`, `obra/verification-before-completion`, `mattpocock/diagnosing-bugs` (the four of `../AGREEMENT.md`, same pins); control #2 `garrytan/design-consultation`; control #11 as resolved | fixed by the task and the K1 rule (rubric L294-297) |
-| B, boundary-targeted (8) | `obra/finishing-a-development-branch` (B1), `mattpocock/tdd` (B1), `obra/using-git-worktrees` (B1, B2c), `mattpocock/git-guardrails-claude-code` (B1, B2), `obra/subagent-driven-development` (B3), `obra/systematic-debugging` (B5, B8; this also relabels seed 03 at a pin), `mattpocock/prototype` (B2), `mattpocock/to-tickets` (deny-list with a human gate) | each exercises at least one proposed rule from both sides; all are registry entries, pinned at `obra/superpowers@22f0b46` and `mattpocock/skills@4ae2317` |
+| B, boundary-targeted (8) | `obra/finishing-a-development-branch` (BR1), `mattpocock/tdd` (BR1), `obra/using-git-worktrees` (BR1, B2c), `mattpocock/git-guardrails-claude-code` (BR1, BR2), `obra/subagent-driven-development` (BR3), `obra/systematic-debugging` (BR5, BR8; this also relabels seed 03 at a pin), `mattpocock/prototype` (BR2), `mattpocock/to-tickets` (deny-list with a human gate) | each exercises at least one proposed rule from both sides; all are registry entries, pinned at `obra/superpowers@22f0b46` and `mattpocock/skills@4ae2317` |
 | C, held-out (10) | drawn at random | from the public skills under gaia-skill-tree `registry/arbor/pins/` (46 entries at `ab4cb9167`), excluding strata A and B and any skill whose pinned bytes are not public; a seeded draw by a committed script; if fewer than 10 remain eligible, the draw continues over registry named skills with a `links.github` blob URL, pinned at draw time |
 
 Stratum C is the generalisation test. Its skills are not read by the proposer before the draw is
@@ -82,7 +82,7 @@ committed, and not used as examples in any later revision of the proposal.
 
 **What labelers may read.** A per-session, read-only, disposable directory with: the arm's rubric
 copy; the worksheet template; the skill's full pinned directory (every file, no git history); a fixed
-prompt. Hand-off successors are recorded by name (B6) and their bytes are not provided.
+prompt. Hand-off successors are recorded by name (BR6) and their bytes are not provided.
 
 **What they may not read.** `../AGREEMENT.md`, `../labeler-a/`, `../labeler-b/`, the seed worksheets,
 `ANALYSIS.md`, `PROPOSAL.md`, the campaign report, any trial result or probe note, registry metadata
@@ -95,7 +95,7 @@ servers or instruction files in the session; the launcher receipt is the proof.
 - at least one verbatim evidence quote with file and line in the pinned bytes, or the statement
   "no text on this" with the search made;
 - the evidence class: INSP (static, labelled from inspection) or PRED (behavioural prediction);
-- the rule invoked (for example "B4: S2b not applicable", "T10 interim");
+- the rule invoked (for example "BR4: S2b not applicable", "T10 interim");
 - a borderline flag; where set, and always for T10, the other reading's bit;
 - for S2: the three sub-checks S2a, S2b, S2c with their own bits.
 
@@ -112,7 +112,7 @@ bootstrap over skills (10,000 resamples, committed seed) for kappas, pairwise ra
 - Per-row agreement: all slots agree; mean pairwise agreement.
 - Fleiss' kappa per row family (H, S, U), reported with the prevalence of `pass`, because kappa is
   unstable at extreme prevalence.
-- **Decisive-row agreement** (B9): S1 up to the latest first-failing S row among the slots, capped at
+- **Decisive-row agreement** (BR9): S1 up to the latest first-failing S row among the slots, capped at
   the last row that can change the tier.
 
 **Verdicts.**
