@@ -34,6 +34,7 @@ FAKE_BENCH_RUN_COMMANDS: newline-separated Bash commands the fake agent reports 
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 import sys
@@ -47,6 +48,9 @@ V2 = "gaia.claude-zero-bench.launch-receipt/v2"
 ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
 ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
 B5 = {"status": "not-established", "reason": ["fake backend: operator workstation"]}
+# the launcher's seed scan (src/workspace.ts RISKY_GIT_CONFIG at 7de342d)
+RISKY_GIT_CONFIG = re.compile(r"^\s*(hookspath|fsmonitor|sshcommand|askpass|pager|editor|sequenceeditor)\s*=|^\s*\[\s*filter\b|"
+                              r"^\s*(clean|smudge|process)\s*=", re.I | re.M)
 
 
 ROUTE = {"placebo": "floor", "product-floor": "product-floor"}
@@ -191,6 +195,9 @@ def main(argv):
             return refuse("SKILL_HASH_MISMATCH", s["dir"])
     if hashing.treeV1(spec["workspace"]["seed"]) != spec["workspace"]["sha256"]:
         return refuse("SEED_HASH_MISMATCH", "seed")
+    gcfg = Path(spec["workspace"]["seed"]) / "ws" / ".git" / "config"
+    if gcfg.is_file() and RISKY_GIT_CONFIG.search(gcfg.read_text()):
+        return refuse("SEED_CONTAMINATED", "ws/.git/config (hooksPath/fsmonitor/filter/sshCommand/pager/editor)")
     bad = [n for n in (spec.get("env") or {}) if n not in ENV_ALLOWED and not n.startswith(ENV_PREFIXES)]
     if bad:
         return refuse("ENV_FORBIDDEN", "spec env names outside the reviewed allowlist: " + ", ".join(bad))
