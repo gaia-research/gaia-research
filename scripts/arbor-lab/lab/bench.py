@@ -13,8 +13,10 @@ There is no native launch path and no fallback: when the launcher cannot be foun
 PATH as `claude-zero-bench`.
 
 Interface coded against: gaia-skill-heaven `packages/claude-zero-bench/schema/arm-spec.v1.schema.json` and
-`launch-receipt.v1.schema.json` (commit 949d2ca on feat/claude-zero-bench). Every mapping to those schemas is in this
-module, so a change of the launcher's shape is a change here only."""
+`launch-receipt.v1.schema.json` (commit 949d2ca on feat/claude-zero-bench) and the launcher source at 77b0ba1 (CLI
+`run --spec`, one stdout JSON line with `receiptPath`, receipt and artifacts in `<trialRoot>/<id>.out/`, isolation
+check `private-tmp`, skills admitted as plugin `heaven-set`, ancestor contamination listed with `maskedByConfinement`).
+Every mapping to the launcher's shape is in this module, so a change of that shape is a change here only."""
 import json
 import os
 import re
@@ -199,17 +201,25 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
     if not isinstance(checks, list) or not checks:
         why.append("receipt carries no isolation checks")
         checks = []
+    disclosedNone = spec.get("confinement") == "disclosed-none" and \
+        get(r, "isolation", "osConfinement", "status") == "disclosed-none"
     for c in checks:
-        if c.get("status") not in CHECK_OK:
-            why.append(f"isolation check {c.get('id')} ({c.get('layer')}) is {c.get('status')}")
+        if c.get("status") in CHECK_OK:
+            continue
+        if disclosedNone and c.get("layer") == "os-confinement" and c.get("status") == "not-met":
+            continue  # pre-declared in the protocol (launch.confinement disclosed-none): disclosed, and the class is smoke
+        why.append(f"isolation check {c.get('id')} ({c.get('layer')}) is {c.get('status')}")
     tmpChecks = [c for c in checks if TMP_CHECK.search(str(c.get("id") or ""))]
     if not tmpChecks or any(c.get("status") not in ("met", "met-with-residual") for c in tmpChecks):
         why.append("receipt does not assert a private TMPDIR (no met isolation check whose id names tmp)")
     contam = get(r, "isolation", "contamination")
     if not isinstance(contam, list):
         why.append("receipt carries no contamination scan")
-    elif contam:
-        why.append(f"contamination found: {len(contam)} item(s)")
+    else:
+        unmasked = unmaskedContamination(r)
+        if unmasked:
+            why.append(f"contamination found: {len(unmasked)} item(s) not hidden by active confinement "
+                       f"({', '.join(str(c.get('where')) + ' ' + str(c.get('path')) for c in unmasked[:3])})")
     if get(r, "inventory", "verdict") != "match":
         why.append(f"inventory verdict {get(r, 'inventory', 'verdict')!r}, not match")
     if get(r, "auth", "credentialResidue") == "found":
@@ -235,6 +245,39 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
     return out
 
 
+def unmaskedContamination(r) -> list:
+    """Contamination entries that count against a launch. The launcher lists every ancestor of the trial directory
+    that holds a file Claude Code would load as project scope (a home-directory `.claude`, say) and refuses unless OS
+    confinement hides it; an entry with `maskedByConfinement: true` under active confinement is therefore recorded,
+    not unclean. Any other entry (seed, unmasked ancestor, no active confinement) is unclean."""
+    active = get(r, "isolation", "osConfinement", "status") == "active"
+    return [c for c in (get(r, "isolation", "contamination") or [])
+            if not (active and isinstance(c, dict) and c.get("maskedByConfinement") is True)]
+
+
+NAMESPACE = "heaven-set:"  # the launcher admits skills as a plugin named heaven-set; the agent sees heaven-set:<id>
+
+
+def localNames(receipt, armSkills) -> dict:
+    """Map each admitted listing name the launcher reports (`heaven-set:<id>`, inventory.expected.skills) back to the
+    protocol's skill name. Only names the receipt lists for this arm are mapped; any other prefixed name stays as it
+    is, so it is still contamination."""
+    listed = set(get(receipt, "inventory", "expected", "skills") or [])
+    return {NAMESPACE + n: n for n in armSkills if NAMESPACE + n in listed}
+
+
+def localizeSkillNames(events: dict, mapping: dict) -> dict:
+    """Rewrite Skill tool_use names admitted by the launcher to the protocol's names, keeping the raw name in
+    `skillListing`. Classification, activation counts and analysis then compare exact protocol names as before."""
+    for ev in (events or {}).get("events", []):
+        if ev.get("type") == "tool_use" and ev.get("tool") == "Skill" and ev.get("skill") in mapping:
+            ev["skillListing"] = ev["skill"]
+            ev["skill"] = mapping[ev["skill"]]
+    if events is not None and "skillActivations" in events:
+        events["skillActivations"] = [mapping.get(a, a) for a in events["skillActivations"]]
+    return events
+
+
 def summary(verdict: dict, launcherId: dict, expDir) -> dict:
     """The part of a verdict that goes into the trial record. Receipts carry no secret values by contract (names
     only); only named fields are copied. Key names avoid the banned list (paths.BANNED_KEYS bans `verdict`)."""
@@ -252,7 +295,8 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
         "harnessVersion": get(r, "harness", "version"),
         "harnessBinarySha256": get(r, "harness", "binarySha256"),
         "isolation": {"status": "clean" if verdict["ok"] else "not verified",
-                      "contaminationStatus": "clean" if contam == [] else ("found" if contam else "not scanned"),
+                      "contaminationStatus": ("not scanned" if not isinstance(contam, list) else "clean" if not contam
+                                              else "found" if unmaskedContamination(r) else "masked by confinement"),
                       "tmpdirPrivate": any(TMP_CHECK.search(str(c.get("id") or "")) and c.get("status") in ("met", "met-with-residual")
                                            for c in checks),
                       "checks": [{k: c.get(k) for k in ("id", "layer", "status", "residual") if c.get(k) is not None} for c in checks],

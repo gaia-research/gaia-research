@@ -418,7 +418,8 @@ class LauncherSeamTest(BenchCase):
         self.assertEqual((req["kind"], req.get("skills")), ("placebo", None))
 
     def test_unverifiable_or_unclean_launch_is_a_fault_never_counted(self):
-        cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "config-fresh (harness-composition) is not-met",
+        cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "fresh-harness-config (harness-composition) is not-met",
+                 "unmasked-ancestor": "not hidden by active confinement",
                  "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
                  "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
                  "version-mismatch": "stream reports Claude Code", "refuse": "refusal CONFINEMENT_UNAVAILABLE"}
@@ -437,6 +438,43 @@ class LauncherSeamTest(BenchCase):
                 self.assertFalse(rec["isolation"]["verified"])
                 self.assertIn(why, rec["failureDetail"])
                 self.assertEqual(rec["evidenceClass"], bench.UNVERIFIED_CLASS)
+
+    def test_launcher_skill_namespace_is_mapped_to_protocol_names(self):
+        # the launcher admits skills as plugin heaven-set (77b0ba1): the agent invokes heaven-set:<id>
+        ctx, rec = self.one()
+        self.assertIsNone(rec["failureClass"])
+        self.assertEqual(rec["skillActivations"], ["kestrel-marker"])
+        ev = paths.readJson(ctx.expDir / "trials" / rec["trialId"] / "events.json")
+        uses = [e for e in ev["events"] if e.get("tool") == "Skill"]
+        self.assertEqual([(e["skill"], e["skillListing"]) for e in uses], [("kestrel-marker", "heaven-set:kestrel-marker")])
+        # the home-directory .claude ancestor is listed, hidden by active confinement: recorded, not unclean
+        self.assertEqual(rec["isolation"]["contaminationStatus"], "masked by confinement")
+        self.mode("foreign-skill")
+        ctx2 = self.ctx()
+        e = self.entries(ctx2, ("kestrel-named",))
+        shutil.rmtree(trial.recordDir(ctx2.expDir, "matrix", e[0]["trialId"]))
+        rec2 = runner.execute(ctx2, e, lambda x: "PASS", log=lambda *_: None)[0]
+        self.assertEqual(rec2["failureClass"], classify.CONTAM)  # any other prefixed name stays contamination
+        self.assertIn("other-set:design", rec2["failureDetail"])
+
+    def test_disclosed_none_confinement_is_verified_smoke_only_when_pre_declared(self):
+        self.proto["launch"] = {"confinement": "disclosed-none"}
+        self.pp.write_text(json.dumps(self.proto))
+        freeze.write(self.pp, self.root, refreeze=True)
+        ctx, rec = self.one()
+        self.assertIsNone(rec["failureClass"])
+        self.assertTrue(rec["isolation"]["verified"])
+        self.assertEqual(rec["isolation"]["confinementStatus"], "not confined")
+        self.assertEqual(rec["evidenceClass"], bench.SMOKE_CLASS)
+        req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
+        self.assertEqual(req["confinement"], "disclosed-none")
+        # the same unconfined receipt against a spec that required confinement is unclean
+        rp = ctx.expDir / rec["launchReceipt"]["path"]
+        v = bench.verify(rp, dict(req, confinement="required"), req["trialRoot"])
+        self.assertIn("no-host-mutation (os-confinement) is not-met", " ".join(v["reasons"]))
+        with self.assertRaises(SystemExit):  # siblings would be readable without confinement
+            runner.execute(self.ctx(), self.entries(ctx, ("placebo", "kestrel-named"), n=2), lambda e: "PASS", concurrency=2,
+                           log=lambda *_: None)
 
     def test_receipt_verify_rejects_tampering(self):
         ctx, rec = self.one()

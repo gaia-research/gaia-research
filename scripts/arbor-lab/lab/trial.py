@@ -218,7 +218,7 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
         return _finishFault(spec, freezeId, gateLabel, info, book, quota)
     init, res = eventsMod.initEvent(stream), eventsMod.resultEvent(stream)
     ws = Path(bench.get(receipt, "trial", "cwd"))
-    events = eventsMod.normalize(stream, prompt, ws)
+    events = bench.localizeSkillNames(eventsMod.normalize(stream, prompt, ws), bench.localNames(receipt, arm["skills"]))
     paths.writeJson(book / "events.json", events)
     (book / "final.diff").write_text(workspace.finalDiff(ws, trialDir), encoding="utf-8")
     if spec.get("probe"):

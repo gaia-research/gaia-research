@@ -61,6 +61,10 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
     or the first time the freeze no longer matches the disk. Quiet by default: progress lines carry the trial id, the
     failure class and the wall time; endpoint values go only to files unless showEndpoints is set, so an orchestrating
     agent's context is not exposed to results while it still steers the run."""
+    if concurrency > 1 and (ctx.proto.get("launch") or {}).get("confinement") == "disclosed-none":
+        # without OS confinement the launcher's cross-arm-isolation check is not-met: concurrent siblings are readable
+        raise SystemExit("refusing --concurrency > 1 with launch.confinement disclosed-none: without OS confinement a "
+                         "running trial can read its siblings (launcher check cross-arm-isolation not-met)")
     stop = threading.Event()
     lock = threading.Lock()
     done = []
