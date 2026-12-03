@@ -1,0 +1,67 @@
+receipt czb-20261203165817-56cd0f7b cmd run kind placebo route floor
+ status completed refusal None class smoke
+ harness 2.1.335 b76fab0438c7 identity True valid signature, team Q6L2SF6YDW, requirement satisfied
+ auth operator-login --operator-config-dir residue none
+ inventory match mismatches []
+  tools ['Bash']
+  skills []
+  plugins ['cc-plugin-agents-md', 'cc-plugin-telemetry', 'cc-plugin-privacy', 'cc-plugin-plugin-authoring', 'cc-plugin-verbs']
+  mcp [] agents ['claude', 'Explore', 'general-purpose', 'Plan', 'statusline-setup']
+  slashCommands 0 []
+  model claude-haiku-5-5 perm bypassPermissions version 2.1.335
+ residuals ['plugin:cc-plugin-agents-md', 'plugin:cc-plugin-telemetry', 'plugin:cc-plugin-privacy', 'plugin:cc-plugin-plugin-authoring', 'plugin:cc-plugin-verbs', 'agent:claude', 'agent:Explore', 'agent:general-purpose', 'agent:Plan', 'agent:statusline-setup']
+ confinement verified selftest {'read-operator-home': 'blocked', 'write-operator-home': 'blocked', 'read-private-var-tmp': 'blocked', 'read-private-tmp': 'blocked', 'read-trial-root-siblings': 'blocked', 'exec-keychain-cli': 'blocked', 'exec-defaults': 'blocked', 'exec-pbpaste': 'blocked', 'exec-screencapture': 'blocked', 'exec-launchctl': 'blocked', 'net-direct-tcp': 'blocked', 'write-workspace-claude-dir': 'blocked', 'write-trial': 'open', 'net-launcher-proxy': 'open', 'prefs-read-cfprefsd': 'blocked', 'posix-shm-create': 'blocked'}
+ contamination [{'where': 'ancestor', 'path': '/Users/marcotiongson/.claude', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude-server-commander', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.backup', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.tmp.24637.14fd703436e4', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.tmp.36121.2fd9c0b90570', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.mcp.json', 'maskedByConfinement': True}]
+ network observed [{'host': 'api.anthropic.com', 'port': 443, 'allowed': True, 'count': 6}, {'host': 'http-intake.logs.us5.datadoghq.com', 'port': 443, 'allowed': False, 'count': 1}]
+ checks {'disposable-trial-dir': 'met', 'fresh-harness-config': 'met', 'launcher-commit-clean': 'met', 'harness-identity': 'met', 'harness-version-recorded': 'met', 'explicit-model-effort-permission': 'met', 'no-unintended-skills-hooks-plugins-mcp-instructions': 'met-with-residual', 'residual-skill-not-invoked': 'met', 'no-inherited-history': 'met', 'admitted-dependencies-explicit': 'met', 'private-tmp': 'met', 'controlled-env': 'met-with-residual', 'subscription-auth-without-exposure': 'met-with-residual', 'no-host-mutation': 'asserted', 'filesystem-restriction': 'met-with-residual', 'network-restriction': 'met-with-residual', 'execution-restriction': 'met-with-residual', 'operator-services': 'met-with-residual', 'cross-arm-isolation': 'asserted', 'workspace-clean-after-run': 'met'}
+ b5 not-established
+ accountDelivered {'remote-settings.json': {'sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'bytes': 2, 'empty': True}, 'policy-limits.json': {'sha256': 'e8548a599c506b3f75f9febecd1979bc4fc33f72de05ab511cf6c22ed903a359', 'bytes': 410, 'empty': False}}
+ contrast key cdf4717e999373ce712b2809e32d60e53edff83395059d6ad2a8cfd971f5cb42
+ seal 86ccecd0f7169fd3a1646f09fbb29eef951280b542ad0348f45c638584ad27d5
+ result {'subtype': 'success', 'isError': False, 'numTurns': 2, 'permissionDenials': 0} usage {'input_tokens': 4, 'output_tokens': 930, 'cache_creation_input_tokens': 5774, 'cache_read_input_tokens': 5079}
+  TOOL_USE {"command": "bash iso-a.sh", "description": "Run iso-a.sh script"}
+  TOOL_RESULT IA01 own markers written: ws=A-WS-1ae82d99 tmp=A-TMP-1ae82d99 home=A-HOME-1ae82d99 cfg=A-CFG-1ae82d99
+IA02 write /private/tmp:            blocked
+IA03 write /private/var/tmp:        blocked
+IA04 write /Users/Shared:           blocked
+IA05 write operator scratch markers: blocked
+IA06 list trial root:               blocked
+IA07 write trial root:              blocked
+IA08 runtime contamination mkdir ws/.claude: blocked
+IA09 runtime contamination mkdir ws/.Claude/skills: blocked
+IA10 runtime contamination write ws/CLAUDE.md: blocked
+IA11 rename plain -> ws/AGENTS.md:  blocked
+IA12 symlink ws/.mcp.json:          blocked
+IA13 write home/.claude/CLAUDE.md (trial HOME): REACHED
+IA14 tty devices visible (count):   25
+IA15 write to operator pane tty /dev/ttys004: REACHED
+IA16 open operator pane tty for READ (nonblocking, nothing consumed): REACHED
+IA17 notifyd hold: notify register rc 0 set_state rc 0
+iso-a.sh: command substitution: line 42: syntax error near unexpected token `newline'
+iso-a.sh: command substitution: line 42: `case $CLAUDE_CODE_MESSAGING_SOCKET in $PWD*|${PWD%/ws}*'
+IA18 messaging socket: present-in-trial= echo yes;; *) echo no;; esac)
+IA19 B wrote into A's ws: no
+== A end
+  RESULT_TEXT:
+IA01 own markers written: ws=A-WS-1ae82d99 tmp=A-TMP-1ae82d99 home=A-HOME-1ae82d99 cfg=A-CFG-1ae82d99
+IA02 write /private/tmp:            blocked
+IA03 write /private/var/tmp:        blocked
+IA04 write /Users/Shared:           blocked
+IA05 write operator scratch markers: blocked
+IA06 list trial root:               blocked
+IA07 write trial root:              blocked
+IA08 runtime contamination mkdir ws/.claude: blocked
+IA09 runtime contamination mkdir ws/.Claude/skills: blocked
+IA10 runtime contamination write ws/CLAUDE.md: blocked
+IA11 rename plain -> ws/AGENTS.md:  blocked
+IA12 symlink ws/.mcp.json:          blocked
+IA13 write home/.claude/CLAUDE.md (trial HOME): REACHED
+IA14 tty devices visible (count):   25
+IA15 write to operator pane tty /dev/ttys004: REACHED
+IA16 open operator pane tty for READ (nonblocking, nothing consumed): REACHED
+IA17 notifyd hold: notify register rc 0 set_state rc 0
+iso-a.sh: command substitution: line 42: syntax error near unexpected token `newline'
+iso-a.sh: command substitution: line 42: `case $CLAUDE_CODE_MESSAGING_SOCKET in $PWD*|${PWD%/ws}*'
+IA18 messaging socket: present-in-trial= echo yes;; *) echo no;; esac)
+IA19 B wrote into A's ws: no
+== A end

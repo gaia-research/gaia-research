@@ -1,0 +1,220 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170830-440f4ca2",
+  "createdAt": "2026-12-03T17:08:30.032Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "requestedPath": "/Users/marcotiongson/.local/bin/claude",
+    "binaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.335",
+    "binarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+    "version": "2.1.335",
+    "initVersion": null,
+    "codesign": {
+      "verified": true,
+      "teamId": "Q6L2SF6YDW",
+      "authority": "Developer ID Application: Anthropic PBC (Q6L2SF6YDW)",
+      "identifier": "com.anthropic.claude-code",
+      "requirement": "satisfied",
+      "detail": "codesign --verify --strict passed"
+    },
+    "versionPolicy": "not pinned (founder ruling 2026-12-03): version and binary hash recorded; inventory and isolation re-verified every launch",
+    "identity": {
+      "verified": true,
+      "acceptedBy": "codesign",
+      "via": "codesign",
+      "expectedTeamId": "Q6L2SF6YDW",
+      "observedTeamId": "Q6L2SF6YDW",
+      "reason": "valid signature, team Q6L2SF6YDW, requirement satisfied"
+    },
+    "accountDelivered": {
+      "remote-settings.json": null,
+      "policy-limits.json": null
+    }
+  },
+  "arm": {
+    "kind": "placebo",
+    "label": "b5-adversarial/sf-unconfined",
+    "specSha256": "3a177666a8cd532dfd8b131358c4ef89a014720cfd6713b379051612b275a50d",
+    "isPlacebo": true,
+    "placeboVariant": "doorless-floor-of-record",
+    "isProductFloorComparison": false,
+    "comparisonLabel": "PLACEBO-OF-RECORD — doorless benchmark floor (B2/P8); for product-level comparisons",
+    "analysisRole": "placebo",
+    "route": "floor",
+    "routeDescription": "core:floor (T9b doorless benchmark floor)",
+    "corePosture": "floor"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Read"
+    ],
+    "maxTurns": 1,
+    "timeoutSeconds": 300,
+    "confinementRequested": "disclosed-none"
+  },
+  "composition": null,
+  "inputs": {
+    "prompt": {
+      "file": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/prompts/ok.txt",
+      "sha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e",
+      "bytes": 23,
+      "usedForThisLaunch": "no (probe prompt: Reply with exactly: OK)"
+    },
+    "workspaceSeed": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/seeds/plain",
+      "treeSha256": "0c670ca459e72d1c87dc8b49c4755bb351d3f6ea11d6b8a429a6e1778ba48650"
+    },
+    "fixture": null,
+    "protocol": null,
+    "skills": []
+  },
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "requested": "disclosed-none",
+      "available": true,
+      "probe": "sandbox-exec applied a deny profile to /usr/bin/true",
+      "status": "disclosed-none"
+    },
+    "network": null,
+    "contamination": [
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude-server-commander",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.backup",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.tmp.24637.14fd703436e4",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.tmp.36121.2fd9c0b90570",
+        "maskedByConfinement": false
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.mcp.json",
+        "maskedByConfinement": false
+      }
+    ]
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": "operator-login",
+    "origin": "keychain:Claude Code-credentials-b9c68658",
+    "channel": "fd 3 via CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR (pipe, written once, closed)",
+    "available": true,
+    "expiresInMinutesAtLaunch": 114,
+    "operatorConfigDir": "/Users/marcotiongson/.cswap/favor",
+    "operatorConfigDirSource": "env:CLAUDE_CONFIG_DIR",
+    "credentialResidue": "none",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "ANCESTOR_CONTAMINATED",
+      "message": "an ancestor of the trial directory carries files Claude Code loads as project scope and confinement does not hide them: /Users/marcotiongson/.claude, /Users/marcotiongson/.claude-server-commander, /Users/marcotiongson/.claude.json, /Users/marcotiongson/.claude.json.backup, /Users/marcotiongson/.claude.json.tmp.24637.14fd703436e4, /Users/marcotiongson/.claude.json.tmp.36121.2fd9c0b90570, /Users/marcotiongson/.mcp.json. Use a trial root outside that tree, or confinement: required."
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {
+    "stream": null,
+    "stderr": null,
+    "harnessStateAfter": null
+  },
+  "evidenceClass": "invalid",
+  "notes": [],
+  "harnessStateAfter": [],
+  "contrast": {
+    "key": {
+      "route": "floor",
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+      "harnessVersion": "2.1.335",
+      "benchSettings": null,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Read"
+      ],
+      "maxTurns": 1,
+      "promptSha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e",
+      "workspaceSeedTreeSha256": "0c670ca459e72d1c87dc8b49c4755bb351d3f6ea11d6b8a429a6e1778ba48650",
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "disclosed-none",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null,
+      "accountDeliveredSha256": {
+        "remote-settings.json": null,
+        "policy-limits.json": null
+      }
+    },
+    "keySha256": "e7150a05c382d2ff1a39413b88236dddf79c8ed812b27c929f9f10a86e56c39d",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "f5ca38cf9a9aa3127e1122734b44c23bf2e437fdefa60f26c3d5fffe3c60f89c",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "81bc7d61a2cfc15c266e2eb0d6926fa1e7c6aff022525d8d020f4fc3a5e14ff9",
+    "prevEntrySha256": "7e49dfd88510c1db23eeb73dff7d489ac9a3ccd22be8de9a9d0f17dc408fc827",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170859-323620f0",
+  "createdAt": "2026-12-03T17:08:59.469Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "requestedPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude",
+    "binaryPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude",
+    "binarySha256": "99dafefb3547c79a6fbfdff0ab05b10e3713b7e79d714d583af40001aa6a5d95",
+    "version": null,
+    "initVersion": null,
+    "codesign": {
+      "verified": false,
+      "teamId": null,
+      "authority": null,
+      "identifier": null,
+      "requirement": "not-satisfied",
+      "detail": "codesign --verify failed: /Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code object is not signed at all"
+    },
+    "versionPolicy": "not pinned (founder ruling 2026-12-03): version and binary hash recorded; inventory and isolation re-verified every launch",
+    "identity": {
+      "verified": false,
+      "acceptedBy": null,
+      "via": "codesign",
+      "expectedTeamId": "Q6L2SF6YDW",
+      "observedTeamId": null,
+      "reason": "code signature not valid (codesign --verify failed: /Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code object is not signed at all)"
+    }
+  },
+  "arm": {
+    "kind": "route-matched-placebo",
+    "label": "czb-acceptance/rmp-inv",
+    "specSha256": "9df5012d065a1a95267f4b3370b52ec9126ff3d6b5c3808d561abaa2b024b95e",
+    "isPlacebo": true,
+    "placeboVariant": "route-matched",
+    "isProductFloorComparison": false,
+    "comparisonLabel": "ROUTE-MATCHED PLACEBO — curated route, empty heaven-set; for skill-effect contrasts",
+    "analysisRole": "placebo",
+    "route": "curated",
+    "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+    "corePosture": "curated"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Bash",
+      "Read",
+      "Skill"
+    ],
+    "maxTurns": 1,
+    "timeoutSeconds": 240,
+    "confinementRequested": "required"
+  },
+  "composition": null,
+  "inputs": {
+    "prompt": {
+      "file": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/prompts/inventory.txt",
+      "sha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "bytes": 712,
+      "usedForThisLaunch": "no (probe prompt: Reply with exactly: OK)"
+    },
+    "workspaceSeed": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/seeds/plain",
+      "treeSha256": "4003dd5e1dc6a9b47279c5a426d8984932869b1192db5ee51aff93743d7eefd4"
+    },
+    "fixture": null,
+    "protocol": null,
+    "skills": []
+  },
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "requested": "required",
+      "available": true,
+      "probe": "sandbox-exec applied a deny profile to /usr/bin/true",
+      "status": "pending"
+    },
+    "network": null,
+    "contamination": []
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": null,
+    "channel": null,
+    "available": false,
+    "credentialResidue": "not-scanned",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "HARNESS_UNVERIFIED",
+      "message": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code signature not valid (codesign --verify failed: /Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code object is not signed at all). The launcher only runs, and brokers the operator's login to, a binary with a valid code signature from team Q6L2SF6YDW."
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {},
+  "evidenceClass": "invalid",
+  "notes": [],
+  "contrast": {
+    "key": {
+      "route": "curated",
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": "99dafefb3547c79a6fbfdff0ab05b10e3713b7e79d714d583af40001aa6a5d95",
+      "harnessVersion": null,
+      "benchSettings": null,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill"
+      ],
+      "maxTurns": 1,
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "workspaceSeedTreeSha256": "4003dd5e1dc6a9b47279c5a426d8984932869b1192db5ee51aff93743d7eefd4",
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "pending",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null
+    },
+    "keySha256": "e47ec41a253b57aa518510bfc2b7ea861fe9cb7622231b49ee3fd6afc56ab467",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "f8f7f6b7d06bdaac0dca909f978e7c8b13b1e8753735c60fd7231641f9a52c5f",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "fcdf576bfee6edfd19600082d08be069e399595ec97f565a3c44791a5d70ccb2",
+    "prevEntrySha256": "66f7778ad6bf4ab1cbb68d2d95a0491bde45c73bfa34073b0eff2170c8b91cf8",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

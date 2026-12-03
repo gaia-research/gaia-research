@@ -1,0 +1,1 @@
+claude-zero-bench: refused: ENV_FORBIDDEN: env.MAX_THINKING_TOKENS may not be set by a spec (credential-like name)

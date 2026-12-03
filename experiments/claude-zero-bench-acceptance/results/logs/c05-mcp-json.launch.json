@@ -1,0 +1,1 @@
+{"status":"refused","exitCode":null,"evidenceClass":"invalid","receiptPath":"/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/refused-czb-20261203165641-28d557e9.receipt.json","streamPath":null,"trialDir":null,"cwd":null,"refusal":{"code":"SEED_CONTAMINATED","message":"workspace seed contains instruction/config/hook files that would load into the session: ws/.MCP.JSON"}}
