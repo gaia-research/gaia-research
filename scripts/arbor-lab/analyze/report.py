@@ -61,7 +61,7 @@ def render(summary) -> str:
     if summary.get("jointEndpoint"):
         out.append("- Joint endpoint (Amendment 3 item 6, computed from the evaluator's endpoints, boolean, missing when a component is missing): "
                    "%s = %s" % (summary["jointEndpoint"]["id"], summary["jointEndpoint"]["definition"]))
-    out += ["- Path scan (analysis/contamination.json): %d trial records scanned; flagged trials: %s" % (
+    out += ["- Path scan (analysis/contamination.json): %d trial records of this model scanned; flagged trials: %s" % (
         summary["contaminationOverlay"]["scannedTrials"], ", ".join(summary["contaminationOverlay"]["flaggedTrials"]) or "none"),
         "- Trials recorded %d, counted %d, flagged turn-limit (counting) %d, excluded by class: %s" % (
             summary["trialsRecorded"], summary["trialsCounted"], summary["trialsTurnLimit"],

@@ -526,6 +526,16 @@ def trialLine(r, table) -> dict:
             "claudeCodeVersion": rec.get("claudeCodeVersion")}
 
 
+def modelOverlay(expDir, model, scanData) -> dict:
+    """Path-scan overlay for one model: the scanned and flagged trial ids of this model's records only. Before
+    2026-12-03 `scannedTrials` counted every model's records, so adding trials of another model changed this summary's
+    bytes (and the digest of the drafts that hash it) without changing any measured value."""
+    mine = {ref["trialId"] for ref in common.loadTrialRefs(expDir) if ref["record"].get("model") == model}
+    scanned = [t for t in scanData.get("scanned", []) if t in mine]
+    return {"scope": "records of this model (matrix and calibration)", "scannedTrials": len(scanned),
+            "flaggedTrials": sorted(t for t in scan.overlayIds(scanData) if t in mine)}
+
+
 def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
     proto, expDir = common.loadProtocol(protoPath)
     if model not in proto["models"]:
@@ -557,7 +567,9 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
         "gate": {k: v for k, v in gate.items() if k != "path"},
         "departureAndCostRun": gate["status"] == "FAIL",
         "jointEndpoint": {"id": jn, "definition": joint.definitions.get(jn)} if jn else None,
-        "contaminationOverlay": {"scannedTrials": len(scanData.get("scanned", [])), "flaggedTrials": sorted(scan.overlayIds(scanData))},
+        # HARNESS-CHANGES 2026-12-03: restricted to this model's records (matrix and calibration), so a per-model summary,
+        # and the digest of every draft that hashes it, depends only on that model's trials.
+        "contaminationOverlay": modelOverlay(expDir, model, scanData),
         "rules": {"bootstrap": "unpaired percentile, %d resamples, seed %d, 90%% interval from the %dth and %dth of the sorted resampled differences, trials resampled within each arm"
                               % (stats.bootstrapResamples, stats.bootstrapSeed, round(0.05 * stats.bootstrapResamples), stats.bootstrapResamples - round(0.05 * stats.bootstrapResamples)),
                   "margin": "0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for "

@@ -1018,5 +1018,34 @@ class AmendmentSixTests(unittest.TestCase):
         self.assertRegex(md, r"\| named-vs-placebo \(named vs placebo\) \| 1 (inconclusive|not-testable|no-difference-observed|difference-observed) \|")
 
 
+class PerModelDigestTests(unittest.TestCase):
+    """HARNESS-CHANGES 2026-12-03, defect 1: a per-model summary and the drafts that hash it depend only on that model."""
+
+    def testAnotherModelsTrialsDoNotChangeThisModelsBytes(self):
+        trials = six("placebo", [{"flag": 1, "steps": 2}] * 6) + [
+            (record("exp-x__m1__named__r%d" % i, "named", {"flag": 0, "steps": 0}), [skillEvent("executing-plans")]) for i in range(1, 7)]
+        env = Env(self, trials, target=dict(ReceiptTests.target))
+        env.protocol["models"] = ["m1", "m2"]
+        common.writeJson(env.exp / "protocol.json", env.protocol)
+        out1 = receipts.emit(env.proto, "m1")
+        summary1 = (env.exp / "analysis" / "summary-m1.json").read_bytes()
+        md1 = (env.exp / "analysis" / "summary-m1.md").read_bytes()
+        draft1 = out1["written"][0].read_bytes()
+        # another model's matrix and calibration trials, one of them flagged by the path scan
+        other = [(record("exp-x__m2__placebo__r%d" % i, "placebo", {"flag": 1, "steps": 2}, model="m2"), []) for i in range(1, 4)]
+        other.append((record("exp-x__m2__placebo__calib1", "placebo", {"steps": 2}, tag="calib", model="m2"), []))
+        other.append((record("exp-x__m2__named__r1", "named", {"steps": 0}, model="m2"),
+                      [{"i": 1, "type": "tool_use", "tool": "Read", "id": "r1", "filePath": str(env.tmp / "wt" / "upstream" / "x")}]))
+        env.addTrials(other)
+        out2 = receipts.emit(env.proto, "m1")
+        self.assertIn("exp-x__m2__named__r1", {f["trialId"] for f in common.readJson(env.exp / "analysis" / "contamination.json")["flagged"]})
+        self.assertEqual((env.exp / "analysis" / "summary-m1.json").read_bytes(), summary1)
+        self.assertEqual((env.exp / "analysis" / "summary-m1.md").read_bytes(), md1)
+        self.assertEqual(out2["written"][0].read_bytes(), draft1)
+        s2 = common.readJson(env.exp / "analysis" / "summary-m2.json") if (env.exp / "analysis" / "summary-m2.json").exists() else analyze.analyzeExperiment(env.proto, "m2")
+        self.assertEqual(s2["contaminationOverlay"]["scannedTrials"], 5)
+        self.assertEqual(s2["contaminationOverlay"]["flaggedTrials"], ["exp-x__m2__named__r1"])
+
+
 if __name__ == "__main__":
     unittest.main()

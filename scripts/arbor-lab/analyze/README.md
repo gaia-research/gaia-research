@@ -20,6 +20,7 @@ tools/lab-analyze   <protocol> --model <id>       # analysis/summary-<id>.json, 
 tools/lab-receipts  <protocol> --model <id>       # arbor-proposal/<contrast>.<id>.receipt.json | .edge-observation.json, PENDING.md
 tools/lab-rollup    <experiments-dir> [--prefix arbor-i-]     # <experiments-dir>/arbor-i-campaign/results/rollup.json and rollup.md
 tools/lab-score-all <experiments-dir> [--prefix arbor-i-]     # scan, analyze per model, receipts, then one roll-up; prints paths and counts only
+tools/lab-compare-outputs <experiments-copy-A> <experiments-copy-B>  # key paths that differ between two analysed copies (invariance proofs)
 python3 -B -m unittest discover -s analyze/tests -t . -v
 ```
 
@@ -178,6 +179,13 @@ cd /Users/marcotiongson/arbor-wt/tree && PYTHONPATH=src python3 -m gaia_cli dev 
 
 `check` resolves `target.declarationSha256` and `claimId` against the Tree's committed declarations. `lint` is advisory: the
 tool's drafts produce 0 errors and 0 warnings on every synthetic and scratch-copy draft tried.
+
+## Changes after scoring
+
+Changes to these tools after the campaign was scored are dated in `experiments/arbor-i-campaign/HARNESS-CHANGES.md`, each
+with its invariance proof. 2026-12-03: `contaminationOverlay` in `summary-<model>.json` counts and lists only the records of
+that model (it used to count every model's), so a per-model summary and the digest of the drafts that hash it no longer
+change when another model's trials are added. No measured value of the campaign changed.
 
 ## lab-rollup
 
