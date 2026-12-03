@@ -4,7 +4,7 @@
 
 Every trial is launched by claude-zero-bench; without it lab-run refuses (no native path, no fallback). Requires a PASS
 permission preflight and, for every model, a gate-<model>.json with status PASS for the current freeze, which implies the
-suitability class informative. Treatment arms (any arm with skills) refuse otherwise; the only override is
+suitability class informative. Otherwise lab-run refuses to launch the treatment arms (any arm with skills); the only override is
 --negative-control-override, accepted only when the protocol pre-registers suitability.negativeControl true, and recorded in
 the run-order file and in every affected record (gate NEGATIVE_CONTROL_OVERRIDE). Writes run-order-<UTC>.json (never
 overwritten) before the first trial, skips trial ids with a complete record, writes a STOP file on the first QUOTA_OR_AUTH or

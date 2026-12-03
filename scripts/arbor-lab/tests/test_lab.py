@@ -936,6 +936,54 @@ class E2EFindingTest(BenchCase):
         self.assertEqual(on["study"]["kind"], "qualification")
         self.assertEqual(schemacheck.check(on, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
 
+    def test_qualification_study_seals_into_its_own_ledger(self):
+        # doc-gaps item 1: a qualification study's receipts go to <experiment>/ledger/receipts.jsonl, never the
+        # operator's default ledger, and verify against it; a research study leaves the launcher's default alone
+        os.environ.pop(bench.LEDGER_ENV, None)
+        _, rec = self.one()  # research protocol (bench-smoke): default ledger
+        self.assertIsNone(bench.ledgerFor(self.proto, self.pp.parent))
+        self.assertFalse((self.pp.parent / bench.STUDY_LEDGER).exists())
+        self.assertNotEqual(rec["launchReceipt"]["ledgerPath"], bench.STUDY_LEDGER)
+        proto = dict(self.proto, study={"kind": "qualification", "subject": "qualification/kestrel-marker",
+                                        "authorization": "experiments/x/PROGRAM.md"})
+        self.pp.write_text(json.dumps(proto))
+        freeze.write(self.pp, self.root, refreeze=True)
+        ctx, rec = self.one()
+        led = ctx.expDir / bench.STUDY_LEDGER
+        self.assertTrue(led.is_file())
+        receipt = paths.readJson(ctx.expDir / rec["launchReceipt"]["path"])
+        self.assertIn(receipt["receiptId"], led.read_text())
+        self.assertEqual(rec["launchReceipt"]["ledgerPath"], bench.STUDY_LEDGER)
+        self.assertTrue(rec["launchReceipt"]["sealVerified"])
+        self.assertEqual(schemacheck.check(rec, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+        # an explicit CLAUDE_ZERO_BENCH_LEDGER (a scratch or acceptance run) wins
+        with mock.patch.dict(os.environ, {bench.LEDGER_ENV: str(self.t / "scratch.jsonl")}):
+            self.assertEqual(bench.ledgerFor(proto, ctx.expDir), self.t / "scratch.jsonl")
+
+    def test_calibration_anchor_count(self):
+        # doc-gaps item 3: formal minimum 1 (validated); a qualification study is warned off anything but 2
+        bad = json.loads(json.dumps(self.proto))
+        bad["calibration"]["n"] = 0
+        self.assertTrue(any("calibration.n" in e for e in protocol.validate(bad)))
+        q = dict(self.proto, study={"kind": "qualification", "subject": "qualification/kestrel-marker",
+                                    "authorization": "x"})
+        q["calibration"] = dict(self.proto["calibration"], n=1)
+        self.assertTrue(any("calibrates with 2 anchor runs" in w for w in protocol.sizeFindings(q)[1]))
+        q["calibration"]["n"] = 2
+        self.assertFalse(any("anchor runs" in w for w in protocol.sizeFindings(q)[1]))
+        self.assertFalse(any("anchor runs" in w for w in protocol.sizeFindings(self.proto)[1]))  # research: no rule
+
+    def test_gate_reason_says_what_lab_run_will_do(self):
+        # doc-gaps item 7: the reason describes lab-run's refusal, not the model
+        cal = {"arm": "placebo", "n": 1, "metric": "codeword-present",
+               "rule": {"type": "count-with-value", "value": 1, "min": 0, "max": 0}}
+        runs = [{"trialId": "t1", "value": 0, "counted": True, "failureClass": None}]
+        g = gate.receipt("e", "m", "f", cal, runs, suit={"class": "saturated"})
+        self.assertEqual(g["status"], "FAIL")
+        self.assertIn("suitability class saturated: lab-run will refuse the treatment arms (arms with skills) for this "
+                      "cell; only a pre-registered --negative-control-override runs them", g["reasons"])
+        self.assertNotIn("treatment arms refuse", " ".join(g["reasons"]))
+
     def test_fixture_protocol_is_portable(self):
         raw = BENCH_PROTO.read_text()
         self.assertNotIn("/Users/", raw)
