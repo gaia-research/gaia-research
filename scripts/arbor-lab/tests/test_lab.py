@@ -424,7 +424,7 @@ class LauncherSeamTest(BenchCase):
                  "key-tampered": "does not match its contrast.key",
                  "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
                  "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
-                 "version-mismatch": "stream reports Claude Code", "refuse": "refusal CONFINEMENT_UNAVAILABLE"}
+                 "version-mismatch": "stream reports Claude Code", "refuse-spec": "refusal ENV_FORBIDDEN"}
         for m, why in cases.items():
             with self.subTest(mode=m):
                 self.mode(m)
@@ -613,6 +613,55 @@ class LauncherSeamTest(BenchCase):
         recs = runner.execute(ctx, self.entries(ctx), lambda e: "PASS", log=lambda *_: None)
         self.assertEqual(recs, [])
         self.assertTrue(runner.stopFile(ctx.expDir).is_file())
+
+    def test_environment_refusals_stop_the_run_and_are_rerun_after_the_fix(self):
+        # E2E F2: a refusal meaning no trial can run here stops the batch like QUOTA_OR_AUTH; never one more launch fault
+        cases = {"refuse-auth": classify.QUOTA, "refuse": classify.ENVIRONMENT, "refuse-harness": classify.ENVIRONMENT}
+        for m, cls in cases.items():
+            with self.subTest(mode=m):
+                self.mode(m)
+                ctx = self.ctx()
+                runner.stopFile(ctx.expDir).unlink(missing_ok=True)
+                e = self.entries(ctx)
+                for x in e:
+                    d = trial.recordDir(ctx.expDir, "matrix", x["trialId"])
+                    if d.exists():
+                        shutil.rmtree(d)
+                lines = []
+                recs = runner.execute(ctx, e, lambda x: "PASS", log=lines.append)
+                self.assertEqual([r["failureClass"] for r in recs], [cls])  # the second arm was never launched
+                self.assertTrue(runner.stopFile(ctx.expDir).is_file())
+                self.assertTrue(any("not launched" in x for x in lines))
+                self.assertTrue(any("wall=none (no model launch)" in x for x in lines))
+                self.assertFalse(trial.isComplete(ctx.expDir, e[0]["trialId"], ctx.freezeId))
+                self.assertFalse(recs[0]["countsInComparison"])
+                self.assertEqual(schemacheck.check(recs[0], paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+                detail = recs[0]["failureDetail"]
+                self.assertNotIn("claude session", detail)
+                if cls == classify.QUOTA:
+                    self.assertIn("CLAUDE_CONFIG_DIR", detail)
+                    self.assertIn("--operator-config-dir", detail)
+        self.mode("clean")
+        runner.stopFile(ctx.expDir).unlink()
+        recs = runner.execute(ctx, self.entries(ctx), lambda x: "PASS", log=lambda *_: None)
+        self.assertEqual([r["failureClass"] for r in recs], [None, None])  # rerun after the fix, old record kept
+        self.assertTrue(list((ctx.expDir / "trials-excluded").glob("*")))
+
+    def test_launcher_auth_options_are_passed_through(self):
+        out = self.t / "args.json"
+        self.mode("clean", FAKE_BENCH_ARGS_OUT=str(out))
+        args = bench.launchArgs("~/cfg-dir", None)
+        self.assertEqual(args, ["--operator-config-dir", str(Path("~/cfg-dir").expanduser())])
+        ctx = runner.Context(self.pp, self.root, str(self.runs), args)
+        rec = runner.execute(ctx, self.entries(ctx, ("placebo",)), lambda e: "PASS", log=lambda *_: None)[0]
+        self.assertIsNone(rec["failureClass"])
+        self.assertEqual(json.loads(out.read_text()), args)
+        self.assertNotIn("cfg-dir", json.dumps(rec))  # the login location is passed, never recorded
+        for name in ("lab-preflight", "lab-calibrate", "lab-run"):  # the three commands take the launcher's auth options
+            p = self.bin(name, "--help")
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("--operator-config-dir", p.stdout)
+            self.assertIn("--auth-token-file", p.stdout)
 
     def test_quota_record_is_kept_when_rerun(self):
         ctx = self.ctx()

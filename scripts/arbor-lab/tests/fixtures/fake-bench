@@ -15,9 +15,10 @@ Shaped on the installed release 948a54d too: arm.route (floor / curated / produc
 route-matched-placebo, contrast.key / contrast.keySha256 over the comparison-relevant fields (prompt included, arm not),
 inventory.residualSurface, and the launcher-commit-clean check.
 
-FAKE_BENCH_MODE: clean (default) | refuse | no-receipt | dirty-isolation | contaminated | no-tmp-check | extra-skill |
+FAKE_BENCH_MODE: clean (default) | refuse (CONFINEMENT_UNAVAILABLE) | refuse-auth | refuse-harness | refuse-spec | no-receipt | dirty-isolation | contaminated | no-tmp-check | extra-skill |
                  deny | version-mismatch | timeout | not-checked | unmasked-ancestor | foreign-skill | surface-vary |
                  dirty-launcher | key-tampered
+FAKE_BENCH_ARGS_OUT: file the fake writes its launch options (after `run --spec <file>`) to, as JSON.
 FAKE_BENCH_DENY: the Bash command reported as denied in mode deny.
 FAKE_BENCH_PROBE_OUT: file the fake agent writes its cwd, TMPDIR, environment names and siblings to.
 FAKE_BENCH_RUN_COMMANDS: newline-separated Bash commands the fake agent reports as run."""
@@ -69,9 +70,13 @@ def main(argv):
     if argv[:1] == ["--version"]:
         print("claude-zero-bench " + VERSION)
         return 0
-    if argv[:2] != ["run", "--spec"] or len(argv) != 3:
-        print("usage: fake-bench run --spec <file>", file=sys.stderr)
+    extra = argv[3:]
+    if argv[:2] != ["run", "--spec"] or len(argv) < 3 or len(extra) % 2 or any(
+            k not in ("--operator-config-dir", "--auth-token-file") for k in extra[::2]):
+        print("usage: fake-bench run --spec <file> [--operator-config-dir DIR] [--auth-token-file FILE]", file=sys.stderr)
         return 2
+    if os.environ.get("FAKE_BENCH_ARGS_OUT"):
+        Path(os.environ["FAKE_BENCH_ARGS_OUT"]).write_text(json.dumps(extra))
     specText = Path(argv[2]).read_text()
     spec = json.loads(specText)
     mode = os.environ.get("FAKE_BENCH_MODE", "clean")
@@ -87,9 +92,16 @@ def main(argv):
     if hashing.treeV1(spec["workspace"]["seed"]) != spec["workspace"]["sha256"]:
         rpath.write_text(json.dumps(refuseReceipt(spec, "SEED_HASH_MISMATCH", "seed")))
         return 3
-    if mode == "refuse":
-        rpath.write_text(json.dumps(refuseReceipt(spec, "CONFINEMENT_UNAVAILABLE", "Seatbelt backend not applicable")))
-        print("claude-zero-bench: refused CONFINEMENT_UNAVAILABLE", file=sys.stderr)
+    refusals = {"refuse": ("CONFINEMENT_UNAVAILABLE", "Seatbelt backend not applicable"),
+                 "refuse-auth": ("AUTH_UNAVAILABLE", "no subscription login for the operator config dir"),
+                 "refuse-harness": ("HARNESS_MISSING", "claude binary not found"),
+                 "refuse-spec": ("ENV_FORBIDDEN", "spec env name forbidden")}
+    if mode in refusals:
+        code, msg = refusals[mode]
+        rpath.write_text(json.dumps(refuseReceipt(spec, code, msg)))
+        print(json.dumps({"status": "refused", "exitCode": 3, "evidenceClass": "invalid", "receiptPath": str(rpath),
+                          "refusal": {"code": code, "message": msg}}))
+        print("claude-zero-bench: refused " + code, file=sys.stderr)
         return 3
     shutil.copytree(spec["workspace"]["seed"], tdir, symlinks=True)
     for d in ("home", "cfg", "tmp", "sess"):

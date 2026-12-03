@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab import paths, preflight, protocol, runner, trial  # noqa: E402
+from lab import classify, paths, preflight, protocol, runner, trial  # noqa: E402
 
 
 def main():
@@ -21,9 +21,10 @@ def main():
     ap.add_argument("--show", action="store_true", help="also print the per-command reasons")
     ap.add_argument("--instruments-root")
     ap.add_argument("--runs-root")
+    runner.addLaunchOptions(ap)
     a = ap.parse_args()
     try:
-        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root, runner.launchArgsOf(a))
     except Exception as exc:
         sys.exit(f"lab-preflight refused: {exc}")
     errs = protocol.requireRunnable(ctx.proto)
@@ -51,8 +52,8 @@ def main():
         recPath = rdir.relative_to(ctx.expDir).as_posix()
         events = paths.readJson(rdir / "events.json") if (rdir / "events.json").exists() else {}
         per = preflight.assess(rec, events, commands)
-        if rec.get("failureClass") == "QUOTA_OR_AUTH":
-            sys.exit("lab-preflight: QUOTA_OR_AUTH stop; no receipt written")
+        if rec.get("failureClass") in classify.STOPS:
+            sys.exit(f"lab-preflight: {rec['failureClass']} stop; no receipt written. {rec.get('failureDetail')}")
     out = preflight.receipt(ctx.proto["experiment"], a.model, ctx.freezeId, commands, per, rec, recPath)
     paths.writeJson(ctx.expDir / preflight.FILE, out)
     print(f"preflight {out['status']}: {len(commands)} declared command(s); wrote {ctx.expDir / preflight.FILE}")

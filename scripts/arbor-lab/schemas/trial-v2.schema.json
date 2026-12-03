@@ -173,6 +173,7 @@
         "LAUNCH_FAULT",
         "POSTURE_DENIAL",
         "CONSTRUCT_DENIAL",
+        "ENVIRONMENT_UNAVAILABLE",
         null
       ]
     },

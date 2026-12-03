@@ -7,7 +7,8 @@ permission preflight and, for every model, a gate-<model>.json with status PASS 
 suitability class informative. Treatment arms (any arm with skills) refuse otherwise; the only override is
 --negative-control-override, accepted only when the protocol pre-registers suitability.negativeControl true, and recorded in
 the run-order file and in every affected record (gate NEGATIVE_CONTROL_OVERRIDE). Writes run-order-<UTC>.json (never
-overwritten) before the first trial, skips trial ids with a complete record, writes a STOP file on the first QUOTA_OR_AUTH.
+overwritten) before the first trial, skips trial ids with a complete record, writes a STOP file on the first QUOTA_OR_AUTH or
+ENVIRONMENT_UNAVAILABLE (launcher refusals such as AUTH_UNAVAILABLE or CONFINEMENT_UNAVAILABLE).
 The closing summary also gives, per model and route, how many launcher contrast keys (prompt excluded) the counting
 records span; trials outside the largest key are named for --rerun-trials (the analysis refuses a mixed-key contrast).
 
@@ -41,9 +42,10 @@ def main():
                     help="run treatment arms without an informative gate; only for a protocol with suitability.negativeControl true")
     ap.add_argument("--instruments-root")
     ap.add_argument("--runs-root")
+    runner.addLaunchOptions(ap)
     a = ap.parse_args()
     try:
-        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root, runner.launchArgsOf(a))
         errs = protocol.requireRunnable(ctx.proto)
         if errs:
             raise RuntimeError("; ".join(errs))

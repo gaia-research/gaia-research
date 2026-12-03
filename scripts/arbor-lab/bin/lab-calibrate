@@ -39,9 +39,10 @@ def main():
     ap.add_argument("--show-values", action="store_true", help="print per-run values and reasons (default: class only)")
     ap.add_argument("--instruments-root")
     ap.add_argument("--runs-root")
+    runner.addLaunchOptions(ap)
     a = ap.parse_args()
     try:
-        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root, runner.launchArgsOf(a))
         errs = protocol.requireRunnable(ctx.proto)
         if errs:
             raise RuntimeError("; ".join(errs))
@@ -56,7 +57,8 @@ def main():
     entries = runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, [a.model], [cal["arm"]], cal["n"], tag="calib")
     recs = runner.execute(ctx, entries, lambda e: "CALIBRATION", a.concurrency)
     if runner.stopFile(ctx.expDir).exists():
-        sys.exit("lab-calibrate: QUOTA_OR_AUTH stop; no gate file written")
+        sys.exit("lab-calibrate: STOP written (QUOTA_OR_AUTH, ENVIRONMENT_UNAVAILABLE or a freeze change); no gate file "
+                 f"written:\n{runner.stopFile(ctx.expDir).read_text()}")
     byId = {r["trialId"]: r for r in recs}
     runs = []
     for e in entries:

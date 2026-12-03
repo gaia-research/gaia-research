@@ -33,7 +33,7 @@ class Context:
     """Everything a batch needs. Resolving the canonical launcher is part of construction: without it nothing is built,
     so lab-run, lab-calibrate and lab-preflight refuse before any trial (bench.LauncherUnavailable)."""
 
-    def __init__(self, protoPath, instrumentsRoot=None, runsRoot=None):
+    def __init__(self, protoPath, instrumentsRoot=None, runsRoot=None, launchArgs=()):
         self.protoPath = Path(protoPath).resolve()
         self.expDir = self.protoPath.parent
         self.instrumentsRoot = instrumentsRoot
@@ -45,6 +45,21 @@ class Context:
         self.instrDir = protocol.instrumentDir(self.proto, instrumentsRoot)
         self.meta = paths.readJson(self.instrDir / "instrument.json")
         self.launcher = bench.identity(bench.resolve())
+        self.launchArgs = list(launchArgs)  # the launcher's auth options (bench.launchArgs); never recorded
+
+
+def addLaunchOptions(ap):
+    """The launcher's auth options on lab-preflight, lab-calibrate and lab-run (E2E finding F2). A Herdr pane or any
+    fresh shell does not inherit the controlling session's CLAUDE_CONFIG_DIR; name the login explicitly."""
+    ap.add_argument("--operator-config-dir", metavar="DIR",
+                    help="passed to claude-zero-bench: read the operator's login for this config dir (default: "
+                         "$CLAUDE_CONFIG_DIR of this shell, else the launcher's default)")
+    ap.add_argument("--auth-token-file", metavar="FILE",
+                    help="passed to claude-zero-bench: a 0600 file holding a `claude setup-token` token")
+
+
+def launchArgsOf(a) -> list:
+    return bench.launchArgs(a.operator_config_dir, a.auth_token_file)
 
 
 def archiveStale(expDir, tid, tag, oldFreezeId) -> Path:
@@ -58,6 +73,7 @@ def archiveStale(expDir, tid, tag, oldFreezeId) -> Path:
 def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFaults=False, log=print, showEndpoints=False,
             extraSpec=None, rerunTrials=()) -> list:
     """Run the entries that lack a complete record for the CURRENT freeze. Stops launching after the first QUOTA_OR_AUTH
+    or ENVIRONMENT_UNAVAILABLE (a launcher refusal meaning no trial can run here, classify.REFUSAL_STOPS)
     or the first time the freeze no longer matches the disk. Quiet by default: progress lines carry the trial id, the
     failure class and the wall time; endpoint values go only to files unless showEndpoints is set, so an orchestrating
     agent's context is not exposed to results while it still steers the run."""
@@ -115,12 +131,14 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
                 **(extraSpec or {})}
         log(f"start {e['trialId']}")
         rec = trial.run(spec, ctx.proto, ctx.expDir, ctx.instrDir, ctx.meta, ctx.freezeId, gateLabelFor(e), ctx.launcher,
-                        ctx.runsRoot, ctx.expectedSkills)
-        line = f"done  {e['trialId']} class={rec['failureClass']} wall={rec['wallSeconds']}s"
+                        ctx.runsRoot, ctx.expectedSkills, ctx.launchArgs)
+        wall = f"{rec['wallSeconds']}s" if rec["wallSeconds"] is not None else "none (no model launch)"
+        line = f"done  {e['trialId']} class={rec['failureClass']} wall={wall}"
         log(line + (f" endpoints={rec['endpoints']}" if showEndpoints else ""))
-        if rec["failureClass"] == classify.QUOTA:
+        if rec["failureClass"] in classify.STOPS:
             writeStop(f"{e['trialId']}: {rec['failureDetail']}")
-            log(f"QUOTA_OR_AUTH on {e['trialId']}: STOP file written, nothing further will launch")
+            log(f"{rec['failureClass']} on {e['trialId']}: STOP file written, nothing further will launch. "
+                f"{rec['failureDetail']}")
         return rec
 
     with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
