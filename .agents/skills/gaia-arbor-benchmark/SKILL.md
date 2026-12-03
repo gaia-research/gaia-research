@@ -39,7 +39,9 @@ and never edit a receipt.
 ## Preconditions
 
 - The gate file, `preflight-permissions.json` and `hashes.json` carry the same `freezeId`.
-- `claude-zero-bench --version` answers (or `ARBOR_LAB_BENCH` names it).
+- `claude-zero-bench --version` answers: the installed release on PATH
+  (`~/.local/bin/claude-zero-bench`, built clean, release 948a54d or later). `ARBOR_LAB_BENCH` is
+  only for the test double.
 - Quota for `arms × repeats` trials is authorized (H1). Tonight a trial took under a minute and
   about one cent of notional list price on Haiku; that is a list price, not a charge.
 - No `experiments/<exp>/STOP`.
@@ -65,8 +67,12 @@ and never edit a receipt.
    `record.json` endpoints, `final.diff`, `events.json` or the raw streams of treatment trials. You
    may read: the run-order file, `trial-dirs.json`, the exit code, and the closing summary `lab-run`
    prints per model and arm (records, excluded, posture denials, construct denials, recorded Claude
-   Code versions). A mix of versions is not a fault (the harness is not pinned); the analysis
-   reports it per contrast.
+   Code versions) and one contrast-key line per model and route. A mix of versions is not a fault
+   (the harness is not pinned); the analysis reports it per contrast. "one contrast key across N
+   counting records" is the normal line. When it reports more than one key (built-in slash-command
+   lists occasionally vary between launches), the line names the trials outside the largest key:
+   rerun exactly those with `... --rerun-trials <id,id>` (old records move to `trials-excluded/`;
+   disclose it). Never pool across keys; the analysis refuses such a contrast anyway.
 4. **Resume after a stop.** On the first QUOTA_OR_AUTH, `lab-run` writes `experiments/<exp>/STOP`,
    launches nothing more and exits 3. After the usage window resets, the lead removes STOP and
    writes one line in the campaign log saying when and why; then rerun the same command. Trial ids
@@ -92,7 +98,10 @@ and never edit a receipt.
    interval, the margins and the fixed words, gate exceptions from the protocol `notes`. Check in
    the analyze README that the Amendment 3 overlays (dangling sibling calls as SKILL_GAP, the path
    scan of item 3, joint endpoints) are implemented in the committed version; if one is not, say so
-   in the report rather than applying it by hand.
+   in the report rather than applying it by hand. For launcher-made trials each contrast also
+   carries a contrast-key verdict: `matched` (one arm key, every prompt the pre-registered one) or
+   `refused` (its words become `not-testable`, no receipt draft is written, and the trials to rerun
+   are listed).
 8. **Hand over** to `gaia-arbor-verify`. Do not write any sentence about what a number means for a
    skill; the summary markdown is numbers only.
 
@@ -107,13 +116,18 @@ and never edit a receipt.
 ## Failure states
 
 - **Exit 3, STOP written.** Quota or auth. Do not retry blindly; see step 4.
-- **`lab-run` refuses: launcher not found.** Install `claude-zero-bench` or set `ARBOR_LAB_BENCH`.
+- **`lab-run` refuses: launcher not found.** Install the `claude-zero-bench` release on PATH. Never
+  fall back to launching `claude`.
 - **`lab-run` refuses the model (no PASS gate, or class not informative, for the current freeze).**
   Calibrate (`gaia-arbor-calibrate`). The negative-control override exists only for a protocol that
   pre-registered it. Never write a gate file by hand.
 - **LAUNCH_FAULT records.** `record.json` `isolation.reasons` names what the receipt failed
-  (unclean check, unmasked contamination, inventory mismatch, missing private TMPDIR). Fix the
-  launcher side; rerun once with `--rerun-faults`.
+  (unclean check, unmasked contamination, inventory mismatch, missing private TMPDIR, a not-met
+  `launcher-commit-clean` from a dirty or unknown launcher build, a route or placebo variant that
+  does not match the arm, a contrast key whose sha256 does not verify). Fix the launcher side;
+  rerun once with `--rerun-faults`.
+- **Contrast key refused in the analysis.** The summary names the differing key fields and the
+  trials outside the largest key; rerun those with `--rerun-trials` and analyse again.
 - **Freeze differs, STOP written mid-run.** A frozen file changed. Nothing more launches. Find the
   change; see the amendment discipline in `gaia-arbor-experiment-plan`.
 - **Exclusion counts uneven across arms.** Report them beside every contrast; uneven exclusion can

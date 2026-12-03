@@ -19,7 +19,8 @@ analyze/   analysis tools (own README); tools/ their command-line wrappers
 schemas/   protocol.schema.json, trial.schema.json (v1, historical records), trial-v2.schema.json, gate.schema.json
 receipts/  the retired 2026-12-02 posture probes (kept for the record)
 tests/     test_lab.py (unittest); fixtures/ (fake-bench launcher, dummy instrument, nonce skill, bench-smoke protocol);
-           smoke/bench-wiring/ (the live launcher wiring proof); smoke/lab-smoke/ (2026-12-02, pre-launcher, historical)
+           smoke/bench-wiring-2/ (the live wiring proof, installed release 948a54d); smoke/bench-wiring/
+           (the same with a scratch install of 76576c2); smoke/lab-smoke/ (2026-12-02, pre-launcher, historical)
 ```
 
 ## The launcher boundary
@@ -29,12 +30,28 @@ tests/     test_lab.py (unittest); fixtures/ (fake-bench launcher, dummy instrum
 | the workspace seed, the prompt file, model, effort, permission posture `dontAsk-allowlist`, tool list, turn limit, timeout, admitted skill directories with tree-v1 hashes, fixture and protocol hashes, an empty per-trial `trialRoot` | copies the seed into a random `<trialRoot>/<12 hex>/`, creates `home/ cfg/ tmp/ sess/` (fresh config, private TMPDIR), admits skills as the plugin `heaven-set`, applies OS confinement (Seatbelt), verifies isolation and inventory fail-closed, launches, writes stream, stderr and `receipt.json` into `<trialRoot>/<id>.out/` | verifies the receipt, evaluates the workspace, classifies, writes the record, which references the receipt by path and sha256 and carries its verdicts |
 
 The request is an arm spec (`gaia.claude-zero-bench.arm-spec/v1`, written to `<experiment>/launch-requests/<trial-id>.json`);
-the command is `claude-zero-bench run --spec <file>`. Interface coded against: `schema/arm-spec.v1.schema.json` and
-`schema/launch-receipt.v1.schema.json` at gaia-skill-heaven 949d2ca, and the launcher source at 77b0ba1/76576c2. Every
-mapping to the launcher's shape is in `lab/bench.py`.
+the command is `claude-zero-bench run --spec <file>`. Interface coded against: the installed release built from
+gaia-skill-heaven 948a54d (`~/.local/bin/claude-zero-bench`, `RELEASE.json gitDirty:false`), its
+`schema/arm-spec.v1.schema.json`, `schema/launch-receipt.v1.schema.json` and README. Every mapping to the launcher's
+shape is in `lab/bench.py`.
 
-Launcher resolution: `ARBOR_LAB_BENCH=<path>` names the executable (tests point it at `tests/fixtures/fake-bench`), else
-`claude-zero-bench` on PATH. Its path, sha256 and `--version` text are recorded in every run-order file and record.
+Launcher resolution: `claude-zero-bench` on PATH, the installed release. `ARBOR_LAB_BENCH=<path>` overrides it for the
+test double only (`tests/fixtures/fake-bench`). Its path, sha256 and `--version` text are recorded in every run-order
+file and record.
+
+**Arm kinds, routes and placebo variants** (`bench.armKind`, `bench.routeFor`). An arm with no skills is the
+route-matched placebo unless it declares `placeboVariant: doorless-floor-of-record`:
+
+| protocol arm | launcher kind | route | placeboVariant |
+|---|---|---|---|
+| no skills (`placeboVariant` omitted or `route-matched`) | `route-matched-placebo` | `curated` (empty `heaven-set`, argv and env identical to a skill arm) | `route-matched` |
+| no skills, `placeboVariant: doorless-floor-of-record` | `placebo` | `floor` | `doorless-floor-of-record` |
+| `project-notes` only | `sham-skill` | `curated` | none |
+| one skill / two / more | `single-skill` / `skill-pair` / `suite` | `curated` | none |
+
+The spec carries the expected `route`; the receipt's `arm.route` and `arm.placeboVariant` must match. Skill-effect
+contrasts use the route-matched placebo; the doorless floor serves only contrasts declared `comparison: product-level`
+(`protocol.requireRunnable` refuses a skill-effect contrast across routes).
 
 **Seed layout** (`lab/workspace.py`), all under `<runs>/<opaque>/seed/`: `ws/` (the instrument repository, the agent's
 cwd, with a repo-local git config: user Arbor Lab, no signing, no credential helper, hooks off), `origin.git` and
@@ -54,8 +71,23 @@ class `LAUNCH_FAULT` (missing, unreadable, or unclean receipt alike):
 - a met isolation check whose id names `tmp` (the private TMPDIR, `private-tmp`), and the trial directory has `tmp/`;
 - no contamination except ancestor files the launcher lists as `maskedByConfinement` under active confinement (a
   home-directory `.claude`, say);
-- inventory verdict `match`; no credential residue; arm kind, placebo and product-floor flags, model and effort match
-  the spec; trial directory and cwd inside this trial's root; a stream artifact.
+- inventory verdict `match`; no credential residue; arm kind, placebo and product-floor flags, `arm.route`,
+  `arm.placeboVariant`, model and effort match the spec; trial directory and cwd inside this trial's root; a stream
+  artifact;
+- `launcher-commit-clean` met (a dirty or unknown launcher build is LAUNCH_FAULT here, stricter than the launcher's own
+  cap at smoke);
+- a `contrast.key` whose sha256 (JSON in the launcher's key order, no spaces) equals `contrast.keySha256`.
+
+**Contrast key.** The record carries `launchContrast {route, placeboVariant, keySha256, armKeySha256}`. `armKeySha256`
+is the key without `promptSha256`: in an Arbor protocol the trigger belongs to the arm, so a named arm's prompt differs
+from its placebo's by design (the launcher's own `claude-zero-bench contrast` refuses such a pair on `promptSha256`;
+see `tests/smoke/bench-wiring-2/LAUNCHER.txt`). Everything else in the key (route, launcher commit, harness binary and
+version, `benchSettings`, model, effort, posture, tools, turn limit, seed tree, fixture, protocol, confinement, network,
+spec env names, `residualSurface`) must be identical across a contrast. The seed is built with fixed git dates
+(`workspace.SEED_DATE`) so every trial of one freeze has the same seed tree hash. `lab-run` prints, per model and route,
+how many arm keys the counting records span; when more than one, it names the trials outside the largest key, to be run
+again with `--rerun-trials id1,id2` (their records move to `trials-excluded/`). The analysis refuses a mixed-key
+contrast (`analyze/README.md`).
 
 Skills appear to the agent as `heaven-set:<id>`; arbor-lab maps exactly the names the receipt lists for the arm back to
 the protocol's names (raw name kept as `skillListing` in `events.json`). Any other prefixed name is contamination.
@@ -76,7 +108,7 @@ bin/lab-freeze    <protocol.json> [--refreeze]
 bin/lab-preflight <protocol.json> --model <id> [--show]
 bin/lab-calibrate <protocol.json> --model <id> [--concurrency 1] [--show-values]
 bin/lab-run       <protocol.json> [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1] [--rerun-faults]
-                  [--order-only] [--show-endpoints] [--negative-control-override "<reason>"]
+                  [--rerun-trials id1,id2] [--order-only] [--show-endpoints] [--negative-control-override "<reason>"]
 ```
 
 Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin/` invalidates the freeze.
@@ -87,7 +119,7 @@ Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin
   record carries the receipt's harness version and binary sha256. `--refreeze` moves the old freeze's files into
   `archive-<oldFreezeId12>/`.
 - **lab-preflight** verifies that the launch posture permits every command the protocol declares the instrument needs
-  (`permissions.instrumentCommands`): one probe trial on the doorless placebo arm, launched by the launcher, asks the agent
+  (`permissions.instrumentCommands`): one probe trial on the placebo arm (its declared variant), launched by the launcher, asks the agent
   to run each declared probe once. Writes `preflight-permissions.json` bound to the freezeId: PASS only if every declared
   command was attempted and none was denied. With no declared commands it writes PASS and launches nothing.
   `lab-calibrate` and `lab-run` refuse without a PASS for the current freeze.
@@ -101,7 +133,7 @@ Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin
   records to `trials-excluded/` and runs them again. On the first QUOTA_OR_AUTH it writes `STOP`, launches nothing more
   and exits 3. **Quiet by default**: progress lines carry trial id, failure class and wall time; endpoint values go to
   files only (`--show-endpoints` prints them). The closing summary gives per model and arm: records, excluded, posture
-  denials, construct denials and the Claude Code versions recorded. `--concurrency` above 1 is refused under
+  denials, construct denials and the Claude Code versions recorded, then one contrast-key line per model and route. `--concurrency` above 1 is refused under
   `launch.confinement: disclosed-none` (siblings would be readable).
 
 ## Fixture suitability (`lab/suitability.py`)
@@ -151,7 +183,7 @@ New records use `gaia-research/arbor-lab/trial/v2` (`schemas/trial-v2.schema.jso
 valid for every historical record. v2 adds `launcher {name, version, sha256, commit, gitDirty}`, `launchReceipt {path,
 sha256, schema, launcherEvidenceClass, executionStatus}`, `harnessVersion`, `harnessBinarySha256`, `isolation {status,
 contaminationStatus, tmpdirPrivate, checks, confinementStatus, confinementBackend, verified, reasons}`,
-`permissionDenialSplit`, installed skills with `treeV1`, tag `preflight`, gates `PREFLIGHT` and
+`permissionDenialSplit`, `launchContrast`, installed skills with `treeV1`, tag `preflight`, gates `PREFLIGHT` and
 `NEGATIVE_CONTROL_OVERRIDE`, and failure classes `LAUNCH_FAULT`, `POSTURE_DENIAL`, `CONSTRUCT_DENIAL`.
 
 `evidenceClass` is derived (`bench.evidenceClassFor`): not verified → `unverified launch (excluded as a fault)`;
@@ -168,7 +200,9 @@ LAUNCH_FAULT, POSTURE_DENIAL, CONSTRUCT_DENIAL (under `exclude`).
 Optional in the schema, required by `protocol.requireRunnable` before any launch: `permissions` (above), `suitability`
 (`metric` equal to `calibration.metric`, `range`, `minimumDifference`, `plannedN` equal to `repeats`, optional `band`,
 `negativeControl`), and every skill's protocol name equal to its SKILL.md `name:`; a no-skill arm must exist. Optional
-`launch.confinement`: `required` (default; the launcher refuses without OS confinement) or `disclosed-none`.
+`launch.confinement`: `required` (default; the launcher refuses without OS confinement) or `disclosed-none`. Optional
+`placeboVariant` on a no-skill arm (`route-matched`, the default, or `doorless-floor-of-record`) and `comparison` on a
+contrast (`skill-effect`, the default, or `product-level`).
 
 ## Tests and live wiring proof
 
@@ -177,8 +211,16 @@ python3 -B -m unittest discover -s tests            # harness, fake launcher, no
 python3 -B -m unittest discover -s analyze/tests    # analysis tools
 ```
 
-Live wiring proof, 2026-12-03, `claude-haiku-5-5`, dummy instrument, nonce skill `kestrel-marker`, through a clean install
-of claude-zero-bench 76576c2 (git archive; `RELEASE.json` records the commit, `gitDirty: false`):
+Live wiring proof with the installed release (948a54d, on PATH, `ARBOR_LAB_BENCH` unset), 2026-12-03,
+`claude-haiku-5-5`, bench-smoke fixture: `tests/smoke/bench-wiring-2/`. One route-matched-placebo calibration launch
+(route curated, variant route-matched, codeword absent, class saturated, gate FAIL) and one `kestrel-named` launch under
+the recorded negative-control override (skill activation `kestrel-marker`, codeword present). Both receipts:
+sandboxed-candidate, isolation verified, confined, private TMPDIR, contamination masked by confinement,
+`launcher-commit-clean` met, launcher 948a54d clean, Claude Code 2.1.335, one arm key `1ad3e8a7…` (the full keys differ
+only in `promptSha256`); `lab-run` reported one contrast key across the counting records.
+
+Earlier proof, before the launcher was final, through a scratch install
+of claude-zero-bench 76576c2 (since removed; `tests/smoke/bench-wiring/LAUNCHER.txt`) (git archive; `RELEASE.json` records the commit, `gitDirty: false`):
 `tests/smoke/bench-wiring/`. One placebo calibration launch (counted, codeword absent, class saturated, gate FAIL),
 `lab-run` refusing the skill arm, then one `kestrel-named` launch under the recorded negative-control override
 (Skill `heaven-set:kestrel-marker` mapped to `kestrel-marker`, codeword present). Both records: receipt verified,

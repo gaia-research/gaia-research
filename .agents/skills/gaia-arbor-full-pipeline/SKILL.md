@@ -129,7 +129,11 @@ These bind every stage skill; they cite them as H1 to H8.
   harness version is not pinned: each receipt records it with the binary sha256, and the analysis
   compares arms within one recorded version or reports the mix. A record's evidence class is
   derived from its receipt (smoke, or sandboxed-candidate pending founder qualification), never
-  asserted.
+  asserted. A launcher build that is dirty or unknown (`launcher-commit-clean` not met) makes every
+  trial LAUNCH_FAULT. The placebo of a skill-effect contrast is the route-matched placebo (same
+  route as the skill arms); the doorless floor serves product-level comparisons only. A contrast is
+  compared only within one launcher contrast key (prompt excepted); a mixed key is a recorded
+  refusal and a rerun of the named trials, never pooled.
 
 ## Ownership
 

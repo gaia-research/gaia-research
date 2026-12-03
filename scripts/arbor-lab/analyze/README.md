@@ -151,7 +151,7 @@ For every contrast whose `arborTarget.kind` is `single` or `edge` and that carri
 whose arms are not the sham arm, one draft: `gaia.arbor-benchmark-receipt/v1` (single) or `gaia.arbor-edge-observation/v1`
 (edge), named `<contrast>.<model>.receipt.json` or `.edge-observation.json`. Sham and kind `none` contrasts are never emitted;
 they and contrasts without a declaration are listed in `arbor-proposal/PENDING.md`. A draft that cannot be built (no counting
-trial in an arm, launch posture differing between trials, a missing artifact file) is not written; the reason goes to
+trial in an arm, launch posture differing between trials, a refused contrast key, a missing artifact file) is not written; the reason goes to
 `arbor-proposal/NOTES-<model>.md`, as does a note for every draft written while the gate is not PASS.
 
 Mapping: `skill` or `pair` and `target` come from `arborTarget`. `benchmark.id` is `arbor-lab/<family>/<instrument id>`;
@@ -203,6 +203,18 @@ change when another model's trials are added. No measured value of the campaign 
   version or the mix is reported. The key appears only when there is a mix.
 - `recordEvidenceClasses`: the count of records per evidence class, only when not every record is B5 (trial/v2 records
   derive their class from the launch receipt).
+- `contrastKey` on each contrast whose counting trials carry a claude-zero-bench launch receipt (`contrastkey.py`; absent
+  for every historical record, so their output is unchanged). Each receipt's `contrast.keySha256` must verify against its
+  `contrast.key`; the trials are grouped by the key without `promptSha256` (the arm key: a named arm's prompt carries its
+  trigger, so it differs from the placebo's by design), and each `promptSha256` must equal the sha256 of the frozen task
+  with that arm's pre-registered trigger. Status `matched`: one arm key and every prompt as pre-registered. Status
+  `refused`: anything else, for example a built-in slash-command list that varied between launches (`differingFields`
+  then reads `residualSurface (slashCommands)`). A refused contrast's rows carry `not-testable` with the reason, no receipt
+  draft is written for it (and a stale one is removed, with a line in `NOTES-<model>.md`), the markdown names the trials
+  outside the largest key to rerun with `lab-run --rerun-trials`, and the roll-up label says "contrast key refused".
+  Never pooled. A contrast declared `comparison: product-level` may span routes: the route, tools and residual surface are
+  then left out of the key, as the launcher's `contrast --allow-mixed-route` does, and the contrast is labelled
+  product-level.
 
 ## lab-rollup
 
