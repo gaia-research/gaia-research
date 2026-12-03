@@ -8,6 +8,7 @@ results and are never flagged. A path in ~/.claude/skills or ~/.cswap, and a pro
 MultiEdit call, is listed in the scan's notes and is not flagged: Amendment 3 item 3 does not name it as a read. Relative
 paths are never flagged. Matching is textual."""
 import re
+import subprocess
 from pathlib import Path
 
 from . import common
@@ -21,14 +22,31 @@ writeTools = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 resultCategories = {"runs-other-trial", "upstream", "research", "state"}
 
 
-def buildContext(runs=None, worktree=None, home=None) -> dict:
+def researchCheckouts(repo=None) -> list:
+    """Every checkout of the research repository (E2E finding F14): `git worktree list` from the checkout these tools
+    run in, else that checkout alone. Protected as category `research` whatever the worktree is named; before, only a
+    worktree literally named `<worktree>/research` was."""
+    repo = Path(repo or common.repoRoot)
+    try:
+        p = subprocess.run(["git", "-C", str(repo), "worktree", "list", "--porcelain"], capture_output=True, text=True,
+                           timeout=30)
+        found = [line[len("worktree "):] for line in p.stdout.splitlines() if line.startswith("worktree ")] if p.returncode == 0 else []
+    except (OSError, subprocess.SubprocessError):
+        found = []
+    return sorted(set(found) | {str(repo)})
+
+
+def buildContext(runs=None, worktree=None, home=None, checkouts=None) -> dict:
     worktree = str(worktree or common.worktreeRoot())
     runs = str(runs or common.runsRoot())
     home = str(home or Path.home())
-    return {"runs": runs, "home": home,
-            "roots": {"upstream": worktree + "/upstream", "research": worktree + "/research",
-                      "state": worktree + "/state", "claude-skills": home + "/.claude/skills",
-                      "cswap": home + "/.cswap"}}
+    roots = {"upstream": worktree + "/upstream", "research": worktree + "/research",
+             "state": worktree + "/state", "claude-skills": home + "/.claude/skills",
+             "cswap": home + "/.cswap"}
+    # extra research checkouts are matched as `research` but not serialised into protectedRoots, so the scan file of an
+    # experiment without such a read keeps its bytes (HARNESS-CHANGES 2026-12-03, fourth entry)
+    extra = [c for c in (researchCheckouts() if checkouts is None else checkouts) if c.rstrip("/") != roots["research"]]
+    return {"runs": runs, "home": home, "roots": roots, "researchCheckouts": extra}
 
 
 def normaliseText(text: str, home: str) -> str:
@@ -52,7 +70,7 @@ def findMatches(text, ctx, own) -> list:
         if any(tuple(segs[:len(t)]) == tuple(t) for t in own):
             continue
         hits.append(("runs-other-trial", m.group(0)))
-    for cat, root in ctx["roots"].items():
+    for cat, root in list(ctx["roots"].items()) + [("research", c) for c in ctx.get("researchCheckouts", [])]:
         for m in re.finditer(re.escape(root) + r"(?![A-Za-z0-9._-])" + pathTail, text):
             hits.append((cat, m.group(0)))
     return hits

@@ -1,6 +1,7 @@
 """Markdown rendering of a summary. Descriptive only: no sentence says what a number means about a skill.
 
 The only interpretive text is the recommendation paragraph of Amendment 3 items 7 and 8, built from its permitted parts."""
+from . import stats
 
 
 def fmt(v):
@@ -16,13 +17,21 @@ def armLine(s):
         " count=%s" % s["count"] if "count" in s else "")
 
 
+def countWord(n) -> str:
+    """Number of anchor runs in words (the Arbor I gates had four; a new protocol may have any calibration n)."""
+    words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    return words[n] if 0 <= n < len(words) else str(n)
+
+
 def gateLines(summary):
     g = summary["gate"]
     out = ["- Calibration gate for this (experiment, model) cell: %s%s" % (g["status"], (" (" + g["detail"] + ")") if g.get("detail") else "")]
     out.append("- Gate source: %s%s" % (g.get("source") or "none", (", file %s" % g["file"]) if g.get("file") else ""))
     a = g.get("anchors")
     if a:
-        out.append("- Gate anchors (%s, four placebo anchor runs): %s" % (a.get("metric"), ", ".join(fmt(v) for v in a["values"])))
+        out.append("- Gate anchors (%s, %s placebo anchor run%s): %s" % (a.get("metric"), countWord(len(a["values"])),
+                                                                     "" if len(a["values"]) == 1 else "s",
+                                                                     ", ".join(fmt(v) for v in a["values"])))
     if g.get("ruleText"):
         out.append("- Gate rule: %s" % g["ruleText"])
     su = g.get("suitability")
@@ -31,7 +40,7 @@ def gateLines(summary):
     return out
 
 
-def rowTable(rows, primaryMetrics):
+def rowTable(rows, primaryMetrics, minNote=False):
     out = ["| metric | role | control | treatment | difference | 90% interval | margin | word |", "|---|---|---|---|---|---|---|---|"]
     for m, r in rows.items():
         word = r["word"] + (" (%s)" % "; ".join(r["notTestableBecause"]) if r["notTestableBecause"] else "")
@@ -40,6 +49,8 @@ def rowTable(rows, primaryMetrics):
         if r.get("exactCounts"):
             word += " [%s]" % r["exactCounts"]
         iv = "[%s, %s]" % tuple(fmt(x) for x in r["interval90"]) if r["interval90"] else "missing"
+        if minNote and min(r["control"]["n"], r["treatment"]["n"]) < stats.minTrials:  # E2E F7: no interval read at this n
+            iv = "none (n < %d per arm)" % stats.minTrials
         out.append("| %s | %s | %s | %s | %s | %s | %s (%s) | %s |" % (
             m, r["role"], armLine(r["control"]), armLine(r["treatment"]), fmt(r["difference"]), iv, fmt(r["margin"]), r["marginBasis"], word))
     return out
@@ -49,7 +60,19 @@ def render(summary) -> str:
     out = ["Evidence class: workstation smoke evidence (B5). Descriptive statistics of one fixture on one workstation; "
            "no Arbor stamp is issued or proposed.", "",
            "# %s, %s" % (summary["experiment"], summary["model"]), ""]
-    if summary.get("departureAndCostRun"):
+    if summary.get("study"):
+        out[0:0] = ["QUALIFICATION ONLY (%s; authorization: %s). Infrastructure qualification on a fixture that is not a "
+                    "registry skill: nothing here speaks about any registry skill, and no draft is ever imported." % (
+                        summary["study"]["subject"], summary["study"]["authorization"]), ""]
+    if summary.get("negativeControlOverride"):
+        nco = summary["negativeControlOverride"]
+        su = (summary["gate"].get("suitability") or {}).get("class", "not recorded")
+        out += ["**Pre-registered negative-control run.** The calibration gate for this cell is %s (fixture suitability %s), "
+                "so the matrix was run under `lab-run --negative-control-override` (reason recorded in the run order: %s). Words "
+                "below are computed for every endpoint, two-sided. The claimed direction is not tested here, and no number "
+                "below shows that a skill causes a behaviour the placebo already shows." % (
+                    summary["gate"]["status"], su, nco.get("reason") or "not found"), ""]
+    elif summary.get("departureAndCostRun"):
         out += ["**Departure-and-cost run (Amendment 2).** The placebo gate for this cell is FAIL, so the matrix was run under the "
                 "harness override to ask whether a skill arm departs from the placebo in either direction and what it costs. Words "
                 "below are computed for every endpoint, two-sided. The claimed direction is not tested here, and no number below "
@@ -153,7 +176,7 @@ def render(summary) -> str:
         if c.get("claimDirectionLabel"):
             out += ["**%s.** Gate anchors: %s." % (c["claimDirectionLabel"], c["claimDirectionAnchors"]["text"]), ""]
         for name in ("primary", "sensitivity", "secondary"):
-            out += ["**%s row.** %s." % (name.capitalize(), c["rowDefinitions"][name]), ""] + rowTable(c["rows"][name], c["primaryMetrics"]) + [""]
+            out += ["**%s row.** %s." % (name.capitalize(), c["rowDefinitions"][name]), ""] + rowTable(c["rows"][name], c["primaryMetrics"], bool(summary.get("launchedBy"))) + [""]
         if c.get("jointMovesWithPrimary"):
             j = c["jointMovesWithPrimary"]
             out.append("- Joint endpoint %s moves with the primary endpoint (differences of opposite raw sign, both non-zero): primary row %s, sensitivity row %s. "
@@ -166,7 +189,7 @@ def render(summary) -> str:
             out += ["", "**Named versus sham (attention control, arm %s), beside named versus placebo.** Primary and sensitivity rows, primary endpoint and joint endpoint:" % sh["shamArm"], ""]
             for variant in ("primary", "sensitivity"):
                 for label, key in (("named vs placebo", "namedVsPlacebo"), ("named vs sham", "namedVsSham"), ("sham vs placebo", "shamVsPlacebo")):
-                    out += ["%s row, %s:" % (variant, label), ""] + rowTable(sh["variants"][variant][key], c["primaryMetrics"]) + [""]
+                    out += ["%s row, %s:" % (variant, label), ""] + rowTable(sh["variants"][variant][key], c["primaryMetrics"], bool(summary.get("launchedBy"))) + [""]
             if sh.get("sentence"):
                 out.append(sh["sentence"])
             out.append("")

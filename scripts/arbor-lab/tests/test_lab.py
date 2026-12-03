@@ -424,7 +424,7 @@ class LauncherSeamTest(BenchCase):
                  "key-tampered": "does not match its contrast.key",
                  "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
                  "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
-                 "version-mismatch": "stream reports Claude Code", "refuse": "refusal CONFINEMENT_UNAVAILABLE"}
+                 "version-mismatch": "stream reports Claude Code", "refuse-spec": "refusal ENV_FORBIDDEN"}
         for m, why in cases.items():
             with self.subTest(mode=m):
                 self.mode(m)
@@ -614,6 +614,55 @@ class LauncherSeamTest(BenchCase):
         self.assertEqual(recs, [])
         self.assertTrue(runner.stopFile(ctx.expDir).is_file())
 
+    def test_environment_refusals_stop_the_run_and_are_rerun_after_the_fix(self):
+        # E2E F2: a refusal meaning no trial can run here stops the batch like QUOTA_OR_AUTH; never one more launch fault
+        cases = {"refuse-auth": classify.QUOTA, "refuse": classify.ENVIRONMENT, "refuse-harness": classify.ENVIRONMENT}
+        for m, cls in cases.items():
+            with self.subTest(mode=m):
+                self.mode(m)
+                ctx = self.ctx()
+                runner.stopFile(ctx.expDir).unlink(missing_ok=True)
+                e = self.entries(ctx)
+                for x in e:
+                    d = trial.recordDir(ctx.expDir, "matrix", x["trialId"])
+                    if d.exists():
+                        shutil.rmtree(d)
+                lines = []
+                recs = runner.execute(ctx, e, lambda x: "PASS", log=lines.append)
+                self.assertEqual([r["failureClass"] for r in recs], [cls])  # the second arm was never launched
+                self.assertTrue(runner.stopFile(ctx.expDir).is_file())
+                self.assertTrue(any("not launched" in x for x in lines))
+                self.assertTrue(any("wall=none (no model launch)" in x for x in lines))
+                self.assertFalse(trial.isComplete(ctx.expDir, e[0]["trialId"], ctx.freezeId))
+                self.assertFalse(recs[0]["countsInComparison"])
+                self.assertEqual(schemacheck.check(recs[0], paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+                detail = recs[0]["failureDetail"]
+                self.assertNotIn("claude session", detail)
+                if cls == classify.QUOTA:
+                    self.assertIn("CLAUDE_CONFIG_DIR", detail)
+                    self.assertIn("--operator-config-dir", detail)
+        self.mode("clean")
+        runner.stopFile(ctx.expDir).unlink()
+        recs = runner.execute(ctx, self.entries(ctx), lambda x: "PASS", log=lambda *_: None)
+        self.assertEqual([r["failureClass"] for r in recs], [None, None])  # rerun after the fix, old record kept
+        self.assertTrue(list((ctx.expDir / "trials-excluded").glob("*")))
+
+    def test_launcher_auth_options_are_passed_through(self):
+        out = self.t / "args.json"
+        self.mode("clean", FAKE_BENCH_ARGS_OUT=str(out))
+        args = bench.launchArgs("~/cfg-dir", None)
+        self.assertEqual(args, ["--operator-config-dir", str(Path("~/cfg-dir").expanduser())])
+        ctx = runner.Context(self.pp, self.root, str(self.runs), args)
+        rec = runner.execute(ctx, self.entries(ctx, ("placebo",)), lambda e: "PASS", log=lambda *_: None)[0]
+        self.assertIsNone(rec["failureClass"])
+        self.assertEqual(json.loads(out.read_text()), args)
+        self.assertNotIn("cfg-dir", json.dumps(rec))  # the login location is passed, never recorded
+        for name in ("lab-preflight", "lab-calibrate", "lab-run"):  # the three commands take the launcher's auth options
+            p = self.bin(name, "--help")
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("--operator-config-dir", p.stdout)
+            self.assertIn("--auth-token-file", p.stdout)
+
     def test_quota_record_is_kept_when_rerun(self):
         ctx = self.ctx()
         e = self.entries(ctx, ("placebo",))[0]
@@ -783,6 +832,52 @@ class ProtocolTest(unittest.TestCase):
         p2["calibration"]["rule"] = {"type": "other"}
         self.assertTrue(protocol.validate(p2))
 
+
+class E2EFindingTest(BenchCase):
+    """E2E-REPORT (czb-qualification-e2e) findings F3, F7 and F10 on the harness side."""
+
+    def test_repeats_below_the_testable_minimum_are_refused_unless_negative_control_or_qualification(self):
+        p = dict(self.proto, repeats=2, suitability=dict(self.proto["suitability"], plannedN=2, negativeControl=False))
+        errs, warns = protocol.sizeFindings(p)
+        self.assertTrue(errs and "below 4" in errs[0] and not warns)
+        self.assertTrue(any("below 4" in e for e in protocol.requireRunnable(p)))
+        self.pp.write_text(json.dumps(p))
+        import subprocess
+        r = subprocess.run([sys.executable, "-B", str(HERE.parent / "bin" / "lab-freeze"), str(self.pp), "--instruments-root",
+                            self.root, "--refreeze"], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("lab-freeze refused: repeats 2 is below 4", r.stderr)
+        for variant in (dict(p, suitability=dict(p["suitability"], negativeControl=True)),
+                        dict(p, study={"kind": "qualification", "subject": "qualification/kestrel-marker", "authorization": "PROGRAM.md"})):
+            errs, warns = protocol.sizeFindings(variant)
+            self.assertEqual(errs, [])
+            self.assertIn("every word will be not-testable", warns[0])
+        self.assertEqual(protocol.sizeFindings(dict(p, repeats=4))[0], [])
+
+    def test_qualification_study_is_declared_and_marked_in_every_record(self):
+        proto = dict(self.proto, study={"kind": "qualification", "subject": "qualification/kestrel-marker"})
+        self.assertTrue(any("study.authorization" in e for e in protocol.requireRunnable(proto)))
+        proto["study"]["authorization"] = "experiments/x/PROGRAM.md"
+        self.assertEqual([e for e in protocol.requireRunnable(proto) if "study" in e], [])
+        self.pp.write_text(json.dumps(proto))
+        freeze.write(self.pp, self.root, refreeze=True)
+        ctx, rec = self.one()
+        self.assertEqual(rec["study"], {"kind": "qualification", "subject": "qualification/kestrel-marker"})
+        on = paths.readJson(trial.recordDir(ctx.expDir, "matrix", rec["trialId"]) / "record.json")
+        self.assertEqual(on["study"]["kind"], "qualification")
+        self.assertEqual(schemacheck.check(on, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+
+    def test_fixture_protocol_is_portable(self):
+        raw = BENCH_PROTO.read_text()
+        self.assertNotIn("/Users/", raw)
+        loaded = protocol.load(BENCH_PROTO)
+        src = Path(loaded["skills"]["kestrel-marker"]["source"])
+        self.assertTrue(src.is_absolute() and (src / "SKILL.md").is_file())
+        self.assertEqual(src, (HERE / "fixtures" / "skills" / "kestrel-marker").resolve())
+        self.assertEqual(paths.WORKTREE, Path(os.environ.get("ARBOR_LAB_WORKTREE", str(paths.REPO_ROOT.parent))))
+        for f in [HERE.parent / "lab" / "paths.py", HERE.parent / "analyze" / "common.py", HERE.parent / "README.md",
+                  HERE.parent / "analyze" / "README.md"]:
+            self.assertFalse("/Users/" in f.read_text(), "absolute personal path in %s" % f)
 
 if __name__ == "__main__":
     unittest.main()

@@ -69,21 +69,42 @@ gaia-skill-tree `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge
    `lint` finds the source.
 7. **Check the draft read-only** in the Tree:
    `PYTHONPATH=src python3 -m gaia_cli dev arbor check <absolute draft path>` and
-   `PYTHONPATH=src python3 -m gaia_cli dev arbor lint <absolute draft path> --strict`.
-8. **Commit before the first trial.** The lead commits the draft under gaia-skill-tree
-   `founder/reports/<campaign>/arbor-proposal/` and records `sha256` of the file bytes in a dated
-   pre-registration amendment before the first matrix trial of any experiment that tests it
-   (single arms included: they decide the "better single"). The draft stays a draft; admission is
-   `gaia-arbor-ingest`, by a Verifier.
+   `PYTHONPATH=src python3 -m gaia_cli dev arbor lint <absolute draft path> --strict --json`.
+   **Two different sha256 values exist; do not mix them up.** The protocol's
+   `arborTarget.declarationSha256` is the declaration's *canonical digest*: the `digest` field of
+   `lint --json` (for example `... lint <draft> --json | python3 -c "import json,sys;
+   print(json.load(sys.stdin)['digest'])"`). `check` and every receipt resolve that digest. The
+   sha256 of the file bytes (`shasum -a 256 <draft>`) is a different number; it is recorded only in
+   the amendment line, as the identity of the committed file. A file sha256 in `arborTarget` passes
+   lint and fails `check`.
+8. **Commit before the first trial.** Home of the draft:
+   - **Research side (always; the Tree is read-only for stages 1 to 9):**
+     `experiments/<exp>/arbor-proposal/declaration-draft.<subject-slug>.json` in gaia-research, or
+     `experiments/<campaign>/arbor-proposal/` when several experiments share it. Commit it there with
+     a dated pre-registration amendment carrying both numbers (canonical digest and file sha256)
+     before the first matrix trial of any experiment that tests it (single arms included: they
+     decide the "better single").
+   - **Tree copy (a lead action, outside this pipeline's write scope):** the lead may later copy the
+     same bytes to gaia-skill-tree `founder/reports/<campaign>/arbor-proposal/`; the canonical digest
+     does not change. Until a declaration is in the Tree store, `check` on it and on any receipt
+     that cites it fails with "missing declaration"; `lint` passes with a note.
+   The draft stays a draft; admission is `gaia-arbor-ingest`, by a Verifier.
 
 ## Outputs
 
 - Either: `arborTarget` values (declarationSha256, claimId, facet or relation) for the protocol.
-- Or: a declaration draft JSON under gaia-skill-tree `founder/reports/<campaign>/arbor-proposal/`
-  plus a README line with its sha256, and the amendment line in the campaign pre-registration.
+- Or: a declaration draft JSON under gaia-research `experiments/<exp>/arbor-proposal/` (the Tree
+  copy is a later lead action), and the amendment line with its canonical digest and file sha256 in
+  the pre-registration.
+- A qualification study (`gaia-arbor-full-pipeline`, "Qualification study") drafts its fixture
+  declaration the same way, under subject `qualification/<fixture>`; it is never admitted.
 
 ## Failure states
 
+- **`check` fails with "missing declaration" on a receipt draft.** Its `declarationSha256` is a
+  file sha256, or the declaration is not in the Tree store yet. Compare it with `lint --json`
+  `digest`; correct `arborTarget` by a dated amendment and regenerate the draft with `lab-receipts`.
+  Never edit a receipt by hand.
 - **`check` fails with an unknown subject or pin mismatch.** The `contentSha256` is not the
   canonical pin. Re-read it from `gaia dev arbor status --subject <id>`; never edit the pin to fit.
 - **`lint` warns that the basis has no source citation.** Add the exact

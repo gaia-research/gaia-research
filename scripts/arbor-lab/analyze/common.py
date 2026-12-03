@@ -8,6 +8,7 @@ from pathlib import Path
 
 evidenceClass = "workstation smoke evidence (B5)"
 labDir = Path(__file__).resolve().parent.parent
+repoRoot = labDir.parent.parent  # the gaia-research checkout these tools run from
 summarySchema = "gaia-research/arbor-lab/analysis-summary/v1"
 contaminationSchema = "gaia-research/arbor-lab/contamination-scan/v1"
 
@@ -19,7 +20,9 @@ bannedKeys = set(bannedKeyBase) | {k + "s" for k in bannedKeyBase}
 
 
 def worktreeRoot() -> Path:
-    return Path(os.environ.get("ARBOR_LAB_WORKTREE", "/Users/marcotiongson/arbor-wt"))
+    """The directory holding the research checkout and its siblings (lab-runs/, upstream/, state/): ARBOR_LAB_WORKTREE,
+    else the checkout's parent (no personal path baked in, E2E finding F10)."""
+    return Path(os.environ.get("ARBOR_LAB_WORKTREE", str(repoRoot.parent)))
 
 
 def runsRoot() -> Path:
@@ -76,8 +79,15 @@ def bannedKeyPaths(obj, prefix="") -> list:
 
 
 def loadProtocol(path):
+    """The protocol and its experiment directory; a relative skill source is resolved against the repository root, as
+    lab/protocol.load does (absolute sources, every historical protocol, are returned unchanged)."""
     p = Path(path).resolve()
-    return readJson(p), p.parent
+    proto = readJson(p)
+    for sk in (proto.get("skills") or {}).values():
+        src = sk.get("source")
+        if isinstance(src, str) and src and not Path(src).is_absolute():
+            sk["source"] = str((repoRoot / src).resolve())
+    return proto, p.parent
 
 
 def loadHashes(expDir):

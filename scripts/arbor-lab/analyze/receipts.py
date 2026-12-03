@@ -45,7 +45,11 @@ def armDefinition(proto, armId, armSummary, summary, contrast) -> str:
     parts.append("Workstation run: smoke evidence (B5).")
     gate = summary["gate"]
     parts.append("Calibration gate for this (instrument, model, effort) cell: %s (%s)." % (gate["status"], gate.get("source") or "no gate file"))
-    if gate["status"] == "FAIL":
+    if summary.get("negativeControlOverride"):  # E2E F8: no Arbor I wording for a launcher-era negative-control run
+        parts.append("This run was a pre-registered negative-control run (lab-run --negative-control-override; reason recorded in "
+                     "the run order: %s): the placebo calibration for the cell was %s, so the claimed direction is not tested "
+                     "here." % (summary["negativeControlOverride"].get("reason") or "not found", gates.anchorText(gate)))
+    elif gate["status"] == "FAIL":
         parts.append("This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were %s, so the claimed "
                      "direction is not tested here." % gates.anchorText(gate))
     target = contrast.get("arborTarget") or {}
@@ -61,7 +65,24 @@ def measurementUnit(row) -> str:
     return "fraction-of-trials" if row["unit"] == "boolean" else row["unit"]
 
 
-def buildDraft(proto, expDir, hashes, summary, contrast, armsSummary, trialLines, summaryPath, linesPath) -> dict:
+# The provenance line written by the Arbor I campaign (2026-12-03), whose records predate the launcher and name no
+# launcher: true for those records only, kept so their drafts keep their bytes. Never used for a launcher-made record.
+ARBOR_I_RUNNER = ("arbor-lab freeze %s; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); "
+                  "trials run by headless Claude Code")
+
+
+def runnerText(proto, summary, runner=None) -> str:
+    """provenance.runner (E2E finding F8): who led the run from `--runner` or the protocol's `runner`, and what launched
+    the trials from the records (summary.launchedBy). Never a hard-coded agent name for a launcher-made run."""
+    lb = summary.get("launchedBy")
+    if not lb:
+        return ARBOR_I_RUNNER % summary["freezeId"]
+    lead = runner or proto.get("runner") or "lead not recorded (no protocol runner field and no lab-receipts --runner)"
+    return "arbor-lab freeze %s; %s; trials launched by %s, headless Claude Code %s, model %s" % (
+        summary["freezeId"], lead, " / ".join(lb["launchers"]), " / ".join(lb["harnessVersions"]), lb["model"])
+
+
+def buildDraft(proto, expDir, hashes, summary, contrast, armsSummary, trialLines, summaryPath, linesPath, runner=None) -> dict:
     target = contrast["arborTarget"]
     kind = target["kind"]
     inst = common.loadInstrument(proto) or {}
@@ -135,8 +156,7 @@ def buildDraft(proto, expDir, hashes, summary, contrast, armsSummary, trialLines
                       "version": "%s+%s+%s" % (inst.get("version", "unversioned"), summary["freezeId"][:12], summary["model"])},
         "control": {"definition": defs[ctrl], "environment": env},
         "treatment": {"definition": defs[treat], "environment": env},
-        "provenance": {"runner": "arbor-lab freeze %s; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); "
-                                 "trials run by headless Claude Code" % summary["freezeId"],
+        "provenance": {"runner": runnerText(proto, summary, runner),
                        "observedAt": max(ends), "artifacts": artifacts},
         "measurements": meas,
     }
@@ -176,7 +196,7 @@ def pendingText(proto) -> str:
     return "\n".join(out) + "\n"
 
 
-def emit(protoPath, model, ctx=None) -> dict:
+def emit(protoPath, model, ctx=None, runner=None) -> dict:
     proto, expDir = common.loadProtocol(protoPath)
     summary = analyze.analyzeExperiment(protoPath, model, write=True, ctx=ctx)
     lines = summary.pop("trialLines")
@@ -191,6 +211,8 @@ def emit(protoPath, model, ctx=None) -> dict:
         if not emittable(c, proto):
             continue
         suffix = "receipt" if c["arborTarget"]["kind"] == "single" else "edge-observation"
+        if summary.get("study"):  # E2E F3: a qualification draft is named as such; lint only, never imported
+            suffix = "qualification." + suffix
         path = outDir / ("%s.%s.%s.json" % (c["id"], model, suffix))
         if not complete:
             # Amendment 6 item 4: a draft is written only for a complete matrix; any stale draft of the cell is removed.
@@ -210,12 +232,16 @@ def emit(protoPath, model, ctx=None) -> dict:
                                                           "; stale draft removed" if stale else ""))
             continue
         try:
-            draft = buildDraft(proto, expDir, hashes, summary, c, summary["arms"], lines, summaryPath, linesPath)
+            draft = buildDraft(proto, expDir, hashes, summary, c, summary["arms"], lines, summaryPath, linesPath, runner)
         except ValueError as exc:
             notes.append("%s not emitted for %s: %s" % (c["id"], model, exc))
             continue
         common.writeJson(path, draft)
         written.append(path)
+        if summary.get("study"):
+            notes.append("%s is a qualification-only draft (%s): check it with `gaia dev arbor lint --strict` only; `gaia dev "
+                         "arbor check` fails by design (the subject is not a registry skill and its declaration is not in the "
+                         "Tree store), and it is never imported" % (path.name, summary["study"]["subject"]))
         if summary["gate"]["status"] != "PASS":
             notes.append("%s emitted while the calibration gate for %s is %s: the draft says so in both arm definitions" % (c["id"], model, summary["gate"]["status"]))
     common.writeText(outDir / "PENDING.md", pendingText(proto))

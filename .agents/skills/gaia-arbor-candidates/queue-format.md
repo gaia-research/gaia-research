@@ -49,14 +49,17 @@ Field rules:
 
 - `kind`: `single`, `pair` (ordered: `endpoints[0]` is `from`) or `suite` (outside the pairwise
   edge contracts; see `gaia-arbor-pair`).
-- `gates`: each `pass` or `fail`. A row with any `fail` has `parkedInto` set to the gate's park
+- `gates`: each `pass` or `fail` (only a `qualification` row may carry `G-ID: "waived (qualification)"`). A row with any `fail` has `parkedInto` set to the gate's park
   queue from CANDIDACY.md section 1 (`needs-intake-or-pin`, `needs-baseline-observation`,
   `needs-shim`, `needs-instrument`) and no `priority`.
 - `score`: each value is `[0|1|2, "one-line reason from an inspectable fact"]`. `priority` is
   `D + U + S + P - C`. No weights, no fractions.
 - `state`: `queued`, `parked`, `running` (an experiment directory exists), `receipted` (a receipt
   draft for this loop key exists), `stale` (an endpoint pin has an `instruction-changed` drift),
-  `saturated` (the gate failed for this cell; the row stays as the record).
+  `saturated` (the gate failed for this cell; the row stays as the record), `qualification` (an
+  infrastructure qualification on a fixture that is not a registry skill, subject
+  `qualification/<fixture>`: `G-ID` is `waived (qualification)`, no `priority`, never sorted
+  against research rows; `gaia-arbor-full-pipeline` step 5).
 - `experiment`: the `experiments/<exp>` directory once the loop is running.
 - Sort: `priority` descending, then rows whose instrument already has a PASS gate, then the lower
   `min(contentSha256)` of the endpoints (CANDIDACY.md section 2). The sort is mechanical; never

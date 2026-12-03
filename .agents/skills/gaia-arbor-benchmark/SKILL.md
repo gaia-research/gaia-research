@@ -63,6 +63,13 @@ and never edit a receipt.
    every record says `NEGATIVE_CONTROL_OVERRIDE`. There is no other bypass. Keep concurrency 1 when
    seconds or cost is an endpoint and state the concurrency in the report; under
    `launch.confinement: disclosed-none` concurrency above 1 is refused.
+   The launcher reads the operator's login from `$CLAUDE_CONFIG_DIR` of the shell that runs
+   `lab-run`. In a fresh shell or a Herdr pane that variable is not inherited: export it there, or
+   pass `--operator-config-dir <dir>` (or `--auth-token-file <0600 file>`) to `lab-run`. Without a
+   usable login the launcher refuses with `AUTH_UNAVAILABLE`; `lab-run` then records QUOTA_OR_AUTH,
+   writes STOP and launches nothing more. Never start a plain `claude` session to fix it.
+   For a fixture instrument, prefix every command with `ARBOR_LAB_INSTRUMENTS=<root>` (or pass
+   `--instruments-root <root>`), the same root the experiment was frozen with.
 3. **Do not read endpoints while it runs or after (H4).** Do not open `trials/*/score.json`,
    `record.json` endpoints, `final.diff`, `events.json` or the raw streams of treatment trials. You
    may read: the run-order file, `trial-dirs.json`, the exit code, and the closing summary `lab-run`
@@ -92,7 +99,13 @@ and never edit a receipt.
    - `scripts/arbor-lab/tools/lab-scan experiments/<exp>/protocol.json` (contamination scan,
      `analysis/contamination.json`);
    - `scripts/arbor-lab/tools/lab-analyze experiments/<exp>/protocol.json --model <id>`
-     (`analysis/summary-<id>.json`, `summary-<id>.md`, `trials-<id>.jsonl`).
+     (`analysis/summary-<id>.json`, `summary-<id>.md`, `trials-<id>.jsonl`);
+   - `scripts/arbor-lab/tools/lab-receipts experiments/<exp>/protocol.json --model <id>
+     [--runner "lead agent <model name>, authorized by <brief>"]` (drafts; `provenance.runner` names
+     the protocol's `runner` or `--runner`, plus the launcher and Claude Code versions read from the
+     records; "lead not recorded" when neither is given).
+   All three take `--instruments-root` (or `ARBOR_LAB_INSTRUMENTS`) for a fixture instrument; they
+   warn when the instrument cannot be read.
    The tools apply the pre-registered rules only: counting trials in their assigned arm, turn-limit
    trials out of the primary row and in the sensitivity row, null as missing, the bootstrap
    interval, the margins and the fixed words, gate exceptions from the protocol `notes`. Check in
@@ -105,6 +118,36 @@ and never edit a receipt.
 8. **Hand over** to `gaia-arbor-verify`. Do not write any sentence about what a number means for a
    skill; the summary markdown is numbers only.
 
+## Watching a run in a Herdr pane
+
+The Herdr skill `herdr-benchmark-pane` (operator copy `~/.agents/skills/herdr-benchmark-pane`, repo
+copy in gaia-skill-heaven `packages/core/skills/`) shows arms running in visible panes. For an
+Arbor experiment the recorded unit is a `lab-run` trial, not a bare launcher call:
+
+- **To watch a recorded run, run `lab-run` itself in one pane.** It interleaves the arms in the
+  pre-registered order, so one pane shows the whole matrix:
+  ```bash
+  herdr status                                   # server.status must be running
+  PANE=$(herdr pane split --current --direction right --ratio 0.5 --cwd "$PWD" \
+    | python3 -c "import sys,json; print(json.load(sys.stdin)['result']['pane']['pane_id'])")
+  herdr pane send-text "$PANE" 'echo CFG=[$CLAUDE_CONFIG_DIR]
+  '                                              # empty in a new pane: pass the login explicitly
+  herdr pane send-text "$PANE" 'scripts/arbor-lab/bin/lab-run experiments/<exp>/protocol.json --models <id> --operator-config-dir <dir>
+  '
+  herdr pane read "$PANE"                        # progress lines only: trial id, class, wall time
+  herdr pane close "$PANE"                       # after the closing summary has been read
+  ```
+  Use `send-text` (with the newline inside the quotes), not `pane run`, for any command with a
+  quoted argument such as `--negative-control-override "<reason>"`: `pane run` splits it.
+- **One pane per arm** (the Herdr skill's layout) means one `lab-run --arms <arm>` per pane. It
+  loses the interleaved order and runs arms concurrently; use it only when the protocol
+  pre-registers that, and never when seconds or cost is an endpoint.
+- **`claude-zero-bench run --spec` or `interactive` in a pane** yields a verified launch receipt
+  but no harness record, trial/v2 record or gate: it is a probe, never a trial of an experiment.
+  `claude-zero-bench plan --spec <file>` (no model call) is the safe way to show what an arm spec
+  would launch.
+- Never type into, resize or close the controlling pane; never run a plain `claude` in any pane.
+
 ## Outputs
 
 - `experiments/<exp>/run-order-<UTC>.json`, `trials/<trial-id>/` (launch.json, launch-receipt.json,
@@ -115,7 +158,12 @@ and never edit a receipt.
 
 ## Failure states
 
-- **Exit 3, STOP written.** Quota or auth. Do not retry blindly; see step 4.
+- **Exit 3, STOP written.** The STOP file says why: QUOTA_OR_AUTH (usage window, or the launcher's
+  `AUTH_UNAVAILABLE` / `AUTH_FAILED`: no usable login for this shell; pass `--operator-config-dir`
+  or export `CLAUDE_CONFIG_DIR`), ENVIRONMENT_UNAVAILABLE (the launcher refused
+  `CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, `PROXY_FAILED` and the like: no trial can run in
+  this environment), or a freeze change. The refused trial is not complete and runs again once the
+  cause is fixed and STOP removed; do not retry blindly; see step 4.
 - **`lab-run` refuses: launcher not found.** Install the `claude-zero-bench` release on PATH. Never
   fall back to launching `claude`.
 - **`lab-run` refuses the model (no PASS gate, or class not informative, for the current freeze).**

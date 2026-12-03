@@ -121,11 +121,22 @@ def specFor(*, label, arm, proto, model, effort, tools, maxTurns, timeoutSeconds
     return spec
 
 
-def launch(launcher: str, specPath, timeoutSeconds) -> dict:
-    """Run `claude-zero-bench run --spec <file>`. The launcher owns the agent process, its timeout and environment;
-    arbor-lab only waits (with a margin) and never re-launches or launches anything itself."""
+def launchArgs(operatorConfigDir=None, authTokenFile=None) -> list:
+    """The launcher's own auth options (README "Auth"): the operator config dir whose login the launcher reads, or a
+    0600 token file. Passed through as given; arbor-lab never reads, copies or records the login or the token."""
+    out = []
+    if operatorConfigDir:
+        out += ["--operator-config-dir", str(Path(operatorConfigDir).expanduser())]
+    if authTokenFile:
+        out += ["--auth-token-file", str(Path(authTokenFile).expanduser())]
+    return out
+
+
+def launch(launcher: str, specPath, timeoutSeconds, extraArgs=()) -> dict:
+    """Run `claude-zero-bench run --spec <file> [auth options]`. The launcher owns the agent process, its timeout and
+    environment; arbor-lab only waits (with a margin) and never re-launches or launches anything itself."""
     try:
-        p = subprocess.run([launcher, "run", "--spec", str(specPath)], capture_output=True, text=True,
+        p = subprocess.run([launcher, "run", "--spec", str(specPath), *extraArgs], capture_output=True, text=True,
                            timeout=int(timeoutSeconds) + 600, start_new_session=True)
         return {"exitCode": p.returncode, "stdoutTail": (p.stdout or "")[-4000:], "stderrTail": (p.stderr or "")[-2000:],
                 "launcherTimedOut": False}
@@ -203,6 +214,7 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
     out["timedOut"] = st == "timeout"
     if st not in ("completed", "timeout"):
         code = get(r, "execution", "refusal", "code")
+        out["refusalCode"] = code
         why.append(f"launcher execution status {st!r}" + (f" (refusal {code})" if code else ""))
     # a timeout is a trial outcome (kept and flagged as a turn limit, PREREG A3.2), not a launch fault; the launcher
     # marks every timeout `invalid`, so its class is only checked for completed launches

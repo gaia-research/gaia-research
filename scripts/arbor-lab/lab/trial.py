@@ -56,7 +56,7 @@ def isComplete(expDir, trialId, freezeId=None, tag="matrix") -> bool:
         return False
     if freezeId is not None and rec.get("freezeId") != freezeId:
         return False
-    return rec.get("failureClass") != classify.QUOTA
+    return rec.get("failureClass") not in classify.STOPS
 
 
 def foreignFreeze(expDir, trialId, freezeId, tag="matrix"):
@@ -108,7 +108,7 @@ def _faultRecord(spec, freezeId, gateLabel, why, fclass=classify.HARNESS, launch
 
 
 def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, gateLabel: str, launcher: dict,
-        runsRoot=None, expectedSkills=None) -> dict:
+        runsRoot=None, expectedSkills=None, launchArgs=()) -> dict:
     """spec: {trialId, experiment, tag, model, arm, effort, trigger[, prompt]}. Returns the record dict.
     launcher: bench.identity() of the resolved claude-zero-bench. expectedSkills: {skill name: dirSha256} from
     hashes.json; the launcher's effective inventory must equal it for the arm's skills, else LAUNCH_FAULT."""
@@ -119,7 +119,7 @@ def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, ga
         shutil.rmtree(trialDir)
     registerDir(expDir, spec["trialId"], opaque)
     try:
-        rec = _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills)
+        rec = _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills, launchArgs)
     except Exception as exc:  # harness bug or setup failure: record it, never lose the trial id
         book = trialDir / "book"
         book.mkdir(parents=True, exist_ok=True)
@@ -129,6 +129,10 @@ def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, ga
                            classify.QUOTA if quota else classify.HARNESS)
         (book / "traceback.txt").write_text(traceback.format_exc())
         paths.writeJson(book / "record.json", rec)
+    st = proto.get("study") or {}
+    if st.get("kind") == "qualification":  # E2E F3: the record says it is qualification-only, about no registry skill
+        rec["study"] = {"kind": "qualification", "subject": st.get("subject")}
+        paths.writeJson(trialDir / "book" / "record.json", rec)
     dest = recordDir(expDir, spec["tag"], spec["trialId"])
     if dest.exists():  # keep the earlier record (for example a quota stop) as evidence
         kept = Path(expDir) / "trials-excluded"
@@ -146,7 +150,8 @@ def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, ga
     return rec
 
 
-def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills):
+def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills,
+         launchArgs=()):
     """<runs>/<opaque>/: seed/ (handed to the launcher, copied by it), trials/ (the launcher's trialRoot; it creates one
     random-named trial directory and a sibling .out/ with its artifacts and receipt), book/ (arbor-lab's own files,
     written after the launch)."""
@@ -185,7 +190,7 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
         protocolRef={"id": proto["experiment"], "sha256": hashes.get("protocolSha256") or hashing.sha256Bytes(b"")})
     specPath = reqDir / f"{spec['trialId']}.json"
     paths.writeJson(specPath, spec_, checkBanned=False)
-    run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"])
+    run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"], launchArgs)
     receiptPath = bench.locateReceipt(trialRoot, run["stdoutTail"])
     verdict = bench.verify(receiptPath, spec_, trialRoot)
     if run["launcherTimedOut"]:
@@ -194,6 +199,15 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
     if run["exitCode"] not in (0, None) and not verdict["ok"]:
         verdict["reasons"].append(f"launcher exited {run['exitCode']}: {run['stderrTail'][-200:]}")
     book.mkdir(parents=True, exist_ok=True)
+    stopClass = classify.refusalStop(verdict.get("refusalCode"))
+    if stopClass:  # E2E F2: the environment cannot run trials at all; stop the batch, do not log one more launch fault
+        if verdict.get("receipt") is not None:
+            shutil.copy2(receiptPath, book / "launch-receipt.json")
+        info = bench.summary(verdict, launcher, expDir)
+        rec = _faultRecord(spec, freezeId, gateLabel, f"launcher refused {verdict['refusalCode']}: "
+                           f"{classify.REFUSAL_HINT[stopClass]}", stopClass, info)
+        paths.writeJson(book / "record.json", rec)
+        return rec
     if verdict.get("receipt") is not None:
         shutil.copy2(receiptPath, book / "launch-receipt.json")
     info = bench.summary(verdict, launcher, expDir)
@@ -234,7 +248,7 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
     recorded = bench.get(receipt, "harness", "initVersion") or str(info["harnessVersion"] or "").split(" ")[0]
     if verdict["ok"] and reported and recorded != reported:
         info["isolation"]["reasons"].append(f"stream reports Claude Code {reported}, receipt {recorded!r}")
-    if fclass != classify.QUOTA and (not verdict["ok"] or info["isolation"]["reasons"]):
+    if fclass not in classify.STOPS and (not verdict["ok"] or info["isolation"]["reasons"]):
         info["isolation"]["verified"] = False
         info["isolation"]["status"] = "not verified"
         fclass, detail = classify.LAUNCH, "launch receipt not verified: " + "; ".join(info["isolation"]["reasons"])

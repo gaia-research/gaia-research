@@ -10,7 +10,10 @@ BIN_DIR = LAB_DIR / "bin"
 SCHEMA_DIR = LAB_DIR / "schemas"
 RECEIPT_DIR = LAB_DIR / "receipts"
 
-WORKTREE = Path(os.environ.get("ARBOR_LAB_WORKTREE", "/Users/marcotiongson/arbor-wt"))
+REPO_ROOT = LAB_DIR.parent.parent  # the gaia-research checkout this harness runs from
+# The directory holding the research checkout and its siblings (lab-runs/, upstream/, state/). Default: the checkout's
+# parent, so no personal path is baked in; ARBOR_LAB_WORKTREE overrides it.
+WORKTREE = Path(os.environ.get("ARBOR_LAB_WORKTREE", str(REPO_ROOT.parent)))
 RUNS_ROOT = Path(os.environ.get("ARBOR_LAB_RUNS", str(WORKTREE / "lab-runs")))
 
 # Key names the Arbor contracts ban recursively in files that may be hashed into a receipt.
@@ -28,6 +31,13 @@ def instrumentsRoot(override=None) -> Path:
         return Path(override).resolve()
     env = os.environ.get("ARBOR_LAB_INSTRUMENTS")
     return Path(env).resolve() if env else LAB_DIR / "instruments"
+
+
+def resolveSource(source) -> Path:
+    """A protocol's skill `source`: an absolute directory as written, or a path relative to the repository root
+    (portable fixtures and protocols, E2E finding F10)."""
+    p = Path(source).expanduser()
+    return p if p.is_absolute() else (REPO_ROOT / p).resolve()
 
 
 def bannedKeysIn(obj, found=None, prefix=""):

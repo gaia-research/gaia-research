@@ -1,14 +1,38 @@
 """Entry points for tools/lab-scan, tools/lab-analyze, tools/lab-receipts."""
 import argparse
+import os
 import sys
+from pathlib import Path
 
 from . import analyze, common, receipts, rollup, scan
+
+
+def instrumentsOption(ap):
+    ap.add_argument("--instruments-root", metavar="DIR",
+                    help="instrument root for fixtures outside scripts/arbor-lab/instruments/ (same as ARBOR_LAB_INSTRUMENTS; "
+                         "use the root the experiment was frozen with)")
+
+
+def applyInstruments(args):
+    if getattr(args, "instruments_root", None):
+        os.environ["ARBOR_LAB_INSTRUMENTS"] = str(Path(args.instruments_root).resolve())
+
+
+def warnInstrument(protoPath) -> None:
+    """E2E F11: an instrument outside the default root, without ARBOR_LAB_INSTRUMENTS, cannot be read; say so instead of
+    letting endpoint tables and the contrast-key prompt check fail quietly."""
+    proto, _ = common.loadProtocol(protoPath)
+    if common.loadInstrument(proto) is None:
+        print("warning: instrument %s not found under %s; set ARBOR_LAB_INSTRUMENTS or pass --instruments-root (the root "
+              "the experiment was frozen with)" % (proto["instrument"], common.instrumentsRoot()), file=sys.stderr)
 
 
 def scanMain(argv) -> int:
     ap = argparse.ArgumentParser(prog="lab-scan", description="path scan (PREREG-COMMON Amendment 3, item 3)")
     ap.add_argument("protocol")
+    instrumentsOption(ap)
     args = ap.parse_args(argv)
+    applyInstruments(args)
     proto, expDir = common.loadProtocol(args.protocol)
     out = scan.writeScan(expDir)
     print("scanned %d trial records; flagged %d; wrote %s" % (len(out["scanned"]), len(out["flagged"]), expDir / "analysis" / "contamination.json"))
@@ -21,7 +45,10 @@ def analyzeMain(argv) -> int:
     ap = argparse.ArgumentParser(prog="lab-analyze")
     ap.add_argument("protocol")
     ap.add_argument("--model", required=True)
+    instrumentsOption(ap)
     args = ap.parse_args(argv)
+    applyInstruments(args)
+    warnInstrument(args.protocol)
     s = analyze.analyzeExperiment(args.protocol, args.model)
     proto, expDir = common.loadProtocol(args.protocol)
     print("recorded %d matrix trials for %s, counted %d; gate %s; wrote summary, markdown and trials files under %s" % (
@@ -33,8 +60,14 @@ def receiptsMain(argv) -> int:
     ap = argparse.ArgumentParser(prog="lab-receipts")
     ap.add_argument("protocol")
     ap.add_argument("--model", required=True)
+    ap.add_argument("--runner", metavar="TEXT",
+                    help="who led the run, for provenance.runner (overrides the protocol's `runner`), e.g. "
+                         "'lead agent <model name> under <authorization>'")
+    instrumentsOption(ap)
     args = ap.parse_args(argv)
-    out = receipts.emit(args.protocol, args.model)
+    applyInstruments(args)
+    warnInstrument(args.protocol)
+    out = receipts.emit(args.protocol, args.model, runner=args.runner)
     for p in out["written"]:
         print("wrote %s" % p)
     for n in out["notes"]:
@@ -62,7 +95,9 @@ def scoreAllMain(argv) -> int:
     ap = argparse.ArgumentParser(prog="lab-score-all", description="run lab-scan, lab-analyze, lab-receipts and lab-rollup; prints paths and counts only")
     ap.add_argument("experiments")
     ap.add_argument("--prefix", default="arbor-i-")
+    instrumentsOption(ap)
     args = ap.parse_args(argv)
+    applyInstruments(args)
     failures = 0
     for d in rollup.experimentDirs(args.experiments, args.prefix):
         proto = common.readJson(d / "protocol.json")

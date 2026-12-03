@@ -18,7 +18,7 @@ sys.path.insert(0, str(labDir))
 
 from analyze import analyze, common, contrastkey, joint, receipts, rollup, scan, skills, stats  # noqa: E402
 
-treeDir = Path("/Users/marcotiongson/arbor-wt/tree")
+treeDir = Path(os.environ.get("ARBOR_LAB_TREE") or common.worktreeRoot() / "tree")  # the Tree checkout, read-only
 declSha = "973e324af76d23cbd7cf45e5e797f58def6b034798b414989915826640238012"
 skillSha = "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a"
 freezeId = "95b7c90c87c050a4234ea3f312c59254c8d4fb442636b7960d66a18cd01d96b6"
@@ -1189,3 +1189,74 @@ class EndTimeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class E2EFindingTests(unittest.TestCase):
+    """E2E-REPORT (czb-qualification-e2e) findings F3, F7, F8 and F14 on the analysis side."""
+
+    def launcherEra(self, n=6, study=True, runner=None):
+        trials = []
+        for arm, vals, ev in (("placebo", {"flag": 1, "steps": 2}, []), ("named", {"flag": 0, "steps": 0}, [skillEvent("executing-plans")])):
+            for i in range(1, n + 1):
+                rec = record("exp-x__m1__%s__r%d" % (arm, i), arm, vals)
+                rec.update({"gate": "NEGATIVE_CONTROL_OVERRIDE", "launcher": {"name": "claude-zero-bench", "version": "claude-zero-bench 0.1.0 (948a54da377c)"},
+                            "claudeCodeVersion": "2.1.335"})
+                trials.append((rec, list(ev)))
+        env = Env(self, trials, gate="FAIL", target=dict(ReceiptTests.target))
+        proto = dict(env.protocol, repeats=n)
+        if study:
+            proto["study"] = {"kind": "qualification", "subject": "qualification/kestrel-marker", "authorization": "PROGRAM.md"}
+        if runner:
+            proto["runner"] = runner
+        common.writeJson(env.exp / "protocol.json", proto)
+        common.writeJson(env.exp / "run-order-20261203T000000Z.json", {"gate": {"m1": "NEGATIVE_CONTROL_OVERRIDE"},
+                                                                       "negativeControlOverride": "QUALIFICATION negative control"})
+        return env
+
+    def testQualificationOverrideAndRunnerComeFromTheRun(self):
+        env = self.launcherEra()
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        self.assertEqual(s["study"]["subject"], "qualification/kestrel-marker")
+        self.assertEqual(s["negativeControlOverride"], {"reason": "QUALIFICATION negative control"})
+        self.assertEqual(s["launchedBy"]["launchers"], ["claude-zero-bench 0.1.0 (948a54da377c)"])
+        md = (env.exp / "analysis" / "summary-m1.md").read_text()
+        self.assertTrue(md.startswith("QUALIFICATION ONLY (qualification/kestrel-marker"))
+        self.assertIn("Pre-registered negative-control run", md)
+        self.assertNotIn("Amendment 2", md)
+        self.assertIn("four placebo anchor runs", md)
+        out = receipts.emit(env.proto, "m1", runner="lead agent Test Model under the brief")
+        self.assertEqual([p.name for p in out["written"]], ["named-vs-placebo.m1.qualification.receipt.json"])
+        draft = common.readJson(out["written"][0])
+        runner = draft["provenance"]["runner"]
+        self.assertIn("lead agent Test Model under the brief", runner)
+        self.assertIn("claude-zero-bench 0.1.0 (948a54da377c)", runner)
+        self.assertIn("2.1.335", runner)
+        self.assertNotIn("Fable", json.dumps(draft))
+        self.assertNotIn("Amendment 2", json.dumps(draft))
+        self.assertIn("QUALIFICATION negative control", draft["treatment"]["definition"])
+        self.assertTrue(any("qualification-only draft" in n for n in out["notes"]))
+
+    def testRunnerFallsBackToTheProtocolThenToNotRecorded(self):
+        env = self.launcherEra(study=False, runner="lead agent From Protocol")
+        analyze.analyzeExperiment(env.proto, "m1")
+        out = receipts.emit(env.proto, "m1")
+        self.assertEqual([p.name for p in out["written"]], ["named-vs-placebo.m1.receipt.json"])
+        self.assertIn("lead agent From Protocol", common.readJson(out["written"][0])["provenance"]["runner"])
+        s = {"freezeId": "f" * 64, "launchedBy": {"launchers": ["l"], "harnessVersions": ["v"], "model": "m1"}}
+        self.assertIn("lead not recorded", receipts.runnerText({}, s))
+        # records that name no launcher (the Arbor I campaign) keep the line that was true for them
+        self.assertEqual(receipts.runnerText({}, {"freezeId": "f" * 64}), receipts.ARBOR_I_RUNNER % ("f" * 64))
+
+    def testNoIntervalIsPrintedBelowTheMinimumN(self):
+        env = self.launcherEra(n=2)
+        analyze.analyzeExperiment(env.proto, "m1")
+        md = (env.exp / "analysis" / "summary-m1.md").read_text()
+        self.assertIn("none (n < 4 per arm)", md)
+
+    def testEveryResearchCheckoutIsProtectedWhateverItsName(self):
+        ctx = scan.buildContext(runs="/R/lab-runs", worktree="/R", home="/H", checkouts=["/R/research-e2e", "/R/research"])
+        self.assertEqual(set(ctx["roots"]), {"upstream", "research", "state", "claude-skills", "cswap"})
+        self.assertEqual(ctx["researchCheckouts"], ["/R/research-e2e"])
+        self.assertEqual(scan.findMatches("cat /R/research-e2e/scripts/x.py", ctx, []), [("research", "/R/research-e2e/scripts/x.py")])
+        self.assertEqual(scan.findMatches("cat /R/research-e2e-other/x", ctx, []), [])
+        self.assertIn(str(common.repoRoot), scan.researchCheckouts())

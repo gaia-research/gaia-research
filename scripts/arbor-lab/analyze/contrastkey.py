@@ -73,7 +73,9 @@ def check(proto, c, ctrlRows, treatRows):
             continue
         want = prompts.get(r["arm"])
         if want is None:
-            reasons.append("%s: the pre-registered prompt cannot be recomputed" % r["trialId"])
+            reasons.append("%s: the pre-registered prompt cannot be recomputed (instrument %s not found under %s; set "
+                           "ARBOR_LAB_INSTRUMENTS or pass --instruments-root)" % (r["trialId"], proto["instrument"],
+                                                                                   common.instrumentsRoot()))
         elif key.get(PROMPT) != want:
             reasons.append("%s: prompt sha256 is not the task with arm %s's pre-registered trigger" % (r["trialId"], r["arm"]))
         armKey = {k: v for k, v in key.items() if k not in drop}

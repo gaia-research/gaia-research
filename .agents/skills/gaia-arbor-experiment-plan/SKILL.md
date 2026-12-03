@@ -17,7 +17,10 @@ description: >-
 Stage 4 of `gaia-arbor-full-pipeline`. Everything an analysis will use is fixed here, in files
 committed before the first calibration anchor. The rules a protocol inherits are the campaign
 pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` with every amendment in
-the file (if the lead names an amendment that is not in the file yet, stop until it is committed: freeze nothing against a rule nobody can read), and a new campaign starts from that text with the amendments folded in. The instrument contract
+the file (if the lead names an amendment that is not in the file yet, stop until it is committed: freeze nothing against a rule nobody can read). A new campaign or a standalone study starts from
+`prereg-template.md` (sibling file): the inheritable rules with the Arbor I amendments folded in,
+updated for the launcher, plus a deviations table where every rule the study does not meet is listed
+with its reason. "Inherited unchanged" is written only when the deviations table is empty. The instrument contract
 is `instrument-contract.md` (sibling file). The protocol schema is
 `scripts/arbor-lab/schemas/protocol.schema.json`.
 
@@ -108,6 +111,13 @@ model, seed, fixture, residual surface and more); the analysis compares only arm
    Amendment 3 item 4 details (strict bounds, sorted positions, floor and ceiling rule). Copy the
    words; never add one.
 6. **Fix repeats, calibration and stopping.** A quota cut applies to every arm equally.
+   **Minimum n rule (stated once, enforced by `lab-freeze` and `lab-run`):** the analysis assigns any
+   word other than `not-testable` only with at least 4 counting trials per arm
+   (`analyze/stats.minTrials`; `protocol.MIN_TESTABLE_N`). `repeats` below 4 is refused at freeze
+   and launch, unless the protocol pre-registers `suitability.negativeControl: true` or is a
+   qualification study (`study.kind: qualification`); those may run smaller and are warned that
+   every word will be `not-testable` (the markdown then prints no interval). Plan for exclusions:
+   4 is the floor after exclusions, not a target.
    `calibration` names the placebo arm, `n`, the metric and the rule (`count-with-value` or
    `mean-in-band`) taken from the instrument's audited statement.
 7. **Fix the suitability rule** (`suitability`, required before any launch; `lab/suitability.py`):
@@ -128,8 +138,15 @@ model, seed, fixture, residual surface and more); the analysis compares only arm
    behaviour measured) or `exclude`. `lab-preflight` verifies the declared commands before any
    calibration; a denial of a declared command is POSTURE_DENIAL and excluded. Declare none when the
    instrument needs nothing beyond file edits.
-9. **Record conditions.** For a human-led claim whose condition one unattended turn cannot realise,
-   write it in `notes` and in the hypotheses, quoting the unmet clause (Amendment 3 item 8).
+9. **Record conditions and provenance.** For a human-led claim whose condition one unattended turn
+   cannot realise, write it in `notes` and in the hypotheses, quoting the unmet clause (Amendment 3
+   item 8). Set `runner` to who leads the run (for example "lead agent <model name>, authorized by
+   <brief or ruling>"); `lab-receipts` writes it into `provenance.runner` with the launcher and
+   Claude Code versions read from the records (`--runner` overrides it). A study of the pipeline on
+   a fixture declares `study` (`gaia-arbor-full-pipeline` step 5). Skill `source` paths may be
+   repository-relative; never write a personal absolute path into a protocol meant to be rerun.
+   An instrument outside `scripts/arbor-lab/instruments/` needs `ARBOR_LAB_INSTRUMENTS` (or
+   `--instruments-root`) on every command of the experiment.
 10. **Freeze and commit.** From the gaia-research root:
    `scripts/arbor-lab/bin/lab-freeze experiments/<exp>/protocol.json`. It writes `hashes.json`
    with one `freezeId` (harness version recorded per receipt, not pinned), refuses if a SKILL.md differs from the protocol's `skillMdSha256`, and
@@ -149,7 +166,8 @@ of the Arbor I pre-registration are the worked examples.
 ## Outputs
 
 `experiments/<exp>/protocol.json`, `experiments/<exp>/hashes.json`, the instrument directory (new
-instruments), and the pre-registration text or amendment, all committed.
+instruments), and the pre-registration (from `prereg-template.md`, deviations table filled) or
+amendment, all committed.
 
 ## Failure states
 
@@ -158,6 +176,8 @@ instruments), and the pre-registration text or amendment, all committed.
 - **`lab-freeze` refuses: `{{TRIGGER}}` count.** Fix the task text before the freeze, then re-audit.
 - **`lab-freeze` refuses: hashes differ.** Something changed after the freeze. Find it. Use
   `--refreeze` only under the amendment rule above.
+- **`lab-freeze` refuses: repeats below 4.** Raise `repeats` and `suitability.plannedN`, or
+  pre-register the study as a negative control or a qualification study (step 6).
 - **`validate.py` fails.** The instrument is not usable; it goes back to its author, not to you.
 - **`suitability block` problems at freeze or launch** (`plannedN must equal the protocol's
   repeats`, band outside the range). Fix the protocol before freezing; after a freeze only by

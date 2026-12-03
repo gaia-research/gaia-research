@@ -108,3 +108,45 @@ experiments directory was copied twice into a scratch directory; the tools at ee
 Committed analysis files were left as recorded. Live wiring proof with the installed launcher:
 `scripts/arbor-lab/tests/smoke/bench-wiring-2/` (one route-matched placebo calibration, one skill arm, claude-haiku-5-5;
 both sandboxed-candidate, one arm key).
+
+## 2026-12-03: fixes from the first fresh-agent end-to-end run (E2E-REPORT F2 to F14)
+
+Source: `experiments/czb-qualification-e2e/E2E-REPORT.md` (F1 and F12 were fixed in that run). Branch
+research/arbor-pipeline-e2e-fixes.
+
+- **F2 (lab).** A launcher refusal meaning no trial can run here stops the batch instead of being one more LAUNCH_FAULT
+  (`classify.REFUSAL_STOPS`): `AUTH_UNAVAILABLE` and `AUTH_FAILED` are QUOTA_OR_AUTH; `CONFINEMENT_UNAVAILABLE`,
+  `HARNESS_MISSING`, `HARNESS_VERSION_UNREADABLE`, `PROXY_FAILED`, `ANCESTOR_CONTAMINATED` and `TRIAL_ROOT_UNUSABLE` are
+  the new excluded class ENVIRONMENT_UNAVAILABLE. Both write STOP and leave the trial incomplete; the record names the
+  fix and never suggests a plain `claude` launch. `lab-preflight`, `lab-calibrate` and `lab-run` pass
+  `--operator-config-dir` / `--auth-token-file` to the launcher without recording them. Tests:
+  `test_environment_refusals_stop_the_run_and_are_rerun_after_the_fix`, `test_launcher_auth_options_are_passed_through`.
+- **F3.** Protocol `study {kind: qualification, subject: qualification/<fixture>, authorization}`; records carry
+  `study`; summaries open with "QUALIFICATION ONLY"; drafts are named `*.qualification.receipt.json` with a lint-only
+  NOTES line. Documented in `gaia-arbor-full-pipeline` step 5, candidacy state `qualification`, the stamp skill.
+- **F4.** `gaia-arbor-benchmark` "Watching a run in a Herdr pane" (lab-run in one pane; per-arm panes need `--arms`;
+  `claude-zero-bench run --spec` in a pane is a probe, never a trial).
+- **F5, F6.** `gaia-arbor-hypothesize`: `declarationSha256` is `lint --json` `.digest`, not the file sha256; drafts live
+  in `experiments/<exp>/arbor-proposal/`, the Tree copy is a lead action.
+- **F7.** `protocol.sizeFindings`: `repeats` below 4 is refused by `lab-freeze` and before any launch, unless
+  negative-control or qualification (warned). Launcher-made summaries print no interval below n 4.
+- **F8.** `provenance.runner` from `lab-receipts --runner` or the protocol's `runner`, with launcher and Claude Code
+  versions read from the records; the negative-control override replaces the Arbor I "Amendment 2" sentence; anchor
+  run counts come from the gate file. Records that name no launcher keep the Arbor I line.
+- **F9.** `.agents/skills/gaia-arbor-experiment-plan/prereg-template.md` with a deviations table.
+- **F10, F11.** No personal default path (`ARBOR_LAB_WORKTREE` defaults to the checkout's parent); skill `source` may be
+  repository-relative; the fixture protocol uses one. The analysis tools take `--instruments-root`, warn when the
+  instrument is unreadable, and the contrast-key refusal names `ARBOR_LAB_INSTRUMENTS`.
+- **F13.** `gaia-arbor-verify`: a one-agent run commissions a fresh reviewer and labels the recount "NOT INDEPENDENT".
+- **F14.** The path scan matches every checkout of the research repository (`git worktree list`) as `research`,
+  whatever its name; extra checkouts are not written into `protectedRoots`.
+
+**Invariance proof.** The committed experiments directory was copied twice into a scratch directory, with
+`ARBOR_LAB_WORKTREE` set to the directory holding the checkouts for both runs. The tools at ab26737 (`git archive`) ran
+`tools/lab-score-all` on copy A and the changed tools on copy B; `tools/lab-compare-outputs A B`: files differing: 0
+(roll-up 31 rows, 18 with a matrix, 0 failed). Committed analysis files were left as recorded. Run the same way on
+`czb-qualification-e2e` (prefix `czb-qualification-e2e`, fixture instruments root), the old tools reproduce the
+committed files and the new tools differ in 3 files, only where the findings say they should: `.provenance.runner`,
+`.control/.treatment.definition` (override sentence instead of "Amendment 2"), `.launchedBy`,
+`.negativeControlOverride` and the draft's summary artifact sha256; the markdown's anchor count ("one placebo anchor
+run", not "four") and "none (n < 4 per arm)" instead of the degenerate intervals. Its committed files are not edited.

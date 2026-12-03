@@ -8,7 +8,35 @@ CONTAM = "ENVIRONMENT_CONTAMINATION"
 LAUNCH = "LAUNCH_FAULT"            # launch receipt missing, unverifiable, or isolation/contamination verdict not clean
 POSTURE = "POSTURE_DENIAL"         # the launch posture denied a command the protocol declares the instrument needs
 CONSTRUCT = "CONSTRUCT_DENIAL"     # a denial the protocol treats as part of the construct, under constructDenials "exclude"
-EXCLUDED = {QUOTA, HARNESS, CONTAM, LAUNCH, POSTURE, CONSTRUCT}
+# Added 2026-12-03 (E2E finding F2): the launcher refused because this environment cannot run any trial (no usable
+# confinement, harness or proxy; a contaminated runs-root ancestor). Like QUOTA_OR_AUTH it writes STOP and the record
+# is not complete, so the trial runs again once the cause is fixed and STOP removed.
+ENVIRONMENT = "ENVIRONMENT_UNAVAILABLE"
+EXCLUDED = {QUOTA, HARNESS, CONTAM, LAUNCH, POSTURE, CONSTRUCT, ENVIRONMENT}
+STOPS = {QUOTA, ENVIRONMENT}  # classes that stop the batch (STOP file) and never make a record complete
+
+# Launcher refusal codes (claude-zero-bench src/refusal.ts) that mean no trial can run here, whatever the arm: they stop
+# the batch instead of being logged as one more launch fault. Every other refusal (spec, seed, skill, inventory, hook,
+# credential residue) concerns the one launch and stays LAUNCH_FAULT.
+REFUSAL_STOPS = {"AUTH_UNAVAILABLE": QUOTA, "AUTH_FAILED": QUOTA,
+                 "CONFINEMENT_UNAVAILABLE": ENVIRONMENT,
+                 "PROXY_FAILED": ENVIRONMENT, "HARNESS_MISSING": ENVIRONMENT, "HARNESS_VERSION_UNREADABLE": ENVIRONMENT,
+                 "ANCESTOR_CONTAMINATED": ENVIRONMENT, "TRIAL_ROOT_UNUSABLE": ENVIRONMENT}
+
+# What the operator does about a stopping refusal. Never a plain `claude` launch (hard stop H8): the launcher itself
+# must be given a usable login or environment.
+REFUSAL_HINT = {
+    QUOTA: "pass the operator's login to the launcher explicitly: export CLAUDE_CONFIG_DIR=<dir> in the shell that runs "
+           "arbor-lab (a Herdr pane does not inherit it), or give lab-run/lab-calibrate/lab-preflight "
+           "--operator-config-dir <dir> or --auth-token-file <0600 file>; then remove STOP and rerun",
+    ENVIRONMENT: "the launcher cannot run trials in this environment (confinement, harness, proxy or runs root); fix it, "
+                 "check with `claude-zero-bench plan --spec <file>`, then remove STOP and rerun",
+}
+
+
+def refusalStop(code):
+    """The stopping class for a launcher refusal code, or None when the refusal concerns only this launch."""
+    return REFUSAL_STOPS.get(code)
 DENIAL_TEXT_KEYS = {"Bash": "command", "Read": "file_path", "Edit": "file_path", "Write": "file_path",
                     "MultiEdit": "file_path", "NotebookEdit": "notebook_path", "Glob": "pattern", "Grep": "pattern"}
 

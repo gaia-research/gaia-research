@@ -29,13 +29,16 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
 ## Preconditions
 
 - The analysis code is committed and recorded (H4); the recount agrees.
-- Every contrast's target declaration is committed in gaia-skill-tree (admitted, or a draft whose
-  sha256 is in an amendment). `check` fails for a draft whose declaration is not committed there.
+- Every contrast's target declaration is committed (in gaia-research `arbor-proposal/` with its
+  canonical digest in an amendment; `gaia-arbor-hypothesize` step 8). `check` passes only once the
+  declaration is in the Tree store; until the lead copies it there, `check` fails with "missing
+  declaration" and the draft is listed as pending, not fixed.
 
 ## Steps
 
 1. **Draft receipts**, from the gaia-research root:
-   `scripts/arbor-lab/tools/lab-receipts experiments/<exp>/protocol.json --model <id>`.
+   `scripts/arbor-lab/tools/lab-receipts experiments/<exp>/protocol.json --model <id> [--runner "<who led>"]`
+   (add `--instruments-root <root>` for a fixture instrument).
    It runs the analysis first, then writes one draft per contrast whose `arborTarget.kind` is
    `single` or `edge` and carries `declarationSha256` and `claimId`:
    `arbor-proposal/<contrast>.<model>.receipt.json` (`gaia.arbor-benchmark-receipt/v1`) or
@@ -46,7 +49,10 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
 2. **Check each draft read-only** in the Tree checkout:
    `PYTHONPATH=src python3 -m gaia_cli dev arbor lint <absolute draft path> --strict` and
    `PYTHONPATH=src python3 -m gaia_cli dev arbor check <absolute draft path>`.
-   Fix nothing by hand in a draft: a defect goes back to the tool with a dated note.
+   Fix nothing by hand in a draft: a defect goes back to the tool with a dated note. A
+   qualification study's draft (`<contrast>.<model>.qualification.receipt.json`) is checked with
+   `lint --strict` only; `check` fails by design (the subject is not a registry skill) and is
+   recorded, and the draft is never imported (`gaia-arbor-full-pipeline` step 5).
 3. **Write the interpretation DRAFT**: `experiments/<exp>/arbor-proposal/INTERPRETATION-DRAFT.md`,
    headed "DRAFT, not an interpretation; the curator decides". One section per declared claim or
    edge: target (declaration sha256, claim id), receipt draft paths, the primary-row and
