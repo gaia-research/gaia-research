@@ -11,7 +11,7 @@
  "repeats": 2,
  "skills": {
   "kestrel-marker": {
-   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "source": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
    "repository": "local",
    "commit": "none",
    "path": "tests/fixtures/skills/kestrel-marker",

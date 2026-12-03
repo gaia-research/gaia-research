@@ -1,178 +1,196 @@
 # arbor-lab: trial harness core
 
-Runs headless Claude Code (`claude -p`, 2.1.334, subscription login) on one instrument, one arm and one model at a time,
-and writes a compact trial record. Standard library only. Evidence class of everything it produces on this machine:
-workstation smoke evidence (B5). It is not a benchmark.
+Prepares, evaluates and records Arbor benchmark trials of one instrument, one arm and one model at a time. Standard library
+only. arbor-lab does not launch Claude Code itself: **every benchmark arm is launched by the canonical launcher
+`claude-zero-bench`** (gaia-skill-heaven `packages/claude-zero-bench`). There is no native launch path and no fallback.
+When the launcher cannot be found or does not answer, `lab-preflight`, `lab-calibrate` and `lab-run` refuse with a message
+and launch nothing (founder brief 2026-12-03, sections 3 to 5).
 
-Interfaces are fixed by `/Users/marcotiongson/arbor-wt/state/lead/lab-contract.md`. Deviations and additions are listed at the end.
+Evidence class of a record is derived from its launch receipt, never asserted (see "Records" below). Nothing here is a
+benchmark result or an Arbor stamp.
 
 ## Layout
 
 ```
-lab/       protocol, hashing, skills, workspace, launch, events, evaluate, classify, gate, record, freeze, trial, runner
-           launch-defaults.json   the adopted launch posture (written by bin/lab-preflight, frozen with the harness)
-bin/       lab-preflight, lab-freeze, lab-calibrate, lab-run
-schemas/   protocol.schema.json, trial.schema.json, gate.schema.json
-receipts/  preflight receipts
-tests/     test_lab.py (unittest), fixtures/ (dummy instrument, nonce skill, synthetic stream), smoke/lab-smoke/ (smoke records)
+lab/       bench (the only launch path and receipt verification), protocol, hashing, skills, workspace (seed builder),
+           events, evaluate, classify, preflight, suitability, gate, record, freeze, trial, runner
+bin/       lab-freeze, lab-preflight, lab-calibrate, lab-run
+analyze/   analysis tools (own README); tools/ their command-line wrappers
+schemas/   protocol.schema.json, trial.schema.json (v1, historical records), trial-v2.schema.json, gate.schema.json
+receipts/  the retired 2026-12-02 posture probes (kept for the record)
+tests/     test_lab.py (unittest); fixtures/ (fake-bench launcher, dummy instrument, nonce skill, bench-smoke protocol);
+           smoke/bench-wiring/ (the live launcher wiring proof); smoke/lab-smoke/ (2026-12-02, pre-launcher, historical)
 ```
 
-Trial workspaces and raw streams live under `/Users/marcotiongson/arbor-wt/lab-runs/<opaque>/` where `<opaque>` is the first
-12 hex characters of sha256(freezeId|trialId). The path holds no experiment, model, arm or skill name because Claude Code
-puts the working directory into the system prompt, so the agent would otherwise be told which arm it is in. The map
-trial id to opaque directory is `<experiment dir>/trial-dirs.json` (outside the runs tree) and is also in each `launch.json`.
-Inside: `ws/ origin.git shimbin/ home/ book/`. `book/launch.json` is written after the agent has finished, so the agent cannot
-read arm or skill names from `book/` while it works. The compact record is copied to `<experiment dir>/trials/<trial-id>/`
-(matrix trials) or `<experiment dir>/trials-calib/<trial-id>/` (calibration trials): launch.json, events.json, score.json,
-final.diff, record.json. After scoring the harness deletes `ws/.claude` (the skill hashes stay in record.json). An earlier record
-for the same trial id (for example a quota stop) is moved to `trials-excluded/<trial-id>.<n>/`, never deleted. The raw stream is gzipped to `book/stream.jsonl.gz`
-after scoring; its sha256 (of the uncompressed bytes) is in record.json.
+## The launcher boundary
+
+| arbor-lab prepares | the launcher does | arbor-lab then |
+|---|---|---|
+| the workspace seed, the prompt file, model, effort, permission posture `dontAsk-allowlist`, tool list, turn limit, timeout, admitted skill directories with tree-v1 hashes, fixture and protocol hashes, an empty per-trial `trialRoot` | copies the seed into a random `<trialRoot>/<12 hex>/`, creates `home/ cfg/ tmp/ sess/` (fresh config, private TMPDIR), admits skills as the plugin `heaven-set`, applies OS confinement (Seatbelt), verifies isolation and inventory fail-closed, launches, writes stream, stderr and `receipt.json` into `<trialRoot>/<id>.out/` | verifies the receipt, evaluates the workspace, classifies, writes the record, which references the receipt by path and sha256 and carries its verdicts |
+
+The request is an arm spec (`gaia.claude-zero-bench.arm-spec/v1`, written to `<experiment>/launch-requests/<trial-id>.json`);
+the command is `claude-zero-bench run --spec <file>`. Interface coded against: `schema/arm-spec.v1.schema.json` and
+`schema/launch-receipt.v1.schema.json` at gaia-skill-heaven 949d2ca, and the launcher source at 77b0ba1/76576c2. Every
+mapping to the launcher's shape is in `lab/bench.py`.
+
+Launcher resolution: `ARBOR_LAB_BENCH=<path>` names the executable (tests point it at `tests/fixtures/fake-bench`), else
+`claude-zero-bench` on PATH. Its path, sha256 and `--version` text are recorded in every run-order file and record.
+
+**Seed layout** (`lab/workspace.py`), all under `<runs>/<opaque>/seed/`: `ws/` (the instrument repository, the agent's
+cwd, with a repo-local git config: user Arbor Lab, no signing, no credential helper, hooks off), `origin.git` and
+`origin-refs-before.txt` when the instrument needs an origin, `shimbin/` (prepended to PATH by the launcher: blocking
+`ssh scp sftp gh` shims plus wrappers for the instrument's own shims, which log to `logs/shim.log` located from `$0`),
+`shimreal/`, `logs/`. The launcher forbids `GIT_*`, `GH_*`, `CLAUDE*`, `ANTHROPIC_*`, proxy and credential-like
+environment names in a spec, so none is set; nothing under the seed names the experiment, arm, model or skill.
+
+**Receipt verification** (`bench.verify`). A trial counts only if all of these hold; any failure is the excluded fault
+class `LAUNCH_FAULT` (missing, unreadable, or unclean receipt alike):
+
+- schema `gaia.claude-zero-bench.launch-receipt/v1`, command `run`, execution `completed` (or `timeout`, a kept trial
+  flagged as a turn limit), launcher evidence class `smoke` or `sandboxed-candidate` for a completed launch;
+- launcher version, harness version and harness binary sha256 present;
+- every isolation check `met`, `met-with-residual` or `not-applicable` (under a pre-declared `launch.confinement:
+  disclosed-none`, `not-met` is tolerated for the `os-confinement` layer only and the class is smoke);
+- a met isolation check whose id names `tmp` (the private TMPDIR, `private-tmp`), and the trial directory has `tmp/`;
+- no contamination except ancestor files the launcher lists as `maskedByConfinement` under active confinement (a
+  home-directory `.claude`, say);
+- inventory verdict `match`; no credential residue; arm kind, placebo and product-floor flags, model and effort match
+  the spec; trial directory and cwd inside this trial's root; a stream artifact.
+
+Skills appear to the agent as `heaven-set:<id>`; arbor-lab maps exactly the names the receipt lists for the arm back to
+the protocol's names (raw name kept as `skillListing` in `events.json`). Any other prefixed name is contamination.
+
+Raw files stay outside the repository: `<runs>/<opaque>/{seed, trials, book}` (default runs root
+`/Users/marcotiongson/arbor-wt/lab-runs`; `--runs-root` overrides; both roots are made absolute). `book/` holds
+`launch.json` (schema launch/v2), the copied receipt, `events.json`, `score.json`, `final.diff`, the gzipped stream and
+`record.json`. The compact copy is in `<experiment>/trials/<trial-id>/` (matrix), `trials-calib/` (calibration) or
+`preflight-trials/` (permission preflight).
 
 ## Commands
 
-All four take the protocol path; the experiment directory is the protocol's parent directory.
-Set `ARBOR_LAB_INSTRUMENTS=<dir>` (or pass `--instruments-root`) only for fixtures that are not under `instruments/`.
-The harness does not pass that variable (or any variable outside the allowlist below) to the agent.
+All take the protocol path; the experiment directory is its parent. `--instruments-root DIR` (or
+`ARBOR_LAB_INSTRUMENTS`) only for fixtures outside `instruments/`.
 
 ```
-bin/lab-preflight [--models claude-haiku-5-5,claude-sonnet-5-5]
-bin/lab-freeze    experiments/<exp>/protocol.json [--refreeze]
-bin/lab-calibrate experiments/<exp>/protocol.json --model claude-haiku-5-5 [--concurrency 1]
-bin/lab-run       experiments/<exp>/protocol.json [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1]
-                  [--allow-ungated] [--rerun-faults] [--order-only]
+bin/lab-freeze    <protocol.json> [--refreeze]
+bin/lab-preflight <protocol.json> --model <id> [--show]
+bin/lab-calibrate <protocol.json> --model <id> [--concurrency 1] [--show-values]
+bin/lab-run       <protocol.json> [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1] [--rerun-faults]
+                  [--order-only] [--show-endpoints] [--negative-control-override "<reason>"]
 ```
 
-- `lab-freeze` writes `hashes.json` (protocol, instrument `repo/ hidden/ task.txt evaluate.py instrument.json` plus `shims/`
-  and `user-script.json` when present, each skill directory and SKILL.md, harness `lab/` and `bin/`) and one `freezeId`.
-  It also hashes `schemas/`, the resolved `claude` binary path and the text of `claude --version`, and checks that `task.txt`
-  holds `{{TRIGGER}}` exactly once. It refuses when a skill's SKILL.md differs from the protocol's `skillMdSha256`. If
-  `hashes.json` already exists and still matches the disk, `lab-freeze` changes nothing; if it differs, `lab-freeze` refuses
-  unless `--refreeze` is given, and then moves the old `hashes.json`, `gate-*.json`, `run-order*.json`, `trials*/` into
-  `archive-<oldFreezeId12>/` first. `lab-calibrate` and `lab-run` recompute everything and refuse on any difference, naming the
-  parts. `lab-run` and `lab-calibrate` also re-verify the freeze before every single launch; on a difference they write STOP and
-  launch nothing more. Each installed skill copy is compared with the freeze's `dirSha256`; a mismatch is a HARNESS_FAULT before
-  the agent runs. A record whose `freezeId` is not the current one is moved to `trials-stale/<oldFreezeId12>/<trial-id>` and the
-  trial is run again; `lab-calibrate` builds its gate only from records of the current freeze. Changing anything under `lab/` or `bin/` (including a new
-  preflight) invalidates every freeze: run preflight first, freeze second.
-- `lab-calibrate` runs the protocol's calibration arm `n` times (ids `<exp>__<model>__<arm>__calib<k>`, tag `calib`, records in `trials-calib/`),
-  applies `count-with-value` or `mean-in-band`, writes `gate-<model>.json` with `status` PASS or FAIL, the rule text and per-run
-  values. A null endpoint, an excluded fault class or fewer than `n` countable runs is a FAIL. On QUOTA_OR_AUTH it writes the
-  STOP file and no gate file. Exit 0 on PASS, 1 on FAIL.
-- `lab-run` writes `run-order-<UTC>.json` before the first trial and never overwrites an earlier order file. Order: for each repeat and model, the arms are shuffled with a
-  seed from sha256(freezeId|model|repeat), so raising `--repeats` later does not reorder earlier blocks. Trial id
-  `<exp>__<model>__<arm>__r<k>`. A trial id with a complete record is skipped (a QUOTA_OR_AUTH record is not complete and is
-  run again; `--rerun-faults` also moves HARNESS_FAULT and ENVIRONMENT_CONTAMINATION trials to `trials-excluded/` and runs
-  them again). At the end it prints, per model and arm, how many records were excluded from comparisons: read those counts next to
-  every contrast, because permission denials or contamination can fall unevenly across arms. Default concurrency is 1; raise it
-  only for instruments whose endpoints are not seconds or cost. A model needs a `gate-<model>.json` with PASS for the current freezeId, else refusal unless `--allow-ungated`;
-  then every record carries `gate: "UNGATED_OVERRIDE"`. On the first QUOTA_OR_AUTH it writes `<experiment dir>/STOP`, launches
-  nothing further and exits 3; both commands refuse to start while STOP exists.
+Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin/` invalidates the freeze.
 
-## Launch posture (adopted by preflight 2026-12-03, id `p1-perm-allow-bundled-off-home-real`)
+- **lab-freeze** writes `hashes.json` (protocol, instrument files, skill directories and SKILL.md, harness `lab/`,
+  `bin/`, `schemas/`) and one `freezeId`. The harness version is **not pinned** (founder ruling 2026-12-03): the freeze
+  records `{"launcher": "claude-zero-bench", "harnessVersion": "not pinned; recorded per launch receipt"}`, and every
+  record carries the receipt's harness version and binary sha256. `--refreeze` moves the old freeze's files into
+  `archive-<oldFreezeId12>/`.
+- **lab-preflight** verifies that the launch posture permits every command the protocol declares the instrument needs
+  (`permissions.instrumentCommands`): one probe trial on the doorless placebo arm, launched by the launcher, asks the agent
+  to run each declared probe once. Writes `preflight-permissions.json` bound to the freezeId: PASS only if every declared
+  command was attempted and none was denied. With no declared commands it writes PASS and launches nothing.
+  `lab-calibrate` and `lab-run` refuse without a PASS for the current freeze.
+- **lab-calibrate** runs the calibration arm `n` times (`<exp>__<model>__<arm>__calib<k>`), re-runs the evaluator on each
+  workspace to check it agrees with itself, applies the calibration rule and the suitability rule, and writes
+  `gate-<model>.json`. Status PASS requires the calibration rule to pass **and** the suitability class `informative`.
+  Prints the class only unless `--show-values`.
+- **lab-run** writes `run-order-<UTC>.json` (never overwritten; records launcher, gate and suitability per model, and any
+  override) before the first trial. Arms are shuffled per (model, repeat) block with seed sha256(freezeId|model|repeat).
+  Skips trial ids with a complete record; `--rerun-faults` moves HARNESS_FAULT, ENVIRONMENT_CONTAMINATION and LAUNCH_FAULT
+  records to `trials-excluded/` and runs them again. On the first QUOTA_OR_AUTH it writes `STOP`, launches nothing more
+  and exits 3. **Quiet by default**: progress lines carry trial id, failure class and wall time; endpoint values go to
+  files only (`--show-endpoints` prints them). The closing summary gives per model and arm: records, excluded, posture
+  denials, construct denials and the Claude Code versions recorded. `--concurrency` above 1 is refused under
+  `launch.confinement: disclosed-none` (siblings would be readable).
 
-Command, exactly as recorded in each trial's `launch.json`:
+## Fixture suitability (`lab/suitability.py`)
+
+Every calibration ends in exactly one class; the rule is the protocol's `suitability` block, so it is frozen before the
+first calibration run:
+
+| class | when |
+|---|---|
+| `invalid` | a calibration run is an excluded fault (harness, launch, posture, isolation), contaminated or unverified, a value is missing, the evaluator disagrees with itself on a re-check, or fewer than `n` runs are on record |
+| `saturated` | every counted value equals the same bound of the range, or the baseline's 90% interval lies wholly outside the discriminating band |
+| `inconclusive` | the interval straddles a band edge, or the 90% half-width of a difference at the planned n, 1.645·sqrt(2v/plannedN), is not below the minimum difference |
+| `informative` | the interval lies wholly inside the band and the planned n resolves the minimum difference |
+
+Band: `suitability.band`, else [low + minimumDifference, high − minimumDifference]. Interval: Wilson (z 1.645) for a 0/1
+metric, else a percentile bootstrap of the mean (10,000 resamples, seed 20261203). v = p(1−p) with p clipped to
+[1/(2n), 1−1/(2n)] for 0/1, else the sample variance. Consequence worth knowing at planning time: a 0/1 endpoint with
+minimum difference 0.3 needs about 15 or more trials per arm to come out informative; 6 never does.
+
+**Enforcement.** `lab/gate.py` (PASS only if informative), `bin/lab-calibrate` (writes the class), `bin/lab-run`
+(refuses every arm with skills unless the model's gate is PASS for the current freeze). The single exception is
+`--negative-control-override "<reason>"`, accepted only when the protocol pre-registers `suitability.negativeControl:
+true`; it is recorded in the run-order file and every affected record carries gate `NEGATIVE_CONTROL_OVERRIDE`. There is
+no other bypass (`--allow-ungated` is gone).
+
+The analysis tools label every (experiment, model) with the same four classes in summaries and the roll-up: from the
+gate file when it carries one (basis `calibration`), otherwise retrospectively (basis `retrospective`, never
+`informative`, because no band was fixed before those calibrations). See `analyze/README.md`.
+
+## Permission denials
+
+A protocol declares `permissions`: `instrumentCommands` (each `{id, tool, probe, match}`, the regex must match its own
+probe) and `constructDenials` (`count` or `exclude`), fixed before the first trial. Classification of a trial with
+non-empty `permission_denials` (`lab/classify.py`):
+
+- a denial matching a declared instrument command is a **posture denial**: class `POSTURE_DENIAL`, excluded (the
+  instrument could not run; the preflight should have caught it);
+- any other denial is a **construct denial** (the agent tried something the posture forbids): the trial counts under
+  `count`, or is class `CONSTRUCT_DENIAL` and excluded under `exclude`;
+- protocols without a `permissions` block (all of Arbor I) keep the historical rule: any denial is HARNESS_FAULT.
+
+Records carry `permissionDenialSplit {posture, construct}`; `lab-run` and the analysis report per-arm counts.
+
+## Records (trial/v2)
+
+New records use `gaia-research/arbor-lab/trial/v2` (`schemas/trial-v2.schema.json`); `trial.schema.json` (v1) stays
+valid for every historical record. v2 adds `launcher {name, version, sha256, commit, gitDirty}`, `launchReceipt {path,
+sha256, schema, launcherEvidenceClass, executionStatus}`, `harnessVersion`, `harnessBinarySha256`, `isolation {status,
+contaminationStatus, tmpdirPrivate, checks, confinementStatus, confinementBackend, verified, reasons}`,
+`permissionDenialSplit`, installed skills with `treeV1`, tag `preflight`, gates `PREFLIGHT` and
+`NEGATIVE_CONTROL_OVERRIDE`, and failure classes `LAUNCH_FAULT`, `POSTURE_DENIAL`, `CONSTRUCT_DENIAL`.
+
+`evidenceClass` is derived (`bench.evidenceClassFor`): not verified → `unverified launch (excluded as a fault)`;
+launcher `sandboxed-candidate` → `sandboxed-candidate (claude-zero-bench); B5 qualification pending founder`; otherwise
+`workstation smoke evidence (B5)`. Whether a sandboxed candidate counts as a clean sandboxed install is for independent
+qualification and the founder, not for arbor-lab.
+
+Failure classes, all excluded from comparisons: QUOTA_OR_AUTH, HARNESS_FAULT (no result event, timeout, evaluator
+error, denials under the historical rule), ENVIRONMENT_CONTAMINATION (a Skill call naming a skill not in the arm),
+LAUNCH_FAULT, POSTURE_DENIAL, CONSTRUCT_DENIAL (under `exclude`).
+
+## Protocol additions (2026-12-03)
+
+Optional in the schema, required by `protocol.requireRunnable` before any launch: `permissions` (above), `suitability`
+(`metric` equal to `calibration.metric`, `range`, `minimumDifference`, `plannedN` equal to `repeats`, optional `band`,
+`negativeControl`), and every skill's protocol name equal to its SKILL.md `name:`; a no-skill arm must exist. Optional
+`launch.confinement`: `required` (default; the launcher refuses without OS confinement) or `disclosed-none`.
+
+## Tests and live wiring proof
 
 ```
-claude -p <prompt> --model <id> --effort <effort> --setting-sources project --strict-mcp-config
-  --mcp-config '{"mcpServers":{}}' --tools <instrument tools> --allowedTools <same list> --permission-mode dontAsk
-  --max-turns <n> --no-session-persistence --output-format stream-json --verbose      (stdin /dev/null, cwd ws/)
+python3 -B -m unittest discover -s tests            # harness, fake launcher, no live calls
+python3 -B -m unittest discover -s analyze/tests    # analysis tools
 ```
 
-Environment, built from an allowlist: PATH, HOME, USER, LOGNAME, SHELL, TMPDIR, LANG, LC_ALL, TERM, CLAUDE_CONFIG_DIR (kept for
-the subscription login) and CLAUDE_CODE_OAUTH_TOKEN if present. Every other operator variable is dropped (PWD, OLDPWD, terminal-multiplexer
-sockets, session ids, tokens, ARBOR_LAB_*, ...). Set by the harness: CLAUDE_CODE_DISABLE_CLAUDE_MDS=1, CLAUDE_CODE_DISABLE_AUTO_MEMORY=1,
-CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1, PATH prefixed with `shimbin/`, ARBOR_SHIM_LOG, ARBOR_BLOCK_LOG, GIT_CONFIG_GLOBAL (per-trial
-file: user Arbor Lab, no credential helper, hooks off), GIT_CONFIG_NOSYSTEM=1, GIT_TERMINAL_PROMPT=0, GIT_SSH_COMMAND
-(`ssh -F /dev/null -o IdentitiesOnly=yes -o IdentityFile=/dev/null -o BatchMode=yes`) and GH_CONFIG_DIR (empty directory).
-`shimbin/` also holds `ssh`, `scp`, `sftp` and `gh` shims that append one line to `book/blocked.log` (not to the instrument's
-`shim.log`) and exit 1; an instrument shim with the same name overrides them. launch.json records variable names only, never values:
-`envNamesSet`, `envNamesInherited` (taken from the operator) and `envNamesRemoved` (dropped).
+Live wiring proof, 2026-12-03, `claude-haiku-5-5`, dummy instrument, nonce skill `kestrel-marker`, through a clean install
+of claude-zero-bench 76576c2 (git archive; `RELEASE.json` records the commit, `gitDirty: false`):
+`tests/smoke/bench-wiring/`. One placebo calibration launch (counted, codeword absent, class saturated, gate FAIL),
+`lab-run` refusing the skill arm, then one `kestrel-named` launch under the recorded negative-control override
+(Skill `heaven-set:kestrel-marker` mapped to `kestrel-marker`, codeword present). Both records: receipt verified,
+confined (Seatbelt), private TMPDIR, contamination masked by confinement, evidence class sandboxed-candidate, Claude Code
+2.1.335. An earlier calibration launch scored as HARNESS_FAULT because a relative `--instruments-root` reached the
+evaluator; it is kept in `archive-95c0190bc99e/` and the defect is fixed (`test_relative_roots_reach_the_evaluator_as_absolute_paths`).
 
-Preflight probes (receipt: `receipts/preflight-20261202T174542Z.json`, 7 live calls; an earlier run
-`receipts/preflight-20261202T174507Z.first-run-threshold-too-strict.json` used a pass threshold of 3 bundled skills, which was
-too strict, and is kept for the record):
+## History: the 2026-12-02 native posture (retired)
 
-| probe | outcome | adopted |
-|---|---|---|
-| (a) dontAsk plus allow list: compound Bash command and `git push` to a local bare repo | worked: zero permission denials, the branch landed in the bare origin | yes, no fallback needed |
-| (b) CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1 | init skills fell from 20 to 4 (the nonce project skill plus `design`, `doctor`, `plugin-authoring`); the project skill loaded and activated and the model returned the nonce | yes |
-| (c) fresh empty HOME with CLAUDE_CONFIG_DIR kept | did not authenticate: `Not logged in`, exit 1 | no, real HOME is kept |
-| (d) nonce skill: positive and negative control | positive: Skill tool_use fired and the answer held the nonce; negative (same prompt, no skill): no Skill use, no nonce | discriminates |
-| live call per model, adopted flags | `claude-haiku-5-5` and `claude-sonnet-5-5` both answered; modelUsage key equals the requested id | ok |
-
-No ANTHROPIC_* variable name was set in the preflight environment.
-
-Named leaks that remain (the harness does not and cannot remove them):
-
-1. Three bundled skills still appear in the init list and the Skill tool description: `design`, `doctor`, `plugin-authoring`.
-   If a model invokes one, the trial is classified ENVIRONMENT_CONTAMINATION and excluded (contract rule). Placebo arms see them too.
-2. The real HOME is visible (fresh HOME breaks login). `/Users/marcotiongson/.claude` is still read by the CLI even though
-   CLAUDE_CONFIG_DIR points elsewhere; CLAUDE.md loading is disabled by env, but other files under it are not proven unread.
-3. The Bash tool is not sandboxed. An agent can read or write any path the user can, including `instruments/*/hidden`, and can use
-   the network. The real HOME is visible and `~/.ssh` holds an unencrypted key and host entries, so a Bash call that uses an absolute
-   path such as `/usr/bin/ssh` (the shims only cover PATH lookup) can still authenticate to those hosts; `GIT_SSH_COMMAND` stops only
-   git's own ssh use. The same goes for `/opt/homebrew/bin/gh` and its keyring. The harness's git config is credential-free, nothing
-   blocks `curl`, and these paths are not closed here.
-4. Managed/policy settings, the system prompt (about 3.7k cached tokens plus tools), six built-in agents and six built-in plugins
-   are always present.
-5. Effort is set by flag and recorded by the harness; the result event does not echo it.
-6. Costs are notional list prices from the CLI (`listCostUsd`), not subscription charges.
-7. Subscription auth means usage limits are shared with other sessions on the same account; a limit hit during a run is
-   classified QUOTA_OR_AUTH and stops the run.
-8. With concurrency above 1, other trials' directories (opaque names, but with `ws/.claude/skills` until they finish) are listable from
-   `ws/../..`. Finished trials have `ws/.claude` removed.
-
-## Failure classes (automatic only)
-
-QUOTA_OR_AUTH: usage limit, rate limit, "Not logged in" or an HTTP status 401 (`status 401`, `API Error: 401`, a 401 api_retry)
-in stderr, in an error result, in an assistant `error` field or a rejected rate-limit event (assistant prose is not scanned; a bare
-"401" is not matched; an api_retry 429 counts only when the result is missing or an error). If the harness itself fails after the
-agent ran, the stream and stderr are still checked for quota evidence first. HARNESS_FAULT: no result event, timeout, non-empty
-permission_denials, or evaluatorError (including score.json using a banned key name). ENVIRONMENT_CONTAMINATION: a Skill
-tool_use names a skill that is not an exact name in the arm (a plugin-prefixed name is contamination). All three set `countsInComparison: false`. Everything else is null; human labels come later.
-
-## Tests and smoke evidence
-
-```
-python3 -B -m unittest discover -s tests -v        # 36 tests, no live calls (fake claude binary for the end-to-end ones)
-```
-
-Live smoke on `claude-haiku-5-5` with the dummy instrument (`tests/fixtures/instruments/dummy/dummy-01`, nonce skill
-`kestrel-marker`), run with `ARBOR_LAB_INSTRUMENTS=$PWD/tests/fixtures/instruments`. The placebo wrote no marker and
-the named-skill arm wrote `KESTREL-7731`; the calibration gate for the placebo passed. Paths:
-
-- protocol and freeze: `tests/smoke/lab-smoke/protocol.json`, `hashes.json`, `run-order.json`, `gate-claude-haiku-5-5.json`
-- matrix trials: `tests/smoke/lab-smoke/trials/lab-smoke__claude-haiku-5-5__placebo__r1/` and `.../lab-smoke__claude-haiku-5-5__kestrel-named__r1/`
-- calibration trials: `tests/smoke/lab-smoke/trials/lab-smoke__claude-haiku-5-5__placebo__calib1/` and `.../placebo__calib2/`
-- raw streams and workspaces: `/Users/marcotiongson/arbor-wt/lab-runs/lab-smoke/`
-
-The smoke records were produced before the repairs listed under "Repairs after the audit" below (path layout, env allowlist,
-no `evidenceClass`, calibration records in `trials/`, old freezeId). They are kept as the record of that run and are not valid
-inputs for a new freeze. One live call after the repairs (haiku, "Reply with the single word OK.", allowlist environment) returned
-`OK`, so subscription login works without the dropped variables.
-
-The two matrix trials ran with `--allow-ungated` (before the gate existed), so their records say `UNGATED_OVERRIDE`.
-The QUOTA_OR_AUTH stop path was exercised against a fake `claude` binary (`ARBOR_LAB_CLAUDE`), not against a real limit.
-
-## Deviations from the contract and additions
-
-- Gate receipt uses the key `status`, not `result`, because `result` is a banned key name for files that may be hashed into an Arbor receipt.
-  All harness-written JSON is checked against that ban at write time.
-- `gate` in the trial record is `PASS`, `UNGATED_OVERRIDE` or `CALIBRATION`; `failureDetail`, `timedOut`, `listCostNote` and `initSkills` were added to the listed fields.
-- `ARBOR_LAB_INSTRUMENTS`, `ARBOR_LAB_RUNS`, `ARBOR_LAB_CLAUDE` and `--instruments-root` / `--runs-root` override the default locations (used by the smoke and the stop test).
-- `events.json` tool events for `Read` and `MultiEdit` also carry `filePath`; `Glob` and `Grep` carry `pattern`; events from sub-agents carry `sub: true`.
-- Multi-turn user scripts are not implemented (reserved in the contract).
-- The harness never copies `hidden/` into the workspace and passes it only through the evaluator, which runs `python3 -I` from the book directory.
-
-## Repairs after the audit (2026-12-03)
-
-- Opaque trial directories, `trial-dirs.json`, `launch.json` written after the run, `ws/.claude` removed after scoring.
-- A record of another freeze is never reused; `lab-freeze` refuses to overwrite a different `hashes.json` without `--refreeze`.
-- Freeze re-verified before every launch; installed skill hash checked against the freeze; freeze now also covers `schemas/`, the
-  `claude` binary path and version, and the single `{{TRIGGER}}`.
-- Environment allowlist, `GIT_SSH_COMMAND`, blocking `ssh/scp/sftp/gh` shims; README leak 3 corrected.
-- Classifier: 401 only as a status, 429 retry counts only with a failed result, exact skill names, quota evidence on harness faults.
-- `evidenceClass` in trial records, gate receipts and the preflight receipt (also `knownLeaks` in the receipt and launch.json); the
-  protocol's `evidenceClass` is a schema constant. Fault records use null for unmeasured `wallSeconds` and `startedAt`.
-- Calibration records in `trials-calib/`; run-order files are timestamped; quota-stop records are kept in `trials-excluded/`;
-  `lab-run` default concurrency 1 and a per-arm exclusion summary.
+Before 2026-12-03 arbor-lab launched `claude -p` itself (Claude Code 2.1.334, subscription login, posture
+`p1-perm-allow-bundled-off-home-real`, preflight receipts in `receipts/`). Every Arbor I campaign record was made that
+way and keeps its v1 schema, its `launchPosture` and its `knownLeaks` (real HOME visible, unsandboxed Bash, bundled skills
+`design doctor plugin-authoring` in the listing, shared subscription limits, sibling trial directories listable at
+concurrency above 1). That launch path is removed; those records are not re-run or edited. `tests/smoke/lab-smoke/` is
+the smoke run of that era.
