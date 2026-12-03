@@ -6,7 +6,9 @@ description: >-
   order (discovery, candidacy, hypothesis, protocol, calibration, execution, verification,
   interpretation proposal, stamp-row proposal, ledger ingest, publication, founder review),
   across gaia-research, gaia-skill-tree and gaia-skill-heaven, naming the skill that owns each
-  stage and the artifact that proves it is done. Holds the hard stops every stage skill cites.
+  stage and the artifact that proves it is done. Holds the hard stops every stage skill cites,
+  including the canonical-launcher rule (every arm is launched by claude-zero-bench) and the
+  fixture-suitability gate (only an informative calibration opens treatment arms).
   Holds no domain logic. Use for "run the Arbor pipeline", "test this skill for Arbor", "plan an
   Arbor campaign", "what stage is this experiment at".
 ---
@@ -55,7 +57,7 @@ gaia-skill-tree checkout (read-only for stages 1 to 9).
 | 2 | Candidacy | `gaia-arbor-candidates` | gaia-research | `experiments/<campaign>/queue.json` with gates, D/U/S/P/C reasons, loop keys |
 | 3 | Hypothesis | `gaia-arbor-hypothesize` | drafted in gaia-research, draft kept in gaia-skill-tree | declared claim named by `declarationSha256` + `claimId`, or a draft that passes `gaia dev arbor check <draft>`, committed with its sha256 before the first trial that tests it |
 | 4 | Protocol | `gaia-arbor-experiment-plan` | gaia-research | `protocol.json`, pre-registration, audited instrument, `hashes.json` from `lab-freeze`, all committed |
-| 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `gate-<model>.json` (PASS or FAIL) committed; a FAIL recorded as a finding |
+| 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `preflight-permissions.json` PASS and `gate-<model>.json` with its suitability class (invalid, saturated, inconclusive, informative) committed; any class but informative recorded as a finding |
 | 6 | Execution | `gaia-arbor-benchmark` (single skill) or `gaia-arbor-pair` (pair, suite) | gaia-research | `run-order-<UTC>.json` and a complete record in `trials/` for every trial id in it |
 | 7 | Verification | `gaia-arbor-verify` | gaia-research | committed analysis code, `analysis/` outputs, methodology review, decision ledger |
 | 8 | Interpretation proposal | `gaia-arbor-stamp` | gaia-research | `arbor-proposal/` receipt drafts that pass `gaia dev arbor lint` and `check`; an interpretation DRAFT |
@@ -66,9 +68,14 @@ gaia-skill-tree checkout (read-only for stages 1 to 9).
 
 3. **Check the done-artifact before moving on.** A stage is done only when its artifact exists and
    is committed (the lead commits). "I ran it" is not done.
-4. **Gate on calibration.** A FAIL at stage 5 ends the claimed-direction test for that
-   (instrument, model, effort) cell. Go to stage 7 and 8 with the saturation as the finding; do not
-   loop back to stage 4 to change the fixture for the same cell (`gaia-arbor-calibrate`).
+4. **Gate on calibration.** Stage 5 ends in exactly one class. Only `informative` (gate PASS) opens
+   stage 6 for treatment arms; `lab-run` refuses otherwise. `saturated` ends the claimed-direction
+   test for that (instrument, model, effort) cell: go to stages 7 and 8 with the class as the
+   finding; do not loop back to stage 4 to change the fixture for the same cell. `invalid` and
+   `inconclusive` go back to stage 4 only through a dated amendment. A pre-registered
+   negative-control study (`suitability.negativeControl: true`) may run treatment arms with
+   `lab-run --negative-control-override "<reason>"`, recorded in every record
+   (`gaia-arbor-calibrate`).
 5. **Feed back only through the queue.** New candidates found on the way (a dangling sibling call,
    a pair that co-activated) go into `queue.json` as new rows for a later loop. They never enter
    the running experiment.
@@ -94,7 +101,7 @@ produced by the stage skills at the paths in the table.
 
 ## Authority and hard stops
 
-These bind every stage skill; they cite them as H1 to H7.
+These bind every stage skill; they cite them as H1 to H8.
 
 - **H1 Subscription only.** Model use runs on the authorized subscription login. No API keys, no
   pay-as-you-go. Never silently change model, provider, account or effort; a model is a condition.
@@ -114,6 +121,15 @@ These bind every stage skill; they cite them as H1 to H7.
   nothing from a trial workspace.
 - **H7 Stop at "ready for review".** Every stage ends with committed artifacts and a report; a
   human takes it from there.
+- **H8 Canonical launcher only.** Every benchmark arm, preflight probe and calibration run is
+  launched by `claude-zero-bench` through `scripts/arbor-lab/bin/lab-preflight`, `lab-calibrate`
+  or `lab-run` (founder brief 2026-12-03). There is no native launch path and no fallback: when the
+  launcher is unavailable the commands refuse, and nobody launches `claude` directly instead. A
+  trial whose launch receipt is missing, unverifiable or unclean is LAUNCH_FAULT and excluded. The
+  harness version is not pinned: each receipt records it with the binary sha256, and the analysis
+  compares arms within one recorded version or reports the mix. A record's evidence class is
+  derived from its receipt (smoke, or sandboxed-candidate pending founder qualification), never
+  asserted.
 
 ## Ownership
 

@@ -5,7 +5,8 @@ description: >-
   composition rules (both skills installed; which one is named; order arms only when order is the
   hypothesis), what a pair contrast may and may not support at small n (no duplicates support from
   floor or ceiling equivalence), declaration-first for a new edge, and why an N-skill suite sits
-  outside the pairwise edge contracts. Runs with the same lab-run commands as a single skill.
+  outside the pairwise edge contracts. Runs with the same lab-run commands as a single skill,
+  through the canonical launcher claude-zero-bench, only on an informative fixture.
   Use for "test these two skills together", "design the pair arms", "run the suite condition".
 ---
 
@@ -16,6 +17,13 @@ them. Sources: CANDIDACY section 4 (archetypes and smallest designs), the pair r
 round-two addendum (`content/reports/arbor-pair-bench/skill-pair-runbook.md`), Arbor I Amendment 3
 items 7 and 11 and Amendment 4 item 2. Running and scoring use the commands in
 `gaia-arbor-benchmark`; this skill adds only what differs.
+
+Every arm is launched by `claude-zero-bench` (H8). arbor-lab maps protocol arms to launcher kinds:
+no skills is `placebo`, the project-notes sham is `sham-skill`, one skill `single-skill`, two
+`skill-pair`, more `suite`. Both skills of a pair are admitted to the same session as
+`heaven-set:<name>`. Treatment arms run only when the calibration class is `informative`
+(`gaia-arbor-calibrate`); a pair designed on a saturated fixture runs only as a pre-registered
+negative-control study (`lab-run --negative-control-override "<reason>"`).
 
 ## When to use
 
@@ -105,7 +113,7 @@ summary, and, for a new edge, the committed draft and its sha256 in the amendmen
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`. An edge interpretation is a curator act (H5); the pair
+H1 to H8 of `gaia-arbor-full-pipeline`. An edge interpretation is a curator act (H5); the pair
 runbook section 9 maps each artifact to its contract and owner.
 
 ## Ownership

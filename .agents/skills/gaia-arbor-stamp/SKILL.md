@@ -68,7 +68,13 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
      executed step in the skill arm is reported as an observation of the claim's falsifier under the
      unattended single-turn condition, quoting the unmet clause.
    - No support for `duplicates` (`gaia-arbor-pair`).
-   - A cell whose gate failed: no claim-direction contrast; the saturation is the finding.
+   - A cell whose gate failed: no claim-direction contrast; the saturation is the finding. Name the
+     cell's fixture-suitability class (summary `.gate.suitability`): only `informative` supports a
+     claim-direction reading; records run under `NEGATIVE_CONTROL_OVERRIDE` support departure and
+     cost statements only.
+   - A record's evidence class `sandboxed-candidate (claude-zero-bench); B5 qualification pending
+     founder` is not a B5 clean sandboxed install until the founder rules on qualification; write it
+     as a candidate, never as a met gate.
 4. **Write the stamp-row worksheet** from `stamp-row-worksheet.md` (sibling file) to
    `experiments/<campaign>/arbor-proposal/stamp-rows-<skill-slug>.md`: per relevant rubric row, the
    R1 prediction with its source and the probe observation labelled "workstation smoke", side by
@@ -101,7 +107,7 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`, H5 above all: no `gaia.arbor-interpretation/v1` or
+H1 to H8 of `gaia-arbor-full-pipeline`, H5 above all: no `gaia.arbor-interpretation/v1` or
 `gaia.arbor-edge-interpretation/v1` record is authored, no `import` is run, no stamp or stamp-row
 value is written.
 

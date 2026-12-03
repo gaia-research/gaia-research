@@ -73,8 +73,17 @@ its own work silently and does not loop the review without end.
    records: hits by category, harness label against applied class (for example
    `dangling-sibling-call` as SKILL_GAP), permission denials, timeouts, reruns and reused trial ids.
    These tables sit next to every contrast in the report, because uneven exclusion biases a contrast.
-7. **Check the disclosures are in the report draft** (review list 2, the preflight's named leaks,
-   concurrency used, "workstation smoke evidence (B5)").
+   For launcher-made records (trial/v2) add per arm: LAUNCH_FAULT, POSTURE_DENIAL and
+   CONSTRUCT_DENIAL counts (`permissionDenialSplit`), evidence classes, and the recorded harness
+   versions. Check that every counted record's `launchReceipt.sha256` matches the committed
+   `launch-receipt.json` and that `isolation.verified` is true (H8). A summary carrying
+   `harnessVersionMix` or a contrast marked `acrossHarnessVersions` compares arms across harness
+   versions: that is a disclosure, or a finding if it is uneven by arm.
+7. **Check the disclosures are in the report draft** (review list 2, the launcher's named residuals
+   from the receipts, concurrency used, the evidence class of the records, "workstation smoke
+   evidence (B5)", and the fixture-suitability class of every cell: invalid, saturated,
+   inconclusive or informative, as `lab-analyze` and `lab-rollup` label it; a retrospective label
+   is never informative).
 
 ## Outputs
 
@@ -98,7 +107,7 @@ its own work silently and does not loop the review without end.
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`. The reviewer judges method, not skills; no review sentence
+H1 to H8 of `gaia-arbor-full-pipeline`. The reviewer judges method, not skills; no review sentence
 is an interpretation (H5).
 
 ## Ownership

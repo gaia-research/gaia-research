@@ -31,8 +31,13 @@ It does not restate the score definitions: read CANDIDACY sections 1, 2, 3 and 6
 ## Preconditions
 
 - The status verb runs: `PYTHONPATH=src python3 -m gaia_cli dev arbor status --help` in the Tree.
-- You know which instruments exist and which have a PASS gate (`scripts/arbor-lab/instruments/`,
-  `experiments/*/gate-*.json`).
+- You know which instruments exist and which cells have a PASS gate, that is a fixture-suitability
+  class `informative` (`scripts/arbor-lab/instruments/`, `experiments/*/gate-*.json`; the roll-up
+  `experiments/arbor-i-campaign/results/rollup.md` labels every cell invalid, saturated,
+  inconclusive or informative). A saturated cell is not a candidate for the same claim direction.
+- Every trial a queued row leads to is launched by `claude-zero-bench` (H8); a row whose arms the
+  launcher cannot express (arm kinds placebo, sham-skill, single-skill, skill-pair,
+  ordered-composition, suite) is parked with that reason.
 
 ## Steps
 
@@ -93,7 +98,7 @@ It does not restate the score definitions: read CANDIDACY sections 1, 2, 3 and 6
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline` apply. In particular: the queue is a ranking with reasons,
+H1 to H8 of `gaia-arbor-full-pipeline` apply. In particular: the queue is a ranking with reasons,
 not a claim about any skill (H5), and nothing here runs a model.
 
 ## Ownership
