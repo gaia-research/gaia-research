@@ -1,15 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "gaia.hh-result/v1",
-  "title": "PROPOSAL, DRAFT 2026-12-03: Hell-Heaven result record (placeholder id; not ratified)",
-  "description": "Proposed research-owned record carried by digest in gaia.hh-acceptance/v1.resultDigest. Decides nothing. Carries no continuous number: every value is an enum, a boolean, a digest, a string or an integer count.",
+  "title": "PROPOSAL, DRAFT 2026-12-03 (revision 2): Hell-Heaven result record (placeholder id; not ratified)",
+  "description": "Proposed research-owned record whose canonical digest is carried in gaia.hh-acceptance/v1.resultDigest. Decides nothing. Carries no continuous number: every value is an enum, a boolean, a digest, a string or an integer count. Schema validity alone does not make a record valid; the derivation and reference rules in hh-result-payload-proposal.md apply on top. Two digest kinds appear: fields named *Digest(s) are Arbor canonical digests (sha256 of the Tree's canonicalBytes form) of records the Tree stores; fields named *Sha256(s) are sha256 of exact file bytes in the research repository at sourceRevision.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "recordKind", "subject", "instruction", "scope", "rubric", "rows", "environmentGateVerified", "denyList", "verdicts", "labelers", "preparedAt", "preparedBy"],
+  "required": ["schema", "recordKind", "subject", "instruction", "rubric", "sourceRevision", "denyList", "results", "preparedAt", "preparedBy"],
   "properties": {
     "schema": {"const": "gaia.hh-result/v1"},
     "recordKind": {"enum": ["prediction-record", "stamp-candidate"]},
     "subject": {
+      "description": "Arbor subject pin: canonical skill id and sha256 of the canonical registry file, exactly as in gaia.hh-acceptance/v1.subject. Not the SKILL.md hash.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "contentSha256"],
@@ -18,27 +19,9 @@
         "contentSha256": {"$ref": "#/definitions/sha256"}
       }
     },
-    "instruction": {"$ref": "#/definitions/filePin"},
-    "scope": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["harness", "model", "effort", "launchPosture", "environmentClass", "cleanSandboxedInstalls"],
-      "properties": {
-        "harness": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["name", "version"],
-          "properties": {
-            "name": {"$ref": "#/definitions/nonEmpty"},
-            "version": {"$ref": "#/definitions/nonEmpty"}
-          }
-        },
-        "model": {"$ref": "#/definitions/nonEmpty"},
-        "effort": {"$ref": "#/definitions/nonEmpty"},
-        "launchPosture": {"$ref": "#/definitions/nonEmpty"},
-        "environmentClass": {"enum": ["clean-isolated", "partially-isolated", "native-configured", "contaminated-or-unknown"]},
-        "cleanSandboxedInstalls": {"type": "boolean"}
-      }
+    "instruction": {
+      "description": "The SKILL.md bytes every arm in every result exercised (upstream repository, commit, path, sha256 of the file).",
+      "$ref": "#/definitions/filePin"
     },
     "rubric": {
       "type": "object",
@@ -47,6 +30,134 @@
       "properties": {
         "id": {"const": "r1-stamp-rubric"},
         "pin": {"$ref": "#/definitions/filePin"}
+      }
+    },
+    "sourceRevision": {
+      "description": "The research repository commit at which every *Sha256 reference in this record resolves to a file with those exact bytes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit"],
+      "properties": {
+        "repository": {"$ref": "#/definitions/nonEmpty"},
+        "commit": {"$ref": "#/definitions/commit"}
+      }
+    },
+    "denyList": {
+      "description": "Rubric section 5 (T8). A property of the skill, so it is stated once for every result.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "class"],
+      "properties": {
+        "status": {"enum": ["no", "deny-listed", "deny-list-adjacent"]},
+        "class": {"enum": [null, "publish-to-external-channels", "secret-bearing-writes", "destructive-infra-mutation-without-dry-run", "schema-or-queue-migration-between-checkpoints"]}
+      }
+    },
+    "results": {
+      "description": "One entry per recorded scope tuple. Applicability is expressed over recorded versions: an entry covers exactly the harness version, model and effort it names and nothing else.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/result"}
+    },
+    "preparedAt": {"type": "string", "format": "date-time"},
+    "preparedBy": {"$ref": "#/definitions/nonEmpty"}
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "sha256OrNull": {"anyOf": [{"$ref": "#/definitions/sha256"}, {"type": "null"}]},
+    "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "recordId": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+    "skillId": {"type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)?$"},
+    "sha256List": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
+    "filePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "path", "sha256"],
+      "properties": {
+        "repository": {"$ref": "#/definitions/nonEmpty"},
+        "commit": {"$ref": "#/definitions/commit"},
+        "path": {"$ref": "#/definitions/nonEmpty"},
+        "sha256": {"$ref": "#/definitions/sha256"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["harness", "model", "effort", "launchPosture", "launcher", "launchReceiptSha256s", "freezeIds", "environmentClass", "cleanSandboxedInstalls"],
+      "properties": {
+        "harness": {
+          "description": "The recorded harness version (no pin: B7 and the 2026-12-03 'dont pin' ruling). binarySha256 is null only for records made before the launcher recorded it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "binarySha256"],
+          "properties": {
+            "name": {"$ref": "#/definitions/nonEmpty"},
+            "version": {"$ref": "#/definitions/nonEmpty"},
+            "binarySha256": {"$ref": "#/definitions/sha256OrNull"}
+          }
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requested", "reported"],
+          "properties": {
+            "requested": {"$ref": "#/definitions/nonEmpty"},
+            "reported": {"anyOf": [{"$ref": "#/definitions/nonEmpty"}, {"type": "null"}]}
+          }
+        },
+        "effort": {"enum": ["low", "medium", "high", "xhigh", "max"]},
+        "launchPosture": {"$ref": "#/definitions/nonEmpty"},
+        "launcher": {
+          "description": "The benchmark launcher of record (B7). null only for historical records made before it existed; such a record can never be a stamp-candidate.",
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "version", "commit"],
+              "properties": {
+                "name": {"$ref": "#/definitions/nonEmpty"},
+                "version": {"$ref": "#/definitions/nonEmpty"},
+                "commit": {"$ref": "#/definitions/commit"}
+              }
+            }
+          ]
+        },
+        "launchReceiptSha256s": {"$ref": "#/definitions/sha256List"},
+        "freezeIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
+        "environmentClass": {
+          "description": "Environment-integrity label from open RFC gaia-research#347 (proposed, not ratified).",
+          "enum": ["clean-isolated", "partially-isolated", "native-configured", "contaminated-or-unknown"]
+        },
+        "cleanSandboxedInstalls": {"type": "boolean"}
+      }
+    },
+    "contrast": {
+      "description": "One analysed contrast that a row cites. Integers and enums only; the interval, means and margin stay in the summary file named by summarySha256.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receiptDigest", "summarySha256", "contrastId", "metric", "word", "calibrationClass", "nControl", "nTreatment"],
+      "properties": {
+        "receiptDigest": {"$ref": "#/definitions/sha256"},
+        "summarySha256": {"$ref": "#/definitions/sha256"},
+        "contrastId": {"$ref": "#/definitions/recordId"},
+        "metric": {"$ref": "#/definitions/recordId"},
+        "word": {"enum": ["difference-observed", "no-difference-observed", "inconclusive", "not-testable"]},
+        "calibrationClass": {"enum": ["invalid", "saturated", "inconclusive", "informative", "not-classified"]},
+        "nControl": {"type": "integer", "minimum": 0},
+        "nTreatment": {"type": "integer", "minimum": 0}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "evidenceClass", "contrasts", "ledgerRecordDigests"],
+      "properties": {
+        "value": {"enum": ["pass", "fail"]},
+        "evidenceClass": {"enum": ["prediction-from-inspection", "static-inspection", "probe-observation-smoke", "probe-observation-clean", "benchmark-trial"]},
+        "contrasts": {"type": "array", "items": {"$ref": "#/definitions/contrast"}},
+        "ledgerRecordDigests": {"$ref": "#/definitions/sha256List"},
+        "note": {"type": "string", "minLength": 1, "maxLength": 400}
       }
     },
     "rows": {
@@ -60,16 +171,6 @@
         "S4": {"$ref": "#/definitions/row"}, "S5": {"$ref": "#/definitions/row"},
         "U1": {"$ref": "#/definitions/row"}, "U2": {"$ref": "#/definitions/row"}, "U3": {"$ref": "#/definitions/row"},
         "U4": {"$ref": "#/definitions/row"}, "U5": {"$ref": "#/definitions/row"}
-      }
-    },
-    "environmentGateVerified": {"type": "boolean"},
-    "denyList": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["status", "class"],
-      "properties": {
-        "status": {"enum": ["no", "deny-listed", "deny-list-adjacent"]},
-        "class": {"enum": [null, "publish-to-external-channels", "secret-bearing-writes", "destructive-infra-mutation-without-dry-run", "schema-or-queue-migration-between-checkpoints"]}
       }
     },
     "verdicts": {
@@ -91,9 +192,11 @@
     "labelers": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["count", "agreement"],
+      "required": ["count", "worksheetSha256s", "rowsSource", "agreement", "adjudicationSha256"],
       "properties": {
         "count": {"type": "integer", "minimum": 1},
+        "worksheetSha256s": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
+        "rowsSource": {"enum": ["single-labeler", "unanimous", "adjudicated"]},
         "agreement": {
           "type": "object",
           "additionalProperties": false,
@@ -103,45 +206,20 @@
             "rowsAgreed": {"type": ["integer", "null"], "minimum": 0, "maximum": 15},
             "verdictsAgreed": {"type": ["boolean", "null"]}
           }
-        }
-      }
-    },
-    "preparedAt": {"type": "string", "format": "date-time"},
-    "preparedBy": {"$ref": "#/definitions/nonEmpty"}
-  },
-  "definitions": {
-    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "nonEmpty": {"type": "string", "minLength": 1},
-    "skillId": {"type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)?$"},
-    "filePin": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["repository", "commit", "path", "sha256"],
-      "properties": {
-        "repository": {"$ref": "#/definitions/nonEmpty"},
-        "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
-        "path": {"$ref": "#/definitions/nonEmpty"},
-        "sha256": {"$ref": "#/definitions/sha256"}
-      }
-    },
-    "row": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["value", "evidenceClass", "references"],
-      "properties": {
-        "value": {"enum": ["pass", "fail"]},
-        "evidenceClass": {"enum": ["prediction-from-inspection", "static-inspection", "probe-observation-smoke", "probe-observation-clean", "benchmark-trial"]},
-        "references": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["receiptDigests", "ledgerRecordDigests"],
-          "properties": {
-            "receiptDigests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
-            "ledgerRecordDigests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha256"}},
-            "worksheetSha256": {"$ref": "#/definitions/sha256"}
-          }
         },
-        "note": {"type": "string", "minLength": 1, "maxLength": 400}
+        "adjudicationSha256": {"$ref": "#/definitions/sha256OrNull"}
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "rows", "environmentGateVerified", "verdicts", "labelers"],
+      "properties": {
+        "scope": {"$ref": "#/definitions/scope"},
+        "rows": {"$ref": "#/definitions/rows"},
+        "environmentGateVerified": {"type": "boolean"},
+        "verdicts": {"$ref": "#/definitions/verdicts"},
+        "labelers": {"$ref": "#/definitions/labelers"}
       }
     }
   }
