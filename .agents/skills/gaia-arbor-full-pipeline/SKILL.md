@@ -53,7 +53,7 @@ Every `scripts/arbor-lab` command runs from the gaia-research root. Variables, a
 | `ARBOR_LAB_WORKTREE` | the parent of the gaia-research checkout | the directory holding `lab-runs/`, `upstream/`, `state/` is elsewhere |
 | `ARBOR_LAB_RUNS` | `$ARBOR_LAB_WORKTREE/lab-runs` | raw trial files go elsewhere (always outside the repository) |
 | `ARBOR_LAB_INSTRUMENTS` | `scripts/arbor-lab/instruments` | the instrument is a fixture elsewhere, e.g. `scripts/arbor-lab/tests/fixtures/instruments`. Set it, or pass `--instruments-root DIR`, for **every** command of that experiment, freeze to receipts; otherwise the analysis cannot read the task and refuses the contrast key |
-| `CLAUDE_CONFIG_DIR` | the launcher's default login | the operator's login lives in a non-default config dir. A new shell or a Herdr pane does **not** inherit it from the controlling session: export it there, or give `lab-preflight`, `lab-calibrate` and `lab-run` `--operator-config-dir <dir>` (or `--auth-token-file <0600 file>` from `claude setup-token`) |
+| `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, `CLAUDE_CONFIG_DIR` | `~/.claude` | the operator's login lives in a non-default config dir. The launcher takes `--operator-config-dir <dir>`, else `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else `CLAUDE_CONFIG_DIR`, else `~/.claude`, and records which. A new shell or a Herdr pane does **not** inherit `CLAUDE_CONFIG_DIR` from the controlling session: resolve the dir in the orchestrator's shell and give `lab-preflight`, `lab-calibrate` and `lab-run` `--operator-config-dir <dir>`, or export `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR` in the pane (or use `--auth-token-file <0600 file>` from `claude setup-token`) |
 
 Protocol skill `source` paths may be repository-relative (`scripts/arbor-lab/...`); no protocol or
 document needs a personal absolute path. To watch arms run in visible panes, see
@@ -131,8 +131,8 @@ produced by the stage skills at the paths in the table.
 - **`<experiment>/STOP` exists.** A quota or auth stop (QUOTA_OR_AUTH, including the launcher's
   `AUTH_UNAVAILABLE`), an environment stop (ENVIRONMENT_UNAVAILABLE: no confinement, harness or
   proxy) or a freeze change; the file says which. Launch nothing until the cause is fixed: wait for
-  the usage window, or pass the login explicitly (`CLAUDE_CONFIG_DIR`, `--operator-config-dir`,
-  `--auth-token-file`). Never launch `claude` directly to "warm up" a login. Remove STOP only with a
+  the usage window, or pass the login explicitly (`--operator-config-dir`,
+  `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, `--auth-token-file`). Never launch `claude` directly to "warm up" a login. Remove STOP only with a
   one-line note in the campaign log saying why.
 - **The input names a skill with no Arbor pin or no canonical id.** It is parked at stage 2
   (`needs-intake-or-pin`); intake is a gaia-skill-tree task, not this pipeline.
@@ -147,7 +147,9 @@ These bind every stage skill; they cite them as H1 to H8.
   pay-as-you-go. Never silently change model, provider, account or effort; a model is a condition.
 - **H2 Smoke evidence.** Workstation runs are smoke evidence under RATIFICATION B5 and every report,
   receipt definition and draft says "workstation smoke evidence (B5)". Never call them benchmark
-  results.
+  results. Launch receipt v2 (launcher 7de342d): smoke is the launcher's top class on this
+  backend and every receipt says `b5.status: not-established`; a record's class carries the
+  confinement verdict and b5 status verbatim and is never above smoke.
 - **H3 No tuning toward a skill.** Never change task text, fixture or evaluator, and never re-draw a
   calibration gate, after seeing data, so that a skill looks good. The first gate outcome of a cell
   stands.
@@ -168,12 +170,16 @@ These bind every stage skill; they cite them as H1 to H8.
   trial whose launch receipt is missing, unverifiable or unclean is LAUNCH_FAULT and excluded. The
   harness version is not pinned: each receipt records it with the binary sha256, and the analysis
   compares arms within one recorded version or reports the mix. A record's evidence class is
-  derived from its receipt (smoke, or sandboxed-candidate pending founder qualification), never
-  asserted. A launcher build that is dirty or unknown (`launcher-commit-clean` not met) makes every
+  derived from its receipt (smoke with the receipt's confinement verdict and b5 status, never
+  above smoke; records made from v1 receipts keep their withdrawn `sandboxed-candidate` class,
+  labelled as an earlier launcher release), never asserted. Checks the launcher marks `asserted`
+  are disclosed, never counted as measured; every receipt's seal must pass `verify-receipt`. A launcher build that is dirty or unknown (`launcher-commit-clean` not met) makes every
   trial LAUNCH_FAULT. The placebo of a skill-effect contrast is the route-matched placebo (same
   route as the skill arms); the doorless floor serves product-level comparisons only. A contrast is
-  compared only within one launcher contrast key (prompt excepted); a mixed key is a recorded
-  refusal and a rerun of the named trials, never pooled.
+  compared only within one launcher contrast key: the prompt is declared as the frozen task template
+  plus each arm's trigger, so every arm of a freeze shares `contrast.keySha256` (v1 receipts: the
+  key with the prompt excepted); a mixed key is a recorded refusal and a rerun of the named trials,
+  never pooled.
 
 ## Ownership
 

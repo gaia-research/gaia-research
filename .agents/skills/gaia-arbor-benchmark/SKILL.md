@@ -40,8 +40,8 @@ and never edit a receipt.
 
 - The gate file, `preflight-permissions.json` and `hashes.json` carry the same `freezeId`.
 - `claude-zero-bench --version` answers: the installed release on PATH
-  (`~/.local/bin/claude-zero-bench`, built clean, release 948a54d or later). `ARBOR_LAB_BENCH` is
-  only for the test double.
+  (`~/.local/bin/claude-zero-bench`, built clean, release 7de342d or later: launch receipt v2).
+  `ARBOR_LAB_BENCH` is only for the test double.
 - Quota for `arms × repeats` trials is authorized (H1). Tonight a trial took under a minute and
   about one cent of notional list price on Haiku; that is a list price, not a charge.
 - No `experiments/<exp>/STOP`.
@@ -63,11 +63,14 @@ and never edit a receipt.
    every record says `NEGATIVE_CONTROL_OVERRIDE`. There is no other bypass. Keep concurrency 1 when
    seconds or cost is an endpoint and state the concurrency in the report; under
    `launch.confinement: disclosed-none` concurrency above 1 is refused.
-   The launcher reads the operator's login from `$CLAUDE_CONFIG_DIR` of the shell that runs
-   `lab-run`. In a fresh shell or a Herdr pane that variable is not inherited: export it there, or
-   pass `--operator-config-dir <dir>` (or `--auth-token-file <0600 file>`) to `lab-run`. Without a
-   usable login the launcher refuses with `AUTH_UNAVAILABLE`; `lab-run` then records QUOTA_OR_AUTH,
-   writes STOP and launches nothing more. Never start a plain `claude` session to fix it.
+   The launcher reads the operator's login from one config dir: `--operator-config-dir <dir>`,
+   else `$CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else `$CLAUDE_CONFIG_DIR`, else `~/.claude`
+   (the receipt records which). A fresh shell or a Herdr pane does not inherit `CLAUDE_CONFIG_DIR`:
+   resolve the dir in the orchestrator's shell and pass `--operator-config-dir <dir>` to `lab-run`,
+   or export `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR` in the pane, or pass `--auth-token-file <0600
+   file>`. Without a usable login the launcher refuses with `AUTH_UNAVAILABLE`; `lab-run` then
+   records QUOTA_OR_AUTH, writes STOP and launches nothing more. Never start a plain `claude`
+   session to fix it.
    For a fixture instrument, prefix every command with `ARBOR_LAB_INSTRUMENTS=<root>` (or pass
    `--instruments-root <root>`), the same root the experiment was frozen with.
 3. **Do not read endpoints while it runs or after (H4).** Do not open `trials/*/score.json`,
@@ -112,7 +115,8 @@ and never edit a receipt.
    the analyze README that the Amendment 3 overlays (dangling sibling calls as SKILL_GAP, the path
    scan of item 3, joint endpoints) are implemented in the committed version; if one is not, say so
    in the report rather than applying it by hand. For launcher-made trials each contrast also
-   carries a contrast-key verdict: `matched` (one arm key, every prompt the pre-registered one) or
+   carries a contrast-key verdict: `matched` (one launcher `contrast.keySha256`, every trigger the
+   pre-registered one, the arm-key cross-check agreeing; v1-receipt records: one arm key) or
    `refused` (its words become `not-testable`, no receipt draft is written, and the trials to rerun
    are listed).
 8. **Hand over** to `gaia-arbor-verify`. Do not write any sentence about what a number means for a
@@ -130,10 +134,11 @@ Arbor experiment the recorded unit is a `lab-run` trial, not a bare launcher cal
   herdr status                                   # server.status must be running
   PANE=$(herdr pane split --current --direction right --ratio 0.5 --cwd "$PWD" \
     | python3 -c "import sys,json; print(json.load(sys.stdin)['result']['pane']['pane_id'])")
+  OPCFG="$CLAUDE_CONFIG_DIR"                     # resolved in the orchestrator's shell, not the pane's
   herdr pane send-text "$PANE" 'echo CFG=[$CLAUDE_CONFIG_DIR]
   '                                              # empty in a new pane: pass the login explicitly
-  herdr pane send-text "$PANE" 'scripts/arbor-lab/bin/lab-run experiments/<exp>/protocol.json --models <id> --operator-config-dir <dir>
-  '
+  herdr pane send-text "$PANE" "scripts/arbor-lab/bin/lab-run experiments/<exp>/protocol.json --models <id> --operator-config-dir $OPCFG
+  "
   herdr pane read "$PANE"                        # progress lines only: trial id, class, wall time
   herdr pane close "$PANE"                       # after the closing summary has been read
   ```
@@ -152,7 +157,9 @@ Arbor experiment the recorded unit is a `lab-run` trial, not a bare launcher cal
 
 - `experiments/<exp>/run-order-<UTC>.json`, `trials/<trial-id>/` (launch.json, launch-receipt.json,
   events.json, score.json, final.diff, record.json, schema trial/v2 with the receipt's verdicts and
-  a derived evidence class), `trials-excluded/`, `trial-dirs.json`, `launch-requests/` (arm specs).
+  a derived evidence class: smoke at most, with the receipt's confinement verdict and b5 status
+  verbatim), `trials-excluded/`, `trial-dirs.json`, `launch-requests/` (arm specs, and per trial an
+  opaque prompt, template and trigger file).
 - After the analysis commit: `experiments/<exp>/analysis/` (contamination, summaries, trials JSONL).
 - Raw streams and workspaces stay under the runs root (`$ARBOR_LAB_RUNS`), outside the repository.
 
@@ -160,7 +167,7 @@ Arbor experiment the recorded unit is a `lab-run` trial, not a bare launcher cal
 
 - **Exit 3, STOP written.** The STOP file says why: QUOTA_OR_AUTH (usage window, or the launcher's
   `AUTH_UNAVAILABLE` / `AUTH_FAILED`: no usable login for this shell; pass `--operator-config-dir`
-  or export `CLAUDE_CONFIG_DIR`), ENVIRONMENT_UNAVAILABLE (the launcher refused
+  or export `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`), ENVIRONMENT_UNAVAILABLE (the launcher refused
   `CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, `PROXY_FAILED` and the like: no trial can run in
   this environment), or a freeze change. The refused trial is not complete and runs again once the
   cause is fixed and STOP removed; do not retry blindly; see step 4.

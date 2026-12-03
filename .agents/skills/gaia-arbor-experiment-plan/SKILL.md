@@ -50,7 +50,8 @@ model, seed, fixture, residual surface and more); the analysis compares only arm
 ## Preconditions
 
 - `claude-zero-bench --version` answers: the installed release on PATH
-  (`~/.local/bin/claude-zero-bench`, release 948a54d or later, `RELEASE.json gitDirty:false`).
+  (`~/.local/bin/claude-zero-bench`, release 7de342d or later, `claude-zero-bench --version` naming a
+  clean commit: launch receipt v2).
   `ARBOR_LAB_BENCH` is only for the test double.
 - The campaign pre-registration is committed.
 
