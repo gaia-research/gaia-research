@@ -53,6 +53,7 @@ Every `scripts/arbor-lab` command runs from the gaia-research root. Variables, a
 | `ARBOR_LAB_WORKTREE` | the parent of the gaia-research checkout | the directory holding `lab-runs/`, `upstream/`, `state/` is elsewhere |
 | `ARBOR_LAB_RUNS` | `$ARBOR_LAB_WORKTREE/lab-runs` | raw trial files go elsewhere (always outside the repository) |
 | `ARBOR_LAB_INSTRUMENTS` | `scripts/arbor-lab/instruments` | the instrument is a fixture elsewhere, e.g. `scripts/arbor-lab/tests/fixtures/instruments`. Set it, or pass `--instruments-root DIR`, for **every** command of that experiment, freeze to receipts; otherwise the analysis cannot read the task and refuses the contrast key |
+| `CLAUDE_ZERO_BENCH_LEDGER` | the launcher's ledger `~/.local/share/claude-zero-bench/ledger/receipts.jsonl` (append-only; the record of research launches) | never for a research study. arbor-lab sets it to `experiments/<exp>/ledger/receipts.jsonl` for a qualification study by itself; set it yourself only for a scratch or acceptance run (an explicit value wins), and verify those receipts with `claude-zero-bench verify-receipt <receipt> --ledger <that file>` |
 | `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, `CLAUDE_CONFIG_DIR` | `~/.claude` | the operator's login lives in a non-default config dir. The launcher takes `--operator-config-dir <dir>`, else `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else `CLAUDE_CONFIG_DIR`, else `~/.claude`, and records which. A new shell or a Herdr pane does **not** inherit `CLAUDE_CONFIG_DIR` from the controlling session: resolve the dir in the orchestrator's shell and give `lab-preflight`, `lab-calibrate` and `lab-run` `--operator-config-dir <dir>`, or export `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR` in the pane (or use `--auth-token-file <0600 file>` from `claude setup-token`) |
 
 Protocol skill `source` paths may be repository-relative (`scripts/arbor-lab/...`); no protocol or
@@ -105,6 +106,29 @@ document needs a personal absolute path. To watch arms run in visible panes, see
      then accepts `repeats` below 4 (with a warning that every word is not-testable), every record
      carries `study.kind: qualification`, the summary opens with "QUALIFICATION ONLY", and
      `lab-receipts` writes `<contrast>.<model>.qualification.receipt.json`.
+   - **Ledger.** arbor-lab seals a qualification study's receipts into its own ledger,
+     `experiments/<exp>/ledger/receipts.jsonl` (it sets `CLAUDE_ZERO_BENCH_LEDGER` for each launch
+     and checks the seal with `verify-receipt --ledger` against that file). Commit it with the
+     records. The launcher's default ledger (`~/.local/share/claude-zero-bench/ledger/receipts.jsonl`)
+     is the operator's record of research launches; qualification, acceptance and scratch runs stay
+     out of it. A scratch or acceptance run that calls the launcher directly sets
+     `CLAUDE_ZERO_BENCH_LEDGER` to a ledger of its own; an explicit value also wins inside arbor-lab.
+   - **Loop key: exempt.** A qualification row takes no part in the loop-key skip in either
+     direction: it is never skipped because its key already has a receipt (two qualification
+     studies of one fixture, instrument, model and effort have the same key), and its own
+     qualification draft never marks a key as done for any row. Only a research receipt draft or
+     an admitted receipt skips a loop (`gaia-arbor-candidates` step 8).
+   - **Calibration anchors: 2** (`calibration.n: 2`, `protocol.QUALIFICATION_CALIBRATION_N`). The
+     formal minimum the gate accepts is 1 (`protocol.validate` refuses less); `lab-freeze` and
+     `lab-run` warn a qualification study whose n is not 2, and a different n is a row in the
+     pre-registration's deviations table.
+   - **Gate on a necessity fixture.** A fixture where the skill is necessary for the behaviour
+     (the nonce codeword) cannot pass the gate: the placebo scores 0 of n, which is `saturated`.
+     Pre-register `suitability.negativeControl: true` and run the treatment arms with
+     `lab-run --negative-control-override "<reason>"` (`gaia-arbor-calibrate`, "Fixtures where
+     the skill is necessary").
+   - **Verification as one agent.** See `gaia-arbor-verify` step 5: a methodology review that no
+     separate agent can do is a pre-registered deviation, not a silent skip.
    - The fixture declaration draft lives in `experiments/<exp>/arbor-proposal/`. Tree behaviour,
      read-only: `gaia dev arbor lint --strict` checks shape, words and digests and passes (with a
      note that the declaration is not in the store); `gaia dev arbor check` resolves the subject

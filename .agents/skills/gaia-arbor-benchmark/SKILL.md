@@ -161,6 +161,10 @@ Arbor experiment the recorded unit is a `lab-run` trial, not a bare launcher cal
   verbatim), `trials-excluded/`, `trial-dirs.json`, `launch-requests/` (arm specs, and per trial an
   opaque prompt, template and trigger file).
 - After the analysis commit: `experiments/<exp>/analysis/` (contamination, summaries, trials JSONL).
+- A qualification study: `experiments/<exp>/ledger/receipts.jsonl`, the study-local launcher ledger
+  its receipts are sealed into (arbor-lab sets `CLAUDE_ZERO_BENCH_LEDGER` to it unless the caller
+  already set one); commit it with the records. A research study seals into the operator's default
+  ledger and writes no ledger file here.
 - Raw streams and workspaces stay under the runs root (`$ARBOR_LAB_RUNS`), outside the repository.
 
 ## Failure states
