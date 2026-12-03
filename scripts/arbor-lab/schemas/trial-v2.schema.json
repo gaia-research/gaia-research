@@ -212,9 +212,12 @@
       "enum": [
         "workstation smoke evidence (B5)",
         "unverified launch (excluded as a fault)",
-        "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
+        "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder",
+        "workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement verified; b5 not-established)",
+        "workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement partial; b5 not-established)",
+        "workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement disclosed-none; b5 not-established)"
       ],
-      "description": "derived from the launch receipt (lab/bench.evidenceClassFor), never asserted"
+      "description": "derived from the launch receipt (lab/bench.evidenceClassFor), never asserted. Records made from launch-receipt/v2 (launcher release 7de342d onward) carry the smoke class with the receipt's confinement verdict and b5 status verbatim; smoke is the top class on this backend. 'sandboxed-candidate ...' and 'workstation smoke evidence (B5)' are the classes of records made from launch-receipt/v1 (launcher releases before 7de342d), kept readable; receipt v2 withdrew sandboxed-candidate because it overstated isolation."
     },
     "permissionDenialSplit": {
       "type": "object",
@@ -284,6 +287,20 @@
             "string",
             "null"
           ]
+        },
+        "sealSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "receipt v2 seal.sealSha256 (the launcher's ledger seal)"
+        },
+        "sealVerified": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "claude-zero-bench verify-receipt passed against the launcher's ledger at launch time"
         }
       }
     },
@@ -339,6 +356,27 @@
             "null"
           ]
         },
+        "confinementVerdict": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "receipt v2 isolation.confinement.verdict, verbatim (verified | partial | failed); absent from records made from v1 receipts"
+        },
+        "assertedChecks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "receipt v2 isolation checks with status asserted: bounded by the confinement profile, not measured. Disclosed, never counted as measured"
+        },
+        "b5Status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "receipt v2 b5.status, verbatim (always not-established on this backend)"
+        },
         "reasons": {
           "type": "array",
           "items": {
@@ -352,7 +390,7 @@
         "object",
         "null"
       ],
-      "description": "The launch receipt's contrast identity (claude-zero-bench 948a54d): route, placebo variant, the launcher's contrast keySha256, and armKeySha256 = sha256 of the key without promptSha256, which arbor-lab groups contrasts by.",
+      "description": "The launch receipt's contrast identity: route, placebo variant, the launcher's contrast keySha256 and armKeySha256 = sha256 of the key without its prompt fields. With v1 receipts (948a54d) the prompt was keyed in full and arbor-lab grouped by armKeySha256; with v2 receipts the prompt is declared as the frozen task template plus the arm's trigger, keySha256 is shared by every arm of one freeze and is the primary grouping, armKeySha256 a cross-check, and promptTemplateSha256/triggerSha256 are copied from the receipt.",
       "properties": {
         "route": {
           "type": [
@@ -384,6 +422,18 @@
           ]
         },
         "armKeySha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "promptTemplateSha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "triggerSha256": {
           "type": [
             "string",
             "null"

@@ -7,6 +7,20 @@ import re
 from pathlib import Path
 
 evidenceClass = "workstation smoke evidence (B5)"
+receiptV2 = "gaia.claude-zero-bench.launch-receipt/v2"
+# The record class written from claude-zero-bench launch-receipt/v1 (launcher releases before 7de342d). Receipt v2 withdrew
+# it (it overstated isolation; smoke is the top class on this backend); records keep it, reports label it.
+legacyCandidateClass = "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
+classesNote = "as written in each record; smoke is the top class a launcher-made trial carries and B5 is not established"
+
+
+def classLabel(name) -> str:
+    """A record evidence class for a report line: the class itself, the v1 candidate class labelled as such."""
+    return name + " [launch receipt v1, earlier launcher release; withdrawn in v2]" if name == legacyCandidateClass else name
+
+
+def classCounts(classes) -> str:
+    return ", ".join("%s %d" % (classLabel(k), v) for k, v in sorted(classes.items()))
 labDir = Path(__file__).resolve().parent.parent
 repoRoot = labDir.parent.parent  # the gaia-research checkout these tools run from
 summarySchema = "gaia-research/arbor-lab/analysis-summary/v1"

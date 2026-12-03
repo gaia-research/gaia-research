@@ -23,8 +23,9 @@ no skills is `route-matched-placebo` (the curated route with an empty `heaven-se
 floor `placebo` only when the arm declares `placeboVariant: doorless-floor-of-record` for a
 product-level contrast), the project-notes sham is `sham-skill`, one skill `single-skill`, two
 `skill-pair`, more `suite`. Both skills of a pair are admitted to the same session as
-`heaven-set:<name>`. Every arm of a pair study then shares one route and one contrast key (prompt
-excepted); the analysis refuses a contrast whose trials span more than one key. Treatment arms run only when the calibration class is `informative`
+`heaven-set:<name>`. Every arm of a pair study then shares one route and one launcher contrast key
+(the prompt is declared as the task template plus each arm's trigger, so the key holds the
+template); the analysis refuses a contrast whose trials span more than one key. Treatment arms run only when the calibration class is `informative`
 (`gaia-arbor-calibrate`); a pair designed on a saturated fixture runs only as a pre-registered
 negative-control study (`lab-run --negative-control-override "<reason>"`).
 

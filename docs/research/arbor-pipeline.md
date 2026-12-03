@@ -19,22 +19,38 @@ launcher `lab-preflight`, `lab-calibrate` and `lab-run` refuse. A missing, unver
 receipt makes the trial LAUNCH_FAULT, excluded. The harness version is not pinned; each receipt
 records it with the binary sha256 and the analysis compares arms within one version or reports the
 mix. A record's evidence class is derived from its receipt (`trial/v2`); a dirty or unknown
-launcher build (`launcher-commit-clean` not met) is LAUNCH_FAULT. Hard stop H8 of
+launcher build (`launcher-commit-clean` not met) is LAUNCH_FAULT.
+
+**Receipt v2** (release 7de342d, `claude-zero-bench 0.1.0 (7de342d198c6)`). The launcher's classes are `invalid` and
+`smoke`; smoke is the top class on this workstation backend. Every receipt carries `b5.status: not-established` (B5,
+clean sandboxed installs, needs a boundary independent of the operator's workstation: a founder decision) and a seal that
+`claude-zero-bench verify-receipt` checks against the launcher's append-only ledger. The confinement self-test verdict
+(`verified` or `partial`) is reported separately; checks the profile bounds but nothing measures (`no-host-mutation`,
+`cross-arm-isolation`) say `asserted`, which arbor-lab discloses and never counts as measured. A record's class is
+therefore `workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement <verdict>; b5 not-established)`,
+never above smoke. Records made from v1 receipts (948a54d and earlier: `bench-wiring`, `bench-wiring-2`,
+`czb-qualification-e2e`) stay readable with the classes they were written with and are labelled as made with earlier
+launcher releases; their `sandboxed-candidate` class was withdrawn in v2. Hard stop H8 of
 `gaia-arbor-full-pipeline`; details in `scripts/arbor-lab/README.md`.
 
-**Placebo variants and contrast keys** (release 948a54d, installed at
+**Placebo variants and contrast keys** (release 7de342d, installed at
 `~/.local/bin/claude-zero-bench`). The placebo of a skill-effect contrast is the route-matched
 placebo (`placeboVariant: route-matched`, the default; launcher kind `route-matched-placebo`: the
 curated route with an empty `heaven-set`, argv and env identical to a skill arm). The doorless
 floor (`placeboVariant: doorless-floor-of-record`, kind `placebo`) serves only contrasts declared
 `comparison: product-level`; the protocol check refuses a skill-effect contrast across routes. Each
-receipt carries `contrast.key` and `contrast.keySha256`; the analysis groups every contrast's
-counting trials by that key without the prompt (each prompt is checked against the arm's
-pre-registered trigger instead, since a named arm's prompt carries its trigger). One key: the
-contrast is `matched`. More than one (for example a built-in slash-command list that varied between
+receipt carries `contrast.key` and `contrast.keySha256`. Every arm spec declares the frozen
+`task.txt` as `prompt.template` (placeholder `{{TRIGGER}}`) and the arm's trigger as
+`prompt.trigger`; the launcher verifies the composition and keys the contrast on the template, so
+the arms of one freeze share `contrast.keySha256` and `claude-zero-bench contrast` matches them
+(`promptVariesByArm: true`). The analysis groups every contrast's counting trials by that launcher
+key, checks each trigger against the pre-registration, and keeps the key without the prompt (the
+arm key, the grouping for v1 receipts) as a cross-check. One key: the contrast is `matched`. More than one (for example a built-in slash-command list that varied between
 launches): `refused`, its words `not-testable`, no receipt draft, and the trials outside the
-largest key named for `lab-run --rerun-trials`. Never pooled. Live wiring proof:
-`scripts/arbor-lab/tests/smoke/bench-wiring-2/`.
+largest key named for `lab-run --rerun-trials`. Never pooled. arbor-lab sets no spec env; the
+launcher accepts only its reviewed allowlist of names and hashes the values into the key. Live wiring
+proof: `scripts/arbor-lab/tests/smoke/bench-wiring-3/` (receipt v2); earlier releases:
+`bench-wiring-2/`, `bench-wiring/`.
 
 **Every calibration ends in exactly one fixture-suitability class**, by the protocol's frozen
 `suitability` rule (`scripts/arbor-lab/lab/suitability.py`): `invalid` (a fault, contamination,
@@ -48,9 +64,11 @@ labelled retrospectively and are never informative.
 
 **After the first fresh-agent end-to-end run** (`experiments/czb-qualification-e2e/E2E-REPORT.md`, 2026-12-03): a
 launcher refusal meaning no trial can run here (`AUTH_UNAVAILABLE`, `CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, ...)
-stops the batch (QUOTA_OR_AUTH or ENVIRONMENT_UNAVAILABLE, STOP written) instead of logging launch faults; a shell or
-Herdr pane must be given the operator's login explicitly (`CLAUDE_CONFIG_DIR`, or `--operator-config-dir` /
-`--auth-token-file` on `lab-preflight`, `lab-calibrate`, `lab-run`). `repeats` below 4 is refused at freeze and launch
+stops the batch (QUOTA_OR_AUTH or ENVIRONMENT_UNAVAILABLE, STOP written) instead of logging launch faults. The
+launcher reads the operator's login from `--operator-config-dir`, else `$CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else
+`$CLAUDE_CONFIG_DIR`, else `~/.claude`; a Herdr pane or new shell does not inherit `CLAUDE_CONFIG_DIR`, so pass
+`--operator-config-dir <dir>` (resolved in the orchestrator's shell) or `--auth-token-file` on `lab-preflight`,
+`lab-calibrate`, `lab-run`, or export `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR` in the pane. `repeats` below 4 is refused at freeze and launch
 unless the study is a pre-registered negative control or a qualification study. A qualification study of the pipeline
 on a non-registry fixture declares `study.kind: qualification` (`gaia-arbor-full-pipeline` step 5): its records are
 marked, its drafts are lint-only and never imported. A new study's pre-registration starts from

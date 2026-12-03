@@ -1,3 +1,11 @@
+EARLIER LAUNCHER RELEASE. These records were made from claude-zero-bench launch-receipt/v1 receipts (installed release 948a54d), before
+release 7de342d. Receipt v2 withdrew the launcher class sandboxed-candidate (it overstated isolation: the host-mutation
+and cross-arm channels were open), so their record class `sandboxed-candidate (claude-zero-bench); B5 qualification
+pending founder` is a v1 class, not one a current launch can carry; smoke is the top class on this backend and B5 is not
+established. v1 receipts are unsealed: `claude-zero-bench verify-receipt` reads them on its legacy path with a warning,
+and `claude-zero-bench contrast` accepts only v2. The records stay as written; arbor-lab reads them and labels the
+class in reports. The v2 proof is in ../bench-wiring-3/.
+
 These records were made 2026-12-03 with the installed claude-zero-bench release on PATH (~/.local/bin/claude-zero-bench,
 built from gaia-skill-heaven 948a54d, RELEASE.json gitDirty false), ARBOR_LAB_BENCH unset. Model claude-haiku-5-5,
 fixture bench-smoke, Claude Code 2.1.335.

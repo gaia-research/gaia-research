@@ -19,21 +19,35 @@ analyze/   analysis tools (own README); tools/ their command-line wrappers
 schemas/   protocol.schema.json, trial.schema.json (v1, historical records), trial-v2.schema.json, gate.schema.json
 receipts/  the retired 2026-12-02 posture probes (kept for the record)
 tests/     test_lab.py (unittest); fixtures/ (fake-bench launcher, dummy instrument, nonce skill, bench-smoke protocol);
-           smoke/bench-wiring-2/ (the live wiring proof, installed release 948a54d); smoke/bench-wiring/
-           (the same with a scratch install of 76576c2); smoke/lab-smoke/ (2026-12-02, pre-launcher, historical)
+           smoke/bench-wiring-3/ (the live wiring proof, installed release 7de342d, receipt v2);
+           smoke/bench-wiring-2/ and smoke/bench-wiring/ (earlier launcher releases 948a54d and 76576c2, receipt v1);
+           smoke/lab-smoke/ (2026-12-02, pre-launcher, historical)
 ```
 
 ## The launcher boundary
 
 | arbor-lab prepares | the launcher does | arbor-lab then |
 |---|---|---|
-| the workspace seed, the prompt file, model, effort, permission posture `dontAsk-allowlist`, tool list, turn limit, timeout, admitted skill directories with tree-v1 hashes, fixture and protocol hashes, an empty per-trial `trialRoot` | copies the seed into a random `<trialRoot>/<12 hex>/`, creates `home/ cfg/ tmp/ sess/` (fresh config, private TMPDIR), admits skills as the plugin `heaven-set`, applies OS confinement (Seatbelt), verifies isolation and inventory fail-closed, launches, writes stream, stderr and `receipt.json` into `<trialRoot>/<id>.out/` | verifies the receipt, evaluates the workspace, classifies, writes the record, which references the receipt by path and sha256 and carries its verdicts |
+| the workspace seed, the prompt file declared as the frozen task template plus the arm's trigger, model, effort, permission posture `dontAsk-allowlist`, tool list, turn limit, timeout, admitted skill directories with tree-v1 hashes, fixture and protocol hashes, an empty per-trial `trialRoot` | copies the seed into a random `<trialRoot>/<12 hex>/`, creates `home/ cfg/ tmp/ sess/` (fresh config, private TMPDIR), admits skills as the plugin `heaven-set`, applies OS confinement (Seatbelt) and self-tests it, verifies the prompt composition, isolation and inventory fail-closed, launches, writes stream, stderr and a sealed `receipt.json` into `<trialRoot>/<id>.out/` and appends the seal to its ledger | verifies the receipt, evaluates the workspace, classifies, writes the record, which references the receipt by path and sha256 and carries its verdicts |
 
 The request is an arm spec (`gaia.claude-zero-bench.arm-spec/v1`, written to `<experiment>/launch-requests/<trial-id>.json`);
 the command is `claude-zero-bench run --spec <file>`. Interface coded against: the installed release built from
-gaia-skill-heaven 948a54d (`~/.local/bin/claude-zero-bench`, `RELEASE.json gitDirty:false`), its
-`schema/arm-spec.v1.schema.json`, `schema/launch-receipt.v1.schema.json` and README. Every mapping to the launcher's
-shape is in `lab/bench.py`.
+gaia-skill-heaven 7de342d (`~/.local/bin/claude-zero-bench`, `claude-zero-bench 0.1.0 (7de342d198c6)`), its
+`schema/arm-spec.v1.schema.json`, `schema/launch-receipt.v2.schema.json` and README. Every mapping to the launcher's
+shape is in `lab/bench.py`. Records made from v1 receipts (948a54d and earlier) stay readable; a new launch accepts
+only a v2 receipt.
+
+**Prompt: template plus trigger.** The instrument's `task.txt` holds `{{TRIGGER}}` exactly once. For every arm the spec
+declares `prompt.template` (a byte copy of the frozen `task.txt`, placeholder `{{TRIGGER}}`) and, when the arm's trigger
+is not empty, `prompt.trigger` (the trigger text); `prompt.file` is the task with the trigger at the placeholder, nothing
+stripped. File names in `launch-requests/` are opaque. The launcher verifies the composition byte for byte
+(`PROMPT_COMPOSITION_MISMATCH` otherwise) and keys the contrast on the template, so every arm of one freeze shares
+`contrast.keySha256`. The preflight probe sends its own prompt with no template; it never enters a contrast.
+
+**Spec env.** arbor-lab sets no spec `env`. The launcher accepts only its reviewed allowlist (`BASH_MAX_OUTPUT_LENGTH`,
+`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`, `DISABLE_PROMPT_CACHING`, and the namespaces `FIXTURE_*`, `TASK_*`,
+`PROTOCOL_*`, `ARBOR_*`, `QUAL_*`, `FAKE_*`) and hashes the values into the contrast key; `bench.specFor` refuses any
+other name before a launch (`bench.envFindings`).
 
 Launcher resolution: `claude-zero-bench` on PATH, the installed release. `ARBOR_LAB_BENCH=<path>` overrides it for the
 test double only (`tests/fixtures/fake-bench`). Its path, sha256 and `--version` text are recorded in every run-order
@@ -54,7 +68,8 @@ contrasts use the route-matched placebo; the doorless floor serves only contrast
 (`protocol.requireRunnable` refuses a skill-effect contrast across routes).
 
 **Seed layout** (`lab/workspace.py`), all under `<runs>/<opaque>/seed/`: `ws/` (the instrument repository, the agent's
-cwd, with a repo-local git config: user Arbor Lab, no signing, no credential helper, hooks off), `origin.git` and
+cwd, with a repo-local git config: user Arbor Lab, no signing, no credential helper; no `core.hooksPath`, which the
+launcher refuses in a seed (`SEED_CONTAMINATED`) and sets off for the agent itself), `origin.git` and
 `origin-refs-before.txt` when the instrument needs an origin, `shimbin/` (prepended to PATH by the launcher: blocking
 `ssh scp sftp gh` shims plus wrappers for the instrument's own shims, which log to `logs/shim.log` located from `$0`),
 `shimreal/`, `logs/`. The launcher forbids `GIT_*`, `GH_*`, `CLAUDE*`, `ANTHROPIC_*`, proxy and credential-like
@@ -63,11 +78,19 @@ environment names in a spec, so none is set; nothing under the seed names the ex
 **Receipt verification** (`bench.verify`). A trial counts only if all of these hold; any failure is the excluded fault
 class `LAUNCH_FAULT` (missing, unreadable, or unclean receipt alike):
 
-- schema `gaia.claude-zero-bench.launch-receipt/v1`, command `run`, execution `completed` (or `timeout`, a kept trial
-  flagged as a turn limit), launcher evidence class `smoke` or `sandboxed-candidate` for a completed launch;
+- schema `gaia.claude-zero-bench.launch-receipt/v2`, command `run`, execution `completed` (or `timeout`, a kept trial
+  flagged as a turn limit), launcher evidence class `smoke` for a completed launch (`invalid` | `smoke` are the only v2
+  classes; smoke is the top class on this backend);
+- `b5.status` `not-established` (this backend cannot establish B5; any other value is unclean), and a `seal` that
+  `claude-zero-bench verify-receipt <receipt>` accepts against the launcher's own ledger (an unsealed receipt, or one
+  edited after sealing, is LAUNCH_FAULT);
 - launcher version, harness version and harness binary sha256 present;
-- every isolation check `met`, `met-with-residual` or `not-applicable` (under a pre-declared `launch.confinement:
-  disclosed-none`, `not-met` is tolerated for the `os-confinement` layer only and the class is smoke);
+- every isolation check `met`, `met-with-residual` or `not-applicable`, or `asserted`: bounded by the confinement
+  profile but not measured, recorded in `isolation.assertedChecks`, disclosed and never counted as measured.
+  `no-host-mutation` and `cross-arm-isolation` are always asserted; a receipt that says either is `met` is unclean.
+  Under a pre-declared `launch.confinement: disclosed-none`, `not-met` is tolerated for the `os-confinement` layer only;
+- `isolation.confinement.verdict` (the launcher's per-launch self-test) `verified` or `partial`, unless confinement was
+  pre-declared `disclosed-none`;
 - a met isolation check whose id names `tmp` (the private TMPDIR, `private-tmp`), and the trial directory has `tmp/`;
 - no contamination except ancestor files the launcher lists as `maskedByConfinement` under active confinement (a
   home-directory `.claude`, say);
@@ -78,16 +101,18 @@ class `LAUNCH_FAULT` (missing, unreadable, or unclean receipt alike):
   cap at smoke);
 - a `contrast.key` whose sha256 (JSON in the launcher's key order, no spaces) equals `contrast.keySha256`.
 
-**Contrast key.** The record carries `launchContrast {route, placeboVariant, keySha256, armKeySha256}`. `armKeySha256`
-is the key without `promptSha256`: in an Arbor protocol the trigger belongs to the arm, so a named arm's prompt differs
-from its placebo's by design (the launcher's own `claude-zero-bench contrast` refuses such a pair on `promptSha256`;
-see `tests/smoke/bench-wiring-2/LAUNCHER.txt`). Everything else in the key (route, launcher commit, harness binary and
-version, `benchSettings`, model, effort, posture, tools, turn limit, seed tree, fixture, protocol, confinement, network,
-spec env names, `residualSurface`) must be identical across a contrast. The seed is built with fixed git dates
-(`workspace.SEED_DATE`) so every trial of one freeze has the same seed tree hash. `lab-run` prints, per model and route,
-how many arm keys the counting records span; when more than one, it names the trials outside the largest key, to be run
-again with `--rerun-trials id1,id2` (their records move to `trials-excluded/`). The analysis refuses a mixed-key
-contrast (`analyze/README.md`).
+**Contrast key.** The record carries `launchContrast {route, placeboVariant, keySha256, armKeySha256,
+promptTemplateSha256, triggerSha256}`. With the template declared, the launcher's key carries `promptTemplateSha256`
+(and `promptSha256: null`), so `keySha256` is shared by every arm of one freeze and is the primary grouping;
+`claude-zero-bench contrast <receipt>...` matches such a set and reports `promptVariesByArm: true` with each arm's
+trigger (see `tests/smoke/bench-wiring-3/contrast.json`). `armKeySha256` (the key without its prompt fields) is kept as
+a cross-check; for records made from v1 receipts, whose key held the full prompt, it was the grouping. Everything in the
+key (route, launcher commit, harness binary and version, `benchSettings`, model, effort, posture, tools, turn limit,
+prompt template, seed tree, fixture, protocol, confinement, network, spec env names and values, `residualSurface`) must
+be identical across a contrast. The seed is built with fixed git dates (`workspace.SEED_DATE`) so every trial of one
+freeze has the same seed tree hash. `lab-run` prints, per model and route, how many keys the counting records span;
+when more than one, it names the trials outside the largest key, to be run again with `--rerun-trials id1,id2` (their
+records move to `trials-excluded/`). The analysis refuses a mixed-key contrast (`analyze/README.md`).
 
 Skills appear to the agent as `heaven-set:<id>`; arbor-lab maps exactly the names the receipt lists for the arm back to
 the protocol's names (raw name kept as `skillListing` in `events.json`). Any other prefixed name is contamination.
@@ -106,10 +131,14 @@ All take the protocol path; the experiment directory is its parent. `--instrumen
 the same root for every command of the experiment, the analysis tools included (they take the same flag). Skill
 `source` paths in a protocol may be absolute or relative to the repository root (`protocol.load` resolves them).
 
-Launcher auth (`lab-preflight`, `lab-calibrate`, `lab-run`): the launcher reads the operator's login for
-`$CLAUDE_CONFIG_DIR` of the calling shell. A new shell or a Herdr pane does not inherit the controlling session's
-variable; pass `--operator-config-dir DIR` or `--auth-token-file FILE` (both handed to `claude-zero-bench run`, never
-recorded) or export `CLAUDE_CONFIG_DIR`. Never launch `claude` itself to refresh a login.
+Launcher auth (`lab-preflight`, `lab-calibrate`, `lab-run`), as the launcher README "Auth" states it: the launcher
+reads the operator's existing login from one config dir, chosen by `--operator-config-dir DIR`, else
+`$CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else `$CLAUDE_CONFIG_DIR`, else `~/.claude`; the receipt records the dir and
+how it was chosen (`auth.operatorConfigDir`, `auth.operatorConfigDirSource`). A Herdr pane or a new shell does not
+inherit `CLAUDE_CONFIG_DIR`: resolve the dir in the orchestrator's shell and pass `--operator-config-dir DIR`, or export
+`CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR` in the pane. The alternative is `--auth-token-file FILE` (a 0600 file holding a
+token the operator made once with `claude setup-token`). arbor-lab hands these options to `claude-zero-bench run` and
+never reads or records the login or the token. Never launch `claude` itself to refresh a login.
 
 ```
 bin/lab-freeze    <protocol.json> [--refreeze]
@@ -191,16 +220,21 @@ Records carry `permissionDenialSplit {posture, construct}`; `lab-run` and the an
 
 New records use `gaia-research/arbor-lab/trial/v2` (`schemas/trial-v2.schema.json`); `trial.schema.json` (v1) stays
 valid for every historical record. v2 adds `launcher {name, version, sha256, commit, gitDirty}`, `launchReceipt {path,
-sha256, schema, launcherEvidenceClass, executionStatus}`, `harnessVersion`, `harnessBinarySha256`, `isolation {status,
-contaminationStatus, tmpdirPrivate, checks, confinementStatus, confinementBackend, verified, reasons}`,
+sha256, schema, launcherEvidenceClass, executionStatus, sealSha256, sealVerified}`, `harnessVersion`,
+`harnessBinarySha256`, `isolation {status, contaminationStatus, tmpdirPrivate, checks, confinementStatus,
+confinementBackend, confinementVerdict, assertedChecks, b5Status, verified, reasons}`,
 `permissionDenialSplit`, `launchContrast`, installed skills with `treeV1`, tag `preflight`, gates `PREFLIGHT` and
 `NEGATIVE_CONTROL_OVERRIDE`, failure classes `LAUNCH_FAULT`, `POSTURE_DENIAL`, `CONSTRUCT_DENIAL`,
 `ENVIRONMENT_UNAVAILABLE`, and, for a qualification study only, `study {kind: qualification, subject}`.
 
-`evidenceClass` is derived (`bench.evidenceClassFor`): not verified → `unverified launch (excluded as a fault)`;
-launcher `sandboxed-candidate` → `sandboxed-candidate (claude-zero-bench); B5 qualification pending founder`; otherwise
-`workstation smoke evidence (B5)`. Whether a sandboxed candidate counts as a clean sandboxed install is for independent
-qualification and the founder, not for arbor-lab.
+`evidenceClass` is derived (`bench.evidenceClassFor`), never asserted and never above smoke: not verified →
+`unverified launch (excluded as a fault)`; a verified v2 receipt → `workstation smoke evidence (claude-zero-bench
+launch-receipt/v2; confinement <verdict>; b5 <status>)`, the confinement verdict (`verified`, `partial`, or
+`disclosed-none` when pre-declared) and the b5 status (`not-established`) carried verbatim from the receipt.
+`confinementStatus` is the receipt's self-test verdict. Records made from v1 receipts (launcher 948a54d and earlier) keep
+the classes they were written with (`sandboxed-candidate (claude-zero-bench); B5 qualification pending founder`, which
+receipt v2 withdrew because it overstated isolation, or `workstation smoke evidence (B5)`) and `confinementStatus`
+`confined` / `not confined`; the analysis labels the v1 candidate class in its reports.
 
 **Launcher refusals that stop the batch** (`classify.REFUSAL_STOPS`). A refusal that means no trial can run in this
 environment is not one more launch fault: `AUTH_UNAVAILABLE` and `AUTH_FAILED` become QUOTA_OR_AUTH;
@@ -233,20 +267,30 @@ python3 -B -m unittest discover -s tests            # harness, fake launcher, no
 python3 -B -m unittest discover -s analyze/tests    # analysis tools
 ```
 
-Live wiring proof with the installed release (948a54d, on PATH, `ARBOR_LAB_BENCH` unset), 2026-12-03,
+Live wiring proof with the installed release 7de342d (receipt v2, on PATH, `ARBOR_LAB_BENCH` unset), 2026-12-04,
+`claude-haiku-5-5`, bench-smoke fixture, qualification study: `tests/smoke/bench-wiring-3/` (`LAUNCHER.txt`). A preflight
+probe, one route-matched-placebo calibration launch (codeword absent, class saturated, gate FAIL) and one
+`kestrel-named` launch under the recorded negative-control override (skill activation `kestrel-marker`, codeword
+present). Every receipt: launcher class smoke, confinement verified, `no-host-mutation` and `cross-arm-isolation`
+asserted, b5 not-established, sealed, `claude-zero-bench verify-receipt` ok. The calibration and skill-arm receipts share
+`contrast.keySha256` `c92da8b5e93a…` and `claude-zero-bench contrast` matches them (`contrast.json`). Record class
+`workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement verified; b5 not-established)`. A first
+attempt was refused `SEED_CONTAMINATED` (the seed's repo-local `core.hooksPath`), fixed in `lab/workspace.py`.
+
+Earlier proof with the installed release 948a54d (receipt v1; labelled in its `LAUNCHER.txt`), 2026-12-03,
 `claude-haiku-5-5`, bench-smoke fixture: `tests/smoke/bench-wiring-2/`. One route-matched-placebo calibration launch
 (route curated, variant route-matched, codeword absent, class saturated, gate FAIL) and one `kestrel-named` launch under
 the recorded negative-control override (skill activation `kestrel-marker`, codeword present). Both receipts:
-sandboxed-candidate, isolation verified, confined, private TMPDIR, contamination masked by confinement,
-`launcher-commit-clean` met, launcher 948a54d clean, Claude Code 2.1.335, one arm key `1ad3e8a7…` (the full keys differ
-only in `promptSha256`); `lab-run` reported one contrast key across the counting records.
+v1 class sandboxed-candidate (withdrawn in v2), isolation verified, confined, private TMPDIR, contamination masked by
+confinement, `launcher-commit-clean` met, launcher 948a54d clean, Claude Code 2.1.335, one arm key `1ad3e8a7…` (the full
+keys differed only in `promptSha256`, the prompt then being keyed in full); `lab-run` reported one contrast key.
 
 Earlier proof, before the launcher was final, through a scratch install
 of claude-zero-bench 76576c2 (since removed; `tests/smoke/bench-wiring/LAUNCHER.txt`) (git archive; `RELEASE.json` records the commit, `gitDirty: false`):
 `tests/smoke/bench-wiring/`. One placebo calibration launch (counted, codeword absent, class saturated, gate FAIL),
 `lab-run` refusing the skill arm, then one `kestrel-named` launch under the recorded negative-control override
 (Skill `heaven-set:kestrel-marker` mapped to `kestrel-marker`, codeword present). Both records: receipt verified,
-confined (Seatbelt), private TMPDIR, contamination masked by confinement, evidence class sandboxed-candidate, Claude Code
+confined (Seatbelt), private TMPDIR, contamination masked by confinement, v1 evidence class sandboxed-candidate, Claude Code
 2.1.335. An earlier calibration launch scored as HARNESS_FAULT because a relative `--instruments-root` reached the
 evaluator; it is kept in `archive-95c0190bc99e/` and the defect is fixed (`test_relative_roots_reach_the_evaluator_as_absolute_paths`).
 

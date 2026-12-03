@@ -85,12 +85,19 @@ its own work silently and does not loop the review without end.
    For launcher-made records (trial/v2) add per arm: LAUNCH_FAULT, POSTURE_DENIAL and
    CONSTRUCT_DENIAL counts (`permissionDenialSplit`), evidence classes, and the recorded harness
    versions. Check that every counted record's `launchReceipt.sha256` matches the committed
-   `launch-receipt.json` and that `isolation.verified` is true (H8). A summary carrying
+   `launch-receipt.json` and that `isolation.verified` is true (H8). For records made from launch
+   receipt v2, also run `claude-zero-bench verify-receipt <launch-receipt.json>` on the counted
+   receipts (it checks the seal against the launcher's ledger and re-hashes the artifacts; add
+   `--allow-missing-artifacts` only when the raw run files are gone, and say so), and
+   `claude-zero-bench contrast <receipts of one contrast>` (it must match). The record class must
+   be smoke at most, with the receipt's confinement verdict and `b5 not-established`; `asserted`
+   checks are disclosures, not measurements. A summary carrying
    `harnessVersionMix` or a contrast marked `acrossHarnessVersions` compares arms across harness
    versions: that is a disclosure, or a finding if it is uneven by arm.
 7. **Check the disclosures are in the report draft** (review list 2, the launcher's named residuals
    from the receipts, concurrency used, the evidence class of the records, "workstation smoke
-   evidence (B5)", and the fixture-suitability class of every cell: invalid, saturated,
+   evidence (B5)" (for v2 receipts with the confinement verdict, `b5 not-established` and the
+   asserted checks), and the fixture-suitability class of every cell: invalid, saturated,
    inconclusive or informative, as `lab-analyze` and `lab-rollup` label it; a retrospective label
    is never informative).
 

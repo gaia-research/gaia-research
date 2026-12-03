@@ -78,9 +78,13 @@ an Arbor interpretation is a human curator act (H5). This skill drafts.
      cell's fixture-suitability class (summary `.gate.suitability`): only `informative` supports a
      claim-direction reading; records run under `NEGATIVE_CONTROL_OVERRIDE` support departure and
      cost statements only.
-   - A record's evidence class `sandboxed-candidate (claude-zero-bench); B5 qualification pending
-     founder` is not a B5 clean sandboxed install until the founder rules on qualification; write it
-     as a candidate, never as a met gate.
+   - Evidence classes are smoke at most. A record made from launch receipt v2 says
+     `workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement <verdict>; b5
+     not-established)`: B5 (clean sandboxed installs) is not established; write that verbatim, never
+     as a met gate, and never present an `asserted` isolation check as measured. A record's class
+     `sandboxed-candidate (claude-zero-bench); B5 qualification pending founder` comes from a v1
+     receipt (an earlier launcher release); receipt v2 withdrew it because it overstated isolation,
+     so read it as smoke and name it as an earlier-release class.
 4. **Write the stamp-row worksheet** from `stamp-row-worksheet.md` (sibling file) to
    `experiments/<campaign>/arbor-proposal/stamp-rows-<skill-slug>.md`: per relevant rubric row, the
    R1 prediction with its source and the probe observation labelled "workstation smoke", side by

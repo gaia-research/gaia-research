@@ -13,10 +13,15 @@ There is no native launch path and no fallback: when the launcher cannot be foun
 PATH as `claude-zero-bench`.
 
 Interface coded against: gaia-skill-heaven `packages/claude-zero-bench/schema/arm-spec.v1.schema.json` and
-`launch-receipt.v1.schema.json` (commit 949d2ca on feat/claude-zero-bench) and the launcher source at 77b0ba1 (CLI
-`run --spec`, one stdout JSON line with `receiptPath`, receipt and artifacts in `<trialRoot>/<id>.out/`, isolation
-check `private-tmp`, skills admitted as plugin `heaven-set`, ancestor contamination listed with `maskedByConfinement`).
-Every mapping to the launcher's shape is in this module, so a change of that shape is a change here only."""
+`launch-receipt.v2.schema.json` (release 7de342d on feat/claude-zero-bench: CLI `run --spec`, one stdout JSON line with
+`receiptPath`, receipt and artifacts in `<trialRoot>/<id>.out/`, isolation check `private-tmp`, skills admitted as plugin
+`heaven-set`, ancestor contamination listed with `maskedByConfinement`, `verify-receipt` against the launcher's ledger).
+Receipt v2 (README "Receipt v2"): evidenceClass is `invalid` or `smoke` (smoke is the top class on this backend), the
+confinement self-test verdict is `isolation.confinement.verdict`, a check may be `asserted` (bounded by the profile, not
+measured: disclosed, never counted as measured), every receipt carries `b5: {status: not-established}` and a `seal` tied
+to the launcher's append-only ledger. A new launch accepts only a v2 receipt; records made from v1 receipts (launcher
+releases before 7de342d) stay readable with the classes they were written with. Every mapping to the launcher's shape is
+in this module, so a change of that shape is a change here only."""
 import json
 import os
 import re
@@ -29,9 +34,18 @@ from . import hashing
 LAUNCHER = "claude-zero-bench"
 ENV_OVERRIDE = "ARBOR_LAB_BENCH"
 SPEC_SCHEMA = "gaia.claude-zero-bench.arm-spec/v1"
-RECEIPT_SCHEMA = "gaia.claude-zero-bench.launch-receipt/v1"
+RECEIPT_SCHEMA = "gaia.claude-zero-bench.launch-receipt/v2"
+LEGACY_RECEIPT_SCHEMA = "gaia.claude-zero-bench.launch-receipt/v1"  # launcher releases before 7de342d; read, never accepted
 POSTURE = "dontAsk-allowlist"          # arbor-lab's adopted permission posture, an approved launcher variant
 CHECK_OK = {"met", "met-with-residual", "not-applicable"}
+ASSERTED = "asserted"                  # receipt v2: bounded by the confinement profile, not measured for this launch
+ALWAYS_ASSERTED = ("no-host-mutation", "cross-arm-isolation")  # never measured, so never `met` (README "Isolation")
+CONFINEMENT_OK = ("verified", "partial")
+B5_STATUS = "not-established"          # receipt v2: every receipt says so; this backend cannot establish B5
+PLACEHOLDER = "{{TRIGGER}}"            # the task template's one trigger slot (launcher default placeholder too)
+# Spec env names the launcher accepts (README "Spec env is an allowlist"); anything else is refused ENV_FORBIDDEN.
+ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
+ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
 TMP_CHECK = re.compile(r"tmp", re.I)  # the isolation check that asserts the private TMPDIR
 
 PLACEBO_KINDS = ("placebo", "route-matched-placebo")
@@ -45,8 +59,12 @@ def routeFor(kind: str) -> str:
 
 
 UNVERIFIED_CLASS = "unverified launch (excluded as a fault)"
+# Classes of records made from v1 receipts (launcher releases before 7de342d). Kept so those records stay readable; a new
+# launch never derives them. CANDIDATE_CLASS named a v1 launcher class that receipt v2 withdrew (it overstated isolation).
 SMOKE_CLASS = "workstation smoke evidence (B5)"
 CANDIDATE_CLASS = "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
+# Receipt v2: smoke is the top class; the confinement verdict and the b5 status are carried verbatim from the receipt.
+V2_CLASS = "workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement {confinement}; b5 {b5})"
 
 
 class LauncherUnavailable(Exception):
@@ -100,16 +118,31 @@ def armKind(arm: dict, proto: dict) -> str:
     return "suite" if arm.get("suite") else "ordered-composition"
 
 
+def envFindings(env) -> list:
+    """Spec env names the launcher would refuse (ENV_FORBIDDEN): only the reviewed harness knobs and the protocol
+    namespaces are allowed, and their values are hashed into the contrast key. arbor-lab sets no spec env (the protocol
+    has no env field; the workspace's own variables live in the seed's shims), so this is a guard on the spec it writes."""
+    return sorted(n for n in (env or {}) if n not in ENV_ALLOWED and not n.startswith(ENV_PREFIXES))
+
+
 def specFor(*, label, arm, proto, model, effort, tools, maxTurns, timeoutSeconds, promptFile, seedDir, trialRoot,
-            skillTreeHashes, fixture, protocolRef) -> dict:
+            skillTreeHashes, fixture, protocolRef, templateFile=None, triggerFile=None) -> dict:
     """The arm spec (gaia.claude-zero-bench.arm-spec/v1). `label` is recorded in the receipt only; the launcher never
-    writes it into the trial directory, argv or environment."""
+    writes it into the trial directory, argv or environment. With `templateFile` the prompt is declared as the frozen task
+    template plus this arm's trigger (`triggerFile`, absent for an empty trigger): the launcher verifies byte for byte that
+    the prompt is the template with the trigger at the placeholder and keys the contrast on the template, so the arms of
+    one freeze share `contrast.keySha256`."""
     kind = armKind(arm, proto)
+    prompt = {"file": str(promptFile), "sha256": hashing.sha256File(promptFile)}
+    if templateFile is not None:
+        prompt["template"] = {"file": str(templateFile), "sha256": hashing.sha256File(templateFile), "placeholder": PLACEHOLDER}
+        if triggerFile is not None:
+            prompt["trigger"] = {"file": str(triggerFile), "sha256": hashing.sha256File(triggerFile)}
     spec = {
         "schema": SPEC_SCHEMA, "label": label, "kind": kind, "route": routeFor(kind), "model": model, "effort": effort,
         "permission": {"posture": POSTURE}, "tools": list(tools), "maxTurns": int(maxTurns),
         "timeoutSeconds": max(10, int(timeoutSeconds)),
-        "prompt": {"file": str(promptFile), "sha256": hashing.sha256File(promptFile)},
+        "prompt": prompt,
         "workspace": {"seed": str(seedDir), "sha256": hashing.treeV1(seedDir)},
         "fixture": fixture, "protocol": protocolRef, "trialRoot": str(trialRoot),
         "confinement": (proto.get("launch") or {}).get("confinement", "required"),
@@ -118,6 +151,10 @@ def specFor(*, label, arm, proto, model, effort, tools, maxTurns, timeoutSeconds
         spec["skills"] = [{"dir": str(proto["skills"][n]["source"]), "sha256": skillTreeHashes[n]} for n in arm["skills"]]
     if kind == "suite":
         spec["suite"] = {"id": arm["suite"]}
+    bad = envFindings(spec.get("env"))
+    if bad:  # never reached today (no spec env is set); kept so a future env field cannot slip past the allowlist
+        raise ValueError(f"spec env names {', '.join(bad)}: the launcher accepts only {', '.join(ENV_ALLOWED)} and the "
+                         f"namespaces {', '.join(p + '*' for p in ENV_PREFIXES)}")
     return spec
 
 
@@ -165,7 +202,7 @@ def locateReceipt(trialRoot, stdoutTail="") -> Path:
             return outs[0] / name
     for f in sorted(outs[0].glob("*.json")):
         try:
-            if json.loads(f.read_text()).get("schema") == RECEIPT_SCHEMA:
+            if json.loads(f.read_text()).get("schema") in (RECEIPT_SCHEMA, LEGACY_RECEIPT_SCHEMA):
                 return f
         except (OSError, json.JSONDecodeError, AttributeError):
             continue
@@ -187,11 +224,28 @@ def artifactPath(receipt, name):
     return Path(ref["path"]) if isinstance(ref, dict) and ref.get("path") else None
 
 
-def verify(receiptPath, spec: dict, trialRoot) -> dict:
+def verifySeal(launcher, receiptPath) -> dict:
+    """`claude-zero-bench verify-receipt <receipt>`: the launcher re-derives the receipt's seal, checks it against its own
+    append-only ledger (never a path the receipt names) and re-hashes every artifact. {verified, errors}."""
+    try:
+        p = subprocess.run([launcher, "verify-receipt", str(receiptPath)], capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {"verified": False, "errors": [f"verify-receipt did not run: {exc}"]}
+    try:
+        o = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        o = {}
+    ok = p.returncode == 0 and o.get("ok") is True
+    errs = [str(e) for e in (o.get("errors") or [])] or ([] if ok else [f"verify-receipt exited {p.returncode}"])
+    return {"verified": ok, "errors": errs[:6]}
+
+
+def verify(receiptPath, spec: dict, trialRoot, launcher=None) -> dict:
     """Check a launch receipt against the spec. `ok` is False on any missing, unverifiable or unclean item; `reasons`
-    names each one. Fail closed: absent evidence is a failure, never a pass."""
+    names each one. Fail closed: absent evidence is a failure, never a pass. With `launcher`, the receipt's seal is
+    checked by the launcher's own `verify-receipt`."""
     out = {"ok": False, "reasons": [], "receiptPath": str(receiptPath) if receiptPath else None, "receiptSha256": None,
-           "receipt": None}
+           "receipt": None, "asserted": [], "seal": None}
     why = out["reasons"]
     if not receiptPath or not Path(receiptPath).is_file():
         why.append("launch receipt missing")
@@ -217,9 +271,17 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
         out["refusalCode"] = code
         why.append(f"launcher execution status {st!r}" + (f" (refusal {code})" if code else ""))
     # a timeout is a trial outcome (kept and flagged as a turn limit, PREREG A3.2), not a launch fault; the launcher
-    # marks every timeout `invalid`, so its class is only checked for completed launches
-    if st == "completed" and r.get("evidenceClass") not in ("smoke", "sandboxed-candidate"):
-        why.append(f"launcher evidence class {r.get('evidenceClass')!r}")
+    # marks every timeout `invalid`, so its class is only checked for completed launches. smoke is the top v2 class.
+    if st == "completed" and r.get("evidenceClass") != "smoke":
+        why.append(f"launcher evidence class {r.get('evidenceClass')!r}, not smoke")
+    if get(r, "b5", "status") != B5_STATUS:
+        why.append(f"receipt b5 status {get(r, 'b5', 'status')!r}, not {B5_STATUS!r} (this backend cannot establish B5)")
+    if not get(r, "seal", "sealSha256"):
+        why.append("receipt is unsealed (no ledger seal)" if get(r, "seal", "status") == "unsealed" else "receipt carries no seal")
+    elif launcher and r.get("schema") == RECEIPT_SCHEMA:
+        out["seal"] = verifySeal(launcher, receiptPath)
+        if not out["seal"]["verified"]:
+            why.append("verify-receipt failed: " + "; ".join(out["seal"]["errors"][:3]))
     if not get(r, "launcher", "version") or not get(r, "harness", "version") or not get(r, "harness", "binarySha256"):
         why.append("receipt lacks launcher version, harness version or harness binary sha256")
     checks = get(r, "isolation", "checks")
@@ -229,11 +291,19 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
     disclosedNone = spec.get("confinement") == "disclosed-none" and \
         get(r, "isolation", "osConfinement", "status") == "disclosed-none"
     for c in checks:
+        if c.get("status") == ASSERTED:
+            out["asserted"].append(c.get("id"))  # disclosed in the record, never counted as measured
+            continue
+        if c.get("id") in ALWAYS_ASSERTED and c.get("status") == "met":
+            why.append(f"isolation check {c.get('id')} says met, but the launcher cannot measure it (asserted at most)")
+            continue
         if c.get("status") in CHECK_OK:
             continue
         if disclosedNone and c.get("layer") == "os-confinement" and c.get("status") == "not-met":
             continue  # pre-declared in the protocol (launch.confinement disclosed-none): disclosed, and the class is smoke
         why.append(f"isolation check {c.get('id')} ({c.get('layer')}) is {c.get('status')}")
+    if not disclosedNone and get(r, "isolation", "confinement", "verdict") not in CONFINEMENT_OK:
+        why.append(f"confinement self-test verdict {get(r, 'isolation', 'confinement', 'verdict')!r}, not verified or partial")
     tmpChecks = [c for c in checks if TMP_CHECK.search(str(c.get("id") or ""))]
     if not tmpChecks or any(c.get("status") not in ("met", "met-with-residual") for c in tmpChecks):
         why.append("receipt does not assert a private TMPDIR (no met isolation check whose id names tmp)")
@@ -284,13 +354,14 @@ def keySha(key: dict) -> str:
     return hashing.sha256Bytes(json.dumps(key, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
-ARM_KEY_EXCLUDES = ("promptSha256",)
+ARM_KEY_EXCLUDES = ("promptSha256", "promptTemplateSha256")
 
 
 def armKeyOf(key: dict) -> dict:
-    """The contrast key without the prompt: in an Arbor protocol the arm's trigger sentence is part of the manipulated
-    arm (a named arm's prompt is the task plus `Use the <skill> skill.`), so arms are compared on everything else and
-    the prompt is checked separately against the frozen protocol (analyze/contrastkey.py)."""
+    """The contrast key without the prompt fields. With v1 receipts (prompt keyed in full) this was the grouping: the
+    arm's trigger sentence is part of the manipulated arm, so arms were compared on everything else and the prompt checked
+    against the frozen protocol. With a declared template (receipt v2) the launcher's own key is the grouping and this is
+    a cross-check (analyze/contrastkey.py)."""
     return {k: v for k, v in key.items() if k not in ARM_KEY_EXCLUDES}
 
 
@@ -333,7 +404,7 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
     r = verdict.get("receipt") or {}
     checks = get(r, "isolation", "checks") or []
     contam = get(r, "isolation", "contamination")
-    return {
+    out = {
         "launcher": {"name": LAUNCHER, "version": get(r, "launcher", "version") or launcherId.get("version"),
                      "sha256": launcherId.get("sha256"), "commit": get(r, "launcher", "gitCommit"),
                      "gitDirty": get(r, "launcher", "gitDirty")},
@@ -354,35 +425,57 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
                       "confinementBackend": get(r, "isolation", "osConfinement", "backend"),
                       "verified": verdict["ok"], "reasons": list(verdict["reasons"])},
     }
+    if r.get("schema") == RECEIPT_SCHEMA:  # receipt v2 disclosures, verbatim; absent from records made from v1 receipts
+        out["isolation"].update({
+            "confinementVerdict": get(r, "isolation", "confinement", "verdict"),
+            "assertedChecks": list(verdict.get("asserted") or []), "b5Status": get(r, "b5", "status")})
+        out["launchReceipt"]["sealSha256"] = get(r, "seal", "sealSha256")
+        out["launchReceipt"]["sealVerified"] = (verdict.get("seal") or {}).get("verified")
+    return out
 
 
 def launchContrast(r):
-    """The receipt's contrast identity, copied into the record: route, placebo variant, the launcher's keySha256 and the
-    arm key (without the prompt) that arbor-lab groups contrasts by. None without a key."""
+    """The receipt's contrast identity, copied into the record: route, placebo variant, the launcher's keySha256 (the
+    primary grouping: with a declared prompt template every arm of one freeze shares it) and, as a cross-check, the arm
+    key (the key without the prompt fields). With a template, the template's and this arm's trigger's sha256 too. None
+    without a key."""
     key = get(r, "contrast", "key")
     if not isinstance(key, dict):
         return None
-    return {"route": get(r, "arm", "route"), "placeboVariant": get(r, "arm", "placeboVariant"),
-            "keySha256": get(r, "contrast", "keySha256"), "armKeySha256": keySha(armKeyOf(key))}
+    out = {"route": get(r, "arm", "route"), "placeboVariant": get(r, "arm", "placeboVariant"),
+           "keySha256": get(r, "contrast", "keySha256"), "armKeySha256": keySha(armKeyOf(key))}
+    if key.get("promptTemplateSha256"):
+        out["promptTemplateSha256"] = key["promptTemplateSha256"]
+        out["triggerSha256"] = get(r, "inputs", "prompt", "triggerSha256")
+    return out
 
 
 def confinement(r):
-    """confined when every os-confinement check is met, not confined when any is not, None without a receipt."""
+    """Receipt v2: the confinement self-test verdict as the receipt states it (verified, partial or failed), or
+    `disclosed-none` when the protocol pre-declared no confinement. Receipt v1 (earlier launcher releases): confined when
+    every os-confinement check is met, else not confined. None without a receipt."""
     if not r:
         return None
+    if r.get("schema") == RECEIPT_SCHEMA:
+        v = get(r, "isolation", "confinement", "verdict")
+        if v:
+            return v
+        return "disclosed-none" if get(r, "isolation", "osConfinement", "status") == "disclosed-none" else "not recorded"
     os_checks = [c for c in (get(r, "isolation", "checks") or []) if c.get("layer") == "os-confinement"]
     return "confined" if os_checks and all(c.get("status") in ("met", "met-with-residual") for c in os_checks) else "not confined"
 
 
 def evidenceClassFor(info: dict) -> str:
-    """Evidence class of a launcher-made trial, derived from the receipt's verdicts (the launcher's own evidenceClass,
-    itself derived from its isolation checks), never asserted by arbor-lab. Not verified: UNVERIFIED_CLASS. Launcher
-    `smoke`: workstation smoke evidence (B5). Launcher `sandboxed-candidate`: a candidate only; whether it counts as a B5
-    clean sandboxed install is for independent qualification and the founder."""
+    """Evidence class of a launcher-made trial, derived from the receipt's verdicts, never asserted by arbor-lab and
+    never above the launcher's top class. Not verified: UNVERIFIED_CLASS. Receipt v2: smoke, with the receipt's
+    confinement verdict and b5 status carried verbatim (V2_CLASS). Receipt v1 (records made with launcher releases before
+    7de342d, kept readable): the classes those records were written with."""
     iso = info.get("isolation") or {}
     if not iso.get("verified"):
         return UNVERIFIED_CLASS
     lr = info.get("launchReceipt") or {}
+    if lr.get("schema") == RECEIPT_SCHEMA:
+        return V2_CLASS.format(confinement=iso.get("confinementStatus") or "not recorded", b5=iso.get("b5Status"))
     if lr.get("launcherEvidenceClass") == "sandboxed-candidate":
         return CANDIDATE_CLASS
     if lr.get("executionStatus") == "timeout" and iso.get("confinementStatus") == "confined":

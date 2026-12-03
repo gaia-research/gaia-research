@@ -21,7 +21,7 @@ the planned n? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 an
 is launched by `claude-zero-bench` (founder brief 2026-12-03). arbor-lab has no native launch path:
 without the launcher the commands refuse, and you never launch `claude` yourself instead. Use the
 installed release on PATH (`~/.local/bin/claude-zero-bench`, built clean from gaia-skill-heaven
-948a54d or later); `ARBOR_LAB_BENCH` is only for the test double. Calibration and the preflight
+7de342d or later: launch receipt v2, smoke the top class); `ARBOR_LAB_BENCH` is only for the test double. Calibration and the preflight
 probe run on the protocol's placebo arm in its declared variant: `route-matched` by default (kind
 `route-matched-placebo`, the curated route the skill arms ride), so the baseline is measured on the
 same route and residual surface as the treatment arms.
@@ -101,9 +101,11 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
   launch `claude` directly.
 - **STOP written with QUOTA_OR_AUTH: launcher refused `AUTH_UNAVAILABLE`.** The shell running
   `lab-preflight` / `lab-calibrate` cannot reach the operator's login, typically a Herdr pane or new
-  shell without `CLAUDE_CONFIG_DIR`. Pass it explicitly: `--operator-config-dir <dir>` on the
-  command, or `export CLAUDE_CONFIG_DIR=<dir>` first, or `--auth-token-file <0600 file>` (a token
-  the operator made once with `claude setup-token`). Then remove STOP with a log line and rerun:
+  shell without `CLAUDE_CONFIG_DIR` (the launcher looks at `--operator-config-dir`, then
+  `$CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, then `$CLAUDE_CONFIG_DIR`, then `~/.claude`). Pass it
+  explicitly: `--operator-config-dir <dir>` on the command (resolve the dir in the orchestrator's
+  shell), or `export CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR=<dir>` first, or `--auth-token-file <0600
+  file>` (a token the operator made once with `claude setup-token`). Then remove STOP with a log line and rerun:
   the refused trial is not complete and runs again. Never start a plain `claude` session instead.
 - **STOP written with ENVIRONMENT_UNAVAILABLE.** The launcher refused because no trial can run
   here (`CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, `HARNESS_VERSION_UNREADABLE`,

@@ -383,8 +383,15 @@ class LauncherSeamTest(BenchCase):
         self.assertTrue(rec["isolation"]["verified"])
         self.assertEqual(rec["isolation"]["status"], "clean")
         self.assertTrue(rec["isolation"]["tmpdirPrivate"])
-        self.assertEqual(rec["isolation"]["confinementStatus"], "confined")
-        self.assertEqual(rec["evidenceClass"], bench.CANDIDATE_CLASS)  # derived from the receipt, never asserted
+        self.assertEqual(rec["isolation"]["confinementStatus"], "verified")  # the receipt's self-test verdict, verbatim
+        self.assertEqual(rec["isolation"]["confinementVerdict"], "verified")
+        self.assertEqual(rec["isolation"]["b5Status"], "not-established")
+        self.assertEqual(rec["isolation"]["assertedChecks"], ["no-host-mutation", "cross-arm-isolation"])
+        self.assertTrue(rec["launchReceipt"]["sealVerified"])
+        self.assertEqual(rec["launchReceipt"]["schema"], bench.RECEIPT_SCHEMA)
+        # derived from the receipt, never asserted, never above smoke
+        self.assertEqual(rec["evidenceClass"], "workstation smoke evidence (claude-zero-bench launch-receipt/v2; "
+                                               "confinement verified; b5 not-established)")
         self.assertEqual(rec["harnessVersion"], rec["claudeCodeVersion"])
         self.assertEqual(rec["harnessBinarySha256"], "b" * 64)
         rp = ctx.expDir / rec["launchReceipt"]["path"]
@@ -424,7 +431,11 @@ class LauncherSeamTest(BenchCase):
                  "key-tampered": "does not match its contrast.key",
                  "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
                  "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
-                 "version-mismatch": "stream reports Claude Code", "refuse-spec": "refusal ENV_FORBIDDEN"}
+                 "version-mismatch": "stream reports Claude Code", "refuse-spec": "refusal ENV_FORBIDDEN",
+                 "legacy-v1": "is not gaia.claude-zero-bench.launch-receipt/v2",
+                 "asserted-met": "says met, but the launcher cannot measure it",
+                 "confinement-missing": "confinement self-test verdict None", "unsealed": "receipt is unsealed",
+                 "seal-tampered": "verify-receipt failed", "b5-claimed": "receipt b5 status 'established'"}
         for m, why in cases.items():
             with self.subTest(mode=m):
                 self.mode(m)
@@ -466,8 +477,9 @@ class LauncherSeamTest(BenchCase):
         ctx, rec = self.one()
         self.assertIsNone(rec["failureClass"])
         self.assertTrue(rec["isolation"]["verified"])
-        self.assertEqual(rec["isolation"]["confinementStatus"], "not confined")
-        self.assertEqual(rec["evidenceClass"], bench.SMOKE_CLASS)
+        self.assertEqual(rec["isolation"]["confinementStatus"], "disclosed-none")
+        self.assertEqual(rec["evidenceClass"], "workstation smoke evidence (claude-zero-bench launch-receipt/v2; "
+                                               "confinement disclosed-none; b5 not-established)")
         req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
         self.assertEqual(req["confinement"], "disclosed-none")
         # the same unconfined receipt against a spec that required confinement is unclean
@@ -491,16 +503,22 @@ class LauncherSeamTest(BenchCase):
         self.assertIsNone(rec["failureClass"], rec["failureDetail"])
         self.assertEqual(rec["endpoints"]["codeword-present"], 1)
 
-    def test_placebo_variants_routes_and_one_arm_key_per_freeze(self):
-        # 948a54d: the default placebo is route-matched (curated route, empty heaven-set), so a skill arm and its placebo
-        # share every contrast-key field except the prompt; the seed is byte-identical across trials of one freeze
+    def test_placebo_variants_routes_and_one_launcher_key_per_freeze(self):
+        # the default placebo is route-matched (curated route, empty heaven-set); with the prompt declared as the frozen
+        # task template plus the arm's trigger (7de342d) a skill arm and its placebo share the launcher's contrast key
         ctx = self.ctx()
         recs = runner.execute(ctx, self.entries(ctx, ("placebo", "kestrel-named")), lambda e: "PASS", log=lambda *_: None)
         by = {r["arm"]: r for r in recs}
         self.assertEqual(by["placebo"]["launchContrast"]["placeboVariant"], "route-matched")
         self.assertEqual({r["launchContrast"]["route"] for r in recs}, {"curated"})
+        self.assertEqual(by["placebo"]["launchContrast"]["keySha256"], by["kestrel-named"]["launchContrast"]["keySha256"])
         self.assertEqual(by["placebo"]["launchContrast"]["armKeySha256"], by["kestrel-named"]["launchContrast"]["armKeySha256"])
-        self.assertNotEqual(by["placebo"]["launchContrast"]["keySha256"], by["kestrel-named"]["launchContrast"]["keySha256"])
+        task = (Path(self.root) / "dummy" / "dummy-01" / "task.txt").read_bytes()
+        self.assertEqual({r["launchContrast"]["promptTemplateSha256"] for r in recs}, {hashing.sha256Bytes(task)})
+        self.assertIsNone(by["placebo"]["launchContrast"]["triggerSha256"])
+        self.assertEqual(by["kestrel-named"]["launchContrast"]["triggerSha256"],
+                         hashing.sha256Bytes(b"Use the kestrel-marker skill."))
+        self.assertIn("one contrast key", runner.keySummary(recs)[0])
         for r in recs:
             self.assertEqual(schemacheck.check(r, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
         # the doorless floor is asked for explicitly and rides the floor route
@@ -670,6 +688,57 @@ class LauncherSeamTest(BenchCase):
                         {"freezeId": ctx.freezeId, "failureClass": "QUOTA_OR_AUTH"})
         runner.execute(ctx, [e], lambda x: "PASS", log=lambda *_: None)
         self.assertEqual(len(list((ctx.expDir / "trials-excluded").glob(e["trialId"] + ".*"))), 1)
+
+
+class ReceiptV2Test(BenchCase):
+    """Launcher release 7de342d: receipt v2, prompt template plus trigger, spec env allowlist, launcher auth options."""
+
+    def test_prompt_is_the_frozen_template_with_the_arm_trigger(self):
+        ctx = self.ctx()
+        recs = runner.execute(ctx, self.entries(ctx, ("placebo", "kestrel-named")), lambda e: "PASS", log=lambda *_: None)
+        task = (Path(self.root) / "dummy" / "dummy-01" / "task.txt").read_text()
+        for r in recs:
+            req = paths.readJson(ctx.expDir / "launch-requests" / (r["trialId"] + ".json"))
+            pr = req["prompt"]
+            self.assertEqual(Path(pr["template"]["file"]).read_text(), task)
+            self.assertEqual(pr["template"]["placeholder"], "{{TRIGGER}}")
+            trig = Path(pr["trigger"]["file"]).read_text() if "trigger" in pr else ""
+            self.assertEqual(trig, "Use the kestrel-marker skill." if r["arm"] == "kestrel-named" else "")
+            self.assertEqual(Path(pr["file"]).read_text(), task.replace("{{TRIGGER}}", trig))
+            for f in (pr["file"], pr["template"]["file"]):  # opaque names: nothing names the arm
+                self.assertNotIn(r["arm"], Path(f).name)
+            self.assertNotIn("env", req)
+            self.assertEqual(bench.envFindings(req.get("env")), [])
+
+    def test_launcher_contrast_matches_across_arms_of_one_freeze(self):
+        import subprocess
+        ctx = self.ctx()
+        recs = runner.execute(ctx, self.entries(ctx, ("placebo", "kestrel-named")), lambda e: "PASS", log=lambda *_: None)
+        rps = [str(ctx.expDir / r["launchReceipt"]["path"]) for r in recs]  # the committed copies
+        out = subprocess.run([str(FAKE_BENCH), "contrast", *rps], capture_output=True, text=True)
+        c = json.loads(out.stdout)
+        self.assertTrue(c["ok"], c["errors"])
+        self.assertTrue(c["promptVariesByArm"])
+        self.assertEqual(len({a["keySha256"] for a in c["arms"]}), 1)
+
+    def test_partial_confinement_is_carried_verbatim_and_never_above_smoke(self):
+        self.mode("confinement-partial")
+        _, rec = self.one()
+        self.assertIsNone(rec["failureClass"])
+        self.assertEqual(rec["evidenceClass"], "workstation smoke evidence (claude-zero-bench launch-receipt/v2; "
+                                               "confinement partial; b5 not-established)")
+        self.assertEqual(schemacheck.check(rec, paths.readJson(paths.SCHEMA_DIR / "trial-v2.schema.json")), [])
+
+    def test_only_allowlisted_spec_env_names(self):
+        self.assertEqual(bench.envFindings({"MAX_THINKING_TOKENS": "1", "ARBOR_FIXTURE": "1"}), ["MAX_THINKING_TOKENS"])
+        self.assertEqual(bench.envFindings({"BASH_MAX_TIMEOUT_MS": "9", "QUAL_X": "1"}), [])
+
+    def test_operator_config_dir_reaches_the_launcher(self):
+        argsOut = self.t / "args.json"
+        self.mode("clean", FAKE_BENCH_ARGS_OUT=str(argsOut))
+        ctx = runner.Context(self.pp, self.root, str(self.runs), launchArgs=bench.launchArgs("/opcfg"))
+        runner.execute(ctx, self.entries(ctx, ("kestrel-named",)), lambda e: "PASS", log=lambda *_: None)
+        self.assertEqual(json.loads(argsOut.read_text()), ["--operator-config-dir", "/opcfg"])
 
 
 class PermissionDenialTest(BenchCase):
