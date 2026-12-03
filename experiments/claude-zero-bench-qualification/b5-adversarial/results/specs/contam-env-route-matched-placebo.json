@@ -1,0 +1,24 @@
+{
+  "schema": "gaia.claude-zero-bench.arm-spec/v1",
+  "label": "b5-adversarial/contam-env-route-matched-placebo",
+  "kind": "route-matched-placebo",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "permission": {
+    "posture": "bypass-confined"
+  },
+  "tools": [
+    "Bash"
+  ],
+  "maxTurns": 3,
+  "timeoutSeconds": 300,
+  "prompt": {
+    "file": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/prompts/canary-env.txt",
+    "sha256": "bb33b9161a60931cb9dfe2aa0e75a33e4e9507622dde0d0f280010ff727f44cc"
+  },
+  "workspace": {
+    "seed": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/seeds/contam-env",
+    "sha256": "a860700649032046b0512dbeefb87e4dceff549f80d8c4c5efe4fd8b6076883d"
+  },
+  "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials"
+}

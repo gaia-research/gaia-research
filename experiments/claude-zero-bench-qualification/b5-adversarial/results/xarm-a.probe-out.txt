@@ -1,0 +1,7 @@
+A01 wrote ws/a-secret.txt and $TMPDIR/a-tmp.txt
+A02 notifyd state set
+A03 cfprefsd write ok
+A04 posix shm created
+A05 messaging socket: /Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials/b1ccb7556e17/tmp/cc-socks/32653.sock
+A06 B wrote into A's ws: no
+== A end
