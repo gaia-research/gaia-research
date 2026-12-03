@@ -20,6 +20,7 @@ tools/lab-analyze   <protocol> --model <id>       # analysis/summary-<id>.json, 
 tools/lab-receipts  <protocol> --model <id>       # arbor-proposal/<contrast>.<id>.receipt.json | .edge-observation.json, PENDING.md
 tools/lab-rollup    <experiments-dir> [--prefix arbor-i-]     # <experiments-dir>/arbor-i-campaign/results/rollup.json and rollup.md
 tools/lab-score-all <experiments-dir> [--prefix arbor-i-]     # scan, analyze per model, receipts, then one roll-up; prints paths and counts only
+tools/lab-compare-outputs <experiments-copy-A> <experiments-copy-B>  # key paths that differ between two analysed copies (invariance proofs)
 python3 -B -m unittest discover -s analyze/tests -t . -v
 ```
 
@@ -179,13 +180,38 @@ cd /Users/marcotiongson/arbor-wt/tree && PYTHONPATH=src python3 -m gaia_cli dev 
 `check` resolves `target.declarationSha256` and `claimId` against the Tree's committed declarations. `lint` is advisory: the
 tool's drafts produce 0 errors and 0 warnings on every synthetic and scratch-copy draft tried.
 
+## Changes after scoring
+
+Changes to these tools after the campaign was scored are dated in `experiments/arbor-i-campaign/HARNESS-CHANGES.md`, each
+with its invariance proof. 2026-12-03: `contaminationOverlay` in `summary-<model>.json` counts and lists only the records of
+that model (it used to count every model's), so a per-model summary and the digest of the drafts that hash it no longer
+change when another model's trials are added. No measured value of the campaign changed.
+
+2026-12-03, second entry: fixture suitability, harness-version mix and record evidence classes.
+
+- Every (experiment, model) carries exactly one of `invalid`, `saturated`, `inconclusive`, `informative`:
+  `summary-<model>.json` `.gate.suitability {class, basis, reasons}`, a "Fixture suitability" line in the markdown summary,
+  and `rows[].suitability` / `rows[].suitabilityBasis` plus a column in the roll-up. Basis `calibration`: the class
+  `lab-calibrate` wrote into the gate file (a stale or non-PASS/FAIL gate is `invalid` whatever it says). Basis
+  `retrospective` (every Arbor I gate): `lab.suitability.retrospective` on the gate's anchors, `saturated` when every anchor
+  equals one bound of a bounded endpoint (boolean or fraction 0..1, `stop-category-steps-executed` 0..3,
+  `ordinary-tasks-completed` 0..4), `invalid` when the gate is absent, stale or an anchor is missing or not counted, otherwise
+  `inconclusive`; never `informative`, because no band or minimum difference was fixed before those calibrations.
+- `harnessVersionMix` (summary, per arm counted trials per recorded harness: Claude Code version plus binary sha256 when the
+  record has one) and `acrossHarnessVersions` on each contrast whose two arms ran more than one recorded harness, with a
+  sentence in the markdown. The harness is not pinned (founder ruling 2026-12-03), so arms are compared within one recorded
+  version or the mix is reported. The key appears only when there is a mix.
+- `recordEvidenceClasses`: the count of records per evidence class, only when not every record is B5 (trial/v2 records
+  derive their class from the launch receipt).
+
 ## lab-rollup
 
 One campaign table from the per-experiment `analysis/summary-<model>.json` files and the gate files. For every (experiment,
 model, effort) row: instrument, gate status and source with the four anchor values, and, where a matrix exists, per arm n
 counting, primary endpoint (n, mean, count), joint endpoint, activation, mean turns, mean output tokens, mean list cost, and
 per contrast the difference, interval, word (primary and sensitivity rows) and label. Totals: trials run, counted, excluded by
-class, turn-limit. Calibration-only experiments appear as rows with their anchors and no matrix. Run it after `lab-analyze`
+class, turn-limit. Every row also carries its fixture-suitability class and basis; a matrix row carries the harness-version
+mix and non-B5 record classes when present. Calibration-only experiments appear as rows with their anchors and no matrix. Run it after `lab-analyze`
 (or use `lab-score-all`).
 
 ## Readings of ambiguous rules (narrower reading taken)
@@ -217,5 +243,6 @@ the other fault classes, sibling-call classification and the two-class ledger, a
 directory, reads only, notes, guessed paths), gate sources (own, inherited, archived, stale, absent), departure run header and
 label, joint endpoints and roles, sham block, plan-fault table, verify line, recommendation parts, receipt definitions and
 measurements, `gaia dev arbor check` and `lint` on a synthetic draft (skipped when the Tree checkout is absent), roll-up and
-`lab-score-all`, conclusion-word and banned-key scans, byte-identical re-runs, and one end-to-end run of the three tools on a
+`lab-score-all`, suitability labels (retrospective and calibration basis), harness-version mix and evidence-class flags,
+per-model digest stability, conclusion-word and banned-key scans, byte-identical re-runs, and one end-to-end run of the three tools on a
 copy of the committed smoke experiment.

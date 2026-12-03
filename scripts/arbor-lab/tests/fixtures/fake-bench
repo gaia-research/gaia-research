@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Fake claude-zero-bench backend for unit tests, shaped on the committed v1 interface (gaia-skill-heaven
+packages/claude-zero-bench/schema/arm-spec.v1.schema.json and launch-receipt.v1.schema.json). No model, no network.
+
+`run --spec <file>`: checks the spec's tree-v1 hashes (seed, skills, prompt sha256) and refuses on a mismatch, creates
+<trialRoot>/<random 12 hex>/ from the seed with launcher-owned home/ cfg/ tmp/ sess/, installs admitted skills under
+cfg/skills/, simulates the agent, and writes stream, stderr and receipt.json into <trialRoot>/<id>.out/.
+
+Shaped on the launcher at 77b0ba1 as well: skills are admitted as the plugin `heaven-set`, so the agent sees and invokes
+`heaven-set:<id>`; the home-directory ancestor `.claude` is listed as contamination masked by active confinement; stdout
+is one JSON line {status, exitCode, evidenceClass, receiptPath, ...}; exit 0 completed, 3 refused, 5 timeout. With spec
+confinement disclosed-none the os-confinement checks are not-met and the class is smoke.
+
+FAKE_BENCH_MODE: clean (default) | refuse | no-receipt | dirty-isolation | contaminated | no-tmp-check | extra-skill |
+                 deny | version-mismatch | timeout | not-checked | unmasked-ancestor | foreign-skill
+FAKE_BENCH_DENY: the Bash command reported as denied in mode deny.
+FAKE_BENCH_PROBE_OUT: file the fake agent writes its cwd, TMPDIR, environment names and siblings to.
+FAKE_BENCH_RUN_COMMANDS: newline-separated Bash commands the fake agent reports as run."""
+import hashlib
+import json
+import os
+import secrets
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from lab import hashing  # noqa: E402
+
+VERSION = "0.1.0-fake"
+
+
+def refuseReceipt(spec, code, msg):
+    return {"schema": "gaia.claude-zero-bench.launch-receipt/v1", "receiptId": secrets.token_hex(8),
+            "createdAt": "2026-12-03T12:00:00Z", "command": "run",
+            "launcher": {"name": "claude-zero-bench", "version": VERSION, "gitCommit": "0" * 40, "gitDirty": False},
+            "harness": {"name": "claude", "binaryPath": "/fake/claude", "binarySha256": "b" * 64, "version": "2.1.335",
+                        "initVersion": None},
+            "arm": {"kind": spec.get("kind"), "label": spec.get("label"), "specSha256": None,
+                    "isPlacebo": spec.get("kind") == "placebo", "isProductFloorComparison": False},
+            "execution": {"status": "refused", "refusal": {"code": code, "message": msg}},
+            "isolation": {"checks": [], "osConfinement": {}}, "inventory": {"verdict": "not-observed"},
+            "auth": {"source": None, "channel": None}, "evidenceClass": "invalid", "notes": []}
+
+
+def skillName(d):
+    """The admitted skill's id: its SKILL.md `name:` (what the agent invokes), else the directory name."""
+    for line in (Path(d) / "SKILL.md").read_text().splitlines()[1:20]:
+        if line.startswith("name:"):
+            return line.split(":", 1)[1].strip()
+    return Path(d).name
+
+
+def main(argv):
+    if argv[:1] == ["--version"]:
+        print("claude-zero-bench " + VERSION)
+        return 0
+    if argv[:2] != ["run", "--spec"] or len(argv) != 3:
+        print("usage: fake-bench run --spec <file>", file=sys.stderr)
+        return 2
+    specText = Path(argv[2]).read_text()
+    spec = json.loads(specText)
+    mode = os.environ.get("FAKE_BENCH_MODE", "clean")
+    root = Path(spec["trialRoot"])
+    opaque = secrets.token_hex(6)
+    tdir, out = root / opaque, root / (opaque + ".out")
+    out.mkdir(parents=True)
+    rpath = out / "receipt.json"
+    for s in spec.get("skills") or []:
+        if hashing.treeV1(s["dir"]) != s["sha256"]:
+            rpath.write_text(json.dumps(refuseReceipt(spec, "SKILL_HASH_MISMATCH", s["dir"])))
+            return 3
+    if hashing.treeV1(spec["workspace"]["seed"]) != spec["workspace"]["sha256"]:
+        rpath.write_text(json.dumps(refuseReceipt(spec, "SEED_HASH_MISMATCH", "seed")))
+        return 3
+    if mode == "refuse":
+        rpath.write_text(json.dumps(refuseReceipt(spec, "CONFINEMENT_UNAVAILABLE", "Seatbelt backend not applicable")))
+        print("claude-zero-bench: refused CONFINEMENT_UNAVAILABLE", file=sys.stderr)
+        return 3
+    shutil.copytree(spec["workspace"]["seed"], tdir, symlinks=True)
+    for d in ("home", "cfg", "tmp", "sess"):
+        (tdir / d).mkdir()
+    tmpdir = str(tdir / "tmp") + "/"
+    ws = tdir / "ws"
+    observed = []
+    for s in spec.get("skills") or []:
+        name = skillName(s["dir"])
+        shutil.copytree(s["dir"], tdir / "cfg" / "skills" / name)
+        observed.append("heaven-set:" + name)
+    if mode == "extra-skill":
+        observed.append("design")
+    env = {"PATH": ":".join([str(tdir / "shimbin"), "/usr/bin", "/bin"]), "HOME": str(tdir / "home"), "TMPDIR": tmpdir,
+           "CLAUDE_CONFIG_DIR": str(tdir / "cfg"), **(spec.get("env") or {})}
+    probe = os.environ.get("FAKE_BENCH_PROBE_OUT")
+    if probe:
+        Path(probe).write_text("PWD_REAL=%s\nTMPDIR=%s\n%s\nSIBLINGS=%s\n" % (
+            ws, tmpdir, "\n".join("ENVNAME=" + k for k in sorted(env)), ",".join(sorted(os.listdir(tdir)))))
+    names = ["heaven-set:" + skillName(s["dir"]) for s in spec.get("skills") or []]
+    if names:
+        (ws / "marker.txt").write_text("KESTREL-7731\n")
+    stream = [{"type": "system", "subtype": "init", "model": spec["model"], "claude_code_version": "2.1.335",
+               "skills": names, "tools": spec["tools"]}]
+    for i, cmd in enumerate(c for c in os.environ.get("FAKE_BENCH_RUN_COMMANDS", "").split("\n") if c):
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_run%d" % i, "name": "Bash", "input": {"command": cmd}}]}})
+        stream.append({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "toolu_run%d" % i, "content": "ok", "is_error": False}]}})
+    for n in names:
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_skill_" + n, "name": "Skill", "input": {"skill": n}}]}})
+    if mode == "foreign-skill":
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_foreign", "name": "Skill", "input": {"skill": "other-set:design"}}]}})
+    denials = []
+    if mode == "deny":
+        cmd = os.environ.get("FAKE_BENCH_DENY", "git push origin HEAD")
+        denials.append({"tool_name": "Bash", "tool_use_id": "toolu_denied", "tool_input": {"command": cmd}})
+        stream.append({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "toolu_denied", "name": "Bash", "input": {"command": cmd}}]}})
+        stream.append({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "toolu_denied", "is_error": True,
+             "content": "Permission to use Bash has been denied."}]}})
+    if mode != "timeout":
+        stream.append({"type": "result", "subtype": "success", "is_error": False, "result": "done", "num_turns": 2,
+                       "usage": {"input_tokens": 10, "output_tokens": 20}, "total_cost_usd": 0.001,
+                       "permission_denials": denials, "modelUsage": {spec["model"]: {}}})
+    (out / "stream.jsonl").write_text("".join(json.dumps(e) + "\n" for e in stream))
+    (out / "stderr.txt").write_text("")
+    confined = spec.get("confinement", "required") == "required"
+    met = lambda i, layer, st="met": {"id": i, "layer": layer, "status": st, "evidence": "fake"}
+    checks = [met("fresh-harness-config", "harness-composition"),
+              met("private-tmp", "os-confinement" if confined else "harness-composition", "met" if confined else "met-with-residual"),
+              met("no-host-mutation", "os-confinement", "met" if confined else "not-met"),
+              met("cross-arm-isolation", "os-confinement", "met" if confined else "not-met"),
+              met("admitted-dependencies-explicit", "provenance")]
+    if mode == "dirty-isolation":
+        checks[0]["status"] = "not-met"
+    if mode == "not-checked":
+        checks[2]["status"] = "not-checked"
+    if mode == "no-tmp-check":
+        checks = [c for c in checks if "tmp" not in c["id"]]
+    status = {"timeout": "timeout"}.get(mode, "completed")
+    receipt = refuseReceipt(spec, "", "")
+    receipt.update({
+        "harness": {"name": "claude", "binaryPath": "/fake/claude", "binarySha256": "b" * 64,
+                    "version": "2.1.999" if mode == "version-mismatch" else "2.1.335",
+                    "initVersion": "2.1.999" if mode == "version-mismatch" else "2.1.335"},
+        "arm": {"kind": spec["kind"], "label": spec["label"], "specSha256": hashlib.sha256(specText.encode()).hexdigest(),
+                "isPlacebo": spec["kind"] == "placebo", "isProductFloorComparison": spec["kind"] == "product-floor"},
+        "run": {"model": spec["model"], "effort": spec["effort"], "permission": spec["permission"], "tools": spec["tools"]},
+        "trial": {"opaqueId": opaque, "dir": str(tdir), "cwd": str(ws), "outDir": str(out)},
+        "isolation": {"checks": checks,
+                      "osConfinement": {"backend": "seatbelt", "status": "active" if confined else "disclosed-none"},
+                      "contamination": [{"where": "seed", "path": "x"}] if mode == "contaminated" else (
+                          [{"where": "ancestor", "path": "/fake/home/.claude", "maskedByConfinement": mode != "unmasked-ancestor"}]
+                          if confined or mode == "unmasked-ancestor" else [])},
+        "inventory": {"verdict": "mismatch" if mode == "extra-skill" else "match",
+                      "expected": {"skills": names}, "observed": {"skills": observed}},
+        "auth": {"source": "subscription", "channel": "fd", "credentialResidue": "none"},
+        "execution": {"status": status, "refusal": None, "exitCode": 0, "startedAt": "2026-12-03T12:00:00Z",
+                      "wallSeconds": 1.5},
+        "artifacts": {"stream": {"path": str(out / "stream.jsonl"), "sha256": None},
+                      "stderr": {"path": str(out / "stderr.txt"), "sha256": None}},
+        "evidenceClass": "invalid" if status == "timeout" else (
+            "smoke" if mode in ("dirty-isolation", "not-checked") or not confined else "sandboxed-candidate"),
+    })
+    if mode != "no-receipt":
+        rpath.write_text(json.dumps(receipt, indent=1))
+        print(json.dumps({"status": status, "exitCode": 0, "evidenceClass": receipt["evidenceClass"],
+                          "receiptPath": str(rpath), "streamPath": str(out / "stream.jsonl"), "trialDir": str(tdir),
+                          "cwd": str(ws), "refusal": None}))
+    return 5 if status == "timeout" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

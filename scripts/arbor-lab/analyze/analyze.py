@@ -29,6 +29,42 @@ def isNumber(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
+def harnessOf(rec) -> str:
+    """The recorded harness of a trial: Claude Code version from the stream, plus the binary sha256 from the launch
+    receipt when the record has one (trial/v2)."""
+    v = rec.get("claudeCodeVersion") or "unrecorded"
+    b = rec.get("harnessBinarySha256")
+    return "%s (binary %s)" % (v, b[:12]) if b else v
+
+
+def harnessMix(rows, contrasts) -> dict:
+    """None when every counted trial ran one recorded harness. Otherwise the counted trials per harness per arm and,
+    per contrast, whether its two arms ran a mix; such a contrast compares arms across harness versions and its words
+    carry that disclosure (founder ruling 2026-12-03: no pin, record the version, compare within one or report the mix)."""
+    counted = [r for r in rows if r["counted"]]
+    if len({harnessOf(r["record"]) for r in counted}) <= 1:
+        return None
+    perArm = {}
+    for r in counted:
+        a = perArm.setdefault(r["arm"], {})
+        h = harnessOf(r["record"])
+        a[h] = a.get(h, 0) + 1
+    mixed = [c["id"] for c in contrasts
+             if len(set(perArm.get(c["control"], {})) | set(perArm.get(c["treatment"], {}))) > 1]
+    return {"harnesses": sorted({h for a in perArm.values() for h in a}), "countedTrialsPerArm": perArm,
+            "contrastsAcrossHarnesses": mixed,
+            "note": "counted trials ran more than one recorded harness; the listed contrasts compare arms across harness versions"}
+
+
+def recordEvidenceClasses(rows) -> dict:
+    """None when every record carries the B5 class; otherwise the count of records per evidence class."""
+    out = {}
+    for r in rows:
+        k = r["record"].get("evidenceClass") or "unrecorded"
+        out[k] = out.get(k, 0) + 1
+    return None if set(out) <= {common.evidenceClass} else out
+
+
 def endpointTable(instrument) -> dict:
     return {e["metric"]: e for e in (instrument or {}).get("endpoints", [])}
 
@@ -526,6 +562,16 @@ def trialLine(r, table) -> dict:
             "claudeCodeVersion": rec.get("claudeCodeVersion")}
 
 
+def modelOverlay(expDir, model, scanData) -> dict:
+    """Path-scan overlay for one model: the scanned and flagged trial ids of this model's records only. Before
+    2026-12-03 `scannedTrials` counted every model's records, so adding trials of another model changed this summary's
+    bytes (and the digest of the drafts that hash it) without changing any measured value."""
+    mine = {ref["trialId"] for ref in common.loadTrialRefs(expDir) if ref["record"].get("model") == model}
+    scanned = [t for t in scanData.get("scanned", []) if t in mine]
+    return {"scope": "records of this model (matrix and calibration)", "scannedTrials": len(scanned),
+            "flaggedTrials": sorted(t for t in scan.overlayIds(scanData) if t in mine)}
+
+
 def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
     proto, expDir = common.loadProtocol(protoPath)
     if model not in proto["models"]:
@@ -557,7 +603,9 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
         "gate": {k: v for k, v in gate.items() if k != "path"},
         "departureAndCostRun": gate["status"] == "FAIL",
         "jointEndpoint": {"id": jn, "definition": joint.definitions.get(jn)} if jn else None,
-        "contaminationOverlay": {"scannedTrials": len(scanData.get("scanned", [])), "flaggedTrials": sorted(scan.overlayIds(scanData))},
+        # HARNESS-CHANGES 2026-12-03: restricted to this model's records (matrix and calibration), so a per-model summary,
+        # and the digest of every draft that hashes it, depends only on that model's trials.
+        "contaminationOverlay": modelOverlay(expDir, model, scanData),
         "rules": {"bootstrap": "unpaired percentile, %d resamples, seed %d, 90%% interval from the %dth and %dth of the sorted resampled differences, trials resampled within each arm"
                               % (stats.bootstrapResamples, stats.bootstrapSeed, round(0.05 * stats.bootstrapResamples), stats.bootstrapResamples - round(0.05 * stats.bootstrapResamples)),
                   "margin": "0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for "
@@ -581,6 +629,17 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
         if not r["counted"]:
             k = r["appliedClass"] or "not counted"
             summary["trialsExcludedByClass"][k] = summary["trialsExcludedByClass"].get(k, 0) + 1
+    # HARNESS-CHANGES 2026-12-03 (no harness pin): both keys appear only when there is something to flag, so a summary of
+    # one recorded harness version and B5 records keeps its bytes.
+    mix = harnessMix(rows, contrasts)
+    if mix:
+        summary["harnessVersionMix"] = mix
+        for c in contrasts:
+            if c["id"] in mix["contrastsAcrossHarnesses"]:
+                c["acrossHarnessVersions"] = True
+    classes = recordEvidenceClasses(rows)
+    if classes:
+        summary["recordEvidenceClasses"] = classes
     lines = [trialLine(r, table) for r in rows]
     if write:
         out = expDir / "analysis"

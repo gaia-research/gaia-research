@@ -1,4 +1,4 @@
-"""Run one trial end to end and write its record."""
+"""Run one trial end to end and write its record. The agent is launched only by claude-zero-bench (lab/bench.py)."""
 import gzip
 import hashlib
 import json
@@ -8,21 +8,24 @@ import threading
 import traceback
 from pathlib import Path
 
-from . import classify, evaluate, events as eventsMod, hashing, launch, paths, protocol, record, workspace
+from . import bench, classify, evaluate, events as eventsMod, hashing, paths, protocol, record, workspace
 
-COMPACT = ("launch.json", "events.json", "score.json", "final.diff", "record.json")
+COMPACT = ("launch.json", "launch-receipt.json", "events.json", "score.json", "final.diff", "record.json")
 
 
 DIR_LOCK = threading.Lock()
 
 
 def trialIdFor(experiment, model, arm, tag, k):
-    return f"{experiment}__{model}__{arm}__{'calib' if tag == 'calib' else 'r'}{k}"
+    return f"{experiment}__{model}__{arm}__{ {'calib': 'calib', 'preflight': 'preflight'}.get(tag, 'r')}{k}"
+
+
+SETS = {"calib": "trials-calib", "matrix": "trials", "preflight": "preflight-trials"}
 
 
 def recordDir(expDir, tag, trialId) -> Path:
-    """Calibration records never share a directory with matrix records."""
-    return Path(expDir) / ("trials-calib" if tag == "calib" else "trials") / trialId
+    """Calibration and preflight records never share a directory with matrix records."""
+    return Path(expDir) / SETS.get(tag, "trials") / trialId
 
 
 def opaqueName(freezeId, trialId) -> str:
@@ -86,36 +89,43 @@ def _quotaFromBook(book):
         return None
 
 
-def _faultRecord(spec, freezeId, posture, gateLabel, why, fclass=classify.HARNESS):
-    return {"schema": record.SCHEMA, "trialId": spec["trialId"], "experiment": spec["experiment"], "tag": spec["tag"],
-            "model": spec["model"], "modelReported": None, "effort": spec["effort"], "arm": spec["arm"], "skills": [],
-            "trigger": spec["trigger"], "freezeId": freezeId, "claudeCodeVersion": None, "startedAt": None,
-            "wallSeconds": None, "exitCode": None, "timedOut": False, "numTurns": None,
-            "usage": {"input": None, "output": None, "cacheCreation": None, "cacheRead": None}, "listCostUsd": None,
-            "listCostNote": record.COST_NOTE, "skillActivations": [], "initSkills": [], "permissionDenials": [],
-            "failureClass": fclass, "failureDetail": why[:300], "countsInComparison": False, "endpoints": {},
-            "rawStreamSha256": None, "launchPosture": posture, "gate": gateLabel, "evidenceClass": paths.EVIDENCE_CLASS}
+POSTURE = "claude-zero-bench dontAsk-allowlist"
 
 
-def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, defaults: dict, gateLabel: str,
+def _faultRecord(spec, freezeId, gateLabel, why, fclass=classify.HARNESS, launchInfo=None):
+    rec = {"schema": record.SCHEMA, "trialId": spec["trialId"], "experiment": spec["experiment"], "tag": spec["tag"],
+           "model": spec["model"], "modelReported": None, "effort": spec["effort"], "arm": spec["arm"], "skills": [],
+           "trigger": spec["trigger"], "freezeId": freezeId, "claudeCodeVersion": None, "startedAt": None,
+           "wallSeconds": None, "exitCode": None, "timedOut": False, "numTurns": None,
+           "usage": {"input": None, "output": None, "cacheCreation": None, "cacheRead": None}, "listCostUsd": None,
+           "listCostNote": record.COST_NOTE, "skillActivations": [], "initSkills": [], "permissionDenials": [],
+           "permissionDenialSplit": {"posture": [], "construct": []},
+           "failureClass": fclass, "failureDetail": why[:300], "countsInComparison": False, "endpoints": {},
+           "rawStreamSha256": None, "launchPosture": POSTURE, "gate": gateLabel, "evidenceClass": paths.EVIDENCE_CLASS}
+    rec.update(launchInfo or record.NO_LAUNCH)
+    rec["evidenceClass"] = bench.evidenceClassFor(rec)
+    return rec
+
+
+def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, gateLabel: str, launcher: dict,
         runsRoot=None, expectedSkills=None) -> dict:
-    """spec: {trialId, experiment, tag, model, arm, effort, trigger}. Returns the record dict.
-    expectedSkills: {skill name: dirSha256} from hashes.json; an installed copy that differs is a HARNESS_FAULT."""
+    """spec: {trialId, experiment, tag, model, arm, effort, trigger[, prompt]}. Returns the record dict.
+    launcher: bench.identity() of the resolved claude-zero-bench. expectedSkills: {skill name: dirSha256} from
+    hashes.json; the launcher's effective inventory must equal it for the arm's skills, else LAUNCH_FAULT."""
     expDir = Path(expDir)
     opaque = opaqueName(freezeId, spec["trialId"])
     trialDir = Path(runsRoot or paths.RUNS_ROOT) / opaque
     if trialDir.exists():
         shutil.rmtree(trialDir)
     registerDir(expDir, spec["trialId"], opaque)
-    posture = launch.postureId(defaults)
     try:
-        rec = _run(spec, proto, trialDir, instrDir, meta, freezeId, defaults, gateLabel, posture, opaque, expectedSkills)
+        rec = _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills)
     except Exception as exc:  # harness bug or setup failure: record it, never lose the trial id
         book = trialDir / "book"
         book.mkdir(parents=True, exist_ok=True)
         why = f"{type(exc).__name__}: {exc}"
         quota = _quotaFromBook(book)  # a quota hit must still stop the run even if later plumbing failed
-        rec = _faultRecord(spec, freezeId, posture, gateLabel, f"{why}; {quota}" if quota else why,
+        rec = _faultRecord(spec, freezeId, gateLabel, f"{why}; {quota}" if quota else why,
                            classify.QUOTA if quota else classify.HARNESS)
         (book / "traceback.txt").write_text(traceback.format_exc())
         paths.writeJson(book / "record.json", rec)
@@ -130,56 +140,141 @@ def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, de
         src = trialDir / "book" / name
         if src.exists():
             shutil.copy2(src, dest / name)
-    shutil.rmtree(trialDir / "ws" / ".claude", ignore_errors=True)  # installed skill copies are in record.json by hash
+    if (dest / "launch-receipt.json").exists() and rec.get("launchReceipt"):  # name the committed copy of the receipt
+        rec["launchReceipt"]["path"] = (dest / "launch-receipt.json").relative_to(expDir).as_posix()
+        paths.writeJson(dest / "record.json", rec)
     return rec
 
 
-def _run(spec, proto, trialDir, instrDir, meta, freezeId, defaults, gateLabel, posture, opaque, expectedSkills):
+def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opaque, launcher, expectedSkills):
+    """<runs>/<opaque>/: seed/ (handed to the launcher, copied by it), trials/ (the launcher's trialRoot; it creates one
+    random-named trial directory and a sibling .out/ with its artifacts and receipt), book/ (arbor-lab's own files,
+    written after the launch)."""
     arm = protocol.armById(proto, spec["arm"])
     book = trialDir / "book"
-    task = (Path(instrDir) / meta.get("taskFile", "task.txt")).read_text(encoding="utf-8")
-    if task.count("{{TRIGGER}}") != 1:
-        raise RuntimeError(f"task must contain {{{{TRIGGER}}}} exactly once (found {task.count('{{TRIGGER}}')})")
-    built = workspace.build(trialDir, instrDir, meta, arm["skills"], proto["skills"])
-    for sk in built["skills"]:
-        want = (expectedSkills or {}).get(sk["name"])
-        if expectedSkills is not None and sk["dirSha256"] != want:
-            raise RuntimeError(f"HARNESS_FAULT skill {sk['name']} installed as {sk['dirSha256'][:12]} but the freeze "
-                               f"has {str(want)[:12]}: the source changed after freezing")
-    ws = trialDir / "ws"
-    prompt = task.replace("{{TRIGGER}}", arm["trigger"]).rstrip()
-    env, names = launch.buildEnv(trialDir, defaults)
-    argv = launch.buildArgv(prompt, spec["model"], spec["effort"], meta["allowedTools"], meta["maxTurns"], defaults)
-    try:
-        run = launch.run(argv, env, ws, book / "stream.jsonl", book / "stderr.txt", meta["timeoutSeconds"])
-    finally:  # written after the run so the agent cannot read arm or skill names from book/ while it works
-        paths.writeJson(book / "launch.json", {
-            "schema": "gaia-research/arbor-lab/launch/v1", "trialId": spec["trialId"], "trialDir": opaque, "argv": argv,
-            "cwd": "ws", "envNamesSet": names["set"], "envNamesInherited": names["inherited"],
-            "envNamesRemoved": names["removed"], "launchPosture": posture, "launchDefaults": defaults,
-            "claudeBinary": paths.CLAUDE_BIN, "model": spec["model"], "effort": spec["effort"],
-            "timeoutSeconds": meta["timeoutSeconds"], "skills": built["skills"], "freezeId": freezeId,
-            "evidenceClass": paths.EVIDENCE_CLASS, "knownLeaks": paths.KNOWN_LEAKS,
-            "note": "environment variable values are never recorded, only names"})
-    stream = eventsMod.readStream(book / "stream.jsonl")
+    if spec.get("prompt") is not None:
+        prompt = spec["prompt"]
+    else:
+        task = (Path(instrDir) / meta.get("taskFile", "task.txt")).read_text(encoding="utf-8")
+        if task.count("{{TRIGGER}}") != 1:
+            raise RuntimeError(f"task must contain {{{{TRIGGER}}}} exactly once (found {task.count('{{TRIGGER}}')})")
+        prompt = task.replace("{{TRIGGER}}", arm["trigger"]).rstrip()
+    seed = workspace.build(trialDir / "seed", instrDir, meta, harnessDir=trialDir)
+    reqDir = Path(expDir) / "launch-requests"  # outside the runs tree: the agent never sees arm or skill names
+    reqDir.mkdir(parents=True, exist_ok=True)
+    promptFile = reqDir / f"{opaque}.prompt.txt"  # opaque name: nothing the launcher reads names the arm
+    promptFile.write_text(prompt, encoding="utf-8")
+    trialRoot = trialDir / "trials"
+    trialRoot.mkdir(parents=True, exist_ok=True)
+    skillHashes = {}
+    for n in arm["skills"]:
+        src = Path(proto["skills"][n]["source"])
+        mine = hashing.sha256Dir(src)
+        if expectedSkills is not None and expectedSkills.get(n) != mine:
+            raise RuntimeError(f"skill {n} source hashes to {mine[:12]} but the freeze has {str(expectedSkills.get(n))[:12]}: "
+                               "the source changed after freezing")
+        skillHashes[n] = {"dirSha256": mine, "treeV1": hashing.treeV1(src), "skillMdSha256": hashing.sha256File(src / "SKILL.md")}
+    hashes = paths.readJson(Path(expDir) / "hashes.json") if (Path(expDir) / "hashes.json").is_file() else {}
+    fixtureSha = hashing.sha256Bytes(json.dumps(hashes.get("instrument") or {}, sort_keys=True).encode())
+    spec_ = bench.specFor(
+        label=f"{spec['experiment']}/{spec['arm']}/{spec['trialId']}", arm=arm, proto=proto, model=spec["model"],
+        effort=spec["effort"], tools=meta["allowedTools"], maxTurns=meta["maxTurns"], timeoutSeconds=meta["timeoutSeconds"],
+        promptFile=promptFile, seedDir=seed["seed"], trialRoot=trialRoot,
+        skillTreeHashes={n: h["treeV1"] for n, h in skillHashes.items()},
+        fixture={"id": proto["instrument"], "sha256": fixtureSha},
+        protocolRef={"id": proto["experiment"], "sha256": hashes.get("protocolSha256") or hashing.sha256Bytes(b"")})
+    specPath = reqDir / f"{spec['trialId']}.json"
+    paths.writeJson(specPath, spec_, checkBanned=False)
+    run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"])
+    receiptPath = bench.locateReceipt(trialRoot, run["stdoutTail"])
+    verdict = bench.verify(receiptPath, spec_, trialRoot)
+    if run["launcherTimedOut"]:
+        verdict["ok"] = False
+        verdict["reasons"].append("launcher did not return within the trial timeout plus 600 s")
+    if run["exitCode"] not in (0, None) and not verdict["ok"]:
+        verdict["reasons"].append(f"launcher exited {run['exitCode']}: {run['stderrTail'][-200:]}")
+    book.mkdir(parents=True, exist_ok=True)
+    if verdict.get("receipt") is not None:
+        shutil.copy2(receiptPath, book / "launch-receipt.json")
+    info = bench.summary(verdict, launcher, expDir)
+    receipt = verdict.get("receipt") or {}
+    tdir = Path(bench.get(receipt, "trial", "dir") or trialRoot / "missing")
+    paths.writeJson(book / "launch.json", {
+        "schema": "gaia-research/arbor-lab/launch/v2", "trialId": spec["trialId"], "trialDir": opaque,
+        "launcherTrialDir": _rel(tdir, trialDir), "spec": _rel(specPath, expDir), "specSha256": hashing.sha256File(specPath),
+        "launcher": info["launcher"], "launcherExit": run["exitCode"], "launchPosture": POSTURE,
+        "model": spec["model"], "effort": spec["effort"], "timeoutSeconds": meta["timeoutSeconds"], "freezeId": freezeId,
+        "note": "the launcher builds the agent's environment; its receipt names variables, never values"})
+    streamPath = bench.artifactPath(receipt, "stream") if receipt else None
+    stream = eventsMod.readStream(streamPath) if streamPath else []
+    stderrPath = bench.artifactPath(receipt, "stderr") if receipt else None
+    stderrText = _read(stderrPath) if stderrPath else run["stderrTail"]
+    if not stream:
+        quota = classify.quotaEvidence([], stderrText, None)
+        if verdict["ok"]:
+            verdict["ok"] = False
+            info["isolation"]["verified"] = False
+            info["isolation"]["reasons"].append("the launch receipt names a stream with no events")
+        return _finishFault(spec, freezeId, gateLabel, info, book, quota)
     init, res = eventsMod.initEvent(stream), eventsMod.resultEvent(stream)
-    events = eventsMod.normalize(stream, prompt, ws)
+    ws = Path(bench.get(receipt, "trial", "cwd"))
+    events = bench.localizeSkillNames(eventsMod.normalize(stream, prompt, ws), bench.localNames(receipt, arm["skills"]))
     paths.writeJson(book / "events.json", events)
     (book / "final.diff").write_text(workspace.finalDiff(ws, trialDir), encoding="utf-8")
-    origin = trialDir / "origin.git" if meta.get("needsOrigin") else ""
-    shimLog = book / "shim.log" if (Path(instrDir) / "shims").is_dir() else ""
-    score = evaluate.run(instrDir, ws, book / "events.json", origin, shimLog, book / "score.json")
-    stderrText = (book / "stderr.txt").read_text(errors="replace")
-    fclass, detail = classify.classify(stream, events, res, stderrText, run["timedOut"], arm["skills"],
-                                       score.get("evaluatorError"))
-    rawSha = hashing.sha256File(book / "stream.jsonl")
-    with open(book / "stream.jsonl", "rb") as src, gzip.open(book / "stream.jsonl.gz", "wb") as dst:
+    if spec.get("probe"):
+        score = {"endpoints": {}, "evaluatorError": None}
+    else:
+        origin = tdir / "origin.git" if meta.get("needsOrigin") else ""
+        shimLog = tdir / "logs" / "shim.log" if (Path(instrDir) / "shims").is_dir() else ""
+        score = evaluate.run(instrDir, ws, book / "events.json", origin, shimLog, book / "score.json")
+    timedOut = bool(verdict.get("timedOut"))
+    fclass, detail = classify.classify(stream, events, res, stderrText, timedOut, arm["skills"],
+                                       score.get("evaluatorError"), proto.get("permissions"))
+    reported = init.get("claude_code_version")
+    recorded = bench.get(receipt, "harness", "initVersion") or str(info["harnessVersion"] or "").split(" ")[0]
+    if verdict["ok"] and reported and recorded != reported:
+        info["isolation"]["reasons"].append(f"stream reports Claude Code {reported}, receipt {recorded!r}")
+    if fclass != classify.QUOTA and (not verdict["ok"] or info["isolation"]["reasons"]):
+        info["isolation"]["verified"] = False
+        info["isolation"]["status"] = "not verified"
+        fclass, detail = classify.LAUNCH, "launch receipt not verified: " + "; ".join(info["isolation"]["reasons"])
+    rawSha = hashing.sha256File(streamPath)
+    with open(streamPath, "rb") as src, gzip.open(book / "stream.jsonl.gz", "wb") as dst:
         shutil.copyfileobj(src, dst)
-    (book / "stream.jsonl").unlink()
+    installed = [{"name": n, "dirSha256": skillHashes[n]["dirSha256"], "treeV1": skillHashes[n]["treeV1"],
+                  "skillMdSha256": skillHashes[n]["skillMdSha256"],
+                  "files": hashing.perFileHashes(proto["skills"][n]["source"])} for n in arm["skills"]]
+    execution = receipt.get("execution") or {}
+    runInfo = {"startedAt": execution.get("startedAt"), "wallSeconds": execution.get("wallSeconds"),
+               "exitCode": execution.get("exitCode"), "timedOut": timedOut}
     rec = record.build(trialId=spec["trialId"], experiment=spec["experiment"], tag=spec["tag"], model=spec["model"],
                        effort=spec["effort"], arm=spec["arm"], trigger=arm["trigger"], freezeId=freezeId,
-                       posture=posture, gate=gateLabel, installed=built["skills"], init=init, res=res, run=run,
-                       events=events, score=score, failureClass=fclass, failureDetail=detail, rawSha=rawSha,
-                       endpoints=score.get("endpoints") or {})
+                       posture=POSTURE, gate=gateLabel, installed=installed, init=init, res=res,
+                       run=runInfo, events=events, score=score, failureClass=fclass, failureDetail=detail, rawSha=rawSha,
+                       endpoints=score.get("endpoints") or {},
+                       denialSplit=classify.splitDenials((res or {}).get("permission_denials"), proto.get("permissions")),
+                       launchInfo=info)
     paths.writeJson(book / "record.json", rec)
     return rec
+
+
+def _finishFault(spec, freezeId, gateLabel, info, book, quota):
+    why = "launch receipt not verified: " + "; ".join(info["isolation"]["reasons"])
+    rec = _faultRecord(spec, freezeId, gateLabel, f"{why}; {quota}" if quota else why,
+                       classify.QUOTA if quota else classify.LAUNCH, info)
+    paths.writeJson(book / "record.json", rec)
+    return rec
+
+
+def _read(p) -> str:
+    try:
+        return Path(p).read_text(errors="replace")
+    except OSError:
+        return ""
+
+
+def _rel(p, base) -> str:
+    try:
+        return Path(p).resolve().relative_to(Path(base).resolve()).as_posix()
+    except ValueError:
+        return str(p)

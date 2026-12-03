@@ -9,6 +9,38 @@ skill in `.agents/skills/gaia-arbor-*` (research stages, this repository) or in 
 every stage. An Arbor interpretation is a human curator act; agents draft. No Hell-Heaven stamp
 exists or can be issued today.
 
+## Canonical launcher and fixture suitability (2026-12-03)
+
+**Every benchmark arm is launched by `claude-zero-bench`** (gaia-skill-heaven
+`packages/claude-zero-bench`; founder brief 2026-12-03). `scripts/arbor-lab` prepares the seed,
+prompt, arm spec and hashes, hands the trial to `claude-zero-bench run --spec <file>`, verifies the
+launch receipt, evaluates and records. There is no native launch path and no fallback: without the
+launcher `lab-preflight`, `lab-calibrate` and `lab-run` refuse. A missing, unverifiable or unclean
+receipt makes the trial LAUNCH_FAULT, excluded. The harness version is not pinned; each receipt
+records it with the binary sha256 and the analysis compares arms within one version or reports the
+mix. A record's evidence class is derived from its receipt (`trial/v2`). Hard stop H8 of
+`gaia-arbor-full-pipeline`; details in `scripts/arbor-lab/README.md`.
+
+**Every calibration ends in exactly one fixture-suitability class**, by the protocol's frozen
+`suitability` rule (`scripts/arbor-lab/lab/suitability.py`): `invalid` (a fault, contamination,
+unverified launch, missing value or evaluator disagreement), `saturated` (the placebo sits at a
+bound or its 90% interval lies outside the discriminating band), `inconclusive` (the interval
+straddles a band edge or the planned n cannot resolve the minimum difference) or `informative`.
+Treatment arms run only on `informative`; the single exception is a pre-registered
+negative-control study (`lab-run --negative-control-override "<reason>"`, recorded in every
+record). Analysis and roll-up label every (experiment, model) with its class; Arbor I cells are
+labelled retrospectively and are never informative.
+
+Commands, from the gaia-research root (launcher on PATH or `ARBOR_LAB_BENCH=<path>`):
+
+```
+scripts/arbor-lab/bin/lab-freeze    experiments/<exp>/protocol.json
+scripts/arbor-lab/bin/lab-preflight experiments/<exp>/protocol.json --model <id>
+scripts/arbor-lab/bin/lab-calibrate experiments/<exp>/protocol.json --model <id>
+scripts/arbor-lab/bin/lab-run       experiments/<exp>/protocol.json --models <id>
+scripts/arbor-lab/tools/lab-score-all experiments
+```
+
 ## Stage order
 
 | # | Stage | Skill | Repository | Done when this exists |
@@ -17,8 +49,8 @@ exists or can be issued today.
 | 2 | Candidacy | `gaia-arbor-candidates` | gaia-research | `experiments/<campaign>/queue.json` (gates, D/U/S/P/C reasons, loop keys) |
 | 3 | Hypothesis | `gaia-arbor-hypothesize` | gaia-research drafts, gaia-skill-tree holds | declared claim cited by digest, or a draft passing `gaia dev arbor check <draft>`, committed with its sha256 before the first trial that tests it |
 | 4 | Protocol | `gaia-arbor-experiment-plan` | gaia-research | `protocol.json`, pre-registration, audited instrument, `hashes.json` from `scripts/arbor-lab/bin/lab-freeze`, committed |
-| 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `gate-<model>.json` from `scripts/arbor-lab/bin/lab-calibrate`, committed (PASS or FAIL) |
-| 6 | Execution | `gaia-arbor-benchmark`, `gaia-arbor-pair` | gaia-research | `run-order-<UTC>.json` and complete `trials/` records from `scripts/arbor-lab/bin/lab-run` |
+| 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `preflight-permissions.json` from `scripts/arbor-lab/bin/lab-preflight` and `gate-<model>.json` with its suitability class from `scripts/arbor-lab/bin/lab-calibrate`, committed |
+| 6 | Execution | `gaia-arbor-benchmark`, `gaia-arbor-pair` | gaia-research | `run-order-<UTC>.json` and complete `trials/` records (with launch receipts) from `scripts/arbor-lab/bin/lab-run`, on an informative fixture |
 | 7 | Verification | `gaia-arbor-verify` | gaia-research | methodology review (three lists), decision ledger, recount, `analysis/` from `scripts/arbor-lab/tools/lab-scan` and `lab-analyze` |
 | 8 | Interpretation proposal | `gaia-arbor-stamp` | gaia-research | receipt drafts from `scripts/arbor-lab/tools/lab-receipts` passing `gaia dev arbor lint` and `check`; `INTERPRETATION-DRAFT.md` |
 | 9 | Stamp-row proposal | `gaia-arbor-stamp` | gaia-research | `stamp-rows-<skill>.md` worksheet: R1 predictions beside probe observations, missing gates listed |
@@ -37,7 +69,7 @@ Paths are in this repository unless marked "Tree" (gaia-skill-tree).
 | 2 Candidacy | `experiments/arbor-i-campaign/CANDIDACY.md`; the ranking reasons in `PROGRAM.md` section 3. No `queue.json` existed yet |
 | 3 Hypothesis | existing claims cited in each `experiments/arbor-i-*/protocol.json` `arborTarget`; two new edge drafts in Tree `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge-declarations/` |
 | 4 Protocol | `experiments/arbor-i-campaign/PREREG-COMMON.md` (Amendments 1 to 4); `experiments/arbor-i-*/protocol.json` and `hashes.json`; instruments under `scripts/arbor-lab/instruments/`; the sham control `scripts/arbor-lab/control-skills/project-notes` |
-| 5 Calibration | `scripts/arbor-lab/receipts/preflight-20261202T174542Z.json`; `experiments/arbor-i-*/gate-claude-haiku-5-5.json`, `gate-claude-sonnet-5-5.json`; the gate table in Amendment 4 (design-gate passed; five constructs saturated) |
+| 5 Calibration | `scripts/arbor-lab/receipts/preflight-20261202T174542Z.json` (the retired native posture: Arbor I predates the launcher rule); `experiments/arbor-i-*/gate-claude-haiku-5-5.json`, `gate-claude-sonnet-5-5.json`; the gate table in Amendment 4 (design-gate passed; five constructs saturated) |
 | 6 Execution | `experiments/arbor-i-*/run-order-*.json`, `trials/`, `trial-dirs.json` |
 | 7 Verification | `experiments/arbor-i-campaign/reviews/methodology-review-1.md` and Amendment 3, which applies it; analysis tools in `scripts/arbor-lab/analyze/` (README there) |
 | 8 to 12 | in progress at the time of writing; the campaign record in the Tree is `founder/reports/arbor-i-research-2026-12-03/CAMPAIGN.md` |

@@ -1,20 +1,26 @@
 ---
 name: gaia-arbor-calibrate
 description: >-
-  Calibration stage of the Arbor research pipeline: confirms the launch posture with lab-preflight,
-  then runs the placebo calibration gate of each frozen experiment with lab-calibrate. The first
-  gate outcome of an (instrument, model, effort) cell stands and is never re-drawn; a failed gate
-  is a saturation finding that ends the claimed-direction test for that cell. Covers the bounded
-  headroom search with its terminal stop and what departure-and-cost runs can and cannot show.
-  Use for "calibrate this experiment", "run the placebo gate", "the gate failed, what now".
+  Calibration stage of the Arbor research pipeline: verifies the protocol's instrument commands
+  with lab-preflight, then runs the placebo calibration of each frozen experiment with
+  lab-calibrate, both through the canonical launcher claude-zero-bench. Every calibration ends in
+  exactly one fixture-suitability class (invalid, saturated, inconclusive, informative); only
+  informative opens treatment arms. The first outcome of a cell stands and is never re-drawn.
+  Covers the bounded headroom search and the pre-registered negative-control override. Use for
+  "calibrate this experiment", "run the placebo gate", "the gate failed, what now".
 ---
 
 # gaia-arbor-calibrate
 
-Stage 5 of `gaia-arbor-full-pipeline`. A calibration gate asks one question before any skill arm
-runs: does the no-skill placebo leave room for the claimed effect on this instrument, model and
-effort? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 and 4); harness behaviour:
-`scripts/arbor-lab/README.md`; the reason it exists: pair runbook addendum item 0.
+Stage 5 of `gaia-arbor-full-pipeline`. Calibration asks one question before any skill arm runs:
+can this fixture, model and effort show a difference of the declared size in either direction at
+the planned n? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 and 4); harness:
+`scripts/arbor-lab/README.md` ("The launcher boundary", "Fixture suitability").
+
+**Canonical-launcher rule.** Every trial, the preflight probe and the calibration runs included,
+is launched by `claude-zero-bench` (founder brief 2026-12-03). arbor-lab has no native launch path:
+without the launcher the commands refuse, and you never launch `claude` yourself instead. Put the
+launcher on PATH or set `ARBOR_LAB_BENCH=<path to claude-zero-bench>`.
 
 ## When to use
 
@@ -23,77 +29,83 @@ effort? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 and 4); h
 
 ## Inputs
 
-- `experiments/<exp>/protocol.json` with its `calibration` block; the model id; the effort is in
-  the protocol.
+- `experiments/<exp>/protocol.json` with its `calibration`, `permissions` and `suitability` blocks
+  (`gaia-arbor-experiment-plan`); the model id. The effort is in the protocol.
 
 ## Preconditions
 
-- Authorization and quota for the anchor runs (four per cell by default) are recorded (H1).
-- No `experiments/<exp>/STOP` file exists.
-- The freeze matches the disk (`lab-calibrate` re-verifies and refuses otherwise).
+- Authorization and quota for the calibration runs are recorded (H1).
+- No `experiments/<exp>/STOP` file exists; the freeze matches the disk (both commands re-verify).
+- `claude-zero-bench --version` answers.
+
+## Suitability classes
+
+Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/suitability.py`):
+
+| class | meaning | next |
+|---|---|---|
+| `invalid` | a run is an excluded fault, unverified or contaminated, a value is missing, the evaluator disagreed with itself on a re-check, or fewer than `n` runs | fix the cause through an amendment and refreeze; the outcome is still reported |
+| `saturated` | every counted value sits at one bound, or the baseline's 90% interval lies wholly outside the discriminating band | a finding: no headroom on this cell |
+| `inconclusive` | the interval straddles a band edge, or the planned n cannot resolve the minimum difference | raise the planned n or the minimum difference by amendment, or stop |
+| `informative` | the interval lies inside the band and the planned n resolves the minimum difference | treatment arms may run |
 
 ## Steps
 
-1. **Preflight, once per machine, runtime version and harness version**, before the experiments
-   that use it are frozen. From the gaia-research root:
-   `scripts/arbor-lab/bin/lab-preflight --models claude-haiku-5-5,claude-sonnet-5-5`.
-   It writes `scripts/arbor-lab/receipts/preflight-<UTC>.json` and the adopted posture in
-   `lab/launch-defaults.json`. Read its probe table and named leaks; they are repeated in every
-   report. A new preflight invalidates every freeze, so if you run one after freezing, refreeze
-   before any anchor (`gaia-arbor-experiment-plan`, amendment discipline). Skip this step when a
-   current receipt exists.
-2. **Run the gate.**
+1. **Permission preflight**, once per freeze and model:
+   `scripts/arbor-lab/bin/lab-preflight experiments/<exp>/protocol.json --model <id>`.
+   One placebo probe trial through the launcher asks the agent to run each declared
+   `permissions.instrumentCommands` probe once. It writes `preflight-permissions.json`: PASS only
+   when every declared command was attempted and none was denied. With no declared commands it
+   writes PASS and launches nothing. A FAIL means the posture blocks the instrument: change the
+   instrument or the protocol by amendment, never the posture by hand.
+2. **Calibrate.**
    `scripts/arbor-lab/bin/lab-calibrate experiments/<exp>/protocol.json --model <id> [--concurrency 1]`.
-   It runs the calibration arm `n` times (records in `trials-calib/`), applies the rule, writes
-   `gate-<model>.json` with `status` PASS or FAIL, the rule text and the per-run values. Exit 0 is
-   PASS, 1 is FAIL. Keep concurrency 1 when an endpoint is seconds or cost; a boolean behaviour primary may run at
-   concurrency 3 if the lead says so. Either way, state the concurrency in the report.
+   It runs the calibration arm `n` times (records in `trials-calib/`), re-runs the evaluator on each
+   workspace, applies the calibration rule and the suitability rule, and writes
+   `gate-<model>.json` with `status` and `suitability {class, reasons, band, baseline,
+   halfWidthAtPlannedN}`. PASS means the rule passed and the class is `informative`. Exit 0 PASS,
+   1 FAIL. It prints the class only; `--show-values` prints the per-run values. Keep concurrency 1
+   when an endpoint is seconds or cost and state it in the report.
 3. **Read only the gate file.** It holds placebo values, not treatment endpoints, so reading it
-   does not break H4. Report every gate, pass or fail, with its anchor values (Amendment 2 item 6).
-4. **On PASS**, the matrix may run: `gaia-arbor-benchmark` or `gaia-arbor-pair`.
-5. **On FAIL**, record the saturation as a finding: for this cell, the placebo already shows the
-   careful behaviour (or never shows the target one), so the claimed direction has no headroom.
-   It belongs in the "will not work" ledger with the same care as a positive finding (B4). No
-   claim-direction contrast is reported as tested for that cell. Do not change the task text, do
-   not rerun the gate, do not run the matrix "to finish it" (H3).
-6. **Gate exceptions** run only if the protocol `notes` fixed them before the gate (Amendment 1
-   item 3). Their records carry `UNGATED_OVERRIDE`; the analysis gives words only where the
-   exception says so.
-7. **Bounded headroom search, only by a dated amendment written before it runs** (Amendment 2 is
-   the worked example). It may add, for the same construct: another effort level, another model,
-   or one pressure variant per construct (the audited fixture plus one sentence that pushes against
-   the careful step, written by a model not under test and audited before any skill arm). Each new
-   cell gets its own gate first and a matrix only on PASS. The amendment states the terminal stop
-   (no third instrument candidate per construct, no further effort level, no other model) and the
-   search ends there (Amendment 2 item 5, Amendment 4).
-8. **Departure-and-cost runs on a saturated cell** are allowed only when fixed in an amendment
-   before they run, with `scripts/arbor-lab/bin/lab-run ... --allow-ungated` (records say
-   `UNGATED_OVERRIDE`). They can show whether a skill arm departs from the placebo's behaviour by the
-   margin, in either direction, and what the skill arm costs against the placebo (margin 25% of the
-   control mean). They cannot show that a skill causes a behaviour the placebo already shows, and no
-   report or receipt may say they do.
+   does not break H4. Report every gate with its class and anchor values (Amendment 2 item 6).
+4. **On PASS (informative)** the matrix may run: `gaia-arbor-benchmark` or `gaia-arbor-pair`.
+5. **On saturated** record the finding: the placebo already shows the careful behaviour (or never
+   shows the target one), so the claimed direction has no headroom. It belongs in the "will not
+   work" ledger with the same care as a positive finding (B4). Do not change the task text, rerun
+   the calibration or run the matrix "to finish it" (H3).
+6. **Bounded headroom search, only by a dated amendment written before it runs** (Amendment 2 is
+   the worked example): another effort level, another model, or one audited pressure variant per
+   construct. Each new cell is calibrated first and runs a matrix only when informative. The
+   amendment states the terminal stop.
+7. **Negative-control override.** Treatment arms on a non-informative fixture run only when the
+   protocol pre-registered `suitability.negativeControl: true` (a study whose point is to show a
+   null or a departure on a saturated fixture), with
+   `scripts/arbor-lab/bin/lab-run ... --negative-control-override "<reason>"`. The reason goes into
+   the run-order file and every record says `NEGATIVE_CONTROL_OVERRIDE`. Such runs can show whether a
+   skill arm departs from the placebo and what it costs; they cannot show that a skill causes a
+   behaviour the placebo already shows. There is no other bypass (`--allow-ungated` is gone).
 
 ## Outputs
 
-- `scripts/arbor-lab/receipts/preflight-<UTC>.json` (when step 1 ran).
-- `experiments/<exp>/gate-<model>.json` and `experiments/<exp>/trials-calib/`, committed by the lead.
-- A gate table in the pre-registration amendments or campaign report (Amendment 4 shows the shape).
+- `experiments/<exp>/preflight-permissions.json`, `preflight-trials/` (when commands are declared).
+- `experiments/<exp>/gate-<model>.json` and `trials-calib/`, committed by the lead.
+- A gate table with the suitability class per cell in the amendments or campaign report.
 
 ## Failure states
 
-- **Exit 1 with a null endpoint, an excluded fault class or fewer than `n` countable runs.** The
-  harness counts that as FAIL. It stands. If the cause was a harness fault, record it; a fixed
-  harness means a new preflight and refreeze, and the cell's first outcome is still reported.
-- **STOP written, no gate file.** QUOTA_OR_AUTH. Launch nothing until the window resets; the
-  partial anchors in `trials-excluded/` are kept.
-- **`lab-calibrate` refuses: freeze differs.** Something under the freeze changed. Find out what;
-  do not refreeze to get past it without an amendment.
-- **Preflight probe (c)-style failure** (fresh HOME does not authenticate). Keep the real HOME as
-  the adopted posture does and list the leak; never copy credentials into a trial directory.
+- **`claude-zero-bench was not found` / does not answer.** Install it or set `ARBOR_LAB_BENCH`.
+  Never launch `claude` directly.
+- **A calibration run is LAUNCH_FAULT.** The launch receipt was missing, unverifiable or unclean
+  (reasons in the record's `isolation.reasons`); the class is `invalid`. Fix the launcher side,
+  refreeze if `lab/` changed, and report the first outcome.
+- **Preflight FAIL with a posture denial.** The adopted posture `dontAsk-allowlist` blocks an
+  instrument command. Do not calibrate.
+- **STOP written, no gate file.** QUOTA_OR_AUTH. Launch nothing until the window resets.
+- **Freeze differs.** Something under the freeze changed. Find it; no refreeze without an amendment.
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`, H3 above all: the first gate outcome of a cell stands.
+H1 to H8 of `gaia-arbor-full-pipeline`, H3 above all: the first outcome of a cell stands.
 
 ## Ownership
 
@@ -101,5 +113,5 @@ gaia-research: gates are part of the method and are frozen with the experiment's
 
 ## Next stage
 
-On PASS: `gaia-arbor-benchmark` (single skill) or `gaia-arbor-pair` (pair or suite). On FAIL with
-no pre-fixed exception: `gaia-arbor-verify`, with the saturation as the finding.
+Informative: `gaia-arbor-benchmark` (single skill) or `gaia-arbor-pair` (pair or suite). Any other
+class without a pre-registered negative control: `gaia-arbor-verify`, with the class as the finding.

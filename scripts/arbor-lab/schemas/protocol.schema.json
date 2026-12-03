@@ -1,32 +1,260 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "gaia-research/arbor-lab/protocol/v1",
-  "title": "Arbor lab experiment protocol. The harness reads these fields; decisionRule, hypotheses and arborTarget are carried but not interpreted.",
+  "title": "Arbor lab experiment protocol. The harness reads these fields; decisionRule, hypotheses and arborTarget are carried but not interpreted. Launcher-made runs (2026-12-03) also require permissions and suitability (protocol.requireRunnable).",
   "type": "object",
-  "required": ["schema", "experiment", "title", "preregisteredAt", "instrument", "models", "effort", "repeats",
-               "skills", "arms", "contrasts", "calibration", "decisionRule", "hypotheses", "stopping", "evidenceClass"],
+  "required": [
+    "schema",
+    "experiment",
+    "title",
+    "preregisteredAt",
+    "instrument",
+    "models",
+    "effort",
+    "repeats",
+    "skills",
+    "arms",
+    "contrasts",
+    "calibration",
+    "decisionRule",
+    "hypotheses",
+    "stopping",
+    "evidenceClass"
+  ],
   "properties": {
-    "schema": {"type": "string", "const": "gaia-research/arbor-lab/protocol/v1"},
-    "experiment": {"type": "string"},
-    "title": {"type": "string"},
-    "preregisteredAt": {"type": "string"},
-    "instrument": {"type": "string"},
-    "models": {"type": "array", "items": {"type": "string"}},
-    "effort": {"type": "string", "enum": ["low", "medium", "high", "xhigh", "max"]},
-    "repeats": {"type": "integer"},
-    "skills": {"type": "object"},
-    "arms": {"type": "array", "items": {"type": "object", "required": ["id", "skills", "trigger"],
-             "properties": {"id": {"type": "string"}, "skills": {"type": "array", "items": {"type": "string"}},
-                            "trigger": {"type": "string"}}}},
-    "contrasts": {"type": "array", "items": {"type": "object", "required": ["id", "control", "treatment", "metrics"],
-                  "properties": {"id": {"type": "string"}, "control": {"type": "string"}, "treatment": {"type": "string"},
-                                 "metrics": {"type": "array", "items": {"type": "string"}}, "arborTarget": {"type": "object"}}}},
-    "calibration": {"type": "object", "required": ["arm", "n", "metric", "rule"],
-                    "properties": {"arm": {"type": "string"}, "n": {"type": "integer"}, "metric": {"type": "string"},
-                                   "rule": {"type": "object", "required": ["type"]}}},
-    "decisionRule": {"type": "object"},
-    "hypotheses": {"type": "array"},
-    "stopping": {"type": "string"},
-    "evidenceClass": {"type": "string", "const": "workstation smoke evidence (B5)"}
+    "schema": {
+      "type": "string",
+      "const": "gaia-research/arbor-lab/protocol/v1"
+    },
+    "experiment": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "preregisteredAt": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "effort": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "repeats": {
+      "type": "integer"
+    },
+    "skills": {
+      "type": "object"
+    },
+    "arms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "skills",
+          "trigger"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trigger": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "control",
+          "treatment",
+          "metrics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "control": {
+            "type": "string"
+          },
+          "treatment": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "arborTarget": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "arm",
+        "n",
+        "metric",
+        "rule"
+      ],
+      "properties": {
+        "arm": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "object",
+          "required": [
+            "type"
+          ]
+        }
+      }
+    },
+    "decisionRule": {
+      "type": "object"
+    },
+    "hypotheses": {
+      "type": "array"
+    },
+    "stopping": {
+      "type": "string"
+    },
+    "evidenceClass": {
+      "type": "string",
+      "const": "workstation smoke evidence (B5)"
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "instrumentCommands",
+        "constructDenials"
+      ],
+      "description": "Commands the instrument needs (verified permitted by lab-preflight before calibration) and the pre-declared rule for other denials.",
+      "properties": {
+        "instrumentCommands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "tool",
+              "probe",
+              "match"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              },
+              "probe": {
+                "type": "string"
+              },
+              "match": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "constructDenials": {
+          "type": "string",
+          "enum": [
+            "count",
+            "exclude"
+          ]
+        }
+      }
+    },
+    "suitability": {
+      "type": "object",
+      "required": [
+        "metric",
+        "range",
+        "minimumDifference",
+        "plannedN"
+      ],
+      "description": "Fixture-suitability rule, fixed before calibration (lab/suitability.py).",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "minimumDifference": {
+          "type": "number"
+        },
+        "plannedN": {
+          "type": "integer"
+        },
+        "band": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "negativeControl": {
+          "type": "boolean"
+        }
+      }
+    },
+    "controlSkills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Skills that are controls (sham), not treatments; project-notes always is."
+    },
+    "launch": {
+      "type": "object",
+      "description": "Launcher options for arm specs (claude-zero-bench arm-spec v1). confinement: required (default; the launcher refuses without OS confinement) or disclosed-none (unconfined, recorded as smoke).",
+      "properties": {
+        "confinement": {
+          "type": "string",
+          "enum": [
+            "required",
+            "disclosed-none"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
   }
 }

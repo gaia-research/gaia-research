@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-from . import paths, schemacheck
+from . import paths, schemacheck, suitability
 
 SCHEMA_ID = "gaia-research/arbor-lab/protocol/v1"
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -62,6 +62,50 @@ def validate(proto: dict) -> list:
                 errs.append(f"calibration.rule needs {k}")
     else:
         errs.append("calibration.rule.type must be count-with-value or mean-in-band")
+    perms = proto.get("permissions")
+    if perms is not None:
+        ids = [c["id"] for c in perms["instrumentCommands"]]
+        if len(set(ids)) != len(ids):
+            errs.append("permissions.instrumentCommands ids must be unique")
+        for c in perms["instrumentCommands"]:
+            try:
+                if not re.search(c["match"], c["probe"]):
+                    errs.append(f"permissions command {c['id']}: match does not match its own probe")
+            except re.error as exc:
+                errs.append(f"permissions command {c['id']}: bad match pattern ({exc})")
+    if proto.get("suitability") is not None:
+        errs += suitability.validateSpec(proto["suitability"], cal, proto["repeats"])
+    return errs
+
+
+def skillMdName(path):
+    """The `name:` of a SKILL.md front matter, or None."""
+    lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for line in lines[1:40]:
+        if line.strip() == "---":
+            return None
+        if line.startswith("name:"):
+            return line.split(":", 1)[1].strip().strip("'\"")
+    return None
+
+
+def requireRunnable(proto: dict) -> list:
+    """What a protocol must declare before the launcher may be used for it (2026-12-03): the permissions block (the
+    commands the instrument needs and the denial rule) and the suitability block (the rule fixed before calibration).
+    Historical protocols without them stay readable by the analysis tools but cannot be run."""
+    errs = []
+    for k in ("permissions", "suitability"):
+        if proto.get(k) is None:
+            errs.append(f"protocol has no {k} block; launcher-made runs require it (README: Protocol additions)")
+    for name, sk in proto["skills"].items():  # the agent invokes the SKILL.md name; a mismatch would read as contamination
+        md = Path(sk["source"]) / "SKILL.md"
+        declared = skillMdName(md) if md.is_file() else None
+        if declared is not None and declared != name:
+            errs.append(f"skill {name}: its SKILL.md declares name {declared!r}; the protocol name must equal it")
+    if not any(not a["skills"] for a in proto["arms"]):
+        errs.append("protocol has no arm without skills (the doorless placebo used for calibration and preflight)")
     return errs
 
 

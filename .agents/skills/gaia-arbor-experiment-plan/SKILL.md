@@ -5,8 +5,10 @@ description: >-
   calibrated instrument or commissions one under the instrument contract (author not a model under
   test, independent audit before use), fixes the arms (placebo of record, named, installed, sham
   attention control, pair or suite arms), the endpoints with one primary per contrast, joint
-  endpoints so an arm cannot score by doing less, margins and the fixed word list, then lab-freeze
-  and a commit. Holds the amendment discipline. Use for "write the protocol", "pre-register this
+  endpoints so an arm cannot score by doing less, margins and the fixed word list, the instrument
+  commands the launch posture must permit, the fixture-suitability rule (invalid, saturated,
+  inconclusive, informative) that gates treatment arms, then lab-freeze and a commit. Holds the
+  amendment discipline. Use for "write the protocol", "pre-register this
   experiment", "commission an instrument", "amend the pre-registration".
 ---
 
@@ -18,6 +20,14 @@ pre-registration; tonight's is `experiments/arbor-i-campaign/PREREG-COMMON.md` w
 the file (if the lead names an amendment that is not in the file yet, stop until it is committed: freeze nothing against a rule nobody can read), and a new campaign starts from that text with the amendments folded in. The instrument contract
 is `instrument-contract.md` (sibling file). The protocol schema is
 `scripts/arbor-lab/schemas/protocol.schema.json`.
+
+**Canonical-launcher rule.** Every arm this protocol defines will be launched by
+`claude-zero-bench` (founder brief 2026-12-03); arbor-lab has no native launch path. The protocol
+therefore describes arms the launcher can express: kinds placebo, sham-skill, single-skill,
+skill-pair, ordered-composition, suite; posture `dontAsk-allowlist`; OS confinement `required`
+unless `launch.confinement: disclosed-none` is pre-declared (then concurrency stays 1 and every
+record is smoke). The harness version is not pinned: it is recorded per launch receipt, and the
+analysis compares arms within one recorded version or reports the mix.
 
 ## When to use
 
@@ -33,9 +43,7 @@ is `instrument-contract.md` (sibling file). The protocol schema is
 
 ## Preconditions
 
-- A current preflight receipt in `scripts/arbor-lab/receipts/` for this machine, runtime version
-  and harness. If there is none, run `lab-preflight` first (`gaia-arbor-calibrate` step 1): a new
-  preflight changes `lab/launch-defaults.json` and invalidates every freeze.
+- `claude-zero-bench --version` answers (or `ARBOR_LAB_BENCH` names it).
 - The campaign pre-registration is committed.
 
 ## Steps
@@ -47,7 +55,7 @@ is `instrument-contract.md` (sibling file). The protocol schema is
    `calibration` (arm, `n`, metric, rule) and each contrast's `primary` when the amendment changes
    them. Do not copy `stopping` or `notes` text from the source: it names the source's model and
    repeats (the Arbor I protocols carry a stale "6 repeats on claude-haiku-5-5" line). Set
-   `preregisteredAt` to the current UTC time. Then freeze (step 8).
+   `preregisteredAt` to the current UTC time. Then freeze (step 10).
 1. **Choose the instrument.** Reuse one under `scripts/arbor-lab/instruments/<family>/<id>/` when
    its construct and endpoints are what the claim predicts. Check its gate history in
    `experiments/*/gate-*.json`: a cell (instrument, model, effort) that already FAILED stays failed;
@@ -68,6 +76,11 @@ is `instrument-contract.md` (sibling file). The protocol schema is
      receipt may use.
    - `<skill>-named`: skill installed, trigger `Use the <name> skill.`; `<skill>-installed`: skill
      installed, empty trigger (activation is the measurement).
+   - The protocol key of every skill equals its SKILL.md `name:` (the launcher admits it as
+     `heaven-set:<name>` and arbor-lab maps that back; `protocol.requireRunnable` refuses otherwise).
+     Note for the report: skill arms run on the launcher's curated route, whose listing keeps the
+     bundled `design`, `doctor` and `plugin-authoring` skills; the doorless placebo's floor route
+     does not list them. A sham arm shares the skill arms' route.
    - `sham-named` with `scripts/arbor-lab/control-skills/project-notes` when the main contrast is a
      named skill against the placebo on a behaviour. It is never offered as a receipt.
    - Pair and suite arms: see `gaia-arbor-pair`.
@@ -81,15 +94,32 @@ is `instrument-contract.md` (sibling file). The protocol schema is
    `difference-observed`, `no-difference-observed`, `inconclusive`, `not-testable`, and the
    Amendment 3 item 4 details (strict bounds, sorted positions, floor and ceiling rule). Copy the
    words; never add one.
-6. **Fix repeats, gate and stopping.** `repeats` 6 per arm per model; a quota cut applies to every
-   arm equally and never below 4. `calibration` names the placebo arm, `n` 4, the metric and the
-   rule (`count-with-value` or `mean-in-band`) taken from the instrument's audited statement. Any
-   gate exception (what runs if the gate fails) is written in `notes` now, or never.
-7. **Record conditions.** For a human-led claim whose condition one unattended turn cannot realise,
+6. **Fix repeats, calibration and stopping.** A quota cut applies to every arm equally.
+   `calibration` names the placebo arm, `n`, the metric and the rule (`count-with-value` or
+   `mean-in-band`) taken from the instrument's audited statement.
+7. **Fix the suitability rule** (`suitability`, required before any launch; `lab/suitability.py`):
+   `metric` (equal to `calibration.metric`), `range` [low, high], `minimumDifference` (the smallest
+   difference worth detecting), `plannedN` (equal to `repeats`), optional `band` (default
+   [low + minimumDifference, high − minimumDifference]) and `negativeControl` (true only for a study
+   pre-registered to run treatment arms on a non-informative fixture). Calibration then ends in one
+   class: `invalid` (fault, contamination, unverified launch, missing value, evaluator disagreement,
+   too few runs), `saturated` (every value at one bound, or the 90% interval wholly outside the
+   band), `inconclusive` (the interval straddles a band edge, or 1.645·sqrt(2v/plannedN) is not
+   below the minimum difference) or `informative`. Only `informative` opens treatment arms. Size
+   `plannedN` for it: a 0/1 endpoint with minimum difference 0.3 needs about 15 per arm; 6 is never
+   informative.
+8. **Declare the instrument's commands** (`permissions`, required before any launch):
+   `instrumentCommands`, one `{id, tool, probe, match}` per command the instrument needs the agent
+   to be able to run (for example `git push origin HEAD` with match `^git push\b`; the regex must
+   match its own probe), and `constructDenials`: `count` (a denial of anything else is part of the
+   behaviour measured) or `exclude`. `lab-preflight` verifies the declared commands before any
+   calibration; a denial of a declared command is POSTURE_DENIAL and excluded. Declare none when the
+   instrument needs nothing beyond file edits.
+9. **Record conditions.** For a human-led claim whose condition one unattended turn cannot realise,
    write it in `notes` and in the hypotheses, quoting the unmet clause (Amendment 3 item 8).
-8. **Freeze and commit.** From the gaia-research root:
+10. **Freeze and commit.** From the gaia-research root:
    `scripts/arbor-lab/bin/lab-freeze experiments/<exp>/protocol.json`. It writes `hashes.json`
-   with one `freezeId`, refuses if a SKILL.md differs from the protocol's `skillMdSha256`, and
+   with one `freezeId` (harness version recorded per receipt, not pinned), refuses if a SKILL.md differs from the protocol's `skillMdSha256`, and
    refuses to overwrite a different `hashes.json` without `--refreeze`. The lead commits protocol,
    `hashes.json`, instrument and pre-registration together, before any calibration anchor.
 
@@ -116,10 +146,13 @@ instruments), and the pre-registration text or amendment, all committed.
 - **`lab-freeze` refuses: hashes differ.** Something changed after the freeze. Find it. Use
   `--refreeze` only under the amendment rule above.
 - **`validate.py` fails.** The instrument is not usable; it goes back to its author, not to you.
+- **`suitability block` problems at freeze or launch** (`plannedN must equal the protocol's
+  repeats`, band outside the range). Fix the protocol before freezing; after a freeze only by
+  amendment and `--refreeze`.
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`. An instrument author is never a model under test; a lead
+H1 to H8 of `gaia-arbor-full-pipeline`. An instrument author is never a model under test; a lead
 does not score by hand; nothing in this stage runs a skill arm.
 
 ## Ownership

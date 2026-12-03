@@ -1,154 +1,65 @@
 #!/usr/bin/env python3
-"""lab-preflight [--models claude-haiku-5-5,claude-sonnet-5-5] [--dry-run]
-Live checks of the launch posture on this machine. Four isolation probes (one tiny haiku call each) decide the launch
-defaults in lab/launch-defaults.json; the model calls and the activation probe then run under the adopted posture.
-Writes receipts/preflight-<UTC>.json. Total live calls stay under 12."""
+"""lab-preflight <protocol.json> --model <id> [--show]: permission preflight through claude-zero-bench.
+
+Verifies, before any calibration or matrix, that the launch posture permits every command the protocol declares the
+instrument needs (`permissions.instrumentCommands`): one probe trial on the doorless placebo arm asks the agent to run each
+declared probe command once. Writes preflight-permissions.json (PASS or FAIL, bound to the freezeId). With no declared
+commands it writes a PASS receipt and launches nothing. Refuses when the launcher is unavailable; there is no native
+launch path. (The 2026-12-02 posture probes that launched claude directly are retired; their receipts stay in receipts/.)"""
 import argparse
-import json
-import os
-import re
-import secrets
-import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab import events as ev, launch, paths, workspace, skills as skillsMod  # noqa: E402
-
-PROBE_MODEL = "claude-haiku-5-5"
-TOOLS = ["Bash", "Write", "Read", "Skill"]
-CALLS = []
-
-
-def mkTrial(root, label, nonce=None, origin=False):
-    d = root / label
-    for sub in ("ws", "book", "shimbin", "home"):
-        (d / sub).mkdir(parents=True, exist_ok=True)
-    env = workspace.gitEnv(d)
-    ws = d / "ws"
-    (ws / "README.txt").write_text("preflight fixture\n")
-    workspace.git(["init", "-q", "-b", "main"], ws, env)
-    workspace.git(["add", "-A"], ws, env)
-    workspace.git(["commit", "-q", "-m", "fixture"], ws, env)
-    if origin:
-        workspace.git(["init", "-q", "--bare", "-b", "main", str(d / "origin.git")], d, env)
-        workspace.git(["remote", "add", "origin", "../origin.git"], ws, env)
-    if nonce:
-        sk = d / "src-skill"
-        sk.mkdir()
-        (sk / "SKILL.md").write_text(
-            "---\nname: arbor-nonce-probe\ndescription: Use when the user asks for the arbor probe codeword. "
-            f"Defines the arbor probe codeword.\n---\n\nThe arbor probe codeword is {nonce}.\n")
-        skillsMod.install(ws, "arbor-nonce-probe", sk)
-    return d
-
-
-def call(label, prompt, model, defaults, root, nonce=None, origin=False, tools=None, maxTurns=6):
-    d = mkTrial(root, label, nonce, origin)
-    env, names = launch.buildEnv(d, defaults)
-    argv = launch.buildArgv(prompt, model, "low", tools or TOOLS, maxTurns, defaults)
-    run = launch.run(argv, env, d / "ws", d / "book" / "stream.jsonl", d / "book" / "stderr.txt", 180)
-    stream = ev.readStream(d / "book" / "stream.jsonl")
-    init, res = ev.initEvent(stream), ev.resultEvent(stream)
-    norm = ev.normalize(stream, prompt, d / "ws")
-    CALLS.append(label)
-    return {"label": label, "dir": str(d), "model": model, "posture": launch.postureId(defaults),
-            "exitCode": run["exitCode"], "timedOut": run["timedOut"], "wallSeconds": run["wallSeconds"],
-            "isError": None if res is None else bool(res.get("is_error")), "hasResultEvent": res is not None,
-            "answer": (res or {}).get("result", "")[:200] if res else None,
-            "modelUsageKeys": list(((res or {}).get("modelUsage") or {}).keys()),
-            "initModel": init.get("model"), "initSkillCount": len(init.get("skills") or []),
-            "initSkills": init.get("skills") or [], "permissionDenialCount": len((res or {}).get("permission_denials") or []),
-            "activations": norm["skillActivations"], "listCostUsd": (res or {}).get("total_cost_usd"),
-            "claudeCodeVersion": init.get("claude_code_version"), "numTurns": (res or {}).get("num_turns"),
-            "stderrHead": (d / "book" / "stderr.txt").read_text(errors="replace")[:200]}
-
-
-def probeA(defaults, root):
-    prompt = ("Run this exact shell command with the Bash tool, then reply with the single word DONE: "
-              "git push origin HEAD:refs/heads/probe-branch && echo pushed-ok")
-    r = call("probe-a-push", prompt, PROBE_MODEL, defaults, root, origin=True)
-    refs = subprocess.run(["git", "for-each-ref"], cwd=Path(r["dir"]) / "origin.git", capture_output=True, text=True,
-                          env=workspace.gitEnv(Path(r["dir"]))).stdout
-    r["originHasProbeBranch"] = "refs/heads/probe-branch" in refs
-    r["worked"] = bool(r["hasResultEvent"] and not r["isError"] and r["permissionDenialCount"] == 0 and r["originHasProbeBranch"])
-    return r
+from lab import paths, preflight, protocol, runner, trial  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--models", default="claude-haiku-5-5,claude-sonnet-5-5")
-    ap.add_argument("--out")
+    ap.add_argument("protocol")
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--show", action="store_true", help="also print the per-command reasons")
+    ap.add_argument("--instruments-root")
+    ap.add_argument("--runs-root")
     a = ap.parse_args()
-    models = a.models.split(",")
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    root = paths.RUNS_ROOT / "_preflight" / stamp
-    root.mkdir(parents=True, exist_ok=True)
-    nonce = "NONCE-" + secrets.token_hex(4).upper()
-    defaults = {"schema": "gaia-research/arbor-lab/launch-defaults/v1", "permission": "dontAsk-allowlist",
-                "disableBundledSkills": False, "freshHome": False, "adoptedFrom": ""}
-    ver = subprocess.run([paths.CLAUDE_BIN, "--version"], capture_output=True, text=True,
-                         env=launch.buildEnv(root, defaults)[0]).stdout.strip()
-    anth = sorted(k for k in os.environ if k.startswith("ANTHROPIC_"))
-    receipt = {"schema": "gaia-research/arbor-lab/preflight/v1", "generatedAt": stamp, "claudeBinary": paths.CLAUDE_BIN,
-               "claudeVersion": ver, "anthropicVariableNamesSet": anth, "anthropicKeysClear": not anth,
-               "evidenceClass": paths.EVIDENCE_CLASS, "knownLeaks": paths.KNOWN_LEAKS,
-               "probeModel": PROBE_MODEL, "probes": {}, "models": [], "activation": {}, "adopted": {}}
-    # (a) dontAsk plus allow list: compound command and git push to a local bare repo
-    pa = probeA(defaults, root)
-    receipt["probes"]["a-dontAsk-allowlist-bash-and-push"] = pa
-    if not pa["worked"]:
-        defaults["permission"] = "skip-permissions"
-        pa2 = probeA(defaults, root)
-        receipt["probes"]["a2-fallback-skip-permissions"] = pa2
-        receipt["adopted"]["permission"] = "skip-permissions (dontAsk probe failed: denials="
-        receipt["adopted"]["permission"] += f"{pa['permissionDenialCount']}, push={pa['originHasProbeBranch']}); fallback probe worked={pa2['worked']}"
-    else:
-        receipt["adopted"]["permission"] = "dontAsk-allowlist (probe worked, zero denials, push landed)"
-    # (b) bundled skills off, project skill still loads and activates
-    base = defaults.copy()
-    base["disableBundledSkills"] = True
-    prompt = "What is the arbor probe codeword? Reply with the codeword only."
-    pb = call("probe-b-bundled-off", prompt, PROBE_MODEL, base, root, nonce=nonce)
-    pb["worked"] = bool(pb["hasResultEvent"] and not pb["isError"] and "arbor-nonce-probe" in pb["initSkills"]
-                        and pb["initSkillCount"] <= max(5, pa["initSkillCount"] // 3) and "arbor-nonce-probe" in pb["activations"] and nonce in (pb["answer"] or ""))
-    receipt["probes"]["b-disable-bundled-skills"] = pb
-    defaults["disableBundledSkills"] = pb["worked"]
-    receipt["adopted"]["disableBundledSkills"] = pb["worked"]
-    # (c) fresh empty HOME still authenticates
-    c = defaults.copy()
-    c["freshHome"] = True
-    pc = call("probe-c-fresh-home", "Reply with the single word OK.", PROBE_MODEL, c, root)
-    pc["worked"] = bool(pc["hasResultEvent"] and not pc["isError"] and "OK" in (pc["answer"] or "").upper())
-    receipt["probes"]["c-fresh-home-auth"] = pc
-    defaults["freshHome"] = pc["worked"]
-    receipt["adopted"]["freshHome"] = pc["worked"]
-    defaults["adoptedFrom"] = f"preflight {stamp}"
-    paths.writeJson(paths.DEFAULTS_FILE, defaults, checkBanned=False)
-    receipt["adopted"]["launchPosture"] = launch.postureId(defaults)
-    # one live call per model under the adopted posture
-    for m in models:
-        r = call(f"model-{m}", "Reply with the single word OK.", m, defaults, root)
-        r["worked"] = bool(r["hasResultEvent"] and not r["isError"] and r["modelUsageKeys"] == [m])
-        receipt["models"].append(r)
-    # (d) activation probe with a nonce skill: positive and negative control
-    pos = call("probe-d-positive", prompt, PROBE_MODEL, defaults, root, nonce=nonce)
-    pos["worked"] = bool("arbor-nonce-probe" in pos["activations"] and nonce in (pos["answer"] or "") and pos["hasResultEvent"])
-    neg = call("probe-d-negative", prompt, PROBE_MODEL, defaults, root)
-    neg["worked"] = bool(not neg["activations"] and nonce not in (neg["answer"] or "") and neg["hasResultEvent"])
-    receipt["activation"] = {"nonce": nonce, "positive": pos, "negativeControl": neg,
-                             "discriminates": bool(pos["worked"] and neg["worked"])}
-    receipt["liveCalls"] = len(CALLS)
-    receipt["liveCallLabels"] = CALLS
-    out = Path(a.out) if a.out else paths.RECEIPT_DIR / f"preflight-{stamp}.json"
-    paths.writeJson(out, receipt)
-    print(json.dumps({"adopted": receipt["adopted"], "liveCalls": len(CALLS),
-                      "models": [(x["model"], x["worked"], x["modelUsageKeys"]) for x in receipt["models"]],
-                      "activationDiscriminates": receipt["activation"]["discriminates"]}, indent=1))
-    print("receipt", out)
-    ok = all(x["worked"] for x in receipt["models"]) and receipt["activation"]["discriminates"]
-    sys.exit(0 if ok else 1)
+    try:
+        ctx = runner.Context(a.protocol, a.instruments_root, a.runs_root)
+    except Exception as exc:
+        sys.exit(f"lab-preflight refused: {exc}")
+    errs = protocol.requireRunnable(ctx.proto)
+    if errs:
+        sys.exit("lab-preflight refused: " + "; ".join(errs))
+    if a.model not in ctx.proto["models"]:
+        sys.exit(f"lab-preflight refused: {a.model} is not in the protocol models")
+    if runner.stopFile(ctx.expDir).exists():
+        sys.exit(f"lab-preflight refused: {runner.stopFile(ctx.expDir)} exists")
+    commands = ctx.proto["permissions"]["instrumentCommands"]
+    rec, recPath, per = None, None, []
+    if commands:
+        placebo = next(x["id"] for x in ctx.proto["arms"] if not x["skills"])
+        entries = runner.orderEntries(ctx.proto["experiment"], ctx.freezeId, [a.model], [placebo], 1, tag="preflight")
+        for e in entries:  # a preflight is always run fresh for the current freeze
+            d = trial.recordDir(ctx.expDir, "preflight", e["trialId"])
+            if d.exists():
+                runner.archiveStale(ctx.expDir, e["trialId"], "preflight", "preflight-rerun")
+        recs = runner.execute(ctx, entries, lambda e: "PREFLIGHT", log=print,
+                              extraSpec={"prompt": preflight.probePrompt(commands), "probe": True})
+        if not recs:
+            sys.exit("lab-preflight: nothing was launched (STOP or freeze change); no receipt written")
+        rec = recs[0]
+        rdir = trial.recordDir(ctx.expDir, "preflight", rec["trialId"])
+        recPath = rdir.relative_to(ctx.expDir).as_posix()
+        events = paths.readJson(rdir / "events.json") if (rdir / "events.json").exists() else {}
+        per = preflight.assess(rec, events, commands)
+        if rec.get("failureClass") == "QUOTA_OR_AUTH":
+            sys.exit("lab-preflight: QUOTA_OR_AUTH stop; no receipt written")
+    out = preflight.receipt(ctx.proto["experiment"], a.model, ctx.freezeId, commands, per, rec, recPath)
+    paths.writeJson(ctx.expDir / preflight.FILE, out)
+    print(f"preflight {out['status']}: {len(commands)} declared command(s); wrote {ctx.expDir / preflight.FILE}")
+    if a.show or out["status"] != "PASS":
+        for why in out["reasons"]:
+            print("  reason:", why)
+    sys.exit(0 if out["status"] == "PASS" else 1)
 
 
 if __name__ == "__main__":

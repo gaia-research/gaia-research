@@ -53,7 +53,10 @@ gaia-skill-tree `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge
    arm set and the primary endpoint; hand both to `gaia-arbor-experiment-plan` and, for pairs,
    `gaia-arbor-pair`.
 4. **Write `conditions` as the arms will run.** Name the runtime posture in words (single user
-   turn, what is installed, what is named, whether a person answers). Arbor I Amendment 3 item 11:
+   turn, what is installed, what is named, whether a person answers). Arms run through the
+   canonical launcher `claude-zero-bench` (H8): fresh configuration, private TMPDIR, OS confinement,
+   posture `dontAsk-allowlist`, skills admitted as the plugin `heaven-set`, harness version recorded
+   per run and not pinned; say so rather than describing a personal setup. Arbor I Amendment 3 item 11:
    "Their conditions state the arms as run." If a claim needs a person present and the run is one
    unattended turn, say so; the recommendation will be capped (Amendment 3 item 8).
 5. **Write the falsifier into `rationale`.** One sentence: the observable that would count against
@@ -92,7 +95,7 @@ gaia-skill-tree `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge
 
 ## Authority and hard stops
 
-H1 to H7 of `gaia-arbor-full-pipeline`. An agent drafts declarations; it never imports one, and
+H1 to H8 of `gaia-arbor-full-pipeline`. An agent drafts declarations; it never imports one, and
 never imports or authors an interpretation (H5). A draft written after trials that test it is not
 declaration-first and must be disclosed as such.
 
