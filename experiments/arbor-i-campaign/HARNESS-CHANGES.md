@@ -150,3 +150,49 @@ committed files and the new tools differ in 3 files, only where the findings say
 `.control/.treatment.definition` (override sentence instead of "Amendment 2"), `.launchedBy`,
 `.negativeControlOverride` and the draft's summary artifact sha256; the markdown's anchor count ("one placebo anchor
 run", not "four") and "none (n < 4 per arm)" instead of the degenerate intervals. Its committed files are not edited.
+
+## 2026-12-04: adoption of claude-zero-bench 7de342d (launch receipt v2, prompt template plus trigger)
+
+Branch research/arbor-bench-v2-adoption. Launcher `claude-zero-bench 0.1.0 (7de342d198c6)`, gaia-skill-heaven
+feat/claude-zero-bench 7de342d (docs-only 2d6df14 on top). Its README "Receipt v2" records why: the independent
+qualification of 948a54d found v1 receipts overstated isolation.
+
+- **Receipt v2 (lab/bench.py).** A new launch accepts only `gaia.claude-zero-bench.launch-receipt/v2`; a completed
+  launch must carry launcher class `smoke` (`invalid` | `smoke` are the only classes; `sandboxed-candidate` is gone).
+  `b5.status` must be `not-established`; the receipt must be sealed and pass `claude-zero-bench verify-receipt` against
+  the launcher's ledger. `isolation.confinement.verdict` (the per-launch self-test) must be `verified` or `partial`
+  unless confinement was pre-declared `disclosed-none`, and is now the record's `confinementStatus`. A check with status
+  `asserted` is disclosed in `isolation.assertedChecks` and never counted as measured; `no-host-mutation` or
+  `cross-arm-isolation` saying `met` is unclean. Records gain `isolation.{confinementVerdict, assertedChecks, b5Status}`
+  and `launchReceipt.{sealSha256, sealVerified}`.
+- **Record class (trial/v2).** `bench.evidenceClassFor` gives a verified v2 trial `workstation smoke evidence
+  (claude-zero-bench launch-receipt/v2; confinement <verdict>; b5 <status>)`, both carried verbatim from the receipt,
+  never above smoke. Records made from v1 receipts keep their classes; `bench-wiring`, `bench-wiring-2` and
+  `czb-qualification-e2e` each carry a `LAUNCHER.txt` labelling them as made with earlier launcher releases, and the
+  analysis labels the v1 class `sandboxed-candidate ...` "[launch receipt v1, earlier launcher release; withdrawn in v2]".
+- **Prompt template plus trigger (lab/trial.py).** Every arm spec declares the frozen `task.txt` as `prompt.template`
+  (placeholder `{{TRIGGER}}`) and the arm's trigger as `prompt.trigger` (absent when empty); the prompt is the task with
+  the trigger at the placeholder, no longer whitespace-stripped (the launcher verifies the composition byte for byte).
+  The launcher keys the contrast on the template, so the arms of one freeze share `contrast.keySha256`.
+  `analyze/contrastkey.py` groups such receipts by the launcher key, checks template, trigger and prompt against the
+  pre-registration, and keeps the key without the prompt fields (the arm key) as a cross-check; v1 receipts keep the
+  arm-key grouping. `runner.keySummary` follows the same rule.
+- **Spec env.** arbor-lab sets no spec env; `bench.specFor` refuses any name outside the launcher's reviewed allowlist
+  before a launch (`bench.envFindings`).
+- **Seed.** The seed's `ws/.git/config` no longer sets `core.hooksPath`: 7de342d refuses a repo-local hooksPath,
+  fsmonitor, filter, sshCommand, pager or editor (`SEED_CONTAMINATED`) and forces hooks off for the agent itself. Found
+  by the first live attempt (refused before any model launch, receipt `czb-20261203165702-112051a9`).
+- **Auth wording.** Skills and READMEs follow the launcher README: `--operator-config-dir`, else
+  `CLAUDE_ZERO_BENCH_OPERATOR_CONFIG_DIR`, else `CLAUDE_CONFIG_DIR`, else `~/.claude`; a Herdr pane gets
+  `--operator-config-dir` resolved in the orchestrator's shell. Never a plain `claude` launch.
+- **Live proof.** `scripts/arbor-lab/tests/smoke/bench-wiring-3/` (qualification study, claude-haiku-5-5, bench-smoke
+  fixture): preflight probe, route-matched placebo calibration, one kestrel-marker skill arm. Every receipt smoke,
+  confinement verified, b5 not-established, `verify-receipt` ok; calibration and skill arm share `contrast.keySha256`
+  `c92da8b5e93a...` and `claude-zero-bench contrast` matches them (`contrast.json`, `promptVariesByArm: true`).
+
+**Invariance proof.** As for the fourth entry, against the tools at ad74dd8: `tools/lab-compare-outputs A B` on the
+arbor-i-* experiments: files differing: 0. On `czb-qualification-e2e` (prefix `czb-qualification-e2e`, fixture
+instruments root): 2 files differ (summary markdown and roll-up markdown), only in the record-evidence-classes line,
+which now reads "as written in each record; smoke is the top class a launcher-made trial carries and B5 is not
+established" and labels the v1 `sandboxed-candidate` class as an earlier-release class. No JSON key differs. Committed
+analysis files are not edited.

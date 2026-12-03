@@ -35,10 +35,14 @@ What had been seen when this was written: <nothing / gate files only / ...>.
    `lab-preflight`, `lab-calibrate` and `lab-run` (H8). No native launch, no fallback.
 2. The harness version is not pinned: each receipt records it with the binary sha256; arms are
    compared within one recorded version or the mix is reported.
-3. Workstation runs are smoke evidence (B5); every report and draft says so. A receipt's
-   `sandboxed-candidate` class is pending qualification and is not a clean sandboxed install.
+3. Workstation runs are smoke evidence; every report and draft says so. Launch receipt v2: smoke is
+   the launcher's top class on this backend, `b5.status` is `not-established` on every receipt (B5,
+   clean sandboxed installs, is not established), checks the launcher bounds but does not measure
+   say `asserted` and are disclosed, never counted as measured. Each record's class carries the
+   receipt's confinement verdict and b5 status verbatim.
 4. Placebo (B2): same harness, model, task text and launcher route as the skill arms, no skill, no
-   trigger sentence (`route-matched-placebo`).
+   trigger sentence (`route-matched-placebo`). The task text is declared to the launcher as the
+   prompt template and each arm's trigger as its trigger, so all arms share one contrast key.
 5. Skill arms: `installed` = skill present, task unchanged; `named` = one fixed trigger sentence
    `Use the <name> skill.` appended.
 6. A quota cut applies to every arm equally, never below 4, recorded before the affected runs are

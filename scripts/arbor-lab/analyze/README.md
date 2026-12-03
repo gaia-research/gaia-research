@@ -164,8 +164,11 @@ recorded, counted, turn-limit and excluded trials, the evidence class, the gate 
 that the run was a departure-and-cost run under Amendment 2 with the four anchor values, and for human-led claims the unmet
 condition clause quoted. `provenance.runner` (`receipts.runnerText`): for records that name a launcher, "arbor-lab
 freeze <id>; <lead>; trials launched by <launcher versions>, headless Claude Code <versions>, model <id>", where <lead> is
-`lab-receipts --runner`, else the protocol's `runner`, else "lead not recorded"; records that name no launcher (the Arbor
-I campaign) keep the line written for that campaign. Under `lab-run --negative-control-override` the arm definition
+`lab-receipts --runner`, else the protocol's `runner`, else "lead not recorded", followed for records made from
+launch-receipt/v2 by "; launch receipts v2 (sealed), confinement <verdicts>, b5 <statuses>"; records that name no
+launcher (the Arbor I campaign) keep the line written for that campaign. For v2 records the arm definition's evidence
+sentence reads "Workstation run: smoke evidence (claude-zero-bench launch receipts v2; confinement <verdicts>; b5
+<statuses>)." Under `lab-run --negative-control-override` the arm definition
 cites the override and its recorded reason instead of the Arbor I "Amendment 2" sentence. A qualification study's draft
 is named `<contrast>.<model>.qualification.receipt.json` and gets a NOTES line: lint only, `check` fails by design, never
 imported. `provenance.observedAt` is the latest end among counting trials of the two arms;
@@ -207,10 +210,16 @@ change when another model's trials are added. No measured value of the campaign 
   record has one) and `acrossHarnessVersions` on each contrast whose two arms ran more than one recorded harness, with a
   sentence in the markdown. The harness is not pinned (founder ruling 2026-12-03), so arms are compared within one recorded
   version or the mix is reported. The key appears only when there is a mix.
-- `recordEvidenceClasses`: the count of records per evidence class, only when not every record is B5 (trial/v2 records
-  derive their class from the launch receipt).
+- `recordEvidenceClasses`: the count of records per evidence class, only when not every record carries the historical
+  class `workstation smoke evidence (B5)` (trial/v2 records derive their class from the launch receipt). The markdown
+  line reads "Record evidence classes (as written in each record; smoke is the top class a launcher-made trial carries and
+  B5 is not established)" and labels the class written from launch-receipt/v1, `sandboxed-candidate (claude-zero-bench);
+  B5 qualification pending founder`, as "[launch receipt v1, earlier launcher release; withdrawn in v2]"
+  (`common.classLabel`); the record keeps it as written.
 - `study` (qualification studies only), `launchedBy` (records that name a launcher: launcher and Claude Code versions,
-  model) and `negativeControlOverride` (`{reason}` from the run order, when counted trials ran under
+  model, and, for records made from launch-receipt/v2 only, `receiptV2 {trials, ofCounted, confinementVerdicts,
+  b5Statuses, assertedChecks}`, printed as a "Launch receipts v2" line: launcher class smoke at most, the self-test
+  verdicts and b5 statuses verbatim, the asserted checks as disclosed and not measured) and `negativeControlOverride` (`{reason}` from the run order, when counted trials ran under
   `lab-run --negative-control-override`): each present only when it applies, so historical summaries keep their bytes.
   The markdown opens with "QUALIFICATION ONLY" for a qualification study, says "Pre-registered negative-control run"
   (not the Arbor I "Amendment 2" wording) under the override, counts gate anchor runs from the gate file (not a fixed
@@ -218,9 +227,16 @@ change when another model's trials are added. No measured value of the campaign 
 fewer than 4 values (historical summaries keep their printed intervals and bytes).
 - `contrastKey` on each contrast whose counting trials carry a claude-zero-bench launch receipt (`contrastkey.py`; absent
   for every historical record, so their output is unchanged). Each receipt's `contrast.keySha256` must verify against its
-  `contrast.key`; the trials are grouped by the key without `promptSha256` (the arm key: a named arm's prompt carries its
-  trigger, so it differs from the placebo's by design), and each `promptSha256` must equal the sha256 of the frozen task
-  with that arm's pre-registered trigger. Status `matched`: one arm key and every prompt as pre-registered. Status
+  `contrast.key`. Receipts whose key carries `promptTemplateSha256` (launcher 7de342d, prompt declared as the frozen task
+  template plus the arm's trigger) are grouped by the launcher's own `contrast.keySha256`, which every arm of one freeze
+  shares; the template must be the sha256 of the frozen `task.txt`, each receipt's `inputs.prompt.triggerSha256` the
+  arm's pre-registered trigger (null for an empty one) and its prompt sha256 the composition; the key without its prompt
+  fields (the arm key) is a cross-check, and a disagreement between the two groupings refuses. Output: `keySha256`,
+  `armKeySha256`, and the markdown names the launcher key. Receipts without a template (v1, launcher 948a54d, prompt
+  keyed in full) are grouped by the key without `promptSha256` (the arm key: a named arm's prompt carries its trigger, so
+  it differs from the placebo's by design), and each `promptSha256` must equal the sha256 of the frozen task with that
+  arm's pre-registered trigger (whitespace-stripped, as lab-run then wrote it). Status `matched`: one key and every prompt
+  as pre-registered. Status
   `refused`: anything else, for example a built-in slash-command list that varied between launches (`differingFields`
   then reads `residualSurface (slashCommands)`). A refused contrast's rows carry `not-testable` with the reason, no receipt
   draft is written for it (and a stale one is removed, with a line in `NOTES-<model>.md`), the markdown names the trials

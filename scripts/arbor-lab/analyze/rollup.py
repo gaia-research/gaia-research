@@ -131,7 +131,7 @@ def render(r) -> str:
         if x.get("harnessVersionMix"):
             out += ["**Harness version mix:** %s." % ", ".join(x["harnessVersionMix"]), ""]
         if x.get("recordEvidenceClasses"):
-            out += ["Record evidence classes (not all B5): %s." % ", ".join("%s %d" % kv for kv in sorted(x["recordEvidenceClasses"].items())), ""]
+            out += ["Record evidence classes (%s): %s." % (common.classesNote, common.classCounts(x["recordEvidenceClasses"])), ""]
         out += [
                 "| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |", "|---|---|---|---|---|---|---|---|---|"]
         for armId, c in x["arms"].items():

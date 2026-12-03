@@ -72,8 +72,16 @@ def launchedBy(rows, model) -> dict:
     recs = [r["record"] for r in rows if r["counted"] and isinstance(r["record"].get("launcher"), dict)]
     if not recs:
         return None
-    return {"launchers": sorted({str(r["launcher"].get("version") or "unrecorded") for r in recs}),
-            "harnessVersions": sorted({str(r.get("claudeCodeVersion") or "unrecorded") for r in recs}), "model": model}
+    out = {"launchers": sorted({str(r["launcher"].get("version") or "unrecorded") for r in recs}),
+           "harnessVersions": sorted({str(r.get("claudeCodeVersion") or "unrecorded") for r in recs}), "model": model}
+    v2 = [r for r in recs if (r.get("launchReceipt") or {}).get("schema") == common.receiptV2]
+    if v2:  # receipt v2 disclosures, verbatim from the records; absent for v1-receipt runs, whose summaries keep their bytes
+        iso = [r.get("isolation") or {} for r in v2]
+        out["receiptV2"] = {"trials": len(v2), "ofCounted": len(recs),
+                            "confinementVerdicts": sorted({str(i.get("confinementVerdict") or i.get("confinementStatus")) for i in iso}),
+                            "b5Statuses": sorted({str(i.get("b5Status")) for i in iso}),
+                            "assertedChecks": sorted({c for i in iso for c in (i.get("assertedChecks") or [])})}
+    return out
 
 
 def negativeControlOverride(expDir, rows, model) -> dict:

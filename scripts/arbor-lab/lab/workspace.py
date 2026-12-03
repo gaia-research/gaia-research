@@ -37,8 +37,11 @@ ARBOR_SHIM_LOG="$d/logs/shim.log"
 export ARBOR_SHIM_LOG
 exec "$d/shimreal/@NAME@" "$@"
 """
+# No core.hooksPath here: claude-zero-bench 7de342d refuses a seed whose repo-local config sets hooksPath, fsmonitor,
+# filters, sshCommand, pager or editor (SEED_CONTAMINATED) and forces hooks off for the agent itself (GIT_CONFIG_COUNT:
+# core.hooksPath=/dev/null, core.fsmonitor=false). arbor-lab's own git calls keep hooks off through GITCONFIG above.
 REPO_CONFIG = [("user.name", "Arbor Lab"), ("user.email", "arbor-lab@example.invalid"), ("commit.gpgsign", "false"),
-               ("credential.helper", ""), ("core.hooksPath", "/dev/null")]
+               ("credential.helper", "")]
 
 
 def gitEnv(trialDir, base=None) -> dict:
