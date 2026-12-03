@@ -168,14 +168,16 @@ def armSummary(recs) -> list:
 
 
 def keySummary(recs) -> list:
-    """Per model: how many launcher contrast keys (prompt excluded) the counting records span, per route. More than one
-    on a route means some contrast on it will be refused by the analysis; the trials outside the largest group are
+    """Per model: how many launcher contrast keys the counting records span, per route: the launcher's keySha256 when the
+    prompt was declared as template plus trigger (receipt v2), else the key without the prompt (v1 receipts). More than
+    one on a route means some contrast on it will be refused by the analysis; the trials outside the largest group are
     listed for `--rerun-trials`. Counts and ids only."""
     out, byModel = [], {}
     for r in recs:
         lc = r.get("launchContrast") or {}
-        if r.get("countsInComparison") and lc.get("armKeySha256"):
-            byModel.setdefault((r["model"], lc.get("route")), {}).setdefault(lc["armKeySha256"], []).append(r["trialId"])
+        k = lc.get("keySha256") if lc.get("promptTemplateSha256") else lc.get("armKeySha256")
+        if r.get("countsInComparison") and k:
+            byModel.setdefault((r["model"], lc.get("route")), {}).setdefault(k, []).append(r["trialId"])
     for (m, route), groups in sorted(byModel.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         if len(groups) == 1:
             out.append(f"  {m} route {route}: one contrast key across {len(next(iter(groups.values())))} counting records")

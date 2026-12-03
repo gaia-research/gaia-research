@@ -1,7 +1,7 @@
 """Markdown rendering of a summary. Descriptive only: no sentence says what a number means about a skill.
 
 The only interpretive text is the recommendation paragraph of Amendment 3 items 7 and 8, built from its permitted parts."""
-from . import stats
+from . import common, stats
 
 
 def fmt(v):
@@ -90,7 +90,12 @@ def render(summary) -> str:
             m["note"], "; ".join("%s %s" % (a, ", ".join("%s x%d" % kv for kv in sorted(h.items()))) for a, h in m["countedTrialsPerArm"].items()),
             ", ".join(m["contrastsAcrossHarnesses"]) or "none"))
     if summary.get("recordEvidenceClasses"):
-        out.append("- Record evidence classes (not all B5): %s" % ", ".join("%s %d" % kv for kv in sorted(summary["recordEvidenceClasses"].items())))
+        out.append("- Record evidence classes (%s): %s" % (common.classesNote, common.classCounts(summary["recordEvidenceClasses"])))
+    v2 = (summary.get("launchedBy") or {}).get("receiptV2")
+    if v2:
+        out.append("- Launch receipts v2 (%d of %d counted trials): launcher class smoke at most; confinement self-test %s; b5 %s; "
+                   "asserted, not measured: %s" % (v2["trials"], v2["ofCounted"], ", ".join(v2["confinementVerdicts"]),
+                                                    ", ".join(v2["b5Statuses"]), ", ".join(v2["assertedChecks"]) or "none"))
     if summary.get("jointEndpoint"):
         out.append("- Joint endpoint (Amendment 3 item 6, computed from the evaluator's endpoints, boolean, missing when a component is missing): "
                    "%s = %s" % (summary["jointEndpoint"]["id"], summary["jointEndpoint"]["definition"]))
@@ -169,7 +174,11 @@ def render(summary) -> str:
                         "outside the largest key group (rerun them with lab-run --rerun-trials): %s." % (
                             "; ".join(k["reasons"]), ", ".join(k["trialsOutsideLargestKey"]) or "none"), ""]
             else:
-                out += ["- Contrast key: matched (%s comparison, arm key %s; %s)." % (k["comparison"], k["armKeySha256"][:12], k["basis"]), ""]
+                if k.get("keySha256"):  # receipt v2: the launcher's key is the grouping
+                    out += ["- Contrast key: matched (%s comparison, launcher key %s, arm key %s; %s)." % (
+                        k["comparison"], k["keySha256"][:12], (k.get("armKeySha256") or "none")[:12], k["basis"]), ""]
+                else:
+                    out += ["- Contrast key: matched (%s comparison, arm key %s; %s)." % (k["comparison"], k["armKeySha256"][:12], k["basis"]), ""]
         if c.get("acrossHarnessVersions"):
             out += ["**Across harness versions.** The two arms' counted trials ran more than one recorded harness version; "
                     "the difference below mixes any harness effect with the arm effect.", ""]

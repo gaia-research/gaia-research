@@ -157,17 +157,29 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
     written after the launch)."""
     arm = protocol.armById(proto, spec["arm"])
     book = trialDir / "book"
-    if spec.get("prompt") is not None:
-        prompt = spec["prompt"]
-    else:
-        task = (Path(instrDir) / meta.get("taskFile", "task.txt")).read_text(encoding="utf-8")
-        if task.count("{{TRIGGER}}") != 1:
-            raise RuntimeError(f"task must contain {{{{TRIGGER}}}} exactly once (found {task.count('{{TRIGGER}}')})")
-        prompt = task.replace("{{TRIGGER}}", arm["trigger"]).rstrip()
-    seed = workspace.build(trialDir / "seed", instrDir, meta, harnessDir=trialDir)
     reqDir = Path(expDir) / "launch-requests"  # outside the runs tree: the agent never sees arm or skill names
     reqDir.mkdir(parents=True, exist_ok=True)
-    promptFile = reqDir / f"{opaque}.prompt.txt"  # opaque name: nothing the launcher reads names the arm
+    templateFile = triggerFile = None
+    if spec.get("prompt") is not None:  # a preflight probe: its own prompt, no template (it never enters a contrast)
+        prompt = spec["prompt"]
+    else:
+        # The frozen task is the prompt template, declared to the launcher with this arm's trigger (launcher 7de342d): it
+        # verifies byte for byte that the prompt is the template with the trigger at {{TRIGGER}} and keys the contrast on
+        # the template, so every arm of one freeze shares contrast.keySha256. The prompt is exactly that composition.
+        taskBytes = (Path(instrDir) / meta.get("taskFile", "task.txt")).read_bytes()
+        task = taskBytes.decode("utf-8")
+        if task.count(bench.PLACEHOLDER) != 1:
+            raise RuntimeError(f"task must contain {{{{TRIGGER}}}} exactly once (found {task.count(bench.PLACEHOLDER)})")
+        if bench.PLACEHOLDER in arm["trigger"]:
+            raise RuntimeError("an arm trigger may not contain {{TRIGGER}}")
+        prompt = task.replace(bench.PLACEHOLDER, arm["trigger"])
+        templateFile = reqDir / f"{opaque}.template.txt"  # opaque names: nothing the launcher reads names the arm
+        templateFile.write_bytes(taskBytes)
+        if arm["trigger"]:
+            triggerFile = reqDir / f"{opaque}.trigger.txt"
+            triggerFile.write_text(arm["trigger"], encoding="utf-8")
+    seed = workspace.build(trialDir / "seed", instrDir, meta, harnessDir=trialDir)
+    promptFile = reqDir / f"{opaque}.prompt.txt"
     promptFile.write_text(prompt, encoding="utf-8")
     trialRoot = trialDir / "trials"
     trialRoot.mkdir(parents=True, exist_ok=True)
@@ -184,7 +196,7 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
     spec_ = bench.specFor(
         label=f"{spec['experiment']}/{spec['arm']}/{spec['trialId']}", arm=arm, proto=proto, model=spec["model"],
         effort=spec["effort"], tools=meta["allowedTools"], maxTurns=meta["maxTurns"], timeoutSeconds=meta["timeoutSeconds"],
-        promptFile=promptFile, seedDir=seed["seed"], trialRoot=trialRoot,
+        promptFile=promptFile, templateFile=templateFile, triggerFile=triggerFile, seedDir=seed["seed"], trialRoot=trialRoot,
         skillTreeHashes={n: h["treeV1"] for n, h in skillHashes.items()},
         fixture={"id": proto["instrument"], "sha256": fixtureSha},
         protocolRef={"id": proto["experiment"], "sha256": hashes.get("protocolSha256") or hashing.sha256Bytes(b"")})
@@ -192,7 +204,7 @@ def _run(spec, proto, expDir, trialDir, instrDir, meta, freezeId, gateLabel, opa
     paths.writeJson(specPath, spec_, checkBanned=False)
     run = bench.launch(launcher["path"], specPath, meta["timeoutSeconds"], launchArgs)
     receiptPath = bench.locateReceipt(trialRoot, run["stdoutTail"])
-    verdict = bench.verify(receiptPath, spec_, trialRoot)
+    verdict = bench.verify(receiptPath, spec_, trialRoot, launcher=launcher["path"])
     if run["launcherTimedOut"]:
         verdict["ok"] = False
         verdict["reasons"].append("launcher did not return within the trial timeout plus 600 s")

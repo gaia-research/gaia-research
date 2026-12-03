@@ -1177,6 +1177,72 @@ class ContrastKeyTests(unittest.TestCase):
         self.assertNotIn("contrastKey", s["contrasts"][0])
 
 
+class ContrastKeyV2Tests(unittest.TestCase):
+    """Launcher 7de342d (HARNESS-CHANGES fifth entry): the prompt is declared as the frozen task template plus the arm's
+    trigger, the launcher's contrast.keySha256 is the grouping and the arm key a cross-check."""
+    task = "Do the task.\n{{TRIGGER}}\n"
+
+    def build(self, mutate=None):
+        trials = six("placebo", [{"flag": 1, "steps": 2}] * 6) + [
+            (record("exp-x__m1__named__r%d" % i, "named", {"flag": 0, "steps": 0}), [skillEvent("executing-plans")]) for i in range(1, 7)]
+        for rec, _ in trials:
+            rec.update({"launcher": {"name": "claude-zero-bench", "version": "claude-zero-bench 0.1.0 (7de342d198c6)"},
+                        "launchReceipt": {"path": "x", "sha256": None, "schema": common.receiptV2},
+                        "isolation": {"confinementVerdict": "verified", "b5Status": "not-established",
+                                      "assertedChecks": ["cross-arm-isolation", "no-host-mutation"]}})
+        env = Env(self, trials, target=dict(ReceiptTests.target))
+        (env.tmp / "instruments" / "fam" / "inst-01" / "task.txt").write_text(self.task)
+        trig = {a["id"]: a["trigger"] for a in env.protocol["arms"]}
+        h = lambda t: hashlib.sha256(t.encode()).hexdigest()
+        for rec, _ in trials:
+            t = trig[rec["arm"]]
+            key = {"route": "curated", "launcherCommit": "7" * 40, "model": "m1", "promptSha256": None,
+                   "promptTemplateSha256": h(self.task), "workspaceSeedTreeSha256": "a" * 64,
+                   "residualSurface": {"skills": ["design", "doctor"], "slashCommands": ["compact", "context"]}}
+            inputs = {"prompt": {"sha256": h(self.task.replace("{{TRIGGER}}", t)), "templateSha256": h(self.task),
+                                 "triggerSha256": h(t) if t else None}}
+            if mutate:
+                mutate(rec["trialId"], key, inputs)
+            r = {"schema": common.receiptV2, "inputs": inputs, "contrast": {"key": key, "keySha256": contrastkey.keySha(key)}}
+            (env.exp / "trials" / rec["trialId"] / "launch-receipt.json").write_text(json.dumps(r, indent=2))
+        return env
+
+    def testLauncherKeyIsTheGroupingAndArmKeyAgrees(self):
+        env = self.build()
+        s = analyze.analyzeExperiment(env.proto, "m1")
+        k = s["contrasts"][0]["contrastKey"]
+        self.assertEqual((k["status"], k["keys"]), ("matched", 1))
+        self.assertIsNotNone(k["keySha256"])
+        self.assertIsNotNone(k["armKeySha256"])
+        md = (env.exp / "analysis" / "summary-m1.md").read_text()
+        self.assertIn("- Contrast key: matched (skill-effect comparison, launcher key %s" % k["keySha256"][:12], md)
+        self.assertIn("- Launch receipts v2 (12 of 12 counted trials): launcher class smoke at most; confinement self-test "
+                      "verified; b5 not-established; asserted, not measured: cross-arm-isolation, no-host-mutation", md)
+        out = receipts.emit(env.proto, "m1", runner="lead")
+        draft = common.readJson(out["written"][0])
+        self.assertIn("launch receipts v2 (sealed), confinement verified, b5 not-established", draft["provenance"]["runner"])
+
+    def testWrongTriggerOrTemplateIsRefused(self):
+        def wrongTrigger(tid, key, inputs):
+            if tid.endswith("named__r2"):
+                inputs["prompt"]["triggerSha256"] = "f" * 64
+        k = analyze.analyzeExperiment(self.build(wrongTrigger).proto, "m1")["contrasts"][0]["contrastKey"]
+        self.assertEqual(k["status"], "refused")
+        self.assertIn("pre-registered trigger", " ".join(k["reasons"]))
+
+        def wrongTemplate(tid, key, inputs):
+            if tid.endswith("placebo__r1"):
+                key["promptTemplateSha256"] = "e" * 64
+        k = analyze.analyzeExperiment(self.build(wrongTemplate).proto, "m1")["contrasts"][0]["contrastKey"]
+        self.assertEqual((k["status"], k["keys"]), ("refused", 2))
+        self.assertIn("not the frozen task", " ".join(k["reasons"]))
+        self.assertEqual(k["trialsOutsideLargestKey"], ["exp-x__m1__placebo__r1"])
+
+    def testLegacyCandidateClassIsLabelled(self):
+        self.assertIn("[launch receipt v1, earlier launcher release", common.classLabel(common.legacyCandidateClass))
+        self.assertEqual(common.classLabel(common.evidenceClass), common.evidenceClass)
+
+
 class EndTimeTests(unittest.TestCase):
     def testWholeSecondsAndMillisecondsParse(self):
         # trial/v2 records written from launch receipts carry milliseconds; without this no receipt draft could be built

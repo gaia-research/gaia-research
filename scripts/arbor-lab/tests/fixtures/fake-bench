@@ -15,9 +15,18 @@ Shaped on the installed release 948a54d too: arm.route (floor / curated / produc
 route-matched-placebo, contrast.key / contrast.keySha256 over the comparison-relevant fields (prompt included, arm not),
 inventory.residualSurface, and the launcher-commit-clean check.
 
+Shaped on release 7de342d (receipt v2): schema launch-receipt/v2, evidenceClass invalid | smoke, isolation.confinement
+{verdict, selftest}, no-host-mutation and cross-arm-isolation `asserted` under confinement, b5 {status: not-established},
+a seal over the canonical JSON (keys sorted) without the seal block, appended to a ledger ($CLAUDE_ZERO_BENCH_LEDGER, else
+fake-ledger.jsonl beside the trial root); `verify-receipt <receipt>` and `contrast <receipt>...` print {ok, errors, ...}
+and exit 0 or 3. prompt.template/prompt.trigger are verified (PROMPT_COMPOSITION_MISMATCH) and keyed as
+promptTemplateSha256 with promptSha256 null; spec env names outside the reviewed allowlist are refused ENV_FORBIDDEN, and
+env values are hashed into the key (specEnvValueSha256).
+
 FAKE_BENCH_MODE: clean (default) | refuse (CONFINEMENT_UNAVAILABLE) | refuse-auth | refuse-harness | refuse-spec | no-receipt | dirty-isolation | contaminated | no-tmp-check | extra-skill |
                  deny | version-mismatch | timeout | not-checked | unmasked-ancestor | foreign-skill | surface-vary |
-                 dirty-launcher | key-tampered
+                 dirty-launcher | key-tampered | legacy-v1 | asserted-met | confinement-partial | confinement-missing |
+                 unsealed | seal-tampered | b5-claimed
 FAKE_BENCH_ARGS_OUT: file the fake writes its launch options (after `run --spec <file>`) to, as JSON.
 FAKE_BENCH_DENY: the Bash command reported as denied in mode deny.
 FAKE_BENCH_PROBE_OUT: file the fake agent writes its cwd, TMPDIR, environment names and siblings to.
@@ -34,6 +43,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from lab import hashing  # noqa: E402
 
 VERSION = "0.1.0-fake"
+V2 = "gaia.claude-zero-bench.launch-receipt/v2"
+ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
+ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
+B5 = {"status": "not-established", "reason": ["fake backend: operator workstation"]}
 
 
 ROUTE = {"placebo": "floor", "product-floor": "product-floor"}
@@ -44,8 +57,77 @@ def keySha(key):
     return hashlib.sha256(json.dumps(key, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
 
 
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def canonical(o):
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def ledgerFor(receiptPath):
+    return Path(os.environ.get("CLAUDE_ZERO_BENCH_LEDGER") or Path(receiptPath).resolve().parent.parent / "fake-ledger.jsonl")
+
+
+def seal(receipt, rpath):
+    """Append the receipt's seal to the ledger (a hash chain) and attach the seal block."""
+    body = {k: v for k, v in receipt.items() if k != "seal"}
+    led = ledgerFor(rpath)
+    lines = led.read_text().splitlines() if led.is_file() else []
+    prev = sha(lines[-1].encode()) if lines else None
+    entry = json.dumps({"receiptId": receipt["receiptId"], "sealSha256": sha(canonical(body)), "prevEntrySha256": prev},
+                       sort_keys=True)
+    with open(led, "a") as f:
+        f.write(entry + "\n")
+    receipt["seal"] = {"sealSha256": sha(canonical(body)), "ledgerPath": str(led), "entrySha256": sha(entry.encode()),
+                       "prevEntrySha256": prev}
+
+
+def verifyReceipt(path):
+    errors = []
+    r = json.loads(Path(path).read_text())
+    if r.get("schema") != V2:
+        return {"ok": True, "errors": [], "warnings": ["LEGACY v1 receipt: unsealed"]}
+    s = r.get("seal") or {}
+    if not s.get("sealSha256"):
+        errors.append("receipt is unsealed")
+    else:
+        body = {k: v for k, v in r.items() if k != "seal"}
+        if sha(canonical(body)) != s["sealSha256"]:
+            errors.append("seal does not match the receipt (edited after sealing)")
+        led = ledgerFor(path) if os.environ.get("CLAUDE_ZERO_BENCH_LEDGER") else Path(s.get("ledgerPath") or "/nonexistent")
+        ids = [json.loads(x).get("receiptId") for x in (led.read_text().splitlines() if led.is_file() else [])]
+        if ids.count(r.get("receiptId")) != 1:
+            errors.append("receipt id is not in the ledger exactly once")
+    for name, a in (r.get("artifacts") or {}).items():
+        if isinstance(a, dict) and a.get("sha256") and (not Path(a["path"]).is_file() or sha(Path(a["path"]).read_bytes()) != a["sha256"]):
+            errors.append("artifact %s missing or changed" % name)
+    return {"ok": not errors, "errors": errors, "warnings": []}
+
+
+def contrast(paths):
+    errors, arms, keys = [], [], []
+    for p in paths:
+        v = verifyReceipt(p)
+        if not v["ok"]:
+            errors.append("%s: receipt does not verify (%s)" % (p, "; ".join(v["errors"])))
+        r = json.loads(Path(p).read_text())
+        if r.get("schema") != V2:
+            errors.append("%s: only v2 (sealed) receipts enter a contrast" % p)
+        k = r["contrast"]["key"]
+        keys.append(k)
+        arms.append({"receipt": p, "kind": r["arm"]["kind"], "keySha256": keySha(k), "promptSha256": r["inputs"]["prompt"]["sha256"],
+                     "triggerSha256": r["inputs"]["prompt"].get("triggerSha256")})
+    for f in sorted({f for k in keys for f in k}):
+        vals = {json.dumps(k.get(f)) for k in keys}
+        if len(vals) > 1:
+            errors.append("%s differs between arms: %s" % (f, " vs ".join(sorted(vals))))
+    pv = len(keys) > 1 and all(k.get("promptTemplateSha256") for k in keys) and len({a["promptSha256"] for a in arms}) > 1
+    return {"ok": not errors, "mixedRoute": False, "promptVariesByArm": pv, "errors": errors, "warnings": [], "arms": arms}
+
+
 def refuseReceipt(spec, code, msg):
-    return {"schema": "gaia.claude-zero-bench.launch-receipt/v1", "receiptId": secrets.token_hex(8),
+    return {"schema": V2, "receiptId": secrets.token_hex(8),
             "createdAt": "2026-12-03T12:00:00Z", "command": "run",
             "launcher": {"name": "claude-zero-bench", "version": VERSION, "gitCommit": "0" * 40, "gitDirty": False},
             "harness": {"name": "claude", "binaryPath": "/fake/claude", "binarySha256": "b" * 64, "version": "2.1.335",
@@ -55,7 +137,13 @@ def refuseReceipt(spec, code, msg):
                     "placeboVariant": VARIANT.get(spec.get("kind")), "route": ROUTE.get(spec.get("kind"), "curated")},
             "execution": {"status": "refused", "refusal": {"code": code, "message": msg}},
             "isolation": {"checks": [], "osConfinement": {}}, "inventory": {"verdict": "not-observed"},
-            "auth": {"source": None, "channel": None}, "evidenceClass": "invalid", "notes": []}
+            "auth": {"source": None, "channel": None}, "evidenceClass": "invalid", "notes": [], "b5": dict(B5)}
+
+
+def writeRefusal(spec, rpath, code, msg):
+    r = refuseReceipt(spec, code, msg)
+    seal(r, rpath)
+    rpath.write_text(json.dumps(r))
 
 
 def skillName(d):
@@ -70,6 +158,14 @@ def main(argv):
     if argv[:1] == ["--version"]:
         print("claude-zero-bench " + VERSION)
         return 0
+    if argv[:1] == ["verify-receipt"] and len(argv) >= 2:
+        v = verifyReceipt(argv[1])
+        print(json.dumps(v, indent=2))
+        return 0 if v["ok"] else 3
+    if argv[:1] == ["contrast"]:
+        c = contrast([a for a in argv[1:] if not a.startswith("--")])
+        print(json.dumps(c, indent=2))
+        return 0 if c["ok"] else 3
     extra = argv[3:]
     if argv[:2] != ["run", "--spec"] or len(argv) < 3 or len(extra) % 2 or any(
             k not in ("--operator-config-dir", "--auth-token-file") for k in extra[::2]):
@@ -85,24 +181,44 @@ def main(argv):
     tdir, out = root / opaque, root / (opaque + ".out")
     out.mkdir(parents=True)
     rpath = out / "receipt.json"
+    def refuse(code, msg):
+        writeRefusal(spec, rpath, code, msg)
+        print(json.dumps({"status": "refused", "exitCode": 3, "evidenceClass": "invalid", "receiptPath": str(rpath),
+                          "refusal": {"code": code, "message": msg}}))
+        return 3
     for s in spec.get("skills") or []:
         if hashing.treeV1(s["dir"]) != s["sha256"]:
-            rpath.write_text(json.dumps(refuseReceipt(spec, "SKILL_HASH_MISMATCH", s["dir"])))
-            return 3
+            return refuse("SKILL_HASH_MISMATCH", s["dir"])
     if hashing.treeV1(spec["workspace"]["seed"]) != spec["workspace"]["sha256"]:
-        rpath.write_text(json.dumps(refuseReceipt(spec, "SEED_HASH_MISMATCH", "seed")))
-        return 3
+        return refuse("SEED_HASH_MISMATCH", "seed")
+    bad = [n for n in (spec.get("env") or {}) if n not in ENV_ALLOWED and not n.startswith(ENV_PREFIXES)]
+    if bad:
+        return refuse("ENV_FORBIDDEN", "spec env names outside the reviewed allowlist: " + ", ".join(bad))
+    pr = spec["prompt"]
+    promptBytes = Path(pr["file"]).read_bytes()
+    if sha(promptBytes) != pr["sha256"]:
+        return refuse("PROMPT_HASH_MISMATCH", "prompt")
+    promptIn = {"file": pr["file"], "sha256": pr["sha256"]}
+    if pr.get("template"):
+        t, tr = pr["template"], pr.get("trigger")
+        tb = Path(t["file"]).read_bytes()
+        trb = Path(tr["file"]).read_bytes() if tr else b""
+        if sha(tb) != t["sha256"] or (tr and sha(trb) != tr["sha256"]):
+            return refuse("PROMPT_HASH_MISMATCH", "template or trigger")
+        ph = t.get("placeholder", "{{TRIGGER}}").encode()
+        if tb.count(ph) != 1 or ph in trb or tb.replace(ph, trb) != promptBytes:
+            return refuse("PROMPT_COMPOSITION_MISMATCH", "prompt is not the template with the trigger")
+        promptIn.update({"templateFile": t["file"], "templateSha256": t["sha256"], "triggerFile": tr["file"] if tr else None,
+                         "triggerSha256": tr["sha256"] if tr else None, "triggerBytes": len(trb),
+                         "placeholder": ph.decode(), "compositionVerified": True})
     refusals = {"refuse": ("CONFINEMENT_UNAVAILABLE", "Seatbelt backend not applicable"),
                  "refuse-auth": ("AUTH_UNAVAILABLE", "no subscription login for the operator config dir"),
                  "refuse-harness": ("HARNESS_MISSING", "claude binary not found"),
                  "refuse-spec": ("ENV_FORBIDDEN", "spec env name forbidden")}
     if mode in refusals:
         code, msg = refusals[mode]
-        rpath.write_text(json.dumps(refuseReceipt(spec, code, msg)))
-        print(json.dumps({"status": "refused", "exitCode": 3, "evidenceClass": "invalid", "receiptPath": str(rpath),
-                          "refusal": {"code": code, "message": msg}}))
         print("claude-zero-bench: refused " + code, file=sys.stderr)
-        return 3
+        return refuse(code, msg)
     shutil.copytree(spec["workspace"]["seed"], tdir, symlinks=True)
     for d in ("home", "cfg", "tmp", "sess"):
         (tdir / d).mkdir()
@@ -154,10 +270,12 @@ def main(argv):
     (out / "stderr.txt").write_text("")
     confined = spec.get("confinement", "required") == "required"
     met = lambda i, layer, st="met": {"id": i, "layer": layer, "status": st, "evidence": "fake"}
+    legacy = mode == "legacy-v1"
+    unmeasured = "met" if legacy or mode == "asserted-met" else "asserted"
     checks = [met("fresh-harness-config", "harness-composition"),
               met("private-tmp", "os-confinement" if confined else "harness-composition", "met" if confined else "met-with-residual"),
-              met("no-host-mutation", "os-confinement", "met" if confined else "not-met"),
-              met("cross-arm-isolation", "os-confinement", "met" if confined else "not-met"),
+              met("no-host-mutation", "os-confinement", unmeasured if confined else "not-met"),
+              met("cross-arm-isolation", "os-confinement", unmeasured if confined else "not-met"),
               met("admitted-dependencies-explicit", "provenance"),
               met("launcher-commit-clean", "provenance", "not-met" if mode == "dirty-launcher" else "met")]
     if mode == "dirty-isolation":
@@ -189,9 +307,25 @@ def main(argv):
                       "wallSeconds": 1.5},
         "artifacts": {"stream": {"path": str(out / "stream.jsonl"), "sha256": None},
                       "stderr": {"path": str(out / "stderr.txt"), "sha256": None}},
-        "evidenceClass": "invalid" if status == "timeout" else (
-            "smoke" if mode in ("dirty-isolation", "not-checked") or not confined else "sandboxed-candidate"),
+        "inputs": {"prompt": promptIn, "workspaceSeed": {"treeSha256": spec["workspace"]["sha256"]}},
+        "evidenceClass": "invalid" if status == "timeout" or mode in ("dirty-isolation", "dirty-launcher") else "smoke",
+        "composition": {"specEnvNames": sorted(spec.get("env") or {}),
+                        "specEnvValueSha256": {k: sha(v.encode()) for k, v in sorted((spec.get("env") or {}).items())}},
     })
+    if confined and mode != "confinement-missing":
+        receipt["isolation"]["confinement"] = {
+            "verdict": "partial" if mode == "confinement-partial" else "verified", "backend": "seatbelt deny-default",
+            "selftest": [{"id": "read-operator-home", "expect": "blocked", "observed": "blocked", "ok": True}]}
+    if legacy:  # a receipt from a launcher release before 7de342d
+        receipt["schema"] = "gaia.claude-zero-bench.launch-receipt/v1"
+        receipt["evidenceClass"] = "invalid" if status == "timeout" else "sandboxed-candidate"
+        for k in ("b5",):
+            receipt.pop(k, None)
+        receipt["isolation"].pop("confinement", None)
+    if mode == "b5-claimed":
+        receipt["b5"] = {"status": "established", "reason": []}
+    for a in receipt["artifacts"].values():
+        a["sha256"] = sha(Path(a["path"]).read_bytes())
     route = ROUTE.get(spec["kind"], "curated")
     surface = {"tools": sorted(spec["tools"]), "skills": ["design", "doctor"] if route != "floor" else [], "plugins": [],
                "slashCommands": sorted(["compact", "context"] + (["insights"] if mode == "surface-vary" else [])),
@@ -200,14 +334,25 @@ def main(argv):
     key = {"route": route, "launcherCommit": "0" * 40, "harnessBinarySha256": "b" * 64,
            "harnessVersion": receipt["harness"]["version"], "benchSettings": "fake", "model": spec["model"],
            "effort": spec["effort"], "permissionPosture": spec["permission"]["posture"], "tools": sorted(spec["tools"]),
-           "maxTurns": spec["maxTurns"], "promptSha256": spec["prompt"]["sha256"],
+           "maxTurns": spec["maxTurns"],
+           **({"promptSha256": None, "promptTemplateSha256": promptIn["templateSha256"]} if promptIn.get("templateSha256")
+              else {"promptSha256": spec["prompt"]["sha256"]}),
            "workspaceSeedTreeSha256": spec["workspace"]["sha256"], "fixtureSha256": (spec.get("fixture") or {}).get("sha256"),
            "protocolSha256": (spec.get("protocol") or {}).get("sha256"),
            "confinement": receipt["isolation"]["osConfinement"]["status"], "networkAllowedHosts": ["api.anthropic.com"],
-           "specEnvNames": sorted(spec.get("env") or {}), "residualSurface": surface}
+           "specEnvNames": sorted(spec.get("env") or {}),
+           **({"specEnvValueSha256": receipt["composition"]["specEnvValueSha256"]} if spec.get("env") else {}),
+           "residualSurface": surface}
     receipt["contrast"] = {"key": key, "keySha256": keySha(key), "rule": "fake"}
     if mode == "key-tampered":
         receipt["contrast"]["key"]["model"] = "other"
+    if not legacy:
+        if mode == "unsealed":
+            receipt["seal"] = {"status": "unsealed", "ledgerPath": str(ledgerFor(rpath)), "error": "fake append failure"}
+        else:
+            seal(receipt, rpath)
+        if mode == "seal-tampered":
+            receipt["notes"] = ["edited after sealing"]
     if mode != "no-receipt":
         rpath.write_text(json.dumps(receipt, indent=1))
         print(json.dumps({"status": status, "exitCode": 0, "evidenceClass": receipt["evidenceClass"],

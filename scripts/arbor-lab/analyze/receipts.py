@@ -42,7 +42,12 @@ def armDefinition(proto, armId, armSummary, summary, contrast) -> str:
     parts.append("Trials with a permission denial: %d of %d counting trials." % (pd["countedTrials"], counted))
     if armSummary["excluded"]:
         parts.append("n is the number of counting trials: %d trial(s) of this arm were contaminated or otherwise did not count and are left out of n." % armSummary["excluded"])
-    parts.append("Workstation run: smoke evidence (B5).")
+    v2 = (summary.get("launchedBy") or {}).get("receiptV2")
+    if v2:  # launcher 7de342d: smoke is the top class; confinement verdict and b5 status verbatim from the records
+        parts.append("Workstation run: smoke evidence (claude-zero-bench launch receipts v2; confinement %s; b5 %s)." % (
+            ", ".join(v2["confinementVerdicts"]), ", ".join(v2["b5Statuses"])))
+    else:
+        parts.append("Workstation run: smoke evidence (B5).")
     gate = summary["gate"]
     parts.append("Calibration gate for this (instrument, model, effort) cell: %s (%s)." % (gate["status"], gate.get("source") or "no gate file"))
     if summary.get("negativeControlOverride"):  # E2E F8: no Arbor I wording for a launcher-era negative-control run
@@ -78,8 +83,13 @@ def runnerText(proto, summary, runner=None) -> str:
     if not lb:
         return ARBOR_I_RUNNER % summary["freezeId"]
     lead = runner or proto.get("runner") or "lead not recorded (no protocol runner field and no lab-receipts --runner)"
-    return "arbor-lab freeze %s; %s; trials launched by %s, headless Claude Code %s, model %s" % (
+    text = "arbor-lab freeze %s; %s; trials launched by %s, headless Claude Code %s, model %s" % (
         summary["freezeId"], lead, " / ".join(lb["launchers"]), " / ".join(lb["harnessVersions"]), lb["model"])
+    if lb.get("receiptV2"):
+        v2 = lb["receiptV2"]
+        text += "; launch receipts v2 (sealed), confinement %s, b5 %s" % (", ".join(v2["confinementVerdicts"]),
+                                                                          ", ".join(v2["b5Statuses"]))
+    return text
 
 
 def buildDraft(proto, expDir, hashes, summary, contrast, armsSummary, trialLines, summaryPath, linesPath, runner=None) -> dict:
