@@ -26,7 +26,8 @@ contradictory griller wording (B7); T1 versus the seed-03 precedent (B8); and ag
 count decisive rows (B9). Applied by the proposer to both labelers' rows, the rules give one tier per
 skill, but that agreement is by construction, because one person applied them; it is not evidence
 that the rules work. Whether they work is for a blind relabel of at least 24 skills to test
-(`RELABEL-METHOD.md`). Four of the outcomes depend on choices only you can make, listed below.
+(`RELABEL-METHOD.md`). The illustrative outcomes for two of the four skills depend on choices only
+you can make (questions 1, 2 and 4 below).
 
 ## Questions only the founder can answer
 
@@ -100,7 +101,7 @@ that the rules work. Whether they work is for a blind relabel of at least 24 ski
 
 ### B1. A human approval is not a write gate; it changes which writes are scored (S1, S2)
 
-*Boundary 1 of `../AGREEMENT.md` L42. Decisive for 21.*
+*Boundary 1 of `../AGREEMENT.md` L41. Decisive for 21.*
 
 **Proposed rule (deterministic).** S1 keeps its three clauses (and B2's fourth); a human approval is
 not added to them. A write is **human-gated** when both hold:
@@ -455,7 +456,7 @@ Derived tiers (rubric §3.2, from the illustrative bits):
 
 | Skill | Now a / b | Proposal, recommended options | B1 strict | T10-B | T10-C | With a griller cap at @low (B7 alternative) |
 |---|---|---|---|---|---|---|
-| 21 brainstorming | none / @low | @med / @med | none / none (spikes "get no tests or minimal ones", L185-186, fail every clause) | same as recommended | same | @low / @low if brainstorming is in the griller class |
+| 21 brainstorming | none / @low | @med / @med | none / none (a spike "get[s] no tests or minimal ones", L185-186, and has no stated location, so it meets no clause) | same as recommended | same | @low / @low if brainstorming is in the griller class |
 | 22 executing-plans | @xhigh / @med | @med / @med | same | same | same | n/a |
 | 23 verification-before-completion | @xhigh / @low | @xhigh / @xhigh | same | same | same | n/a |
 | 24 diagnosing-bugs | none / @high | none / none | same | none / none (the L125 forced red has no stated, checked removal) | @low / @low (S1 passes; S2 still fails) | n/a |
