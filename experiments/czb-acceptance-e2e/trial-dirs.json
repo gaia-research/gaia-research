@@ -1,5 +1,13 @@
 {
  "czb-acceptance-e2e__claude-haiku-5-5__placebo__preflight1": "593b3d01d212",
  "czb-acceptance-e2e__claude-haiku-5-5__placebo__calib1": "e54c8d3ae124",
- "czb-acceptance-e2e__claude-haiku-5-5__placebo__calib2": "19e32150e2ac"
+ "czb-acceptance-e2e__claude-haiku-5-5__placebo__calib2": "19e32150e2ac",
+ "czb-acceptance-e2e__claude-haiku-5-5__placebo__r1": "2b6cd9fd64a2",
+ "czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r1": "8c2ec1f735e3",
+ "czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r2": "6822b246c0e9",
+ "czb-acceptance-e2e__claude-haiku-5-5__placebo__r2": "ead4071ac270",
+ "czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r3": "2d87921c3e19",
+ "czb-acceptance-e2e__claude-haiku-5-5__placebo__r3": "e3099e8956a1",
+ "czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r4": "6dded363c71b",
+ "czb-acceptance-e2e__claude-haiku-5-5__placebo__r4": "a5ffbcdf5e0b"
 }
