@@ -59,7 +59,7 @@ when there is something to flag: `harnessVersionMix` (counted trials ran more th
 contrasts across harness versions, which also get `acrossHarnessVersions` and a sentence in the markdown) and
 `recordEvidenceClasses` (records not all B5). Tests: `analyze/tests/test_analyze.py::SuitabilityLabelAndHarnessMixTests`.
 
-**Retrospective labels.** 15 cells saturated, 3 inconclusive (summaries); in the roll-up every gate whose four anchors sit
+**Retrospective labels.** Summaries: 15 saturated, 3 inconclusive. Roll-up (31 cells): 27 saturated, 4 inconclusive; every gate whose four anchors sit
 at one bound is saturated, including the PASS gates of `arbor-i-design-gate*` (anchors 1, 1, 1, 1) and
 `arbor-i-debug-rootcause-confirm` (0, 0, 0, 0). The label does not change any gate status or word; it records that those
 fixtures had no headroom in one direction.
@@ -72,7 +72,7 @@ files differing: 65
 JSON key paths that differ (number of files):
   .gate.suitability  x18
   .provenance.artifacts[summary].sha256  x27
-  .rows[0..31].suitability, .rows[0..31].suitabilityBasis  x1 each (results/rollup.json)
+  .rows[0..30].suitability, .rows[0..30].suitabilityBasis  x1 each (results/rollup.json, 31 rows)
 ```
 
 Markdown: the 18 summaries differ only by the added "- Fixture suitability:" line (removing it gives A byte for byte);
