@@ -83,6 +83,7 @@
         "required": [
           "name",
           "dirSha256",
+          "treeV1",
           "skillMdSha256",
           "files"
         ]
@@ -209,9 +210,10 @@
       "type": "string",
       "enum": [
         "workstation smoke evidence (B5)",
-        "unverified launch (excluded as a fault)"
+        "unverified launch (excluded as a fault)",
+        "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
       ],
-      "description": "derived; an OS-confined launch yields a string naming the backend and 'pending founder ratification' and fails this enum on purpose until the founder rules"
+      "description": "derived from the launch receipt (lab/bench.evidenceClassFor), never asserted"
     },
     "permissionDenialSplit": {
       "type": "object",

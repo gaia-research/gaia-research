@@ -190,12 +190,6 @@
             }
           }
         },
-        "allowRules": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
         "constructDenials": {
           "type": "string",
           "enum": [
@@ -247,6 +241,20 @@
         "type": "string"
       },
       "description": "Skills that are controls (sham), not treatments; project-notes always is."
+    },
+    "launch": {
+      "type": "object",
+      "description": "Launcher options for arm specs (claude-zero-bench arm-spec v1). confinement: required (default; the launcher refuses without OS confinement) or disclosed-none (unconfined, recorded as smoke).",
+      "properties": {
+        "confinement": {
+          "type": "string",
+          "enum": [
+            "required",
+            "disclosed-none"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

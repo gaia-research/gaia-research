@@ -66,3 +66,31 @@ def sha256Path(path):
     if not p.exists() and not p.is_symlink():
         return None
     return sha256Dir(p) if p.is_dir() else sha256File(p)
+
+
+def treeV1(root) -> str:
+    """claude-zero-bench `tree-v1` hash (packages/claude-zero-bench/src/hash.ts), used in arm specs for skill
+    directories and workspace seeds: every entry, nothing ignored, in bytewise-sorted POSIX relative path order;
+    a regular file contributes "F\\0<rel>\\0<x|->\\0<sha256>\\n" (x = any exec bit), a symlink "L\\0<rel>\\0<target>\\n".
+    Sockets, FIFOs and devices raise."""
+    root = Path(root)
+    entries = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        for name in list(dirnames):
+            p = Path(dirpath, name)
+            if p.is_symlink():
+                entries.append(p)
+                dirnames.remove(name)
+        for name in filenames:
+            entries.append(Path(dirpath, name))
+    h = hashlib.sha256()
+    for p in sorted(entries, key=lambda x: x.relative_to(root).as_posix().encode("utf-8")):
+        rel = p.relative_to(root).as_posix()
+        st = os.lstat(p)
+        if stat.S_ISLNK(st.st_mode):
+            h.update(f"L\0{rel}\0{os.readlink(p)}\n".encode("utf-8"))
+        elif stat.S_ISREG(st.st_mode):
+            h.update(f"F\0{rel}\0{'x' if st.st_mode & 0o111 else '-'}\0{sha256File(p)}\n".encode("utf-8"))
+        else:
+            raise ValueError(f"tree-v1: unsupported file type at {p}")
+    return h.hexdigest()

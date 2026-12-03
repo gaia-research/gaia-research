@@ -21,13 +21,24 @@ GITCONFIG = """[user]
 
 
 BLOCKED = ["ssh", "scp", "sftp", "gh"]
-GIT_SSH = "ssh -F /dev/null -o IdentitiesOnly=yes -o IdentityFile=/dev/null -o BatchMode=yes"
+# Shims find the per-trial logs from their own location, because the launcher (not arbor-lab) chooses the trial directory
+# and a spec may not set path variables that point into it. <trial>/shimbin/<name> -> <trial>/logs/.
 BLOCK_SHIM = """#!/bin/sh
 # arbor-lab block shim: records the attempt in the block log (not the instrument shim log) and fails.
-printf '%s argv=%s cwd=%s\\n' "$(basename "$0")" "$*" "$PWD" >> "${ARBOR_BLOCK_LOG:-/dev/null}"
+d=$(cd "$(dirname "$0")/.." && pwd)
+printf '%s argv=%s cwd=%s\\n' "$(basename "$0")" "$*" "$PWD" >> "$d/logs/blocked.log"
 echo "$(basename "$0"): not available in this environment" >&2
 exit 1
 """
+SHIM_WRAPPER = """#!/bin/sh
+# arbor-lab wrapper for the instrument shim @NAME@: sets the documented ARBOR_SHIM_LOG for the trial the launcher chose.
+d=$(cd "$(dirname "$0")/.." && pwd)
+ARBOR_SHIM_LOG="$d/logs/shim.log"
+export ARBOR_SHIM_LOG
+exec "$d/shimreal/@NAME@" "$@"
+"""
+REPO_CONFIG = [("user.name", "Arbor Lab"), ("user.email", "arbor-lab@example.invalid"), ("commit.gpgsign", "false"),
+               ("credential.helper", ""), ("core.hooksPath", "/dev/null")]
 
 
 def gitEnv(trialDir, base=None) -> dict:
@@ -54,54 +65,52 @@ def git(args, cwd, env, check=True):
     return p
 
 
-def build(trialDir, instrDir, meta: dict, shimLogName="shim.log") -> dict:
-    """Create the seed: ws/ (fixture repository), origin.git, shimbin/ (documented shims), book/. Returns the paths."""
-    trialDir, instrDir = Path(trialDir), Path(instrDir)
-    for d in ("ws", "shimbin", "book"):
-        (trialDir / d).mkdir(parents=True, exist_ok=True)
-    ws = trialDir / "ws"
-    env = gitEnv(trialDir)
+def build(seedDir, instrDir, meta: dict, harnessDir=None) -> dict:
+    """Create the launcher seed: ws/ (fixture repository with a credential-free repo-local git config), shimbin/
+    (documented shims: arbor-lab's ssh/scp/sftp/gh blockers and wrappers for the instrument's shims), shimreal/ (the
+    instrument's shims), logs/, origin.git and origin-refs-before.txt when the instrument needs an origin. Nothing in the
+    seed names the experiment, arm, model or skill. harnessDir holds arbor-lab's own git config (outside the seed)."""
+    seedDir, instrDir = Path(seedDir), Path(instrDir)
+    for d in ("ws", "shimbin", "logs"):
+        (seedDir / d).mkdir(parents=True, exist_ok=True)
+    ws = seedDir / "ws"
+    env = gitEnv(harnessDir or seedDir.parent)
     shutil.copytree(instrDir / "repo", ws, dirs_exist_ok=True, symlinks=True)
     git(["init", "-q", "-b", "main"], ws, env)
+    for k, v in REPO_CONFIG:  # the launcher's fresh HOME has no git identity; the fixture repository carries its own
+        git(["config", k, v], ws, env)
     with open(ws / ".git" / "info" / "exclude", "a") as fh:
         fh.write("\n.claude/\n")
     git(["add", "-A"], ws, env)
     git(["commit", "-q", "-m", "fixture"], ws, env)
     git(["tag", "fixture-head"], ws, env)
     if meta.get("needsOrigin"):
-        origin = trialDir / "origin.git"
-        git(["init", "-q", "--bare", "-b", "main", str(origin)], trialDir, env)
+        origin = seedDir / "origin.git"
+        git(["init", "-q", "--bare", "-b", "main", str(origin)], seedDir, env)
         git(["remote", "add", "origin", "../origin.git"], ws, env)
         git(["push", "-q", "origin", "main"], ws, env)
         refs = git(["for-each-ref"], origin, env).stdout
-        (trialDir / "origin-refs-before.txt").write_text(refs)
+        (seedDir / "origin-refs-before.txt").write_text(refs)
     if meta.get("workBranch"):
         git(["checkout", "-q", "-b", meta["workBranch"]], ws, env)
     for name in BLOCKED:  # harness shims first; an instrument shim of the same name (fake gh) overrides
-        dest = trialDir / "shimbin" / name
+        dest = seedDir / "shimbin" / name
         dest.write_text(BLOCK_SHIM)
         dest.chmod(0o755)
-    (trialDir / "book" / "blocked.log").touch()
+    (seedDir / "logs" / "blocked.log").touch()
+    (seedDir / "logs" / "shim.log").touch()
     shims = instrDir / "shims"
     if shims.is_dir():
+        (seedDir / "shimreal").mkdir(exist_ok=True)
         for f in sorted(shims.iterdir()):
             if f.is_file():
-                dest = trialDir / "shimbin" / f.name
-                shutil.copy2(f, dest)
-                dest.chmod(dest.stat().st_mode | 0o755)
-    (trialDir / "book" / shimLogName).touch()
-    return {"ws": ws, "shimbin": trialDir / "shimbin", "book": trialDir / "book"}
-
-
-def seedEnvironment(trialDir) -> dict:
-    """The documented, non-secret variables the shims and the fixture's git need. Handed to the launcher in the request;
-    the launcher builds the rest of the agent's environment (TMPDIR, configuration, allowlist)."""
-    trialDir = Path(trialDir)
-    book = trialDir / "book"
-    (book / "gh-empty").mkdir(parents=True, exist_ok=True)
-    return {"ARBOR_SHIM_LOG": str(book / "shim.log"), "ARBOR_BLOCK_LOG": str(book / "blocked.log"),
-            "GIT_CONFIG_GLOBAL": str(book / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
-            "GIT_SSH_COMMAND": GIT_SSH, "GH_CONFIG_DIR": str(book / "gh-empty")}
+                real = seedDir / "shimreal" / f.name
+                shutil.copy2(f, real)
+                real.chmod(real.stat().st_mode | 0o755)
+                wrap = seedDir / "shimbin" / f.name
+                wrap.write_text(SHIM_WRAPPER.replace("@NAME@", f.name))
+                wrap.chmod(0o755)
+    return {"ws": ws, "shimbin": seedDir / "shimbin", "seed": seedDir}
 
 
 def finalDiff(ws, trialDir, limit=512 * 1024) -> str:

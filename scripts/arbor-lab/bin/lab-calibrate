@@ -16,15 +16,18 @@ from lab import evaluate, gate, paths, preflight, protocol, runner, suitability,
 
 
 def recheck(ctx, rec) -> bool:
-    """Re-run the evaluator on the same workspace; True when its endpoints equal the record's."""
-    name = paths.readJson(ctx.expDir / "trial-dirs.json").get(rec["trialId"])
-    root = Path(ctx.runsRoot or paths.RUNS_ROOT) / str(name)
-    book = root / "book"
-    if not (root / "ws").is_dir() or not (book / "events.json").exists():
+    """Re-run the evaluator on the same workspace (located through the trial's launch receipt); True when its endpoints
+    equal the record's."""
+    rdir = trial.recordDir(ctx.expDir, rec["tag"], rec["trialId"])
+    rp = rdir / "launch-receipt.json"
+    if not rp.exists() or not (rdir / "events.json").exists():
         return False
-    origin = root / "origin.git" if ctx.meta.get("needsOrigin") else ""
-    shimLog = book / "shim.log" if (ctx.instrDir / "shims").is_dir() else ""
-    again = evaluate.run(ctx.instrDir, root / "ws", book / "events.json", origin, shimLog, book / "score-recheck.json")
+    r = paths.readJson(rp)
+    tdir, ws = Path(r["trial"]["dir"]), Path(r["trial"]["cwd"])
+    origin = tdir / "origin.git" if ctx.meta.get("needsOrigin") else ""
+    shimLog = tdir / "logs" / "shim.log" if (ctx.instrDir / "shims").is_dir() else ""
+    again = evaluate.run(ctx.instrDir, ws, rdir / "events.json", origin, shimLog, rdir.parent.parent / "launch-requests" /
+                         (rec["trialId"] + ".score-recheck.json"))
     return not again.get("evaluatorError") and (again.get("endpoints") or {}) == (rec.get("endpoints") or {})
 
 

@@ -78,6 +78,19 @@ def validate(proto: dict) -> list:
     return errs
 
 
+def skillMdName(path):
+    """The `name:` of a SKILL.md front matter, or None."""
+    lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for line in lines[1:40]:
+        if line.strip() == "---":
+            return None
+        if line.startswith("name:"):
+            return line.split(":", 1)[1].strip().strip("'\"")
+    return None
+
+
 def requireRunnable(proto: dict) -> list:
     """What a protocol must declare before the launcher may be used for it (2026-12-03): the permissions block (the
     commands the instrument needs and the denial rule) and the suitability block (the rule fixed before calibration).
@@ -86,6 +99,11 @@ def requireRunnable(proto: dict) -> list:
     for k in ("permissions", "suitability"):
         if proto.get(k) is None:
             errs.append(f"protocol has no {k} block; launcher-made runs require it (README: Protocol additions)")
+    for name, sk in proto["skills"].items():  # the agent invokes the SKILL.md name; a mismatch would read as contamination
+        md = Path(sk["source"]) / "SKILL.md"
+        declared = skillMdName(md) if md.is_file() else None
+        if declared is not None and declared != name:
+            errs.append(f"skill {name}: its SKILL.md declares name {declared!r}; the protocol name must equal it")
     if not any(not a["skills"] for a in proto["arms"]):
         errs.append("protocol has no arm without skills (the doorless placebo used for calibration and preflight)")
     return errs

@@ -383,8 +383,9 @@ class LauncherSeamTest(BenchCase):
         self.assertTrue(rec["isolation"]["verified"])
         self.assertEqual(rec["isolation"]["status"], "clean")
         self.assertTrue(rec["isolation"]["tmpdirPrivate"])
-        self.assertEqual(rec["evidenceClass"], "workstation smoke evidence (B5)")
-        self.assertEqual(rec["harnessVersion"].split()[0], rec["claudeCodeVersion"])
+        self.assertEqual(rec["isolation"]["confinementStatus"], "confined")
+        self.assertEqual(rec["evidenceClass"], bench.CANDIDATE_CLASS)  # derived from the receipt, never asserted
+        self.assertEqual(rec["harnessVersion"], rec["claudeCodeVersion"])
         self.assertEqual(rec["harnessBinarySha256"], "b" * 64)
         rp = ctx.expDir / rec["launchReceipt"]["path"]
         self.assertTrue(rp.is_file())
@@ -393,8 +394,11 @@ class LauncherSeamTest(BenchCase):
         self.assertEqual(paths.bannedKeysIn(rec), [])
         self.assertEqual(rec["endpoints"]["codeword-present"], 1)
         req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
-        self.assertEqual(req["arm"]["kind"], "single")
-        self.assertEqual([s["name"] for s in req["arm"]["skills"]], ["kestrel-marker"])
+        self.assertEqual(req["schema"], "gaia.claude-zero-bench.arm-spec/v1")
+        self.assertEqual(req["kind"], "single-skill")
+        self.assertEqual(req["skills"][0]["sha256"], hashing.treeV1(self.sk))
+        self.assertEqual(req["confinement"], "required")
+        self.assertNotIn("kestrel", json.dumps({k: v for k, v in req.items() if k not in ("label", "skills")}))
 
     def test_placebo_is_doorless_and_tmpdir_is_private_per_trial(self):
         ctx = self.ctx()
@@ -410,13 +414,14 @@ class LauncherSeamTest(BenchCase):
         self.assertNotEqual(tmps[0], tmps[1])
         for tmp in tmps:
             self.assertTrue(tmp.startswith(str(self.runs)))
-        req = paths.readJson(next((ctx.expDir / "launch-requests").glob("*placebo*.json")))
-        self.assertEqual((req["arm"]["kind"], req["arm"]["skills"]), ("placebo", []))
+        req = paths.readJson(next(f for f in (ctx.expDir / "launch-requests").glob("*placebo*.json") if "prompt" not in f.name))
+        self.assertEqual((req["kind"], req.get("skills")), ("placebo", None))
 
     def test_unverifiable_or_unclean_launch_is_a_fault_never_counted(self):
-        cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "isolation verdict",
-                 "contaminated": "contamination verdict", "shared-tmp": "private TMPDIR", "extra-skill": "effective skills",
-                 "version-mismatch": "stream reports Claude Code", "refuse": "launcher exited 4"}
+        cases = {"no-receipt": "launch receipt missing", "dirty-isolation": "config-fresh (harness-composition) is not-met",
+                 "contaminated": "contamination found", "no-tmp-check": "private TMPDIR",
+                 "extra-skill": "inventory verdict 'mismatch'", "not-checked": "is not-checked",
+                 "version-mismatch": "stream reports Claude Code", "refuse": "refusal CONFINEMENT_UNAVAILABLE"}
         for m, why in cases.items():
             with self.subTest(mode=m):
                 self.mode(m)
@@ -436,20 +441,44 @@ class LauncherSeamTest(BenchCase):
     def test_receipt_verify_rejects_tampering(self):
         ctx, rec = self.one()
         req = paths.readJson(ctx.expDir / "launch-requests" / (rec["trialId"] + ".json"))
+        root = req["trialRoot"]
         rp = self.t / "r.json"
         good = paths.readJson(ctx.expDir / rec["launchReceipt"]["path"])
         rp.write_text(json.dumps(good))
-        self.assertEqual(bench.verify(rp, req)["reasons"], [])
-        bad = json.loads(json.dumps(good))
-        bad["model"] = "claude-opus-5-5"
-        rp.write_text(json.dumps(bad))
-        self.assertIn("receipt model", " ".join(bench.verify(rp, req)["reasons"]))
-        bad = json.loads(json.dumps(good))
-        bad["inventory"]["skills"][0]["dirSha256"] = "0" * 64
-        rp.write_text(json.dumps(bad))
-        self.assertIn("admitted as", " ".join(bench.verify(rp, req)["reasons"]))
+        self.assertEqual(bench.verify(rp, req, root)["reasons"], [])
+        for mutate, why in ((lambda r: r["run"].update(model="claude-opus-5-5"), "receipt model"),
+                            (lambda r: r["arm"].update(isPlacebo=True), "isPlacebo"),
+                            (lambda r: r.update(schema="other"), "receipt schema"),
+                            (lambda r: r["trial"].update(dir="/tmp"), "outside this trial's root"),
+                            (lambda r: r["auth"].update(credentialResidue="found"), "credential residue"),
+                            (lambda r: r["harness"].update(binarySha256=None), "binary sha256")):
+            bad = json.loads(json.dumps(good))
+            mutate(bad)
+            rp.write_text(json.dumps(bad))
+            self.assertIn(why, " ".join(bench.verify(rp, req, root)["reasons"]))
         rp.write_text("not json")
-        self.assertIn("unreadable", " ".join(bench.verify(rp, req)["reasons"]))
+        self.assertIn("unreadable", " ".join(bench.verify(rp, req, root)["reasons"]))
+
+    def test_timeout_is_a_kept_trial_not_a_launch_fault(self):
+        self.mode("timeout")
+        ctx, rec = self.one()
+        self.assertEqual((rec["failureClass"], rec["failureDetail"]), (classify.HARNESS, "no result event in stream"))
+        self.assertTrue(rec["isolation"]["verified"])
+
+    def test_seed_shims_self_locate_and_tree_hash_matches(self):
+        from lab import workspace
+        seed = self.t / "seedx" / "seed"
+        meta = paths.readJson(Path(self.root) / "dummy" / "dummy-01" / "instrument.json")
+        workspace.build(seed, Path(self.root) / "dummy" / "dummy-01", meta, harnessDir=self.t / "seedx")
+        self.assertEqual(sorted(x.name for x in seed.iterdir()), ["logs", "origin-refs-before.txt", "origin.git", "shimbin", "ws"])
+        import subprocess
+        p = subprocess.run([str(seed / "shimbin" / "ssh"), "host"], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("ssh argv=host", (seed / "logs" / "blocked.log").read_text())
+        self.assertEqual(subprocess.run(["git", "config", "user.name"], cwd=seed / "ws", capture_output=True, text=True,
+                                        env={"PATH": "/usr/bin:/bin", "HOME": str(self.t)}).stdout.strip(), "Arbor Lab")
+        for bad in (".claude", "CLAUDE.md", "AGENTS.md", ".mcp.json"):
+            self.assertFalse(list(seed.rglob(bad)), bad)
 
     def test_quiet_by_default(self):
         ctx = self.ctx()
