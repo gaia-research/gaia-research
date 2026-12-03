@@ -9,7 +9,7 @@ What had been seen when this was written: no trial of this study. The earlier qu
 - Kind: qualification (subject `qualification/kestrel-marker`; protocol `study` block).
 - Question: does the chain carry 4 trials per arm through claude-zero-bench (receipt v2) to a lint-passing qualification receipt draft? Nothing can come out about any registry skill.
 - Declaration: draft `experiments/czb-acceptance-e2e/arbor-proposal/declaration-draft.fixture-kestrel-marker.json`, canonical digest `28f960271c57043e49977f9064881bf15d9f343ec6f8a1840cf7c5e99039302d` (from `gaia dev arbor lint --strict --json`), claimId `fixture-codeword-written-when-named`.
-- Protocol: `experiments/<exp>/protocol.json`; freeze: `hashes.json` (freezeId `d0704e930a1914ae78f7e8fcd735b9cdc12119404d4137e8033d1d784cafd1aa`).
+- Protocol: `experiments/czb-acceptance-e2e/protocol.json`; freeze: `hashes.json` (freezeId `d0704e930a1914ae78f7e8fcd735b9cdc12119404d4137e8033d1d784cafd1aa`).
 - Models and effort: `claude-haiku-5-5`, effort low. A model is a condition, never pooled.
 - Arms: `placebo` (no skill, empty trigger), `kestrel-named` (skill `kestrel-marker`, trigger `Use the kestrel-marker skill.`); placebo variant route-matched.
 - Primary endpoint per contrast: `codeword-present`; joint endpoint: none (the treatment can only win by doing more: writing the codeword).
