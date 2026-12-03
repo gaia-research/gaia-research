@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab import freeze  # noqa: E402
+from lab import freeze, paths, protocol  # noqa: E402
 
 
 def main():
@@ -15,6 +15,11 @@ def main():
     ap.add_argument("--refreeze", action="store_true",
                     help="allow replacing an existing, different hashes.json; archives the old freeze, gates and trials")
     a = ap.parse_args()
+    errs, warns = protocol.sizeFindings(paths.readJson(a.protocol))  # E2E F7: state the n rule at freeze time
+    if errs:
+        sys.exit("lab-freeze refused: " + "; ".join(errs))
+    for w in warns:
+        print("warning: " + w, file=sys.stderr)
     try:
         out = freeze.write(a.protocol, a.instruments_root, a.refreeze)
     except Exception as exc:

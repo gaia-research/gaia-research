@@ -49,6 +49,8 @@ def main():
         errs = protocol.requireRunnable(ctx.proto)
         if errs:
             raise RuntimeError("; ".join(errs))
+        for w in protocol.sizeFindings(ctx.proto)[1]:
+            print("warning: " + w, file=sys.stderr)
         preflight.requirePass(ctx.expDir, ctx.freezeId)
     except Exception as exc:
         sys.exit(f"lab-run refused: {exc}")

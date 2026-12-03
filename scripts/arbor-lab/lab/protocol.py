@@ -28,8 +28,8 @@ def validate(proto: dict) -> list:
     for name, sk in proto["skills"].items():
         if not NAME_RE.match(name):
             errs.append(f"skill name {name!r} must match {NAME_RE.pattern}")
-        if not Path(sk["source"]).is_absolute():
-            errs.append(f"skills.{name}.source must be an absolute directory")
+        if not isinstance(sk.get("source"), str) or not sk["source"] or sk["source"].startswith("~"):
+            errs.append(f"skills.{name}.source must be an absolute directory or a path relative to the repository root")
     armIds = [a["id"] for a in proto["arms"]]
     if len(set(armIds)) != len(armIds):
         errs.append("arm ids must be unique")
@@ -91,6 +91,32 @@ def skillMdName(path):
     return None
 
 
+MIN_TESTABLE_N = 4  # analyze/stats.minTrials: below 4 counting trials per arm every word is not-testable
+
+
+def isQualification(proto: dict) -> bool:
+    return (proto.get("study") or {}).get("kind") == "qualification"
+
+
+def sizeFindings(proto: dict):
+    """(errors, warnings) for the planned n (E2E finding F7). Rule: the analysis assigns a word other than not-testable
+    only with at least MIN_TESTABLE_N counting trials per arm (PREREG-COMMON Analysis; analyze/stats.minTrials), so
+    `repeats` below it is refused, unless the protocol pre-registers suitability.negativeControl true or is a
+    qualification study, which may run smaller and is then warned that every word will be not-testable."""
+    errs, warns = [], []
+    n = proto.get("repeats")
+    if isinstance(n, int) and n < MIN_TESTABLE_N:
+        why = (f"repeats {n} is below {MIN_TESTABLE_N}, the fewest counting trials per arm for which the analysis can "
+               "assign any word but not-testable")
+        if (proto.get("suitability") or {}).get("negativeControl") or isQualification(proto):
+            warns.append(why + "; allowed only because the protocol is a negative-control or qualification study: every "
+                               "word will be not-testable")
+        else:
+            errs.append(why + f"; raise repeats (and suitability.plannedN) to at least {MIN_TESTABLE_N}, about 15 for an "
+                              "informative 0/1 endpoint at minimum difference 0.3")
+    return errs, warns
+
+
 def requireRunnable(proto: dict) -> list:
     """What a protocol must declare before the launcher may be used for it (2026-12-03): the permissions block (the
     commands the instrument needs and the denial rule) and the suitability block (the rule fixed before calibration).
@@ -106,6 +132,12 @@ def requireRunnable(proto: dict) -> list:
             errs.append(f"skill {name}: its SKILL.md declares name {declared!r}; the protocol name must equal it")
     if not any(not a["skills"] for a in proto["arms"]):
         errs.append("protocol has no arm without skills (the placebo used for calibration and preflight)")
+    errs += sizeFindings(proto)[0]
+    st = proto.get("study") or {}
+    if st.get("kind") == "qualification" and not (str(st.get("subject") or "").startswith("qualification/")
+                                                  and st.get("authorization")):
+        errs.append("a qualification study needs study.subject (qualification/<fixture>) and study.authorization "
+                    "(where the run is authorized, e.g. the campaign PROGRAM.md)")
     from . import bench  # local import: bench imports hashing only, but keep protocol importable on its own
     route = {a["id"]: bench.routeFor(bench.armKind(a, proto)) for a in proto["arms"]}
     for a in proto["arms"]:
@@ -121,10 +153,13 @@ def requireRunnable(proto: dict) -> list:
 
 
 def load(path) -> dict:
+    """Read and validate; relative skill sources come back resolved against the repository root."""
     proto = paths.readJson(path)
     errs = validate(proto)
     if errs:
         raise ProtocolError("invalid protocol: " + "; ".join(errs))
+    for sk in proto["skills"].values():
+        sk["source"] = str(paths.resolveSource(sk["source"]))
     return proto
 
 

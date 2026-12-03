@@ -65,6 +65,34 @@ def recordEvidenceClasses(rows) -> dict:
     return None if set(out) <= {common.evidenceClass} else out
 
 
+def launchedBy(rows, model) -> dict:
+    """What launched this model's counted trials, from the records themselves (E2E finding F8): the launcher versions and
+    Claude Code versions recorded. None when no record names a launcher (every historical, pre-launcher record), so
+    their summaries keep their bytes."""
+    recs = [r["record"] for r in rows if r["counted"] and isinstance(r["record"].get("launcher"), dict)]
+    if not recs:
+        return None
+    return {"launchers": sorted({str(r["launcher"].get("version") or "unrecorded") for r in recs}),
+            "harnessVersions": sorted({str(r.get("claudeCodeVersion") or "unrecorded") for r in recs}), "model": model}
+
+
+def negativeControlOverride(expDir, rows, model) -> dict:
+    """{reason} when this model's counted matrix trials ran under `lab-run --negative-control-override` (gate
+    NEGATIVE_CONTROL_OVERRIDE), the reason taken from the latest run-order file that records one. None otherwise
+    (historical departure-and-cost runs predate the override and keep their Amendment 2 wording)."""
+    if not any(r["counted"] and r["record"].get("gate") == "NEGATIVE_CONTROL_OVERRIDE" for r in rows):
+        return None
+    reason = None
+    for f in sorted(Path(expDir).glob("run-order-*.json")):
+        try:
+            ro = common.readJson(f)
+        except (OSError, ValueError):
+            continue
+        if (ro.get("gate") or {}).get(model) == "NEGATIVE_CONTROL_OVERRIDE" and ro.get("negativeControlOverride"):
+            reason = ro["negativeControlOverride"]
+    return {"reason": reason}
+
+
 def endpointTable(instrument) -> dict:
     return {e["metric"]: e for e in (instrument or {}).get("endpoints", [])}
 
@@ -649,6 +677,16 @@ def analyzeExperiment(protoPath, model, write=True, ctx=None) -> dict:
     classes = recordEvidenceClasses(rows)
     if classes:
         summary["recordEvidenceClasses"] = classes
+    # E2E findings F3 and F8: present only when there is something to say, so historical summaries keep their bytes
+    study = proto.get("study") or {}
+    if study.get("kind") == "qualification":
+        summary["study"] = {"kind": "qualification", "subject": study.get("subject"), "authorization": study.get("authorization")}
+    lb = launchedBy(rows, model)
+    if lb:
+        summary["launchedBy"] = lb
+    nco = negativeControlOverride(expDir, rows, model)
+    if nco:
+        summary["negativeControlOverride"] = nco
     lines = [trialLine(r, table) for r in rows]
     if write:
         out = expDir / "analysis"

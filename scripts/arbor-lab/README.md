@@ -92,8 +92,9 @@ contrast (`analyze/README.md`).
 Skills appear to the agent as `heaven-set:<id>`; arbor-lab maps exactly the names the receipt lists for the arm back to
 the protocol's names (raw name kept as `skillListing` in `events.json`). Any other prefixed name is contamination.
 
-Raw files stay outside the repository: `<runs>/<opaque>/{seed, trials, book}` (default runs root
-`/Users/marcotiongson/arbor-wt/lab-runs`; `--runs-root` overrides; both roots are made absolute). `book/` holds
+Raw files stay outside the repository: `<runs>/<opaque>/{seed, trials, book}`. Runs root: `--runs-root`, else
+`ARBOR_LAB_RUNS`, else `$ARBOR_LAB_WORKTREE/lab-runs`, where `ARBOR_LAB_WORKTREE` defaults to the parent of this
+gaia-research checkout (`paths.REPO_ROOT.parent`); both roots are made absolute. No personal path is built in. `book/` holds
 `launch.json` (schema launch/v2), the copied receipt, `events.json`, `score.json`, `final.diff`, the gzipped stream and
 `record.json`. The compact copy is in `<experiment>/trials/<trial-id>/` (matrix), `trials-calib/` (calibration) or
 `preflight-trials/` (permission preflight).
@@ -101,19 +102,28 @@ Raw files stay outside the repository: `<runs>/<opaque>/{seed, trials, book}` (d
 ## Commands
 
 All take the protocol path; the experiment directory is its parent. `--instruments-root DIR` (or
-`ARBOR_LAB_INSTRUMENTS`) only for fixtures outside `instruments/`.
+`ARBOR_LAB_INSTRUMENTS`) for fixtures outside `instruments/`, e.g. `scripts/arbor-lab/tests/fixtures/instruments`; use
+the same root for every command of the experiment, the analysis tools included (they take the same flag). Skill
+`source` paths in a protocol may be absolute or relative to the repository root (`protocol.load` resolves them).
+
+Launcher auth (`lab-preflight`, `lab-calibrate`, `lab-run`): the launcher reads the operator's login for
+`$CLAUDE_CONFIG_DIR` of the calling shell. A new shell or a Herdr pane does not inherit the controlling session's
+variable; pass `--operator-config-dir DIR` or `--auth-token-file FILE` (both handed to `claude-zero-bench run`, never
+recorded) or export `CLAUDE_CONFIG_DIR`. Never launch `claude` itself to refresh a login.
 
 ```
 bin/lab-freeze    <protocol.json> [--refreeze]
-bin/lab-preflight <protocol.json> --model <id> [--show]
-bin/lab-calibrate <protocol.json> --model <id> [--concurrency 1] [--show-values]
+bin/lab-preflight <protocol.json> --model <id> [--show] [--operator-config-dir DIR | --auth-token-file FILE]
+bin/lab-calibrate <protocol.json> --model <id> [--concurrency 1] [--show-values] [same auth options]
 bin/lab-run       <protocol.json> [--models a,b] [--arms x,y] [--repeats N] [--concurrency 1] [--rerun-faults]
                   [--rerun-trials id1,id2] [--order-only] [--show-endpoints] [--negative-control-override "<reason>"]
 ```
 
 Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin/` invalidates the freeze.
 
-- **lab-freeze** writes `hashes.json` (protocol, instrument files, skill directories and SKILL.md, harness `lab/`,
+- **lab-freeze** refuses `repeats` below 4 (the fewest counting trials per arm for any word but `not-testable`,
+  `protocol.MIN_TESTABLE_N` = `analyze/stats.minTrials`) unless the protocol pre-registers
+  `suitability.negativeControl: true` or `study.kind: qualification`, which are warned instead. It writes `hashes.json` (protocol, instrument files, skill directories and SKILL.md, harness `lab/`,
   `bin/`, `schemas/`) and one `freezeId`. The harness version is **not pinned** (founder ruling 2026-12-03): the freeze
   records `{"launcher": "claude-zero-bench", "harnessVersion": "not pinned; recorded per launch receipt"}`, and every
   record carries the receipt's harness version and binary sha256. `--refreeze` moves the old freeze's files into
@@ -130,8 +140,8 @@ Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin
 - **lab-run** writes `run-order-<UTC>.json` (never overwritten; records launcher, gate and suitability per model, and any
   override) before the first trial. Arms are shuffled per (model, repeat) block with seed sha256(freezeId|model|repeat).
   Skips trial ids with a complete record; `--rerun-faults` moves HARNESS_FAULT, ENVIRONMENT_CONTAMINATION and LAUNCH_FAULT
-  records to `trials-excluded/` and runs them again. On the first QUOTA_OR_AUTH it writes `STOP`, launches nothing more
-  and exits 3. **Quiet by default**: progress lines carry trial id, failure class and wall time; endpoint values go to
+  records to `trials-excluded/` and runs them again. On the first QUOTA_OR_AUTH or ENVIRONMENT_UNAVAILABLE it writes
+  `STOP`, launches nothing more and exits 3; the refused trial stays incomplete and runs again once STOP is removed. **Quiet by default**: progress lines carry trial id, failure class and wall time; endpoint values go to
   files only (`--show-endpoints` prints them). The closing summary gives per model and arm: records, excluded, posture
   denials, construct denials and the Claude Code versions recorded, then one contrast-key line per model and route. `--concurrency` above 1 is refused under
   `launch.confinement: disclosed-none` (siblings would be readable).
@@ -184,14 +194,22 @@ valid for every historical record. v2 adds `launcher {name, version, sha256, com
 sha256, schema, launcherEvidenceClass, executionStatus}`, `harnessVersion`, `harnessBinarySha256`, `isolation {status,
 contaminationStatus, tmpdirPrivate, checks, confinementStatus, confinementBackend, verified, reasons}`,
 `permissionDenialSplit`, `launchContrast`, installed skills with `treeV1`, tag `preflight`, gates `PREFLIGHT` and
-`NEGATIVE_CONTROL_OVERRIDE`, and failure classes `LAUNCH_FAULT`, `POSTURE_DENIAL`, `CONSTRUCT_DENIAL`.
+`NEGATIVE_CONTROL_OVERRIDE`, failure classes `LAUNCH_FAULT`, `POSTURE_DENIAL`, `CONSTRUCT_DENIAL`,
+`ENVIRONMENT_UNAVAILABLE`, and, for a qualification study only, `study {kind: qualification, subject}`.
 
 `evidenceClass` is derived (`bench.evidenceClassFor`): not verified → `unverified launch (excluded as a fault)`;
 launcher `sandboxed-candidate` → `sandboxed-candidate (claude-zero-bench); B5 qualification pending founder`; otherwise
 `workstation smoke evidence (B5)`. Whether a sandboxed candidate counts as a clean sandboxed install is for independent
 qualification and the founder, not for arbor-lab.
 
-Failure classes, all excluded from comparisons: QUOTA_OR_AUTH, HARNESS_FAULT (no result event, timeout, evaluator
+**Launcher refusals that stop the batch** (`classify.REFUSAL_STOPS`). A refusal that means no trial can run in this
+environment is not one more launch fault: `AUTH_UNAVAILABLE` and `AUTH_FAILED` become QUOTA_OR_AUTH;
+`CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, `HARNESS_VERSION_UNREADABLE`, `PROXY_FAILED`, `ANCESTOR_CONTAMINATED` and
+`TRIAL_ROOT_UNUSABLE` become ENVIRONMENT_UNAVAILABLE. Both write STOP, leave the trial incomplete, and the record's
+`failureDetail` names the fix (for auth: `CLAUDE_CONFIG_DIR`, `--operator-config-dir` or `--auth-token-file`). Every
+other refusal (spec, seed, skill, inventory, hook, credential residue) concerns one launch and is LAUNCH_FAULT.
+
+Failure classes, all excluded from comparisons: QUOTA_OR_AUTH, ENVIRONMENT_UNAVAILABLE, HARNESS_FAULT (no result event, timeout, evaluator
 error, denials under the historical rule), ENVIRONMENT_CONTAMINATION (a Skill call naming a skill not in the arm),
 LAUNCH_FAULT, POSTURE_DENIAL, CONSTRUCT_DENIAL (under `exclude`).
 
@@ -202,7 +220,11 @@ Optional in the schema, required by `protocol.requireRunnable` before any launch
 `negativeControl`), and every skill's protocol name equal to its SKILL.md `name:`; a no-skill arm must exist. Optional
 `launch.confinement`: `required` (default; the launcher refuses without OS confinement) or `disclosed-none`. Optional
 `placeboVariant` on a no-skill arm (`route-matched`, the default, or `doorless-floor-of-record`) and `comparison` on a
-contrast (`skill-effect`, the default, or `product-level`).
+contrast (`skill-effect`, the default, or `product-level`). Optional `runner` (who led the run; `lab-receipts` writes it
+into `provenance.runner`) and `study` (`{kind: qualification, subject: qualification/<fixture>, authorization}` for an
+infrastructure qualification on a non-registry fixture: records are marked, drafts are named `*.qualification.*`,
+lint only, never imported; `gaia-arbor-full-pipeline` step 5). `repeats` below 4 is refused unless negative-control
+or qualification (above).
 
 ## Tests and live wiring proof
 

@@ -67,7 +67,7 @@ Grep, Bash; a Bash command is conservatively taken to be a read):
 |---|---|
 | `runs-other-trial` | a path under the runs root whose first segment is an existing directory other than this trial's own |
 | `runs-root` | the bare runs root (listing or searching it reaches the sibling trials) |
-| `upstream`, `research`, `state` | a path under `<worktree>/upstream`, `/research`, `/state` |
+| `upstream`, `research`, `state` | a path under `<worktree>/upstream`, `/research`, `/state`; `research` also covers every checkout of the research repository whatever it is named (`git worktree list` from this checkout, plus this checkout: `scan.researchCheckouts`, E2E finding F14). The extra checkouts are matched but not written into `protectedRoots`, so a scan file without such a read keeps its bytes |
 
 Listed in `notes` and not flagged: a path in `~/.claude/skills` or `~/.cswap` (not in the Amendment 3 list); a protected path
 named by Edit, Write or MultiEdit (a write, not a read); a runs-root path whose first segment is not an existing directory
@@ -162,7 +162,13 @@ installed as `repository@commit:path` with the SKILL.md sha256 (for a suite arm:
 obra/superpowers@<commit>" and the named skill's SKILL.md sha256), the trigger sentence if any, the repeats and the counts of
 recorded, counted, turn-limit and excluded trials, the evidence class, the gate outcome of the cell, on a FAIL the statement
 that the run was a departure-and-cost run under Amendment 2 with the four anchor values, and for human-led claims the unmet
-condition clause quoted. `provenance.observedAt` is the latest end among counting trials of the two arms;
+condition clause quoted. `provenance.runner` (`receipts.runnerText`): for records that name a launcher, "arbor-lab
+freeze <id>; <lead>; trials launched by <launcher versions>, headless Claude Code <versions>, model <id>", where <lead> is
+`lab-receipts --runner`, else the protocol's `runner`, else "lead not recorded"; records that name no launcher (the Arbor
+I campaign) keep the line written for that campaign. Under `lab-run --negative-control-override` the arm definition
+cites the override and its recorded reason instead of the Arbor I "Amendment 2" sentence. A qualification study's draft
+is named `<contrast>.<model>.qualification.receipt.json` and gets a NOTES line: lint only, `check` fails by design, never
+imported. `provenance.observedAt` is the latest end among counting trials of the two arms;
 `provenance.artifacts` are the summary JSON, the trials JSONL, `hashes.json` and the gate file actually used (which may sit in
 another experiment directory for an inherited gate or in an `archive-*` directory), each hashed, with
 `gaia-research/gaia-research:experiments/...` URIs. Measurements, from the primary row: one per metric of the contrast
@@ -173,8 +179,8 @@ words stay in the summary artifact: the contracts have no field for them. Before
 uniqueness, sha256 shapes and the banned key list. Validate a draft with the Tree's read-only verbs:
 
 ```
-cd /Users/marcotiongson/arbor-wt/tree && PYTHONPATH=src python3 -m gaia_cli dev arbor check <absolute draft path>
-cd /Users/marcotiongson/arbor-wt/tree && PYTHONPATH=src python3 -m gaia_cli dev arbor lint  <absolute draft path>
+cd <Tree checkout> && PYTHONPATH=src python3 -m gaia_cli dev arbor check <absolute draft path>
+cd <Tree checkout> && PYTHONPATH=src python3 -m gaia_cli dev arbor lint  <absolute draft path>
 ```
 
 `check` resolves `target.declarationSha256` and `claimId` against the Tree's committed declarations. `lint` is advisory: the
@@ -203,6 +209,13 @@ change when another model's trials are added. No measured value of the campaign 
   version or the mix is reported. The key appears only when there is a mix.
 - `recordEvidenceClasses`: the count of records per evidence class, only when not every record is B5 (trial/v2 records
   derive their class from the launch receipt).
+- `study` (qualification studies only), `launchedBy` (records that name a launcher: launcher and Claude Code versions,
+  model) and `negativeControlOverride` (`{reason}` from the run order, when counted trials ran under
+  `lab-run --negative-control-override`): each present only when it applies, so historical summaries keep their bytes.
+  The markdown opens with "QUALIFICATION ONLY" for a qualification study, says "Pre-registered negative-control run"
+  (not the Arbor I "Amendment 2" wording) under the override, counts gate anchor runs from the gate file (not a fixed
+  "four"), and, for launcher-made records (`launchedBy` present), prints no interval for a row where either arm has
+fewer than 4 values (historical summaries keep their printed intervals and bytes).
 - `contrastKey` on each contrast whose counting trials carry a claude-zero-bench launch receipt (`contrastkey.py`; absent
   for every historical record, so their output is unchanged). Each receipt's `contrast.keySha256` must verify against its
   `contrast.key`; the trials are grouped by the key without `promptSha256` (the arm key: a named arm's prompt carries its

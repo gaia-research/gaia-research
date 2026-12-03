@@ -391,6 +391,23 @@
         }
       },
       "additionalProperties": false
+    },
+    "study": {
+      "type": "object",
+      "description": "Present only for a qualification study (protocol study.kind qualification): the record is qualification-only and speaks about no registry skill.",
+      "required": [
+        "kind",
+        "subject"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "qualification"
+        },
+        "subject": {
+          "type": "string"
+        }
+      }
     }
   }
 }

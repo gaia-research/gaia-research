@@ -129,6 +129,10 @@ def run(spec: dict, proto: dict, expDir, instrDir, meta: dict, freezeId: str, ga
                            classify.QUOTA if quota else classify.HARNESS)
         (book / "traceback.txt").write_text(traceback.format_exc())
         paths.writeJson(book / "record.json", rec)
+    st = proto.get("study") or {}
+    if st.get("kind") == "qualification":  # E2E F3: the record says it is qualification-only, about no registry skill
+        rec["study"] = {"kind": "qualification", "subject": st.get("subject")}
+        paths.writeJson(trialDir / "book" / "record.json", rec)
     dest = recordDir(expDir, spec["tag"], spec["trialId"])
     if dest.exists():  # keep the earlier record (for example a quota stop) as evidence
         kept = Path(expDir) / "trials-excluded"

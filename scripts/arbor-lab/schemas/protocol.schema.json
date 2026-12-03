@@ -258,6 +258,35 @@
       },
       "description": "Skills that are controls (sham), not treatments; project-notes always is."
     },
+    "runner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who led the run, written into receipt drafts as provenance.runner (lab-receipts --runner overrides it). E2E finding F8."
+    },
+    "study": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "Study kind (E2E finding F3). research (the default when absent) or qualification: an infrastructure qualification on a fixture that is not a registry skill. A qualification study needs subject (qualification/<fixture>) and authorization (where it is recorded, e.g. the campaign PROGRAM.md); its records carry study.kind qualification, its drafts are written as *.qualification.* files for lint only and are never imported.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "research",
+            "qualification"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^qualification/[a-z0-9][a-z0-9._-]*$"
+        },
+        "authorization": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "launch": {
       "type": "object",
       "description": "Launcher options for arm specs (claude-zero-bench arm-spec v1). confinement: required (default; the launcher refuses without OS confinement) or disclosed-none (unconfined, recorded as smoke).",
