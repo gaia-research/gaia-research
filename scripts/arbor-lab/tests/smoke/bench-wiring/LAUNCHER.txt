@@ -1,3 +1,11 @@
+EARLIER LAUNCHER RELEASE. These records were made from claude-zero-bench launch-receipt/v1 receipts (scratch install of 76576c2), before
+release 7de342d. Receipt v2 withdrew the launcher class sandboxed-candidate (it overstated isolation: the host-mutation
+and cross-arm channels were open), so their record class `sandboxed-candidate (claude-zero-bench); B5 qualification
+pending founder` is a v1 class, not one a current launch can carry; smoke is the top class on this backend and B5 is not
+established. v1 receipts are unsealed: `claude-zero-bench verify-receipt` reads them on its legacy path with a warning,
+and `claude-zero-bench contrast` accepts only v2. The records stay as written; arbor-lab reads them and labels the
+class in reports. The v2 proof is in ../bench-wiring-3/.
+
 These records were made 2026-12-03 with a scratch install of claude-zero-bench at 76576c2 (git archive into
 /tmp/czb-76576c2, RELEASE.json written by arbor-lab, gitDirty false), before the launcher was final. That launcher had
 no route-matched placebo: the placebo here is the doorless floor (kind placebo, route floor), so its listing differs from
