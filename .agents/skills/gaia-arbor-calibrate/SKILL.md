@@ -19,8 +19,12 @@ the planned n? Rules: Arbor I `PREREG-COMMON.md` ("Calibration", Amendments 2 an
 
 **Canonical-launcher rule.** Every trial, the preflight probe and the calibration runs included,
 is launched by `claude-zero-bench` (founder brief 2026-12-03). arbor-lab has no native launch path:
-without the launcher the commands refuse, and you never launch `claude` yourself instead. Put the
-launcher on PATH or set `ARBOR_LAB_BENCH=<path to claude-zero-bench>`.
+without the launcher the commands refuse, and you never launch `claude` yourself instead. Use the
+installed release on PATH (`~/.local/bin/claude-zero-bench`, built clean from gaia-skill-heaven
+948a54d or later); `ARBOR_LAB_BENCH` is only for the test double. Calibration and the preflight
+probe run on the protocol's placebo arm in its declared variant: `route-matched` by default (kind
+`route-matched-placebo`, the curated route the skill arms ride), so the baseline is measured on the
+same route and residual surface as the treatment arms.
 
 ## When to use
 
@@ -93,10 +97,12 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
 
 ## Failure states
 
-- **`claude-zero-bench was not found` / does not answer.** Install it or set `ARBOR_LAB_BENCH`.
-  Never launch `claude` directly.
+- **`claude-zero-bench was not found` / does not answer.** Install the release on PATH. Never
+  launch `claude` directly.
 - **A calibration run is LAUNCH_FAULT.** The launch receipt was missing, unverifiable or unclean
-  (reasons in the record's `isolation.reasons`); the class is `invalid`. Fix the launcher side,
+  (reasons in the record's `isolation.reasons`, including a not-met `launcher-commit-clean` from a
+  dirty or unknown launcher build, or a route or placebo variant that does not match the arm); the
+  class is `invalid`. Fix the launcher side,
   refreeze if `lab/` changed, and report the first outcome.
 - **Preflight FAIL with a posture denial.** The adopted posture `dontAsk-allowlist` blocks an
   instrument command. Do not calibrate.

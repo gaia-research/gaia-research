@@ -81,6 +81,14 @@
           },
           "trigger": {
             "type": "string"
+          },
+          "placeboVariant": {
+            "type": "string",
+            "enum": [
+              "route-matched",
+              "doorless-floor-of-record"
+            ],
+            "description": "For an arm with no skills: route-matched (default; kind route-matched-placebo, the curated route with an empty heaven-set, the placebo for skill-effect contrasts) or doorless-floor-of-record (kind placebo, the floor route, for product-level comparisons only)."
           }
         }
       }
@@ -113,6 +121,14 @@
           },
           "arborTarget": {
             "type": "object"
+          },
+          "comparison": {
+            "type": "string",
+            "enum": [
+              "skill-effect",
+              "product-level"
+            ],
+            "description": "skill-effect (default): both arms must share one launcher contrast key except the prompt, which may differ only by the arms' pre-registered triggers. product-level: a mixed-route comparison (product floor or doorless floor), recorded as such; never a skill-effect claim."
           }
         }
       }

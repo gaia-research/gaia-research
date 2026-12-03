@@ -80,3 +80,31 @@ Markdown: the 18 summaries differ only by the added "- Fixture suitability:" lin
 column). No `harnessVersionMix` or `recordEvidenceClasses` key appears (every counted Arbor I trial recorded Claude Code
 2.1.334 and the B5 class). No `trials-<model>.jsonl`, `contamination.json`, measurement, interval, word, count, gate
 status or recommendation differs. Committed analysis files were left as recorded.
+
+## 2026-12-03: contrast-key grouping, route-matched placebo, deterministic seed (claude-zero-bench 948a54d)
+
+The final launcher release (gaia-skill-heaven 948a54d, installed on PATH) adds the arm kind `route-matched-placebo` (the
+curated route with an empty `heaven-set`), `arm.route`, `arm.placeboVariant`, `inventory.residualSurface`,
+`composition.benchSettings`, `contrast.key` and `contrast.keySha256`, and the check `launcher-commit-clean`. arbor-lab
+(branch research/arbor-bench-integration-2, bbafd4e):
+
+- An arm without skills launches as the route-matched placebo unless it declares `placeboVariant:
+  doorless-floor-of-record`; `protocol.requireRunnable` refuses a contrast across routes unless it is declared
+  `comparison: product-level`. The receipt's route, placebo variant and key sha256 are verified; a not-met
+  `launcher-commit-clean` is LAUNCH_FAULT. Records carry `launchContrast {route, placeboVariant, keySha256,
+  armKeySha256}`.
+- The workspace seed is committed with fixed git dates and an index rebuilt from HEAD (`workspace.SEED_DATE`), so every
+  trial of one freeze has the same seed tree hash, and therefore one contrast key per arm route. Before, the commit date
+  made the seed tree hash differ per trial.
+- The analysis (`analyze/contrastkey.py`) groups each contrast's counting trials by the key without `promptSha256` and
+  checks each prompt against the arm's pre-registered trigger; the launcher's own key includes the prompt, so its
+  `contrast` verb refuses every named arm against its placebo. A mixed key is a recorded refusal: `not-testable`, no
+  receipt draft, trials outside the largest key named. `lab-run --rerun-trials id1,id2` reruns exactly those, moving the
+  old records to `trials-excluded/`; `lab-run` prints the key count per model and route.
+
+Historical records carry no launch receipt, so no contrast key is computed for them. **Invariance proof.** The committed
+experiments directory was copied twice into a scratch directory; the tools at ee0031f (`git archive`) ran
+`tools/lab-score-all` on copy A and the tools at bbafd4e on copy B; `tools/lab-compare-outputs A B`: files differing: 0.
+Committed analysis files were left as recorded. Live wiring proof with the installed launcher:
+`scripts/arbor-lab/tests/smoke/bench-wiring-2/` (one route-matched placebo calibration, one skill arm, claude-haiku-5-5;
+both sandboxed-candidate, one arm key).

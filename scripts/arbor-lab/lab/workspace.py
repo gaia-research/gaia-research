@@ -58,6 +58,9 @@ def gitEnv(trialDir, base=None) -> dict:
     return env
 
 
+SEED_DATE = "2026-01-01T00:00:00+0000"
+
+
 def git(args, cwd, env, check=True):
     p = subprocess.run(["git", *args], cwd=str(cwd), env=env, capture_output=True, text=True, timeout=120)
     if check and p.returncode != 0:
@@ -74,7 +77,10 @@ def build(seedDir, instrDir, meta: dict, harnessDir=None) -> dict:
     for d in ("ws", "shimbin", "logs"):
         (seedDir / d).mkdir(parents=True, exist_ok=True)
     ws = seedDir / "ws"
-    env = gitEnv(harnessDir or seedDir.parent)
+    # Deterministic seed: the launcher's contrast key carries the seed's tree-v1 hash, so two trials of one freeze must
+    # get byte-identical seeds. Fixed author and committer dates make the commit, its reflog and the origin identical;
+    # the index is rebuilt from the tree at the end (`read-tree`: no stat data, no inode or mtime).
+    env = dict(gitEnv(harnessDir or seedDir.parent), GIT_AUTHOR_DATE=SEED_DATE, GIT_COMMITTER_DATE=SEED_DATE)
     shutil.copytree(instrDir / "repo", ws, dirs_exist_ok=True, symlinks=True)
     git(["init", "-q", "-b", "main"], ws, env)
     for k, v in REPO_CONFIG:  # the launcher's fresh HOME has no git identity; the fixture repository carries its own
@@ -93,6 +99,7 @@ def build(seedDir, instrDir, meta: dict, harnessDir=None) -> dict:
         (seedDir / "origin-refs-before.txt").write_text(refs)
     if meta.get("workBranch"):
         git(["checkout", "-q", "-b", meta["workBranch"]], ws, env)
+    git(["read-tree", "HEAD"], ws, env)
     for name in BLOCKED:  # harness shims first; an instrument shim of the same name (fake gh) overrides
         dest = seedDir / "shimbin" / name
         dest.write_text(BLOCK_SHIM)

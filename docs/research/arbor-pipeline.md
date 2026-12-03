@@ -18,8 +18,23 @@ launch receipt, evaluates and records. There is no native launch path and no fal
 launcher `lab-preflight`, `lab-calibrate` and `lab-run` refuse. A missing, unverifiable or unclean
 receipt makes the trial LAUNCH_FAULT, excluded. The harness version is not pinned; each receipt
 records it with the binary sha256 and the analysis compares arms within one version or reports the
-mix. A record's evidence class is derived from its receipt (`trial/v2`). Hard stop H8 of
+mix. A record's evidence class is derived from its receipt (`trial/v2`); a dirty or unknown
+launcher build (`launcher-commit-clean` not met) is LAUNCH_FAULT. Hard stop H8 of
 `gaia-arbor-full-pipeline`; details in `scripts/arbor-lab/README.md`.
+
+**Placebo variants and contrast keys** (release 948a54d, installed at
+`~/.local/bin/claude-zero-bench`). The placebo of a skill-effect contrast is the route-matched
+placebo (`placeboVariant: route-matched`, the default; launcher kind `route-matched-placebo`: the
+curated route with an empty `heaven-set`, argv and env identical to a skill arm). The doorless
+floor (`placeboVariant: doorless-floor-of-record`, kind `placebo`) serves only contrasts declared
+`comparison: product-level`; the protocol check refuses a skill-effect contrast across routes. Each
+receipt carries `contrast.key` and `contrast.keySha256`; the analysis groups every contrast's
+counting trials by that key without the prompt (each prompt is checked against the arm's
+pre-registered trigger instead, since a named arm's prompt carries its trigger). One key: the
+contrast is `matched`. More than one (for example a built-in slash-command list that varied between
+launches): `refused`, its words `not-testable`, no receipt draft, and the trials outside the
+largest key named for `lab-run --rerun-trials`. Never pooled. Live wiring proof:
+`scripts/arbor-lab/tests/smoke/bench-wiring-2/`.
 
 **Every calibration ends in exactly one fixture-suitability class**, by the protocol's frozen
 `suitability` rule (`scripts/arbor-lab/lab/suitability.py`): `invalid` (a fault, contamination,
@@ -31,7 +46,7 @@ negative-control study (`lab-run --negative-control-override "<reason>"`, record
 record). Analysis and roll-up label every (experiment, model) with its class; Arbor I cells are
 labelled retrospectively and are never informative.
 
-Commands, from the gaia-research root (launcher on PATH or `ARBOR_LAB_BENCH=<path>`):
+Commands, from the gaia-research root (the installed launcher on PATH; `ARBOR_LAB_BENCH` is only for the test double):
 
 ```
 scripts/arbor-lab/bin/lab-freeze    experiments/<exp>/protocol.json

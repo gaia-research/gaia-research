@@ -56,7 +56,7 @@ def archiveStale(expDir, tid, tag, oldFreezeId) -> Path:
 
 
 def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFaults=False, log=print, showEndpoints=False,
-            extraSpec=None) -> list:
+            extraSpec=None, rerunTrials=()) -> list:
     """Run the entries that lack a complete record for the CURRENT freeze. Stops launching after the first QUOTA_OR_AUTH
     or the first time the freeze no longer matches the disk. Quiet by default: progress lines carry the trial id, the
     failure class and the wall time; endpoint values go only to files unless showEndpoints is set, so an orchestrating
@@ -78,7 +78,8 @@ def execute(ctx: Context, entries: list, gateLabelFor, concurrency=1, rerunFault
         if trial.isComplete(ctx.expDir, tid, ctx.freezeId, tag):
             rdir = trial.recordDir(ctx.expDir, tag, tid)
             old = paths.readJson(rdir / "record.json")
-            if rerunFaults and old.get("failureClass") in (classify.HARNESS, classify.CONTAM, classify.LAUNCH):
+            if (rerunFaults and old.get("failureClass") in (classify.HARNESS, classify.CONTAM, classify.LAUNCH)) or tid in rerunTrials:
+                # rerunTrials: named trial ids (a contrast-key refusal lists them); the old record is kept, never deleted
                 n = len(list((ctx.expDir / "trials-excluded").glob(tid + ".*"))) + 1 if (ctx.expDir / "trials-excluded").exists() else 1
                 dest = ctx.expDir / "trials-excluded" / f"{tid}.{n}"
                 dest.parent.mkdir(exist_ok=True)
@@ -146,3 +147,23 @@ def armSummary(recs) -> list:
     return [f"  {m} {x}: {c['records']} records, {c['excluded']} excluded from comparisons, "
             f"{c['posture']} with a posture denial, {c['construct']} with a construct denial, "
             f"Claude Code {', '.join(sorted(c['versions'])) or 'unknown'}" for (m, x), c in sorted(byArm.items())]
+
+
+def keySummary(recs) -> list:
+    """Per model: how many launcher contrast keys (prompt excluded) the counting records span, per route. More than one
+    on a route means some contrast on it will be refused by the analysis; the trials outside the largest group are
+    listed for `--rerun-trials`. Counts and ids only."""
+    out, byModel = [], {}
+    for r in recs:
+        lc = r.get("launchContrast") or {}
+        if r.get("countsInComparison") and lc.get("armKeySha256"):
+            byModel.setdefault((r["model"], lc.get("route")), {}).setdefault(lc["armKeySha256"], []).append(r["trialId"])
+    for (m, route), groups in sorted(byModel.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        if len(groups) == 1:
+            out.append(f"  {m} route {route}: one contrast key across {len(next(iter(groups.values())))} counting records")
+        else:
+            largest = max(groups.values(), key=len)
+            others = sorted(t for g in groups.values() if g is not largest for t in g)
+            out.append(f"  {m} route {route}: {len(groups)} contrast keys; contrasts on this route will be refused until "
+                       f"these are rerun (--rerun-trials {','.join(others)})")
+    return out

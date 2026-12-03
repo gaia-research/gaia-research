@@ -1,0 +1,5 @@
+These records were made 2026-12-03 with a scratch install of claude-zero-bench at 76576c2 (git archive into
+/tmp/czb-76576c2, RELEASE.json written by arbor-lab, gitDirty false), before the launcher was final. That launcher had
+no route-matched placebo: the placebo here is the doorless floor (kind placebo, route floor), so its listing differs from
+the skill arm's. The scratch install has since been removed. The proof with the installed release 948a54d is in
+../bench-wiring-2/.

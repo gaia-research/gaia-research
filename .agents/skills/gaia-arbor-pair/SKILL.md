@@ -19,9 +19,12 @@ items 7 and 11 and Amendment 4 item 2. Running and scoring use the commands in
 `gaia-arbor-benchmark`; this skill adds only what differs.
 
 Every arm is launched by `claude-zero-bench` (H8). arbor-lab maps protocol arms to launcher kinds:
-no skills is `placebo`, the project-notes sham is `sham-skill`, one skill `single-skill`, two
+no skills is `route-matched-placebo` (the curated route with an empty `heaven-set`; the doorless
+floor `placebo` only when the arm declares `placeboVariant: doorless-floor-of-record` for a
+product-level contrast), the project-notes sham is `sham-skill`, one skill `single-skill`, two
 `skill-pair`, more `suite`. Both skills of a pair are admitted to the same session as
-`heaven-set:<name>`. Treatment arms run only when the calibration class is `informative`
+`heaven-set:<name>`. Every arm of a pair study then shares one route and one contrast key (prompt
+excepted); the analysis refuses a contrast whose trials span more than one key. Treatment arms run only when the calibration class is `informative`
 (`gaia-arbor-calibrate`); a pair designed on a saturated fixture runs only as a pre-registered
 negative-control study (`lab-run --negative-control-override "<reason>"`).
 
@@ -44,7 +47,7 @@ negative-control study (`lab-run --negative-control-override "<reason>"`).
 ## Steps
 
 1. **Pick arms from the archetype** (CANDIDACY section 4). P is always the same-harness no-skill
-   placebo (B2):
+   placebo (B2), route-matched (`placeboVariant: route-matched`, the default):
 
    | Relation | Smallest valid arms | Primary endpoint |
    |---|---|---|

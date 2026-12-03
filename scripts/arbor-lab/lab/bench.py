@@ -34,6 +34,16 @@ POSTURE = "dontAsk-allowlist"          # arbor-lab's adopted permission posture,
 CHECK_OK = {"met", "met-with-residual", "not-applicable"}
 TMP_CHECK = re.compile(r"tmp", re.I)  # the isolation check that asserts the private TMPDIR
 
+PLACEBO_KINDS = ("placebo", "route-matched-placebo")
+VARIANT = {"placebo": "doorless-floor-of-record", "route-matched-placebo": "route-matched"}
+
+
+def routeFor(kind: str) -> str:
+    """The launcher's route for an arm kind (claude-zero-bench 948a54d): the doorless placebo rides the floor, the
+    product floor its own route, every other kind (skill arms and the route-matched placebo) the curated route."""
+    return {"placebo": "floor", "product-floor": "product-floor"}.get(kind, "curated")
+
+
 UNVERIFIED_CLASS = "unverified launch (excluded as a fault)"
 SMOKE_CLASS = "workstation smoke evidence (B5)"
 CANDIDATE_CLASS = "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder"
@@ -69,15 +79,18 @@ def identity(launcher: str) -> dict:
 
 
 def armKind(arm: dict, proto: dict) -> str:
-    """Launcher arm kind. A protocol arm may name its kind; otherwise: no skill = placebo (the doorless floor), only
-    control skills = sham-skill, one = single-skill, two = skill-pair, more = suite when the arm names a suite id, else
-    ordered-composition. product-floor is never derived, so a product comparison can never be mislabelled the placebo."""
+    """Launcher arm kind. A protocol arm may name its kind; otherwise: no skill = a placebo, by default the
+    route-matched placebo (the skill arms' curated route with an empty heaven-set: the placebo for skill-effect
+    contrasts); `placeboVariant: doorless-floor-of-record` asks for the doorless floor (kind placebo, for product-level
+    comparisons). Only control skills = sham-skill, one = single-skill, two = skill-pair, more = suite when the arm
+    names a suite id, else ordered-composition. product-floor is never derived, so a product comparison can never be
+    mislabelled the placebo."""
     if arm.get("kind"):
         return arm["kind"]
     s = arm["skills"]
     controls = set(proto.get("controlSkills") or []) | {"project-notes"}
     if not s:
-        return "placebo"
+        return "placebo" if arm.get("placeboVariant") == "doorless-floor-of-record" else "route-matched-placebo"
     if all(x in controls for x in s):
         return "sham-skill"
     if len(s) == 1:
@@ -93,7 +106,7 @@ def specFor(*, label, arm, proto, model, effort, tools, maxTurns, timeoutSeconds
     writes it into the trial directory, argv or environment."""
     kind = armKind(arm, proto)
     spec = {
-        "schema": SPEC_SCHEMA, "label": label, "kind": kind, "model": model, "effort": effort,
+        "schema": SPEC_SCHEMA, "label": label, "kind": kind, "route": routeFor(kind), "model": model, "effort": effort,
         "permission": {"posture": POSTURE}, "tools": list(tools), "maxTurns": int(maxTurns),
         "timeoutSeconds": max(10, int(timeoutSeconds)),
         "prompt": {"file": str(promptFile), "sha256": hashing.sha256File(promptFile)},
@@ -224,8 +237,17 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
         why.append(f"inventory verdict {get(r, 'inventory', 'verdict')!r}, not match")
     if get(r, "auth", "credentialResidue") == "found":
         why.append("credential residue found in the trial")
-    if get(r, "arm", "isPlacebo") is not (spec["kind"] == "placebo"):
+    if get(r, "arm", "isPlacebo") is not (spec["kind"] in PLACEBO_KINDS):
         why.append("receipt arm isPlacebo does not match the requested kind")
+    if get(r, "arm", "placeboVariant") != VARIANT.get(spec["kind"]):
+        why.append(f"receipt arm placeboVariant {get(r, 'arm', 'placeboVariant')!r} does not match kind {spec['kind']}")
+    if get(r, "arm", "route") != routeFor(spec["kind"]):
+        why.append(f"receipt arm route {get(r, 'arm', 'route')!r} is not {routeFor(spec['kind'])!r} for kind {spec['kind']}")
+    key, ksha = get(r, "contrast", "key"), get(r, "contrast", "keySha256")
+    if not isinstance(key, dict) or not ksha:
+        why.append("receipt carries no contrast key")
+    elif keySha(key) != ksha:
+        why.append("receipt contrast.keySha256 does not match its contrast.key")
     if get(r, "arm", "isProductFloorComparison") is not (spec["kind"] == "product-floor"):
         why.append("receipt arm isProductFloorComparison does not match the requested kind")
     if get(r, "arm", "kind") != spec["kind"]:
@@ -243,6 +265,21 @@ def verify(receiptPath, spec: dict, trialRoot) -> dict:
         why.append("receipt names no stream artifact")
     out["ok"] = not why
     return out
+
+
+def keySha(key: dict) -> str:
+    """sha256 of a contrast key as the launcher computes it (JSON.stringify: insertion order, no spaces)."""
+    return hashing.sha256Bytes(json.dumps(key, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+ARM_KEY_EXCLUDES = ("promptSha256",)
+
+
+def armKeyOf(key: dict) -> dict:
+    """The contrast key without the prompt: in an Arbor protocol the arm's trigger sentence is part of the manipulated
+    arm (a named arm's prompt is the task plus `Use the <skill> skill.`), so arms are compared on everything else and
+    the prompt is checked separately against the frozen protocol (analyze/contrastkey.py)."""
+    return {k: v for k, v in key.items() if k not in ARM_KEY_EXCLUDES}
 
 
 def unmaskedContamination(r) -> list:
@@ -293,6 +330,7 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
                           "launcherEvidenceClass": r.get("evidenceClass"),
                           "executionStatus": get(r, "execution", "status")},
         "harnessVersion": get(r, "harness", "version"),
+        "launchContrast": launchContrast(r),
         "harnessBinarySha256": get(r, "harness", "binarySha256"),
         "isolation": {"status": "clean" if verdict["ok"] else "not verified",
                       "contaminationStatus": ("not scanned" if not isinstance(contam, list) else "clean" if not contam
@@ -304,6 +342,16 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
                       "confinementBackend": get(r, "isolation", "osConfinement", "backend"),
                       "verified": verdict["ok"], "reasons": list(verdict["reasons"])},
     }
+
+
+def launchContrast(r):
+    """The receipt's contrast identity, copied into the record: route, placebo variant, the launcher's keySha256 and the
+    arm key (without the prompt) that arbor-lab groups contrasts by. None without a key."""
+    key = get(r, "contrast", "key")
+    if not isinstance(key, dict):
+        return None
+    return {"route": get(r, "arm", "route"), "placeboVariant": get(r, "arm", "placeboVariant"),
+            "keySha256": get(r, "contrast", "keySha256"), "armKeySha256": keySha(armKeyOf(key))}
 
 
 def confinement(r):

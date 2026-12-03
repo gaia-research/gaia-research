@@ -23,11 +23,14 @@ is `instrument-contract.md` (sibling file). The protocol schema is
 
 **Canonical-launcher rule.** Every arm this protocol defines will be launched by
 `claude-zero-bench` (founder brief 2026-12-03); arbor-lab has no native launch path. The protocol
-therefore describes arms the launcher can express: kinds placebo, sham-skill, single-skill,
-skill-pair, ordered-composition, suite; posture `dontAsk-allowlist`; OS confinement `required`
-unless `launch.confinement: disclosed-none` is pre-declared (then concurrency stays 1 and every
-record is smoke). The harness version is not pinned: it is recorded per launch receipt, and the
-analysis compares arms within one recorded version or reports the mix.
+therefore describes arms the launcher can express: kinds route-matched-placebo, placebo (the
+doorless floor), sham-skill, single-skill, skill-pair, ordered-composition, suite; posture
+`dontAsk-allowlist`; OS confinement `required` unless `launch.confinement: disclosed-none` is
+pre-declared (then concurrency stays 1 and every record is smoke). The harness version is not
+pinned: it is recorded per launch receipt, and the analysis compares arms within one recorded
+version or reports the mix. Each receipt carries a contrast key (route, launcher, harness, settings,
+model, seed, fixture, residual surface and more); the analysis compares only arms with one key
+(prompt excepted) and records anything else as a refusal.
 
 ## When to use
 
@@ -43,7 +46,9 @@ analysis compares arms within one recorded version or reports the mix.
 
 ## Preconditions
 
-- `claude-zero-bench --version` answers (or `ARBOR_LAB_BENCH` names it).
+- `claude-zero-bench --version` answers: the installed release on PATH
+  (`~/.local/bin/claude-zero-bench`, release 948a54d or later, `RELEASE.json gitDirty:false`).
+  `ARBOR_LAB_BENCH` is only for the test double.
 - The campaign pre-registration is committed.
 
 ## Steps
@@ -73,14 +78,18 @@ analysis compares arms within one recorded version or reports the mix.
      happens before any run and is recorded (Arbor I Amendment 1 item 4).
 3. **Fix the arms** in `protocol.json` `arms` (ids, `skills`, `trigger`):
    - `placebo`: no skill, empty trigger. It is the placebo of record (B2) and the only control a
-     receipt may use.
+     receipt may use. Declare its `placeboVariant`: `route-matched` (the default when omitted; the
+     launcher kind `route-matched-placebo`: the curated route with an empty `heaven-set`, argv and
+     env identical to a skill arm) for every skill-effect contrast, or `doorless-floor-of-record`
+     (kind `placebo`, the floor route) only for a product-level comparison. `placeboVariant` is
+     allowed only on an arm without skills.
    - `<skill>-named`: skill installed, trigger `Use the <name> skill.`; `<skill>-installed`: skill
      installed, empty trigger (activation is the measurement).
    - The protocol key of every skill equals its SKILL.md `name:` (the launcher admits it as
      `heaven-set:<name>` and arbor-lab maps that back; `protocol.requireRunnable` refuses otherwise).
-     Note for the report: skill arms run on the launcher's curated route, whose listing keeps the
-     bundled `design`, `doctor` and `plugin-authoring` skills; the doorless placebo's floor route
-     does not list them. A sham arm shares the skill arms' route.
+     Skill, sham and route-matched placebo arms share the curated route, whose residual surface
+     keeps the named residual skills `design` and `doctor` (built-in plugins are removed by the
+     launcher's bench settings); the doorless floor does not list them.
    - `sham-named` with `scripts/arbor-lab/control-skills/project-notes` when the main contrast is a
      named skill against the placebo on a behaviour. It is never offered as a receipt.
    - Pair and suite arms: see `gaia-arbor-pair`.
@@ -88,7 +97,11 @@ analysis compares arms within one recorded version or reports the mix.
    one `primary`, and an `arborTarget` (`kind` single or edge, pins, `declarationSha256`,
    `claimId`). Only that primary can move a recommendation (Amendment 3 item 5). Declare, in the
    pre-registration, a joint endpoint for every contrast where an arm could win the primary by doing
-   less (stalling, writing nothing): Amendment 3 item 6 has the four used tonight.
+   less (stalling, writing nothing): Amendment 3 item 6 has the four used tonight. A contrast's
+   `comparison` is `skill-effect` (the default) or `product-level`; `protocol.requireRunnable`
+   refuses a skill-effect contrast whose two arms ride different launcher routes (for example a
+   skill arm against the doorless floor). Only a `product-level` contrast may span routes, and its
+   report says so.
 5. **Fix the decision rule** (`decisionRule`): the interval, the margins (0.30 for booleans, 0.15
    of the range otherwise, 25% of the control mean for cost measures), the four words
    `difference-observed`, `no-difference-observed`, `inconclusive`, `not-testable`, and the
