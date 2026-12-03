@@ -9,7 +9,9 @@ The founder approved the payload proposal as a **working proposal** on 2026-12-0
 - Examples: `docs/research/hh-result-payload.examples/` (a prediction record, and the same rows wrongly claimed as a stamp candidate, which the rules reject)
 - Proposal checker: `scripts/hh-result-proposal/check.py` (an illustration; not wired into CI)
 
-Branch `research/arbor-payload-contract` in this repository. No stamp exists and nothing here is ratified.
+On draft PR #349 (branch `research/arbor-i-campaign-20261203`). No stamp exists and nothing here is ratified.
+
+Launch receipts are now defined: Claude Zero Bench (B7, gaia-research/gaia-skill-heaven#311) writes `gaia.claude-zero-bench.launch-receipt/v2`, whose `b5.status` is the field a stamp candidate needs to show `established`. On the current workstation backend every receipt says `not-established`, so no result can be a stamp candidate yet.
 
 **What it proposes, in one paragraph.** Research publishes one closed record per skill pin. `gaia.hh-acceptance/v1.resultDigest` is the Tree canonical digest of that record, and `indexVersion` is its schema id. Neither Tree envelope changes. The record carries the fifteen R1 rows, the derived verdicts and no continuous number (Q3: no score in v1). It holds one `results[]` entry per **recorded** scope (harness version and binary hash, model, effort, launcher, launch receipts, freeze ids), so applicability is the recorded set, with no pin and no inference to other versions. Rows cite trial evidence by receipt digest, summary digest, contrast, word, calibration class and n; intervals stay in the research summary. A stamp candidate needs Claude Zero Bench launch receipts (B7), clean sandboxed installs (B5), two or more labelers, and informative clean evidence on every load-bearing row. Anything else is a prediction record and never projects. The Tree would store the payload bytes as an immutable source, re-derive the verdicts itself, and project only verdicts and scope; it fails closed to `unavailable-unsupported-payload` otherwise. Q4 (compaction) stays open, unmeasured.
 
