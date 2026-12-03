@@ -22,10 +22,12 @@ TRIAL_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
 def instrumentsRoot(override=None) -> Path:
+    """Absolute always: the evaluator runs with the trial's book/ as its working directory, so a relative root (as
+    typed on the command line) would name a path that does not exist there (found by the 2026-12-03 live wiring run)."""
     if override:
-        return Path(override)
+        return Path(override).resolve()
     env = os.environ.get("ARBOR_LAB_INSTRUMENTS")
-    return Path(env) if env else LAB_DIR / "instruments"
+    return Path(env).resolve() if env else LAB_DIR / "instruments"
 
 
 def bannedKeysIn(obj, found=None, prefix=""):

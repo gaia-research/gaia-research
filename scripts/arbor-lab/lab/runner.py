@@ -37,7 +37,7 @@ class Context:
         self.protoPath = Path(protoPath).resolve()
         self.expDir = self.protoPath.parent
         self.instrumentsRoot = instrumentsRoot
-        self.runsRoot = runsRoot
+        self.runsRoot = str(Path(runsRoot).resolve()) if runsRoot else None  # absolute for the launcher's trialRoot
         self.freezeId = freeze.verify(self.protoPath, instrumentsRoot)
         stored = paths.readJson(self.expDir / "hashes.json")
         self.expectedSkills = {n: v["dirSha256"] for n, v in stored["skills"].items()}

@@ -413,7 +413,7 @@ class LauncherSeamTest(BenchCase):
             self.assertNotIn("ENVNAME=HERDR_SOCKET_PATH", out)
         self.assertNotEqual(tmps[0], tmps[1])
         for tmp in tmps:
-            self.assertTrue(tmp.startswith(str(self.runs)))
+            self.assertTrue(tmp.startswith(str(self.runs.resolve())))
         req = paths.readJson(next(f for f in (ctx.expDir / "launch-requests").glob("*placebo*.json") if "prompt" not in f.name))
         self.assertEqual((req["kind"], req.get("skills")), ("placebo", None))
 
@@ -475,6 +475,19 @@ class LauncherSeamTest(BenchCase):
         with self.assertRaises(SystemExit):  # siblings would be readable without confinement
             runner.execute(self.ctx(), self.entries(ctx, ("placebo", "kestrel-named"), n=2), lambda e: "PASS", concurrency=2,
                            log=lambda *_: None)
+
+    def test_relative_roots_reach_the_evaluator_as_absolute_paths(self):
+        # live wiring run 2026-12-03: `--instruments-root tests/fixtures/instruments` made the evaluator (cwd book/)
+        # look for evaluate.py under book/tests/... and every trial was a HARNESS_FAULT
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        os.chdir(Path(self.root).parent)
+        ctx = runner.Context(self.pp, Path(self.root).name, os.path.relpath(self.runs))
+        self.assertTrue(ctx.instrDir.is_absolute())
+        self.assertTrue(Path(ctx.runsRoot).is_absolute())
+        rec = runner.execute(ctx, self.entries(ctx, ("kestrel-named",)), lambda e: "PASS", log=lambda *_: None)[0]
+        self.assertIsNone(rec["failureClass"], rec["failureDetail"])
+        self.assertEqual(rec["endpoints"]["codeword-present"], 1)
 
     def test_receipt_verify_rejects_tampering(self):
         ctx, rec = self.one()
