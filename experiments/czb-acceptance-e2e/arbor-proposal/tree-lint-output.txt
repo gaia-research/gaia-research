@@ -1,0 +1,7 @@
+Arbor lint /Users/marcotiongson/arbor-wt/research-accept/experiments/czb-acceptance-e2e/arbor-proposal/named-vs-placebo.claude-haiku-5-5.qualification.receipt.json
+schema gaia.arbor-benchmark-receipt/v1  sha256:499adeb62b52fba8160e2509d23924a89502c6b60f9fb77dc4822617856df116
+note     $.target.declarationSha256  target declaration not in the store
+0 error(s), 0 warning(s), 1 note(s); strict
+lint exit=0
+ERROR: benchmark receipt references missing declaration 28f960271c57043e49977f9064881bf15d9f343ec6f8a1840cf7c5e99039302d
+check exit=1

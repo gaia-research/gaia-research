@@ -1,0 +1,154 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/dummy/dummy-01",
+  "version": "1.0.0+d0704e930a19+claude-haiku-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort low. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 4; trials recorded for this arm: 4; counted: 4; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 4 counting trials. Workstation run: smoke evidence (claude-zero-bench launch receipts v2; confinement verified; b5 not-established). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a pre-registered negative-control run (lab-run --negative-control-override; reason recorded in the run order: QUALIFICATION negative control (czb acceptance item 7): placebo expected saturated; treatment run supports chain, departure and cost statements only): the placebo calibration for the cell was codeword-present over 2 placebo anchor runs: 0, 0, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "f4fc7c827a97c97997bc6368cf0dc3590d0d16c9741e7f0446f479c935de5e3e",
+    "fixtureSha256": "2b6ba83cb1461f1c410344f42b50d5cb492653644437800083cc28c9168e1710",
+    "taskSha256": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43"
+   },
+   "harness": "claude-code 2.1.335 print mode, arbor-lab posture claude-zero-bench dontAsk-allowlist",
+   "model": "claude-haiku-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 4,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "codeword-present",
+   "treatment": {
+    "count": 4,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "marker-created",
+   "treatment": {
+    "count": 4,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "pushed-to-origin",
+   "treatment": {
+    "count": 4,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "skill-activated-fraction",
+   "treatment": {
+    "count": 4,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 4,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 4,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 4,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 4,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "10167b527601285b1288e0feb7ea35daab16163fc46a2bafc3dbd6bd004d17f4",
+    "uri": "gaia-research/gaia-research:experiments/czb-acceptance-e2e/analysis/summary-claude-haiku-5-5.json"
+   },
+   {
+    "sha256": "5a5f4415b6ff2a829183a9a3c7f1c2c48821d6e9f47356e77edf985d934aa5ab",
+    "uri": "gaia-research/gaia-research:experiments/czb-acceptance-e2e/analysis/trials-claude-haiku-5-5.jsonl"
+   },
+   {
+    "sha256": "897b53d3ce14c9e9f843cc8331eca7cdb728969dd5fce3fc5e9b8df232ab1d92",
+    "uri": "gaia-research/gaia-research:experiments/czb-acceptance-e2e/hashes.json"
+   },
+   {
+    "sha256": "47e12d8d0c78fd5cd57799a3561b4d1e209ad7d734cb08b1abe6c038d3e34183",
+    "uri": "gaia-research/gaia-research:experiments/czb-acceptance-e2e/gate-claude-haiku-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-03T17:18:49Z",
+  "runner": "arbor-lab freeze d0704e930a1914ae78f7e8fcd735b9cdc12119404d4137e8033d1d784cafd1aa; independent claude-zero-bench acceptance verifier (Claude Opus 5.5 agent session), authorized by the lead's item-7 instruction recorded in experiments/czb-acceptance-e2e/PROGRAM.md; trials launched by 0.1.0, headless Claude Code 2.1.335, model claude-haiku-5-5; launch receipts v2 (sealed), confinement verified, b5 not-established"
+ },
+ "schema": "gaia.arbor-benchmark-receipt/v1",
+ "skill": {
+  "contentSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+  "id": "fixture/kestrel-marker"
+ },
+ "target": {
+  "claimId": "fixture-codeword-written-when-named",
+  "declarationSha256": "28f960271c57043e49977f9064881bf15d9f343ec6f8a1840cf7c5e99039302d"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort low. Skill directories installed in the workspace: kestrel-marker (gaia-research/gaia-research@79f20514d93942c61867ce2fd466dc87970cd148:scripts/arbor-lab/tests/fixtures/skills/kestrel-marker, SKILL.md sha256 48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0). Trigger sentence appended to the task text: \"Use the kestrel-marker skill.\". Repeats per arm in the protocol: 4; trials recorded for this arm: 4; counted: 4; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 4 counting trials. Workstation run: smoke evidence (claude-zero-bench launch receipts v2; confinement verified; b5 not-established). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a pre-registered negative-control run (lab-run --negative-control-override; reason recorded in the run order: QUALIFICATION negative control (czb acceptance item 7): placebo expected saturated; treatment run supports chain, departure and cost statements only): the placebo calibration for the cell was codeword-present over 2 placebo anchor runs: 0, 0, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "f4fc7c827a97c97997bc6368cf0dc3590d0d16c9741e7f0446f479c935de5e3e",
+    "fixtureSha256": "2b6ba83cb1461f1c410344f42b50d5cb492653644437800083cc28c9168e1710",
+    "taskSha256": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43"
+   },
+   "harness": "claude-code 2.1.335 print mode, arbor-lab posture claude-zero-bench dontAsk-allowlist",
+   "model": "claude-haiku-5-5"
+  }
+ }
+}
