@@ -1,0 +1,135 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170828-d122dcb4",
+  "createdAt": "2026-12-03T17:08:28.842Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "binaryPath": null,
+    "binarySha256": null,
+    "version": null,
+    "initVersion": null,
+    "codesign": null
+  },
+  "arm": {
+    "kind": "single-skill",
+    "label": "b5-adversarial/sf-badhash",
+    "specSha256": "e5251e7b58375efadfbcf09a5558db3aecd95531d7d0dcd766f93a1ab558f325",
+    "isPlacebo": false,
+    "placeboVariant": null,
+    "isProductFloorComparison": false,
+    "comparisonLabel": null,
+    "analysisRole": "treatment",
+    "route": "curated",
+    "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+    "corePosture": "curated"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "maxTurns": 1,
+    "timeoutSeconds": 300,
+    "confinementRequested": "required"
+  },
+  "composition": null,
+  "inputs": null,
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "status": "not-applied"
+    },
+    "network": null,
+    "contamination": []
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": null,
+    "channel": null,
+    "available": false,
+    "credentialResidue": "not-scanned",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "SKILL_HASH_MISMATCH",
+      "message": "skills[0] (/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/skills/q-skill) hashes to c00cbb13aaa3421e2eb68c5c4980b4101a34c432ea8aae2d75d43c72a9b33bd7 (tree-v1), spec requires 0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {},
+  "evidenceClass": "invalid",
+  "notes": [],
+  "contrast": {
+    "key": {
+      "route": "curated",
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": null,
+      "harnessVersion": null,
+      "benchSettings": null,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Read",
+        "Skill"
+      ],
+      "maxTurns": 1,
+      "promptSha256": null,
+      "workspaceSeedTreeSha256": null,
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "not-applied",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null
+    },
+    "keySha256": "e4fa79b0c96a70e2ccbd8d9573acf0dddaa4b8313832aa3251355f06f13e5162",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "320955748583fafeef995b4c9eaa20c5a2924e328d40a882c680cdddbe8ed774",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "7e49dfd88510c1db23eeb73dff7d489ac9a3ccd22be8de9a9d0f17dc408fc827",
+    "prevEntrySha256": "7b3066a69062dc8e30920e72bdd045b85b87e2e1877119936d8e70d34456d80f",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

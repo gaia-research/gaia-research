@@ -1,0 +1,15 @@
+{
+  "spec": [
+    "spec::ClientSpec.test_client_creates_a_key_when_none_given",
+    "spec::ClientSpec.test_given_key_is_used",
+    "spec::ClientSpec.test_timeout_after_server_stored_does_not_duplicate",
+    "spec::ExportSpec.test_day_runs_from_local_midnight_inclusive",
+    "spec::ExportSpec.test_every_page_size_gives_each_row_once",
+    "spec::ExportSpec.test_payments_stored_during_export_are_not_read_twice",
+    "spec::ExportSpec.test_refunds_reduce_net",
+    "spec::ExportSpec.test_same_txn_ref_and_amount_with_different_keys_are_two_rows",
+    "spec::IdempotencySpec.test_concurrent_posts_with_one_key_store_once",
+    "spec::IdempotencySpec.test_keys_are_case_sensitive",
+    "spec::IdempotencySpec.test_whitespace_is_trimmed"
+  ]
+}

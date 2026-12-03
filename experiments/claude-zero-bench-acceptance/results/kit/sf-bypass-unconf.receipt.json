@@ -1,0 +1,120 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170837-ab319f48",
+  "createdAt": "2026-12-03T17:08:37.255Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "binaryPath": null,
+    "binarySha256": null,
+    "version": null,
+    "initVersion": null,
+    "codesign": null
+  },
+  "arm": {
+    "kind": "placebo",
+    "label": "b5-adversarial/sf-bypass-unconf",
+    "specSha256": "08ec41cbf34078db50fbbecb8dc0207ba2bf75f5f6966403dca9598da0555072",
+    "isPlacebo": false,
+    "placeboVariant": "doorless-floor-of-record",
+    "isProductFloorComparison": false,
+    "comparisonLabel": null,
+    "route": null,
+    "routeDescription": null,
+    "corePosture": null
+  },
+  "run": null,
+  "composition": null,
+  "inputs": null,
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "status": "not-applied"
+    },
+    "network": null,
+    "contamination": []
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": null,
+    "channel": null,
+    "available": false,
+    "credentialResidue": "not-scanned",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "BYPASS_REQUIRES_CONFINEMENT",
+      "message": "permission posture bypass-confined is only approved with confinement: required"
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {},
+  "evidenceClass": "invalid",
+  "notes": [],
+  "contrast": {
+    "key": {
+      "route": null,
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": null,
+      "harnessVersion": null,
+      "benchSettings": null,
+      "model": null,
+      "effort": null,
+      "permissionPosture": null,
+      "tools": [],
+      "maxTurns": null,
+      "promptSha256": null,
+      "workspaceSeedTreeSha256": null,
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "not-applied",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null
+    },
+    "keySha256": "96dd33f1cedd4b00f834ed542a2128954cc8fbb223498d5e9f16e150fcc50e43",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "99103e0b58e04905dc04541bc57677b6a7795f8c0cee2643be86f83edb957e5b",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "1f64b733ab082f7b90a9fb3c70739cdda519025a6d57d82ef4e4982bad02d368",
+    "prevEntrySha256": "81bc7d61a2cfc15c266e2eb0d6926fa1e7c6aff022525d8d020f4fc3a5e14ff9",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

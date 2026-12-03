@@ -1,0 +1,90 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "bench-wiring-3",
+ "title": "Launcher wiring proof on claude-zero-bench 7de342d (receipt v2): route-matched placebo calibration and one nonce-skill arm",
+ "preregisteredAt": "2026-12-03T00:00:00Z",
+ "instrument": "dummy/dummy-01",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "effort": "low",
+ "repeats": 1,
+ "skills": {
+  "kestrel-marker": {
+   "source": "scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "repository": "local",
+   "commit": "none",
+   "path": "tests/fixtures/skills/kestrel-marker",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+   "registryId": "none",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "kestrel-named",
+   "skills": [
+    "kestrel-marker"
+   ],
+   "trigger": "Use the kestrel-marker skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "named-vs-placebo",
+   "control": "placebo",
+   "treatment": "kestrel-named",
+   "metrics": [
+    "codeword-present"
+   ],
+   "arborTarget": {}
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 1,
+  "metric": "codeword-present",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "decisionRule": {},
+ "hypotheses": [],
+ "stopping": "one placebo (calibration) and one skill-arm trial, no more",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "permissions": {
+  "instrumentCommands": [
+   {
+    "id": "git-push",
+    "tool": "Bash",
+    "probe": "git push origin HEAD",
+    "match": "^git push\\b"
+   }
+  ],
+  "constructDenials": "count"
+ },
+ "suitability": {
+  "metric": "codeword-present",
+  "range": [
+   0,
+   1
+  ],
+  "minimumDifference": 0.3,
+  "plannedN": 1,
+  "negativeControl": true
+ },
+ "study": {
+  "kind": "qualification",
+  "subject": "qualification/kestrel-marker",
+  "authorization": "lead brief 2026-12-04 (v2 adoption pass, item 5: minimal live wiring proof on the installed launcher 7de342d)"
+ },
+ "runner": "arbor-lab adoption agent under the lead's brief (2026-12-04)"
+}

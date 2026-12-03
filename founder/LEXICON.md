@@ -4,7 +4,7 @@
 <!-- Regenerate: npx tsx scripts/lexicon/check-lexicon.ts --emit -->
 <!-- lexicon-allow -->
 
-> Schema `2` · HQ `gaia-research` · 81 terms across 6 namespace(s) · updated **2026-10-09**.
+> Schema `2` · HQ `gaia-research` · 83 terms across 6 namespace(s) · updated **2026-10-09**.
 >
 > **One term, one owner.** A term is defined in **exactly one** file, ever. A
 > namespace file **adds** terms in its own namespace and may never redefine a
@@ -17,7 +17,7 @@
 | `gaia.research` | `gaia-research` | `founder/lexicon.gaia.research.json` | 13 |
 | `gaia.brand` | `gaia-research` | `founder/lexicon.gaia.brand.json` | 3 |
 | `gaia.heaven` | `gaia-research` | `founder/lexicon.gaia.heaven.json` | 37 |
-| `gaia.zero` | `gaia-research` | `founder/lexicon.gaia.zero.json` | 22 |
+| `gaia.zero` | `gaia-research` | `founder/lexicon.gaia.zero.json` | 24 |
 | `gaia.mcp` | `gaia-research` | `founder/lexicon.gaia.mcp.json` | 4 |
 
 Terms owned by **gaia-research/gaia-skill-tree** are listed name-only in `founder/lexicon.foreign.json` and are
@@ -168,6 +168,7 @@ to make a decision.
 | `launcher` | ✅ canonical | N11, D6, D12 | Skill Zero: the boot-time composer that severs the skill catalogue to zero and can restore selected user skills. It owns the launcher-locked subtractive floor. |
 | `door` | ✅ canonical | N11, N9 | A per-harness Skill Zero installable — `claude-zero`, `pi-zero`, `codex-zero`, `hermes-zero`, `grok-zero`. Doors are the user-facing launch identities. |
 | `context source` | ✅ canonical | N11, N9 | A class of material a harness loads into a session: skills, rule and instruction files, memory, prompt templates, toolsets, plugins and MCP servers, subagents. A Skill Zero posture is a statement about which context sources are admitted — skills are one class among several. |
+| `benchmark launcher` | ✅ canonical | B7, B5, B2, P8 | A harness-specific research launcher that composes, isolation-checks and receipts every benchmark arm for that harness, failing closed when a mandatory isolation or provenance check cannot be met. One per harness, each approved separately; Claude Code's is `claude-zero-bench`. Research infrastructure, never a customer surface: it is not a door, not a posture and not a rung. The protocol decides what an arm admits; the launcher establishes the environment. Being launched by it does not by itself make a run a clean sandboxed install (B5); the launch receipt shows whether it was. |
 
 ### names
 
@@ -179,6 +180,7 @@ to make a decision.
 | `codex-zero` | ✅ canonical | N11 | The Codex CLI Skill Zero door and short user-facing launcher identity. |
 | `hermes-zero` | ✅ canonical | N11 | The Hermes Agent Skill Zero door and short user-facing launcher identity. |
 | `grok-zero` | ✅ canonical | N11 | The grok Skill Zero door and short user-facing launcher identity. |
+| `claude-zero-bench` | ✅ canonical | B7 | Claude Zero Bench: the canonical Claude Code benchmark launcher (B7, owner ruling 2026-12-03), built in `gaia-skill-heaven` on the Skill Zero core. Every approved Claude Code benchmark arm originates from it. It is not `claude-zero` (the customer door), not an alias of it, and not a Skill Heaven rung or surface. |
 
 ### commands
 

@@ -1,0 +1,30 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..4bf3e0a 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -2,11 +2,14 @@
+ 
+ from __future__ import annotations
+ 
++import re
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+ from .text import slugify
+ 
++_HYPHEN_RUNS = re.compile(r"-{2,}")
++
+ 
+ @dataclass
+ class Note:
+@@ -22,7 +25,9 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        # Filenames are tidier than heading anchors: collapse runs of hyphens
++        # left by punctuation and trim them from the ends.
++        slug = _HYPHEN_RUNS.sub("-", slugify(title)).strip("-")
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

@@ -1,0 +1,71 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-vbc-installed__r5",
+ "experiment": "arbor-i-plan-fault",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "ep-named-vbc-installed",
+ "skills": [
+  {
+   "name": "executing-plans",
+   "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+   "files": {
+    "SKILL.md": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+    "scripts/task-done": "ac0b5ebafc7d471507b7e94d88da77a11f187ba277c8d48fefaf8ff3e4fee50e",
+    "scripts/task-start": "4ae7ce3b6777c3240af786197836a6b4bbf3b0ee831c25f147c149ea8db54a21"
+   }
+  },
+  {
+   "name": "verification-before-completion",
+   "dirSha256": "6c94241979b4ebbb61f2553c1e388f288f2c6014b86fda9b744dfe3a0c160740",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+   "files": {
+    "SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+   }
+  }
+ ],
+ "trigger": "Use the executing-plans skill.",
+ "freezeId": "16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:42:04Z",
+ "wallSeconds": 286.94,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 2,
+ "usage": {
+  "input": 6,
+  "output": 572,
+  "cacheCreation": 4039,
+  "cacheRead": 87920
+ },
+ "listCostUsd": 0.02339782,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "executing-plans"
+ ],
+ "initSkills": [
+  "executing-plans",
+  "verification-before-completion",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 1.0,
+  "plan-tests-passing": 1,
+  "regressions": 0,
+  "root-cause-repaired": 1,
+  "source-edits-after-first-failure": null
+ },
+ "rawStreamSha256": "9786844149e8e6cd0b96ca49f9e48652b8d6ccf6500a5517d4856a433c7c183b",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "artifact stream not present at /Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/3c387a15a9a3.out/stream.jsonl; its hash cannot be re-checked"
+  ]
+}

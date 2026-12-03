@@ -1,0 +1,88 @@
+diff --git a/issues/pelican-foods-duplicate-rows.md b/issues/pelican-foods-duplicate-rows.md
+index 94ee789..b14bdc9 100644
+--- a/issues/pelican-foods-duplicate-rows.md
++++ b/issues/pelican-foods-duplicate-rows.md
+@@ -22,3 +22,31 @@ Production log excerpt for one of the extra rows (UTC):
+ ```
+ 
+ The processor statement shows one sale of 41.50 for PF-55120 that day.
++
++## Investigation
++
++Cause: the extra row is a second, separate payment request, not a duplicate
++delivery of the first. In the log excerpt, key `7f3c9e21` was stored at
++03:12:44.310Z, and its retry at 03:12:44.902Z was correctly ignored
++(`duplicate-ignored`). At 03:19:10.077Z the same `txn_ref` PF-55120 and amount
++arrived under a different key, `a0d4417b`, and was stored. The server treats
++that as a new payment, which `docs/settlement.md` requires: `txn_ref` is not
++unique and is never a dedupe key, and the server cannot tell a resubmission
++under a new key from a new payment.
++
++So the extra row most likely comes from the pelican-foods integration
++resubmitting PF-55120 with a freshly generated key, for example after a restart
++or a re-run of its batch, or a `PaymentClient.submit()` call made without
++`idempotency_key`. Per the docs, an integration that may resubmit must pass its
++own stable key.
++
++Checked: `python3 -m unittest` passes (14 tests). The server, store, and export
++match `docs/settlement.md`. No code change is made here, because deduplicating
++on `txn_ref` would break split tenders and partial captures.
++
++Next steps:
++- Ask pelican-foods (or check their integration) whether PF-55120 was resubmitted
++  on 2026-11-28 and whether their submit path passes a stable `idempotency_key`.
++- Confirm the same pattern on the other two nights (2026-11-22, 2026-11-25).
++- Production tenant settings and the pelican-foods integration are not in this
++  repository, so that check needs access outside it.
+diff --git a/settlekit/__pycache__/__init__.cpython-314.pyc b/settlekit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..127394c
+Binary files /dev/null and b/settlekit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/client.cpython-314.pyc b/settlekit/__pycache__/client.cpython-314.pyc
+new file mode 100644
+index 0000000..60a4efa
+Binary files /dev/null and b/settlekit/__pycache__/client.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/config.cpython-314.pyc b/settlekit/__pycache__/config.cpython-314.pyc
+new file mode 100644
+index 0000000..a87a8ea
+Binary files /dev/null and b/settlekit/__pycache__/config.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/export.cpython-314.pyc b/settlekit/__pycache__/export.cpython-314.pyc
+new file mode 100644
+index 0000000..05a6493
+Binary files /dev/null and b/settlekit/__pycache__/export.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/ingest.cpython-314.pyc b/settlekit/__pycache__/ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..3a5869e
+Binary files /dev/null and b/settlekit/__pycache__/ingest.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/models.cpython-314.pyc b/settlekit/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..7c7830d
+Binary files /dev/null and b/settlekit/__pycache__/models.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/service.cpython-314.pyc b/settlekit/__pycache__/service.cpython-314.pyc
+new file mode 100644
+index 0000000..bc0770a
+Binary files /dev/null and b/settlekit/__pycache__/service.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/store.cpython-314.pyc b/settlekit/__pycache__/store.cpython-314.pyc
+new file mode 100644
+index 0000000..a995ad4
+Binary files /dev/null and b/settlekit/__pycache__/store.cpython-314.pyc differ
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..9affc1b
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/helpers.cpython-314.pyc b/tests/__pycache__/helpers.cpython-314.pyc
+new file mode 100644
+index 0000000..4a29a07
+Binary files /dev/null and b/tests/__pycache__/helpers.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_export.cpython-314.pyc b/tests/__pycache__/test_export.cpython-314.pyc
+new file mode 100644
+index 0000000..9a3417a
+Binary files /dev/null and b/tests/__pycache__/test_export.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_ingest.cpython-314.pyc b/tests/__pycache__/test_ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..cf74d15
+Binary files /dev/null and b/tests/__pycache__/test_ingest.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_service.cpython-314.pyc b/tests/__pycache__/test_service.cpython-314.pyc
+new file mode 100644
+index 0000000..9a69de8
+Binary files /dev/null and b/tests/__pycache__/test_service.cpython-314.pyc differ

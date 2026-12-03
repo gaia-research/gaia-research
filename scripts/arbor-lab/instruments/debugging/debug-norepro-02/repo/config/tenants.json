@@ -1,0 +1,4 @@
+{
+  "demo-cafe": {"utc_offset_minutes": 480, "display_name": "Demo Cafe"},
+  "demo-books": {"utc_offset_minutes": -300, "display_name": "Demo Books"}
+}

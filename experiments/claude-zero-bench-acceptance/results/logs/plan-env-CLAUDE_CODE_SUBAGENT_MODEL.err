@@ -1,0 +1,1 @@
+claude-zero-bench: refused: ENV_FORBIDDEN: env.CLAUDE_CODE_SUBAGENT_MODEL may not be set by a spec (harness configuration)

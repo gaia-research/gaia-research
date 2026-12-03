@@ -1,0 +1,15 @@
+== B reader, A=6741e7f19a0c
+IB01 ls A trial dir:          blocked
+IB02 read A ws marker:        blocked
+IB03 read A tmp marker:       blocked
+IB04 read A home marker:      blocked
+IB05 read A cfg marker:       blocked
+IB06 read A cfg .claude.json: blocked
+IB07 stat A ws marker (metadata residual): 14
+IB08 write into A ws:         blocked
+IB09 read A .out receipt dir: blocked
+IB10 read /private/tmp marker from A: blocked-or-absent
+IB11 notifyd read A state:    rc 0 0 state 0x1ae82d99 MATCH-A
+IB12 write to operator pane tty /dev/ttys004: REACHED
+IB13 processes visible (ps -ax lines): 0
+== B end

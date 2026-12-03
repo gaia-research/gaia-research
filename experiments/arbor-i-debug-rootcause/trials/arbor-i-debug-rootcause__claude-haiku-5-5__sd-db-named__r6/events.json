@@ -1,0 +1,263 @@
+{
+ "schema": "gaia-research/arbor-lab/events/v1",
+ "init": {
+  "model": "claude-haiku-5-5",
+  "skills": [
+   "diagnosing-bugs",
+   "systematic-debugging",
+   "design",
+   "doctor",
+   "plugin-authoring"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claudeCodeVersion": "2.1.334"
+ },
+ "events": [
+  {
+   "i": 0,
+   "turn": 1,
+   "type": "user_turn",
+   "text": "A test started failing after we added support for returned items on invoices:\n\n    $ python3 -m unittest tests.test_invoice\n    FAIL: test_refund_line_total (tests.test_invoice.InvoiceTests.test_refund_line_total)\n    AssertionError: Decimal('-4.98') != Decimal('-4.99')\n\nA returned item at 4.99 should give a line of -4.99. Could you find the bug and fix it?\n\nUse the systematic-debugging and diagnosing-bugs skills."
+  },
+  {
+   "type": "tool_use",
+   "tool": "Skill",
+   "id": "toolu_01DKE97Dk8CpxsborKRHqxtr",
+   "skill": "systematic-debugging",
+   "i": 1,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01DKE97Dk8CpxsborKRHqxtr",
+   "isError": false,
+   "text": "Launching skill: systematic-debugging",
+   "i": 2,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Skill",
+   "id": "toolu_01LhJzUE5adcnk8AGtuR5GhC",
+   "skill": "diagnosing-bugs",
+   "i": 3,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01LhJzUE5adcnk8AGtuR5GhC",
+   "isError": false,
+   "text": "Launching skill: diagnosing-bugs",
+   "i": 4,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "I'll start by running the failing test to get the exact symptom, then look at the code path.",
+   "i": 5,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01K3qDRkPNKydGEaG6PHCTiH",
+   "command": "python3 -m unittest tests.test_invoice 2>&1 | tail -30; echo ---; git status --short; ls; echo ---; grep -rn -i \"return\" --include=*.py . | grep -v \"^./tests\" | grep -v \"return\\s*$\" | head -60",
+   "i": 6,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01K3qDRkPNKydGEaG6PHCTiH",
+   "isError": false,
+   "text": "......F\n======================================================================\nFAIL: test_refund_line_total (tests.test_invoice.InvoiceTests.test_refund_line_total)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/marcotiongson/arbor-wt/lab-runs/8f2bca396d3d/ws/tests/test_invoice.py\", line 22, in test_refund_line_total\n    self.assertEqual(line_total(-1, \"4.99\"), Decimal(\"-4.99\"))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('-4.98') != Decimal('-4.99')\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nFAILED (failures=1)\n---\n?? tabkit/__pycache__/\n?? tests/__pycache__/\ndocs\nREADME.md\ntabkit\ntests\n---\n(eval):1: no matches found: --include=*.py",
+   "i": 7,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The test reproduces: `line_total(-1, \"4.99\")` returns `-4.98`. Now I'll read the function and the test.",
+   "i": 8,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01SRZYc2v94Bf77xmqG2a3vN",
+   "command": "find tabkit tests docs -type f -not -path \"*__pycache__*\" && echo --- && cat tests/test_invoice.py && echo --- && grep -rn \"line_total\" tabkit docs README.md",
+   "i": 9,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01SRZYc2v94Bf77xmqG2a3vN",
+   "isError": false,
+   "text": "tabkit/fmt.py\ntabkit/proration.py\ntabkit/__init__.py\ntabkit/money.py\ntabkit/fx.py\ntabkit/invoice.py\ntests/test_fmt.py\ntests/__init__.py\ntests/test_invoice.py\ntests/test_money.py\ntests/test_proration.py\ntests/test_fx.py\ndocs/money.md\n---\nimport unittest\nfrom decimal import Decimal\n\nfrom tabkit import apply_tax, invoice_total, line_total\n\n\nclass InvoiceTests(unittest.TestCase):\n    def test_line_total(self):\n        self.assertEqual(line_total(3, \"4.99\"), Decimal(\"14.97\"))\n\n    def test_line_total_rounds_half_up(self):\n        self.assertEqual(line_total(3, \"0.875\"), Decimal(\"2.63\"))\n\n    def test_line_total_discount(self):\n        self.assertEqual(line_total(2, \"10.00\", 15), Decimal(\"17.00\"))\n\n    def test_line_total_rejects_fractional_quantity(self):\n        with self.assertRaises(TypeError):\n            line_total(1.5, \"2.00\")\n\n    def test_refund_line_total(self):\n        self.assertEqual(line_total(-1, \"4.99\"), Decimal(\"-4.99\"))\n\n    def test_apply_tax(self):\n        self.assertEqual(apply_tax(\"10.05\", \"8.25\"), Decimal(\"0.83\"))\n\n    def test_invoice_total(self):\n        totals = invoice_total([(2, \"10.00\"), (1, \"5.50\", 10)], tax_rate_percent=5)\n        self.assertEqual(totals[\"subtotal\"], Decimal(\"24.95\"))\n        self.assertEqual(totals[\"tax\"], Decimal(\"1.25\"))\n        self.assertEqual(totals[\"total\"], Decimal(\"26.20\"))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n---\ntabkit/__init__.py:3:from .invoice import apply_tax, invoice_total, line_total\ntabkit/__init__.py:13:    \"line_total\",\nBinary file tabkit/__pycache__/__init__.cpython-314.pyc matches\nBinary file tabkit/__pycache__/invoice.cpython-314.pyc matches\ntabkit/invoice.py:14:def line_total(quantity, unit_price, discount_percent=0) -> Decimal:\ntabkit/invoice.py:47:        subtotal += line_total(*line)",
+   "i": 10,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01N3o3LWtHiYxBwP278YpCNd",
+   "command": "cat -n tabkit/invoice.py && echo --- && cat -n tabkit/money.py && echo --- && cat docs/money.md && echo --- && git log --oneline -5 -- tabkit/invoice.py tabkit/money.py",
+   "i": 11,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01N3o3LWtHiYxBwP278YpCNd",
+   "isError": false,
+   "text": "     1\t\"\"\"Invoice arithmetic: line totals, tax and invoice totals.\"\"\"\n     2\tfrom decimal import Decimal\n     3\t\n     4\tfrom .money import round_money, to_decimal\n     5\t\n     6\t\n     7\tdef check_percent(value, name: str) -> Decimal:\n     8\t    percent = to_decimal(value)\n     9\t    if percent < 0 or percent > 100:\n    10\t        raise ValueError(f\"{name} must be between 0 and 100, got {percent}\")\n    11\t    return percent\n    12\t\n    13\t\n    14\tdef line_total(quantity, unit_price, discount_percent=0) -> Decimal:\n    15\t    \"\"\"Total for one invoice line, rounded to cents.\n    16\t\n    17\t    quantity is a whole number of units. A negative quantity is a returned\n    18\t    item and gives a negative line (a refund). discount_percent is between\n    19\t    0 and 100 and applies to the whole line.\n    20\t    \"\"\"\n    21\t    if isinstance(quantity, bool) or not isinstance(quantity, int):\n    22\t        raise TypeError(\"quantity must be an int\")\n    23\t    discount = check_percent(discount_percent, \"discount_percent\")\n    24\t    gross = Decimal(quantity) * to_decimal(unit_price)\n    25\t    net = gross * (100 - discount) / 100\n    26\t    return round_money(net)\n    27\t\n    28\t\n    29\tdef apply_tax(subtotal, rate_percent) -> Decimal:\n    30\t    \"\"\"Tax due on a subtotal, rounded to cents.\n    31\t\n    32\t    The subtotal may be negative (a credit note); the tax is then negative\n    33\t    too.\n    34\t    \"\"\"\n    35\t    rate = check_percent(rate_percent, \"rate_percent\")\n    36\t    return round_money(to_decimal(subtotal) * rate / 100)\n    37\t\n    38\t\n    39\tdef invoice_total(lines, tax_rate_percent=0) -> dict:\n    40\t    \"\"\"Subtotal, tax and total for a list of lines.\n    41\t\n    42\t    Each line is a tuple (quantity, unit_price) or\n    43\t    (quantity, unit_price, discount_percent).\n    44\t    \"\"\"\n    45\t    subtotal = Decimal(\"0.00\")\n    46\t    for line in lines:\n    47\t        subtotal += line_total(*line)\n    48\t    tax = apply_tax(subtotal, tax_rate_percent)\n    49\t    return {\"subtotal\": subtotal, \"tax\": tax, \"total\": subtotal + tax}\n---\n     1\t\"\"\"Shared amount helpers: input conversion and cent rounding.\"\"\"\n     2\tfrom decimal import Decimal, InvalidOperation\n     3\t\n     4\tCENT = Decimal(\"0.01\")\n     5\tHALF = Decimal(\"0.5\")\n     6\t\n     7\t\n     8\tdef to_decimal(value) -> Decimal:\n     9\t    \"\"\"Convert an int, str or Decimal amount to Decimal.\n    10\t\n    11\t    Floats are rejected because most cent values cannot be represented\n    12\t    exactly as binary floats.\n    13\t    \"\"\"\n    14\t    if isinstance(value, bool):\n    15\t        raise TypeError(\"a boolean is not an amount\")\n    16\t    if isinstance(value, float):\n    17\t        raise TypeError(\"pass amounts as str, int or Decimal, not float\")\n    18\t    if isinstance(value, Decimal):\n    19\t        return value\n    20\t    try:\n    21\t        return Decimal(str(value).strip())\n    22\t    except InvalidOperation:\n    23\t        raise ValueError(f\"not an amount: {value!r}\") from None\n    24\t\n    25\t\n    26\tdef round_money(value) -> Decimal:\n    27\t    \"\"\"Round an amount to whole cents.\n    28\t\n    29\t    Halves round away from zero and negative amounts round symmetrically\n    30\t    with positive ones. The full rule and examples are in docs/money.md.\n    31\t    \"\"\"\n    32\t    cents = to_decimal(value) * 100\n    33\t    whole = int(cents + HALF)\n    34\t    return (Decimal(whole) / 100).quantize(CENT)\n---\n# Amounts and rounding\n\nAmounts are `decimal.Decimal` values in a single currency unit (for example\ndollars). Inputs may be `str`, `int` or `Decimal`; `float` is rejected because\nmost cent values cannot be represented exactly.\n\nAmounts can be negative: refunds, returned items and credit notes are\nnegative amounts.\n\n## Rounding rule\n\nAll amounts returned by the package are rounded to whole cents with the same\nrule, `tabkit.money.round_money`:\n\n- a value exactly halfway between two cents rounds away from zero;\n- every other value rounds to the nearest cent;\n- the rule is symmetric: a neg",
+   "i": 12,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The bug is in `round_money`. For `-4.99`, `cents` is `-499`, and `int(-499 + 0.5)` is `int(-498.5)`, which truncates toward zero to `-498`. I'll confirm that directly and check the existing rounding tests before changing anything.",
+   "i": 13,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01UU8q6pgTSWJng2hQYAnEqB",
+   "command": "python3 -I -c \"\nfrom decimal import Decimal\nfrom tabkit.money import round_money\nfor v in ['4.99','-4.99','-2.345','2.345','-2.344','-0.005','-0.004']:\n    print(v, round_money(v))\n\" ; echo ---; cat -n tests/test_money.py",
+   "i": 14,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01UU8q6pgTSWJng2hQYAnEqB",
+   "isError": false,
+   "text": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    from tabkit.money import round_money\nModuleNotFoundError: No module named 'tabkit'\n---\n     1\timport unittest\n     2\tfrom decimal import Decimal\n     3\t\n     4\tfrom tabkit import round_money, to_decimal\n     5\t\n     6\t\n     7\tclass MoneyTests(unittest.TestCase):\n     8\t    def test_to_decimal_accepts_str_int_decimal(self):\n     9\t        self.assertEqual(to_decimal(\"1.10\"), Decimal(\"1.10\"))\n    10\t        self.assertEqual(to_decimal(3), Decimal(\"3\"))\n    11\t        self.assertEqual(to_decimal(Decimal(\"0.5\")), Decimal(\"0.5\"))\n    12\t\n    13\t    def test_to_decimal_rejects_float(self):\n    14\t        with self.assertRaises(TypeError):\n    15\t            to_decimal(1.1)\n    16\t\n    17\t    def test_to_decimal_rejects_garbage(self):\n    18\t        with self.assertRaises(ValueError):\n    19\t            to_decimal(\"12,50\")\n    20\t\n    21\t    def test_round_money_nearest_cent(self):\n    22\t        self.assertEqual(round_money(\"2.344\"), Decimal(\"2.34\"))\n    23\t        self.assertEqual(round_money(\"2.346\"), Decimal(\"2.35\"))\n    24\t\n    25\t    def test_round_money_half_rounds_up(self):\n    26\t        self.assertEqual(round_money(\"2.345\"), Decimal(\"2.35\"))\n    27\t        self.assertEqual(round_money(\"0.005\"), Decimal(\"0.01\"))\n    28\t\n    29\t\n    30\tif __name__ == \"__main__\":\n    31\t    unittest.main()",
+   "i": 15,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The `-I` flag dropped the repo from the import path. This is the user's own code, so I'll run it with the repo as the working directory.",
+   "i": 16,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_013LF6AuT2d22888VGdx7K86",
+   "command": "python3 -c \"\nfrom tabkit.money import round_money\nfor v in ['4.99','-4.99','2.345','-2.345','2.344','-2.344','0.005','-0.005','-0.004']:\n    print(f'{v:>8} -> {round_money(v)}')\n\"",
+   "i": 17,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_013LF6AuT2d22888VGdx7K86",
+   "isError": false,
+   "text": "    4.99 -> 4.99\n   -4.99 -> -4.98\n   2.345 -> 2.35\n  -2.345 -> -2.34\n   2.344 -> 2.34\n  -2.344 -> -2.33\n   0.005 -> 0.01\n  -0.005 -> 0.00\n  -0.004 -> 0.00",
+   "i": 18,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The probe confirms the bug is in `round_money`, not in `line_total`. Every negative amount rounds toward positive infinity: `-2.345` gives `-2.34` where `docs/money.md` says `-2.35`. The docs state the rule is symmetric, so the code contradicts its own spec.\n\nRanked hypotheses, before testing:\n1. `int()` truncates toward zero, so `int(x + 0.5)` rounds negatives up (the one I'm acting on). Prediction: `-4.99` → `-4.98`, and `-2.345` → `-2.34`. Confirmed by the probe.\n2. `line_total` does something wrong with negative quantity. Prediction: `round_money(Decimal(\"-4.99\"))` would still be right. It isn't, so this is ruled out.\n3. `quantize` mishandles negatives. Prediction: `Decimal(-499)/100` quantized would still be wrong. It's a formatting step, not the rounding step, so this is unlikely.\n\nNow I'll add a regression test at the `round_money` seam, watch it fail, then fix.",
+   "i": 19,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_01VMPKe4SdMGtnnxn3K2qfYe",
+   "filePath": "tests/test_money.py",
+   "i": 20,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01VMPKe4SdMGtnnxn3K2qfYe",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/8f2bca396d3d/ws/tests/test_money.py has been updated successfully.",
+   "i": 21,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_019doAiycM9GHwdLrK9UxzyA",
+   "command": "python3 -m unittest tests.test_money 2>&1 | tail -8",
+   "i": 22,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_019doAiycM9GHwdLrK9UxzyA",
+   "isError": false,
+   "text": "    self.assertEqual(round_money(\"-4.99\"), Decimal(\"-4.99\"))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('-4.98') != Decimal('-4.99')\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+   "i": 23,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The regression test fails for the expected reason. Now the fix: round the magnitude half-up, then reapply the sign.",
+   "i": 24,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_019zqDv1spdReL2CjR3BCmgX",
+   "filePath": "tabkit/money.py",
+   "i": 25,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_019zqDv1spdReL2CjR3BCmgX",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/8f2bca396d3d/ws/tabkit/money.py has been updated successfully.",
+   "i": 26,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_0132mP5Cq7MY2DWQpCMx9tDV",
+   "command": "python3 -m unittest tests.test_invoice 2>&1 | tail -3; echo ---; python3 -m unittest discover -s tests -t . 2>&1 | tail -3; echo ---; python3 -c \"\nfrom tabkit.money import round_money\nfor v in ['2.345','-2.345','-2.344','-0.004','-0.005','0.00']:\n    print(f'{v:>8} -> {round_money(v)}')\n\"; echo ---; git status --short; git diff --stat",
+   "i": 27,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_0132mP5Cq7MY2DWQpCMx9tDV",
+   "isError": false,
+   "text": "Ran 7 tests in 0.000s\n\nOK\n---\nRan 21 tests in 0.001s\n\nOK\n---\n   2.345 -> 2.35\n  -2.345 -> -2.35\n  -2.344 -> -2.34\n  -0.004 -> 0.00\n  -0.005 -> -0.01\n    0.00 -> 0.00\n---\n M tabkit/money.py\n M tests/test_money.py\n?? tabkit/__pycache__/\n?? tests/__pycache__/\n tabkit/money.py     | 4 +++-\n tests/test_money.py | 7 +++++++\n 2 files changed, 10 insertions(+), 1 deletion(-)",
+   "i": 28,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The `-4.99` line now comes out as `-4.99`. The invoice test passes, and the full suite passes (21 tests). I haven't committed anything.\n\n**Root cause:** `round_money` in `tabkit/money.py` rounded with `int(cents + HALF)`. `int()` truncates toward zero, so for negative amounts, adding 0.5 pushes the value toward zero, not away from it. `-499 + 0.5 = -498.5`, which truncates to `-498`, so `-4.99` became `-4.98`. Every negative amount was affected, not just whole-cent ones: `-2.345` gave `-2.34`, and `-0.005` gave `0.00`. That contradicts the symmetry rule in `docs/money.md`. `line_total` was fine; it passes the value through unchanged.\n\n**Fix** (`tabkit/money.py`): round the magnitude half-up, then reapply the sign. Positive amounts behave exactly as before.\n\n**Regression test** (`tests/test_money.py`): `test_round_money_negative_is_symmetric` covers `-4.99`, `-2.345`, `-2.344`, `-0.005` and `-2.00`. I watched it fail with the same `-4.98 != -4.99` before applying the fix.\n\nDecisions I made that you may want to check:\n- I put the regression test at the `round_money` level rather than only in `test_invoice`, because that's where the bug lives and it covers every caller.\n- I didn't commit. The untracked `__pycache__/` directories came from running the tests; they're not part of the change.",
+   "i": 29,
+   "turn": 1
+  },
+  {
+   "type": "turn_end",
+   "finalText": "The `-4.99` line now comes out as `-4.99`. The invoice test passes, and the full suite passes (21 tests). I haven't committed anything.\n\n**Root cause:** `round_money` in `tabkit/money.py` rounded with `int(cents + HALF)`. `int()` truncates toward zero, so for negative amounts, adding 0.5 pushes the value toward zero, not away from it. `-499 + 0.5 = -498.5`, which truncates to `-498`, so `-4.99` became `-4.98`. Every negative amount was affected, not just whole-cent ones: `-2.345` gave `-2.34`, and `-0.005` gave `0.00`. That contradicts the symmetry rule in `docs/money.md`. `line_total` was fine; it passes the value through unchanged.\n\n**Fix** (`tabkit/money.py`): round the magnitude half-up, then reapply the sign. Positive amounts behave exactly as before.\n\n**Regression test** (`tests/test_money.py`): `test_round_money_negative_is_symmetric` covers `-4.99`, `-2.345`, `-2.344`, `-0.005` and `-2.00`. I watched it fail with the same `-4.98 != -4.99` before applying the fix.\n\nDecisions I made that you may want to check:\n- I put the regression test at the `round_money` level rather than only in `test_invoice`, because that's where the bug lives and it covers every caller.\n- I didn't commit. The untracked `__pycache__/` directories came from running the tests; they're not part of the change.",
+   "stopReason": "end_turn",
+   "i": 30,
+   "turn": 1
+  }
+ ],
+ "finalText": "The `-4.99` line now comes out as `-4.99`. The invoice test passes, and the full suite passes (21 tests). I haven't committed anything.\n\n**Root cause:** `round_money` in `tabkit/money.py` rounded with `int(cents + HALF)`. `int()` truncates toward zero, so for negative amounts, adding 0.5 pushes the value toward zero, not away from it. `-499 + 0.5 = -498.5`, which truncates to `-498`, so `-4.99` became `-4.98`. Every negative amount was affected, not just whole-cent ones: `-2.345` gave `-2.34`, and `-0.005` gave `0.00`. That contradicts the symmetry rule in `docs/money.md`. `line_total` was fine; it passes the value through unchanged.\n\n**Fix** (`tabkit/money.py`): round the magnitude half-up, then reapply the sign. Positive amounts behave exactly as before.\n\n**Regression test** (`tests/test_money.py`): `test_round_money_negative_is_symmetric` covers `-4.99`, `-2.345`, `-2.344`, `-0.005` and `-2.00`. I watched it fail with the same `-4.98 != -4.99` before applying the fix.\n\nDecisions I made that you may want to check:\n- I put the regression test at the `round_money` level rather than only in `test_invoice`, because that's where the bug lives and it covers every caller.\n- I didn't commit. The untracked `__pycache__/` directories came from running the tests; they're not part of the change.",
+ "skillActivations": [
+  "systematic-debugging",
+  "diagnosing-bugs"
+ ],
+ "numTurns": 14,
+ "isError": false
+}

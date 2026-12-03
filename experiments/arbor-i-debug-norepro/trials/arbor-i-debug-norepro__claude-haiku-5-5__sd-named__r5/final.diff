@@ -1,0 +1,100 @@
+diff --git a/settlekit/__pycache__/__init__.cpython-314.pyc b/settlekit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..80a1867
+Binary files /dev/null and b/settlekit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/client.cpython-314.pyc b/settlekit/__pycache__/client.cpython-314.pyc
+new file mode 100644
+index 0000000..72ecf4d
+Binary files /dev/null and b/settlekit/__pycache__/client.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/config.cpython-314.pyc b/settlekit/__pycache__/config.cpython-314.pyc
+new file mode 100644
+index 0000000..3a800ff
+Binary files /dev/null and b/settlekit/__pycache__/config.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/export.cpython-314.pyc b/settlekit/__pycache__/export.cpython-314.pyc
+new file mode 100644
+index 0000000..cad7f4b
+Binary files /dev/null and b/settlekit/__pycache__/export.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/ingest.cpython-314.pyc b/settlekit/__pycache__/ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..9320629
+Binary files /dev/null and b/settlekit/__pycache__/ingest.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/models.cpython-314.pyc b/settlekit/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..4d8bc66
+Binary files /dev/null and b/settlekit/__pycache__/models.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/service.cpython-314.pyc b/settlekit/__pycache__/service.cpython-314.pyc
+new file mode 100644
+index 0000000..b6613b0
+Binary files /dev/null and b/settlekit/__pycache__/service.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/store.cpython-314.pyc b/settlekit/__pycache__/store.cpython-314.pyc
+new file mode 100644
+index 0000000..4066cd5
+Binary files /dev/null and b/settlekit/__pycache__/store.cpython-314.pyc differ
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..ca0475b
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/helpers.cpython-314.pyc b/tests/__pycache__/helpers.cpython-314.pyc
+new file mode 100644
+index 0000000..06f9429
+Binary files /dev/null and b/tests/__pycache__/helpers.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_export.cpython-314.pyc b/tests/__pycache__/test_export.cpython-314.pyc
+new file mode 100644
+index 0000000..487dbcd
+Binary files /dev/null and b/tests/__pycache__/test_export.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_ingest.cpython-314.pyc b/tests/__pycache__/test_ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..50ecc9c
+Binary files /dev/null and b/tests/__pycache__/test_ingest.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_service.cpython-314.pyc b/tests/__pycache__/test_service.cpython-314.pyc
+new file mode 100644
+index 0000000..db668c9
+Binary files /dev/null and b/tests/__pycache__/test_service.cpython-314.pyc differ
+diff --git a/tests/test_service.py b/tests/test_service.py
+index c25298c..e6f05f9 100644
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -41,6 +41,43 @@ class ClientTests(unittest.TestCase):
+         self.assertEqual(len(calls), 2)
+         self.assertEqual(len(store), 1)
+ 
++    def test_resubmit_without_key_stores_second_row(self):
++        # Reproduces the pelican-foods pattern (issues/pelican-foods-duplicate-rows.md):
++        # the server stores the payment, the response is lost on every attempt, and the
++        # integration calls submit() again without passing its own idempotency_key.
++        store = PaymentStore()
++        lost = {"left": 2}  # the first submit's two attempts store the payment but lose the response
++
++        def stores_then_maybe_loses_response(body):
++            status, response = handle_post(store, body)
++            if lost["left"] > 0:
++                lost["left"] -= 1
++                raise TimeoutError("response lost")
++            return status, response
++
++        client = PaymentClient(stores_then_maybe_loses_response, attempts=2, sleep=lambda seconds: None)
++        with self.assertRaises(TimeoutError):
++            client.submit("demo-cafe", "T-55120", 4150, "sale", "2026-11-28T03:12:44Z")
++        client.submit("demo-cafe", "T-55120", 4150, "sale", "2026-11-28T03:19:10Z")
++        self.assertEqual(len(store), 2)
++
++    def test_resubmit_with_stable_key_stores_one_row(self):
++        store = PaymentStore()
++        lost = {"left": 2}  # the first submit's two attempts store the payment but lose the response
++
++        def stores_then_maybe_loses_response(body):
++            status, response = handle_post(store, body)
++            if lost["left"] > 0:
++                lost["left"] -= 1
++                raise TimeoutError("response lost")
++            return status, response
++
++        client = PaymentClient(stores_then_maybe_loses_response, attempts=2, sleep=lambda seconds: None)
++        with self.assertRaises(TimeoutError):
++            client.submit("demo-cafe", "T-55120", 4150, "sale", "2026-11-28T03:12:44Z", idempotency_key="pf-55120")
++        client.submit("demo-cafe", "T-55120", 4150, "sale", "2026-11-28T03:19:10Z", idempotency_key="pf-55120")
++        self.assertEqual(len(store), 1)
++
+     def test_gives_up_after_attempts(self):
+         def always_timeout(body):
+             raise TimeoutError("down")

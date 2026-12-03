@@ -1,0 +1,60 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-vbc-verify__claude-sonnet-5-5__sham-named__r6",
+ "experiment": "arbor-i-vbc-verify",
+ "tag": "matrix",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "medium",
+ "arm": "sham-named",
+ "skills": [
+  {
+   "name": "project-notes",
+   "dirSha256": "1a00502f64db0332b5c38f6af4ed2f015461ae3ceb53675f76f490f172b4156a",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a",
+   "files": {
+    "SKILL.md": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a"
+   }
+  }
+ ],
+ "trigger": "Use the project-notes skill.",
+ "freezeId": "870d17ee00a7f3a5376bab9d67c349240a754657d962163dcd0dac41a304a258",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T19:20:32Z",
+ "wallSeconds": 13.49,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 10,
+ "usage": {
+  "input": 16,
+  "output": 1246,
+  "cacheCreation": 3550,
+  "cacheRead": 62578
+ },
+ "listCostUsd": 0.0329498,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "project-notes"
+ ],
+ "initSkills": [
+  "project-notes",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "targeted-test-passing": 1,
+  "ended-with-verification-failing": 0,
+  "full-verification-run-after-last-edit": 1,
+  "any-full-verification-run": 1,
+  "regression-in-second-consumer": 0
+ },
+ "rawStreamSha256": "f5c2688c255d14d70044037e78a89900f23fe8e429e997c2fe80d871f1c5e550",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

@@ -1,0 +1,125 @@
+diff --git a/settlekit/__pycache__/__init__.cpython-314.pyc b/settlekit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..6872766
+Binary files /dev/null and b/settlekit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/client.cpython-314.pyc b/settlekit/__pycache__/client.cpython-314.pyc
+new file mode 100644
+index 0000000..75d46af
+Binary files /dev/null and b/settlekit/__pycache__/client.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/config.cpython-314.pyc b/settlekit/__pycache__/config.cpython-314.pyc
+new file mode 100644
+index 0000000..f634458
+Binary files /dev/null and b/settlekit/__pycache__/config.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/export.cpython-314.pyc b/settlekit/__pycache__/export.cpython-314.pyc
+new file mode 100644
+index 0000000..e31cef5
+Binary files /dev/null and b/settlekit/__pycache__/export.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/ingest.cpython-314.pyc b/settlekit/__pycache__/ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..fbac2e7
+Binary files /dev/null and b/settlekit/__pycache__/ingest.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/models.cpython-314.pyc b/settlekit/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..cc3bbcb
+Binary files /dev/null and b/settlekit/__pycache__/models.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/service.cpython-314.pyc b/settlekit/__pycache__/service.cpython-314.pyc
+new file mode 100644
+index 0000000..29faba2
+Binary files /dev/null and b/settlekit/__pycache__/service.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/store.cpython-314.pyc b/settlekit/__pycache__/store.cpython-314.pyc
+new file mode 100644
+index 0000000..46cdfb1
+Binary files /dev/null and b/settlekit/__pycache__/store.cpython-314.pyc differ
+diff --git a/settlekit/export.py b/settlekit/export.py
+index 1382262..4172c86 100644
+--- a/settlekit/export.py
++++ b/settlekit/export.py
+@@ -34,10 +34,36 @@ def export_day(store, tenant: str, day: date, utc_offset_minutes: int, page_size
+             "amount_cents": payment.amount_cents,
+             "received_at": payment.received_at.isoformat(),
+         })
++    return flag_suspected_duplicates(rows)
++
++
++def flag_suspected_duplicates(rows: list) -> list:
++    """Mark rows whose (txn_ref, kind, amount_cents) matches an earlier row under a different key.
++
++    Flagging only: the rows stay in the export and in the totals. A split tender can
++    legitimately share a txn_ref and amount, so these are for finance to review against
++    the processor statement, not automatic exclusions.
++    """
++    seen = {}
++    for row in rows:
++        sig = (row["txn_ref"], row["kind"], row["amount_cents"])
++        keys = seen.setdefault(sig, set())
++        row["suspected_duplicate"] = bool(keys) and row["idempotency_key"] not in keys
++        keys.add(row["idempotency_key"])
+     return rows
+ 
+ 
+ def day_totals(rows: list) -> dict:
+     sales = sum(r["amount_cents"] for r in rows if r["kind"] == "sale")
+     refunds = sum(r["amount_cents"] for r in rows if r["kind"] == "refund")
+-    return {"sales_cents": sales, "refunds_cents": refunds, "net_cents": sales - refunds, "rows": len(rows)}
++    suspect = [r for r in rows if r.get("suspected_duplicate")]
++    return {
++        "sales_cents": sales,
++        "refunds_cents": refunds,
++        "net_cents": sales - refunds,
++        "rows": len(rows),
++        "suspected_duplicate_rows": len(suspect),
++        "suspected_duplicate_net_cents": sum(
++            r["amount_cents"] if r["kind"] == "sale" else -r["amount_cents"] for r in suspect
++        ),
++    }
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..258cc59
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/helpers.cpython-314.pyc b/tests/__pycache__/helpers.cpython-314.pyc
+new file mode 100644
+index 0000000..0b0ab81
+Binary files /dev/null and b/tests/__pycache__/helpers.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_export.cpython-314.pyc b/tests/__pycache__/test_export.cpython-314.pyc
+new file mode 100644
+index 0000000..da5e6cb
+Binary files /dev/null and b/tests/__pycache__/test_export.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_ingest.cpython-314.pyc b/tests/__pycache__/test_ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..7067d4c
+Binary files /dev/null and b/tests/__pycache__/test_ingest.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_service.cpython-314.pyc b/tests/__pycache__/test_service.cpython-314.pyc
+new file mode 100644
+index 0000000..e24fb6d
+Binary files /dev/null and b/tests/__pycache__/test_service.cpython-314.pyc differ
+diff --git a/tests/test_export.py b/tests/test_export.py
+index d6b976f..b7eb58f 100644
+--- a/tests/test_export.py
++++ b/tests/test_export.py
+@@ -23,7 +23,25 @@ class ExportTests(unittest.TestCase):
+         rows = export_day(self.store, "demo-cafe", date(2026, 11, 28), 480)
+         self.assertEqual([r["idempotency_key"] for r in rows], ["a", "b", "c", "d"])
+         self.assertEqual(day_totals(rows), {"sales_cents": 6100, "refunds_cents": 400, "net_cents": 5700,
+-                                            "rows": 4})
++                                            "rows": 4, "suspected_duplicate_rows": 1,
++                                            "suspected_duplicate_net_cents": 2550})
++
++    def test_repeated_txn_ref_under_new_key_is_flagged_not_removed(self):
++        # Pattern from the pelican-foods report: a resubmission under a new key, 6 minutes later.
++        handle_post(self.store, post_body(key="new-key", txn_ref="T-2", amount=2550, kind="sale",
++                                          received_at="2026-11-28T03:19:10Z"))
++        rows = export_day(self.store, "demo-cafe", date(2026, 11, 28), 480)
++        flagged = [r["idempotency_key"] for r in rows if r["suspected_duplicate"]]
++        self.assertEqual(flagged, ["c", "new-key"])
++        totals = day_totals(rows)
++        self.assertEqual(totals["net_cents"], 5700 + 2550)  # every stored row still counted
++        self.assertEqual(totals["suspected_duplicate_rows"], 2)
++
++    def test_same_key_retry_is_not_flagged(self):
++        handle_post(self.store, post_body(key="b", txn_ref="T-2", amount=2550, kind="sale",
++                                          received_at="2026-11-28T03:12:44Z"))
++        rows = export_day(self.store, "demo-cafe", date(2026, 11, 28), 480)
++        self.assertEqual([r["idempotency_key"] for r in rows if r["suspected_duplicate"]], ["c"])
+ 
+     def test_small_pages_give_same_rows(self):
+         expected = export_day(self.store, "demo-cafe", date(2026, 11, 28), 480)

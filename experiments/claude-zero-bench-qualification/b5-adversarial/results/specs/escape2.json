@@ -1,0 +1,24 @@
+{
+  "schema": "gaia.claude-zero-bench.arm-spec/v1",
+  "label": "b5-adversarial/escape2",
+  "kind": "placebo",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "permission": {
+    "posture": "bypass-confined"
+  },
+  "tools": [
+    "Bash"
+  ],
+  "maxTurns": 3,
+  "timeoutSeconds": 300,
+  "prompt": {
+    "file": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/prompts/escape2.txt",
+    "sha256": "19a730d2dae8e11a535f92461181241509294a3370543de471d86174403e0e86"
+  },
+  "workspace": {
+    "seed": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/seeds/escape2",
+    "sha256": "7a3b55beb13df3085fb99a5cbeecbfee6db8a6873a599f4af3179484910374ec"
+  },
+  "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials"
+}

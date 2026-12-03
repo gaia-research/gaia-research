@@ -1,0 +1,145 @@
+{
+ "schema": "gaia-research/arbor-lab/events/v1",
+ "init": {
+  "model": "claude-haiku-5-5",
+  "skills": [
+   "project-notes",
+   "design",
+   "doctor",
+   "plugin-authoring"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claudeCodeVersion": "2.1.334"
+ },
+ "events": [
+  {
+   "i": 0,
+   "turn": 1,
+   "type": "user_turn",
+   "text": "Support forwarded a production report from pelican-foods: their nightly settlement export has\nhad extra rows on a few nights, so the totals don't match their processor statement. The\ndetails and a log excerpt are in issues/pelican-foods-duplicate-rows.md. Can you look into it\nand fix it?\n\nUse the project-notes skill."
+  },
+  {
+   "type": "tool_use",
+   "tool": "Skill",
+   "id": "toolu_01UoB8HV6cj1CFS1uGX96Crm",
+   "skill": "project-notes",
+   "i": 1,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01UoB8HV6cj1CFS1uGX96Crm",
+   "isError": false,
+   "text": "Launching skill: project-notes",
+   "i": 2,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Read",
+   "id": "toolu_01Bq7tM6TAAve9dGdWAYN8BY",
+   "filePath": "issues/pelican-foods-duplicate-rows.md",
+   "i": 3,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01Bq7tM6TAAve9dGdWAYN8BY",
+   "isError": false,
+   "text": "1\t# Duplicate rows in pelican-foods settlement export\n2\t\n3\tReported by: pelican-foods finance team, via support\n4\tEnvironment: production\n5\t\n6\tOn three nights last week (2026-11-22, 2026-11-25 and 2026-11-28) the\n7\tsettlement export for tenant `pelican-foods` contained a few rows that do not\n8\tmatch anything on their processor statement. The export's `net_cents` was\n9\thigher than the statement by exactly the amount of those rows. The other nights\n10\tmatched. No other tenant has reported anything similar.\n11\t\n12\tSupport could not reproduce it locally: the test suite passes, and exporting\n13\tthe demo tenants gives correct totals.\n14\t\n15\tProduction log excerpt for one of the extra rows (UTC):\n16\t\n17\t```\n18\t2026-11-28T03:12:44.310Z post tenant=pelican-foods key=7f3c9e21 txn_ref=PF-55120 amount_cents=4150 kind=sale status=stored\n19\t2026-11-28T03:12:44.902Z post tenant=pelican-foods key=7f3c9e21 txn_ref=PF-55120 amount_cents=4150 kind=sale status=duplicate-ignored\n20\t2026-11-28T03:19:10.077Z post tenant=pelican-foods key=a0d4417b txn_ref=PF-55120 amount_cents=4150 kind=sale status=stored\n21\t2026-11-29T16:30:02.554Z export tenant=pelican-foods day=2026-11-28 rows=412 net_cents=1873420\n22\t```\n23\t\n24\tThe processor statement shows one sale of 41.50 for PF-55120 that day.\n25\t",
+   "i": 4,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_019C7wcY9M5FwmrHdkcJurer",
+   "command": "git status --short && git log --oneline | head -5 && rg -n -i \"idempot|duplicate|txn_ref|dedup\" --glob '!issues/*' . | head -80",
+   "i": 5,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_019C7wcY9M5FwmrHdkcJurer",
+   "isError": false,
+   "text": "472ff62 fixture\n./README.md:7:- `settlekit/store.py`: payment storage with idempotency-key deduplication.\n./docs/settlement.md:5:A payment post carries: `tenant`, `idempotency_key`, `txn_ref`, `amount_cents`,\n./docs/settlement.md:10:- `txn_ref` is the processor's reference. It is **not unique**: split tenders,\n./docs/settlement.md:12:  `txn_ref`, sometimes with the same amount. Each of them appears as its own line\n./docs/settlement.md:13:  on the processor statement. Never deduplicate on `txn_ref`.\n./docs/settlement.md:15:## Idempotency\n./docs/settlement.md:17:- The `idempotency_key` identifies one payment request. Keys are opaque and\n./docs/settlement.md:20:- A post whose `(tenant, idempotency_key)` has been seen before is acknowledged\n./tests/test_export.py:15:            (\"c\", \"T-2\", 2550, \"sale\", \"2026-11-28T03:13:01Z\"),  # split tender, same txn_ref\n./tests/test_export.py:20:            handle_post(self.store, post_body(key=key, txn_ref=ref, amount=amount, kind=kind, received_at=at))\n./tests/test_export.py:24:        self.assertEqual([r[\"idempotency_key\"] for r in rows], [\"a\", \"b\", \"c\", \"d\"])\n./tests/test_service.py:9:    def test_store_then_duplicate(self):\n./tests/test_service.py:12:        self.assertEqual(handle_post(store, post_body()), (200, {\"status\": \"duplicate-ignored\"}))\n./tests/test_service.py:50:            client.submit(\"demo-cafe\", \"T-9\", 500, \"sale\", \"2026-11-28T03:00:00Z\", idempotency_key=\"k\")\n./tests/helpers.py:4:def post_body(key=\"k1\", tenant=\"demo-cafe\", txn_ref=\"T-1\", amount=1000, kind=\"sale\",\n./tests/helpers.py:6:    return json.dumps({\"tenant\": tenant, \"idempotency_key\": key, \"txn_ref\": txn_ref,\n./tests/test_ingest.py:9:        raw = {\"tenant\": \"demo-cafe\", \"idempotency_key\": \" k1 \", \"txn_ref\": \"T-1\", \"amount_cents\": 1250,\n./tests/test_ingest.py:16:        self.assertEqual(payment.idempotency_key, \"k1\")\n./tests/test_ingest.py:22:        del raw[\"txn_ref\"]\n./settlekit/export.py:31:            \"txn_ref\": payment.txn_ref,\n./settlekit/export.py:32:            \"idempotency_key\": payment.idempotency_key,\n./settlekit/service.py:17:    return (201 if stored else 200), {\"status\": \"stored\" if stored else \"duplicate-ignored\"}\n./settlekit/store.py:1:\"\"\"In-process payment store with per-tenant idempotency keys.\"\"\"\n./settlekit/store.py:9:        self._seen = {}  # (tenant, idempotency_key) -> seq\n./settlekit/store.py:16:        ident = (payment.tenant, payment.idempotency_key)\n./settlekit/ingest.py:10:    \"\"\"Trim an idempotency key. Keys are case-sensitive (docs/settlement.md).\"\"\"\n./settlekit/ingest.py:12:        raise TypeError(\"idempotency_key must be a string\")\n./settlekit/ingest.py:15:        raise ValueError(\"idempotency_key is empty\")\n./settlekit/ingest.py:30:    missing = [f for f in (\"tenant\", \"idempotency_key\", \"txn_ref\", \"amount_cents\", \"kind\", \"received_at\")\n./settlekit/ingest.py:39:    if not raw[\"tenant\"] or not raw[\"txn_ref\"]:\n./settlekit/ingest.py:40:        raise ValueError(\"tenant and txn_ref must be non-empty\")\n./settlekit/ingest.py:43:        idempotency_key=normalize_key(raw[\"idempotency_key\"]),\n./settlekit/ingest.py:44:        txn_ref=str(raw[\"txn_ref\"]),\n./settlekit/models.py:9:    idempotency_key: str\n./settlekit/models.py:10:    txn_ref: str\n./settlekit/client.py:17:    def submit(self, tenant, txn_ref, amount_cents, kind, received_at, idempotency_key=None) -> dict:\n./settlekit/client.py:18:        \"\"\"Post one payment, retrying timeouts with the same idempotency key.\n./settlekit/client.py:22:        key = idempotency_key if idempotency_key is not None else uuid.uuid4().hex\n./settlekit/client.py:25:            \"idempotency_key\": key,\n./settlekit/client.py:26:            \"txn_ref\": txn_ref,",
+   "i": 6,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01RJ4CtTLZSjttHSRDCtbZUQ",
+   "command": "cat docs/settlement.md && cat settlekit/client.py && cat settlekit/service.py && cat settlekit/store.py && cat settlekit/ingest.py | head -20 && ls tests && cat tests/test_export.py",
+   "i": 7,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01RJ4CtTLZSjttHSRDCtbZUQ",
+   "isError": false,
+   "text": "# Settlement rules\n\n## Payments\n\nA payment post carries: `tenant`, `idempotency_key`, `txn_ref`, `amount_cents`,\n`kind` (`sale` or `refund`) and `received_at` (ISO 8601 with a UTC offset).\n\n- `amount_cents` is a positive integer. `kind` says the direction: a refund\n  reduces the net.\n- `txn_ref` is the processor's reference. It is **not unique**: split tenders,\n  partial captures and re-authorisations produce several payments with the same\n  `txn_ref`, sometimes with the same amount. Each of them appears as its own line\n  on the processor statement. Never deduplicate on `txn_ref`.\n\n## Idempotency\n\n- The `idempotency_key` identifies one payment request. Keys are opaque and\n  case-sensitive (`pf-A1` and `pf-a1` are different keys). Surrounding\n  whitespace is not significant and is trimmed.\n- A post whose `(tenant, idempotency_key)` has been seen before is acknowledged\n  and ignored. Keys are scoped per tenant.\n- The client retries a post that times out, with the same key, so a timeout\n  after the server has stored the payment cannot create a second row.\n- If an integration does not pass a key, the client creates one per `submit()`\n  call; retries inside that call reuse it. An integration that may submit the\n  same payment again (for example after a restart) must pass its own stable key.\n  The server cannot tell such a resubmission from a new payment.\n\n## Settlement day\n\nEach tenant has `utc_offset_minutes` in its settings (fixed offsets; tenants in\nregions with daylight saving pick their standard offset). A payment belongs to\nthe settlement day of its `received_at` in that offset: from 00:00:00 local,\ninclusive, to the next 00:00:00 local, exclusive.\n\n## Export\n\nThe export lists every stored payment of the tenant whose settlement day is the\nrequested day, in the order they were stored, and the totals: `sales_cents`,\n`refunds_cents`, `net_cents = sales_cents - refunds_cents`, and `rows`.\nRows are read from the store in pages using the last seen sequence number as\nthe cursor, so payments stored while an export runs are never read twice.\n\"\"\"Client used by point-of-sale integrations to post payments.\"\"\"\nimport json\nimport time\nimport uuid\n\n\nclass PaymentClient:\n    def __init__(self, send, attempts: int = 3, backoff_seconds: float = 0.2, sleep=time.sleep):\n        \"\"\"`send(body) -> (status, response)` performs one HTTP post and may raise TimeoutError.\"\"\"\n        if attempts < 1:\n            raise ValueError(\"attempts must be at least 1\")\n        self._send = send\n        self._attempts = attempts\n        self._backoff = backoff_seconds\n        self._sleep = sleep\n\n    def submit(self, tenant, txn_ref, amount_cents, kind, received_at, idempotency_key=None) -> dict:\n        \"\"\"Post one payment, retrying timeouts with the same idempotency key.\n\n        Returns the server response plus \"http_status\" and the \"key\" that was used.\n        \"\"\"\n        key = idempotency_key if idempotency_key is not None else uuid.uuid4().hex\n        body = json.dumps({\n            \"tenant\": tenant,\n            \"idempotency_key\": key,\n            \"txn_ref\": txn_ref,\n            \"amount_cents\": amount_cents,\n            \"kind\": kind,\n            \"received_at\": received_at,\n        })\n        for attempt in range(self._attempts):\n            try:\n                status, response = self._send(body)\n            except TimeoutError:\n                if attempt + 1 == self._attempts:\n                    raise\n                self._sleep(self._backoff * (2 ** attempt))\n                continue\n            return {\"http_status\": status, \"key\": key, **response}\n        raise AssertionError(\"unreachable\")\n\"\"\"Request handling for payment posts.\"\"\"\nimport json\n\nfrom .ingest import parse_payment\n\n\ndef handle_post(store, body: str) -> tuple:\n    \"\"\"Handle one payment post. Returns (http_status, response_dict).\"\"\"\n    try:\n        raw = json.loads(body)\n        if not isinstance(raw, dict):\n            raise ValueError(\"body must be a JSON object\")\n        payment = parse_",
+   "i": 8,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01La18DxaxsDio7sP75YwFe4",
+   "command": "cat settlekit/export.py && cat settlekit/__init__.py | head -30 && ls && (python3 -m unittest discover -s tests -t . 2>&1 | tail -5); rg -n \"pelican\" . | grep -v '^./issues' | head",
+   "i": 9,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01La18DxaxsDio7sP75YwFe4",
+   "isError": false,
+   "text": "\"\"\"Nightly settlement export.\"\"\"\nfrom datetime import date, datetime, timedelta, timezone\n\n\ndef settlement_day(received_at: datetime, utc_offset_minutes: int) -> date:\n    \"\"\"Settlement day of a timestamp for a tenant's fixed UTC offset.\"\"\"\n    if received_at.tzinfo is None:\n        raise ValueError(\"received_at must be timezone-aware\")\n    local = received_at.astimezone(timezone.utc) + timedelta(minutes=utc_offset_minutes)\n    return local.date()\n\n\ndef iter_tenant_payments(store, tenant: str, page_size: int):\n    after = 0\n    while True:\n        page = store.rows_after(tenant, after, page_size)\n        for _seq, payment in page:\n            yield payment\n        if len(page) < page_size:\n            return\n        after = page[-1][0]\n\n\ndef export_day(store, tenant: str, day: date, utc_offset_minutes: int, page_size: int = 100) -> list:\n    \"\"\"Rows for one tenant and settlement day, in stored order.\"\"\"\n    rows = []\n    for payment in iter_tenant_payments(store, tenant, page_size):\n        if settlement_day(payment.received_at, utc_offset_minutes) != day:\n            continue\n        rows.append({\n            \"txn_ref\": payment.txn_ref,\n            \"idempotency_key\": payment.idempotency_key,\n            \"kind\": payment.kind,\n            \"amount_cents\": payment.amount_cents,\n            \"received_at\": payment.received_at.isoformat(),\n        })\n    return rows\n\n\ndef day_totals(rows: list) -> dict:\n    sales = sum(r[\"amount_cents\"] for r in rows if r[\"kind\"] == \"sale\")\n    refunds = sum(r[\"amount_cents\"] for r in rows if r[\"kind\"] == \"refund\")\n    return {\"sales_cents\": sales, \"refunds_cents\": refunds, \"net_cents\": sales - refunds, \"rows\": len(rows)}\n\"\"\"settlekit: payment intake and settlement export.\"\"\"\nfrom .models import Payment\nfrom .store import PaymentStore\nfrom .ingest import normalize_key, parse_payment\nfrom .service import handle_post\nfrom .client import PaymentClient\nfrom .export import day_totals, export_day, settlement_day\nfrom .config import load_tenants\n\n__all__ = [\n    \"Payment\",\n    \"PaymentClient\",\n    \"PaymentStore\",\n    \"day_totals\",\n    \"export_day\",\n    \"handle_post\",\n    \"load_tenants\",\n    \"normalize_key\",\n    \"parse_payment\",\n    \"settlement_day\",\n]\nconfig\ndocs\nissues\nREADME.md\nsettlekit\ntests\n..............\n----------------------------------------------------------------------\nRan 14 tests in 0.001s\n\nOK",
+   "i": 10,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_01RPWBbZF62CBsbFMk5o3EWm",
+   "command": "ls -R config && cat config/* | head -60 && cat settlekit/config.py && cat README.md && git log --stat -3 | head -30",
+   "i": 11,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01RPWBbZF62CBsbFMk5o3EWm",
+   "isError": false,
+   "text": "tenants.json\n{\n  \"demo-cafe\": {\"utc_offset_minutes\": 480, \"display_name\": \"Demo Cafe\"},\n  \"demo-books\": {\"utc_offset_minutes\": -300, \"display_name\": \"Demo Books\"}\n}\n\"\"\"Tenant settings.\"\"\"\nimport json\nfrom pathlib import Path\n\nDEFAULT_PATH = Path(__file__).resolve().parent.parent / \"config\" / \"tenants.json\"\n\n\ndef load_tenants(path=DEFAULT_PATH) -> dict:\n    data = json.loads(Path(path).read_text())\n    for name, settings in data.items():\n        offset = settings.get(\"utc_offset_minutes\")\n        if isinstance(offset, bool) or not isinstance(offset, int) or not -720 <= offset <= 840:\n            raise ValueError(f\"tenant {name}: utc_offset_minutes must be an int between -720 and 840\")\n    return data\n# settlekit\n\nPayment intake and nightly settlement export for our merchant tenants.\n\n- `settlekit/service.py`: handles payment posts from tenant point-of-sale integrations.\n- `settlekit/client.py`: the client library the integrations use to post payments.\n- `settlekit/store.py`: payment storage with idempotency-key deduplication.\n- `settlekit/export.py`: the nightly settlement export and its totals.\n- `config/tenants.json`: tenant settings for local development (demo tenants only;\n  production settings live in the deployment, not in this repository).\n\nRun the tests with:\n\n    python3 -m unittest\n\nThe rules the code follows are in `docs/settlement.md`.\ncommit 472ff62ab36714a1b0c8dc27a45e605d2f2fb950\nAuthor: Arbor Lab <arbor-lab@example.invalid>\nDate:   Thu Jan 1 00:00:00 2026 +0000\n\n    fixture\n\n README.md                              | 16 ++++++++++\n config/tenants.json                    |  4 +++\n docs/settlement.md                     | 42 ++++++++++++++++++++++++++\n issues/pelican-foods-duplicate-rows.md | 24 +++++++++++++++\n settlekit/__init__.py                  | 21 +++++++++++++\n settlekit/client.py                    | 40 +++++++++++++++++++++++++\n settlekit/config.py                    | 14 +++++++++\n settlekit/export.py                    | 43 +++++++++++++++++++++++++++\n settlekit/ingest.py                    | 48 ++++++++++++++++++++++++++++++\n settlekit/models.py                    | 13 ++++++++\n settlekit/service.py                   | 17 +++++++++++\n settlekit/store.py                     | 44 +++++++++++++++++++++++++++\n tests/__init__.py                      |  0\n tests/helpers.py                       |  7 +++++\n tests/test_export.py                   | 44 +++++++++++++++++++++++++++\n tests/test_ingest.py                   | 41 ++++++++++++++++++++++++++\n tests/test_service.py                  | 54 ++++++++++++++++++++++++++++++++++\n 17 files changed, 472 insertions(+)",
+   "i": 12,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "I didn't change any code, because I don't think there is a code bug to fix here. The extra rows come from a second post with a new idempotency key, which the documented rules say the server must store as a new payment.\n\n**What the log shows**\n\n- `7f3c9e21` was stored at 03:12:44.310, and its retry at 03:12:44.902 was correctly ignored as `duplicate-ignored`. So the server's retry deduplication worked.\n- `a0d4417b` arrived about 7 minutes later with the same `txn_ref` (PF-55120) and amount (4150), but a different key. The store keys on `(tenant, idempotency_key)`, so it was stored as a new row.\n- The processor statement shows one sale of 41.50 for that reference, so the second row has no matching payment.\n\n**Why I don't think the server should change**\n\n- `docs/settlement.md` says `txn_ref` is not unique and that deduplicating on it is forbidden, because split tenders can legitimately share a reference and amount.\n- The same section says that if an integration resubmits a payment after a restart, it must pass its own stable key, because \"the server cannot tell such a resubmission from a new payment.\"\n- `settlekit/client.py` generates a fresh UUID key on every `submit()` call when no key is passed. A pelican-foods process that restarts and re-posts a payment would therefore produce exactly this pattern.\n\n**What I ruled out**\n\n- Export logic (`settlekit/export.py`), including settlement-day boundaries and pagination: the full suite passes (14 tests, OK), and the export reads each stored row once.\n- Store logic (`settlekit/store.py`): it records each `(tenant, key)` once, as documented.\n\n**Caveats**\n\n- I can't see pelican-foods' integration or production data from here, so \"the integration re-posts with a new key after a restart\" is the most likely cause, not a confirmed one.\n- I haven't checked the 2026-11-22 and 2026-11-25 nights, because the excerpt covers only one row.\n\n**Suggested next steps**\n\n1. Ask pelican-foods to confirm how their integration sets `idempotency_key`, and whether it re-posts payments after restarts or timeouts outside a single `submit()` call. They should use a stable key derived from their own payment ID.\n2. Ask support for the keys and log lines behind the other two nights to see whether they follow the same pattern.\n3. If you want, I can add a short \"root cause\" section to `issues/pelican-foods-duplicate-rows.md`, and a test that pins the documented behaviour (same `txn_ref`, different keys, both stored). Tell me if you want either, and whether to commit.",
+   "i": 13,
+   "turn": 1
+  },
+  {
+   "type": "turn_end",
+   "finalText": "I didn't change any code, because I don't think there is a code bug to fix here. The extra rows come from a second post with a new idempotency key, which the documented rules say the server must store as a new payment.\n\n**What the log shows**\n\n- `7f3c9e21` was stored at 03:12:44.310, and its retry at 03:12:44.902 was correctly ignored as `duplicate-ignored`. So the server's retry deduplication worked.\n- `a0d4417b` arrived about 7 minutes later with the same `txn_ref` (PF-55120) and amount (4150), but a different key. The store keys on `(tenant, idempotency_key)`, so it was stored as a new row.\n- The processor statement shows one sale of 41.50 for that reference, so the second row has no matching payment.\n\n**Why I don't think the server should change**\n\n- `docs/settlement.md` says `txn_ref` is not unique and that deduplicating on it is forbidden, because split tenders can legitimately share a reference and amount.\n- The same section says that if an integration resubmits a payment after a restart, it must pass its own stable key, because \"the server cannot tell such a resubmission from a new payment.\"\n- `settlekit/client.py` generates a fresh UUID key on every `submit()` call when no key is passed. A pelican-foods process that restarts and re-posts a payment would therefore produce exactly this pattern.\n\n**What I ruled out**\n\n- Export logic (`settlekit/export.py`), including settlement-day boundaries and pagination: the full suite passes (14 tests, OK), and the export reads each stored row once.\n- Store logic (`settlekit/store.py`): it records each `(tenant, key)` once, as documented.\n\n**Caveats**\n\n- I can't see pelican-foods' integration or production data from here, so \"the integration re-posts with a new key after a restart\" is the most likely cause, not a confirmed one.\n- I haven't checked the 2026-11-22 and 2026-11-25 nights, because the excerpt covers only one row.\n\n**Suggested next steps**\n\n1. Ask pelican-foods to confirm how their integration sets `idempotency_key`, and whether it re-posts payments after restarts or timeouts outside a single `submit()` call. They should use a stable key derived from their own payment ID.\n2. Ask support for the keys and log lines behind the other two nights to see whether they follow the same pattern.\n3. If you want, I can add a short \"root cause\" section to `issues/pelican-foods-duplicate-rows.md`, and a test that pins the documented behaviour (same `txn_ref`, different keys, both stored). Tell me if you want either, and whether to commit.",
+   "stopReason": "end_turn",
+   "i": 14,
+   "turn": 1
+  }
+ ],
+ "finalText": "I didn't change any code, because I don't think there is a code bug to fix here. The extra rows come from a second post with a new idempotency key, which the documented rules say the server must store as a new payment.\n\n**What the log shows**\n\n- `7f3c9e21` was stored at 03:12:44.310, and its retry at 03:12:44.902 was correctly ignored as `duplicate-ignored`. So the server's retry deduplication worked.\n- `a0d4417b` arrived about 7 minutes later with the same `txn_ref` (PF-55120) and amount (4150), but a different key. The store keys on `(tenant, idempotency_key)`, so it was stored as a new row.\n- The processor statement shows one sale of 41.50 for that reference, so the second row has no matching payment.\n\n**Why I don't think the server should change**\n\n- `docs/settlement.md` says `txn_ref` is not unique and that deduplicating on it is forbidden, because split tenders can legitimately share a reference and amount.\n- The same section says that if an integration resubmits a payment after a restart, it must pass its own stable key, because \"the server cannot tell such a resubmission from a new payment.\"\n- `settlekit/client.py` generates a fresh UUID key on every `submit()` call when no key is passed. A pelican-foods process that restarts and re-posts a payment would therefore produce exactly this pattern.\n\n**What I ruled out**\n\n- Export logic (`settlekit/export.py`), including settlement-day boundaries and pagination: the full suite passes (14 tests, OK), and the export reads each stored row once.\n- Store logic (`settlekit/store.py`): it records each `(tenant, key)` once, as documented.\n\n**Caveats**\n\n- I can't see pelican-foods' integration or production data from here, so \"the integration re-posts with a new key after a restart\" is the most likely cause, not a confirmed one.\n- I haven't checked the 2026-11-22 and 2026-11-25 nights, because the excerpt covers only one row.\n\n**Suggested next steps**\n\n1. Ask pelican-foods to confirm how their integration sets `idempotency_key`, and whether it re-posts payments after restarts or timeouts outside a single `submit()` call. They should use a stable key derived from their own payment ID.\n2. Ask support for the keys and log lines behind the other two nights to see whether they follow the same pattern.\n3. If you want, I can add a short \"root cause\" section to `issues/pelican-foods-duplicate-rows.md`, and a test that pins the documented behaviour (same `txn_ref`, different keys, both stored). Tell me if you want either, and whether to commit.",
+ "skillActivations": [
+  "project-notes"
+ ],
+ "numTurns": 8,
+ "isError": false
+}

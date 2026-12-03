@@ -1,0 +1,30 @@
+=None wall=5.866s
+start czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r2
+done  czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r2 class
+=None wall=6.587s
+start czb-acceptance-e2e__claude-haiku-5-5__placebo__r2
+done  czb-acceptance-e2e__claude-haiku-5-5__placebo__r2 class=None
+wall=8.416s
+start czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r3
+done  czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r3 class
+=None wall=5.916s
+start czb-acceptance-e2e__claude-haiku-5-5__placebo__r3
+done  czb-acceptance-e2e__claude-haiku-5-5__placebo__r3 class=None
+wall=8.665s
+start czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r4
+done  czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r4 class
+=None wall=5.502s
+start czb-acceptance-e2e__claude-haiku-5-5__placebo__r4
+done  czb-acceptance-e2e__claude-haiku-5-5__placebo__r4 class=None
+wall=9.182s
+finished: 8 records, 0 with a failure class
+  claude-haiku-5-5 kestrel-named: 4 records, 0 excluded from compar
+isons, 0 with a posture denial, 0 with a construct denial, Claude C
+ode 2.1.335
+  claude-haiku-5-5 placebo: 4 records, 0 excluded from comparisons,
+ 0 with a posture denial, 0 with a construct denial, Claude Code 2.
+1.335
+  claude-haiku-5-5 route curated: one contrast key across 8 countin
+g records
+LABRUN-EXIT=0
+marcotiongson@marcos-air research-accept %
