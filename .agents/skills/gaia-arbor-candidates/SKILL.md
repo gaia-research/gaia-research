@@ -58,7 +58,10 @@ It does not restate the score definitions: read CANDIDACY sections 1, 2, 3 and 6
 3. **Apply the gates** G-ID, G-APP, G-RUN, G-MEAS (CANDIDACY section 1). For G-APP compare the
    upstream bytes you would run with the baseline the declaration cites (`repository@commit:path`
    and `sha256` in the claim's `authority.basis`); a gap is recorded as a version condition or the
-   row is parked `needs-baseline-observation`. A failed gate parks the row with its reason.
+   row is parked `needs-baseline-observation`. A failed gate parks the row with its reason. The one
+   exception is a qualification study of the pipeline on a non-registry fixture: its row is
+   `state: qualification` with G-ID `waived (qualification)` and the subject
+   `qualification/<fixture>` (`gaia-arbor-full-pipeline` step 5); it never becomes a research row.
 4. **Score** D, U, S, P, C as 0, 1 or 2, each with a one-line reason from an inspectable fact
    (a line of the skill text, a status section, a gate file). Singles score P = 1. Semantic
    similarity of two descriptions only feeds P; it never raises D, U or S (similar descriptions

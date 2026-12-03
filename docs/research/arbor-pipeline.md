@@ -46,6 +46,17 @@ negative-control study (`lab-run --negative-control-override "<reason>"`, record
 record). Analysis and roll-up label every (experiment, model) with its class; Arbor I cells are
 labelled retrospectively and are never informative.
 
+**After the first fresh-agent end-to-end run** (`experiments/czb-qualification-e2e/E2E-REPORT.md`, 2026-12-03): a
+launcher refusal meaning no trial can run here (`AUTH_UNAVAILABLE`, `CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, ...)
+stops the batch (QUOTA_OR_AUTH or ENVIRONMENT_UNAVAILABLE, STOP written) instead of logging launch faults; a shell or
+Herdr pane must be given the operator's login explicitly (`CLAUDE_CONFIG_DIR`, or `--operator-config-dir` /
+`--auth-token-file` on `lab-preflight`, `lab-calibrate`, `lab-run`). `repeats` below 4 is refused at freeze and launch
+unless the study is a pre-registered negative control or a qualification study. A qualification study of the pipeline
+on a non-registry fixture declares `study.kind: qualification` (`gaia-arbor-full-pipeline` step 5): its records are
+marked, its drafts are lint-only and never imported. A new study's pre-registration starts from
+`.agents/skills/gaia-arbor-experiment-plan/prereg-template.md`. Environment variables are listed once in
+`gaia-arbor-full-pipeline` ("Environment"); watching a run in a Herdr pane is in `gaia-arbor-benchmark`.
+
 Commands, from the gaia-research root (the installed launcher on PATH; `ARBOR_LAB_BENCH` is only for the test double):
 
 ```

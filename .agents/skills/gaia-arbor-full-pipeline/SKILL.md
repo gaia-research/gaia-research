@@ -41,6 +41,23 @@ gaia-skill-tree checkout (read-only for stages 1 to 9).
   (`content/reports/arbor-pair-bench/skill-pair-runbook.md`).
 - `PYTHONPATH=src python3 -m gaia_cli dev arbor status --json` runs in the gaia-skill-tree checkout.
 - The harness tests pass: `python3 -B -m unittest discover -s tests -v` in `scripts/arbor-lab`.
+- `claude-zero-bench --version` answers from the installed release on PATH and names a clean
+  commit, and the shell that will run `lab-*` can reach the operator's login (below).
+
+## Environment (once per shell)
+
+Every `scripts/arbor-lab` command runs from the gaia-research root. Variables, all optional:
+
+| variable | default | when to set it |
+|---|---|---|
+| `ARBOR_LAB_WORKTREE` | the parent of the gaia-research checkout | the directory holding `lab-runs/`, `upstream/`, `state/` is elsewhere |
+| `ARBOR_LAB_RUNS` | `$ARBOR_LAB_WORKTREE/lab-runs` | raw trial files go elsewhere (always outside the repository) |
+| `ARBOR_LAB_INSTRUMENTS` | `scripts/arbor-lab/instruments` | the instrument is a fixture elsewhere, e.g. `scripts/arbor-lab/tests/fixtures/instruments`. Set it, or pass `--instruments-root DIR`, for **every** command of that experiment, freeze to receipts; otherwise the analysis cannot read the task and refuses the contrast key |
+| `CLAUDE_CONFIG_DIR` | the launcher's default login | the operator's login lives in a non-default config dir. A new shell or a Herdr pane does **not** inherit it from the controlling session: export it there, or give `lab-preflight`, `lab-calibrate` and `lab-run` `--operator-config-dir <dir>` (or `--auth-token-file <0600 file>` from `claude setup-token`) |
+
+Protocol skill `source` paths may be repository-relative (`scripts/arbor-lab/...`); no protocol or
+document needs a personal absolute path. To watch arms run in visible panes, see
+`gaia-arbor-benchmark` ("Watching a run in a Herdr pane").
 
 ## Steps
 
@@ -55,12 +72,12 @@ gaia-skill-tree checkout (read-only for stages 1 to 9).
 |---|---|---|---|---|
 | 1 | Discovery | `gaia-arbor-candidates` | gaia-skill-tree (read) | saved `gaia dev arbor status --json` snapshot, cited by commit |
 | 2 | Candidacy | `gaia-arbor-candidates` | gaia-research | `experiments/<campaign>/queue.json` with gates, D/U/S/P/C reasons, loop keys |
-| 3 | Hypothesis | `gaia-arbor-hypothesize` | drafted in gaia-research, draft kept in gaia-skill-tree | declared claim named by `declarationSha256` + `claimId`, or a draft that passes `gaia dev arbor check <draft>`, committed with its sha256 before the first trial that tests it |
+| 3 | Hypothesis | `gaia-arbor-hypothesize` | gaia-research (`experiments/<exp>/arbor-proposal/`); the Tree copy is a later lead action | declared claim named by `declarationSha256` (the canonical digest from `lint --json`) + `claimId`, or a draft committed with its digest before the first trial that tests it |
 | 4 | Protocol | `gaia-arbor-experiment-plan` | gaia-research | `protocol.json`, pre-registration, audited instrument, `hashes.json` from `lab-freeze`, all committed |
 | 5 | Calibration | `gaia-arbor-calibrate` | gaia-research | `preflight-permissions.json` PASS and `gate-<model>.json` with its suitability class (invalid, saturated, inconclusive, informative) committed; any class but informative recorded as a finding |
 | 6 | Execution | `gaia-arbor-benchmark` (single skill) or `gaia-arbor-pair` (pair, suite) | gaia-research | `run-order-<UTC>.json` and a complete record in `trials/` for every trial id in it |
 | 7 | Verification | `gaia-arbor-verify` | gaia-research | committed analysis code, `analysis/` outputs, methodology review, decision ledger |
-| 8 | Interpretation proposal | `gaia-arbor-stamp` | gaia-research | `arbor-proposal/` receipt drafts that pass `gaia dev arbor lint` and `check`; an interpretation DRAFT |
+| 8 | Interpretation proposal | `gaia-arbor-stamp` | gaia-research | `arbor-proposal/` receipt drafts that pass `gaia dev arbor lint` and `check` (a qualification draft: lint only); an interpretation DRAFT |
 | 9 | Stamp-row proposal | `gaia-arbor-stamp` | gaia-research | stamp-row worksheet (predictions versus probe observations, missing gates) |
 | 10 | Ledger ingest | `gaia-arbor-ingest` | gaia-skill-tree | see that skill |
 | 11 | Publication | `gaia-arbor-publish` | gaia-skill-tree | see that skill |
@@ -76,10 +93,29 @@ gaia-skill-tree checkout (read-only for stages 1 to 9).
    negative-control study (`suitability.negativeControl: true`) may run treatment arms with
    `lab-run --negative-control-override "<reason>"`, recorded in every record
    (`gaia-arbor-calibrate`).
-5. **Feed back only through the queue.** New candidates found on the way (a dangling sibling call,
+5. **Qualification study (infrastructure, not research).** To qualify the pipeline itself on a
+   fixture that is not a registry skill (for example the `kestrel-marker` nonce skill under
+   `scripts/arbor-lab/tests/fixtures/`):
+   - Authorization (H1) is recorded in `experiments/<exp>/PROGRAM.md` before any launch, naming the
+     brief or ruling, the model, and the launch budget.
+   - The subject is `qualification/<fixture>`. Its queue row has `state: qualification` and G-ID
+     marked `waived (qualification)`; it is never scored or sorted against research rows.
+   - The protocol declares `"study": {"kind": "qualification", "subject":
+     "qualification/<fixture>", "authorization": "experiments/<exp>/PROGRAM.md"}`. `lab-run`
+     then accepts `repeats` below 4 (with a warning that every word is not-testable), every record
+     carries `study.kind: qualification`, the summary opens with "QUALIFICATION ONLY", and
+     `lab-receipts` writes `<contrast>.<model>.qualification.receipt.json`.
+   - The fixture declaration draft lives in `experiments/<exp>/arbor-proposal/`. Tree behaviour,
+     read-only: `gaia dev arbor lint --strict` checks shape, words and digests and passes (with a
+     note that the declaration is not in the store); `gaia dev arbor check` resolves the subject
+     and the declaration against the Tree and **fails by design** ("canonical skill id does not
+     exist", "missing declaration"). Lint is the acceptance test; a check failure is recorded, not
+     fixed. A qualification draft is never imported (stages 10 to 12 do not run) and says nothing
+     about any registry skill.
+6. **Feed back only through the queue.** New candidates found on the way (a dangling sibling call,
    a pair that co-activated) go into `queue.json` as new rows for a later loop. They never enter
    the running experiment.
-6. **Stop at stage 9 for agent work in gaia-research.** Stages 10 and 11 run in gaia-skill-tree
+7. **Stop at stage 9 for agent work in gaia-research.** Stages 10 and 11 run in gaia-skill-tree
    under their own skills and authority. Stage 12 is a human act.
 
 ## Outputs
@@ -92,8 +128,12 @@ produced by the stage skills at the paths in the table.
 - **A stage's artifact is missing but later ones exist.** Order was broken. Stop, write a dated
   note in the campaign's pre-registration amendments saying what ran out of order, and let
   `gaia-arbor-verify` treat the affected data as exploratory.
-- **`<experiment>/STOP` exists.** A quota or auth stop. Launch nothing; wait for the window to
-  reset; never delete STOP to "try again" without recording why.
+- **`<experiment>/STOP` exists.** A quota or auth stop (QUOTA_OR_AUTH, including the launcher's
+  `AUTH_UNAVAILABLE`), an environment stop (ENVIRONMENT_UNAVAILABLE: no confinement, harness or
+  proxy) or a freeze change; the file says which. Launch nothing until the cause is fixed: wait for
+  the usage window, or pass the login explicitly (`CLAUDE_CONFIG_DIR`, `--operator-config-dir`,
+  `--auth-token-file`). Never launch `claude` directly to "warm up" a login. Remove STOP only with a
+  one-line note in the campaign log saying why.
 - **The input names a skill with no Arbor pin or no canonical id.** It is parked at stage 2
   (`needs-intake-or-pin`); intake is a gaia-skill-tree task, not this pipeline.
 - **Two stage skills disagree.** The pre-registration and its amendments govern, then the pair

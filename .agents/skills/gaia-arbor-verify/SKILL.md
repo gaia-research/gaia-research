@@ -69,6 +69,15 @@ its own work silently and does not loop the review without end.
    `scripts/arbor-lab/tools/lab-analyze experiments/<exp>/protocol.json --model <id>` to confirm
    byte-identical output. Any mismatch is a finding; tool slips get a dated note and a recount,
    never a silent edit (pair runbook addendum item 8).
+
+   **One-agent runs.** When the lead is the only agent that can run commands (a single-agent
+   pipeline run), it still commissions the methodology review as a separate agent (step 1: a fresh
+   subagent that wrote none of the work and runs no trials). The recount cannot be independent:
+   the lead runs it, writes `Recount: NOT INDEPENDENT (one-agent run; done by the lead who also ran
+   the analysis)` as the first line of `analysis/recount-<model>.md`, and the report carries that
+   line in its disclosures. Such an experiment may still reach stage 8 drafts, but its report and
+   drafts' notes say "recount not independent" and nothing is offered as verified until an agent
+   that did not write the analysis repeats the recount.
 6. **Tabulate contamination and exclusions per arm** from `analysis/contamination.json` and the
    records: hits by category, harness label against applied class (for example
    `dangling-sibling-call` as SKILL_GAP), permission denials, timeouts, reruns and reused trial ids.
@@ -96,7 +105,9 @@ its own work silently and does not loop the review without end.
 ## Failure states
 
 - **The only available reviewer wrote part of the work.** Do not proceed as verified. Record the
-  gap and escalate; a self-review is not independent.
+  gap and escalate; a self-review is not independent. (A one-agent run that commissioned a fresh
+  reviewer and labelled its recount "not independent", step 5, has recorded the gap; it still is
+  not verified.)
 - **A finding needs a change to frozen harness code while trials run.** Do not touch the harness
   (it stops the runs). Implement the rule in the analysis overlay with an amendment, as Amendment 3
   item 1 did, and keep the harness label beside the applied class.

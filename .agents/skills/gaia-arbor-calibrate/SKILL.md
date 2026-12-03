@@ -57,7 +57,7 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
 
 1. **Permission preflight**, once per freeze and model:
    `scripts/arbor-lab/bin/lab-preflight experiments/<exp>/protocol.json --model <id>`.
-   One placebo probe trial through the launcher asks the agent to run each declared
+   One placebo probe trial through the launcher (the placebo arm in its declared variant) asks the agent to run each declared
    `permissions.instrumentCommands` probe once. It writes `preflight-permissions.json`: PASS only
    when every declared command was attempted and none was denied. With no declared commands it
    writes PASS and launches nothing. A FAIL means the posture blocks the instrument: change the
@@ -99,6 +99,17 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
 
 - **`claude-zero-bench was not found` / does not answer.** Install the release on PATH. Never
   launch `claude` directly.
+- **STOP written with QUOTA_OR_AUTH: launcher refused `AUTH_UNAVAILABLE`.** The shell running
+  `lab-preflight` / `lab-calibrate` cannot reach the operator's login, typically a Herdr pane or new
+  shell without `CLAUDE_CONFIG_DIR`. Pass it explicitly: `--operator-config-dir <dir>` on the
+  command, or `export CLAUDE_CONFIG_DIR=<dir>` first, or `--auth-token-file <0600 file>` (a token
+  the operator made once with `claude setup-token`). Then remove STOP with a log line and rerun:
+  the refused trial is not complete and runs again. Never start a plain `claude` session instead.
+- **STOP written with ENVIRONMENT_UNAVAILABLE.** The launcher refused because no trial can run
+  here (`CONFINEMENT_UNAVAILABLE`, `HARNESS_MISSING`, `HARNESS_VERSION_UNREADABLE`,
+  `PROXY_FAILED`, `ANCESTOR_CONTAMINATED`, `TRIAL_ROOT_UNUSABLE`). Fix the environment, check with
+  `claude-zero-bench plan --spec <experiments/<exp>/launch-requests/<trial-id>.json>`, remove STOP
+  with a log line, rerun.
 - **A calibration run is LAUNCH_FAULT.** The launch receipt was missing, unverifiable or unclean
   (reasons in the record's `isolation.reasons`, including a not-met `launcher-commit-clean` from a
   dirty or unknown launcher build, or a route or placebo variant that does not match the arm); the
