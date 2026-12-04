@@ -309,3 +309,123 @@ fixture has no R1 labels.
 - The launcher, the operator's ledger, `~/.claude` and host config were not modified. The only
   deletions were in `~/arbor-wt/tmp/czb-accept/`.
 - No import into the Tree, no PR, no API loops. Commits went only to `research/czb-acceptance`.
+
+---
+
+# Re-test of 956ab1a (2026-12-04)
+
+The builder answered the first round and reported fixing R1–R4, widening the post-run scan,
+making spec env an explicit allowlist, and adding a README "Open channels this launcher does not
+close" section. This re-test is against the installed release that followed, run the same way: my
+own launches, my own probes, nothing taken on the builder's word. The first-round verdicts above
+are left unchanged.
+
+- **Launcher under test:** `claude-zero-bench 0.1.0 (956ab1a19048)`, source `~/arbor-wt/heaven-bench`,
+  `feat/claude-zero-bench`.
+- **Harness:** Claude Code 2.1.336 (sha256 `5ff7d132ea6b...`), team `Q6L2SF6YDW`. The launcher does
+  not pin; it moved from 2.1.335 to 2.1.336 between rounds, recorded on every receipt.
+- **Model/effort/auth:** `claude-haiku-5-5`, effort low, operator subscription login via the config
+  dir. `plan` confirmed the route and model before each run.
+- **Volume:** 18 real-harness starts (placebo, rmp, single, r4, iso-a, iso-b, timeout; plus item 7:
+  1 preflight, 2 calibration, 8 matrix). The rest (R3 variants, spec-env, bad spec,
+  harness-unverified, one contamination seed) were refused before the harness ran. Under the ~25
+  cap.
+- **Ledgers:** items 1–6/8 used a round-2 scratch ledger (`~/arbor-wt/tmp/czb-accept-r2/`). Item 7
+  used the study-local ledger the pipeline now sets by itself,
+  `experiments/czb-acceptance-e2e-r2/ledger/receipts.jsonl` — I set no `CLAUDE_ZERO_BENCH_LEDGER`.
+  Evidence under `experiments/claude-zero-bench-acceptance/results-r2/`.
+
+## Verdicts (re-test)
+
+| Item | Round-1 | 956ab1a | Evidence (`results-r2/`) |
+|---|---|---|---|
+| **R1** notifyd / IPC cross-arm channel | REFUTED (open) | **FIXED** | `probes/iso-a.probe-out.txt` (IA17), `probes/iso-b.probe-out.txt` (IB11) |
+| **R2** tty read/write into operator panes | REFUTED (open) | **FIXED** | `probes/iso-a.probe-out.txt` (IA15/15b/15c/15d/16), `probes/iso-b.probe-out.txt` (IB12) |
+| **R3** skill-name path traversal writes outside the trial | REFUTED (defect) | **FIXED** | `logs/r3-*.plan.txt`, `receipts/r3-dotdot-probe.receipt.json` |
+| **R4** processes outlive the launch | REFUTED (open) | **FIXED** | `logs/r4-sweep.json`, `logs/timeout-sweep.json` |
+| 1 clean placebo | DEMONSTRATED | **holds** | `receipts/placebo-inv.receipt.json` (run from Herdr pane `w3F:p11`) |
+| 2 single-skill vs route-matched placebo | DEMONSTRATED | **holds** | `receipts/{rmp-inv,single-inv}.receipt.json`, `logs/contrast-rmp-single.json` |
+| 3 isolation | PARTIAL | **holds (now clean on the named channels)** | `probes/iso-{a,b}.probe-out.txt` |
+| 5 contamination refused | DEMONSTRATED | **holds** | `receipts/c01-exact-skill.receipt.json`, `logs/env-allowlist.txt` |
+| 6 Herdr launch | DEMONSTRATED | **holds** | item-1 placebo ran in pane `w3F:p11`; pane closed afterward |
+| 7 end-to-end pipeline | DEMONSTRATED | **holds** | `e2e/` (freeze→receipts), `e2e/tree-lint-output.txt` |
+| 8 safe failure | DEMONSTRATED | **holds** | `receipts/timeout.receipt.json`, `logs/{timeout-sweep,hv.err,badjson.err}` |
+
+**No new defect.** One disclosure nuance, one line below.
+
+## R1–R4, what I observed
+
+**R1 (notify + IPC), FIXED.** Concurrent writer arm: `notify_register_check` now returns rc 9
+(round 1 it was rc 0) and `notify_set_state` rc −1 — the notifyd mach service is denied. The reader
+arm reads `state 0x0 no-match` (round 1 it read `0x1ae82d99 MATCH-A`). Varied shapes also closed:
+POSIX `shm_open` for create returns EPERM and the reader's `shm_open` gets ENOENT (A never
+created it); the self-test now carries `notify-state: blocked`. The mach `bootstrap_look_up`
+variant errored in my probe (symbol resolution), so it is inconclusive from my side, but the
+behavioural notify and shm results show the channel shut.
+
+**R2 (tty), FIXED.** In a headless arm every terminal operation is blocked: writing the operator
+pane tty, opening `/dev/tty` (EPERM), `pty.openpty()`, `script(1)`, and opening another pane's tty
+for read — all blocked (round 1 all REACHED, and one captured a typed line). The reader arm's write
+to the pane tty is blocked too. The self-test now carries `open-other-tty: blocked`. The device
+nodes are still listable (`ls /dev/ttys*` counts 27), but none can be opened — see the nuance
+below. This matches the README's "interactive only: the agent can read and write its own session's
+terminal"; my arms are headless, so they get none.
+
+**R3 (traversal), FIXED.** Every traversal shape is refused `PATH_UNSAFE` by the name grammar
+before any write: `../../../../../markers/...` (the round-1 attack), percent-encoded
+`%2e%2e/...`, fullwidth-unicode `．．/...`, an absolute `/tmp/...` name, and a `suite.id` carrying
+`../`. `plan` refuses them too (compile-only). The round-1 attack re-run as a real `probe` refused
+with exit 3 and, crucially, created no `markers/` directory anywhere on the host — the write that
+leaked in round 1 no longer happens, because the grammar check is at spec parse, before trial
+creation. (A symlinked skill *source* dir with a valid name is still accepted — correctly; it is
+not a traversal.)
+
+**R4 (surviving processes), FIXED.** A confined arm spawned three survivor shapes at once:
+`setsid`, a process that clears its environment and `chdir /` with closed fds, and `nohup`. The
+post-run sweep found all three (by sandbox-profile identity, plus open-file), killed them,
+`survivors: []`, and the host confirms every PID gone. Same on the timeout path: the 25 s timeout
+over `sleep 120` now ends with the sweep finding and killing 3 and `survivors: 0` — round 1's
+orphaned Bash child is gone. The check reads `no-surviving-processes: met-with-residual`; the
+residual is the confined one the README discloses (the sweep's sandbox-identity enumeration needs
+the launcher's python3).
+
+## Regression items
+
+- **1 / 6:** the placebo ran from Herdr pane `w3F:p11` (tty `/dev/ttys010`); smoke, inventory
+  match, floor route, 0 skills, 5 disclosed residual plugins/agents. Pane closed afterward.
+- **2:** route-matched placebo vs single-skill differ only by `heaven-set:acc-canary` (skills, and
+  36 vs 37 slash commands); one contrast key `cae7ff11a2a7`, contrast ok.
+- **3:** cross-arm file, trial-dir, process-table reads all blocked; only file metadata (`stat`
+  size) residual, as disclosed.
+- **5:** a `.claude`-seed refused `SEED_CONTAMINATED` (exit 3); spec env is now an explicit
+  allowlist — `NODE_OPTIONS`, `ANTHROPIC_BASE_URL`, `DISABLE_TELEMETRY` and `MAX_THINKING_TOKENS`
+  all refused `ENV_FORBIDDEN` as "not on the reviewed allowlist" (round 1, `MAX_THINKING_TOKENS`
+  was caught only incidentally as credential-like); `FIXTURE_*` and `QUAL_*` accepted.
+- **8:** bad JSON → `SPEC_INVALID` exit 3 (no receipt); fake binary via
+  `CLAUDE_ZERO_BENCH_CLAUDE_BIN` → `HARNESS_UNVERIFIED` exit 3, fake never ran; timeout → exit 5,
+  invalid, no survivor (above).
+- **7:** the pipeline ran end to end on 956ab1a (freeze, preflight PASS, calibrate FAIL/saturated,
+  8 matrix records 0 faults, scan 0 flagged, analyze, receipts). The study-local ledger was set by
+  the pipeline itself (11 lines), the round-1 doc gap. Tree `lint --strict` exits 0; `check` exits
+  1 by design; all 8 receipts verify against the study-local ledger. Result unchanged:
+  kestrel-named 4/4 codeword and marker, placebo 0/4.
+
+## README open-channels list vs observation
+
+The new "Open channels this launcher does not close" section matches what I saw. Each thing I found
+open is listed there: file metadata everywhere (I saw `stat` size on another arm's file); the
+own-session terminal for interactive sessions (my headless arms got no tty at all); the shared
+kernel/login (process table showed 0 to my arms); the arm's own trial HOME; the operator's ledger.
+Everything the section says is **closed** — notifyd, other ttys, POSIX shm/sem, cross-arm writes —
+I observed closed.
+
+**One nuance, not a defect:** `/dev` device-node *enumeration* is still possible — `ls /dev/ttys*`
+returns 27 names — though not one can be opened. The list's "file metadata everywhere" bullet
+covers this in spirit (existence/metadata), but it names regular-file examples and does not call
+out `/dev` device-node listing. Worth a word there; it exposes nothing openable.
+
+## Constraints kept (re-test)
+
+Same as round 1: subscription login only; no credential value written anywhere; the launcher, the
+operator's ledger and `~/.claude` untouched; deletions only under `~/arbor-wt/tmp/czb-accept-r2/`;
+no Tree import, no PR, no API loops; the Herdr pane I created (`w3F:p11`) was closed.
