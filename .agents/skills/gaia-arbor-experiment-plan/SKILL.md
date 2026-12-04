@@ -120,7 +120,12 @@ model, seed, fixture, residual surface and more); the analysis compares only arm
    every word will be `not-testable` (the markdown then prints no interval). Plan for exclusions:
    4 is the floor after exclusions, not a target.
    `calibration` names the placebo arm, `n`, the metric and the rule (`count-with-value` or
-   `mean-in-band`) taken from the instrument's audited statement.
+   `mean-in-band`) taken from the instrument's audited statement. **Calibration n:** at least 1
+   (`protocol.MIN_CALIBRATION_N`; `lab-freeze` refuses less). A qualification study uses 2
+   (`protocol.QUALIFICATION_CALIBRATION_N`; any other count is warned and needs a deviations row);
+   a research study takes n from the audited statement (Arbor I: 4). If the skill is necessary for
+   the behaviour (the placebo can only score 0), no n makes the fixture informative: pre-register
+   `negativeControl: true` (`gaia-arbor-calibrate`, "Fixtures where the skill is necessary").
 7. **Fix the suitability rule** (`suitability`, required before any launch; `lab/suitability.py`):
    `metric` (equal to `calibration.metric`), `range` [low, high], `minimumDifference` (the smallest
    difference worth detecting), `plannedN` (equal to `repeats`), optional `band` (default

@@ -71,8 +71,20 @@ its own work silently and does not loop the review without end.
    never a silent edit (pair runbook addendum item 8).
 
    **One-agent runs.** When the lead is the only agent that can run commands (a single-agent
-   pipeline run), it still commissions the methodology review as a separate agent (step 1: a fresh
-   subagent that wrote none of the work and runs no trials). The recount cannot be independent:
+   pipeline run), it still commissions the methodology review as a separate agent if it can (step
+   1: a fresh subagent that wrote none of the work and runs no trials). When no separate agent is
+   available (the harness cannot start one, or the brief forbids or caps it), the review is **not
+   done by the lead and not silently skipped**; it is a recorded deviation:
+   - before any treatment arm runs, a row in the pre-registration's deviations table: rule 23
+     (who did the review), "methodology review not performed: no separate reviewer available
+     (<reason, citing the brief>)", consequence "nothing is offered as verified";
+   - `experiments/<campaign>/reviews/methodology-review-<n>.md` is still written, holding only the
+     line `Methodology review: NOT PERFORMED (one-agent run; no separate reviewer available:
+     <reason>). Pre-registered as a deviation in <PREREG path>.` and the three list headings,
+     empty;
+   - one decision-ledger row with the choice `escalate` (a review is owed by an agent that wrote
+     none of the work) and the report's disclosures carry the same line.
+   The lead never writes the three lists itself: a self-review is not a methodology review. The recount cannot be independent:
    the lead runs it, writes `Recount: NOT INDEPENDENT (one-agent run; done by the lead who also ran
    the analysis)` as the first line of `analysis/recount-<model>.md`, and the report carries that
    line in its disclosures. Such an experiment may still reach stage 8 drafts, but its report and
@@ -88,7 +100,9 @@ its own work silently and does not loop the review without end.
    `launch-receipt.json` and that `isolation.verified` is true (H8). For records made from launch
    receipt v2, also run `claude-zero-bench verify-receipt <launch-receipt.json>` on the counted
    receipts (it checks the seal against the launcher's ledger and re-hashes the artifacts; add
-   `--allow-missing-artifacts` only when the raw run files are gone, and say so), and
+   `--allow-missing-artifacts` only when the raw run files are gone, and say so; when the record's
+   `launchReceipt.ledgerPath` names a study-local ledger, as every qualification study's does, add
+   `--ledger <that file>`, e.g. `experiments/<exp>/ledger/receipts.jsonl`), and
    `claude-zero-bench contrast <receipts of one contrast>` (it must match). The record class must
    be smoke at most, with the receipt's confinement verdict and `b5 not-established`; `asserted`
    checks are disclosures, not measurements. A summary carrying
@@ -114,7 +128,8 @@ its own work silently and does not loop the review without end.
 - **The only available reviewer wrote part of the work.** Do not proceed as verified. Record the
   gap and escalate; a self-review is not independent. (A one-agent run that commissioned a fresh
   reviewer and labelled its recount "not independent", step 5, has recorded the gap; it still is
-  not verified.)
+  not verified. One with no separate reviewer at all records the review as NOT PERFORMED and as a
+  pre-registered deviation, step 5.)
 - **A finding needs a change to frozen harness code while trials run.** Do not touch the harness
   (it stops the runs). Implement the rule in the analysis overlay with an amendment, as Amendment 3
   item 1 did, and keep the harness label beside the applied class.

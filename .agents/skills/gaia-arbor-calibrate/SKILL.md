@@ -53,6 +53,28 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
 | `inconclusive` | the interval straddles a band edge, or the planned n cannot resolve the minimum difference | raise the planned n or the minimum difference by amendment, or stop |
 | `informative` | the interval lies inside the band and the planned n resolves the minimum difference | treatment arms may run |
 
+Only `informative` opens the treatment arms. For any other class the gate file's reason reads
+"suitability class <class>: lab-run will refuse the treatment arms (arms with skills) for this
+cell; only a pre-registered --negative-control-override runs them". It describes what `lab-run`
+will do, not the model. Gate files written before 2026-12-04 say "treatment arms refuse"; same
+meaning.
+
+**Fixtures where the skill is necessary cannot pass the gate.** When the measured behaviour can
+only happen with the skill (the nonce codeword of `kestrel-marker`, a file only the skill knows to
+write), the placebo scores 0 of n on every anchor. Every value at the low bound is `saturated`, so
+the gate is FAIL by design, at any n. Such a fixture is still useful: it shows that the pipeline
+admits, activates and measures a skill. Its only route to the treatment arms is the
+negative-control override (step 7), and it must be pre-registered: `suitability.negativeControl:
+true` in the protocol and the reason in the pre-registration, both before the first anchor. A
+reader of the result must see "saturated, run under `NEGATIVE_CONTROL_OVERRIDE`", never a pass.
+
+**How many anchors (`calibration.n`).** The formal minimum is 1: the gate needs one counted anchor
+run, and `protocol.validate` refuses less. A qualification study uses 2
+(`protocol.QUALIFICATION_CALIBRATION_N`; `lab-freeze` and `lab-run` warn on any other n, and a
+different n is a row in the pre-registration's deviations table). A research study takes n from
+the instrument's audited calibration statement (Arbor I: 4 placebo anchors) and fixes it before
+the first anchor.
+
 ## Steps
 
 1. **Permission preflight**, once per freeze and model:
@@ -68,7 +90,8 @@ Exactly one per calibration, by the protocol's frozen `suitability` rule (`lab/s
    workspace, applies the calibration rule and the suitability rule, and writes
    `gate-<model>.json` with `status` and `suitability {class, reasons, band, baseline,
    halfWidthAtPlannedN}`. PASS means the rule passed and the class is `informative`. Exit 0 PASS,
-   1 FAIL. It prints the class only; `--show-values` prints the per-run values. Keep concurrency 1
+   1 FAIL. A FAIL's reasons name the rule's outcome and, for a non-informative class, that
+   `lab-run` will refuse the treatment arms. It prints the class only; `--show-values` prints the per-run values. Keep concurrency 1
    when an endpoint is seconds or cost and state it in the report.
 3. **Read only the gate file.** It holds placebo values, not treatment endpoints, so reading it
    does not break H4. Report every gate with its class and anchor values (Amendment 2 item 6).

@@ -47,6 +47,8 @@ def validate(proto: dict) -> list:
             if not METRIC_RE.match(m):
                 errs.append(f"contrast {c['id']} metric {m!r} is not a valid metric name")
     cal = proto["calibration"]
+    if not isinstance(cal.get("n"), int) or isinstance(cal.get("n"), bool) or cal["n"] < MIN_CALIBRATION_N:
+        errs.append(f"calibration.n must be an integer of at least {MIN_CALIBRATION_N} (the gate needs one counted anchor)")
     if cal["arm"] not in armIds:
         errs.append(f"calibration.arm {cal['arm']!r} is not an arm")
     if not METRIC_RE.match(cal["metric"]):
@@ -92,6 +94,11 @@ def skillMdName(path):
 
 
 MIN_TESTABLE_N = 4  # analyze/stats.minTrials: below 4 counting trials per arm every word is not-testable
+# Calibration anchors: the formal minimum is 1 (the gate needs at least one counted anchor run). Prescribed, not enforced:
+# a qualification study calibrates with QUALIFICATION_CALIBRATION_N anchors; a research study takes n from the
+# instrument's audited calibration statement (Arbor I: 4).
+MIN_CALIBRATION_N = 1
+QUALIFICATION_CALIBRATION_N = 2
 
 
 def isQualification(proto: dict) -> bool:
@@ -114,6 +121,10 @@ def sizeFindings(proto: dict):
         else:
             errs.append(why + f"; raise repeats (and suitability.plannedN) to at least {MIN_TESTABLE_N}, about 15 for an "
                               "informative 0/1 endpoint at minimum difference 0.3")
+    cn = (proto.get("calibration") or {}).get("n")
+    if isQualification(proto) and isinstance(cn, int) and cn != QUALIFICATION_CALIBRATION_N:
+        warns.append(f"calibration.n {cn}: a qualification study calibrates with {QUALIFICATION_CALIBRATION_N} anchor runs "
+                     f"(the formal minimum is {MIN_CALIBRATION_N}); say why in the pre-registration's deviations table")
     return errs, warns
 
 

@@ -45,8 +45,8 @@ stripped. File names in `launch-requests/` are opaque. The launcher verifies the
 `contrast.keySha256`. The preflight probe sends its own prompt with no template; it never enters a contrast.
 
 **Spec env.** arbor-lab sets no spec `env`. The launcher accepts only its reviewed allowlist (`BASH_MAX_OUTPUT_LENGTH`,
-`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`, `DISABLE_PROMPT_CACHING`, and the namespaces `FIXTURE_*`, `TASK_*`,
-`PROTOCOL_*`, `ARBOR_*`, `QUAL_*`, `FAKE_*`) and hashes the values into the contrast key; `bench.specFor` refuses any
+`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`, `DISABLE_PROMPT_CACHING`, and the namespaces `FIXTURE_*`,
+`ARBOR_*`, `QUAL_*`, `FAKE_*`) and hashes the values into the contrast key; `bench.specFor` refuses any
 other name before a launch (`bench.envFindings`).
 
 Launcher resolution: `claude-zero-bench` on PATH, the installed release. `ARBOR_LAB_BENCH=<path>` overrides it for the
@@ -83,7 +83,12 @@ class `LAUNCH_FAULT` (missing, unreadable, or unclean receipt alike):
   classes; smoke is the top class on this backend);
 - `b5.status` `not-established` (this backend cannot establish B5; any other value is unclean), and a `seal` that
   `claude-zero-bench verify-receipt <receipt>` accepts against the launcher's own ledger (an unsealed receipt, or one
-  edited after sealing, is LAUNCH_FAULT);
+  edited after sealing, is LAUNCH_FAULT). Which ledger (`lab/bench.ledgerFor`): an explicit `CLAUDE_ZERO_BENCH_LEDGER`
+  wins (scratch and acceptance runs set it to a study-local file); otherwise a qualification study (`study.kind:
+  qualification`) seals into `<experiment>/ledger/receipts.jsonl`, set by arbor-lab and committed with the records;
+  otherwise the launcher's default `~/.local/share/claude-zero-bench/ledger/receipts.jsonl`, the operator's record of
+  research launches. The record keeps the path in `launchReceipt.ledgerPath`; check a study-local seal with
+  `claude-zero-bench verify-receipt <receipt> --ledger <file>`;
 - launcher version, harness version and harness binary sha256 present;
 - every isolation check `met`, `met-with-residual` or `not-applicable`, or `asserted`: bounded by the confinement
   profile but not measured, recorded in `isolation.assertedChecks`, disclosed and never counted as measured.
@@ -162,7 +167,9 @@ Order: freeze, preflight, calibrate, run. Changing anything under `lab/` or `bin
   to run each declared probe once. Writes `preflight-permissions.json` bound to the freezeId: PASS only if every declared
   command was attempted and none was denied. With no declared commands it writes PASS and launches nothing.
   `lab-calibrate` and `lab-run` refuse without a PASS for the current freeze.
-- **lab-calibrate** runs the calibration arm `n` times (`<exp>__<model>__<arm>__calib<k>`), re-runs the evaluator on each
+- **lab-calibrate** runs the calibration arm `n` times (`<exp>__<model>__<arm>__calib<k>`; `calibration.n` at least 1,
+  `protocol.MIN_CALIBRATION_N`; a qualification study uses 2, `protocol.QUALIFICATION_CALIBRATION_N`, and any other
+  count is warned and needs a deviations row; a research study takes n from its audited statement), re-runs the evaluator on each
   workspace to check it agrees with itself, applies the calibration rule and the suitability rule, and writes
   `gate-<model>.json`. Status PASS requires the calibration rule to pass **and** the suitability class `informative`.
   Prints the class only unless `--show-values`.
@@ -196,7 +203,15 @@ minimum difference 0.3 needs about 15 or more trials per arm to come out informa
 (refuses every arm with skills unless the model's gate is PASS for the current freeze). The single exception is
 `--negative-control-override "<reason>"`, accepted only when the protocol pre-registers `suitability.negativeControl:
 true`; it is recorded in the run-order file and every affected record carries gate `NEGATIVE_CONTROL_OVERRIDE`. There is
-no other bypass (`--allow-ungated` is gone).
+no other bypass (`--allow-ungated` is gone). A FAIL gate's reason says what will happen: `suitability class <class>:
+lab-run will refuse the treatment arms (arms with skills) for this cell; only a pre-registered
+--negative-control-override runs them` (`gate.refusalReason`; gate files written before 2026-12-04 say "treatment arms
+refuse", with the same meaning, and are not rewritten).
+
+**A fixture where the skill is necessary cannot pass.** When the behaviour cannot occur without the skill, the placebo
+is 0 of n, a bound of the range: `saturated` at every n. More anchors never make it informative. The only route to the
+treatment arms is the override above, pre-registered with `suitability.negativeControl: true` before any treatment arm;
+qualification fixtures (the kestrel codeword) are built this way.
 
 The analysis tools label every (experiment, model) with the same four classes in summaries and the roll-up: from the
 gate file when it carries one (basis `calibration`), otherwise retrospectively (basis `retrospective`, never

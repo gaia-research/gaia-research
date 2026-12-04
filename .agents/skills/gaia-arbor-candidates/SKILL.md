@@ -75,7 +75,10 @@ It does not restate the score definitions: read CANDIDACY sections 1, 2, 3 and 6
    `python3 -B .agents/skills/gaia-arbor-candidates/loopkey.py --pins <pin>[,<pin>] --claim <claim id> --instrument scripts/arbor-lab/instruments/<family>/<id> --model <id> --effort <effort> --json`
    (or `--hashes experiments/<exp>/hashes.json` for a frozen experiment; both give the same key).
 8. **Apply queue discipline** (CANDIDACY section 6): skip a row whose loop key already has a
-   receipt draft or an admitted receipt; for every subject in the snapshot's
+   research receipt draft or an admitted receipt. Qualification rows are exempt in both
+   directions: a `qualification` row is never skipped (two qualification studies of one fixture,
+   claim, instrument, model and effort share a key by construction), and a qualification draft
+   (`*.qualification.receipt.json`) never counts as the receipt that skips any row; for every subject in the snapshot's
    `subjects.inapplicable` with `instructionStatus: instruction-changed` (or a pin that differs
    from the row's pin), mark its rows `stale` and re-queue them as new rows with U raised by one (capped at 2).
    Runtime observations may raise U or P for a row, with the source written in the reason; they

@@ -39,6 +39,13 @@ def evaluate(rule: dict, runs: list, n: int):
     return ("FAIL" if reasons else "PASS"), reasons
 
 
+def refusalReason(cls) -> str:
+    """The gate reason for a non-informative class. It describes what lab-run will do, not the model: gate files
+    written before 2026-12-04 say "treatment arms refuse" and keep their bytes."""
+    return (f"suitability class {cls}: lab-run will refuse the treatment arms (arms with skills) for this cell; only a "
+            "pre-registered --negative-control-override runs them")
+
+
 def receipt(experiment, model, freezeId, cal: dict, runs: list, suit=None, evidenceClass=None) -> dict:
     """Gate receipt. With a suitability block (launcher-made calibrations) the status is PASS only when the protocol's
     calibration rule passes AND the suitability class is informative; the class is recorded either way."""
@@ -52,5 +59,5 @@ def receipt(experiment, model, freezeId, cal: dict, runs: list, suit=None, evide
         out["suitability"] = suit
         if suit["class"] != "informative":
             out["status"] = "FAIL"
-            out["reasons"] = reasons + [f"suitability class {suit['class']}: treatment arms refuse"]
+            out["reasons"] = reasons + [refusalReason(suit["class"])]
     return out

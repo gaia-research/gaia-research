@@ -1,6 +1,10 @@
 # <study or campaign>: pre-registration
 
-<!-- Template (gaia-arbor-experiment-plan, E2E finding F9). Copy to experiments/<exp>/PREREG.md (or
+> **TEMPLATE: FILL BEFORE COMMIT.** Replace every `<<EXP>>` with this experiment's directory name
+> (for example `czb-acceptance-e2e`) and every other `<...>` with its value, then delete this box.
+> Check before committing: `grep -n '<<EXP>>' PREREG.md` must print nothing.
+
+<!-- Template (gaia-arbor-experiment-plan, E2E finding F9). Copy to experiments/<<EXP>>/PREREG.md (or
 experiments/<campaign>/PREREG-COMMON.md for a campaign), replace every <...>, delete nothing in
 "Inherited rules" (strike a rule only through the deviations table), and commit it with protocol.json
 and hashes.json before the first calibration run. Source of the inherited rules:
@@ -14,10 +18,16 @@ What had been seen when this was written: <nothing / gate files only / ...>.
 ## Study
 
 - Kind: <research | qualification (subject qualification/<fixture>; protocol `study` block)>.
+  A qualification study also states: its launches seal into the study-local ledger
+  `experiments/<<EXP>>/ledger/receipts.jsonl` (set by arbor-lab, committed with the records;
+  never the operator's default ledger); calibration n 2; it is exempt from the loop-key skip; a
+  fixture where the skill is necessary is saturated by design, so `negativeControl` is true; and,
+  in a one-agent run with no separate reviewer, the methodology review is a deviation row (rule
+  23) written now.
 - Question: <one sentence; what can and cannot come out>.
 - Declaration: <declarationSha256 (canonical digest from `gaia dev arbor lint --json`) and claimId,
-  or the draft path under experiments/<exp>/arbor-proposal/ with its digest and file sha256>.
-- Protocol: `experiments/<exp>/protocol.json`; freeze: `hashes.json` (freezeId <filled after lab-freeze>).
+  or the draft path under experiments/<<EXP>>/arbor-proposal/ with its digest and file sha256>.
+- Protocol: `experiments/<<EXP>>/protocol.json`; freeze: `hashes.json` (freezeId <filled after lab-freeze>).
 - Models and effort: <model ids>, effort <effort>. A model is a condition, never pooled.
 - Arms: <ids, skills, triggers>; placebo variant <route-matched (default) | doorless-floor-of-record,
   product-level contrasts only>.
@@ -51,11 +61,14 @@ What had been seen when this was written: <nothing / gate files only / ...>.
 
 ### Calibration
 
-8. Placebo anchor runs (n from the protocol) under the protocol's gate rule, taken from the
-   instrument's audited calibration statement written without seeing any run.
+8. Placebo anchor runs (`calibration.n` from the protocol, at least 1; a qualification study uses
+   2; a research study takes n from the instrument's audited calibration statement) under the
+   protocol's gate rule, written without seeing any run.
 9. Every calibration ends in one suitability class: invalid, saturated, inconclusive or
    informative. Only informative opens treatment arms; the exception is a pre-registered
-   negative-control study (`--negative-control-override`, recorded in every record).
+   negative-control study (`--negative-control-override`, recorded in every record). A fixture
+   where the skill is necessary (placebo 0 of n) is saturated at every n and runs only under the
+   override.
 10. The first gate outcome of a cell stands. The task text is never changed to pass a gate (H3).
 
 ### Analysis (committed code: scripts/arbor-lab/analyze)
@@ -74,9 +87,10 @@ What had been seen when this was written: <nothing / gate files only / ...>.
 15. Path scan: a read of upstream checkouts, any research checkout, campaign state or another
     trial's directory is contamination; the trial's own opaque directory is its space.
 16. Missing values reduce n and are never read as 0.
-17. Launcher-made trials are compared only within one contrast key (prompt excepted; each prompt
-    is checked against the arm's pre-registered trigger). A mixed key is a recorded refusal and a
-    rerun of the named trials, never pooled.
+17. Launcher-made trials are compared only within one contrast key: the launcher's
+    `contrast.keySha256`, which covers the frozen task template plus each arm's trigger (each
+    trigger is checked against this pre-registration); for v1 receipts, the arm key without the
+    prompt. A mixed key is a recorded refusal and a rerun of the named trials, never pooled.
 
 ### Words (fixed list)
 
@@ -99,7 +113,16 @@ What had been seen when this was written: <nothing / gate files only / ...>.
 22. No experiment is rerun to obtain a different answer. A STOP halts all launches.
 23. Disclose: instrument author and auditor, the residual surface the launcher lists (named
     residual skills, messaging token), harness versions, exclusions per arm, who did the review
-    and the recount (and whether the recount was independent).
+    and the recount (and whether the recount was independent). A methodology review that could not
+    be done by a separate agent is recorded as NOT PERFORMED, never done by the lead
+    (`gaia-arbor-verify` step 5).
+
+### Outputs written by the tools
+
+`lab-receipts` always writes `experiments/<<EXP>>/arbor-proposal/PENDING.md`, with the fixed header
+"Arbor drafts not emitted for <<EXP>>" and a fixed paragraph, followed by one line per contrast it
+could not draft (an `arborTarget` with no `declarationSha256` or claim id). A file with the header
+and no lines means nothing is pending; its presence is not a finding.
 
 ## Deviations from the inherited rules
 

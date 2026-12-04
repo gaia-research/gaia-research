@@ -45,7 +45,7 @@ B5_STATUS = "not-established"          # receipt v2: every receipt says so; this
 PLACEHOLDER = "{{TRIGGER}}"            # the task template's one trigger slot (launcher default placeholder too)
 # Spec env names the launcher accepts (README "Spec env is an allowlist"); anything else is refused ENV_FORBIDDEN.
 ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
-ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
+ENV_PREFIXES = ("FIXTURE_", "ARBOR_", "QUAL_", "FAKE_")  # TASK_ and PROTOCOL_ dropped with launcher 956ab1a (Claude Code 2.1.335 reads names there)
 TMP_CHECK = re.compile(r"tmp", re.I)  # the isolation check that asserts the private TMPDIR
 
 PLACEBO_KINDS = ("placebo", "route-matched-placebo")
@@ -169,12 +169,36 @@ def launchArgs(operatorConfigDir=None, authTokenFile=None) -> list:
     return out
 
 
-def launch(launcher: str, specPath, timeoutSeconds, extraArgs=()) -> dict:
+LEDGER_ENV = "CLAUDE_ZERO_BENCH_LEDGER"  # the launcher's receipt ledger override (README "Receipt sealing")
+STUDY_LEDGER = "ledger/receipts.jsonl"   # a qualification study's own ledger, inside its experiment directory
+
+
+def ledgerFor(proto: dict, expDir):
+    """The ledger this study's launches append to, or None for the launcher's default.
+
+    Research studies use the launcher's default ledger (~/.local/share/claude-zero-bench/ledger/receipts.jsonl, BSD
+    user-append-only), the operator's record of every research launch on this workstation. A qualification study
+    (`study.kind: qualification`) uses its own ledger, `<experiment>/ledger/receipts.jsonl`, committed with the records,
+    so its receipts never mix with research launches and anyone can verify them with `verify-receipt --ledger`. An
+    explicit CLAUDE_ZERO_BENCH_LEDGER in the environment (a scratch or acceptance run) wins over both."""
+    if os.environ.get(LEDGER_ENV):
+        return Path(os.environ[LEDGER_ENV])
+    if (proto.get("study") or {}).get("kind") == "qualification":
+        return Path(expDir).resolve() / STUDY_LEDGER
+    return None
+
+
+def launch(launcher: str, specPath, timeoutSeconds, extraArgs=(), ledger=None) -> dict:
     """Run `claude-zero-bench run --spec <file> [auth options]`. The launcher owns the agent process, its timeout and
-    environment; arbor-lab only waits (with a margin) and never re-launches or launches anything itself."""
+    environment; arbor-lab only waits (with a margin) and never re-launches or launches anything itself. With `ledger`,
+    the launcher seals the receipt into that ledger (CLAUDE_ZERO_BENCH_LEDGER), else into its default."""
+    env = None
+    if ledger is not None:
+        Path(ledger).parent.mkdir(parents=True, exist_ok=True)
+        env = {**os.environ, LEDGER_ENV: str(ledger)}
     try:
         p = subprocess.run([launcher, "run", "--spec", str(specPath), *extraArgs], capture_output=True, text=True,
-                           timeout=int(timeoutSeconds) + 600, start_new_session=True)
+                           timeout=int(timeoutSeconds) + 600, start_new_session=True, env=env)
         return {"exitCode": p.returncode, "stdoutTail": (p.stdout or "")[-4000:], "stderrTail": (p.stderr or "")[-2000:],
                 "launcherTimedOut": False}
     except subprocess.TimeoutExpired:
@@ -224,11 +248,13 @@ def artifactPath(receipt, name):
     return Path(ref["path"]) if isinstance(ref, dict) and ref.get("path") else None
 
 
-def verifySeal(launcher, receiptPath) -> dict:
-    """`claude-zero-bench verify-receipt <receipt>`: the launcher re-derives the receipt's seal, checks it against its own
-    append-only ledger (never a path the receipt names) and re-hashes every artifact. {verified, errors}."""
+def verifySeal(launcher, receiptPath, ledger=None) -> dict:
+    """`claude-zero-bench verify-receipt <receipt> [--ledger <path>]`: the launcher re-derives the receipt's seal, checks
+    it against the verifier's ledger (the study's own when given, else the launcher's default; never a path the receipt
+    names) and re-hashes every artifact. {verified, errors}."""
     try:
-        p = subprocess.run([launcher, "verify-receipt", str(receiptPath)], capture_output=True, text=True, timeout=300)
+        p = subprocess.run([launcher, "verify-receipt", str(receiptPath), *(["--ledger", str(ledger)] if ledger else [])],
+                           capture_output=True, text=True, timeout=300)
     except (OSError, subprocess.SubprocessError) as exc:
         return {"verified": False, "errors": [f"verify-receipt did not run: {exc}"]}
     try:
@@ -240,7 +266,7 @@ def verifySeal(launcher, receiptPath) -> dict:
     return {"verified": ok, "errors": errs[:6]}
 
 
-def verify(receiptPath, spec: dict, trialRoot, launcher=None) -> dict:
+def verify(receiptPath, spec: dict, trialRoot, launcher=None, ledger=None) -> dict:
     """Check a launch receipt against the spec. `ok` is False on any missing, unverifiable or unclean item; `reasons`
     names each one. Fail closed: absent evidence is a failure, never a pass. With `launcher`, the receipt's seal is
     checked by the launcher's own `verify-receipt`."""
@@ -279,7 +305,7 @@ def verify(receiptPath, spec: dict, trialRoot, launcher=None) -> dict:
     if not get(r, "seal", "sealSha256"):
         why.append("receipt is unsealed (no ledger seal)" if get(r, "seal", "status") == "unsealed" else "receipt carries no seal")
     elif launcher and r.get("schema") == RECEIPT_SCHEMA:
-        out["seal"] = verifySeal(launcher, receiptPath)
+        out["seal"] = verifySeal(launcher, receiptPath, ledger)
         if not out["seal"]["verified"]:
             why.append("verify-receipt failed: " + "; ".join(out["seal"]["errors"][:3]))
     if not get(r, "launcher", "version") or not get(r, "harness", "version") or not get(r, "harness", "binarySha256"):
@@ -431,6 +457,8 @@ def summary(verdict: dict, launcherId: dict, expDir) -> dict:
             "assertedChecks": list(verdict.get("asserted") or []), "b5Status": get(r, "b5", "status")})
         out["launchReceipt"]["sealSha256"] = get(r, "seal", "sealSha256")
         out["launchReceipt"]["sealVerified"] = (verdict.get("seal") or {}).get("verified")
+        lp = get(r, "seal", "ledgerPath")  # the ledger the launcher sealed into; relative when it is the study's own
+        out["launchReceipt"]["ledgerPath"] = _rel(lp, expDir) if lp else None
     return out
 
 
