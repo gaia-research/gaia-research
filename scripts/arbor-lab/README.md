@@ -45,8 +45,8 @@ stripped. File names in `launch-requests/` are opaque. The launcher verifies the
 `contrast.keySha256`. The preflight probe sends its own prompt with no template; it never enters a contrast.
 
 **Spec env.** arbor-lab sets no spec `env`. The launcher accepts only its reviewed allowlist (`BASH_MAX_OUTPUT_LENGTH`,
-`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`, `DISABLE_PROMPT_CACHING`, and the namespaces `FIXTURE_*`, `TASK_*`,
-`PROTOCOL_*`, `ARBOR_*`, `QUAL_*`, `FAKE_*`) and hashes the values into the contrast key; `bench.specFor` refuses any
+`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`, `DISABLE_PROMPT_CACHING`, and the namespaces `FIXTURE_*`,
+`ARBOR_*`, `QUAL_*`, `FAKE_*`) and hashes the values into the contrast key; `bench.specFor` refuses any
 other name before a launch (`bench.envFindings`).
 
 Launcher resolution: `claude-zero-bench` on PATH, the installed release. `ARBOR_LAB_BENCH=<path>` overrides it for the

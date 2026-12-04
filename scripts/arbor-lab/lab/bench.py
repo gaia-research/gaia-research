@@ -45,7 +45,7 @@ B5_STATUS = "not-established"          # receipt v2: every receipt says so; this
 PLACEHOLDER = "{{TRIGGER}}"            # the task template's one trigger slot (launcher default placeholder too)
 # Spec env names the launcher accepts (README "Spec env is an allowlist"); anything else is refused ENV_FORBIDDEN.
 ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
-ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
+ENV_PREFIXES = ("FIXTURE_", "ARBOR_", "QUAL_", "FAKE_")  # TASK_ and PROTOCOL_ dropped with launcher 956ab1a (Claude Code 2.1.335 reads names there)
 TMP_CHECK = re.compile(r"tmp", re.I)  # the isolation check that asserts the private TMPDIR
 
 PLACEBO_KINDS = ("placebo", "route-matched-placebo")

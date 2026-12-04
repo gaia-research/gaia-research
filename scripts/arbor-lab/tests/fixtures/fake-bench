@@ -46,7 +46,7 @@ from lab import hashing  # noqa: E402
 VERSION = "0.1.0-fake"
 V2 = "gaia.claude-zero-bench.launch-receipt/v2"
 ENV_ALLOWED = ("BASH_MAX_OUTPUT_LENGTH", "BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS", "DISABLE_PROMPT_CACHING")
-ENV_PREFIXES = ("FIXTURE_", "TASK_", "PROTOCOL_", "ARBOR_", "QUAL_", "FAKE_")
+ENV_PREFIXES = ("FIXTURE_", "ARBOR_", "QUAL_", "FAKE_")
 B5 = {"status": "not-established", "reason": ["fake backend: operator workstation"]}
 # the launcher's seed scan (src/workspace.ts RISKY_GIT_CONFIG at 7de342d)
 RISKY_GIT_CONFIG = re.compile(r"^\s*(hookspath|fsmonitor|sshcommand|askpass|pager|editor|sequenceeditor)\s*=|^\s*\[\s*filter\b|"
