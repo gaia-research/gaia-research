@@ -38,6 +38,7 @@ jobs:
           repository: gaia-research/gaia-skill-tree
           ref: main
           path: _skilltree
+          persist-credentials: false
           # The upstream registry is public: checkout can read it with the
           # default GITHUB_TOKEN. Do not require a separate PAT for reads.
           # Never push to the sibling (see this repo's CLAUDE.md).
@@ -72,19 +73,44 @@ jobs:
       - name: Gate — tests must pass on regenerated data
         run: npm run test
 
+      # Validate PR-creation authentication before invoking create-pull-request.
+      # Precedence: CRAFT_RESYNC_PR_TOKEN (if set) -> github.token (fallback).
+      # Never fall back to a read-only token for PR writes.
+      - name: Preflight PR authentication
+        id: pr-auth
+        if: ${{ always() && steps.regenerate.outcome == 'success' }}
+        env:
+          PR_PAT: ${{ secrets.CRAFT_RESYNC_PR_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          if [ -n "$PR_PAT" ]; then
+            echo "token_source=CRAFT_RESYNC_PR_TOKEN" >> "$GITHUB_OUTPUT"
+            echo "PR auth source: CRAFT_RESYNC_PR_TOKEN (allows PRs to trigger craft-ci.yml)."
+            if ! GH_TOKEN="$PR_PAT" gh api user --jq '.login' >/dev/null 2>&1; then
+              echo "::error::CRAFT_RESYNC_PR_TOKEN is invalid or expired (gh api user failed). Rotate CRAFT_RESYNC_PR_TOKEN or remove the secret to fall back to github.token."
+              exit 1
+            fi
+            CAN_PUSH=$(GH_TOKEN="$PR_PAT" gh api "repos/${GITHUB_REPO}" --jq '.permissions.push // false' 2>/dev/null || echo "false")
+            if [ "$CAN_PUSH" != "true" ]; then
+              echo "::error::CRAFT_RESYNC_PR_TOKEN lacks push permission on ${GITHUB_REPO} (permissions.push=${CAN_PUSH}). Grant Contents: Read & write and Pull requests: Read & write."
+              exit 1
+            fi
+          else
+            echo "token_source=github.token" >> "$GITHUB_OUTPUT"
+            echo "PR auth source: github.token fallback (CRAFT_RESYNC_PR_TOKEN is unset; reviewer must trigger or approve craft-ci.yml manually on the PR)."
+          fi
+
       # A bad downstream assertion must not discard a successful generated
       # snapshot. Open the review PR and leave the job failed for visibility;
       # schema-sanity failures still cannot publish anything.
       - name: Open PR if data drifted
-        if: ${{ always() && steps.regenerate.outcome == 'success' }}
+        if: ${{ always() && steps.regenerate.outcome == 'success' && steps.pr-auth.outcome == 'success' }}
         uses: peter-evans/create-pull-request@v6
         with:
-          # Use a PAT (not the default GITHUB_TOKEN) so craft-ci.yml actually
-          # runs on the resync PR — PRs opened by GITHUB_TOKEN don't trigger
-          # other workflows. Falls back to GAIA_SKILL_TREE_RO_TOKEN if a
-          # dedicated PAT secret isn't provisioned; the reviewer should
-          # re-run CI by hand if neither is set.
-          token: ${{ secrets.CRAFT_RESYNC_PR_TOKEN || secrets.GAIA_SKILL_TREE_RO_TOKEN }}
+          # Prefer CRAFT_RESYNC_PR_TOKEN so craft-ci.yml triggers automatically on
+          # the opened PR; otherwise fall back to github.token (never a read-only
+          # cross-repo token).
+          token: ${{ secrets.CRAFT_RESYNC_PR_TOKEN || github.token }}
           base: main
           branch: chore/registry-resync
           add-paths: data/craft/**
@@ -99,3 +125,10 @@ jobs:
             the counts and a sample of named records against the live registry
             before approving.
           labels: automated, registry-sync
+
+      - name: Report PR resync failure diagnostics
+        if: ${{ failure() }}
+        env:
+          TOKEN_SOURCE: ${{ steps.pr-auth.outputs.token_source || 'unreached' }}
+        run: |
+          echo "::error::craft-registry-resync failed (regenerate=${{ steps.regenerate.outcome }}, pr-auth=${{ steps.pr-auth.outcome }}, token_source=${TOKEN_SOURCE}). If pr-auth failed, verify CRAFT_RESYNC_PR_TOKEN; if tests failed after regenerate succeeded, inspect the review PR."

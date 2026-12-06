@@ -1,5 +1,5 @@
 {
-  "total": 61,
+  "total": 78,
   "contributors": {
     "0xdarkmatter": {
       "count": 1
@@ -7,22 +7,28 @@
     "Manavarya09": {
       "count": 1
     },
-    "Taoidle": {
-      "count": 1
-    },
     "addy-osmani": {
-      "count": 9
+      "count": 25
+    },
+    "aj-geddes": {
+      "count": 1
     },
     "anthropic": {
       "count": 2
     },
     "anthropics": {
-      "count": 2
+      "count": 3
     },
     "aplaceforallmystuff": {
       "count": 1
     },
+    "arcmira": {
+      "count": 1
+    },
     "ayghri": {
+      "count": 1
+    },
+    "balukosuri": {
       "count": 1
     },
     "bradautomates": {
@@ -37,10 +43,13 @@
     "caioribeiroclw-pixel": {
       "count": 1
     },
-    "changkun": {
+    "cathrynlavery": {
       "count": 1
     },
-    "devin-ai": {
+    "cis2042": {
+      "count": 1
+    },
+    "citrolabs": {
       "count": 1
     },
     "dietrichgebert": {
@@ -49,29 +58,32 @@
     "disler": {
       "count": 4
     },
+    "dralgorhythm": {
+      "count": 1
+    },
+    "emilkowalski": {
+      "count": 12
+    },
     "favorchurch": {
       "count": 9
     },
     "firecrawl": {
-      "count": 6
+      "count": 7
     },
     "gaia-research": {
       "count": 3
     },
     "gaiabot": {
-      "count": 2
+      "count": 1
     },
     "garrytan": {
-      "count": 47
-    },
-    "getagentseal": {
-      "count": 1
+      "count": 117
     },
     "glincker": {
       "count": 1
     },
     "google-deepmind": {
-      "count": 37
+      "count": 36
     },
     "gooseworks": {
       "count": 1
@@ -79,11 +91,20 @@
     "gsd-build": {
       "count": 6
     },
+    "heygen-com": {
+      "count": 20
+    },
+    "hikari9": {
+      "count": 2
+    },
     "huggingface": {
-      "count": 7
+      "count": 6
     },
     "intelligentcode-ai": {
       "count": 8
+    },
+    "jpoutrin": {
+      "count": 1
     },
     "juliusbrussee": {
       "count": 1
@@ -91,7 +112,7 @@
     "k-dense-ai": {
       "count": 10
     },
-    "karpathy": {
+    "kishorkukreja": {
       "count": 1
     },
     "langgenius": {
@@ -100,16 +121,31 @@
     "laravel": {
       "count": 1
     },
+    "latent-spaces": {
+      "count": 1
+    },
+    "leonxlnx": {
+      "count": 14
+    },
+    "majiayu000": {
+      "count": 1
+    },
     "martin-stepanoski": {
       "count": 1
     },
     "mattpocock": {
-      "count": 33
+      "count": 40
     },
     "mbtiongson1": {
       "count": 12
     },
+    "mksglu": {
+      "count": 1
+    },
     "mvanhorn": {
+      "count": 1
+    },
+    "nateherkai": {
       "count": 1
     },
     "nextlevelbuilder": {
@@ -121,11 +157,14 @@
     "nousresearch": {
       "count": 1
     },
-    "obra": {
-      "count": 12
+    "nvidia": {
+      "count": 1
     },
-    "openai": {
-      "count": 2
+    "obra": {
+      "count": 14
+    },
+    "omer-metin": {
+      "count": 1
     },
     "oso95": {
       "count": 1
@@ -160,11 +199,17 @@
     "spring-ai": {
       "count": 1
     },
-    "stanfordnlp": {
-      "count": 1
-    },
     "supabase": {
       "count": 2
+    },
+    "t3dotgg": {
+      "count": 10
+    },
+    "theqtcompanyrnd": {
+      "count": 1
+    },
+    "trailhq": {
+      "count": 1
     },
     "upsonic": {
       "count": 1
@@ -175,13 +220,19 @@
     "vercel-labs": {
       "count": 1
     },
+    "wheresryan22": {
+      "count": 1
+    },
     "xquik-dev": {
       "count": 1
     },
     "yonatangross": {
       "count": 1
     },
-    "yundu-ai": {
+    "yylo-dev": {
+      "count": 2
+    },
+    "zhaoxuya520": {
       "count": 1
     }
   }
