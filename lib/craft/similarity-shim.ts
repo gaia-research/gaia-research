@@ -93,7 +93,8 @@ export function findTopCandidateSlugs(
   }
 
   // Sort descending by score with deterministic lexicographic tie-breaking
-  scored.sort((x, y) => y.score - x.score || x.slug.localeCompare(y.slug));
+  // Code-point order, not localeCompare: identical on Node, Workers and browsers.
+  scored.sort((x, y) => y.score - x.score || (x.slug < y.slug ? -1 : x.slug > y.slug ? 1 : 0));
 
   // Return top K slugs
   return scored.slice(0, topK).map((item) => item.slug);
