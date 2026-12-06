@@ -678,11 +678,15 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
       (s) => s.type === 'fusion' && !reachSet.has(s.id),
     )?.id;
 
-    // If all upstream fusions eventually gain named backing, skip live augmentation cleanly
-    // (the synthetic fixture test above still enforces the R3 invariant unconditionally).
+    // If every upstream fusion is already in gameSeedReachable (either named-backed
+    // or a required generic intermediate), skip live augmentation cleanly — the
+    // synthetic fixture test above still enforces the R3 invariant unconditionally.
     if (!unbridgedGeneric) {
-      expect(baseline.report.namedBackedFusionCount).toBe(
+      expect(baseline.report.deterministicFusionReachCount).toBe(
         skillsData.filter((s) => s.type === 'fusion').length,
+      );
+      expect(baseline.report.deterministicFusionReachCount).toBe(
+        baseline.report.namedBackedFusionCount + baseline.report.genericIntermediateFusions.length,
       );
       return;
     }
