@@ -1,24 +1,23 @@
 {
   "report": {
-    "totalRegistrySkills": 278,
-    "reachableCount": 278,
+    "totalRegistrySkills": 318,
+    "reachableCount": 318,
     "internalConnectivityPct": 100,
     "unreachableCount": 0,
-    "gameSeedReachableCount": 187,
-    "gameSeedReachablePct": 67.3,
+    "gameSeedReachableCount": 232,
+    "gameSeedReachablePct": 73,
     "reachablePct": 100,
-    "namedBackedFusionCount": 97,
-    "deterministicFusionReachCount": 104,
+    "namedBackedFusionCount": 126,
+    "deterministicFusionReachCount": 132,
     "genericIntermediateFusions": [
+      "adversarial-robustness-testing",
       "agent-eval",
-      "ghostwrite",
-      "knowledge-harvest",
       "ml-artifact-management",
       "ml-pipeline",
       "plan-and-execute",
-      "research"
+      "voice-agent"
     ],
-    "reachableNamedSkillCount": 171,
+    "reachableNamedSkillCount": 267,
     "gameSeedSlugs": [
       "code",
       "data",
@@ -27,13 +26,15 @@
     ],
     "seedSlugs": [
       "adaptive-pattern-learning",
+      "adversarial-review",
       "agent-fusion",
       "agent-reach",
       "api-call",
       "audience-model",
+      "audio-mixing",
       "auto-review",
-      "autonomous-engineering-platform",
       "bioinformatic-sequence-analysis",
+      "brain-publishing",
       "brand-guideline-application",
       "browser-control",
       "chain-of-thought",
@@ -49,11 +50,16 @@
       "code-generation",
       "computer-use",
       "context-compression",
+      "context-safe-execution",
       "core-platform-implementation",
+      "creative-direction",
       "crm-data-cleanup",
       "cultural-localization",
       "data",
       "data-visualize",
+      "decision-ticket-planning",
+      "deprecation-and-migration",
+      "design-source-import",
       "diff-content",
       "document-editing",
       "domain-modeling",
@@ -76,7 +82,10 @@
       "generate-text",
       "genomic-data-retrieval",
       "git-diff-risk-analysis",
+      "google-workspace-automation",
+      "gpu-dataframe-acceleration",
       "grant-application-processing",
+      "guided-setup-scripting",
       "headless-worker-collect",
       "headless-worker-spawn",
       "hybrid-workflow-coordination",
@@ -84,16 +93,24 @@
       "image-caption",
       "image-generate",
       "implement-with-discernment",
+      "interactive-mechanism-illustration",
+      "interactive-presentation-authoring",
       "issue-triage",
+      "knowledge-enrichment",
+      "knowledge-query",
       "literature-search",
       "logical-inference",
       "map-animation",
       "math-reason",
+      "mattpocock-misc",
       "mcp-integration",
+      "mcp-server-deployment",
+      "media-asset-orchestration",
       "memory-pattern-design",
       "molecular-databases",
       "multi-repo-coordination",
       "object-detection",
+      "observability-instrumentation",
       "opinion",
       "optical-character-recognition",
       "parallel-execution",
@@ -102,6 +119,7 @@
       "parse-pdf",
       "pathway-ontology-retrieval",
       "performance-tuning",
+      "plain-language-restatement",
       "plan-decompose",
       "plan-synthesis",
       "postgres-best-practices",
@@ -111,8 +129,10 @@
       "prompt-injection-defense",
       "protein-structure-analysis",
       "proteomic-data-retrieval",
+      "pull-request-authoring",
       "quantum-circuit-programming",
       "question-answer",
+      "questionnaire-generation",
       "rank",
       "react-performance-optimization",
       "refactor-code",
@@ -123,6 +143,7 @@
       "schema-design",
       "scientific-visualization",
       "score-relevance",
+      "scroll-driven-web-design",
       "scroll-world",
       "self-consistency",
       "self-critique",
@@ -168,11 +189,12 @@
       "worker-agent-dispatch",
       "write-report"
     ],
-    "generatedAt": "2026-08-13"
+    "generatedAt": "2026-12-03"
   },
   "reachable": [
     "adaptive-pattern-learning",
     "advanced-swarm-coordination",
+    "adversarial-review",
     "adversarial-robustness-testing",
     "agent-environment-setup",
     "agent-eval",
@@ -182,16 +204,20 @@
     "agent-memory-platform",
     "agent-reach",
     "agentic-workflow-design",
+    "animation-performance",
     "api-call",
     "architecture-diagram",
     "audience-model",
+    "audio-mixing",
     "auto-review",
     "automated-testing",
     "autonomous-data-scientist",
     "autonomous-debug",
     "autonomous-engineering-platform",
+    "autonomous-pr-delivery",
     "autonomous-web-research",
     "bioinformatic-sequence-analysis",
+    "brain-publishing",
     "brainstorming",
     "brand-guideline-application",
     "browser-automation",
@@ -211,21 +237,29 @@
     "code-explain",
     "code-generation",
     "code-review-pipeline",
+    "codebase-graph-retrieval",
     "collaborative-diagramming",
+    "company-knowledge-management",
     "computational-biology-workflows",
     "computational-science-platform",
     "computer-use",
+    "concept-synthesis",
     "content-moderation",
     "context-compression",
+    "context-safe-execution",
     "conversational-agent",
     "core-platform-implementation",
+    "creative-direction",
     "crm-data-cleanup",
     "cultural-localization",
     "data-analysis",
     "data-visualize",
+    "decision-ticket-planning",
     "deployment-automation",
+    "deprecation-and-migration",
     "design-generation",
     "design-review",
+    "design-source-import",
     "design-system-extraction",
     "detect-anomaly",
     "diff-content",
@@ -262,6 +296,7 @@
     "framework-upgrade",
     "full-stack-developer",
     "function-calling",
+    "gbrain",
     "generate-sql",
     "generate-test",
     "generate-text",
@@ -271,13 +306,15 @@
     "git-diff-risk-analysis",
     "git-integration",
     "git-ship-done-pipeline",
+    "google-workspace-automation",
+    "gpu-dataframe-acceleration",
     "grant-application-processing",
     "graph-driven-issue-triage",
     "graph-neural-network-modeling",
-    "grill-me",
     "grill-with-docs",
     "grounding",
     "guardrails",
+    "guided-setup-scripting",
     "headless-worker-collect",
     "headless-worker-spawn",
     "humanize-prose",
@@ -286,21 +323,31 @@
     "image-caption",
     "image-generate",
     "implement-with-discernment",
+    "interactive-mechanism-illustration",
+    "interactive-presentation-authoring",
+    "interview-me",
     "issue-triage",
+    "knowledge-aware-frontend",
+    "knowledge-enrichment",
     "knowledge-graph-build",
     "knowledge-harvest",
     "knowledge-management",
+    "knowledge-query",
     "literature-review",
     "literature-search",
     "logical-inference",
     "map-animation",
     "math-reason",
     "mathematical-animation",
+    "mattpocock-misc",
     "mcp-debugger-control",
     "mcp-integration",
     "mcp-server-creation",
+    "mcp-server-deployment",
+    "media-asset-orchestration",
     "memory-manage",
     "memory-pattern-design",
+    "merge-ready-pr-delivery",
     "ml-artifact-management",
     "ml-pipeline",
     "molecular-databases",
@@ -314,6 +361,7 @@
     "multimodal-reasoning",
     "neural-training-orchestration",
     "object-detection",
+    "observability-instrumentation",
     "ontology-alignment",
     "opinion",
     "optical-character-recognition",
@@ -325,15 +373,20 @@
     "performance-tuning",
     "personal",
     "personal-knowledge-management",
+    "plain-language-restatement",
     "plan-and-execute",
     "plan-decompose",
     "plan-synthesis",
     "platform-modernization-sprint",
     "postgres-best-practices",
+    "pr-ci-monitoring",
+    "pr-lifecycle-orchestration",
     "prd-generation",
     "prediction-market-analysis",
     "probabilistic-programming",
+    "product-design-review",
     "productivity",
+    "project-launch-video-production",
     "project-management",
     "prompt-caching",
     "prompt-injection-defense",
@@ -341,8 +394,10 @@
     "protein-structure-analysis",
     "proteomic-data-retrieval",
     "prototype",
+    "pull-request-authoring",
     "quantum-circuit-programming",
     "question-answer",
+    "questionnaire-generation",
     "rag-pipeline",
     "rank",
     "re-act-reasoning",
@@ -352,6 +407,7 @@
     "receiving-code-review",
     "recursive-self-improvement",
     "refactor-code",
+    "reference-guided-visual-iteration",
     "registry-curation",
     "registry-entry-audit",
     "registry-health-scan",
@@ -370,6 +426,7 @@
     "scientific-visualization",
     "scientific-writing",
     "score-relevance",
+    "scroll-driven-web-design",
     "scroll-world",
     "search-engine-optimization",
     "security-audit",
@@ -389,6 +446,7 @@
     "skill-security-analysis",
     "software-design",
     "speech-to-text",
+    "stale-pr-reconciliation",
     "static-artwork-design",
     "statistical-analysis",
     "stealth-browser-interaction",
@@ -402,6 +460,7 @@
     "synthetic-data-generation",
     "system-integration",
     "systematic-debugging",
+    "task-depth-enforcement",
     "test-driven-development",
     "text-to-speech",
     "text-to-sql-pipeline",
@@ -421,6 +480,7 @@
     "tree-of-thought",
     "ubiquitous-language",
     "ui-audit",
+    "ui-red-teaming",
     "using-git-worktrees",
     "ux-audit",
     "vector-db-optimization",
@@ -437,6 +497,7 @@
     "video-scaffolding",
     "vision-qa",
     "voice-agent",
+    "voice-knowledge-ingestion",
     "web-accessibility",
     "web-best-practices",
     "web-quality-audit",
@@ -513,6 +574,13 @@
       ]
     },
     {
+      "result": "animation-performance",
+      "prereqs": [
+        "performance-tuning",
+        "timeline-animation"
+      ]
+    },
+    {
       "result": "architecture-diagram",
       "prereqs": [
         "data-visualize",
@@ -542,6 +610,20 @@
         "code-execution",
         "code-generation",
         "error-interpretation"
+      ]
+    },
+    {
+      "result": "autonomous-engineering-platform",
+      "prereqs": [
+        "verification-before-completion"
+      ]
+    },
+    {
+      "result": "autonomous-pr-delivery",
+      "prereqs": [
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "verification-before-completion"
       ]
     },
     {
@@ -608,10 +690,25 @@
       ]
     },
     {
+      "result": "codebase-graph-retrieval",
+      "prereqs": [
+        "context-compression",
+        "knowledge-graph-build",
+        "retrieve"
+      ]
+    },
+    {
       "result": "collaborative-diagramming",
       "prereqs": [
         "api-call",
         "data-visualize"
+      ]
+    },
+    {
+      "result": "company-knowledge-management",
+      "prereqs": [
+        "domain-modeling",
+        "knowledge-management"
       ]
     },
     {
@@ -629,6 +726,13 @@
       "prereqs": [
         "agent-environment-setup",
         "core-platform-implementation"
+      ]
+    },
+    {
+      "result": "concept-synthesis",
+      "prereqs": [
+        "knowledge-management",
+        "logical-inference"
       ]
     },
     {
@@ -666,6 +770,7 @@
       "result": "design-generation",
       "prereqs": [
         "code-generation",
+        "ui-audit",
         "vision-qa"
       ]
     },
@@ -758,12 +863,16 @@
         "agent-environment-setup",
         "autonomous-debug",
         "code-explain",
+        "decision-ticket-planning",
+        "domain-modeling",
         "grill-with-docs",
+        "guided-setup-scripting",
         "issue-triage",
         "prd-generation",
         "prototype",
         "refactor-code",
-        "ubiquitous-language",
+        "requesting-code-review",
+        "research",
         "vertical-slice-planning"
       ]
     },
@@ -860,6 +969,16 @@
       ]
     },
     {
+      "result": "gbrain",
+      "prereqs": [
+        "brain-publishing",
+        "concept-synthesis",
+        "knowledge-management",
+        "knowledge-query",
+        "personal-knowledge-management"
+      ]
+    },
+    {
       "result": "generative-media",
       "prereqs": [
         "api-call",
@@ -910,17 +1029,10 @@
       ]
     },
     {
-      "result": "grill-me",
-      "prereqs": [
-        "design-review",
-        "self-critique"
-      ]
-    },
-    {
       "result": "grill-with-docs",
       "prereqs": [
         "document-editing",
-        "grill-me",
+        "interview-me",
         "ubiquitous-language"
       ]
     },
@@ -946,6 +1058,20 @@
         "audience-model",
         "document-editing",
         "format-output"
+      ]
+    },
+    {
+      "result": "interview-me",
+      "prereqs": [
+        "design-review",
+        "self-critique"
+      ]
+    },
+    {
+      "result": "knowledge-aware-frontend",
+      "prereqs": [
+        "knowledge-management",
+        "web-best-practices"
       ]
     },
     {
@@ -1006,6 +1132,14 @@
       "prereqs": [
         "context-compression",
         "retrieve"
+      ]
+    },
+    {
+      "result": "merge-ready-pr-delivery",
+      "prereqs": [
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "verification-before-completion"
       ]
     },
     {
@@ -1130,6 +1264,27 @@
       ]
     },
     {
+      "result": "pr-ci-monitoring",
+      "prereqs": [
+        "receiving-code-review",
+        "workflow-automation"
+      ]
+    },
+    {
+      "result": "pr-lifecycle-orchestration",
+      "prereqs": [
+        "autonomous-pr-delivery",
+        "finishing-a-development-branch",
+        "format-output",
+        "merge-ready-pr-delivery",
+        "multi-agent-debate",
+        "pr-ci-monitoring",
+        "pull-request-authoring",
+        "receiving-code-review",
+        "stale-pr-reconciliation"
+      ]
+    },
+    {
       "result": "prd-generation",
       "prereqs": [
         "plan-decompose",
@@ -1145,12 +1300,29 @@
       ]
     },
     {
+      "result": "product-design-review",
+      "prereqs": [
+        "design-generation",
+        "design-review"
+      ]
+    },
+    {
       "result": "productivity",
       "prereqs": [
         "agent-handoff",
         "context-compression",
-        "grill-me",
+        "interview-me",
+        "knowledge-management",
+        "plain-language-restatement",
+        "questionnaire-generation",
         "tool-creation"
+      ]
+    },
+    {
+      "result": "project-launch-video-production",
+      "prereqs": [
+        "creative-direction",
+        "video-composition"
       ]
     },
     {
@@ -1220,6 +1392,14 @@
         "autonomous-debug",
         "evaluate-output",
         "plan-and-execute"
+      ]
+    },
+    {
+      "result": "reference-guided-visual-iteration",
+      "prereqs": [
+        "code-generation",
+        "evaluate-output",
+        "vision-qa"
       ]
     },
     {
@@ -1349,11 +1529,11 @@
     {
       "result": "skill-mastery",
       "prereqs": [
+        "domain-modeling",
         "engineering-discipline",
-        "personal",
+        "mattpocock-misc",
         "productivity",
-        "tool-creation",
-        "ubiquitous-language"
+        "tool-creation"
       ]
     },
     {
@@ -1370,6 +1550,13 @@
         "prompt-injection-defense",
         "security-audit",
         "skill-discovery"
+      ]
+    },
+    {
+      "result": "stale-pr-reconciliation",
+      "prereqs": [
+        "git-diff-risk-analysis",
+        "git-integration"
       ]
     },
     {
@@ -1416,6 +1603,13 @@
       "prereqs": [
         "error-interpretation",
         "hypothesis-generate"
+      ]
+    },
+    {
+      "result": "task-depth-enforcement",
+      "prereqs": [
+        "plan-decompose",
+        "verification-before-completion"
       ]
     },
     {
@@ -1479,6 +1673,13 @@
       ]
     },
     {
+      "result": "ui-red-teaming",
+      "prereqs": [
+        "adversarial-robustness-testing",
+        "ui-audit"
+      ]
+    },
+    {
       "result": "using-git-worktrees",
       "prereqs": [
         "code-execution",
@@ -1525,6 +1726,13 @@
         "question-answer",
         "speech-to-text",
         "text-to-speech"
+      ]
+    },
+    {
+      "result": "voice-knowledge-ingestion",
+      "prereqs": [
+        "knowledge-harvest",
+        "voice-agent"
       ]
     },
     {
@@ -1602,22 +1810,29 @@
   "gameSeedReachable": [
     "adaptive-pattern-learning",
     "advanced-swarm-coordination",
+    "adversarial-robustness-testing",
     "agent-environment-setup",
     "agent-eval",
     "agent-handoff",
     "agent-memory-learning",
     "agent-memory-platform",
     "agentic-workflow-design",
+    "animation-performance",
     "api-call",
+    "architecture-diagram",
     "audience-model",
     "automated-testing",
     "autonomous-debug",
+    "autonomous-engineering-platform",
+    "autonomous-pr-delivery",
     "autonomous-web-research",
     "bioinformatic-sequence-analysis",
+    "brain-publishing",
     "brainstorming",
     "browser-automation",
     "browser-control",
     "career-operations",
+    "causal-inference",
     "chain-of-thought",
     "cheminformatics-analysis",
     "chunk-document",
@@ -1629,13 +1844,18 @@
     "code-explain",
     "code-generation",
     "code-review-pipeline",
+    "codebase-graph-retrieval",
+    "company-knowledge-management",
     "computational-biology-workflows",
     "computational-science-platform",
     "computer-use",
+    "concept-synthesis",
     "context-compression",
     "core-platform-implementation",
+    "creative-direction",
     "data-analysis",
     "data-visualize",
+    "decision-ticket-planning",
     "deployment-automation",
     "design-generation",
     "design-review",
@@ -1646,7 +1866,9 @@
     "distributed-consensus-coordination",
     "distributed-neural-training",
     "distributed-vector-memory",
+    "document-analyst",
     "document-editing",
+    "domain-modeling",
     "dual-mode",
     "e2e-testing",
     "embed-text",
@@ -1655,42 +1877,51 @@
     "evaluate-output",
     "executing-plans",
     "extract-entities",
+    "financial-modeling",
     "fine-tune",
     "finishing-a-development-branch",
     "firecrawl",
     "format-output",
     "founder-mode-orchestration",
+    "gbrain",
     "generate-sql",
     "generate-test",
     "generate-text",
     "generative-media",
     "genomic-data-retrieval",
     "ghostwrite",
+    "git-diff-risk-analysis",
     "git-integration",
     "git-ship-done-pipeline",
     "graph-driven-issue-triage",
     "graph-neural-network-modeling",
-    "grill-me",
     "grill-with-docs",
+    "grounding",
     "guardrails",
+    "guided-setup-scripting",
     "headless-worker-collect",
     "headless-worker-spawn",
     "humanize-prose",
     "hybrid-workflow-coordination",
     "hypothesis-generate",
     "image-caption",
+    "interview-me",
     "issue-triage",
+    "knowledge-aware-frontend",
     "knowledge-graph-build",
     "knowledge-harvest",
     "knowledge-management",
+    "knowledge-query",
     "literature-review",
     "literature-search",
     "logical-inference",
     "map-animation",
+    "mattpocock-misc",
     "mcp-integration",
     "mcp-server-creation",
     "memory-manage",
     "memory-pattern-design",
+    "merge-ready-pr-delivery",
     "ml-artifact-management",
     "ml-pipeline",
     "molecular-databases",
@@ -1703,31 +1934,44 @@
     "multi-topology-orchestration",
     "multimodal-reasoning",
     "neural-training-orchestration",
+    "optical-character-recognition",
     "parallel-execution",
     "parse-html",
+    "parse-json",
+    "parse-pdf",
     "performance-tuning",
     "personal",
     "personal-knowledge-management",
+    "plain-language-restatement",
     "plan-and-execute",
     "plan-decompose",
     "platform-modernization-sprint",
+    "pr-ci-monitoring",
+    "pr-lifecycle-orchestration",
     "prd-generation",
     "probabilistic-programming",
+    "product-design-review",
     "productivity",
+    "project-launch-video-production",
     "project-management",
+    "prompt-injection-defense",
     "prompt-optimization",
     "protein-structure-analysis",
     "proteomic-data-retrieval",
     "prototype",
+    "pull-request-authoring",
     "question-answer",
+    "questionnaire-generation",
     "rag-pipeline",
     "rank",
     "reasoning-pattern-bank",
     "receiving-code-review",
     "refactor-code",
+    "reference-guided-visual-iteration",
     "registry-curation",
     "registry-entry-audit",
     "registry-health-scan",
+    "regulatory-compliance-mapping",
     "reinforcement-learning-training",
     "release-automation",
     "requesting-code-review",
@@ -1748,14 +1992,18 @@
     "skill-mastery",
     "skill-performance-benchmarking",
     "speech-to-text",
+    "stale-pr-reconciliation",
     "statistical-analysis",
     "structured-output",
     "subagent-driven-development",
     "summarize",
     "superpowers",
+    "supply-chain-optimization",
     "swarm-topology-management",
     "system-integration",
     "systematic-debugging",
+    "task-depth-enforcement",
+    "text-to-speech",
     "timeline-animation",
     "tokenize",
     "tool-creation",
@@ -1763,6 +2011,8 @@
     "tool-use",
     "transformer-model-engineering",
     "ubiquitous-language",
+    "ui-audit",
+    "ui-red-teaming",
     "using-git-worktrees",
     "ux-audit",
     "vector-db-optimization",
@@ -1778,6 +2028,9 @@
     "video-saas",
     "video-scaffolding",
     "vision-qa",
+    "voice-agent",
+    "voice-knowledge-ingestion",
+    "web-best-practices",
     "web-scrape",
     "web-search",
     "wiki-search",
@@ -1814,6 +2067,13 @@
       "result": "bioinformatic-sequence-analysis",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "brain-publishing",
+      "prereqs": [
+        "prompt"
       ],
       "via": "seed-bridge"
     },
@@ -1902,9 +2162,23 @@
       "via": "seed-bridge"
     },
     {
+      "result": "creative-direction",
+      "prereqs": [
+        "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "data-visualize",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "decision-ticket-planning",
+      "prereqs": [
+        "web"
       ],
       "via": "seed-bridge"
     },
@@ -1917,6 +2191,13 @@
     },
     {
       "result": "document-editing",
+      "prereqs": [
+        "code"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "domain-modeling",
       "prereqs": [
         "code"
       ],
@@ -1993,6 +2274,20 @@
       "via": "seed-bridge"
     },
     {
+      "result": "git-diff-risk-analysis",
+      "prereqs": [
+        "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "guided-setup-scripting",
+      "prereqs": [
+        "code"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "headless-worker-collect",
       "prereqs": [
         "web"
@@ -2035,6 +2330,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "knowledge-query",
+      "prereqs": [
+        "web"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "literature-search",
       "prereqs": [
         "code"
@@ -2052,6 +2354,13 @@
       "result": "map-animation",
       "prereqs": [
         "web"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "mattpocock-misc",
+      "prereqs": [
+        "prompt"
       ],
       "via": "seed-bridge"
     },
@@ -2084,6 +2393,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "optical-character-recognition",
+      "prereqs": [
+        "code"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "parallel-execution",
       "prereqs": [
         "prompt"
@@ -2098,9 +2414,30 @@
       "via": "seed-bridge"
     },
     {
+      "result": "parse-json",
+      "prereqs": [
+        "prompt"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "parse-pdf",
+      "prereqs": [
+        "prompt"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "performance-tuning",
       "prereqs": [
         "code"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "plain-language-restatement",
+      "prereqs": [
+        "prompt"
       ],
       "via": "seed-bridge"
     },
@@ -2119,6 +2456,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "prompt-injection-defense",
+      "prereqs": [
+        "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "protein-structure-analysis",
       "prereqs": [
         "code"
@@ -2133,9 +2477,23 @@
       "via": "seed-bridge"
     },
     {
+      "result": "pull-request-authoring",
+      "prereqs": [
+        "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "question-answer",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "questionnaire-generation",
+      "prereqs": [
+        "code"
       ],
       "via": "seed-bridge"
     },
@@ -2252,6 +2610,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "text-to-speech",
+      "prereqs": [
+        "prompt"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "timeline-animation",
       "prereqs": [
         "code"
@@ -2276,6 +2641,13 @@
       "result": "tool-use",
       "prereqs": [
         "code"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "ui-audit",
+      "prereqs": [
+        "prompt"
       ],
       "via": "seed-bridge"
     },
@@ -2373,23 +2745,32 @@
   ],
   "namedBackedFusions": [
     "advanced-swarm-coordination",
+    "adversarial-robustness-testing",
     "agent-environment-setup",
     "agent-eval",
     "agent-handoff",
     "agent-memory-learning",
     "agent-memory-platform",
     "agentic-workflow-design",
+    "animation-performance",
+    "architecture-diagram",
     "automated-testing",
     "autonomous-debug",
+    "autonomous-engineering-platform",
+    "autonomous-pr-delivery",
     "autonomous-web-research",
     "brainstorming",
     "browser-automation",
     "career-operations",
+    "causal-inference",
     "cheminformatics-analysis",
     "cloud-platform-management",
     "code-review-pipeline",
+    "codebase-graph-retrieval",
+    "company-knowledge-management",
     "computational-biology-workflows",
     "computational-science-platform",
+    "concept-synthesis",
     "data-analysis",
     "deployment-automation",
     "design-generation",
@@ -2400,29 +2781,35 @@
     "distributed-consensus-coordination",
     "distributed-neural-training",
     "distributed-vector-memory",
+    "document-analyst",
     "dual-mode",
     "e2e-testing",
     "engineering-discipline",
     "executing-plans",
+    "financial-modeling",
     "finishing-a-development-branch",
     "firecrawl",
     "founder-mode-orchestration",
+    "gbrain",
     "generative-media",
     "ghostwrite",
     "git-integration",
     "git-ship-done-pipeline",
     "graph-driven-issue-triage",
     "graph-neural-network-modeling",
-    "grill-me",
     "grill-with-docs",
+    "grounding",
     "guardrails",
     "humanize-prose",
+    "interview-me",
+    "knowledge-aware-frontend",
     "knowledge-graph-build",
     "knowledge-harvest",
     "knowledge-management",
     "literature-review",
     "mcp-server-creation",
     "memory-manage",
+    "merge-ready-pr-delivery",
     "ml-artifact-management",
     "ml-pipeline",
     "molecular-machine-learning",
@@ -2437,17 +2824,23 @@
     "personal-knowledge-management",
     "plan-and-execute",
     "platform-modernization-sprint",
+    "pr-ci-monitoring",
+    "pr-lifecycle-orchestration",
     "prd-generation",
+    "product-design-review",
     "productivity",
+    "project-launch-video-production",
     "project-management",
     "prompt-optimization",
     "prototype",
     "rag-pipeline",
     "reasoning-pattern-bank",
     "receiving-code-review",
+    "reference-guided-visual-iteration",
     "registry-curation",
     "registry-entry-audit",
     "registry-health-scan",
+    "regulatory-compliance-mapping",
     "reinforcement-learning-training",
     "release-automation",
     "requesting-code-review",
@@ -2459,17 +2852,24 @@
     "skill-fusion",
     "skill-mastery",
     "skill-performance-benchmarking",
+    "stale-pr-reconciliation",
     "subagent-driven-development",
     "superpowers",
+    "supply-chain-optimization",
     "systematic-debugging",
+    "task-depth-enforcement",
     "tool-creation",
     "transformer-model-engineering",
     "ubiquitous-language",
+    "ui-red-teaming",
     "using-git-worktrees",
     "verification-before-completion",
     "vertical-slice-planning",
     "video-composition",
     "video-intelligence",
+    "voice-agent",
+    "voice-knowledge-ingestion",
+    "web-best-practices",
     "web-scrape",
     "wiki-search",
     "workflow-automation",
