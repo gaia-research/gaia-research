@@ -41,6 +41,10 @@ import {
   loadRecipeEdges,
 } from '../../scripts/craft/derive-reachability';
 
+// Every real-data derivation in this suite reads the committed snapshot, the
+// same one the statically imported JSON comes from, never GAIA_CRAFT_OUT_DIR.
+const COMMITTED_CRAFT_DIR = path.resolve(__dirname, '../../data/craft');
+
 // ---------------------------------------------------------------------------
 // TIER 1 — Proportional primaries (self-scaling quality signal)
 // Both sides of each ratio grow together on normal contribution.
@@ -84,7 +88,7 @@ const BASELINE_TOPOLOGY_ANCHORS = [
 ];
 
 describe('CI reachability-coverage gate (#88)', () => {
-  const out = deriveReachability({ write: false });
+  const out = deriveReachability({ outDir: COMMITTED_CRAFT_DIR, write: false });
   const r = out.report;
 
   // --- Tier 1: Proportional primaries ---
@@ -187,7 +191,7 @@ describe('CI reachability-coverage gate (#88)', () => {
       skills,
       // Explicit path: same committed snapshot as the statically imported JSON,
       // never GAIA_CRAFT_OUT_DIR.
-      loadRecipeEdges(path.resolve(__dirname, '../../data/craft')),
+      loadRecipeEdges(COMMITTED_CRAFT_DIR),
     );
 
     for (const id of r.genericIntermediateFusions) {
@@ -254,7 +258,7 @@ describe('coverage-gate semantic fixture — generic intermediate graduation', (
       },
     ];
 
-    const before = deriveReachability({
+    const before = deriveReachability({ outDir: COMMITTED_CRAFT_DIR,
       skillsOverride: fixtureSkills,
       edgesOverride: [],
       namedIndexOverride: {
@@ -272,7 +276,7 @@ describe('coverage-gate semantic fixture — generic intermediate graduation', (
     expect(before.report.deterministicFusionReachCount).toBe(2);
 
     // Promote generic-intermediate via genericSkillRef (mirrors ghostwrite/knowledge-harvest/research)
-    const after = deriveReachability({
+    const after = deriveReachability({ outDir: COMMITTED_CRAFT_DIR,
       skillsOverride: fixtureSkills,
       edgesOverride: [],
       namedIndexOverride: {
