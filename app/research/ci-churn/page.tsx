@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
+import { reflexPostRemarkPlugins } from "@/lib/blog/reflex-post-remark-plugins";
 import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import CopyCommand from "@/components/CopyCommand";
@@ -58,7 +57,7 @@ export default function CiChurnReportPage() {
         <ReportCharts />
 
         <article className="report-body">
-          <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{body}</Markdown>
+          <Markdown remarkPlugins={reflexPostRemarkPlugins} rehypePlugins={[rehypeKatex]}>{body}</Markdown>
         </article>
 
         <footer className="report-foot">
