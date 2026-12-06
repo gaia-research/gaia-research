@@ -53,4 +53,21 @@ None. The reflex post output was not re-rendered separately; its plugin list is 
 - Whether to rename `reflexPostRemarkPlugins` to a neutral name now that three consumers share it (kept to avoid touching the reflex post import).
 - Whether the orchestration guide should also import the shared list (left alone because of open PR #329).
 
-Independent review: pending (separate reviewer, recorded by campaign lead).
+## Founder verdict round
+
+Founder verdict (2026-12-06): #351 approved after review nits and a quick visual sanity check; keep the shared Markdown config; neutral name desirable but nonblocking; orchestration guide untouched until #329 lands; no new editorial approval or publication requirements.
+
+Note: the sections above describe the first commit (87922c7) and use its names. Names changed in this round: `reflexPostRemarkPlugins` is now `currencySafeRemarkPlugins`, and `lib/blog/reflex-post-remark-plugins{,.test}.ts` is now `lib/blog/currency-safe-remark-plugins{,.test}.ts` (git mv, so history is kept). The earlier "Owner decisions" rename item is resolved. The page-binding source check described above was replaced (below).
+
+Reviewer nits on 87922c7, resolved:
+- Brittle source-regex page binding: replaced with a behavioral test. It imports each real page (agent-role-intelligence, ci-churn, and the reflex post, so three pages now rather than two), finds the `<Markdown>` element the page renders (react-markdown stubbed), takes the `remarkPlugins` the page actually passes, and parses a currency string ("$0.75/$3.75", "~$3.60-$4.00", "$1.50") asserting no `inlineMath` node. A control case asserts default remark-math does produce inlineMath for the same text, so the check cannot go vacuous. Report-source parse checks are kept. Checked by hand: a page using plain `remark-math` fails the test; `[...currencySafeRemarkPlugins]` (a harmless refactor) still passes. The reflex post is now covered too, which closes the old "third page" limitation for the three known consumers (a new page is still not detected automatically).
+- Neutral name: done (small mechanical rename: module, test, three importers).
+- Commit identity nit: no action; repo-local identity unchanged, no AI trailers.
+
+Test-infra change: `vitest.config.ts` gained `oxc: { jsx: { runtime: 'automatic' } }` so vitest can import `.tsx` pages (tsconfig keeps `jsx: preserve` for Next). No effect on the Next build.
+
+Visual sanity check (`next build`, `next start -p 3011`, Playwright Chromium from /opt/pw-browsers; screenshots in the uncommitted scratchpad `r3/shots/`, desktop 1280 and mobile 390): on /research/agent-role-intelligence, /research/ci-churn and /blog/reflex-agents-and-classifiers there were 0 katex elements in the article, no horizontal overflow at either width, and no page errors. Currency renders as plain text: "$0.1947", "~$3.60-$4.00", "$40 million seed round" (14, 31 and 4 dollar-digit occurrences respectively). The ci-churn article screenshot shows the conclusion paragraph with "~$3.60-$4.00" in normal prose and layout. Orchestration guide untouched.
+
+Verification: vitest (touched test file and full suite), tsc, lexicon check, next build: see the PR description / final report for the exit codes of this round.
+
+Independent review: re-review of the new HEAD pending (separate reviewer, recorded by campaign lead).

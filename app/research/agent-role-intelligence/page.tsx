@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { reflexPostRemarkPlugins } from "@/lib/blog/reflex-post-remark-plugins";
+import { currencySafeRemarkPlugins } from "@/lib/blog/currency-safe-remark-plugins";
 import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import marcusAuthor from "@/content/authors/marcus.json";
@@ -90,7 +90,7 @@ export default function AgentRoleIntelligencePage() {
 
         <article className="report-body">
           <Markdown
-            remarkPlugins={reflexPostRemarkPlugins}
+            remarkPlugins={currencySafeRemarkPlugins}
             rehypePlugins={[rehypeKatex]}
             components={{
               p: ({ children, ...props }) => {
