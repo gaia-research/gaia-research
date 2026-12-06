@@ -11,7 +11,7 @@ function walk(node: any, visit: (node: any) => void) {
   for (const child of node.children ?? []) walk(child, visit);
 }
 
-describe("reflex post Markdown math handling", () => {
+describe("currency-safe Markdown math handling", () => {
   it("keeps currency links as prose and still recognizes display math", () => {
     const markdown =
       "[$40 million seed round](https://example.com) and **$0.042 per million input tokens**.\n\n$$\nx^2\n$$";
