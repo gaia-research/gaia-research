@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-03",
   "skills": {
     "pytest-patterns": {
       "c": "0xdarkmatter",
@@ -272,7 +272,7 @@
       "t": "The Dom Whispering",
       "d": "Self-healing harness for direct browser control via CDP, enabling agents to write custom helpers at runtime.",
       "g": "browser-control",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "browse": {
       "c": "browserbase",
@@ -300,7 +300,7 @@
       "t": "Product Design Harness",
       "d": "Use when a product direction, feature, workflow, experiment, launch, feedback signal, automation, or scale decision needs judgment before execution or the next iteration.",
       "g": "product-design-review",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "ego-browser": {
       "c": "citrolabs",
@@ -505,13 +505,6 @@
       "g": "browser-control",
       "lvl": "2★"
     },
-    "firecrawl-build-onboarding": {
-      "c": "firecrawl",
-      "t": "Firecrawl Onboarding",
-      "d": "Configure Firecrawl credentials and client setup for agent tools.",
-      "g": "agent-environment-setup",
-      "lvl": "2★"
-    },
     "firecrawl-build-scrape": {
       "c": "firecrawl",
       "t": "Firecrawl Scrape",
@@ -567,13 +560,6 @@
       "d": "Composes multiple named skill implementations for a single contributor into a unified ultimate or suite skill node: collecting component IDs, verifying node existence, researching evidence, writing the ultimate node, back-linking derivatives on components, upd",
       "g": "skill-fusion",
       "lvl": "2★"
-    },
-    "gaia-triage": {
-      "c": "gaiabot",
-      "t": "Gaia Triage (Internal)",
-      "d": "Automates repository triage for the Gaia Skill Tree, including fixing documentation drift, managing build dependencies (build, setuptools, wheel), and synchronizing generated graph projections and GEXF exports.",
-      "g": "issue-triage",
-      "lvl": "1★"
     },
     "academic-verify": {
       "c": "garrytan",
@@ -946,13 +932,6 @@
       "g": "vertical-slice-planning",
       "lvl": "2★"
     },
-    "gbrain-upgrade": {
-      "c": "garrytan",
-      "t": "Gbrain Upgrade",
-      "d": "Keep gbrain current. When a `gbrain` invocation prints an `UPGRADE_AVAILABLE <old> <new>` marker (or `gbrain self-upgrade --check-only` reports an update), apply it per the configured self_upgrade.mode: notify (prompt the operator with a 4-option question + sn",
-      "g": "framework-upgrade",
-      "lvl": "2★"
-    },
     "gbrain": {
       "c": "garrytan",
       "t": "GBrain — Knowledge Intelligence Suite",
@@ -965,13 +944,6 @@
       "t": "Google Loops",
       "d": "Set up and operate the Gmail/Calendar/Contacts connector and the open-loop engine: who is waiting on the user, what they promised, and the context needed to respond. Covers painless BYO OAuth setup (exactly two user interactions), the daily `gbrain waiting` di",
       "g": "google-workspace-automation",
-      "lvl": "2★"
-    },
-    "gstack-upgrade": {
-      "c": "garrytan",
-      "t": "Gstack Upgrade — Workspace Dependency Upgrade",
-      "d": "Scans the workspace for outdated dependencies, runs upgrades within semver-compatible bounds, re-runs tests, and commits a clean dependency bump PR.",
-      "g": "workspace-automation",
       "lvl": "2★"
     },
     "gstack": {
@@ -1254,27 +1226,6 @@
       "g": "web-scrape",
       "lvl": "2★"
     },
-    "setup-browser-cookies": {
-      "c": "garrytan",
-      "t": "Gstack Setup Browser Cookies — Auth Cookie Injection",
-      "d": "Injects pre-authenticated session cookies into the browser context so subsequent automation steps can access gated pages without a manual login flow.",
-      "g": "browser-control",
-      "lvl": "2★"
-    },
-    "setup-deploy": {
-      "c": "garrytan",
-      "t": "Gstack Setup Deploy — Deployment Environment Init",
-      "d": "Provisions the deployment environment by creating secrets, configuring environment variables, and running infrastructure-as-code init steps before the first deploy.",
-      "g": "deployment-automation",
-      "lvl": "2★"
-    },
-    "setup-gbrain": {
-      "c": "garrytan",
-      "t": "Gstack Setup GBrain — Knowledge Base Initialisation",
-      "d": "Bootstraps the GBrain knowledge store for a new project: creates the index structure, ingests seed documents, and validates retrieval with a sample query.",
-      "g": "knowledge-management",
-      "lvl": "2★"
-    },
     "ship": {
       "c": "garrytan",
       "t": "Gstack Ship",
@@ -1336,13 +1287,6 @@
       "t": "strategic-reading",
       "d": "Read a book, article, transcript, or case study through the lens of a specific strategic problem you're facing. Produces an applied playbook that maps the source onto the problem and gives short/medium/long-term recommendations. NOT for general book summaries.",
       "g": "document-analyst",
-      "lvl": "2★"
-    },
-    "sync-gbrain": {
-      "c": "garrytan",
-      "t": "Gstack Sync GBrain — Knowledge Base Sync",
-      "d": "Incrementally syncs new documents and updated pages into the GBrain index, deduplicates embeddings, and reports ingestion counts and any errors.",
-      "g": "knowledge-management",
       "lvl": "2★"
     },
     "testing": {
@@ -1646,48 +1590,6 @@
       "g": "browser-automation",
       "lvl": "1★"
     },
-    "get-shit-done": {
-      "c": "gsd-build",
-      "t": "Get Shit Done",
-      "d": "Git Ship Done pipeline for Claude Code: discuss, plan, execute, verify, and ship as a repeatable agentic software delivery loop.",
-      "g": "git-ship-done-pipeline",
-      "lvl": "4★"
-    },
-    "gsd-discuss-phase": {
-      "c": "gsd-build",
-      "t": "GSD Discuss Phase",
-      "d": "Captures implementation decisions and tradeoffs before planning so the agent begins with explicit shared context.",
-      "g": "brainstorming",
-      "lvl": "2★"
-    },
-    "gsd-execute-phase": {
-      "c": "gsd-build",
-      "t": "GSD Execute Phase",
-      "d": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
-      "g": "subagent-driven-development",
-      "lvl": "2★"
-    },
-    "gsd-plan-phase": {
-      "c": "gsd-build",
-      "t": "GSD Plan Phase",
-      "d": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
-      "g": "writing-plans",
-      "lvl": "2★"
-    },
-    "gsd-ship": {
-      "c": "gsd-build",
-      "t": "GSD Ship Phase",
-      "d": "Creates the pull request, runs review, archives the completed phase, and prepares the next iteration.",
-      "g": "finishing-a-development-branch",
-      "lvl": "2★"
-    },
-    "gsd-verify-work": {
-      "c": "gsd-build",
-      "t": "GSD Verify Work",
-      "d": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
-      "g": "verification-before-completion",
-      "lvl": "3★"
-    },
     "embedded-captions": {
       "c": "heygen-com",
       "t": "The Typographic Director",
@@ -1806,13 +1708,6 @@
       "d": "Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any c",
       "g": "video-composition",
       "lvl": "3★"
-    },
-    "remotion-to-hyperframes": {
-      "c": "heygen-com",
-      "t": "The Framework Migrator",
-      "d": "Port an existing Remotion (React) composition's source to HyperFrames HTML. Use ONLY on an explicit ask to port/convert/migrate/translate a Remotion source — one-way, Remotion-only. A passing Remotion mention, reference-only code, or \"make something like my Re",
-      "g": "framework-upgrade",
-      "lvl": "2★"
     },
     "slideshow": {
       "c": "heygen-com",
@@ -1959,28 +1854,28 @@
       "t": "DeepChem Prompt Wrapper",
       "d": "Run molecular machine learning workflows with DeepChem for property prediction, featurization, and benchmarked datasets.",
       "g": "molecular-machine-learning",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "pymc": {
       "c": "k-dense-ai",
       "t": "PyMC Prompt Wrapper",
       "d": "Build Bayesian models with PyMC using hierarchical models, MCMC, variational inference, and posterior checks.",
       "g": "probabilistic-programming",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "pytorch-lightning": {
       "c": "k-dense-ai",
       "t": "PyTorch Lightning Prompt Wrapper",
       "d": "Orchestrate scalable PyTorch training with Lightning modules, trainers, callbacks, and distributed execution.",
       "g": "neural-training-orchestration",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "qiskit": {
       "c": "k-dense-ai",
       "t": "Qiskit Prompt Wrapper",
       "d": "Build, simulate, transpile, and execute quantum circuits with Qiskit and IBM Quantum Runtime.",
       "g": "quantum-circuit-programming",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "rdkit": {
       "c": "k-dense-ai",
@@ -1994,7 +1889,7 @@
       "t": "Scanpy Prompt Wrapper",
       "d": "Run standard single-cell RNA-seq analysis with Scanpy for QC, clustering, visualization, and differential expression.",
       "g": "single-cell-analysis",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "scvi-tools": {
       "c": "k-dense-ai",
@@ -2008,21 +1903,21 @@
       "t": "Stable Baselines3 Prompt Wrapper",
       "d": "Train reinforcement learning agents with Stable-Baselines3 using PPO, SAC, DQN, TD3, and related algorithms.",
       "g": "reinforcement-learning-training",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "torch-geometric": {
       "c": "k-dense-ai",
       "t": "Torch Geometric Prompt Wrapper",
       "d": "Build graph neural network workflows with PyTorch Geometric for node, link, and graph prediction.",
       "g": "graph-neural-network-modeling",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "transformers": {
       "c": "k-dense-ai",
       "t": "Transformers Prompt Wrapper",
       "d": "Work with Hugging Face Transformers for model loading, pipeline inference, generation, and trainer fine-tuning.",
       "g": "transformer-model-engineering",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "inventory-optimization": {
       "c": "kishorkukreja",
@@ -2064,13 +1959,6 @@
       "t": "Frontend Testing",
       "d": "Generate Vitest + React Testing Library tests for Dify frontend components.",
       "g": "automated-testing",
-      "lvl": "1★"
-    },
-    "upgrade-laravel-v13": {
-      "c": "laravel",
-      "t": "The Versionist's Trial",
-      "d": "Guides an AI agent through upgrading a Laravel 12 application to Laravel 13 safely, covering breaking changes, dependency updates, config migrations, and post-upgrade test validation.",
-      "g": "framework-upgrade",
       "lvl": "1★"
     },
     "brag": {
@@ -2178,19 +2066,12 @@
       "g": "task-depth-enforcement",
       "lvl": "3★"
     },
-    "edge-model-compression": {
-      "c": "majiayu000",
-      "t": "Edge Model Compression",
-      "d": "Applies pruning, quantization, distillation, and architecture search to optimize models for edge deployment.",
-      "g": "edge-optimization",
-      "lvl": "2★"
-    },
     "nielsen-heuristics-audit": {
       "c": "martin-stepanoski",
       "t": "The Ten Laws of Sight",
       "d": "Audits a UI interface against Jakob Nielsen's 10 usability heuristics step-by-step, scoring each heuristic, surfacing violations, and producing a prioritized remediation report.",
       "g": "ux-audit",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "ask-matt": {
       "c": "mattpocock",
@@ -2244,7 +2125,7 @@
     "engineering": {
       "c": "mattpocock",
       "t": "The Matt Pocock Engineering Discipline",
-      "d": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+      "d": "Engineering suite from mattpocock/skills: the skills Matt Pocock uses daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets, wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase design and re",
       "g": "engineering-discipline",
       "lvl": "4★"
     },
@@ -2342,7 +2223,7 @@
     "resolving-merge-conflicts": {
       "c": "mattpocock",
       "t": "Resolving Merge Conflicts",
-      "d": "Resolve in-progress git merge and rebase conflicts preserving both intents with automated checks.",
+      "d": "Archived upstream reference for resolving in-progress Git merge and rebase conflicts while preserving both intents and running project checks. Removed from the upstream plugin in v1.3.0; not installable as a skill.",
       "g": "git-integration",
       "lvl": "2★"
     },
@@ -2352,13 +2233,6 @@
       "d": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.",
       "g": "skill-authoring",
       "lvl": "2★"
-    },
-    "setup-matt-pocock-skills": {
-      "c": "mattpocock",
-      "t": "The Environment Scaffolder",
-      "d": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
-      "g": "agent-environment-setup",
-      "lvl": "3★"
     },
     "setup-pre-commit": {
       "c": "mattpocock",
@@ -2379,7 +2253,7 @@
       "t": "Test-Driven Development",
       "d": "Test-driven development with red-green-refactor, verifying behavior through public interfaces.",
       "g": "test-driven-development",
-      "lvl": "2★"
+      "lvl": "3★"
     },
     "teach": {
       "c": "mattpocock",
@@ -2507,13 +2381,6 @@
       "g": "registry-curation",
       "lvl": "1★"
     },
-    "gaia-integrity": {
-      "c": "mbtiongson1",
-      "t": "The Schema Sentinel",
-      "d": "Validates the structural integrity of the registry — checking schema compliance, detecting duplicate IDs, verifying cross-references, and reporting any inconsistencies that would break build or generation.",
-      "g": "registry-curation",
-      "lvl": "1★"
-    },
     "gaia-meta-audit": {
       "c": "mbtiongson1",
       "t": "The Triage Director",
@@ -2528,11 +2395,11 @@
       "g": "deployment-automation",
       "lvl": "2★"
     },
-    "gaia-wiki-sync": {
+    "gaia-triage": {
       "c": "mbtiongson1",
-      "t": "The Wiki Keeper",
-      "d": "Synchronizes the Gaia project wiki with the current registry state — updating skill pages, contributor profiles, and changelog entries to reflect the latest approved changes.",
-      "g": "registry-curation",
+      "t": "The Issue Sorter",
+      "d": "Triages incoming skill proposals and issues against the registry backlog — sorting by impact, feasibility, and dependency order to produce an actionable prioritized work queue.",
+      "g": "issue-triage",
       "lvl": "1★"
     },
     "graphify-triage": {
@@ -2689,6 +2556,48 @@
       "g": "synthetic-data-generation",
       "lvl": "2★"
     },
+    "get-shit-done": {
+      "c": "open-gsd",
+      "t": "Get Shit Done",
+      "d": "Git Ship Done pipeline for Claude Code: discuss, plan, execute, verify, and ship as a repeatable agentic software delivery loop.",
+      "g": "git-ship-done-pipeline",
+      "lvl": "4★"
+    },
+    "gsd-discuss-phase": {
+      "c": "open-gsd",
+      "t": "GSD Discuss Phase",
+      "d": "Captures implementation decisions and tradeoffs before planning so the agent begins with explicit shared context.",
+      "g": "brainstorming",
+      "lvl": "2★"
+    },
+    "gsd-execute-phase": {
+      "c": "open-gsd",
+      "t": "GSD Execute Phase",
+      "d": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
+      "g": "subagent-driven-development",
+      "lvl": "2★"
+    },
+    "gsd-plan-phase": {
+      "c": "open-gsd",
+      "t": "GSD Plan Phase",
+      "d": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
+      "g": "writing-plans",
+      "lvl": "2★"
+    },
+    "gsd-ship": {
+      "c": "open-gsd",
+      "t": "GSD Ship Phase",
+      "d": "Creates the pull request, runs review, archives the completed phase, and prepares the next iteration.",
+      "g": "finishing-a-development-branch",
+      "lvl": "2★"
+    },
+    "gsd-verify-work": {
+      "c": "open-gsd",
+      "t": "GSD Verify Work",
+      "d": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
+      "g": "verification-before-completion",
+      "lvl": "3★"
+    },
     "scroll-world": {
       "c": "oso95",
       "t": "Scroll World",
@@ -2701,7 +2610,7 @@
       "t": "Agent Reach",
       "d": "Gives an AI agent internet access by routing web requests across 16+ platforms with MCP support and harness-agnostic integration.",
       "g": "agent-reach",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "impeccable": {
       "c": "pbakaus",
@@ -2792,13 +2701,6 @@
       "t": "Remotion Studio",
       "d": "remotion-dev named skill for remotion-studio",
       "g": "video-preview",
-      "lvl": "1★"
-    },
-    "remotion-upgrade": {
-      "c": "remotion-dev",
-      "t": "Remotion Upgrade",
-      "d": "remotion-dev named skill for remotion-upgrade",
-      "g": "framework-upgrade",
       "lvl": "1★"
     },
     "implement-with-discernment": {
@@ -3277,7 +3179,7 @@
       "g": "code-review-pipeline",
       "lvl": "3★"
     },
-    "graft": {
+    "trail-code": {
       "c": "trailhq",
       "t": "Graft",
       "d": "This repo is indexed by graft/. For ANY task here, whether understanding how something works, finding where code lives, tracing what calls a symbol or what a change breaks, or scoping an edit, get your context from graft before grepping or reading source files",
@@ -3317,7 +3219,7 @@
       "t": "Hermes Tweet",
       "d": "Installable Hermes Agent skill and plugin for X/Twitter search, reply reading, user lookup, monitoring, follower export, and approval-gated write actions.",
       "g": "x-twitter-automation",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "rag-retrieval": {
       "c": "yonatangross",
@@ -3345,7 +3247,7 @@
       "t": "Reverse Skill Router",
       "d": "Routes reverse engineering, exploitation, penetration testing, malware, mobile, firmware, browser automation, documentation, and security tasks to the appropriate specialist skill.",
       "g": "security-audit",
-      "lvl": "2★"
+      "lvl": "4★"
     }
   },
   "slugToContributor": {
@@ -3421,7 +3323,6 @@
     "triage-conference": "favorchurch",
     "update-unique-churches": "favorchurch",
     "firecrawl-build-interact": "firecrawl",
-    "firecrawl-build-onboarding": "firecrawl",
     "firecrawl-build-scrape": "firecrawl",
     "firecrawl-build-search": "firecrawl",
     "firecrawl-build": "firecrawl",
@@ -3430,7 +3331,6 @@
     "ci-churn": "gaia-research",
     "cost": "gaia-research",
     "fuse": "gaia-research",
-    "gaia-triage": "gaiabot",
     "academic-verify": "garrytan",
     "archive-crawler": "garrytan",
     "article-enrichment": "garrytan",
@@ -3484,10 +3384,8 @@
     "frontmatter-guard": "garrytan",
     "functional-area-resolver": "garrytan",
     "garrytan": "garrytan",
-    "gbrain-upgrade": "garrytan",
     "gbrain": "garrytan",
     "google-loops": "garrytan",
-    "gstack-upgrade": "garrytan",
     "gstack": "garrytan",
     "guard": "garrytan",
     "health": "garrytan",
@@ -3528,9 +3426,6 @@
     "schema-author": "garrytan",
     "schema-unify": "garrytan",
     "scrape": "garrytan",
-    "setup-browser-cookies": "garrytan",
-    "setup-deploy": "garrytan",
-    "setup-gbrain": "garrytan",
     "ship": "garrytan",
     "signal-detector": "garrytan",
     "skill-autobench": "garrytan",
@@ -3540,7 +3435,6 @@
     "smoke-test": "garrytan",
     "soul-audit": "garrytan",
     "strategic-reading": "garrytan",
-    "sync-gbrain": "garrytan",
     "testing": "garrytan",
     "two-tier-extraction": "garrytan",
     "unfreeze": "garrytan",
@@ -3584,12 +3478,6 @@
     "uv": "google-deepmind",
     "workflow-skill-creator": "google-deepmind",
     "browser-automation-notte": "gooseworks",
-    "get-shit-done": "gsd-build",
-    "gsd-discuss-phase": "gsd-build",
-    "gsd-execute-phase": "gsd-build",
-    "gsd-plan-phase": "gsd-build",
-    "gsd-ship": "gsd-build",
-    "gsd-verify-work": "gsd-build",
     "embedded-captions": "heygen-com",
     "faceless-explainer": "heygen-com",
     "figma": "heygen-com",
@@ -3607,7 +3495,6 @@
     "music-to-video": "heygen-com",
     "pr-to-video": "heygen-com",
     "product-launch-video": "heygen-com",
-    "remotion-to-hyperframes": "heygen-com",
     "slideshow": "heygen-com",
     "talking-head-recut": "heygen-com",
     "auto-office": "hikari9",
@@ -3644,7 +3531,6 @@
     "e2e-cucumber-playwright": "langgenius",
     "frontend-code-review": "langgenius",
     "frontend-testing": "langgenius",
-    "upgrade-laravel-v13": "laravel",
     "brag": "latent-spaces",
     "brandkit": "leonxlnx",
     "brutalist-skill": "leonxlnx",
@@ -3660,7 +3546,6 @@
     "stitch-skill": "leonxlnx",
     "taste-skill": "leonxlnx",
     "unlazy": "leonxlnx",
-    "edge-model-compression": "majiayu000",
     "nielsen-heuristics-audit": "martin-stepanoski",
     "ask-matt": "mattpocock",
     "code-review": "mattpocock",
@@ -3685,7 +3570,6 @@
     "research": "mattpocock",
     "resolving-merge-conflicts": "mattpocock",
     "scaffold-exercises": "mattpocock",
-    "setup-matt-pocock-skills": "mattpocock",
     "setup-pre-commit": "mattpocock",
     "skills": "mattpocock",
     "tdd": "mattpocock",
@@ -3707,10 +3591,9 @@
     "gaia-curation-review": "mbtiongson1",
     "gaia-docs-sync": "mbtiongson1",
     "gaia-draft-curate": "mbtiongson1",
-    "gaia-integrity": "mbtiongson1",
     "gaia-meta-audit": "mbtiongson1",
     "gaia-preview": "mbtiongson1",
-    "gaia-wiki-sync": "mbtiongson1",
+    "gaia-triage": "mbtiongson1",
     "graphify-triage": "mbtiongson1",
     "context-mode": "mksglu",
     "last30days": "mvanhorn",
@@ -3733,6 +3616,12 @@
     "writing-plans": "obra",
     "writing-skills": "obra",
     "synthetic-data": "omer-metin",
+    "get-shit-done": "open-gsd",
+    "gsd-discuss-phase": "open-gsd",
+    "gsd-execute-phase": "open-gsd",
+    "gsd-plan-phase": "open-gsd",
+    "gsd-ship": "open-gsd",
+    "gsd-verify-work": "open-gsd",
     "scroll-world": "oso95",
     "agent-reach": "panniantong",
     "impeccable": "pbakaus",
@@ -3748,7 +3637,6 @@
     "remotion-render": "remotion-dev",
     "remotion-saas": "remotion-dev",
     "remotion-studio": "remotion-dev",
-    "remotion-upgrade": "remotion-dev",
     "implement-with-discernment": "rico-favor",
     "agentdb-advanced": "ruvnet",
     "agentdb-learning": "ruvnet",
@@ -3817,7 +3705,7 @@
     "takeover": "t3dotgg",
     "tstack": "t3dotgg",
     "qt-qml-review": "theqtcompanyrnd",
-    "graft": "trailhq",
+    "trail-code": "trailhq",
     "unittest-generator": "upsonic",
     "find-skills": "vercel",
     "vercel-react-best-practices": "vercel-labs",

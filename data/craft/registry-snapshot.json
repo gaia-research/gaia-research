@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-03",
   "upstreamRepository": "gaia-research/gaia-skill-tree",
-  "upstreamCommit": "5eafdeb71ae1b706afd5e83035eb6ac5f5c626df",
+  "upstreamCommit": "0e3320886ffd415de3abbc5340a34ca96dbc2d10",
   "nodeCount": 318,
-  "namedSkillFileCount": 483
+  "namedSkillFileCount": 468
 }

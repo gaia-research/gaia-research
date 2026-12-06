@@ -94,3 +94,10 @@ What the preflight now checks:
 - Lexicon: clean.
 
 **Status:** hosted CI result on the final head is recorded in #341. Do not merge without founder approval.
+
+
+## December 6 PR Reconciliation Addendum
+
+- **Rebased onto current `main` (`83b6d56b`):** All branch commits re-authored cleanly as `mbtiongson1 <marco.tngsn@gmail.com>` per `CLAUDE.md` (zero AI trailers).
+- **Snapshot refreshed against current `gaia-skill-tree` `main` (`0e3320886ffd415de3abbc5340a34ca96dbc2d10`, `2026-12-03`):** `scripts/craft/sync-skill-tree.ts` regenerated `data/craft/*` cleanly (`318` nodes, `468` named skills, `100%` internal connectivity, `73%` game-seed reachability, `assertRegistryShape()` passed).
+- **`CRAFT_RESYNC_PR_TOKEN` status:** Currently unset in `gaia-research` repository secrets (`gh secret list` shows only `GAIA_SKILL_TREE_RO_TOKEN`). `.github/workflows/craft-registry-resync.yml` falls back cleanly to `github.token` (`workflow_dispatch` on `craft-ci.yml` allows manual CI runs if `CRAFT_RESYNC_PR_TOKEN` is left unset).

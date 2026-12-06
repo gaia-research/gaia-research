@@ -4,11 +4,11 @@
     "reachableCount": 318,
     "internalConnectivityPct": 100,
     "unreachableCount": 0,
-    "gameSeedReachableCount": 233,
-    "gameSeedReachablePct": 73.3,
+    "gameSeedReachableCount": 232,
+    "gameSeedReachablePct": 73,
     "reachablePct": 100,
-    "namedBackedFusionCount": 127,
-    "deterministicFusionReachCount": 133,
+    "namedBackedFusionCount": 126,
+    "deterministicFusionReachCount": 132,
     "genericIntermediateFusions": [
       "adversarial-robustness-testing",
       "agent-eval",
@@ -17,7 +17,7 @@
       "plan-and-execute",
       "voice-agent"
     ],
-    "reachableNamedSkillCount": 276,
+    "reachableNamedSkillCount": 267,
     "gameSeedSlugs": [
       "code",
       "data",
@@ -189,7 +189,7 @@
       "worker-agent-dispatch",
       "write-report"
     ],
-    "generatedAt": "2026-11-24"
+    "generatedAt": "2026-12-03"
   },
   "reachable": [
     "adaptive-pattern-learning",
@@ -1871,7 +1871,6 @@
     "domain-modeling",
     "dual-mode",
     "e2e-testing",
-    "edge-optimization",
     "embed-text",
     "engineering-discipline",
     "error-interpretation",
@@ -2785,7 +2784,6 @@
     "document-analyst",
     "dual-mode",
     "e2e-testing",
-    "edge-optimization",
     "engineering-discipline",
     "executing-plans",
     "financial-modeling",

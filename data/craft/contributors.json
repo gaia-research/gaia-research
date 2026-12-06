@@ -1,5 +1,5 @@
 {
-  "total": 78,
+  "total": 75,
   "contributors": {
     "0xdarkmatter": {
       "count": 1
@@ -68,16 +68,13 @@
       "count": 9
     },
     "firecrawl": {
-      "count": 7
+      "count": 6
     },
     "gaia-research": {
       "count": 3
     },
-    "gaiabot": {
-      "count": 1
-    },
     "garrytan": {
-      "count": 117
+      "count": 111
     },
     "glincker": {
       "count": 1
@@ -88,11 +85,8 @@
     "gooseworks": {
       "count": 1
     },
-    "gsd-build": {
-      "count": 6
-    },
     "heygen-com": {
-      "count": 20
+      "count": 19
     },
     "hikari9": {
       "count": 2
@@ -118,26 +112,20 @@
     "langgenius": {
       "count": 5
     },
-    "laravel": {
-      "count": 1
-    },
     "latent-spaces": {
       "count": 1
     },
     "leonxlnx": {
       "count": 14
     },
-    "majiayu000": {
-      "count": 1
-    },
     "martin-stepanoski": {
       "count": 1
     },
     "mattpocock": {
-      "count": 40
+      "count": 39
     },
     "mbtiongson1": {
-      "count": 12
+      "count": 10
     },
     "mksglu": {
       "count": 1
@@ -166,6 +154,9 @@
     "omer-metin": {
       "count": 1
     },
+    "open-gsd": {
+      "count": 6
+    },
     "oso95": {
       "count": 1
     },
@@ -179,7 +170,7 @@
       "count": 1
     },
     "remotion-dev": {
-      "count": 12
+      "count": 11
     },
     "rico-favor": {
       "count": 1
