@@ -520,7 +520,8 @@ function collectNamedBackedPrerequisiteAncestors(): Set<string> {
   return collectPrerequisiteAncestors(
     computeNamedBackedTargets(skillsData, namedIndexData),
     skillsData,
-    loadRecipeEdges(),
+    // Explicit path: same committed snapshot as the statically imported JSON.
+    loadRecipeEdges(path.resolve(__dirname, '../../data/craft')),
   );
 }
 
@@ -537,6 +538,23 @@ describe('collectPrerequisiteAncestors', () => {
       ['basic-a', 'basic-b', 'basic-c', 'basic-d', 'basic-e', 'inline-mid', 'recipe-mid'],
     );
     expect(collectPrerequisiteAncestors(['named-target'], skills, []).has('recipe-mid')).toBe(false);
+  });
+
+  it('loadRecipeEdges parses both pairKey and multi-prereq recipe rows', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-recipes-'));
+    fs.writeFileSync(
+      path.join(dir, 'recipes.json'),
+      JSON.stringify([
+        { pairKey: 'a+b', result: 'ab' },
+        { pairKey: '', prereqs: ['c', 'd', 'e'], result: 'cde' },
+        { pairKey: '', prereqs: ['solo'], result: 'ignored' },
+      ]),
+    );
+    expect(loadRecipeEdges(dir)).toEqual([
+      { result: 'ab', prereqs: ['a', 'b'] },
+      { result: 'cde', prereqs: ['c', 'd', 'e'] },
+    ]);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 });
 
@@ -676,7 +694,7 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
     expect(after.report.namedBackedFusionCount).toBe(2);
   });
 
-  it('adding a named skill pointing at an actually-unbridged live generic fusion makes it reachable', () => {
+  it('adding a named skill pointing at an actually-unbridged live generic fusion makes it reachable', (ctx) => {
     const baseline = deriveReachability({ write: false });
     const reachSet = new Set(baseline.gameSeedReachable);
     const unbridgedGeneric = skillsData.find(
@@ -693,9 +711,9 @@ describe('R3 auto-reach fixture proof — new named skill auto-reaches with zero
       expect(baseline.report.deterministicFusionReachCount).toBe(
         baseline.report.namedBackedFusionCount + baseline.report.genericIntermediateFusions.length,
       );
-      console.warn(
-        '[R3 live] no unbridged generic fusion in the current registry; live augmentation not exercised (synthetic R3 test still enforces it).',
-      );
+      // Report as skipped, not passed: live augmentation was not exercised
+      // (the synthetic R3 test above still enforces the invariant).
+      ctx.skip('no unbridged generic fusion in the current registry');
       return;
     }
 

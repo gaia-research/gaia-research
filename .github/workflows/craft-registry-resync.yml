@@ -81,7 +81,6 @@ jobs:
         if: ${{ always() && steps.regenerate.outcome == 'success' }}
         env:
           PR_PAT: ${{ secrets.CRAFT_RESYNC_PR_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
           GITHUB_REPO: ${{ github.repository }}
         run: |
           if [ -n "$PR_PAT" ]; then
@@ -101,10 +100,23 @@ jobs:
             # Token-scope check without side effects: a dry-run push still asks
             # GitHub for the receive-pack advertisement, which requires write
             # (Contents: Read & write) on the token itself. Nothing is pushed.
-            if ! git -c credential.helper= -c http.https://github.com/.extraheader= push --dry-run --quiet \
-                "https://x-access-token:${PR_PAT}@github.com/${GITHUB_REPO}.git" \
-                "HEAD:refs/heads/craft-resync-preflight-probe" >/dev/null 2>&1; then
-              echo "::error::CRAFT_RESYNC_PR_TOKEN cannot write to ${GITHUB_REPO} (dry-run push refused). Grant the token Contents: Read & write and Pull requests: Read & write."
+            # The credential travels in an auth header, never in the URL or argv.
+            PROBE_REF="refs/heads/craft-resync-preflight-probe-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-0}"
+            AUTH_B64=$(printf 'x-access-token:%s' "$PR_PAT" | base64 -w0)
+            echo "::add-mask::${AUTH_B64}"
+            # GIT_CONFIG_* keeps the header out of the process argument list. The
+            # empty extraheader entry resets checkout's persisted GITHUB_TOKEN header.
+            if ! PROBE_ERR=$(GIT_CONFIG_COUNT=3 \
+                GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
+                GIT_CONFIG_KEY_1=http.https://github.com/.extraheader GIT_CONFIG_VALUE_1= \
+                GIT_CONFIG_KEY_2=http.https://github.com/.extraheader GIT_CONFIG_VALUE_2="AUTHORIZATION: basic ${AUTH_B64}" \
+                git push --dry-run --quiet "https://github.com/${GITHUB_REPO}.git" "HEAD:${PROBE_REF}" 2>&1); then
+              if printf '%s' "$PROBE_ERR" | grep -qiE '403|denied|not granted|permission|authentication failed'; then
+                echo "::error::CRAFT_RESYNC_PR_TOKEN cannot write to ${GITHUB_REPO} (dry-run push refused). Grant the token Contents: Read & write and Pull requests: Read & write."
+              else
+                echo "::error::Dry-run push probe failed for a reason other than token scope; see below."
+                printf '%s\n' "$PROBE_ERR" | sed "s/${AUTH_B64}/***/g"
+              fi
               exit 1
             fi
             echo "::notice::CRAFT_RESYNC_PR_TOKEN passed the identity, role and Contents-write checks. Pull requests: write cannot be checked without side effects; create-pull-request reports it if missing."
@@ -112,14 +124,10 @@ jobs:
             echo "token_source=github.token" >> "$GITHUB_OUTPUT"
             echo "PR auth source: github.token fallback (CRAFT_RESYNC_PR_TOKEN is unset; reviewer must trigger or approve craft-ci.yml manually on the PR)."
             # github.token can only open PRs when "Allow GitHub Actions to create
-            # and approve pull requests" is enabled for the repository/org.
-            CAN_CREATE=$(gh api "repos/${GITHUB_REPO}/actions/permissions/workflow" --jq '.can_approve_pull_request_reviews' 2>/dev/null || echo "unknown")
-            if [ "$CAN_CREATE" = "false" ]; then
-              echo "::error::github.token fallback cannot open PRs: 'Allow GitHub Actions to create and approve pull requests' is disabled. Enable it or set CRAFT_RESYNC_PR_TOKEN."
-              exit 1
-            elif [ "$CAN_CREATE" != "true" ]; then
-              echo "::warning::Could not read the Actions PR-creation setting with github.token; if create-pull-request fails with 'not permitted to create or approve pull requests', enable that setting or set CRAFT_RESYNC_PR_TOKEN."
-            fi
+            # and approve pull requests" is enabled. Reading that setting needs
+            # Administration: read, which GITHUB_TOKEN cannot be granted, so it
+            # cannot be checked here. Advisory only.
+            echo "::notice::github.token fallback: PR creation needs 'Allow GitHub Actions to create and approve pull requests' enabled; this cannot be checked with github.token. If create-pull-request fails with 'not permitted to create or approve pull requests', enable it or set CRAFT_RESYNC_PR_TOKEN."
           fi
 
       # A bad downstream assertion must not discard a successful generated
