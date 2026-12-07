@@ -79,13 +79,13 @@ To execute a custom crop directly from the CLI:
 
 ```bash
 npx tsx scripts/assets/export-responsive.ts \
-  --input assets/generated/research-og.png \
+  --input assets/workbench/masters/research-og.png \
   --out assets/workbench/exports/custom-og \
   --width 1200 \
   --height 630 \
   --fit cover \
   --position attention \
-  --formats avif,webp,png
+  --formats avif,webp
 ```
 
 - `--position attention`: Uses sharp's saliency-detection to crop around the most interesting region of the image.
@@ -131,7 +131,7 @@ Generate a job manifest without running any command:
 ```bash
 npx tsx scripts/assets/upscale-hook.ts \
   --provider noop \
-  --input assets/generated/research-og.png \
+  --input assets/workbench/masters/research-og.png \
   --scale 2 \
   --dry-run
 ```
@@ -143,7 +143,7 @@ You can run an upscale process using a local CLI or Replicate:
 ```bash
 npx tsx scripts/assets/upscale-hook.ts \
   --provider local-cli \
-  --input assets/generated/research-og.png \
+  --input assets/workbench/masters/research-og.png \
   --scale 2 \
   --command 'upscayl -i {input} -o {output} -s {scale}'
 ```
@@ -154,21 +154,30 @@ Ensure your `REPLICATE_API_TOKEN` environment variable is set. The script polls 
 export REPLICATE_API_TOKEN="your_replicate_token"
 npx tsx scripts/assets/upscale-hook.ts \
   --provider replicate \
-  --input assets/generated/research-og.png \
+  --input assets/workbench/masters/research-og.png \
   --scale 2
 ```
 
 ### Step 3: Visual Review & Accept Flow
-Once you have reviewed the upscaled output in `assets/workbench/upscale/outputs/`, promote it to a production asset:
+Once you have reviewed the upscaled PNG in `assets/workbench/upscale/outputs/`, retain the PNG master under `assets/workbench/masters/` (and back it up via Google Drive `rclone` or Unraid), convert it to a WebP derivative, and promote only the WebP derivative into `assets/generated/`:
 
 ```bash
+# 1. Retain the reviewed PNG master in the gitignored workbench (back up via rclone/Unraid)
+mkdir -p assets/workbench/masters
+cp assets/workbench/upscale/outputs/research-og-2x.png assets/workbench/masters/research-og-2x.png
+
+# 2. Convert the reviewed PNG master to a WebP derivative using locally installed sharp (requires `npm ci`)
+node -e \
+  "import('sharp').then(({default: s}) => s('assets/workbench/masters/research-og-2x.png').webp({quality: 90}).toFile('assets/workbench/upscale/outputs/research-og-2x.webp'))"
+
+# 3. Accept only the WebP derivative into assets/generated/
 npx tsx scripts/assets/upscale-hook.ts \
   --accept \
-  --input assets/workbench/upscale/outputs/research-og-2x.png \
-  --output assets/generated/upscaled/research-og-2x.png
+  --input assets/workbench/upscale/outputs/research-og-2x.webp \
+  --output assets/generated/upscaled/research-og-2x.webp
 ```
 
-This copies the file to the target production-facing directory and registers the new upscaled asset in the ledger.
+This copies the WebP derivative to the target production-facing directory and registers it in the ledger (record the local/backup master path and SHA-256 in the ledger entry's `notes`).
 
 ---
 

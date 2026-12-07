@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13",
+  "generatedAt": "2026-12-03",
   "skills": {
     "pytest-patterns": {
       "c": "0xdarkmatter",
@@ -15,33 +15,110 @@
       "g": "design-system-extraction",
       "lvl": "2★"
     },
-    "plan-decompose-gh-plan-cascade": {
-      "c": "Taoidle",
-      "t": "Plan Cascade",
-      "d": "AI-powered cascading development framework.",
-      "g": "autonomous-engineering-platform",
-      "lvl": "1★"
-    },
     "agent-skills": {
       "c": "addy-osmani",
       "t": "Agent Skills",
       "d": "Production-grade engineering command suite for AI coding agents spanning the full development lifecycle — spec, plan, build, test, review, web performance, ship, and simplify.",
       "g": "git-ship-done-pipeline",
-      "lvl": "5★"
+      "lvl": "4★"
+    },
+    "api-and-interface-design": {
+      "c": "addy-osmani",
+      "t": "api-and-interface-design",
+      "d": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
+      "g": "software-design",
+      "lvl": "2★"
+    },
+    "browser-testing-with-devtools": {
+      "c": "addy-osmani",
+      "t": "browser-testing-with-devtools",
+      "d": "Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runti",
+      "g": "browser-control",
+      "lvl": "2★"
+    },
+    "ci-cd-and-automation": {
+      "c": "addy-osmani",
+      "t": "ci-cd-and-automation",
+      "d": "Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.",
+      "g": "deployment-automation",
+      "lvl": "2★"
     },
     "code-review-and-quality": {
       "c": "addy-osmani",
       "t": "Code Review and Quality",
       "d": "Code review and quality enforcement workflow checking code style and patterns.",
       "g": "code-review-pipeline",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "code-simplification": {
       "c": "addy-osmani",
       "t": "Code Simplification",
       "d": "Code simplification workflow identifying opportunities to reduce cognitive complexity.",
       "g": "refactor-code",
-      "lvl": "3★"
+      "lvl": "4★"
+    },
+    "constraint-driven-development": {
+      "c": "addy-osmani",
+      "t": "constraint-driven-development",
+      "d": "Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the user on which dimensions matter, supplies sane default thresholds when they have no number in mind, records everything in CONSTRAINTS.md, and watches",
+      "g": "guardrails",
+      "lvl": "2★"
+    },
+    "context-engineering": {
+      "c": "addy-osmani",
+      "t": "context-engineering",
+      "d": "Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.",
+      "g": "agent-environment-setup",
+      "lvl": "2★"
+    },
+    "debugging-and-error-recovery": {
+      "c": "addy-osmani",
+      "t": "Debugging And Error Recovery",
+      "d": "Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic appr",
+      "g": "systematic-debugging",
+      "lvl": "2★"
+    },
+    "deprecation-and-migration": {
+      "c": "addy-osmani",
+      "t": "deprecation-and-migration",
+      "d": "Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand",
+      "g": "deprecation-and-migration",
+      "lvl": "2★"
+    },
+    "documentation-and-adrs": {
+      "c": "addy-osmani",
+      "t": "documentation-and-adrs",
+      "d": "Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you need to record context that future engineers and agents will ne",
+      "g": "write-report",
+      "lvl": "2★"
+    },
+    "doubt-driven-development": {
+      "c": "addy-osmani",
+      "t": "doubt-driven-development",
+      "d": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want every assumption cross-examined before proceeding, when stress-testing a plan for hidden failure modes, when correctness matters more than speed, when",
+      "g": "adversarial-review",
+      "lvl": "2★"
+    },
+    "frontend-ui-engineering": {
+      "c": "addy-osmani",
+      "t": "frontend-ui-engineering",
+      "d": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and fee",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "git-workflow-and-versioning": {
+      "c": "addy-osmani",
+      "t": "Git Workflow And Versioning",
+      "d": "Structures git workflow practices. Use when making any code change. Use when committing, branching, resolving conflicts, splitting uncommitted work in a messy working tree into clean atomic commits, opening or reviewing a pull request (PR), pushing to a remote",
+      "g": "git-integration",
+      "lvl": "2★"
+    },
+    "idea-refine": {
+      "c": "addy-osmani",
+      "t": "Idea Refine",
+      "d": "Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an idea is still vague, when you need to stress-test assumptions before committing to a plan, or when you want to expand options before converging",
+      "g": "brainstorming",
+      "lvl": "2★"
     },
     "incremental-implementation": {
       "c": "addy-osmani",
@@ -50,12 +127,26 @@
       "g": "executing-plans",
       "lvl": "3★"
     },
+    "interview-me": {
+      "c": "addy-osmani",
+      "t": "Interview Me",
+      "d": "Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified (\"build me X\" without \"for whom\" or \"",
+      "g": "interview-me",
+      "lvl": "2★"
+    },
+    "observability-and-instrumentation": {
+      "c": "addy-osmani",
+      "t": "observability-and-instrumentation",
+      "d": "Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you ca",
+      "g": "observability-instrumentation",
+      "lvl": "2★"
+    },
     "performance-optimization": {
       "c": "addy-osmani",
       "t": "The Perf Loop",
       "d": "Measurement-driven performance workflow: baseline with Lighthouse and RUM, identify bottlenecks via profiling, fix targeted issues (N+1 queries, render blocking, unoptimized images), verify against Core Web Vitals thresholds (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1),",
       "g": "performance-tuning",
-      "lvl": "4★"
+      "lvl": "2★"
     },
     "planning-and-task-breakdown": {
       "c": "addy-osmani",
@@ -64,12 +155,26 @@
       "g": "vertical-slice-planning",
       "lvl": "3★"
     },
+    "security-and-hardening": {
+      "c": "addy-osmani",
+      "t": "security-and-hardening",
+      "d": "Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building a",
+      "g": "security-audit",
+      "lvl": "2★"
+    },
     "shipping-and-launch": {
       "c": "addy-osmani",
       "t": "Shipping and Launch",
       "d": "Shipping and launch readiness checks for code deployment and integration.",
       "g": "finishing-a-development-branch",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "source-driven-development": {
+      "c": "addy-osmani",
+      "t": "source-driven-development",
+      "d": "Grounds every implementation decision in official documentation. Use when you want to verify an approach against the official docs before implementing it, or when you want authoritative, source-cited code free from outdated patterns. Use when building with any",
+      "g": "grounding",
+      "lvl": "2★"
     },
     "spec-driven-development": {
       "c": "addy-osmani",
@@ -85,6 +190,13 @@
       "g": "test-driven-development",
       "lvl": "2★"
     },
+    "causal-inference": {
+      "c": "aj-geddes",
+      "t": "Causal Inference",
+      "d": "Estimates causal effects from observational data using structural causal models, instrumental variables, and matching methods.",
+      "g": "causal-inference",
+      "lvl": "2★"
+    },
     "pptx": {
       "c": "anthropic",
       "t": "The Slide Artisan",
@@ -97,14 +209,14 @@
       "t": "The Skill Forger's Art",
       "d": "Interviews the user through a structured dialogue to elicit the skill's purpose, trigger conditions, and step-by-step instructions, then programmatically writes a new SKILL.md file ready for use in a Claude Code or Codex CLI skills directory.",
       "g": "tool-creation",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "brand-guidelines": {
       "c": "anthropics",
       "t": "Brand Guidelines",
       "d": "Applies Anthropic's official brand colors, typography, and visual rules to artifacts that need Anthropic's look and feel.",
       "g": "brand-guideline-application",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "canvas-design": {
       "c": "anthropics",
@@ -113,19 +225,40 @@
       "g": "static-artwork-design",
       "lvl": "2★"
     },
+    "creating-financial-models": {
+      "c": "anthropics",
+      "t": "Creating Financial Models",
+      "d": "This skill provides an advanced financial modeling suite with DCF analysis, sensitivity testing, Monte Carlo simulations, and scenario planning for investment decisions.",
+      "g": "financial-modeling",
+      "lvl": "4★"
+    },
     "log-to-daily": {
       "c": "aplaceforallmystuff",
       "t": "Log To Daily",
       "d": "Logs conversation activity to today's daily note on demand, capturing decisions, outcomes, and next steps in a structured dated entry.",
       "g": "session-journaling",
-      "lvl": "1★"
+      "lvl": "2★"
+    },
+    "find-quotes": {
+      "c": "arcmira",
+      "t": "Find Quotes",
+      "d": "Finds exact spoken quotes and clip-ready moments on podcasts and YouTube: verbatim words, speaker, date, a timestamped link, clip start and end. Uses arcmira.",
+      "g": "retrieve",
+      "lvl": "2★"
     },
     "i-have-adhd": {
       "c": "ayghri",
       "t": "I Have ADHD",
       "d": "Structures raw output into a specified format such as markdown, JSON, CSV, HTML, or cognitive accessibility layout constraints.",
       "g": "format-output",
-      "lvl": "1★"
+      "lvl": "4★"
+    },
+    "autoresearch-universal": {
+      "c": "balukosuri",
+      "t": "The Scholar's Compass",
+      "d": "Autonomous research agent that iteratively searches, reads, and synthesizes academic papers into structured summaries.",
+      "g": "autonomous-web-research",
+      "lvl": "2★"
     },
     "watch": {
       "c": "bradautomates",
@@ -139,7 +272,7 @@
       "t": "The Dom Whispering",
       "d": "Self-healing harness for direct browser control via CDP, enabling agents to write custom helpers at runtime.",
       "g": "browser-control",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "browse": {
       "c": "browserbase",
@@ -155,18 +288,25 @@
       "g": "evidence-attestation",
       "lvl": "1★"
     },
-    "plan-decompose-gh-wallfacer": {
-      "c": "changkun",
-      "t": "Wallfacer",
-      "d": "Chat, specs, tasks, and code. An autonomous engineering platform.",
-      "g": "autonomous-engineering-platform",
+    "diagram-design": {
+      "c": "cathrynlavery",
+      "t": "Diagram Design",
+      "d": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded",
+      "g": "architecture-diagram",
+      "lvl": "4★"
+    },
+    "product-design-harness": {
+      "c": "cis2042",
+      "t": "Product Design Harness",
+      "d": "Use when a product direction, feature, workflow, experiment, launch, feedback signal, automation, or scale decision needs judgment before execution or the next iteration.",
+      "g": "product-design-review",
       "lvl": "1★"
     },
-    "autonomous-swe": {
-      "c": "devin-ai",
-      "t": "The Codebreaker's Will",
-      "d": "Autonomous software engineering agent capable of end-to-end debugging, code generation, and self-correction across complex multi-file codebases.",
-      "g": "autonomous-debug",
+    "ego-browser": {
+      "c": "citrolabs",
+      "t": "The Ego Browser",
+      "d": "A Chromium-based browser runtime for AI agents and human users, providing isolated browser sessions and direct interaction with web pages.",
+      "g": "browser-control",
       "lvl": "2★"
     },
     "ponytail": {
@@ -181,7 +321,7 @@
       "t": "Agent Fusion",
       "d": "Orchestrate multiple specialized AI models as a fused agentic team: form opinions, merge parallel plans, and auto-validate outputs to achieve frontier performance at reduced cost.",
       "g": "agent-fusion",
-      "lvl": "4★"
+      "lvl": "2★"
     },
     "auto-review": {
       "c": "disler",
@@ -203,6 +343,97 @@
       "d": "Combine two or more independently produced plans into a single attributed result, resolving conflicts and surfacing consensus and divergence.",
       "g": "plan-synthesis",
       "lvl": "2★"
+    },
+    "compliance": {
+      "c": "dralgorhythm",
+      "t": "Compliance",
+      "d": "Ensure regulatory compliance. Use when implementing GDPR, HIPAA, PCI-DSS, or SOC2 requirements. Covers compliance frameworks and controls.",
+      "g": "regulatory-compliance-mapping",
+      "lvl": "2★"
+    },
+    "animate-expo": {
+      "c": "emilkowalski",
+      "t": "Animate Expo",
+      "d": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implem",
+      "g": "timeline-animation",
+      "lvl": "4★"
+    },
+    "animate": {
+      "c": "emilkowalski",
+      "t": "Animate",
+      "d": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementati",
+      "g": "timeline-animation",
+      "lvl": "4★"
+    },
+    "animation-performance": {
+      "c": "emilkowalski",
+      "t": "Animation Performance",
+      "d": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Covers the layout/paint/composite pipeline, cheaper property swaps, CSS v",
+      "g": "animation-performance",
+      "lvl": "4★"
+    },
+    "apple-design": {
+      "c": "emilkowalski",
+      "t": "Apple Design",
+      "d": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "break-ui": {
+      "c": "emilkowalski",
+      "t": "Break Ui",
+      "d": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle",
+      "g": "ui-red-teaming",
+      "lvl": "4★"
+    },
+    "emil-design-eng": {
+      "c": "emilkowalski",
+      "t": "Emil Design Eng",
+      "d": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "find-animation-opportunities": {
+      "c": "emilkowalski",
+      "t": "Find Animation Opportunities",
+      "d": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel",
+      "g": "ui-audit",
+      "lvl": "4★"
+    },
+    "improve-animations": {
+      "c": "emilkowalski",
+      "t": "Improve Animations",
+      "d": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not ap",
+      "g": "ui-audit",
+      "lvl": "4★"
+    },
+    "mobile-native": {
+      "c": "emilkowalski",
+      "t": "Mobile Native",
+      "d": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-t",
+      "g": "web-best-practices",
+      "lvl": "4★"
+    },
+    "prototype": {
+      "c": "emilkowalski",
+      "t": "Prototype",
+      "d": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
+      "g": "design-review",
+      "lvl": "4★"
+    },
+    "review-animations": {
+      "c": "emilkowalski",
+      "t": "Review Animations",
+      "d": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+      "g": "ui-audit",
+      "lvl": "4★"
+    },
+    "write-swift": {
+      "c": "emilkowalski",
+      "t": "Write Swift",
+      "d": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, m",
+      "g": "code-generation",
+      "lvl": "4★"
     },
     "attendees": {
       "c": "favorchurch",
@@ -272,14 +503,7 @@
       "t": "Firecrawl Interact",
       "d": "Integrate Firecrawl browser interaction into product code.",
       "g": "browser-control",
-      "lvl": "3★"
-    },
-    "firecrawl-build-onboarding": {
-      "c": "firecrawl",
-      "t": "Firecrawl Onboarding",
-      "d": "Configure Firecrawl credentials and client setup for agent tools.",
-      "g": "agent-environment-setup",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "firecrawl-build-scrape": {
       "c": "firecrawl",
@@ -293,21 +517,28 @@
       "t": "Firecrawl Search",
       "d": "Integrate Firecrawl web search into product code.",
       "g": "web-search",
-      "lvl": "4★"
+      "lvl": "3★"
+    },
+    "firecrawl-build": {
+      "c": "firecrawl",
+      "t": "Firecrawl Build",
+      "d": "Integrate Firecrawl into application code whenever a product, agent, or workflow needs web data inside the app — web search, live search results, page scraping, structured extraction, or browser interaction. Use when building any feature that needs data from t",
+      "g": "browser-automation",
+      "lvl": "2★"
     },
     "firecrawl-research-index": {
       "c": "firecrawl",
       "t": "Firecrawl Research Index",
       "d": "Retrieve and query academic literature through Firecrawl Research.",
       "g": "literature-search",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "firecrawl-skills": {
       "c": "firecrawl",
       "t": "The Web Infuser",
       "d": "Suite of Firecrawl skills for web scraping, search, browser interaction, environment setup, and research. Install all skills: `npx -y firecrawl-cli@latest init --all --browser`",
       "g": "firecrawl",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "ci-churn": {
       "c": "gaia-research",
@@ -330,18 +561,32 @@
       "g": "skill-fusion",
       "lvl": "2★"
     },
-    "gaia-triage": {
-      "c": "gaiabot",
-      "t": "Gaia Triage (Internal)",
-      "d": "Automates repository triage for the Gaia Skill Tree, including fixing documentation drift, managing build dependencies (build, setuptools, wheel), and synchronizing generated graph projections and GEXF exports.",
-      "g": "issue-triage",
-      "lvl": "1★"
+    "academic-verify": {
+      "c": "garrytan",
+      "t": "academic-verify",
+      "d": "Verify a research claim or academic citation by tracing it through publication → methodology → raw data → independent replication. Routes through perplexity-research for the actual web lookup, then formats results as a citation-checked brain page. Use when a b",
+      "g": "grounding",
+      "lvl": "2★"
     },
-    "repo-docs-before-pr": {
-      "c": "gaiabot",
-      "t": "Repo Docs Before PR",
-      "d": "Builds and validates repository documentation as a pre-PR guardrail by reminding contributors to run the local docs drift check, then surfaces actionable regeneration commands so pull requests do not fail CI on documentation freshness.",
-      "g": "write-report",
+    "archive-crawler": {
+      "c": "garrytan",
+      "t": "archive-crawler",
+      "d": "Universal archivist for personal file archives (Dropbox/B2/Gmail-takeout/local-mount/hard-drive-dump). Filters for high-value content (the user's own writing, ideas, relationships) and surfaces it interactively. REFUSES TO RUN without an explicit gbrain.yml `a",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
+    },
+    "article-enrichment": {
+      "c": "garrytan",
+      "t": "Article Enrichment",
+      "d": "Transform raw article text dumps in the brain into structured pages with executive summary, verbatim quotes, key insights, why-it-matters, and cross-references. Replaces walls-of-text with quotable, actionable brain pages.",
+      "g": "document-analyst",
+      "lvl": "2★"
+    },
+    "ask-user": {
+      "c": "garrytan",
+      "t": "Ask User",
+      "d": "Reusable pattern for presenting the user with explicit choices and gating execution until they respond. Used by other skills when a decision point requires human input before proceeding. Platform-agnostic — works on Telegram (inline buttons), Discord, CLI, or",
+      "g": "questionnaire-generation",
       "lvl": "2★"
     },
     "benchmark-models": {
@@ -356,14 +601,84 @@
       "t": "Gstack Benchmark",
       "d": "Web performance benchmarking that captures baseline metrics, compares current performance against those baselines, and identifies regressions in load times, Core Web Vitals, and bundle sizes across specified pages.",
       "g": "evaluate-output",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "blog-ingest": {
+      "c": "garrytan",
+      "t": "blog-ingest",
+      "d": "Feed and whole-publication ingestion: turn an entire blog, newsletter, or RSS/Atom archive into brain source pages. Covers feed discovery, pagination walking, normalization to a common article shape, canonical-URL dedup, idempotent re-runs, 429 pacing, and emp",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
+    },
+    "book-mirror": {
+      "c": "garrytan",
+      "t": "book-mirror",
+      "d": "Take any book (EPUB/PDF), produce a personalized chapter-by-chapter analysis. Each chapter is preserved in detail (The Chapter) and mirrored back to the reader's actual life (The Mirror) using brain context. The mirror observes and resonates — a friend pointin",
+      "g": "document-analyst",
+      "lvl": "2★"
+    },
+    "brain-ingest-gate": {
+      "c": "garrytan",
+      "t": "Brain Ingest Gate",
+      "d": "Pre-write quality gate for content entering the brain. No raw copies: a bare cp/mv into the brain repo is a bug. Before any new page lands, resolve named entities registry-first (a vector score is a floor for prose, never a gate for named things), then run the",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "brain-link-discipline": {
+      "c": "garrytan",
+      "t": "Brain Link Discipline",
+      "d": "When you report a brain page to the user — created, edited, committed, or relayed from a subagent — a working link is part of the deliverable, in the SAME message. Derive the path mechanically (git ls-files --full-name), push BEFORE linking, verify the link re",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "brain-ops": {
+      "c": "garrytan",
+      "t": "GBrain Brain Operations",
+      "d": "Performs the brain-first read, enrich, write, attribution, and backlink cycle for a persistent knowledge base.",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "brain-pdf": {
+      "c": "garrytan",
+      "t": "Brain Pdf",
+      "d": "Generate a publication-quality PDF from any brain page via the gstack make-pdf binary. Strips YAML frontmatter, sanitizes emoji, applies running headers and page numbers. Brain page is always the source of truth; PDF is a rendering.",
+      "g": "format-output",
+      "lvl": "2★"
+    },
+    "brain-taxonomist": {
+      "c": "garrytan",
+      "t": "Brain Taxonomist",
+      "d": "Filing gate for ALL brain writes. Consulted before creating any new brain page to determine the correct path. Reads the ACTIVE schema pack via `gbrain schema show --json` — no hardcoded directory table. Also runs periodic taxonomy drift detection via `gbrain s",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "briefing": {
+      "c": "garrytan",
+      "t": "Briefing",
+      "d": "Compile daily briefing with meeting context, active deals, and citation tracking",
+      "g": "write-report",
+      "lvl": "2★"
+    },
+    "bulk-ingestion": {
+      "c": "garrytan",
+      "t": "bulk-ingestion",
+      "d": "End-to-end discipline for turning any large data source (audio libraries, email takeouts, document corpora, chat exports, API dumps) into brain pages at scale. The lifecycle spine: SCHEMA → ACCESS → TRIAL → EVALUATE → IMPROVE → CODIFY → TEST → SKILLIFY → BULK",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
     },
     "canary": {
       "c": "garrytan",
       "t": "Gstack Canary",
       "d": "Post-deployment monitoring that captures pre-release baseline screenshots, then continuously watches pages for console errors, performance regressions, and broken links — designed to surface failures within the first 10 minutes so problems are caught before th",
       "g": "detect-anomaly",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "capture": {
+      "c": "garrytan",
+      "t": "GBrain Capture",
+      "d": "Captures thoughts and content into a persistent personal knowledge brain through one idempotent ingestion entrypoint.",
+      "g": "personal-knowledge-management",
+      "lvl": "2★"
     },
     "careful": {
       "c": "garrytan",
@@ -372,11 +687,60 @@
       "g": "guardrails",
       "lvl": "3★"
     },
+    "chat-connectors": {
+      "c": "garrytan",
+      "t": "Chat Connectors",
+      "d": "Connect a ChatGPT or Claude account and sync its conversation history into the brain automatically. Cookie paste-in is the primary lane; sync is incremental (watermark + trailing-window gap-heal), and can run on a schedule via autopilot or host cron. Distinct",
+      "g": "mcp-integration",
+      "lvl": "2★"
+    },
+    "citation-fixer": {
+      "c": "garrytan",
+      "t": "Citation Fixer",
+      "d": "Audit and fix citation formatting across brain pages. Ensures every fact has an inline [Source: ...] citation matching the standard format. Extended in v0.25.1: scans for broken tweet/post references that lack actual URLs and resolves them via the host's X / T",
+      "g": "cite-sources",
+      "lvl": "2★"
+    },
+    "citation-graph-ingest": {
+      "c": "garrytan",
+      "t": "citation-graph-ingest",
+      "d": "Build a TYPED citation/reference graph over an ingested corpus — not just embeddings. Flat similarity retrieval cannot tell you that document A *overrules* B, *distinguishes* C, or *relies_on* D. This skill extracts every inter-document reference, classifies t",
+      "g": "knowledge-graph-build",
+      "lvl": "2★"
+    },
     "codex": {
       "c": "garrytan",
       "t": "Gstack Codex — Multi-Agent Code Debate",
       "d": "Spins up a structured Claude-versus-Codex debate over a proposed implementation, with each agent mounting adversarial critiques, to surface hidden design flaws before code lands.",
       "g": "multi-agent-debate",
+      "lvl": "2★"
+    },
+    "cold-start": {
+      "c": "garrytan",
+      "t": "Cold Start",
+      "d": "Day-one data bootstrapping for a new brain. Sequences the highest-leverage data sources to go from empty brain to useful brain in one session. Uses ClawVisor for safe credential handling — the agent never holds raw API keys. Covers Gmail import, calendar sync,",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
+    },
+    "company-brainify": {
+      "c": "garrytan",
+      "t": "Company Brainify",
+      "d": "Extract a sanitized shared team/company brain from a personal brain. Strips internal ratings, compensation, performance assessments, retention and political dynamics from pages, takes, and facts across the full scan scope (people, companies, meetings, dailies,",
+      "g": "company-knowledge-management",
+      "lvl": "2★"
+    },
+    "concept-synthesis": {
+      "c": "garrytan",
+      "t": "GBrain Concept Synthesis",
+      "d": "Synthesizes and curates raw knowledge concepts into a grounded, tiered intellectual map.",
+      "g": "concept-synthesis",
+      "lvl": "2★"
+    },
+    "context-audit": {
+      "c": "garrytan",
+      "t": "context-audit",
+      "d": "Token-hygiene audit of the always-loaded context stack — CLAUDE.md, AGENTS.md, auto-memory MEMORY.md, and the bootstrap-rendered identity files (SOUL.md, USER.md, ACCESS_POLICY.md, HEARTBEAT.md) or their harness equivalents. Finds redundancy, contradictions, s",
+      "g": "context-compression",
       "lvl": "2★"
     },
     "context-restore": {
@@ -393,11 +757,74 @@
       "g": "context-compression",
       "lvl": "2★"
     },
+    "conversation-archive": {
+      "c": "garrytan",
+      "t": "conversation-archive",
+      "d": "Import AI-assistant chat exports (ChatGPT, Claude, Perplexity) and agent session transcripts into the brain as one dated page per conversation under conversations/, validate each page against the native conversation parser, extract facts via the native convers",
+      "g": "personal-knowledge-management",
+      "lvl": "2★"
+    },
+    "correction-pipeline": {
+      "c": "garrytan",
+      "t": "Correction Pipeline",
+      "d": "When the user corrects a factual error, root-cause it immediately. Don't just note the correction — trace the error to its source, fix the source, and prevent recurrence. Every factual error is either a data error (bad brain page, bad memory file, bad rendered",
+      "g": "error-interpretation",
+      "lvl": "2★"
+    },
+    "cron-scheduler": {
+      "c": "garrytan",
+      "t": "Cron Scheduler",
+      "d": "Schedule management with staggering, quiet hours, and wake-up override. Validates schedules, prevents collisions, and gates delivery during quiet hours.",
+      "g": "workflow-automation",
+      "lvl": "2★"
+    },
+    "cross-modal-review": {
+      "c": "garrytan",
+      "t": "Cross Modal Review",
+      "d": "Quality gate via second model. Spawn a different AI model to review work before committing. Includes refusal routing: if one model refuses, switch silently to the next. Extended in v0.25.1 with structured review-mode gating (when to invoke vs not) and a Codex",
+      "g": "adversarial-review",
+      "lvl": "2★"
+    },
     "cso": {
       "c": "garrytan",
       "t": "Chief Security Officer Mode",
       "d": "Infrastructure-first security audit focusing on secrets archaeology, dependency supply chain, and CI/CD security. Includes OWASP Top 10, STRIDE threat modeling, and active verification with daily (zero-noise) and monthly (comprehensive) scan modes.",
       "g": "security-audit",
+      "lvl": "2★"
+    },
+    "daily-task-manager": {
+      "c": "garrytan",
+      "t": "Daily Task Manager",
+      "d": "Task lifecycle management with stable task IDs. Add, complete, defer, remove, and review tasks with deterministic action routing and fail-closed ambiguity handling. Maintains a running task list as a brain page.",
+      "g": "project-management",
+      "lvl": "2★"
+    },
+    "daily-task-prep": {
+      "c": "garrytan",
+      "t": "Daily Task Prep",
+      "d": "Morning preparation. Calendar lookahead, meeting context loading, open threads from yesterday, active task review. Extends briefing with actionable prep.",
+      "g": "workspace-automation",
+      "lvl": "2★"
+    },
+    "data-loss-gate": {
+      "c": "garrytan",
+      "t": "Data Loss Gate",
+      "d": "Confirmation gate before any bulk delete, cleanup, or destructive operation that could result in data loss — shell-level (rm -rf, git rm, bulk sed) or brain-level (bulk forget, delete sweeps, purge-deleted, source removal, raw-SQL truncation). Presents a recov",
+      "g": "guardrails",
+      "lvl": "2★"
+    },
+    "data-research": {
+      "c": "garrytan",
+      "t": "data-research",
+      "d": "Structured data research: search sources, extract structured data, archive raw sources, maintain canonical tracker pages, deduplicate. Parameterized via YAML recipes for investor updates, donations, company updates, or any email-to-structured-data pipeline.",
+      "g": "research",
+      "lvl": "2★"
+    },
+    "db-repair": {
+      "c": "garrytan",
+      "t": "Db Repair",
+      "d": "Auto-fix gbrain's Postgres access so the brain stays available. When any gbrain command or MCP tool result carries a `GBRAIN_DB_ACCESS <reason>` marker (or an operator reports the brain database is down), run the hardcoded `gbrain db-repair` ladder: diagnose,",
+      "g": "postgres-best-practices",
       "lvl": "3★"
     },
     "design-consultation": {
@@ -405,14 +832,14 @@
       "t": "Gstack Design Consultation",
       "d": "Builds a complete design system by researching the product and competitors, then proposing a coherent package of typography, colours, spacing, layout, and motion — persisted as a DESIGN.md file that serves as the project's authoritative design source of truth.",
       "g": "design-system-extraction",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "design-html": {
       "c": "garrytan",
       "t": "Design to Production HTML",
       "d": "Generates production-quality, Pretext-native HTML/CSS with real text reflow and dynamic layout from approved design mockups, CEO plans, or user descriptions — producing fully self-contained files with computed heights, responsive behaviour, and zero external d",
       "g": "code-generation",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "design-review": {
       "c": "garrytan",
@@ -426,7 +853,7 @@
       "t": "Design Shotgun",
       "d": "Rapid design exploration that generates multiple AI design variants, opens a comparison board for the user, collects structured feedback, and iterates until a preferred visual direction is reached.",
       "g": "design-review",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "devex-review": {
       "c": "garrytan",
@@ -440,13 +867,41 @@
       "t": "Diataxis Doc Generator",
       "d": "Generates structured documentation using the Diataxis framework — tutorials, how-to guides, reference materials, and explanations — by thoroughly researching the codebase before writing, tailored to the needs of different reader types.",
       "g": "document-editing",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "document-release": {
       "c": "garrytan",
       "t": "Gstack Document Release — Release Note Authoring",
       "d": "Reads the diff between two version tags and drafts concise, user-facing release notes following the Gstack changelog format.",
       "g": "document-editing",
+      "lvl": "2★"
+    },
+    "draft-in-voice": {
+      "c": "garrytan",
+      "t": "draft-in-voice",
+      "d": "Ghostwrite content in a specific person's voice from a VALIDATED voice profile — tweets, replies, short posts, launch copy, recruiting blurbs, emails. Loads the subject's voice profile (people/<slug>-voice) plus first-party context from the brain, drafts 2-3 o",
+      "g": "ghostwrite",
+      "lvl": "2★"
+    },
+    "eiirp": {
+      "c": "garrytan",
+      "t": "Eiirp",
+      "d": "Everything In Its Right Place. The universal post-work organizer. After any significant work session, EIIRP runs a 7-phase audit: (1) inventory every output, (2) walk taxonomy to decide where each lands, (3) check schema-pack consistency against the brain's ac",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "enrich": {
+      "c": "garrytan",
+      "t": "Enrich",
+      "d": "Enrich brain pages with tiered enrichment protocol. Creates and updates person/company pages with compiled truth, timeline, and cross-links. Use when a new entity is mentioned or an existing page needs updating.",
+      "g": "knowledge-enrichment",
+      "lvl": "2★"
+    },
+    "fact-check": {
+      "c": "garrytan",
+      "t": "fact-check",
+      "d": "Systematic claim-by-claim verification for any content before it ships. Modeled on professional fact-checking desks (The New Yorker, ProPublica, IFCN standards): extract every verifiable claim, check each against live citable sources (never training data), ass",
+      "g": "grounding",
       "lvl": "2★"
     },
     "freeze": {
@@ -456,18 +911,39 @@
       "g": "guardrails",
       "lvl": "2★"
     },
+    "frontmatter-guard": {
+      "c": "garrytan",
+      "t": "Frontmatter Guard",
+      "d": "Validate and auto-repair YAML frontmatter on brain pages. Catches malformed pages before they enter the brain (missing closing delimiters, nested quotes, slug mismatches, null bytes, empty frontmatter, YAML parse failures), explains files sync holds instead of",
+      "g": "knowledge-aware-frontend",
+      "lvl": "2★"
+    },
+    "functional-area-resolver": {
+      "c": "garrytan",
+      "t": "functional-area-resolver",
+      "d": "Compress an agent's routing file (RESOLVER.md or AGENTS.md) by converting granular skill-per-row tables into functional-area dispatchers. Each area lists sub-skills in a \"(dispatcher for: ...)\" clause. The LLM reads one area entry and routes to the correct sub",
+      "g": "route-intent",
+      "lvl": "2★"
+    },
     "garrytan": {
       "c": "garrytan",
       "t": "Founder Mode Autoplan",
       "d": "The definitive autonomous \"Founder mode\" review and decision suite. An auto-review pipeline that reads the full CEO, design, engineering, and DX review skills from disk and runs them sequentially with auto-decisions using 6 decision principles.",
       "g": "vertical-slice-planning",
+      "lvl": "2★"
+    },
+    "gbrain": {
+      "c": "garrytan",
+      "t": "GBrain — Knowledge Intelligence Suite",
+      "d": "The installable GBrain router and capstone for knowledge capture, operations, and concept synthesis.",
+      "g": "gbrain",
       "lvl": "4★"
     },
-    "gstack-upgrade": {
+    "google-loops": {
       "c": "garrytan",
-      "t": "Gstack Upgrade — Workspace Dependency Upgrade",
-      "d": "Scans the workspace for outdated dependencies, runs upgrades within semver-compatible bounds, re-runs tests, and commits a clean dependency bump PR.",
-      "g": "workspace-automation",
+      "t": "Google Loops",
+      "d": "Set up and operate the Gmail/Calendar/Contacts connector and the open-loop engine: who is waiting on the user, what they promised, and the context needed to respond. Covers painless BYO OAuth setup (exactly two user interactions), the daily `gbrain waiting` di",
+      "g": "google-workspace-automation",
       "lvl": "2★"
     },
     "gstack": {
@@ -491,6 +967,27 @@
       "g": "automated-testing",
       "lvl": "2★"
     },
+    "idea-ingest": {
+      "c": "garrytan",
+      "t": "Idea Ingest",
+      "d": "Ingest links, articles, tweets, and ideas into the brain. Fetch content, save to brain with analysis, credit the author (people page only when they pass the notability gate), and cross-link. Use when the user shares a link or says \"read this\", \"save this\", \"th",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
+    },
+    "idea-lineage": {
+      "c": "garrytan",
+      "t": "idea-lineage",
+      "d": "Trace one idea's evolution through the brain: first mention, best articulation, related concepts, reversals, contradictions, abandoned branches, and the current live version. Use for single-idea conceptual lineage, not broad concept-map synthesis or structured",
+      "g": "concept-synthesis",
+      "lvl": "2★"
+    },
+    "ingest": {
+      "c": "garrytan",
+      "t": "Ingest",
+      "d": "Route content to specialized ingestion skills. Detects input type and delegates.",
+      "g": "route-intent",
+      "lvl": "2★"
+    },
     "investigate": {
       "c": "garrytan",
       "t": "Gstack Investigate",
@@ -503,7 +1000,7 @@
       "t": "Land and Deploy",
       "d": "Automates the final production shipping stages — merging a PR, monitoring CI/deploy completion, and verifying live site health through canary checks — picking up where /ship leaves off with safety gates at each step to prevent broken deployments reaching users",
       "g": "deployment-automation",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "landing-report": {
       "c": "garrytan",
@@ -524,6 +1021,41 @@
       "t": "Gstack Make PDF — Formatted Output Generator",
       "d": "Converts markdown or structured data into a polished PDF document with consistent heading styles, table formatting, and page layout ready for distribution.",
       "g": "format-output",
+      "lvl": "2★"
+    },
+    "mcp-access": {
+      "c": "garrytan",
+      "t": "Mcp Access",
+      "d": "Open the GBrain owner dashboard, manage MCP clients and permissions, or connect a native OAuth harness. Distinguishes owner administration from ordinary MCP access.",
+      "g": "mcp-integration",
+      "lvl": "2★"
+    },
+    "measure-before-you-fix": {
+      "c": "garrytan",
+      "t": "measure-before-you-fix",
+      "d": "Before fixing a slow/stale/timeout alert, measure the step yourself. Kill the theory with a stopwatch, not a code change. Measure-first ops triage for temporal alerts (stale, timeout, freshness, wedged, N hours behind) from gbrain doctor, autopilot, sync, and",
+      "g": "systematic-debugging",
+      "lvl": "2★"
+    },
+    "media-ingest": {
+      "c": "garrytan",
+      "t": "Media Ingest",
+      "d": "Ingest video, audio, PDF, book, screenshot, and GitHub repo content into the brain. Multi-format handling with entity extraction and backlink propagation. Covers video-ingest, youtube-ingest, and book-ingest subtypes.",
+      "g": "knowledge-harvest",
+      "lvl": "2★"
+    },
+    "meeting-ingestion": {
+      "c": "garrytan",
+      "t": "meeting-ingestion",
+      "d": "Ingest meeting transcripts from ANY meeting recorder into brain pages with attendee enrichment, entity propagation, and timeline merge. One unified pipeline: normalize the source into a standard transcript record, split multi-meeting recordings, resolve speake",
+      "g": "personal-knowledge-management",
+      "lvl": "2★"
+    },
+    "minion-orchestrator": {
+      "c": "garrytan",
+      "t": "minion-orchestrator",
+      "d": "Unified Minions skill for both deterministic shell jobs and LLM subagent orchestration. Replaces the older `gbrain-jobs` routing intent. Use when: submitting gbrain jobs, shell/background tasks, spawning subagents, checking progress, steering running work, pau",
+      "g": "multi-agent-orchestration-v",
       "lvl": "2★"
     },
     "office-hours": {
@@ -547,26 +1079,33 @@
       "g": "mcp-integration",
       "lvl": "2★"
     },
+    "perplexity-research": {
+      "c": "garrytan",
+      "t": "Perplexity Research",
+      "d": "Brain-augmented web research. Sends brain context about a topic to Perplexity, which searches the web with citations and returns what is NEW vs what the brain already knows. Use for entity enrichment, current-state checks, deal monitoring, and freshness deltas",
+      "g": "research",
+      "lvl": "2★"
+    },
     "plan-ceo-review": {
       "c": "garrytan",
       "t": "CEO Plan Review",
       "d": "Rigorous product strategy and scope review in four modes — SCOPE EXPANSION, SELECTIVE EXPANSION, HOLD SCOPE, and SCOPE REDUCTION — evaluating architecture, security, data flows, testing, and edge cases to ensure plans ship at the highest standard before implem",
       "g": "evaluate-output",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "plan-design-review": {
       "c": "garrytan",
       "t": "Design Plan Review",
       "d": "Interactive, designer-led audit of UI/UX plans rating seven dimensions — information architecture, interaction states, user journey, AI slop risk, design system alignment, responsive/accessibility, and unresolved decisions — before implementation begins, with",
       "g": "ux-audit",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "plan-devex-review": {
       "c": "garrytan",
       "t": "Developer Experience Review",
       "d": "Interactive multi-pass DX review for developer-facing products — APIs, CLIs, SDKs, and libraries — scoring eight UX dimensions from onboarding to error messaging via persona discovery and competitive benchmarking, producing an actionable improvement plan rathe",
       "g": "ux-audit",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "plan-eng-review": {
       "c": "garrytan",
@@ -582,6 +1121,20 @@
       "g": "prompt-optimization",
       "lvl": "2★"
     },
+    "postgres-adopt": {
+      "c": "garrytan",
+      "t": "Postgres Adopt",
+      "d": "Detect which gbrain engine is in use (PGLite vs Postgres), prefer Postgres for agent-harness installs, install/provision Postgres (Supabase discovery via SUPABASE_ACCESS_TOKEN, local Postgres, opt-in Docker), and move an existing PGLite brain to Postgres with",
+      "g": "postgres-best-practices",
+      "lvl": "3★"
+    },
+    "publish": {
+      "c": "garrytan",
+      "t": "Publish",
+      "d": "Share brain pages as beautiful password-protected HTML with zero LLM calls",
+      "g": "brain-publishing",
+      "lvl": "2★"
+    },
     "qa-only": {
       "c": "garrytan",
       "t": "Gstack QA Only — Focused E2E Test Run",
@@ -594,7 +1147,49 @@
       "t": "Gstack QA",
       "d": "Browser-driven web application testing that explores pages as a real user, documents bugs with annotated screenshots, fixes issues with atomic commits and re-verification, and produces structured reports with before/after evidence and health scores showing qua",
       "g": "e2e-testing",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "query": {
+      "c": "garrytan",
+      "t": "Query",
+      "d": "Answer questions using the brain's knowledge with 3-layer search, synthesis, and citation propagation. Use when the user asks a question, wants a lookup, or needs information from the brain.",
+      "g": "knowledge-query",
+      "lvl": "2★"
+    },
+    "remote-mcp": {
+      "c": "garrytan",
+      "t": "remote-mcp",
+      "d": "Publish the user's own gbrain over MCP so other devices, desktop apps and cloud agents can reach it. `gbrain mcp expose` installs and signs in Tailscale, publishes the running `gbrain serve --http` on the tailnet (HTTPS, tailnet-only by default; Funnel only wh",
+      "g": "mcp-server-deployment",
+      "lvl": "2★"
+    },
+    "repo-architecture": {
+      "c": "garrytan",
+      "t": "Repo Architecture",
+      "d": "Where new brain files go. Decision protocol for filing brain pages by primary subject, not by format or source. Reference for all brain-writing skills.",
+      "g": "knowledge-management",
+      "lvl": "2★"
+    },
+    "reports": {
+      "c": "garrytan",
+      "t": "Reports",
+      "d": "Save and load timestamped reports. Keyword routing for fast lookup. Cron jobs save output as reports; the agent or user queries them by keyword. Includes the Actionability Gate: delivery-time link checks (Broken/Dead/Indirect/ Missing) for briefings, meeting d",
+      "g": "write-report",
+      "lvl": "2★"
+    },
+    "research-compendium": {
+      "c": "garrytan",
+      "t": "research-compendium",
+      "d": "Deep-research a topic end to end and produce a permanent, reusable knowledge asset: archive every primary source verbatim (gated by the user's privacy/retention posture), write one 1:1 summary per source, then synthesize a single self-contained compendium page",
+      "g": "research",
+      "lvl": "2★"
+    },
+    "resolve-before-asking": {
+      "c": "garrytan",
+      "t": "Resolve Before Asking",
+      "d": "Gate on identity questions to the user. Before any \"who is X?\" (or role / relationship question) reaches the user, exhaust the brain's lookup chain: think → search + page read → mounted sources → timeline/graph → web. If escalation survives the chain, ask WITH",
+      "g": "guardrails",
+      "lvl": "2★"
     },
     "retro": {
       "c": "garrytan",
@@ -608,7 +1203,21 @@
       "t": "Gstack Code Review",
       "d": "Pre-landing code review combining structured checklist analysis with specialist subagents covering testing, security, and performance — plus adversarial review from both Claude and Codex — to catch SQL safety issues, LLM trust boundary violations, conditional",
       "g": "code-review-pipeline",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "schema-author": {
+      "c": "garrytan",
+      "t": "Schema Author",
+      "d": "Evolve your brain's schema pack. Add page types, propose new ones from corpus scans, backfill page.type on existing pages, audit pack health. Triggers when an agent notices untyped pages, custom domains needing typed entities (researcher, contract, deposition)",
+      "g": "schema-design",
+      "lvl": "2★"
+    },
+    "schema-unify": {
+      "c": "garrytan",
+      "t": "Schema Unify",
+      "d": "Migrate a brain from gbrain-base (or any pack) to gbrain-base-v2's 14-canonical-type taxonomy via gbrain onboard --check + the unify-types Minion handler. Collapses 94 noisy types to 15 canonical with subtypes, alias rows, and link rows. Triggers when an agent",
+      "g": "schema-design",
+      "lvl": "2★"
     },
     "scrape": {
       "c": "garrytan",
@@ -617,46 +1226,81 @@
       "g": "web-scrape",
       "lvl": "2★"
     },
-    "setup-browser-cookies": {
-      "c": "garrytan",
-      "t": "Gstack Setup Browser Cookies — Auth Cookie Injection",
-      "d": "Injects pre-authenticated session cookies into the browser context so subsequent automation steps can access gated pages without a manual login flow.",
-      "g": "browser-control",
-      "lvl": "2★"
-    },
-    "setup-deploy": {
-      "c": "garrytan",
-      "t": "Gstack Setup Deploy — Deployment Environment Init",
-      "d": "Provisions the deployment environment by creating secrets, configuring environment variables, and running infrastructure-as-code init steps before the first deploy.",
-      "g": "deployment-automation",
-      "lvl": "2★"
-    },
-    "setup-gbrain": {
-      "c": "garrytan",
-      "t": "Gstack Setup GBrain — Knowledge Base Initialisation",
-      "d": "Bootstraps the GBrain knowledge store for a new project: creates the index structure, ingests seed documents, and validates retrieval with a sample query.",
-      "g": "knowledge-management",
-      "lvl": "2★"
-    },
     "ship": {
       "c": "garrytan",
       "t": "Gstack Ship",
       "d": "Automated end-to-end deployment workflow that merges the base branch, runs tests, reviews the diff, bumps the VERSION file, updates the CHANGELOG, commits, pushes to the remote, and creates a pull request in a single command.",
       "g": "finishing-a-development-branch",
-      "lvl": "3★"
+      "lvl": "2★"
+    },
+    "signal-detector": {
+      "c": "garrytan",
+      "t": "signal-detector",
+      "d": "Opt-in ambient signal capture. After explicit enablement, applies on substantive inbound messages to detect original thinking and entity mentions. Use an authorized sub-agent where supported; otherwise detect inline. Aim to never block the main response.",
+      "g": "personal-knowledge-management",
+      "lvl": "2★"
+    },
+    "skill-autobench": {
+      "c": "garrytan",
+      "t": "skill-autobench",
+      "d": "Author an eval for an existing skill from its REAL usage history, not its spec. Mine invocations from the brain's conversation archive (conversations/) and per-harness session transcripts — a user correction after an invocation is the gold signal — then synthe",
+      "g": "skill-performance-benchmarking",
+      "lvl": "2★"
+    },
+    "skill-optimizer": {
+      "c": "garrytan",
+      "t": "skill-optimizer",
+      "d": "Self-evolving skill optimization via SkillOpt-paper-grounded text-space optimizer.",
+      "g": "prompt-optimization",
+      "lvl": "2★"
     },
     "skillify": {
       "c": "garrytan",
       "t": "Gstack Skillify — Skill Authoring Pipeline",
       "d": "Converts a freeform prompt, repo pattern, or workflow description into a complete, registry-ready named skill: writes the SKILL.md definition, populates frontmatter fields, and opens a PR for review.",
       "g": "skill-authoring",
-      "lvl": "3★"
+      "lvl": "2★"
     },
-    "sync-gbrain": {
+    "skillpack-harvest": {
       "c": "garrytan",
-      "t": "Gstack Sync GBrain — Knowledge Base Sync",
-      "d": "Incrementally syncs new documents and updated pages into the GBrain index, deduplicates embeddings, and reports ingestion counts and any errors.",
-      "g": "knowledge-management",
+      "t": "Skillpack Harvest",
+      "d": "Lift a proven skill from a host repo (e.g. your OpenClaw fork) back into gbrain's bundle so other clients can scaffold it. Editorial workflow: the CLI does the file copy + privacy lint; this skill drives the judgment-heavy genericization (scrub real names, gen",
+      "g": "skill-authoring",
+      "lvl": "2★"
+    },
+    "smoke-test": {
+      "c": "garrytan",
+      "t": "Smoke Test",
+      "d": "Health smoke tests + auto-fix for gbrain installs (and OpenClaw services when present). Run after machine/container restarts or whenever something seems broken. Tests critical services, auto-fixes bounded local issues, and reports worker topology without start",
+      "g": "automated-testing",
+      "lvl": "2★"
+    },
+    "soul-audit": {
+      "c": "garrytan",
+      "t": "Soul Audit",
+      "d": "Re-run or deepen the agent's identity interview. Drives the SHARED bootstrap answer bank (state/interview.json) via `gbrain bootstrap interview --set/--show/--confirm`, then re-renders the identity files with `gbrain bootstrap render --only <FILE> --force`. On",
+      "g": "interview-me",
+      "lvl": "2★"
+    },
+    "strategic-reading": {
+      "c": "garrytan",
+      "t": "strategic-reading",
+      "d": "Read a book, article, transcript, or case study through the lens of a specific strategic problem you're facing. Produces an applied playbook that maps the source onto the problem and gives short/medium/long-term recommendations. NOT for general book summaries.",
+      "g": "document-analyst",
+      "lvl": "2★"
+    },
+    "testing": {
+      "c": "garrytan",
+      "t": "Testing",
+      "d": "Skill validation framework PLUS daily test-suite health and regression intelligence. Validates skill conformance (frontmatter, manifest coverage, resolver coverage). Runs the project test suite in tiered phases (unit / evals / integration / system health), cla",
+      "g": "automated-testing",
+      "lvl": "2★"
+    },
+    "two-tier-extraction": {
+      "c": "garrytan",
+      "t": "two-tier-extraction",
+      "d": "Tiered LLM extraction pattern for large corpus processing (email archives, document dumps, transcript libraries). A utility-tier model triages and classifies at speed; the reasoning tier does the default deep read; the deep tier is the escalation for the highe",
+      "g": "knowledge-harvest",
       "lvl": "2★"
     },
     "unfreeze": {
@@ -666,11 +1310,18 @@
       "g": "guardrails",
       "lvl": "2★"
     },
-    "codeburn": {
-      "c": "getagentseal",
-      "t": "The Ledger of Light",
-      "d": "Cost and token observability tool for tracking AI coding agent spending across models and projects.",
-      "g": "token-observability",
+    "voice-note-ingest": {
+      "c": "garrytan",
+      "t": "Voice Note Ingest",
+      "d": "Ingest a voice note with exact-phrasing preservation (never paraphrased). Routes content to originals/, concepts/, people/, companies/, ideas/, personal/, or voice-notes/ based on a decision tree. The user's exact words are the signal.",
+      "g": "voice-knowledge-ingestion",
+      "lvl": "2★"
+    },
+    "webhook-transforms": {
+      "c": "garrytan",
+      "t": "Webhook Transforms",
+      "d": "Generic framework for converting external events (SMS, meetings, social mentions) into brain-ingestible signals. Define a transform function, register a webhook URL, and incoming events get processed through the brain pipeline.",
+      "g": "workflow-automation",
       "lvl": "2★"
     },
     "readme-generator": {
@@ -685,216 +1336,209 @@
       "t": "Alphafold-Database-Fetch-And-Analyze",
       "d": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a p",
       "g": "computational-biology-workflows",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "alphagenome-single-variant-analysis": {
       "c": "google-deepmind",
       "t": "Alphagenome-Single-Variant-Analysis",
       "d": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical signific",
       "g": "computational-biology-workflows",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "chembl-database": {
       "c": "google-deepmind",
       "t": "Chembl-Database",
       "d": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches.",
       "g": "molecular-databases",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "clinical-trials-database": {
       "c": "google-deepmind",
       "t": "Clinical-Trials-Database",
       "d": "Query ClinicalTrials.gov via APIv2. Use when you want to search for trials by condition, drug, location, status, or phase; retrieve trial details by NCT ID; check eligibility/inclusion criteria; count trials across conditions or time periods; identify a sponso",
       "g": "clinical-data-retrieval",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "clinvar-database": {
       "c": "google-deepmind",
       "t": "Clinvar-Database",
       "d": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants.",
       "g": "clinical-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "dbsnp-database": {
       "c": "google-deepmind",
       "t": "Dbsnp-Database",
       "d": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical signif",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "embl-ebi-ols": {
       "c": "google-deepmind",
       "t": "Embl-Ebi-Ols",
       "d": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, ch",
       "g": "pathway-ontology-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "encode-ccres-database": {
       "c": "google-deepmind",
       "t": "Encode-Ccres-Database",
       "d": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimenta",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "ensembl-database": {
       "c": "google-deepmind",
       "t": "Ensembl-Database",
       "d": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence",
       "g": "genomic-data-retrieval",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "foldseek-structural-search": {
       "c": "google-deepmind",
       "t": "Foldseek-Structural-Search",
       "d": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar prot",
       "g": "protein-structure-analysis",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "gnomad-database": {
       "c": "google-deepmind",
       "t": "Gnomad-Database",
       "d": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or ge",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "gtex-database": {
       "c": "google-deepmind",
       "t": "Gtex-Database",
       "d": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites.",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "human-protein-atlas-database": {
       "c": "google-deepmind",
       "t": "Human-Protein-Atlas-Database",
       "d": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA).",
       "g": "proteomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "interpro-database": {
       "c": "google-deepmind",
       "t": "Interpro-Database",
       "d": "Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. InterPro combines 14 databases (e.g., Pfam, CDD) into one sear",
       "g": "proteomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "jaspar-database": {
       "c": "google-deepmind",
       "t": "Jaspar-Database",
       "d": "Query the JASPAR database for Transcription Factor (TF) binding profiles. Use when retrieving Position Frequency Matrices (PFMs) or Position Weight Matrices (PWMs) for specific TFs, resolving gene symbols to JASPAR Matrix IDs, or getting TF metadata. Supports",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "literature-search-arxiv": {
       "c": "google-deepmind",
       "t": "Literature-Search-Arxiv",
       "d": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
       "g": "scientific-literature-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "literature-search-biorxiv": {
       "c": "google-deepmind",
       "t": "Literature-Search-Biorxiv",
       "d": "Browse, filter, and download life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narro",
       "g": "scientific-literature-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "literature-search-europepmc": {
       "c": "google-deepmind",
       "t": "Literature-Search-Europepmc",
       "d": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography.",
       "g": "scientific-literature-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "literature-search-openalex": {
       "c": "google-deepmind",
       "t": "Literature-Search-Openalex",
       "d": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publicati",
       "g": "scientific-literature-retrieval",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "ncbi-sequence-fetch": {
       "c": "google-deepmind",
       "t": "Ncbi-Sequence-Fetch",
       "d": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "openfda-database": {
       "c": "google-deepmind",
       "t": "Openfda-Database",
       "d": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC",
       "g": "clinical-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "opentargets-database": {
       "c": "google-deepmind",
       "t": "Opentargets-Database",
       "d": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification.",
       "g": "clinical-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "pdb-database": {
       "c": "google-deepmind",
       "t": "Pdb-Database",
       "d": "Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). Supports searching by sequence similarity, structure similarity, chemical and other attributes. Also use to get metad",
       "g": "protein-structure-analysis",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "protein-sequence-msa": {
       "c": "google-deepmind",
       "t": "Protein-Sequence-Msa",
       "d": "Performs multiple sequence alignment of proteins with EBI Clustal Omega. Use when you need to align multiple sequences to assess similarity, domain conservation, or key residue conservation. Supports up to 4000 sequences and a maximum file size of 4 MB. Do not",
       "g": "computational-biology-workflows",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "protein-sequence-similarity-search": {
       "c": "google-deepmind",
       "t": "Protein-Sequence-Similarity-Search",
       "d": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein functi",
       "g": "bioinformatic-sequence-analysis",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "pubchem-database": {
       "c": "google-deepmind",
       "t": "Pubchem-Database",
       "d": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule.",
       "g": "molecular-databases",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "pubmed-database": {
       "c": "google-deepmind",
       "t": "Pubmed-Database",
       "d": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or",
       "g": "scientific-literature-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "pymol": {
       "c": "google-deepmind",
       "t": "Pymol",
       "d": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site r",
       "g": "molecular-visualization",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "quickgo-database": {
       "c": "google-deepmind",
       "t": "Quickgo-Database",
       "d": "Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. Use this when you need to map genes to biological processes, molecular functions, or cellular components, find genes associated with a specific pathway/GO term, or explore the Gene Ontology h",
       "g": "pathway-ontology-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "reactome-database": {
       "c": "google-deepmind",
       "t": "Reactome-Database",
       "d": "Query the Reactome database (Analysis and Content Services). Use when the user asks about pathway analysis, gene list enrichment, retrieving results by token, finding unmapped or not-found identifiers, mapping identifiers, reaction participants (inputs, output",
       "g": "pathway-ontology-retrieval",
-      "lvl": "4★"
-    },
-    "science_skills_common": {
-      "c": "google-deepmind",
-      "t": "Science-Skills-Common",
-      "d": "Shared Python package for Science Skills, currently containing http_client -- a unified HTTP client with rate limiting, retries, and exponential backoff. Not a standalone agent skill. Do not invoke directly.",
-      "g": "core-platform-implementation",
       "lvl": "1★"
     },
     "string-database": {
@@ -902,84 +1546,196 @@
       "t": "String-Database",
       "d": "Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. Use when the user asks about interactions between specific proteins, interaction evidence, confidence scores, protein interaction partners, or pathway enric",
       "g": "proteomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "ucsc-conservation-and-tfbs": {
       "c": "google-deepmind",
       "t": "Ucsc-Conservation-And-Tfbs",
       "d": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "unibind-database": {
       "c": "google-deepmind",
       "t": "Unibind-Database",
       "d": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by spe",
       "g": "genomic-data-retrieval",
-      "lvl": "3★"
+      "lvl": "1★"
     },
     "uniprot-database": {
       "c": "google-deepmind",
       "t": "Uniprot-Database",
       "d": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or",
       "g": "proteomic-data-retrieval",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "uv": {
       "c": "google-deepmind",
       "t": "Uv",
       "d": "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite.",
       "g": "computational-science-platform",
-      "lvl": "4★"
+      "lvl": "1★"
     },
     "workflow-skill-creator": {
       "c": "google-deepmind",
-      "t": "Workflow-Skill-Creator",
+      "t": "Workflow-to-Skill Distiller",
       "d": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"packag",
       "g": "skill-authoring",
-      "lvl": "4★"
+      "lvl": "3★"
     },
-    "notte-browser": {
+    "browser-automation-notte": {
       "c": "gooseworks",
       "t": "The Digital Navigator",
       "d": "AI-first browser automation using the Notte Browser API to control browser sessions, scrape pages, fill forms, take screenshots, and run autonomous web agents with managed credential handling.",
       "g": "browser-automation",
       "lvl": "1★"
     },
-    "discuss-phase": {
-      "c": "gsd-build",
-      "t": "GSD Discuss Phase",
-      "d": "Captures implementation decisions and tradeoffs before planning so the agent begins with explicit shared context.",
-      "g": "brainstorming",
+    "embedded-captions": {
+      "c": "heygen-com",
+      "t": "The Typographic Director",
+      "d": "Subtitle and caption synchronization engine for code-defined video, generating word-level animated typography, styling, and transcript alignments.",
+      "g": "video-captions",
       "lvl": "3★"
     },
-    "execute-phase": {
-      "c": "gsd-build",
-      "t": "GSD Execute Phase",
-      "d": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
-      "g": "subagent-driven-development",
+    "faceless-explainer": {
+      "c": "heygen-com",
+      "t": "The Explainer",
+      "d": "Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept br",
+      "g": "video-composition",
       "lvl": "3★"
     },
-    "get-shit-done": {
-      "c": "gsd-build",
-      "t": "Get Shit Done",
-      "d": "Git Ship Done pipeline for Claude Code: discuss, plan, execute, verify, and ship as a repeatable agentic software delivery loop.",
-      "g": "git-ship-done-pipeline",
+    "figma": {
+      "c": "heygen-com",
+      "t": "The Design Importer",
+      "d": "Import Figma content into a HyperFrames composition — rendered assets, brand tokens, components, storyboard sections → reconstructed motion (frames read as states, not slides) (REST/CLI), connector-assisted motion when available, and shaders from a connector o",
+      "g": "design-source-import",
+      "lvl": "2★"
+    },
+    "general-video": {
+      "c": "heygen-com",
+      "t": "general-video",
+      "d": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform bu",
+      "g": "video-composition",
+      "lvl": "2★"
+    },
+    "hyperframes-animation": {
+      "c": "heygen-com",
+      "t": "The Motion Architect",
+      "d": "Timeline-based motion driver compiling HTML/CSS/DOM transforms, physics springs, and bezier easings into frame-accurate video sequences.",
+      "g": "timeline-animation",
+      "lvl": "3★"
+    },
+    "hyperframes-audio": {
+      "c": "heygen-com",
+      "t": "The Sound Engineer",
+      "d": "Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed that fights a voiceover (voiceover carve), effects on a track (EQ, compressor, limiter, gat",
+      "g": "audio-mixing",
+      "lvl": "3★"
+    },
+    "hyperframes-cli": {
+      "c": "heygen-com",
+      "t": "The Project Scaffolder",
+      "d": "Project initialization, template scaffolding, skill lifecycle management, and CI render runner for HyperFrames video projects.",
+      "g": "video-scaffolding",
+      "lvl": "2★"
+    },
+    "hyperframes-core": {
+      "c": "heygen-com",
+      "t": "The DOM Render Engine",
+      "d": "Core rendering pipeline orchestrating headless browser execution, WebGL canvas capture, audio-video multiplexing, and deterministic frame export.",
+      "g": "video-rendering",
+      "lvl": "3★"
+    },
+    "hyperframes-creative": {
+      "c": "heygen-com",
+      "t": "The Visual Director",
+      "d": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns",
+      "g": "creative-direction",
+      "lvl": "3★"
+    },
+    "hyperframes-keyframes": {
+      "c": "heygen-com",
+      "t": "The Camera Choreographer",
+      "d": "Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyframes; also for GSAP, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, t",
+      "g": "timeline-animation",
+      "lvl": "3★"
+    },
+    "hyperframes-registry": {
+      "c": "heygen-com",
+      "t": "The Component Curator",
+      "d": "Install, discover, and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add or hyperframes catalog, installing one item or every block matching a tag, wiring an installed item into index.html, or working with hype",
+      "g": "skill-discovery",
+      "lvl": "2★"
+    },
+    "hyperframes": {
+      "c": "heygen-com",
+      "t": "HyperFrames",
+      "d": "Suite orchestrator and router for HyperFrames: programmatic video composition framework compiling HTML, CSS, JavaScript, WebGL, WebGPU, and Canvas into production videos.",
+      "g": "video-composition",
       "lvl": "4★"
     },
-    "plan-phase": {
-      "c": "gsd-build",
-      "t": "GSD Plan Phase",
-      "d": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
-      "g": "writing-plans",
+    "media-use": {
+      "c": "heygen-com",
+      "t": "The Media Steward",
+      "d": "Agent Media OS, the single skill for every media need in a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music",
+      "g": "media-asset-orchestration",
+      "lvl": "2★"
+    },
+    "motion-graphics": {
+      "c": "heygen-com",
+      "t": "The Motion Designer",
+      "d": "A short, design-led motion graphic where motion is the message — kinetic typography, stat count-up, chart/data-viz hit, logo sting / brand lockup, lower-third / callout / social overlay, animated map (highlight regions, connect places, zoom to a location), ani",
+      "g": "timeline-animation",
       "lvl": "3★"
     },
-    "verify-work": {
-      "c": "gsd-build",
-      "t": "GSD Verify Work",
-      "d": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
-      "g": "verification-before-completion",
+    "music-to-video": {
+      "c": "heygen-com",
+      "t": "The Beat Director",
+      "d": "Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat",
+      "g": "video-composition",
       "lvl": "3★"
+    },
+    "pr-to-video": {
+      "c": "heygen-com",
+      "t": "The Change Narrator",
+      "d": "Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) into a code-change explainer video — changelog, feature reveal, fix, or refactor walkthrough built from the diff, commits, and files: the input is a code change, not a webs",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "product-launch-video": {
+      "c": "heygen-com",
+      "t": "The Launch Director",
+      "d": "Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any c",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "slideshow": {
+      "c": "heygen-com",
+      "t": "The Deck Architect",
+      "d": "Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation, and built-in presenter mode with speaker notes; also converts an existing page into a deck. Output is a navi",
+      "g": "interactive-presentation-authoring",
+      "lvl": "2★"
+    },
+    "talking-head-recut": {
+      "c": "heygen-com",
+      "t": "The Overlay Producer",
+      "d": "Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts, quotes, side panels, picture-in-picture — synced to the transcript, on a 16:9 / 9:16 / 4:5 canvas of your cho",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "auto-office": {
+      "c": "hikari9",
+      "t": "Auto Office",
+      "d": "Adaptive office engineering runtime for the complete lifecycle from intent through planning, routed execution, independent review, verification, and closeout, driven through one `office` CLI. Use when explicitly invoked as /auto-office or when the user directl",
+      "g": "autonomous-engineering-platform",
+      "lvl": "3★"
+    },
+    "office-submit": {
+      "c": "hikari9",
+      "t": "Office Submit",
+      "d": "Finish an Auto Office executor task: behavior-preserving simplify pass, adversarial self-review of the diff, fix and mutation-prove medium+ findings, run the brief's checks, commit and push, `office preflight`, `office submit`, and end with one status line. Us",
+      "g": "verification-before-completion",
+      "lvl": "2★"
     },
     "hf-cli": {
       "c": "huggingface",
@@ -1015,13 +1771,6 @@
       "d": "Trains and fine-tunes object detection, image classification, and SAM/SAM2 segmentation models on Hugging Face Jobs or locally with dataset validation, metrics, Trackio, and Hub persistence.",
       "g": "object-detection",
       "lvl": "1★"
-    },
-    "semantic-cache": {
-      "c": "huggingface",
-      "t": "The Neural Memory",
-      "d": "High-performance semantic caching for LLM responses using embedding similarity.",
-      "g": "semantic-cache",
-      "lvl": "2★"
     },
     "transformers-js": {
       "c": "huggingface",
@@ -1086,6 +1835,13 @@
       "g": "e2e-testing",
       "lvl": "1★"
     },
+    "create-plugin": {
+      "c": "jpoutrin",
+      "t": "Create Plugin",
+      "d": "Create a new Claude Code plugin with proper directory structure and manifest. Use when the user wants to create a new plugin from scratch. Sets up plugin.json, directory structure, and optional components.",
+      "g": "skill-authoring",
+      "lvl": "2★"
+    },
     "caveman": {
       "c": "juliusbrussee",
       "t": "The Caveman Codex",
@@ -1095,79 +1851,79 @@
     },
     "deepchem": {
       "c": "k-dense-ai",
-      "t": "DeepChem",
+      "t": "DeepChem Prompt Wrapper",
       "d": "Run molecular machine learning workflows with DeepChem for property prediction, featurization, and benchmarked datasets.",
       "g": "molecular-machine-learning",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "pymc": {
       "c": "k-dense-ai",
-      "t": "PyMC",
+      "t": "PyMC Prompt Wrapper",
       "d": "Build Bayesian models with PyMC using hierarchical models, MCMC, variational inference, and posterior checks.",
       "g": "probabilistic-programming",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "pytorch-lightning": {
       "c": "k-dense-ai",
-      "t": "PyTorch Lightning",
+      "t": "PyTorch Lightning Prompt Wrapper",
       "d": "Orchestrate scalable PyTorch training with Lightning modules, trainers, callbacks, and distributed execution.",
       "g": "neural-training-orchestration",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "qiskit": {
       "c": "k-dense-ai",
-      "t": "Qiskit",
+      "t": "Qiskit Prompt Wrapper",
       "d": "Build, simulate, transpile, and execute quantum circuits with Qiskit and IBM Quantum Runtime.",
       "g": "quantum-circuit-programming",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "rdkit": {
       "c": "k-dense-ai",
-      "t": "RDKit",
+      "t": "RDKit Prompt Wrapper",
       "d": "Perform cheminformatics analysis with RDKit for molecular parsing, descriptors, fingerprints, reactions, and similarity.",
       "g": "cheminformatics-analysis",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "scanpy": {
       "c": "k-dense-ai",
-      "t": "Scanpy",
+      "t": "Scanpy Prompt Wrapper",
       "d": "Run standard single-cell RNA-seq analysis with Scanpy for QC, clustering, visualization, and differential expression.",
       "g": "single-cell-analysis",
       "lvl": "3★"
     },
     "scvi-tools": {
       "c": "k-dense-ai",
-      "t": "scvi-tools",
+      "t": "scvi-tools Prompt Wrapper",
       "d": "Model single-cell omics data with scvi-tools for batch correction, transfer learning, and multimodal integration.",
       "g": "single-cell-omics-modeling",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "stable-baselines3": {
       "c": "k-dense-ai",
-      "t": "Stable Baselines3",
+      "t": "Stable Baselines3 Prompt Wrapper",
       "d": "Train reinforcement learning agents with Stable-Baselines3 using PPO, SAC, DQN, TD3, and related algorithms.",
       "g": "reinforcement-learning-training",
       "lvl": "3★"
     },
     "torch-geometric": {
       "c": "k-dense-ai",
-      "t": "Torch Geometric",
+      "t": "Torch Geometric Prompt Wrapper",
       "d": "Build graph neural network workflows with PyTorch Geometric for node, link, and graph prediction.",
       "g": "graph-neural-network-modeling",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "transformers": {
       "c": "k-dense-ai",
-      "t": "Transformers",
+      "t": "Transformers Prompt Wrapper",
       "d": "Work with Hugging Face Transformers for model loading, pipeline inference, generation, and trainer fine-tuning.",
       "g": "transformer-model-engineering",
       "lvl": "3★"
     },
-    "autoresearch-universal": {
-      "c": "karpathy",
-      "t": "The Scholar's Compass",
-      "d": "Autonomous research agent that iteratively searches, reads, and synthesizes academic papers into structured summaries.",
-      "g": "autonomous-web-research",
+    "inventory-optimization": {
+      "c": "kishorkukreja",
+      "t": "Inventory Optimization",
+      "d": "Optimizes multi-echelon inventory levels, safety stocks, and replenishment policies using demand modeling and supply chain heuristics.",
+      "g": "supply-chain-optimization",
       "lvl": "2★"
     },
     "backend-code-review": {
@@ -1205,33 +1961,138 @@
       "g": "automated-testing",
       "lvl": "1★"
     },
-    "upgrade-laravel-v13": {
-      "c": "laravel",
-      "t": "The Versionist's Trial",
-      "d": "Guides an AI agent through upgrading a Laravel 12 application to Laravel 13 safely, covering breaking changes, dependency updates, config migrations, and post-upgrade test validation.",
-      "g": "framework-upgrade",
+    "brag": {
+      "c": "latent-spaces",
+      "t": "Project Launch Director",
+      "d": "Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says \"/brag\", \"let's brag about this\", \"make a launch video\", \"turn this into a video\", or wants to share what they built. Reads the project cod",
+      "g": "project-launch-video-production",
+      "lvl": "4★"
+    },
+    "brandkit": {
+      "c": "leonxlnx",
+      "t": "Brandkit",
+      "d": "Visual identity director generating comprehensive brand guidelines, color palettes, typography moodboards, and logo systems from briefs.",
+      "g": "brand-guideline-application",
       "lvl": "2★"
+    },
+    "brutalist-skill": {
+      "c": "leonxlnx",
+      "t": "Industrial Brutalist UI",
+      "d": "Industrial brutalism UI archetype with aerospace telemetry aesthetics, high-density monospace typography, and raw structural borders.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "cook": {
+      "c": "leonxlnx",
+      "t": "Cook",
+      "d": "Runs the Cook Loop for ambitious visual builds that must match reference images, screens or videos through long autonomous iteration: one intake, then build, stills, zero-context critics and fixes against a numeric bar, holding the final render until the user",
+      "g": "reference-guided-visual-iteration",
+      "lvl": "4★"
+    },
+    "gpt-tasteskill": {
+      "c": "leonxlnx",
+      "t": "GPT Taste",
+      "d": "Awwwards-grade kinetic typography, GSAP ScrollTrigger animation systems, and bento grid layout generation.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "image-to-code-skill": {
+      "c": "leonxlnx",
+      "t": "Image to Code",
+      "d": "Multimodal visual decomposition and pixel-accurate translation of UI mockups into responsive frontend code.",
+      "g": "vision-qa",
+      "lvl": "2★"
+    },
+    "imagegen-frontend-mobile": {
+      "c": "leonxlnx",
+      "t": "Imagegen Frontend Mobile",
+      "d": "Mobile app mockup prompt engineering generating realistic iOS and Android UI screen concept art for diffusion models.",
+      "g": "image-generate",
+      "lvl": "2★"
+    },
+    "imagegen-frontend-web": {
+      "c": "leonxlnx",
+      "t": "Imagegen Frontend Web",
+      "d": "Section-by-section web reference image prompt engineering for diffusion models to establish website hero and section art direction.",
+      "g": "image-generate",
+      "lvl": "2★"
+    },
+    "minimalist-skill": {
+      "c": "leonxlnx",
+      "t": "Minimalist UI",
+      "d": "Utilitarian editorial minimalism UI archetype featuring macro-whitespace, monochrome palettes, and clean document-inspired layouts.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "output-skill": {
+      "c": "leonxlnx",
+      "t": "Full Output Enforcement",
+      "d": "Anti-truncation execution directive preventing LLMs from skipping code blocks, omitting sections, or using placeholder comments.",
+      "g": "format-output",
+      "lvl": "3★"
+    },
+    "redesign-skill": {
+      "c": "leonxlnx",
+      "t": "Redesign Skill",
+      "d": "Systematic UI/UX audit and overhaul workflow for existing web codebases, diagnosing AI layout anti-patterns and applying non-breaking redesigns.",
+      "g": "ui-audit",
+      "lvl": "2★"
+    },
+    "soft-skill": {
+      "c": "leonxlnx",
+      "t": "Luxury Soft UI",
+      "d": "Luxury tactile visual design archetype with subtle lighting, smooth neumorphic depth, and premium agency aesthetics.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "stitch-skill": {
+      "c": "leonxlnx",
+      "t": "Stitch Design Taste",
+      "d": "Google Stitch semantic token and DESIGN.md system integration for natural-language UI visual styling.",
+      "g": "design-system-extraction",
+      "lvl": "2★"
+    },
+    "taste-skill": {
+      "c": "leonxlnx",
+      "t": "Taste Skill",
+      "d": "Anti-slop frontend master skill for landing pages, portfolios, and redesigns. Infers design direction, dials visual variance and density, applies real design systems, and runs strict pre-flight checks.",
+      "g": "design-generation",
+      "lvl": "4★"
+    },
+    "unlazy": {
+      "c": "leonxlnx",
+      "t": "Unlazy",
+      "d": "Anti-laziness execution discipline for substantial tasks. Decomposes work into recursive depth trees and enforces completion criteria through gate files and runnable checks.",
+      "g": "task-depth-enforcement",
+      "lvl": "3★"
     },
     "nielsen-heuristics-audit": {
       "c": "martin-stepanoski",
       "t": "The Ten Laws of Sight",
       "d": "Audits a UI interface against Jakob Nielsen's 10 usability heuristics step-by-step, scoring each heuristic, surfacing violations, and producing a prioritized remediation report.",
       "g": "ux-audit",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "ask-matt": {
       "c": "mattpocock",
       "t": "Ask Matt",
       "d": "Productivity skill for routing questions to the right expert or skill in a workspace.",
       "g": "route-intent",
-      "lvl": "1★"
+      "lvl": "2★"
+    },
+    "code-review": {
+      "c": "mattpocock",
+      "t": "The Twin-Axis Reviewer",
+      "d": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews i",
+      "g": "requesting-code-review",
+      "lvl": "2★"
     },
     "codebase-design": {
       "c": "mattpocock",
       "t": "Codebase Design",
       "d": "Design deep modules with small interfaces and large implementations for better testability.",
       "g": "software-design",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "diagnose": {
       "c": "mattpocock",
@@ -1245,14 +2106,14 @@
       "t": "Diagnosing Bugs",
       "d": "Systematic diagnosis loop for hard bugs and performance regressions using a tight feedback loop.",
       "g": "systematic-debugging",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "domain-modeling": {
       "c": "mattpocock",
       "t": "Domain Modeling",
       "d": "Build and sharpen a project domain model with ubiquitous language and CONTEXT.md maintenance.",
       "g": "domain-modeling",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "edit-article": {
       "c": "mattpocock",
@@ -1264,7 +2125,7 @@
     "engineering": {
       "c": "mattpocock",
       "t": "The Matt Pocock Engineering Discipline",
-      "d": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+      "d": "Engineering suite from mattpocock/skills: the skills Matt Pocock uses daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets, wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase design and re",
       "g": "engineering-discipline",
       "lvl": "4★"
     },
@@ -1273,13 +2134,13 @@
       "t": "Git Guardrails for Claude Code",
       "d": "Set up Claude Code hooks to block dangerous git commands before they execute.",
       "g": "guardrails",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "grill-me": {
       "c": "mattpocock",
       "t": "The Relentless Interviewer",
       "d": "Conducts a relentless one-question-at-a-time interview about a plan or design, walking every branch of the decision tree with a recommended answer per question, resolving dependencies in order, and substituting codebase exploration wherever a question can be a",
-      "g": "grill-me",
+      "g": "interview-me",
       "lvl": "3★"
     },
     "grill-with-docs": {
@@ -1294,7 +2155,7 @@
       "t": "Grilling",
       "d": "Interview the user relentlessly about a plan to stress-test it before building.",
       "g": "design-review",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "handoff": {
       "c": "mattpocock",
@@ -1308,7 +2169,7 @@
       "t": "Implement",
       "d": "Implement a piece of work based on a PRD or issues using TDD at pre-agreed seams.",
       "g": "executing-plans",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "improve-codebase-architecture": {
       "c": "mattpocock",
@@ -1322,7 +2183,14 @@
       "t": "Migrate to Shoehorn",
       "d": "Migrate test files from type assertions to shoehorn for type-safe partial test data.",
       "g": "refactor-code",
-      "lvl": "1★"
+      "lvl": "2★"
+    },
+    "misc": {
+      "c": "mattpocock",
+      "t": "The Matt Pocock Utility Belt",
+      "d": "Utility and setup skills that do not fit the engineering/productivity split: guardrails, migration, exercise scaffolding, and pre-commit setup.",
+      "g": "mattpocock-misc",
+      "lvl": "4★"
     },
     "obsidian-vault": {
       "c": "mattpocock",
@@ -1345,40 +2213,33 @@
       "g": "productivity",
       "lvl": "4★"
     },
-    "prototype": {
+    "research": {
       "c": "mattpocock",
-      "t": "The Prototyping Engine",
-      "d": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
-      "g": "prototype",
+      "t": "The Primary-Source Researcher",
+      "d": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+      "g": "research",
       "lvl": "2★"
     },
     "resolving-merge-conflicts": {
       "c": "mattpocock",
       "t": "Resolving Merge Conflicts",
-      "d": "Resolve in-progress git merge and rebase conflicts preserving both intents with automated checks.",
+      "d": "Archived upstream reference for resolving in-progress Git merge and rebase conflicts while preserving both intents and running project checks. Removed from the upstream plugin in v1.3.0; not installable as a skill.",
       "g": "git-integration",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "scaffold-exercises": {
       "c": "mattpocock",
       "t": "Scaffold Exercises",
       "d": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.",
       "g": "skill-authoring",
-      "lvl": "1★"
-    },
-    "setup-matt-pocock-skills": {
-      "c": "mattpocock",
-      "t": "The Environment Scaffolder",
-      "d": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
-      "g": "agent-environment-setup",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "setup-pre-commit": {
       "c": "mattpocock",
       "t": "Setup Pre-commit",
       "d": "Set up Husky pre-commit hooks with lint-staged, Prettier, type checking, and tests.",
       "g": "guardrails",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "skills": {
       "c": "mattpocock",
@@ -1392,7 +2253,7 @@
       "t": "Test-Driven Development",
       "d": "Test-driven development with red-green-refactor, verifying behavior through public interfaces.",
       "g": "test-driven-development",
-      "lvl": "1★"
+      "lvl": "3★"
     },
     "teach": {
       "c": "mattpocock",
@@ -1401,18 +2262,25 @@
       "g": "knowledge-management",
       "lvl": "2★"
     },
-    "to-issues": {
+    "to-questionnaire": {
       "c": "mattpocock",
-      "t": "The Vertical Slicer",
-      "d": "Breaks a plan, spec, or PRD into independently-grabbable GitHub issues as tracer-bullet vertical slices that each cut through all integration layers end-to-end. Classifies each slice HITL or AFK, maps dependency chains, quizzes the user on granularity, and pub",
-      "g": "vertical-slice-planning",
-      "lvl": "3★"
+      "t": "The Questionnaire Converter",
+      "d": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+      "g": "questionnaire-generation",
+      "lvl": "2★"
     },
-    "to-prd": {
+    "to-spec": {
       "c": "mattpocock",
       "t": "The PRD Synthesiser",
       "d": "Synthesises the current conversation context and codebase knowledge into a fully-structured PRD — problem statement, extensive numbered user stories, implementation decisions (modules, interfaces, schema), testing decisions, and out-of-scope items — then publi",
       "g": "prd-generation",
+      "lvl": "3★"
+    },
+    "to-tickets": {
+      "c": "mattpocock",
+      "t": "The Vertical Slicer",
+      "d": "Breaks a plan, spec, or PRD into independently-grabbable GitHub issues as tracer-bullet vertical slices that each cut through all integration layers end-to-end. Classifies each slice HITL or AFK, maps dependency chains, quizzes the user on granularity, and pub",
+      "g": "vertical-slice-planning",
       "lvl": "3★"
     },
     "triage": {
@@ -1429,6 +2297,27 @@
       "g": "ubiquitous-language",
       "lvl": "3★"
     },
+    "wait-what": {
+      "c": "mattpocock",
+      "t": "The Re-Pitcher",
+      "d": "Stop. That last message did not land: re-pitch it.",
+      "g": "plain-language-restatement",
+      "lvl": "2★"
+    },
+    "wayfinder": {
+      "c": "mattpocock",
+      "t": "The Decision Ticket Cartographer",
+      "d": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+      "g": "decision-ticket-planning",
+      "lvl": "2★"
+    },
+    "wizard": {
+      "c": "mattpocock",
+      "t": "The Guided Setup Wizard",
+      "d": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.",
+      "g": "guided-setup-scripting",
+      "lvl": "2★"
+    },
     "write-a-skill": {
       "c": "mattpocock",
       "t": "The Skill Scaffolder",
@@ -1436,12 +2325,12 @@
       "g": "tool-creation",
       "lvl": "2★"
     },
-    "writing-great-skills": {
+    "writing-for-agents": {
       "c": "mattpocock",
-      "t": "Writing Great Skills",
+      "t": "Writing For Agents",
       "d": "Reference for writing and editing skills to be predictable — vocabulary and principles for deterministic skills.",
       "g": "skill-authoring",
-      "lvl": "1★"
+      "lvl": "2★"
     },
     "zoom-out": {
       "c": "mattpocock",
@@ -1460,14 +2349,14 @@
     "gaia-bot-curate": {
       "c": "mbtiongson1",
       "t": "The Automated Curator",
-      "d": "Runs an automated batch curation pass over the Gaia skill registry — scanning for new agent skills, validating evidence, and opening versioned draft PRs without human intervention.",
+      "d": "Runs an automated batch curation pass over the registry — scanning for new agent skills, validating evidence, and opening versioned draft PRs without human intervention.",
       "g": "registry-curation",
       "lvl": "1★"
     },
     "gaia-curate": {
       "c": "mbtiongson1",
       "t": "The Registrar",
-      "d": "Expands the Gaia skill registry with new, fully evidenced AI agent skills — researching skill sources, running validation, opening versioned PRs, and appending discovered marketplaces to the sources registry in one end-to-end workflow.",
+      "d": "Expands the Gaia skill tree with new, fully evidenced AI agent skills — researching skill sources, running validation, opening versioned PRs, and appending discovered marketplaces to the sources registry in one end-to-end workflow.",
       "g": "registry-curation",
       "lvl": "1★"
     },
@@ -1492,17 +2381,10 @@
       "g": "registry-curation",
       "lvl": "1★"
     },
-    "gaia-integrity": {
-      "c": "mbtiongson1",
-      "t": "The Schema Sentinel",
-      "d": "Validates the structural integrity of the Gaia registry — checking schema compliance, detecting duplicate IDs, verifying cross-references, and reporting any inconsistencies that would break build or generation.",
-      "g": "registry-curation",
-      "lvl": "1★"
-    },
     "gaia-meta-audit": {
       "c": "mbtiongson1",
       "t": "The Triage Director",
-      "d": "Produces a prioritized review queue of Gaia registry entries needing attention — flagging stale evidence, broken links, mis-classified tiers, and naming inconsistencies in one structured audit pass.",
+      "d": "Produces a prioritized review queue of registry entries needing attention — flagging stale evidence, broken links, mis-classified tiers, and naming inconsistencies in one structured audit pass.",
       "g": "registry-health-scan",
       "lvl": "2★"
     },
@@ -1513,11 +2395,11 @@
       "g": "deployment-automation",
       "lvl": "2★"
     },
-    "gaia-wiki-sync": {
+    "gaia-triage": {
       "c": "mbtiongson1",
-      "t": "The Wiki Keeper",
-      "d": "Synchronizes the Gaia project wiki with the current registry state — updating skill pages, contributor profiles, and changelog entries to reflect the latest approved changes.",
-      "g": "registry-curation",
+      "t": "The Issue Sorter",
+      "d": "Triages incoming skill proposals and issues against the registry backlog — sorting by impact, feasibility, and dependency order to produce an actionable prioritized work queue.",
+      "g": "issue-triage",
       "lvl": "1★"
     },
     "graphify-triage": {
@@ -1527,12 +2409,26 @@
       "g": "graph-driven-issue-triage",
       "lvl": "2★"
     },
+    "context-mode": {
+      "c": "mksglu",
+      "t": "Context Mode",
+      "d": "Use context-mode tools (ctx_execute, ctx_execute_file) instead of Bash/cat when processing large outputs. Triggers: \"analyze logs\", \"summarize output\", \"process data\", \"parse JSON\", \"filter results\", \"extract errors\", \"check build output\", \"analyze dependencie",
+      "g": "context-safe-execution",
+      "lvl": "4★"
+    },
     "last30days": {
       "c": "mvanhorn",
       "t": "Autonomous Web Research (Last 30 Days)",
       "d": "Independently surveys, maps, and extracts structured information across multiple platforms (Reddit, X, YouTube, HN, Polymarket, GitHub) into grounded synthesis briefs.",
       "g": "autonomous-web-research",
       "lvl": "4★"
+    },
+    "scroll-craft": {
+      "c": "nateherkai",
+      "t": "Scroll Craft",
+      "d": "Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move. Create dimensional heroes with independent visual planes, restrained motion, and separat",
+      "g": "scroll-driven-web-design",
+      "lvl": "3★"
     },
     "ui-ux-pro-max": {
       "c": "nextlevelbuilder",
@@ -1555,19 +2451,26 @@
       "g": "feed-monitoring",
       "lvl": "2★"
     },
+    "accelerated-computing-cudf": {
+      "c": "nvidia",
+      "t": "Accelerated Computing cuDF",
+      "d": "Official NVIDIA-authored guidance for NVIDIA cuDF GPU DataFrames, pandas acceleration, dask-cuDF, ETL, joins, groupby, CSV/Parquet I/O, nullable semantics, and multi-GPU DataFrame workloads.",
+      "g": "gpu-dataframe-acceleration",
+      "lvl": "4★"
+    },
     "brainstorming": {
       "c": "obra",
       "t": "The Collaborative Blueprint",
       "d": "Explores user intent, requirements, and design before implementation. Turns ideas into fully formed designs and specs through natural collaborative dialogue.",
       "g": "brainstorming",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "dispatching-parallel-agents": {
       "c": "obra",
       "t": "The Parallel Dispatch",
       "d": "Delegates independent tasks to specialized agents with isolated context to work concurrently, dramatically reducing wall-clock time on multi-part problems.",
       "g": "dispatching-parallel-agents",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "executing-plans": {
       "c": "obra",
@@ -1609,7 +2512,7 @@
       "t": "The Complete Agentic Discipline",
       "d": "A complete software development methodology for coding agents — brainstorming, planning, parallel execution, systematic debugging, code review loops, and branch discipline unified into a single agentic workflow.",
       "g": "superpowers",
-      "lvl": "5★"
+      "lvl": "4★"
     },
     "systematic-debugging": {
       "c": "obra",
@@ -1639,18 +2542,60 @@
       "g": "writing-plans",
       "lvl": "4★"
     },
-    "few-shot-learning": {
-      "c": "openai",
-      "t": "The In-Context Learner",
-      "d": "Conditions the model on a small set of examples within the prompt to adapt to new tasks without weight updates.",
-      "g": "few-shot-learning",
+    "writing-skills": {
+      "c": "obra",
+      "t": "writing-skills",
+      "d": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "g": "skill-authoring",
+      "lvl": "2★"
+    },
+    "synthetic-data": {
+      "c": "omer-metin",
+      "t": "Synthetic Data",
+      "d": "Generates realistic synthetic datasets preserving privacy, statistical properties, and domain constraints for testing and training.",
+      "g": "synthetic-data-generation",
+      "lvl": "2★"
+    },
+    "get-shit-done": {
+      "c": "open-gsd",
+      "t": "Get Shit Done",
+      "d": "Git Ship Done pipeline for Claude Code: discuss, plan, execute, verify, and ship as a repeatable agentic software delivery loop.",
+      "g": "git-ship-done-pipeline",
       "lvl": "4★"
     },
-    "self-consistency": {
-      "c": "openai",
-      "t": "The Majority Consensus",
-      "d": "Samples multiple reasoning paths and selects the most consistent answer by majority vote.",
-      "g": "self-consistency",
+    "gsd-discuss-phase": {
+      "c": "open-gsd",
+      "t": "GSD Discuss Phase",
+      "d": "Captures implementation decisions and tradeoffs before planning so the agent begins with explicit shared context.",
+      "g": "brainstorming",
+      "lvl": "2★"
+    },
+    "gsd-execute-phase": {
+      "c": "open-gsd",
+      "t": "GSD Execute Phase",
+      "d": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
+      "g": "subagent-driven-development",
+      "lvl": "2★"
+    },
+    "gsd-plan-phase": {
+      "c": "open-gsd",
+      "t": "GSD Plan Phase",
+      "d": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
+      "g": "writing-plans",
+      "lvl": "2★"
+    },
+    "gsd-ship": {
+      "c": "open-gsd",
+      "t": "GSD Ship Phase",
+      "d": "Creates the pull request, runs review, archives the completed phase, and prepares the next iteration.",
+      "g": "finishing-a-development-branch",
+      "lvl": "2★"
+    },
+    "gsd-verify-work": {
+      "c": "open-gsd",
+      "t": "GSD Verify Work",
+      "d": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
+      "g": "verification-before-completion",
       "lvl": "3★"
     },
     "scroll-world": {
@@ -1665,13 +2610,13 @@
       "t": "Agent Reach",
       "d": "Gives an AI agent internet access by routing web requests across 16+ platforms with MCP support and harness-agnostic integration.",
       "g": "agent-reach",
-      "lvl": "3★"
+      "lvl": "4★"
     },
     "impeccable": {
       "c": "pbakaus",
       "t": "The Aesthetic Shield",
       "d": "Elite design vocabulary and audit tool for polishing AI-generated frontend code.",
-      "g": "ui-audit",
+      "g": "design-generation",
       "lvl": "4★"
     },
     "sentiment-analysis": {
@@ -1686,89 +2631,82 @@
       "t": "Remotion Best Practices",
       "d": "remotion-dev named skill for remotion-best-practices",
       "g": "video-composition",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-captions": {
       "c": "remotion-dev",
       "t": "Remotion Captions",
       "d": "remotion-dev named skill for remotion-captions",
       "g": "video-captions",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-create": {
       "c": "remotion-dev",
       "t": "Remotion Create",
       "d": "remotion-dev named skill for remotion-create",
       "g": "video-scaffolding",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-docs": {
       "c": "remotion-dev",
       "t": "Remotion Docs",
       "d": "remotion-dev named skill for remotion-docs",
       "g": "wiki-search",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-interactivity": {
       "c": "remotion-dev",
       "t": "Remotion Interactivity",
       "d": "remotion-dev named skill for remotion-interactivity",
       "g": "video-interactivity",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-maps": {
       "c": "remotion-dev",
       "t": "Remotion Maps",
       "d": "remotion-dev named skill for remotion-maps",
       "g": "map-animation",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-markup": {
       "c": "remotion-dev",
       "t": "Remotion Markup",
       "d": "remotion-dev named skill for remotion-markup",
       "g": "timeline-animation",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-multimedia": {
       "c": "remotion-dev",
       "t": "Remotion Multimedia",
       "d": "remotion-dev named skill for remotion-multimedia",
       "g": "generative-media",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-render": {
       "c": "remotion-dev",
       "t": "Remotion Render",
       "d": "remotion-dev named skill for remotion-render",
       "g": "video-rendering",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-saas": {
       "c": "remotion-dev",
       "t": "Remotion SaaS",
       "d": "remotion-dev named skill for remotion-saas",
       "g": "video-saas",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "remotion-studio": {
       "c": "remotion-dev",
       "t": "Remotion Studio",
       "d": "remotion-dev named skill for remotion-studio",
       "g": "video-preview",
-      "lvl": "2★"
-    },
-    "remotion-upgrade": {
-      "c": "remotion-dev",
-      "t": "Remotion Upgrade",
-      "d": "remotion-dev named skill for remotion-upgrade",
-      "g": "framework-upgrade",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "implement-with-discernment": {
       "c": "rico-favor",
       "t": "Implement With Discernment",
-      "d": "Applies deliberate judgment before writing code: evaluating whether to implement at all, scoping to the minimum needed, deferring or rejecting features that add complexity without proportionate value.",
+      "d": "Applies deliberate judgment before writing code, evaluating whether to implement at all, scoping to the minimum needed, deferring or rejecting features that add complexity without proportionate value, and stopping when the task is done.",
       "g": "implement-with-discernment",
       "lvl": "1★"
     },
@@ -1812,7 +2750,7 @@
       "t": "The Memory Sovereign",
       "d": "Complete AgentDB vector memory platform fused from 5 discipline skills — QUIC-synchronized distributed storage, pattern learning, memory design, optimization, and vector search.",
       "g": "agent-memory-platform",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "agentic-jujutsu": {
       "c": "ruvnet",
@@ -1847,7 +2785,7 @@
       "t": "The Hybrid Conductor",
       "d": "Fuses headless worker spawning, result collection, and hybrid workflow coordination into a complete Claude+Codex parallel orchestration pattern.",
       "g": "dual-mode",
-      "lvl": "4★"
+      "lvl": "2★"
     },
     "dual-spawn": {
       "c": "ruvnet",
@@ -1882,7 +2820,7 @@
       "t": "The Grand Conductor's Trilogy",
       "d": "Complete Flow Nexus platform: multi-topology swarm deployment, cloud platform management with Queen Seraphina AI assistant, and distributed neural training.",
       "g": "multi-node-orchestration",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "github-code-review": {
       "c": "ruvnet",
@@ -1917,7 +2855,7 @@
       "t": "The GitHub Maestro",
       "d": "Full GitHub platform automation fused from 5 skills — code review, multi-repo coordination, project management, release management, and workflow automation.",
       "g": "git-integration",
-      "lvl": "3★"
+      "lvl": "2★"
     },
     "github-workflow-automation": {
       "c": "ruvnet",
@@ -1973,21 +2911,21 @@
       "t": "The Pattern Sage",
       "d": "Fuses adaptive pattern learning with persistent vector memory to build a self-improving agent knowledge base across sessions.",
       "g": "reasoning-pattern-bank",
-      "lvl": "4★"
+      "lvl": "3★"
     },
     "ruflo-v3": {
       "c": "ruvnet",
       "t": "The V3 Architect",
       "d": "Complete Ruflo v3 modernization sprint: CLI modernization, core implementation, DDD architecture, MCP optimization, memory unification, performance tuning, security overhaul, and swarm coordination.",
       "g": "platform-modernization-sprint",
-      "lvl": "4★"
+      "lvl": "2★"
     },
     "ruflo": {
       "c": "ruvnet",
       "t": "The Agentic Sovereign",
       "d": "The complete Ruflo orchestration platform: flow nexus, AgentDB memory sovereignty, GitHub operations, hive-mind consensus, reasoning bank, and v3 modernization — unified at 6★ apex.",
       "g": "multi-topology-orchestration",
-      "lvl": "5★"
+      "lvl": "4★"
     },
     "skill-builder": {
       "c": "ruvnet",
@@ -2113,7 +3051,7 @@
       "t": "The Structural Muse",
       "d": "Maps codebases and documentation into a queryable knowledge graph using AST analysis and semantic extraction.",
       "g": "knowledge-graph-build",
-      "lvl": "4★"
+      "lvl": "5★"
     },
     "career-ops": {
       "c": "santifer",
@@ -2150,26 +3088,103 @@
       "g": "write-report",
       "lvl": "2★"
     },
-    "dspy": {
-      "c": "stanfordnlp",
-      "t": "The Programmatic Prompt Engineer",
-      "d": "Declarative programming of language model pipelines, automatically optimizing prompts and RAG retrieval using bootstrapping and teleprompters.",
-      "g": "prompt-optimization",
-      "lvl": "4★"
-    },
     "supabase-postgres-best-practices": {
       "c": "supabase",
       "t": "Supabase Postgres Best Practices",
       "d": "supabase named skill for supabase-postgres-best-practices",
       "g": "postgres-best-practices",
-      "lvl": "2★"
+      "lvl": "1★"
     },
     "supabase": {
       "c": "supabase",
       "t": "Supabase",
       "d": "supabase named skill for supabase core integration",
       "g": "supabase",
+      "lvl": "1★"
+    },
+    "babysit-pr": {
+      "c": "t3dotgg",
+      "t": "Babysit PR",
+      "d": "Monitors an open pull request via stateful event watching across CI checks, review threads, and base-branch drift, distinguishing real defects from flakes.",
+      "g": "pr-ci-monitoring",
+      "lvl": "3★"
+    },
+    "council": {
+      "c": "t3dotgg",
+      "t": "Council",
+      "d": "Multi-agent debate and verification workflow that convenes parallel model perspectives to critique, refine, and converge on high-confidence solutions.",
+      "g": "multi-agent-debate",
+      "lvl": "4★"
+    },
+    "file-pr": {
+      "c": "t3dotgg",
+      "t": "File PR",
+      "d": "Reviews a local branch diff against its base, runs pre-push secret checks, writes problem-first PR metadata, and opens a non-draft pull request.",
+      "g": "pull-request-authoring",
       "lvl": "2★"
+    },
+    "full-send": {
+      "c": "t3dotgg",
+      "t": "Full Send",
+      "d": "Autonomous end-to-end PR delivery skill: verifies behavior in a real runtime, runs iterative review loops, opens and monitors the PR through CI/review checks, and merges when green.",
+      "g": "autonomous-pr-delivery",
+      "lvl": "4★"
+    },
+    "full-stop": {
+      "c": "t3dotgg",
+      "t": "Full Stop",
+      "d": "Human-gated end-to-end PR delivery skill: runs verification, iterative review, PR authoring, and CI/review monitoring to green, disables auto-merge, and stops for human merge approval.",
+      "g": "merge-ready-pr-delivery",
+      "lvl": "4★"
+    },
+    "leaving-pr-comments": {
+      "c": "t3dotgg",
+      "t": "Leaving PR Comments",
+      "d": "Formats and posts concise, structured, line-anchored pull request review comments and summaries.",
+      "g": "format-output",
+      "lvl": "2★"
+    },
+    "modernize": {
+      "c": "t3dotgg",
+      "t": "Modernize",
+      "d": "Reassesses an aging pull request against current base-branch architecture and competing changes to recommend rebase-and-verify, rework, or closure.",
+      "g": "stale-pr-reconciliation",
+      "lvl": "3★"
+    },
+    "sol-loop": {
+      "c": "t3dotgg",
+      "t": "Sol Loop",
+      "d": "Iterative code-review loop that addresses reviewer and review-bot feedback with technical verification until all threads and checks converge.",
+      "g": "receiving-code-review",
+      "lvl": "4★"
+    },
+    "takeover": {
+      "c": "t3dotgg",
+      "t": "Takeover",
+      "d": "Takes over an existing pull request branch, evaluates open review feedback and CI state, resolves remaining issues, and prepares the branch for merge.",
+      "g": "finishing-a-development-branch",
+      "lvl": "3★"
+    },
+    "tstack": {
+      "c": "t3dotgg",
+      "t": "T-Stack (PR Lifecycle Suite)",
+      "d": "Theo's 9-skill pull request lifecycle suite covering authoring, structured review comments, multi-agent debate, iterative reviewer loops, CI monitoring, stale-PR reconciliation, branch takeover, and autonomous or human-gated merge delivery.",
+      "g": "pr-lifecycle-orchestration",
+      "lvl": "4★"
+    },
+    "qt-qml-review": {
+      "c": "theqtcompanyrnd",
+      "t": "Qt Qml Review",
+      "d": "Invoke when the user asks to review, check, audit, or look over Qt6 QML code -- or suggest before committing. Runs deterministic linting (48+ rules) then deep-analysis agents (scaled to the size of the change) covering bindings, layout, loaders, delegates, sta",
+      "g": "code-review-pipeline",
+      "lvl": "3★"
+    },
+    "trail-code": {
+      "c": "trailhq",
+      "t": "Graft",
+      "d": "This repo is indexed by graft/. For ANY task here, whether understanding how something works, finding where code lives, tracing what calls a symbol or what a change breaks, or scoping an edit, get your context from graft before grepping or reading source files",
+      "g": "codebase-graph-retrieval",
+      "lvl": "4★"
     },
     "unittest-generator": {
       "c": "upsonic",
@@ -2190,60 +3205,114 @@
       "t": "Vercel React Best Practices",
       "d": "Optimizes component rendering, data fetching, and bundle composition in React applications while preserving requested behavior.",
       "g": "react-performance-optimization",
-      "lvl": "3★"
+      "lvl": "4★"
+    },
+    "anatomy": {
+      "c": "wheresryan22",
+      "t": "Anatomy",
+      "d": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct paint",
+      "g": "interactive-mechanism-illustration",
+      "lvl": "4★"
     },
     "hermes-tweet": {
       "c": "xquik-dev",
       "t": "Hermes Tweet",
       "d": "Installable Hermes Agent skill and plugin for X/Twitter search, reply reading, user lookup, monitoring, follower export, and approval-gated write actions.",
       "g": "x-twitter-automation",
-      "lvl": "3★"
+      "lvl": "2★"
     },
-    "orchestkit-rag": {
+    "rag-retrieval": {
       "c": "yonatangross",
       "t": "The Knowledge Architect",
       "d": "Production-grade RAG retrieval skill covering 30+ patterns including core pipeline composition, HyDE query expansion, pgvector hybrid search, cross-encoder reranking, multimodal chunking, and agentic self-RAG and corrective-RAG loops.",
       "g": "rag-pipeline",
       "lvl": "1★"
     },
-    "mcp-tool-developer": {
-      "c": "yundu-ai",
-      "t": "mcp-tool-developer",
-      "d": "Build Model Context Protocol (MCP) servers and tools from scratch. Full-stack MCP development with TypeScript/Python, testing, deployment, and registry publishing.",
-      "g": "mcp-integration",
-      "lvl": "1★"
+    "ledger-tasks-yylo": {
+      "c": "yylo-dev",
+      "t": "Ledger Tasks (yylo)",
+      "d": "Comprehensive guide for using YYLO Ledger task management — a Kanban board and task state stored as hash-chained Markdown inside the repository (no hosted tracker). Covers create/list/search/get/mark/update/archive, dependency management (deps/ready/order), hi",
+      "g": "project-management",
+      "lvl": "2★"
+    },
+    "plan-ledger-tasks-yylo": {
+      "c": "yylo-dev",
+      "t": "Plan Ledger Tasks Yylo",
+      "d": "Create a concise Product Development Requirement and one or more implementation-sized YYLO Ledger tasks when the user explicitly asks to plan or register work.",
+      "g": "project-management",
+      "lvl": "2★"
+    },
+    "reverse-skill": {
+      "c": "zhaoxuya520",
+      "t": "Reverse Skill Router",
+      "d": "Routes reverse engineering, exploitation, penetration testing, malware, mobile, firmware, browser automation, documentation, and security tasks to the appropriate specialist skill.",
+      "g": "security-audit",
+      "lvl": "4★"
     }
   },
   "slugToContributor": {
     "pytest-patterns": "0xdarkmatter",
     "design-extract": "Manavarya09",
-    "plan-decompose-gh-plan-cascade": "Taoidle",
     "agent-skills": "addy-osmani",
+    "api-and-interface-design": "addy-osmani",
+    "browser-testing-with-devtools": "addy-osmani",
+    "ci-cd-and-automation": "addy-osmani",
     "code-review-and-quality": "addy-osmani",
     "code-simplification": "addy-osmani",
+    "constraint-driven-development": "addy-osmani",
+    "context-engineering": "addy-osmani",
+    "debugging-and-error-recovery": "addy-osmani",
+    "deprecation-and-migration": "addy-osmani",
+    "documentation-and-adrs": "addy-osmani",
+    "doubt-driven-development": "addy-osmani",
+    "frontend-ui-engineering": "addy-osmani",
+    "git-workflow-and-versioning": "addy-osmani",
+    "idea-refine": "addy-osmani",
     "incremental-implementation": "addy-osmani",
+    "interview-me": "addy-osmani",
+    "observability-and-instrumentation": "addy-osmani",
     "performance-optimization": "addy-osmani",
     "planning-and-task-breakdown": "addy-osmani",
+    "security-and-hardening": "addy-osmani",
     "shipping-and-launch": "addy-osmani",
+    "source-driven-development": "addy-osmani",
     "spec-driven-development": "addy-osmani",
     "test-driven-development": "addy-osmani",
+    "causal-inference": "aj-geddes",
     "pptx": "anthropic",
     "skill-creator": "anthropic",
     "brand-guidelines": "anthropics",
     "canvas-design": "anthropics",
+    "creating-financial-models": "anthropics",
     "log-to-daily": "aplaceforallmystuff",
+    "find-quotes": "arcmira",
     "i-have-adhd": "ayghri",
+    "autoresearch-universal": "balukosuri",
     "watch": "bradautomates",
     "browser-harness": "browser-use",
     "browse": "browserbase",
     "evidence-attestation": "caioribeiroclw-pixel",
-    "plan-decompose-gh-wallfacer": "changkun",
-    "autonomous-swe": "devin-ai",
+    "diagram-design": "cathrynlavery",
+    "product-design-harness": "cis2042",
+    "ego-browser": "citrolabs",
     "ponytail": "dietrichgebert",
     "agent-fusion": "disler",
     "auto-review": "disler",
     "opinion": "disler",
     "plan-synthesis": "disler",
+    "compliance": "dralgorhythm",
+    "animate-expo": "emilkowalski",
+    "animate": "emilkowalski",
+    "animation-performance": "emilkowalski",
+    "apple-design": "emilkowalski",
+    "break-ui": "emilkowalski",
+    "emil-design-eng": "emilkowalski",
+    "find-animation-opportunities": "emilkowalski",
+    "improve-animations": "emilkowalski",
+    "mobile-native": "emilkowalski",
+    "prototype": "emilkowalski",
+    "review-animations": "emilkowalski",
+    "write-swift": "emilkowalski",
     "attendees": "favorchurch",
     "count-checkin-by-church": "favorchurch",
     "export-attendees": "favorchurch",
@@ -2254,24 +3323,52 @@
     "triage-conference": "favorchurch",
     "update-unique-churches": "favorchurch",
     "firecrawl-build-interact": "firecrawl",
-    "firecrawl-build-onboarding": "firecrawl",
     "firecrawl-build-scrape": "firecrawl",
     "firecrawl-build-search": "firecrawl",
+    "firecrawl-build": "firecrawl",
     "firecrawl-research-index": "firecrawl",
     "firecrawl-skills": "firecrawl",
     "ci-churn": "gaia-research",
     "cost": "gaia-research",
     "fuse": "gaia-research",
-    "gaia-triage": "gaiabot",
-    "repo-docs-before-pr": "gaiabot",
+    "academic-verify": "garrytan",
+    "archive-crawler": "garrytan",
+    "article-enrichment": "garrytan",
+    "ask-user": "garrytan",
     "benchmark-models": "garrytan",
     "benchmark": "garrytan",
+    "blog-ingest": "garrytan",
+    "book-mirror": "garrytan",
+    "brain-ingest-gate": "garrytan",
+    "brain-link-discipline": "garrytan",
+    "brain-ops": "garrytan",
+    "brain-pdf": "garrytan",
+    "brain-taxonomist": "garrytan",
+    "briefing": "garrytan",
+    "bulk-ingestion": "garrytan",
     "canary": "garrytan",
+    "capture": "garrytan",
     "careful": "garrytan",
+    "chat-connectors": "garrytan",
+    "citation-fixer": "garrytan",
+    "citation-graph-ingest": "garrytan",
     "codex": "garrytan",
+    "cold-start": "garrytan",
+    "company-brainify": "garrytan",
+    "concept-synthesis": "garrytan",
+    "context-audit": "garrytan",
     "context-restore": "garrytan",
     "context-save": "garrytan",
+    "conversation-archive": "garrytan",
+    "correction-pipeline": "garrytan",
+    "cron-scheduler": "garrytan",
+    "cross-modal-review": "garrytan",
     "cso": "garrytan",
+    "daily-task-manager": "garrytan",
+    "daily-task-prep": "garrytan",
+    "data-loss-gate": "garrytan",
+    "data-research": "garrytan",
+    "db-repair": "garrytan",
     "design-consultation": "garrytan",
     "design-html": "garrytan",
     "design-review": "garrytan",
@@ -2279,38 +3376,70 @@
     "devex-review": "garrytan",
     "document-generate": "garrytan",
     "document-release": "garrytan",
+    "draft-in-voice": "garrytan",
+    "eiirp": "garrytan",
+    "enrich": "garrytan",
+    "fact-check": "garrytan",
     "freeze": "garrytan",
+    "frontmatter-guard": "garrytan",
+    "functional-area-resolver": "garrytan",
     "garrytan": "garrytan",
-    "gstack-upgrade": "garrytan",
+    "gbrain": "garrytan",
+    "google-loops": "garrytan",
     "gstack": "garrytan",
     "guard": "garrytan",
     "health": "garrytan",
+    "idea-ingest": "garrytan",
+    "idea-lineage": "garrytan",
+    "ingest": "garrytan",
     "investigate": "garrytan",
     "land-and-deploy": "garrytan",
     "landing-report": "garrytan",
     "learn": "garrytan",
     "make-pdf": "garrytan",
+    "mcp-access": "garrytan",
+    "measure-before-you-fix": "garrytan",
+    "media-ingest": "garrytan",
+    "meeting-ingestion": "garrytan",
+    "minion-orchestrator": "garrytan",
     "office-hours": "garrytan",
     "open-gstack-browser": "garrytan",
     "pair-agent": "garrytan",
+    "perplexity-research": "garrytan",
     "plan-ceo-review": "garrytan",
     "plan-design-review": "garrytan",
     "plan-devex-review": "garrytan",
     "plan-eng-review": "garrytan",
     "plan-tune": "garrytan",
+    "postgres-adopt": "garrytan",
+    "publish": "garrytan",
     "qa-only": "garrytan",
     "qa": "garrytan",
+    "query": "garrytan",
+    "remote-mcp": "garrytan",
+    "repo-architecture": "garrytan",
+    "reports": "garrytan",
+    "research-compendium": "garrytan",
+    "resolve-before-asking": "garrytan",
     "retro": "garrytan",
     "review": "garrytan",
+    "schema-author": "garrytan",
+    "schema-unify": "garrytan",
     "scrape": "garrytan",
-    "setup-browser-cookies": "garrytan",
-    "setup-deploy": "garrytan",
-    "setup-gbrain": "garrytan",
     "ship": "garrytan",
+    "signal-detector": "garrytan",
+    "skill-autobench": "garrytan",
+    "skill-optimizer": "garrytan",
     "skillify": "garrytan",
-    "sync-gbrain": "garrytan",
+    "skillpack-harvest": "garrytan",
+    "smoke-test": "garrytan",
+    "soul-audit": "garrytan",
+    "strategic-reading": "garrytan",
+    "testing": "garrytan",
+    "two-tier-extraction": "garrytan",
     "unfreeze": "garrytan",
-    "codeburn": "getagentseal",
+    "voice-note-ingest": "garrytan",
+    "webhook-transforms": "garrytan",
     "readme-generator": "glincker",
     "alphafold-database-fetch-and-analyze": "google-deepmind",
     "alphagenome-single-variant-analysis": "google-deepmind",
@@ -2342,25 +3471,39 @@
     "pymol": "google-deepmind",
     "quickgo-database": "google-deepmind",
     "reactome-database": "google-deepmind",
-    "science_skills_common": "google-deepmind",
     "string-database": "google-deepmind",
     "ucsc-conservation-and-tfbs": "google-deepmind",
     "unibind-database": "google-deepmind",
     "uniprot-database": "google-deepmind",
     "uv": "google-deepmind",
     "workflow-skill-creator": "google-deepmind",
-    "notte-browser": "gooseworks",
-    "discuss-phase": "gsd-build",
-    "execute-phase": "gsd-build",
-    "get-shit-done": "gsd-build",
-    "plan-phase": "gsd-build",
-    "verify-work": "gsd-build",
+    "browser-automation-notte": "gooseworks",
+    "embedded-captions": "heygen-com",
+    "faceless-explainer": "heygen-com",
+    "figma": "heygen-com",
+    "general-video": "heygen-com",
+    "hyperframes-animation": "heygen-com",
+    "hyperframes-audio": "heygen-com",
+    "hyperframes-cli": "heygen-com",
+    "hyperframes-core": "heygen-com",
+    "hyperframes-creative": "heygen-com",
+    "hyperframes-keyframes": "heygen-com",
+    "hyperframes-registry": "heygen-com",
+    "hyperframes": "heygen-com",
+    "media-use": "heygen-com",
+    "motion-graphics": "heygen-com",
+    "music-to-video": "heygen-com",
+    "pr-to-video": "heygen-com",
+    "product-launch-video": "heygen-com",
+    "slideshow": "heygen-com",
+    "talking-head-recut": "heygen-com",
+    "auto-office": "hikari9",
+    "office-submit": "hikari9",
     "hf-cli": "huggingface",
     "huggingface-datasets": "huggingface",
     "huggingface-llm-trainer": "huggingface",
     "huggingface-papers": "huggingface",
     "huggingface-vision-trainer": "huggingface",
-    "semantic-cache": "huggingface",
     "transformers-js": "huggingface",
     "database-engineer": "intelligentcode-ai",
     "devops-engineer": "intelligentcode-ai",
@@ -2370,6 +3513,7 @@
     "requirements-engineer": "intelligentcode-ai",
     "security-engineer": "intelligentcode-ai",
     "user-tester": "intelligentcode-ai",
+    "create-plugin": "jpoutrin",
     "caveman": "juliusbrussee",
     "deepchem": "k-dense-ai",
     "pymc": "k-dense-ai",
@@ -2381,15 +3525,30 @@
     "stable-baselines3": "k-dense-ai",
     "torch-geometric": "k-dense-ai",
     "transformers": "k-dense-ai",
-    "autoresearch-universal": "karpathy",
+    "inventory-optimization": "kishorkukreja",
     "backend-code-review": "langgenius",
     "component-refactoring": "langgenius",
     "e2e-cucumber-playwright": "langgenius",
     "frontend-code-review": "langgenius",
     "frontend-testing": "langgenius",
-    "upgrade-laravel-v13": "laravel",
+    "brag": "latent-spaces",
+    "brandkit": "leonxlnx",
+    "brutalist-skill": "leonxlnx",
+    "cook": "leonxlnx",
+    "gpt-tasteskill": "leonxlnx",
+    "image-to-code-skill": "leonxlnx",
+    "imagegen-frontend-mobile": "leonxlnx",
+    "imagegen-frontend-web": "leonxlnx",
+    "minimalist-skill": "leonxlnx",
+    "output-skill": "leonxlnx",
+    "redesign-skill": "leonxlnx",
+    "soft-skill": "leonxlnx",
+    "stitch-skill": "leonxlnx",
+    "taste-skill": "leonxlnx",
+    "unlazy": "leonxlnx",
     "nielsen-heuristics-audit": "martin-stepanoski",
     "ask-matt": "mattpocock",
+    "code-review": "mattpocock",
     "codebase-design": "mattpocock",
     "diagnose": "mattpocock",
     "diagnosing-bugs": "mattpocock",
@@ -2404,23 +3563,27 @@
     "implement": "mattpocock",
     "improve-codebase-architecture": "mattpocock",
     "migrate-to-shoehorn": "mattpocock",
+    "misc": "mattpocock",
     "obsidian-vault": "mattpocock",
     "personal": "mattpocock",
     "productivity": "mattpocock",
-    "prototype": "mattpocock",
+    "research": "mattpocock",
     "resolving-merge-conflicts": "mattpocock",
     "scaffold-exercises": "mattpocock",
-    "setup-matt-pocock-skills": "mattpocock",
     "setup-pre-commit": "mattpocock",
     "skills": "mattpocock",
     "tdd": "mattpocock",
     "teach": "mattpocock",
-    "to-issues": "mattpocock",
-    "to-prd": "mattpocock",
+    "to-questionnaire": "mattpocock",
+    "to-spec": "mattpocock",
+    "to-tickets": "mattpocock",
     "triage": "mattpocock",
     "ubiquitous-language": "mattpocock",
+    "wait-what": "mattpocock",
+    "wayfinder": "mattpocock",
+    "wizard": "mattpocock",
     "write-a-skill": "mattpocock",
-    "writing-great-skills": "mattpocock",
+    "writing-for-agents": "mattpocock",
     "zoom-out": "mattpocock",
     "gaia-audit": "mbtiongson1",
     "gaia-bot-curate": "mbtiongson1",
@@ -2428,15 +3591,17 @@
     "gaia-curation-review": "mbtiongson1",
     "gaia-docs-sync": "mbtiongson1",
     "gaia-draft-curate": "mbtiongson1",
-    "gaia-integrity": "mbtiongson1",
     "gaia-meta-audit": "mbtiongson1",
     "gaia-preview": "mbtiongson1",
-    "gaia-wiki-sync": "mbtiongson1",
+    "gaia-triage": "mbtiongson1",
     "graphify-triage": "mbtiongson1",
+    "context-mode": "mksglu",
     "last30days": "mvanhorn",
+    "scroll-craft": "nateherkai",
     "ui-ux-pro-max": "nextlevelbuilder",
     "open-design": "nexu-io",
     "feed-monitoring": "nousresearch",
+    "accelerated-computing-cudf": "nvidia",
     "brainstorming": "obra",
     "dispatching-parallel-agents": "obra",
     "executing-plans": "obra",
@@ -2449,8 +3614,14 @@
     "using-git-worktrees": "obra",
     "verification-before-completion": "obra",
     "writing-plans": "obra",
-    "few-shot-learning": "openai",
-    "self-consistency": "openai",
+    "writing-skills": "obra",
+    "synthetic-data": "omer-metin",
+    "get-shit-done": "open-gsd",
+    "gsd-discuss-phase": "open-gsd",
+    "gsd-execute-phase": "open-gsd",
+    "gsd-plan-phase": "open-gsd",
+    "gsd-ship": "open-gsd",
+    "gsd-verify-work": "open-gsd",
     "scroll-world": "oso95",
     "agent-reach": "panniantong",
     "impeccable": "pbakaus",
@@ -2466,7 +3637,6 @@
     "remotion-render": "remotion-dev",
     "remotion-saas": "remotion-dev",
     "remotion-studio": "remotion-dev",
-    "remotion-upgrade": "remotion-dev",
     "implement-with-discernment": "rico-favor",
     "agentdb-advanced": "ruvnet",
     "agentdb-learning": "ruvnet",
@@ -2522,15 +3692,29 @@
     "mcp-builder": "sickn33",
     "n8n-mcp-tools-expert": "sickn33",
     "readme-generate": "spring-ai",
-    "dspy": "stanfordnlp",
     "supabase-postgres-best-practices": "supabase",
     "supabase": "supabase",
+    "babysit-pr": "t3dotgg",
+    "council": "t3dotgg",
+    "file-pr": "t3dotgg",
+    "full-send": "t3dotgg",
+    "full-stop": "t3dotgg",
+    "leaving-pr-comments": "t3dotgg",
+    "modernize": "t3dotgg",
+    "sol-loop": "t3dotgg",
+    "takeover": "t3dotgg",
+    "tstack": "t3dotgg",
+    "qt-qml-review": "theqtcompanyrnd",
+    "trail-code": "trailhq",
     "unittest-generator": "upsonic",
     "find-skills": "vercel",
     "vercel-react-best-practices": "vercel-labs",
+    "anatomy": "wheresryan22",
     "hermes-tweet": "xquik-dev",
-    "orchestkit-rag": "yonatangross",
-    "mcp-tool-developer": "yundu-ai"
+    "rag-retrieval": "yonatangross",
+    "ledger-tasks-yylo": "yylo-dev",
+    "plan-ledger-tasks-yylo": "yylo-dev",
+    "reverse-skill": "zhaoxuya520"
   },
   "unlinkedSlugs": []
 }

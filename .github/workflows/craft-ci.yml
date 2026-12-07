@@ -1,6 +1,7 @@
 name: craft-ci
 
 on:
+  workflow_dispatch: {}
   pull_request:
     paths:
       - 'lib/craft/**'
