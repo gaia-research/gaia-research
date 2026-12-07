@@ -2907,6 +2907,159 @@
       "derivatives": []
     },
     {
+      "id": "st-redesign-a1-arbor-plate-hell-1600x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a1-arbor-plate-hell/st-redesign-a1-arbor-plate-hell-1600x1200.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "bd075de2d3d1444c002bf07930135b6632c4cd1f1beaaf7fdd5ee84897340721",
+      "bytes": 77564,
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a1-arbor-plate-hell-900x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a1-arbor-plate-hell/st-redesign-a1-arbor-plate-hell-900x1200.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "d415c162af4d36a247f004ad1dd1c0b71e8ef5f6facc4816767b38ed70230094",
+      "bytes": 67912,
+      "dimensions": {
+        "width": 900,
+        "height": 1200
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a2-hall-stage-2560x1440",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a2-hall-stage/st-redesign-a2-hall-stage-2560x1440.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "a44ab026fc3fee00807b882af5b118904be45689fc05eef01465b0b21c2d404f",
+      "bytes": 13342,
+      "dimensions": {
+        "width": 2560,
+        "height": 1440
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a2-hall-stage-900x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a2-hall-stage/st-redesign-a2-hall-stage-900x1200.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "979f4308b1941d7474064858bd51fad07af155fcc2ebe4d000f952effbdc6716",
+      "bytes": 5414,
+      "dimensions": {
+        "width": 900,
+        "height": 1200
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a3-observatory-floor-1600x1600",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb",
+      "bytes": 144462,
+      "dimensions": {
+        "width": 1600,
+        "height": 1600
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-112",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-112.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "e2da03adcd10dc4a0d4e82d76d92127e49b8e3baf38ef368a7853f44718b1e58",
+      "bytes": 5798,
+      "dimensions": {
+        "width": 112,
+        "height": 112
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-192",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-192.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "a72785f89fa9590292504e8eb1e0330c9208f6a2b8ce1808f1bb21ba9e5c9a32",
+      "bytes": 8340,
+      "dimensions": {
+        "width": 192,
+        "height": 192
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-320",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-320.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2",
+      "bytes": 13506,
+      "dimensions": {
+        "width": 320,
+        "height": 320
+      },
+      "derivatives": []
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-flat",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-flat.svg",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research asset workflow",
+      "alt": "",
+      "sha256": "8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa",
+      "bytes": 2806,
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "derivatives": []
+    },
+    {
       "id": "the-right-to-ship-editorial-thumbnail",
       "path": "assets/generated/the-right-to-ship-editorial-thumbnail.webp",
       "kind": "illustration",
