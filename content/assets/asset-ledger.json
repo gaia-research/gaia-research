@@ -2907,6 +2907,168 @@
       "derivatives": []
     },
     {
+      "id": "st-redesign-a1-arbor-plate-hell-1600x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a1-arbor-plate-hell/st-redesign-a1-arbor-plate-hell-1600x1200.webp",
+      "kind": "hero-illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), Blender 4.3.2 deterministic render",
+      "alt": "Arbor's circuit-trace tree in black ink on paper, with a red trunk filament, terminal rings and angular shards (1600x1200 desktop WebP).",
+      "sha256": "bd075de2d3d1444c002bf07930135b6632c4cd1f1beaaf7fdd5ee84897340721",
+      "bytes": 77564,
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (3200x2400, 983881 B, SHA-256 7167cb94e086c0c3f088cb223a353102ebfb5bdab6762501ba4d0f5347731cd6): https://drive.google.com/file/d/1wQ3hFc3loNJVOsdeDFrHSdC2R2CrCpBj/view. Editable Blender candidate (SHA-256 665091a831fde56f010fde7475661e80226eb3d6208e708f81be9eabe07a172f): https://drive.google.com/file/d/1GhSi1TGmoJP_7JHVG4YMtwdmGW5U9w28/view."
+    },
+    {
+      "id": "st-redesign-a1-arbor-plate-hell-900x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a1-arbor-plate-hell/st-redesign-a1-arbor-plate-hell-900x1200.webp",
+      "kind": "hero-illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), Blender 4.3.2 deterministic render",
+      "alt": "Arbor's circuit-trace tree in black ink on paper, with a red trunk filament, terminal rings and angular shards (900x1200 mobile WebP).",
+      "sha256": "d415c162af4d36a247f004ad1dd1c0b71e8ef5f6facc4816767b38ed70230094",
+      "bytes": 67912,
+      "dimensions": {
+        "width": 900,
+        "height": 1200
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (3200x2400, 983881 B, SHA-256 7167cb94e086c0c3f088cb223a353102ebfb5bdab6762501ba4d0f5347731cd6): https://drive.google.com/file/d/1wQ3hFc3loNJVOsdeDFrHSdC2R2CrCpBj/view. Editable Blender candidate (SHA-256 665091a831fde56f010fde7475661e80226eb3d6208e708f81be9eabe07a172f): https://drive.google.com/file/d/1GhSi1TGmoJP_7JHVG4YMtwdmGW5U9w28/view."
+    },
+    {
+      "id": "st-redesign-a2-hall-stage-2560x1440",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a2-hall-stage/st-redesign-a2-hall-stage-2560x1440.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), Blender 4.3.2 deterministic render",
+      "alt": "An empty, low umber stone plinth with incised rings and a soft oval of warm light (2560x1440 desktop WebP).",
+      "sha256": "a44ab026fc3fee00807b882af5b118904be45689fc05eef01465b0b21c2d404f",
+      "bytes": 13342,
+      "dimensions": {
+        "width": 2560,
+        "height": 1440
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (3840x2160, 609930 B, SHA-256 bf93982da65766ccb29d094a8d29b999045078521d12da55c202b411819ef596): https://drive.google.com/file/d/1GEa4EYZYWmsV23JjDW2yU_4Q-3QXsPw5/view. Editable Blender candidate (SHA-256 9e29c50cecd1f7232c74db674ef68f7e2552a1c88b2b8af47ac5e4ba062ead71): https://drive.google.com/file/d/1fHZOpdrbLW3tVrGCHaOogv5HrUNgN7tM/view."
+    },
+    {
+      "id": "st-redesign-a2-hall-stage-900x1200",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a2-hall-stage/st-redesign-a2-hall-stage-900x1200.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), Blender 4.3.2 deterministic render",
+      "alt": "An empty, low umber stone plinth with incised rings and a soft oval of warm light (900x1200 mobile WebP).",
+      "sha256": "979f4308b1941d7474064858bd51fad07af155fcc2ebe4d000f952effbdc6716",
+      "bytes": 5414,
+      "dimensions": {
+        "width": 900,
+        "height": 1200
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (3840x2160, 609930 B, SHA-256 bf93982da65766ccb29d094a8d29b999045078521d12da55c202b411819ef596): https://drive.google.com/file/d/1GEa4EYZYWmsV23JjDW2yU_4Q-3QXsPw5/view. Editable Blender candidate (SHA-256 9e29c50cecd1f7232c74db674ef68f7e2552a1c88b2b8af47ac5e4ba062ead71): https://drive.google.com/file/d/1fHZOpdrbLW3tVrGCHaOogv5HrUNgN7tM/view."
+    },
+    {
+      "id": "st-redesign-a3-observatory-floor-1600x1600",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Hydrogen (AGY image-generator), Nano Banana 2 per founder attestation 2026-11-26 (no model preflight available)",
+      "alt": "Top-down view of a circular observatory dark polished stone floor with engraved compass ring and three dome-slit light beams at 180 (gold), 300 (sky-blue/magenta), and 60 (prismatic) degrees.",
+      "sha256": "d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb",
+      "bytes": 144462,
+      "dimensions": {
+        "width": 1600,
+        "height": 1600
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (3000x3000, 9078549 B, SHA-256 ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a): https://drive.google.com/file/d/1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e/view. Rotated 180 deg deterministically to match Observatory.dc.html slit angles; exported at quality 86 via export-responsive.ts."
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-112",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-112.webp",
+      "kind": "logo",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), canonical Diamond Seal and EB Garamond SemiBold, deterministic SVG",
+      "alt": "Raised EB Garamond G in a bevelled warm-gold diamond with a dark umber recess (112x112 WebP).",
+      "sha256": "e2da03adcd10dc4a0d4e82d76d92127e49b8e3baf38ef368a7853f44718b1e58",
+      "bytes": 5798,
+      "dimensions": {
+        "width": 112,
+        "height": 112
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (1024x1024, 57189 B, SHA-256 4c5d0773a717cac729447b64930ce672fabffcef593d82b55ea376dcdbcfa741): https://drive.google.com/file/d/1PF_vgzzZb6VDMvwg57w-35aYM9IZnpMQ/view."
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-192",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-192.webp",
+      "kind": "logo",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), canonical Diamond Seal and EB Garamond SemiBold, deterministic SVG",
+      "alt": "Raised EB Garamond G in a bevelled warm-gold diamond with a dark umber recess (192x192 WebP).",
+      "sha256": "a72785f89fa9590292504e8eb1e0330c9208f6a2b8ce1808f1bb21ba9e5c9a32",
+      "bytes": 8340,
+      "dimensions": {
+        "width": 192,
+        "height": 192
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (1024x1024, 57189 B, SHA-256 4c5d0773a717cac729447b64930ce672fabffcef593d82b55ea376dcdbcfa741): https://drive.google.com/file/d/1PF_vgzzZb6VDMvwg57w-35aYM9IZnpMQ/view."
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-320",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-320.webp",
+      "kind": "logo",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), canonical Diamond Seal and EB Garamond SemiBold, deterministic SVG",
+      "alt": "Raised EB Garamond G in a bevelled warm-gold diamond with a dark umber recess (320x320 WebP).",
+      "sha256": "af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2",
+      "bytes": 13506,
+      "dimensions": {
+        "width": 320,
+        "height": 320
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (1024x1024, 57189 B, SHA-256 4c5d0773a717cac729447b64930ce672fabffcef593d82b55ea376dcdbcfa741): https://drive.google.com/file/d/1PF_vgzzZb6VDMvwg57w-35aYM9IZnpMQ/view."
+    },
+    {
+      "id": "st-redesign-a5-keystone-ygg-flat",
+      "path": "assets/generated/skill-tree-redesign/st-redesign-a5-keystone-ygg/st-redesign-a5-keystone-ygg-flat.svg",
+      "kind": "logo",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Sol (Codex), canonical Diamond Seal and EB Garamond SemiBold, deterministic SVG",
+      "alt": "Flat two-tone gold Yggdrasil Diamond Seal SVG fallback.",
+      "sha256": "8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa",
+      "bytes": 2806,
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "derivatives": [],
+      "notes": "Approved under founder verdict FD-04 (2026-12-06); WebP-only policy (#344) keeps PNG masters external. Private PNG master (1024x1024, 57189 B, SHA-256 4c5d0773a717cac729447b64930ce672fabffcef593d82b55ea376dcdbcfa741): https://drive.google.com/file/d/1PF_vgzzZb6VDMvwg57w-35aYM9IZnpMQ/view."
+    },
+    {
       "id": "the-right-to-ship-editorial-thumbnail",
       "path": "assets/generated/the-right-to-ship-editorial-thumbnail.webp",
       "kind": "illustration",
