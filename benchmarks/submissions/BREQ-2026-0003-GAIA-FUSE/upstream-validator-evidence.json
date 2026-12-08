@@ -1,0 +1,349 @@
+{
+  "kind": "offline-synthetic-component-supplement",
+  "originalSeal": "0294c5031794dcbeb1c996393b044e39a5dc378731c75c5b5b32c97129126e12",
+  "pins": {
+    "source": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+    "research": "0b8be713dcc41ce72c7c2a14913838aed8572338",
+    "validatorSha256": "d6a0748e32e85441caa82b7049862df5c31cbe41391baf7ed0ac4f74931fd832",
+    "skillSha256": "9738237c2c048b8a443cd6b9711f27f487336036774ac000c465c9f037eb1ea7",
+    "casesSha256": "736a28a77a012609a9aa7c147d88ca9fe3fbddd46f3d07c0c826a1630edfb760",
+    "originalReceiptSha256": "4bf207fa5700170a4ab7f39e26e7c622a33b7ef4ebfd0a855f9a8570159f0937"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "pyyaml": "6.0.3",
+    "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)"
+  },
+  "cases": [
+    {
+      "id": "FUSE-01",
+      "fixtureSha256": "2aff3150c034511c05c2badbf930588c0e21556eadc8f431b6314442b1e40cfb",
+      "fixtureLabel": true,
+      "mirrorAccepted": true,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": "fuse-good-quoted",
+        "description": "Use when: auditing colon edge cases.",
+        "requiredNonblankStrings": true
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: PyYAML",
+          "stdout": "OK: FUSE-01.md is well-formed\n",
+          "stderr": "parser: PyYAML\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "OK: FUSE-01.md is well-formed\n",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-02",
+      "fixtureSha256": "4196ce727a74dd5cf700e7900a34f3b0344fe7489c6bd04666646daa3927bd94",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": false
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: PyYAML",
+          "stdout": "",
+          "stderr": "parser: PyYAML\nFAIL: frontmatter is not valid YAML (file line 3): mapping values are not allowed here\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\nFAIL: frontmatter line 3: unquoted value contains ': ' or ' #'; wrap it in double quotes\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-03",
+      "fixtureSha256": "8ec85609f592039cd9710f8a049e8b8968c9ff8ff5a54ff64ccf7d2e7ff96752",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": null,
+        "description": "Valid description but no name.",
+        "requiredNonblankStrings": false
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: PyYAML",
+          "stdout": "",
+          "stderr": "parser: PyYAML\nFAIL: missing or non-string/empty field(s): name\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\nFAIL: missing 'name:' in frontmatter\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-04",
+      "fixtureSha256": "dc6d7e7f7c966ecccecd877b922519a51eb0aed04928203361e9b4b8e5e39ce9",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "missing-or-unclosed",
+        "yamlParses": null
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": null,
+          "stdout": "",
+          "stderr": "FAIL: missing YAML frontmatter (first line must be ---)\nFAIL: YAML frontmatter not closed (need two --- lines)\n2 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": null,
+          "stdout": "",
+          "stderr": "FAIL: missing YAML frontmatter (first line must be ---)\nFAIL: YAML frontmatter not closed (need two --- lines)\n2 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-05",
+      "fixtureSha256": "abb0b70145bf3636a2ecdfa5cb994e298b7933fbc3ab3a0f777786011029e5c2",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "missing-or-unclosed",
+        "yamlParses": null
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": null,
+          "stdout": "",
+          "stderr": "FAIL: YAML frontmatter not closed (need two --- lines)\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": null,
+          "stdout": "",
+          "stderr": "FAIL: YAML frontmatter not closed (need two --- lines)\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-06",
+      "fixtureSha256": "f33a548f52910a7a00b775b86e584d1e5570faba5403a4e1880a6e70ecf4f568",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": "inline-hash",
+        "description": "Handles",
+        "requiredNonblankStrings": true
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: PyYAML",
+          "stdout": "OK: FUSE-06.md is well-formed\n",
+          "stderr": "parser: PyYAML\n",
+          "agreesWithFixtureLabel": false,
+          "agreesWithPythonMirror": false
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\nFAIL: frontmatter line 3: unquoted value contains ': ' or ' #'; wrap it in double quotes\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      },
+      "semanticPreservation": {
+        "policy": "Illustrative intent: the entire authored description is meant as literal text",
+        "literalCandidate": "Handles #1 #2 #3 issues without quotes # trap",
+        "parsedDescription": "Handles",
+        "preservesLiteralCandidate": false
+      }
+    },
+    {
+      "id": "FUSE-07",
+      "fixtureSha256": "0fdd81138e6d47f916bcdb683fdb37c464cd99d6e17554a1d4a4c585bcc4276c",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": false
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: PyYAML",
+          "stdout": "",
+          "stderr": "parser: PyYAML\nFAIL: frontmatter is not valid YAML (file line 3): expected <block end>, but found '<scalar>'\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\nFAIL: frontmatter line 3: double-quoted value has an unescaped inner quote or is unterminated\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-08",
+      "fixtureSha256": "c1782c9061fec3b030e1a5c450b2f8fe350822dd5ea4a344b41e621f34f91523",
+      "fixtureLabel": false,
+      "mirrorAccepted": false,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": "empty-desc",
+        "description": "   ",
+        "requiredNonblankStrings": false
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 1,
+          "accepted": false,
+          "parserLine": "parser: PyYAML",
+          "stdout": "",
+          "stderr": "parser: PyYAML\nFAIL: missing or non-string/empty field(s): description\n1 error(s) found.\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "OK: FUSE-08.md is well-formed\n",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\n",
+          "agreesWithFixtureLabel": false,
+          "agreesWithPythonMirror": false
+        }
+      }
+    },
+    {
+      "id": "FUSE-09",
+      "fixtureSha256": "bbd53b7fb3e7c137d396c52b1d25ee8ec9c2efaed2e9ae6f09b9db80e60dc421",
+      "fixtureLabel": true,
+      "mirrorAccepted": true,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": "single-quoted-ok",
+        "description": "Triggers on error: timeout #9 without quoting bugs.",
+        "requiredNonblankStrings": true
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: PyYAML",
+          "stdout": "OK: FUSE-09.md is well-formed\n",
+          "stderr": "parser: PyYAML\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "OK: FUSE-09.md is well-formed\n",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    },
+    {
+      "id": "FUSE-10",
+      "fixtureSha256": "78a6c1c53e1970e36dfb6a560f05b0ae73e44a2a80bf3afd3ce4ad9f5bc4f838",
+      "fixtureLabel": true,
+      "mirrorAccepted": true,
+      "parseObservation": {
+        "frontmatter": "present",
+        "yamlParses": true,
+        "mapping": true,
+        "name": "escaped-quote-ok",
+        "description": "Detects \"overlap\" in command suites cleanly.",
+        "requiredNonblankStrings": true
+      },
+      "modes": {
+        "default-pyyaml": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: PyYAML",
+          "stdout": "OK: FUSE-10.md is well-formed\n",
+          "stderr": "parser: PyYAML\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        },
+        "forced-heuristic": {
+          "exitCode": 0,
+          "accepted": true,
+          "parserLine": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)",
+          "stdout": "OK: FUSE-10.md is well-formed\n",
+          "stderr": "parser: heuristic (PyYAML not available; weaker check, install pyyaml for a real parse)\n",
+          "agreesWithFixtureLabel": true,
+          "agreesWithPythonMirror": true
+        }
+      }
+    }
+  ]
+}
