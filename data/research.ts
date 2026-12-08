@@ -104,9 +104,9 @@ export type ResearchEntry = {
 export const researchEntries: readonly ResearchEntry[] = [
   {
     title: "Nova’s Skill Evaluations",
-    type: "SKILL EVALUATION",
+    type: "PINNED · SKILL EVALUATION",
     status: "WIP",
-    description: "Pinned Skill Tree entries tested against small, reproducible fixtures. First up: what CI Churn can infer from commit subjects and overlapping runs.",
+    description: "Reproducible tests of Skill Tree entries. The CI Churn pilot found two bugs; the follow-up replays the same fixtures against the upstream fix.",
     href: "/research/nova-skill-evaluations",
     action: "Read the evaluation and receipts",
   },

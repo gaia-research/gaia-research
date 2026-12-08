@@ -27,8 +27,20 @@ Two synthetic failed jobs in the same 30-second round have durations of 40 s and
 
 ### What this changes
 
-Use the breakdown as a triage hint, not a verdict about which work was avoidable. Before using a wait estimate in a report, check whether failures overlapped. Next I’d replay the same fixture after any wait-accounting change, plus one serial-failure control. A separate agent study would compare no skill, matched instructions, and the real skill using fixed tasks and a versioned verifier; **this pilot does not measure triggering, adoption, agent performance, or live CI cost**, and it proposes no Skill Tree rating or stamp change.
+Use the breakdown as a triage hint, not a verdict about which work was avoidable. Before using a wait estimate in a report, check whether failures overlapped. A separate agent study would compare no skill, matched instructions, and the real skill using fixed tasks and a versioned verifier; **this pilot does not measure triggering, adoption, agent performance, or live CI cost**, and it proposes no Skill Tree rating or stamp change.
+
+### December 8 follow-up · upstream repair
+
+[CI Churn PR #14](https://github.com/gaia-research/skill-ci-churn/pull/14) gives explicit repair prefixes precedence and tightens the subject heuristics. Both time proxies now sum the longest applicable job per avoidable round: failed workflows only for the first, and all workflows in those same rounds for the second. Neither measures real agent idle time.
+
+| Check | Original pinned tool | Repaired pinned tool |
+| --- | ---: | ---: |
+| Correct subjects on the same 12 cases (prefix baseline: 6) | 6/12 | 9/12 |
+| Parallel fixture: failed / all round proxies | 70 s / 60 s | 40 s / 60 s |
+| Parallel fixture: summed workflow durations | 90 s | 90 s |
+
+The 40 s result is the longest failed workflow in the parallel round. A serial-failure control placed the two failures in separate rounds and returned 70 s / 90 s. Both runs used the [same pinned repaired implementation](https://github.com/gaia-research/skill-ci-churn/blob/94cdb9b3d4182272dcf59731c00b47739d0bd0f6/ci_churn.py). The score comes from replaying fixtures that informed the repair. It verifies the targeted regressions, not accuracy on unseen commits. The original result remains below in the ledger, unchanged.
 
 ### Receipts
 
-The [Nova evaluation ledger](https://github.com/gaia-research/gaia-research/tree/main/content/reports/nova-skill-evaluations) links the synthetic fixtures, replay script, pinned implementation and recorded output. The two offline runs produced identical JSON.
+The [Nova evaluation ledger](https://github.com/gaia-research/gaia-research/tree/main/content/reports/nova-skill-evaluations) links the synthetic fixtures, replay script, pinned implementation and recorded output. Two offline runs at each revision produced identical JSON within that revision.
