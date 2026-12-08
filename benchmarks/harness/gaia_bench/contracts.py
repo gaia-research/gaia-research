@@ -842,6 +842,16 @@ def validate_qualification(data: Any, forbidden_literals: list[str] | None = Non
         errors.append(
             "formally-qualified / b5Status='established' forbidden without approved independentReview and 9/9 passing probes"
         )
+    if classification == "candidate-for-formal-review" and not all_probes_passed:
+        errors.append(
+            "candidate-for-formal-review requires all 9 required probes to have status='pass'"
+        )
+    if classification == "partially-qualified" and isinstance(probes, dict) and any(
+        isinstance(probes.get(n), dict) and probes[n].get("status") == "fail" for n in REQUIRED_PROBES
+    ):
+        errors.append(
+            "partially-qualified is invalid when one or more required probes have status='fail'"
+        )
 
     if "isolationCapabilities" in data:
         ic = data["isolationCapabilities"]

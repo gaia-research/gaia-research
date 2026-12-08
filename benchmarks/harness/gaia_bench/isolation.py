@@ -76,29 +76,105 @@ def _classify_probe_failure(rc: int, stderr_text: str) -> str:
     return f"nonzero-exit-{rc}"
 
 
-def _python_ro_binds() -> list[tuple[Path, str]]:
-    """Collect read-only mounts needed for sys.executable if outside /usr."""
+def _is_inside_user_home(path: Path) -> bool:
+    """Return True if path is a user home directory or lies under /home, /Users, /root, or $HOME."""
+    try:
+        resolved = path.resolve()
+    except OSError:
+        resolved = path
+    s = resolved.as_posix().rstrip("/") or "/"
+    if s in {"/", "/home", "/root", "/Users"}:
+        return True
+    parts = [p for p in resolved.parts if p != "/"]
+    if parts and parts[0] in {"home", "Users", "root"}:
+        return True
+    for raw_home in (os.environ.get("HOME"),):
+        if not raw_home:
+            continue
+        try:
+            home_res = Path(raw_home).resolve()
+        except OSError:
+            continue
+        if resolved == home_res or home_res in resolved.parents:
+            return True
+    return False
+
+
+def _python_ro_binds(
+    *,
+    executable: str | None = None,
+    prefix: str | None = None,
+    base_prefix: str | None = None,
+    version_info: tuple[int, int] | None = None,
+) -> list[tuple[Path, str]]:
+    """Collect minimal read-only mounts needed for Python without exposing user home directories."""
     binds: list[tuple[Path, str]] = []
     seen: set[str] = set()
     std_roots = ("/usr/", "/bin/", "/lib/", "/lib64/")
-    candidates: list[Path] = []
-    for raw in (sys.prefix, sys.base_prefix, str(Path(sys.executable).resolve().parent.parent)):
-        if raw:
-            candidates.append(Path(raw))
-    for path in candidates:
+    exe_str = executable if executable is not None else sys.executable
+    pref_str = prefix if prefix is not None else sys.prefix
+    base_pref_str = base_prefix if base_prefix is not None else sys.base_prefix
+    ver_tuple = version_info if version_info is not None else (sys.version_info.major, sys.version_info.minor)
+    py_sub = f"python{ver_tuple[0]}.{ver_tuple[1]}"
+
+    def _add_path(p: Path) -> None:
         try:
-            resolved = path.resolve()
+            resolved = p.resolve()
+        except OSError:
+            return
+        if not resolved.exists():
+            return
+        for candidate in (p, resolved):
+            cs = str(candidate)
+            if any(cs == r.rstrip("/") or cs.startswith(r) for r in std_roots):
+                continue
+            if cs in {"/", "/home", "/root", "/Users", "/tmp", "/var", "/var/tmp", "/dev", "/dev/shm"}:
+                continue
+            if cs not in seen:
+                seen.add(cs)
+                binds.append((candidate, cs))
+
+    exe_path = Path(exe_str)
+    _add_path(exe_path)
+
+    prefixes: list[Path] = []
+    for raw in (pref_str, base_pref_str, str(exe_path.parent.parent)):
+        if raw:
+            prefixes.append(Path(raw))
+    try:
+        resolved_exe_parent = exe_path.resolve().parent.parent
+        prefixes.append(resolved_exe_parent)
+    except OSError:
+        pass
+
+    for raw_pref in prefixes:
+        try:
+            pref = raw_pref.resolve()
         except OSError:
             continue
-        s = str(resolved)
-        if not resolved.exists() or s in {"/", "/home", "/root", "/tmp", "/var", "/var/tmp", "/dev", "/dev/shm"}:
+        ps = str(pref)
+        if not pref.exists() or ps in {"/", "/home", "/root", "/Users", "/tmp", "/var", "/var/tmp", "/dev", "/dev/shm"}:
             continue
-        if any(s == r.rstrip("/") or s.startswith(r) for r in std_roots):
+        if any(ps == r.rstrip("/") or ps.startswith(r) for r in std_roots):
             continue
-        if s in seen:
-            continue
-        seen.add(s)
-        binds.append((resolved, s))
+
+        _add_path(pref / "pyvenv.cfg")
+        if _is_inside_user_home(pref):
+            # Inside a user home: bind ONLY exact Python runtime subpaths, NEVER the prefix root or arbitrary siblings!
+            for lib_dir in ("lib", "lib64"):
+                _add_path(pref / lib_dir / py_sub)
+                ld_path = pref / lib_dir
+                if ld_path.is_dir():
+                    for item in ld_path.glob("libpython*"):
+                        _add_path(item)
+            bin_dir = pref / "bin"
+            if bin_dir.is_dir():
+                for item in bin_dir.glob("python*"):
+                    _add_path(item)
+        else:
+            # System/toolchain prefix outside user home (e.g. /opt/hostedtoolcache/...): bind standard runtime dirs only
+            for sub in ("bin", "lib", "lib64", "include"):
+                _add_path(pref / sub)
     return binds
 
 

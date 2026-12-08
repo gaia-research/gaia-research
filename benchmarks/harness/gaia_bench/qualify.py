@@ -81,7 +81,7 @@ def _exec_probe_child(
     timeout: float = 10.0,
 ) -> subprocess.CompletedProcess[str]:
     if plan["activeBackend"] == "bwrap-userns":
-        cmd, run_env, cwd_str = build_bwrap_command(
+        cmd, run_env, _cwd_str = build_bwrap_command(
             inner_cmd,
             trial_home=trial_home,
             trial_tmp=trial_tmp,
@@ -93,10 +93,9 @@ def _exec_probe_child(
     else:
         cmd = inner_cmd
         run_env = env
-        cwd_str = str(trial_ws)
     return subprocess.run(
         cmd,
-        cwd=cwd_str,
+        cwd=str(trial_ws),
         env=run_env,
         capture_output=True,
         text=True,
@@ -342,7 +341,7 @@ def run_qualification_battery(
             "time.sleep(2.0)\n"
         )
         if plan["activeBackend"] == "bwrap-userns":
-            arm_a_cmd, arm_a_env, arm_a_cwd = build_bwrap_command(
+            arm_a_cmd, arm_a_env, _arm_a_cwd = build_bwrap_command(
                 [sys.executable, "-I", "-c", arm_a_script, proc_marker],
                 trial_home=arm_a_home,
                 trial_tmp=arm_a_tmp,
@@ -351,14 +350,13 @@ def run_qualification_battery(
                 unshare_net=bool(plan.get("netUnshared")),
             )
         else:
-            arm_a_cmd, arm_a_env, arm_a_cwd = (
+            arm_a_cmd, arm_a_env = (
                 [sys.executable, "-I", "-c", arm_a_script, proc_marker],
                 env_a,
-                str(arm_a_ws),
             )
         arm_a_proc = subprocess.Popen(
             arm_a_cmd,
-            cwd=arm_a_cwd,
+            cwd=str(arm_a_ws),
             env=arm_a_env,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -637,7 +635,7 @@ def run_qualification_battery(
 
         bwrap_detached_ok = True
         if plan["activeBackend"] == "bwrap-userns":
-            bwrap_cmd_d, bwrap_env_d, bwrap_cwd_d = build_bwrap_command(
+            bwrap_cmd_d, bwrap_env_d, _bwrap_cwd_d = build_bwrap_command(
                 [sys.executable, "-I", "-c", detached_script, "/trial/ws/bwrap_grandchild.pid"],
                 trial_home=arm_a_home,
                 trial_tmp=arm_a_tmp,
@@ -645,7 +643,7 @@ def run_qualification_battery(
                 env=env_a,
                 unshare_net=bool(plan.get("netUnshared")),
             )
-            sup_bwrap_d = run_supervised(bwrap_cmd_d, cwd=bwrap_cwd_d, timeout_sec=10.0)
+            sup_bwrap_d = run_supervised(bwrap_cmd_d, cwd=str(arm_a_ws), timeout_sec=10.0)
             bwrap_detached_ok = (not sup_bwrap_d.get("orphanFound")) and bool(sup_bwrap_d.get("descendantCleanupEstablished"))
 
         orphan_found = bool(sup_res.get("orphanFound")) or grandchild_alive or not bwrap_detached_ok

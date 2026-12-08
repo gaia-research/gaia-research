@@ -32,7 +32,7 @@ from gaia_bench.hashing import (
     tree_v1_hash,
     verify_seal,
 )
-from gaia_bench.isolation import build_bwrap_command, discover_shared_temp_roots, resolve_isolation_plan
+from gaia_bench.isolation import _python_ro_binds, build_bwrap_command, discover_shared_temp_roots, resolve_isolation_plan
 from gaia_bench.probe import _normalize_os, collect_environment_probe
 from gaia_bench.qualify import build_scrubbed_env, run_qualification_battery
 from gaia_bench.runner import _format_fraction_fixed, run_benchmark_request
@@ -349,6 +349,7 @@ class TestRunnerAndClaims(unittest.TestCase):
                 out_dir=tmp_path / "out",
                 agent_id="nova-test",
                 adapter_cmd=str(adapter_script),
+                isolation_mode="unconfined",
             )
             self.assertEqual(receipt["status"], "completed")
             self.assertEqual(receipt["evidenceAxes"]["authenticity"], "unverified-adapter")
@@ -361,6 +362,37 @@ class TestRunnerAndClaims(unittest.TestCase):
                 with self.assertRaises(OSError):
                     os.kill(bg_pid, 0)
             self.assertEqual(validate_result(receipt), [])
+
+            # Also test capability-aware auto mode (runs inside bwrap when functional on host)
+            auto_adapter = tmp_path / "auto-adapter.py"
+            auto_adapter.write_text(
+                f"#!{sys.executable}\n"
+                "import argparse, json, subprocess, sys\n"
+                "from pathlib import Path\n"
+                "p = argparse.ArgumentParser()\n"
+                "p.add_argument('--request'); p.add_argument('--arm-id'); p.add_argument('--bundle-dir'); p.add_argument('--out-json')\n"
+                "a = p.parse_args()\n"
+                "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'], start_new_session=True, cwd='/', env={})\n"
+                "cases = json.loads((Path(a.bundle_dir) / 'cases.json').read_text())['cases']\n"
+                "c_res = [{'id': c['id'], 'passed': a.arm_id == 'fuse-skill-enabled' or i < len(cases) // 2} for i, c in enumerate(cases)]\n"
+                "rate = sum(1 for c in c_res if c['passed']) / len(c_res)\n"
+                "Path(a.out_json).write_text(json.dumps({'passed': rate == 1.0, 'passRate': rate, 'meteredCostUsd': 0.0, 'caseResults': c_res}))\n",
+                encoding="utf-8",
+            )
+            auto_adapter.chmod(0o755)
+            auto_receipt = run_benchmark_request(
+                request_path=req_file,
+                repo_root=REPO_ROOT,
+                out_dir=tmp_path / "out-auto",
+                agent_id="nova-test",
+                adapter_cmd=str(auto_adapter),
+                isolation_mode="auto",
+            )
+            self.assertEqual(auto_receipt["status"], "completed")
+            self.assertTrue(auto_receipt["cleanupVerification"]["clean"])
+            self.assertTrue(auto_receipt["cleanupVerification"]["descendantCleanupEstablished"])
+            self.assertEqual(auto_receipt["cleanupVerification"]["orphanProcessesFound"], 0)
+            self.assertEqual(validate_result(auto_receipt), [])
 
     def test_malformed_adapter_output_and_stale_qualification_fail_closed(self) -> None:
         req = json.loads((REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0003-GAIA-FUSE.json").read_text())
@@ -1428,7 +1460,25 @@ class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
         roots = discover_shared_temp_roots()
         labels = [lbl for lbl, _ in roots]
         self.assertIn("sys-tmp", labels)
-        self.assertIn("platform-tempdir", labels)
+        if Path(tempfile.gettempdir()).resolve() not in {Path("/tmp").resolve(), Path("/var/tmp").resolve(), Path("/dev/shm").resolve()}:
+            self.assertIn("platform-tempdir", labels)
+
+        # Verify distinct TMPDIR is always surfaced as 'platform-tempdir'
+        with tempfile.TemporaryDirectory() as custom_tmp:
+            old_tmp = os.environ.get("TMPDIR")
+            old_tempdir_cache = tempfile.tempdir
+            os.environ["TMPDIR"] = custom_tmp
+            tempfile.tempdir = None
+            try:
+                patched_labels = [lbl for lbl, _ in discover_shared_temp_roots()]
+                self.assertIn("platform-tempdir", patched_labels)
+            finally:
+                tempfile.tempdir = old_tempdir_cache
+                if old_tmp is None:
+                    os.environ.pop("TMPDIR", None)
+                else:
+                    os.environ["TMPDIR"] = old_tmp
+
         with tempfile.TemporaryDirectory() as tmp:
             qual = run_qualification_battery(agent_id="nova-test", out_dir=Path(tmp) / "q", isolation_mode="unconfined")
             self.assertEqual(scan_for_leaks(qual), [])
@@ -1437,6 +1487,67 @@ class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
             writable_any = any((r / ".").exists() and os.access(r, os.W_OK) for _l, r in roots)
             if writable_any:
                 self.assertEqual(qual["probes"]["cross_trial_contamination"]["status"], "partial")
+
+    def test_python_ro_binds_never_exposes_user_home_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "fake_home"
+            (fake_home / "bin").mkdir(parents=True)
+            (fake_home / "lib" / "python3.12").mkdir(parents=True)
+            (fake_home / ".ssh").mkdir()
+            (fake_home / ".synth-cred").write_text("SYNTH_DO_NOT_BIND\n", encoding="utf-8")
+            (fake_home / ".ssh" / "id_synth").write_text("SYNTH_KEY\n", encoding="utf-8")
+            fake_exe = fake_home / "bin" / "python3"
+            fake_exe.write_text("#!/bin/sh\n", encoding="utf-8")
+
+            old_home = os.environ.get("HOME")
+            os.environ["HOME"] = str(fake_home)
+            try:
+                binds = _python_ro_binds(
+                    executable=str(fake_exe),
+                    prefix=str(fake_home),
+                    base_prefix=str(fake_home),
+                    version_info=(3, 12),
+                )
+            finally:
+                if old_home is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = old_home
+
+            bound_srcs = {src.resolve() for src, _dst in binds}
+            self.assertNotIn(fake_home.resolve(), bound_srcs)
+            self.assertNotIn((fake_home / ".synth-cred").resolve(), bound_srcs)
+            self.assertNotIn((fake_home / ".ssh").resolve(), bound_srcs)
+            self.assertIn(fake_exe.resolve(), bound_srcs)
+
+    def test_validate_qualification_rejects_inflated_classification_and_runner_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            qual = run_qualification_battery(agent_id="nova-test", out_dir=Path(tmp) / "q", isolation_mode="unconfined")
+            # Inflating to candidate-for-formal-review when probes are partial must be rejected
+            inflated = copy.deepcopy(qual)
+            inflated["classification"] = "candidate-for-formal-review"
+            inflated = seal_payload(inflated)
+            errs = validate_qualification(inflated)
+            self.assertTrue(any("candidate-for-formal-review" in e for e in errs))
+
+            # Downgrading a probe to 'fail' while keeping 'partially-qualified' must be rejected
+            failed_pq = copy.deepcopy(qual)
+            failed_pq["classification"] = "partially-qualified"
+            failed_pq["probes"]["arm_separation"]["status"] = "fail"
+            failed_pq = seal_payload(failed_pq)
+            errs_fail = validate_qualification(failed_pq)
+            self.assertTrue(any("partially-qualified" in e for e in errs_fail))
+
+            # Verify runner never grants clean-isolated when qualification probes did not all pass
+            smoke_receipt = run_benchmark_request(
+                request_path=REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0001-SMOKE.json",
+                repo_root=REPO_ROOT,
+                out_dir=Path(tmp) / "smoke",
+                agent_id="nova-test",
+                qualification_path=Path(tmp) / "q" / "qualification.json",
+                isolation_mode="unconfined",
+            )
+            self.assertNotEqual(smoke_receipt["evidenceAxes"]["environmentIntegrity"], "clean-isolated")
 
     def test_claim_verdict_roundtrip_and_fail_closed_mismatch(self) -> None:
         issue = {

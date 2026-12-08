@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .claims import summarize_claim_verdict, validate_claim_verdict
-from .contracts import validate_qualification, validate_request
+from .contracts import REQUIRED_PROBES, validate_qualification, validate_request
 from .hashing import (
     EXCLUDED_BUNDLE_NAMES,
     scan_for_leaks,
@@ -237,6 +237,32 @@ def _rel_to_repo(path: Path, repo_root: Path) -> str:
         return path.resolve().relative_to(repo_root.resolve()).as_posix()
     except ValueError:
         return path.name
+
+
+def _qualification_supports_clean_isolated(qual_obj: dict[str, Any] | None, *, require_netns: bool) -> bool:
+    """Require verified 9/9 passing probes and bwrap-userns evidence rather than trusting classification alone."""
+    if not isinstance(qual_obj, dict):
+        return False
+    if qual_obj.get("classification") not in {"candidate-for-formal-review", "formally-qualified"}:
+        return False
+    probes = qual_obj.get("probes")
+    if not isinstance(probes, dict):
+        return False
+    for pname in REQUIRED_PROBES:
+        p = probes.get(pname)
+        if not isinstance(p, dict) or p.get("status") != "pass":
+            return False
+    iso_caps = qual_obj.get("isolationCapabilities")
+    if not isinstance(iso_caps, dict):
+        return False
+    active_plan = iso_caps.get("activePlan")
+    if not isinstance(active_plan, dict):
+        return False
+    if active_plan.get("activeBackend") != "bwrap-userns":
+        return False
+    if require_netns and active_plan.get("netUnshared") is not True:
+        return False
+    return True
 
 
 def run_benchmark_request(
@@ -982,8 +1008,10 @@ def run_benchmark_request(
         isolation_plan["activeBackend"] == "bwrap-userns"
         and {"mount-ns", "pid-ns", "private-tmpfs", "subreaper-procfs"}.issubset(boundaries)
         and (bool(request["environmentRequirements"]["networkRequired"]) or isolation_plan.get("netUnshared"))
-        and qual_obj is not None
-        and qual_obj.get("classification") in {"candidate-for-formal-review", "formally-qualified"}
+        and _qualification_supports_clean_isolated(
+            qual_obj,
+            require_netns=not bool(request["environmentRequirements"]["networkRequired"]),
+        )
     )
     env_integrity = "clean-isolated" if has_clean_kernel_iso else "partially-isolated"
 
