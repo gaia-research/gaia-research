@@ -176,7 +176,75 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          { "required": ["classification"], "properties": { "classification": { "const": "formally-qualified" } } },
+          { "required": ["b5Status"], "properties": { "b5Status": { "const": "established" } } }
+        ]
+      },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/allProbesPass" },
+          "independentReview": {
+            "type": "object",
+            "required": ["reviewer", "reviewedAtUtc", "verdict"],
+            "properties": {
+              "reviewer": { "type": "string", "minLength": 1 },
+              "reviewedAtUtc": { "type": "string", "format": "date-time" },
+              "verdict": { "const": "approved" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "required": ["classification"], "properties": { "classification": { "const": "candidate-for-formal-review" } } },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/allProbesPass" }
+        }
+      }
+    },
+    {
+      "if": { "required": ["classification"], "properties": { "classification": { "const": "partially-qualified" } } },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/noFailedProbes" }
+        }
+      }
+    }
+  ],
   "definitions": {
+    "allProbesPass": {
+      "type": "object",
+      "properties": {
+        "arm_separation": { "properties": { "status": { "const": "pass" } } },
+        "cross_trial_contamination": { "properties": { "status": { "const": "pass" } } },
+        "fs_and_process_isolation": { "properties": { "status": { "const": "pass" } } },
+        "credential_exposure": { "properties": { "status": { "const": "pass" } } },
+        "network_restrictions": { "properties": { "status": { "const": "pass" } } },
+        "harness_and_model_identity": { "properties": { "status": { "const": "pass" } } },
+        "reproducible_env_prep": { "properties": { "status": { "const": "pass" } } },
+        "cleanup_and_teardown": { "properties": { "status": { "const": "pass" } } },
+        "receipt_integrity": { "properties": { "status": { "const": "pass" } } }
+      }
+    },
+    "noFailedProbes": {
+      "type": "object",
+      "properties": {
+        "arm_separation": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "cross_trial_contamination": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "fs_and_process_isolation": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "credential_exposure": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "network_restrictions": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "harness_and_model_identity": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "reproducible_env_prep": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "cleanup_and_teardown": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "receipt_integrity": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } }
+      }
+    },
     "probeOutcome": {
       "type": "object",
       "required": ["status", "evidence", "residuals"],

@@ -32,7 +32,7 @@ from gaia_bench.hashing import (
     tree_v1_hash,
     verify_seal,
 )
-from gaia_bench.isolation import _python_ro_binds, build_bwrap_command, discover_shared_temp_roots, resolve_isolation_plan
+from gaia_bench.isolation import _python_ro_binds, _system_mount_home_masks, build_bwrap_command, discover_shared_temp_roots, resolve_isolation_plan
 from gaia_bench.probe import _normalize_os, collect_environment_probe
 from gaia_bench.qualify import build_scrubbed_env, run_qualification_battery
 from gaia_bench.runner import _format_fraction_fixed, run_benchmark_request
@@ -1520,6 +1520,60 @@ class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
             self.assertNotIn((fake_home / ".ssh").resolve(), bound_srcs)
             self.assertIn(fake_exe.resolve(), bound_srcs)
 
+            # Ancestor bind case: HOME sits inside <prefix>/lib/python3.12; neither <prefix>/lib nor HOME may be bound
+            anc_pref = Path(tmp) / "anc_prefix"
+            (anc_pref / "bin").mkdir(parents=True)
+            (anc_pref / "lib" / "python3.12").mkdir(parents=True)
+            anc_exe = anc_pref / "bin" / "python3"
+            anc_exe.write_text("#!/bin/sh\n", encoding="utf-8")
+            anc_home = anc_pref / "lib" / "python3.12"
+            (anc_home / ".synth-cred").write_text("SYNTH_ANC_SECRET\n", encoding="utf-8")
+            old_home2 = os.environ.get("HOME")
+            os.environ["HOME"] = str(anc_home)
+            try:
+                anc_binds = _python_ro_binds(
+                    executable=str(anc_exe),
+                    prefix=str(anc_pref),
+                    base_prefix=str(anc_pref),
+                    version_info=(3, 12),
+                )
+            finally:
+                if old_home2 is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = old_home2
+            anc_bound_srcs = {src.resolve() for src, _dst in anc_binds}
+            self.assertFalse(
+                any(anc_home.resolve() == b or b in anc_home.resolve().parents for b in anc_bound_srcs),
+                f"Ancestor bind exposed HOME: {anc_bound_srcs}",
+            )
+
+            # System-mount overlap check: if HOME sits under a system RO mount, _system_mount_home_masks masks it
+            fake_sys = Path(tmp) / "fake_sys_usr"
+            fake_sys_home = fake_sys / "users" / "alice"
+            fake_sys_home.mkdir(parents=True)
+            old_home3 = os.environ.get("HOME")
+            os.environ["HOME"] = str(fake_sys_home)
+            try:
+                masks = _system_mount_home_masks((str(fake_sys),))
+            finally:
+                if old_home3 is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = old_home3
+            self.assertIn(str(fake_sys_home.resolve()), masks)
+
+    def test_qualification_schema_mirrors_classification_conditionals(self) -> None:
+        schema_path = REPO_ROOT / "benchmarks" / "contracts" / "sandbox-qualification.v1.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        all_of = schema.get("allOf") or []
+        self.assertGreaterEqual(len(all_of), 3)
+        defs = schema.get("definitions") or {}
+        self.assertIn("allProbesPass", defs)
+        self.assertIn("noFailedProbes", defs)
+        self.assertEqual(defs["allProbesPass"]["properties"]["arm_separation"]["properties"]["status"]["const"], "pass")
+        self.assertEqual(defs["noFailedProbes"]["properties"]["arm_separation"]["properties"]["status"]["enum"], ["pass", "partial", "unsupported"])
+
     def test_validate_qualification_rejects_inflated_classification_and_runner_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             qual = run_qualification_battery(agent_id="nova-test", out_dir=Path(tmp) / "q", isolation_mode="unconfined")
@@ -1634,6 +1688,8 @@ class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
             self.assertFalse(h_cases["FUSE-08"]["agreedStrictPolicy"])
             d_trial = next(t for t in receipt["trials"] if t["armId"] == "fuse-upstream-default")
             d_cases = {c["id"]: c for c in d_trial["caseResults"]}
+            if os.environ.get("GAIA_REQUIRE_PYYAML") == "1":
+                self.assertEqual(d_cases["FUSE-06"]["observedParserMode"], "PyYAML")
             if d_cases["FUSE-06"]["observedParserMode"] == "PyYAML":
                 self.assertTrue(d_cases["FUSE-06"]["agreedYamlAndMetadata"])
                 self.assertFalse(d_cases["FUSE-06"]["agreedStrictPolicy"])

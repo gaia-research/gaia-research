@@ -76,6 +76,30 @@ def _classify_probe_failure(rc: int, stderr_text: str) -> str:
     return f"nonzero-exit-{rc}"
 
 
+def _user_home_roots() -> list[Path]:
+    """Return resolved user home directories that must never be exposed inside sandbox binds."""
+    roots: list[Path] = []
+    seen: set[str] = set()
+    candidates: list[str] = []
+    env_home = os.environ.get("HOME")
+    if env_home:
+        candidates.append(env_home)
+    try:
+        candidates.append(str(Path.home()))
+    except OSError:
+        pass
+    for raw in candidates:
+        try:
+            res = Path(raw).resolve()
+        except OSError:
+            continue
+        key = str(res)
+        if key not in seen and key != "/":
+            seen.add(key)
+            roots.append(res)
+    return roots
+
+
 def _is_inside_user_home(path: Path) -> bool:
     """Return True if path is a user home directory or lies under /home, /Users, /root, or $HOME."""
     try:
@@ -88,16 +112,47 @@ def _is_inside_user_home(path: Path) -> bool:
     parts = [p for p in resolved.parts if p != "/"]
     if parts and parts[0] in {"home", "Users", "root"}:
         return True
-    for raw_home in (os.environ.get("HOME"),):
-        if not raw_home:
-            continue
-        try:
-            home_res = Path(raw_home).resolve()
-        except OSError:
-            continue
+    for home_res in _user_home_roots():
         if resolved == home_res or home_res in resolved.parents:
             return True
     return False
+
+
+def _covers_user_home(path: Path) -> bool:
+    """Return True if path equals or is an ancestor of any user home directory (/home, /Users, /root, $HOME)."""
+    try:
+        resolved = path.resolve()
+    except OSError:
+        resolved = path
+    for root_name in ("/home", "/Users", "/root"):
+        rp = Path(root_name)
+        if resolved == rp or resolved in rp.parents:
+            return True
+    for home_res in _user_home_roots():
+        if resolved == home_res or resolved in home_res.parents:
+            return True
+    return False
+
+
+def _system_mount_home_masks(system_mounts: tuple[str, ...] = _SYSTEM_RO_MOUNTS) -> list[str]:
+    """Return any user home paths lying under mounted system roots that must be masked with tmpfs."""
+    mount_paths: list[Path] = []
+    for raw in system_mounts:
+        p = Path(raw)
+        if p.exists():
+            try:
+                mount_paths.append(p.resolve())
+            except OSError:
+                mount_paths.append(p)
+    masks: list[str] = []
+    seen: set[str] = set()
+    for home_res in _user_home_roots():
+        if any(home_res == mp or mp in home_res.parents for mp in mount_paths):
+            hs = str(home_res)
+            if hs not in seen:
+                seen.add(hs)
+                masks.append(hs)
+    return masks
 
 
 def _python_ro_binds(
@@ -107,7 +162,7 @@ def _python_ro_binds(
     base_prefix: str | None = None,
     version_info: tuple[int, int] | None = None,
 ) -> list[tuple[Path, str]]:
-    """Collect minimal read-only mounts needed for Python without exposing user home directories."""
+    """Collect minimal read-only mounts needed for Python without exposing or covering user home directories."""
     binds: list[tuple[Path, str]] = []
     seen: set[str] = set()
     std_roots = ("/usr/", "/bin/", "/lib/", "/lib64/")
@@ -129,6 +184,8 @@ def _python_ro_binds(
             if any(cs == r.rstrip("/") or cs.startswith(r) for r in std_roots):
                 continue
             if cs in {"/", "/home", "/root", "/Users", "/tmp", "/var", "/var/tmp", "/dev", "/dev/shm"}:
+                continue
+            if _covers_user_home(candidate):
                 continue
             if cs not in seen:
                 seen.add(cs)
@@ -159,10 +216,11 @@ def _python_ro_binds(
             continue
 
         _add_path(pref / "pyvenv.cfg")
-        if _is_inside_user_home(pref):
-            # Inside a user home: bind ONLY exact Python runtime subpaths, NEVER the prefix root or arbitrary siblings!
+        if _is_inside_user_home(pref) or _covers_user_home(pref):
+            # Inside or covering a user home: bind ONLY exact non-home-covering Python subpaths.
             for lib_dir in ("lib", "lib64"):
-                _add_path(pref / lib_dir / py_sub)
+                sub_p = pref / lib_dir / py_sub
+                _add_path(sub_p)
                 ld_path = pref / lib_dir
                 if ld_path.is_dir():
                     for item in ld_path.glob("libpython*"):
@@ -172,9 +230,16 @@ def _python_ro_binds(
                 for item in bin_dir.glob("python*"):
                     _add_path(item)
         else:
-            # System/toolchain prefix outside user home (e.g. /opt/hostedtoolcache/...): bind standard runtime dirs only
+            # System/toolchain prefix neither inside nor covering user home: bind safe subdirs individually
             for sub in ("bin", "lib", "lib64", "include"):
-                _add_path(pref / sub)
+                sub_p = pref / sub
+                if _covers_user_home(sub_p):
+                    if sub in {"lib", "lib64"} and sub_p.is_dir():
+                        for item in sub_p.iterdir():
+                            if not _covers_user_home(item) and not _is_inside_user_home(item):
+                                _add_path(item)
+                else:
+                    _add_path(sub_p)
     return binds
 
 
@@ -212,6 +277,8 @@ def _bwrap_base_args(*, unshare_net: bool = False) -> list[str]:
     for sys_path in _SYSTEM_RO_MOUNTS:
         if Path(sys_path).exists():
             args.extend(["--ro-bind-try", sys_path, sys_path])
+    for mask_home in _system_mount_home_masks():
+        args.extend(["--tmpfs", mask_home])
     for src, dst in _python_ro_binds():
         args.extend(["--ro-bind-try", str(src), dst])
     return args
