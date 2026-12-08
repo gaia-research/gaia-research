@@ -116,7 +116,7 @@
   "reportingDestination": {
     "repository": "gaia-research/gaia-research",
     "queueLabel": "benchmark-request",
-    "issueNumber": null,
+    "issueNumber": 361,
     "branchPrefix": "nova/bench-fuse-",
     "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0003-GAIA-FUSE/",
     "reviewPolicy": "Submit sealed result.json plus concise experimental summary PR; independent review required before merge."

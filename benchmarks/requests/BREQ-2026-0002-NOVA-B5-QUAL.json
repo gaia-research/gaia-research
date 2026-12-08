@@ -111,7 +111,7 @@
   "reportingDestination": {
     "repository": "gaia-research/gaia-research",
     "queueLabel": "benchmark-request",
-    "issueNumber": null,
+    "issueNumber": 360,
     "branchPrefix": "nova/bench-b5-qual-",
     "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0002-NOVA-B5-QUAL/",
     "reviewPolicy": "Independent pi-reviewer and founder review required before any change to b5Status."
