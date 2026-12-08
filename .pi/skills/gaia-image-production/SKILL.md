@@ -9,10 +9,12 @@ Use this skill whenever the user asks for generated images, image iteration, ass
 
 ## Authorized image-generation providers
 
+Only these two model families are approved for new generation, including mockups. GPT Image 2.6 API variants are `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`. Nano Banana Pro, 2 and 2.1 are retired for new work. Verify exact route/model before every call; no silent substitution.
+
 **Living authorization registry (owner-maintained):** This numbered list is the current approved set, not a permanent or exhaustive catalog. The Gaia Research founder may add, remove, replace, or reprioritize providers and models whenever checkpoints, availability, or policy change by editing this section in a docs-only update. Changes take effect for future, not-yet-dispatched work after the updated documentation is adopted; do not silently reinterpret an in-flight job or override a frozen brief. Before each new generation, read the latest approved list and preflight the selected route/model. A newer release is **not automatically authorized** just because it exists. Record the chosen provider/model in the job receipt; if no listed route works, stop for owner direction rather than silently falling back.
 
 1. **GPT Image 2.6** (`gpt-image-2.6`), preferred when its generation route is available and confirmed.
-2. **Nano Banana Pro via AGY (Antigravity)**, with the actual model ID and AGY route confirmed by harness preflight.
+2. **Nano Banana 3** (`gemini-nano-banana-3`), via verified AGY only.
 
 Do not silently substitute Nano Banana 2 (`gemini-3.1-flash-image`), Nano Banana v1, or other image models. If the named model or AGY route is unavailable, stop and report the blocker; obtain explicit owner authorization before any change. Record provider, resolved model, route, and generated asset provenance. Respect frozen job briefs and review gates.
 
@@ -20,7 +22,7 @@ For Milim Editorial Thumbnails, follow `.agents/skills/milim-editorial-thumbnail
 
 ## Legacy Termux Antigravity example (not authorized for new generation)
 
-Historical sample targeting `gemini-3.1-flash-image` (`nano-banana-2`) only. **Do not run it for new image generation**: it is not Nano Banana Pro. For authorized Pro generation, use the supported AGY route, preflight the resolved model, and preserve receipt provenance. Never expose credentials:
+Historical sample targeting `gemini-3.1-flash-image` (`nano-banana-2`) only. **Do not run it for new image generation**: it is not Nano Banana 3. For authorized Nano Banana 3 generation, use the supported AGY route, preflight the resolved model, and preserve receipt provenance. Never expose credentials:
 
 ```js
 import fs from 'fs';
