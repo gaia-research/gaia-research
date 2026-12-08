@@ -120,7 +120,7 @@
   "reportingDestination": {
     "repository": "gaia-research/gaia-research",
     "queueLabel": "benchmark-request",
-    "issueNumber": null,
+    "issueNumber": 359,
     "branchPrefix": "nova/bench-smoke-",
     "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0001-SMOKE/",
     "reviewPolicy": "Submit via PR referencing the queue issue; independent pi-reviewer check before completion."

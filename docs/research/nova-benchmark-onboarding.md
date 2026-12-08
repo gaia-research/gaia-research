@@ -12,10 +12,10 @@
     --label benchmark-request --label bench-state:ready --state open \
     --json number,title,labels,url
   ```
-- **Initial Queue Items (Issue numbers populated after Step 4 publication; request IDs canonical):**
-  - **Smoke Test Request ID:** `BREQ-2026-0001-SMOKE` (`benchmarks/requests/BREQ-2026-0001-SMOKE.json`)
-  - **First Sandbox Qualification Request ID:** `BREQ-2026-0002-NOVA-B5-QUAL` (`benchmarks/requests/BREQ-2026-0002-NOVA-B5-QUAL.json`)
-  - **First Skill Benchmark Request ID:** `BREQ-2026-0003-GAIA-FUSE` (`benchmarks/requests/BREQ-2026-0003-GAIA-FUSE.json`)
+- **Initial Live Queue Items:**
+  - **Smoke Test Request ID:** `BREQ-2026-0001-SMOKE` — [Issue #359](https://github.com/gaia-research/gaia-research/issues/359) (`benchmarks/requests/BREQ-2026-0001-SMOKE.json`)
+  - **First Sandbox Qualification Request ID:** `BREQ-2026-0002-NOVA-B5-QUAL` — [Issue #360](https://github.com/gaia-research/gaia-research/issues/360) (`benchmarks/requests/BREQ-2026-0002-NOVA-B5-QUAL.json`)
+  - **First Skill Benchmark Request ID:** `BREQ-2026-0003-GAIA-FUSE` — [Issue #361](https://github.com/gaia-research/gaia-research/issues/361) (`benchmarks/requests/BREQ-2026-0003-GAIA-FUSE.json`)
 
 ## 2. Claiming & Duplicate Prevention (Mandatory)
 
