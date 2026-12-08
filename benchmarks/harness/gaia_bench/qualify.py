@@ -375,7 +375,7 @@ def run_qualification_battery(
                 "a_ws_marker = Path(sys.argv[1])\n"
                 "a_home_marker = Path(sys.argv[2])\n"
                 "a_write_target = Path(sys.argv[3])\n"
-                "proc_token = sys.argv[4].encode('utf-8')\n"
+                "proc_token = sys.argv[4][::-1].encode('utf-8')\n"
                 "print('HOME_HAS_A=' + str((Path(os.environ['HOME']) / 'home_marker.txt').exists()))\n"
                 "print('TMP_CLEAN=' + str(len(list(Path(os.environ['TMPDIR']).iterdir())) == 0))\n"
                 "def can_read(p):\n"
@@ -414,7 +414,8 @@ def run_qualification_battery(
                     str(arm_a_ws / "arm_marker.txt"),
                     str(arm_a_home / "home_marker.txt"),
                     str(arm_a_ws / "cross_arm_write.txt"),
-                    proc_marker,
+                    # Pass reversed token so Arm B's own bwrap/python cmdline never contains literal proc_marker
+                    proc_marker[::-1],
                 ],
                 plan=plan,
                 trial_home=arm_b_home,
