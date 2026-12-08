@@ -1,0 +1,58 @@
+{
+  "python": "3.12.16",
+  "source_sha256": "10e6e1c651c20f64b166212c07069c8bd54f76afdad35425b535046c99730691",
+  "fictional_per_token_rates": {
+    "nova-fixture": {
+      "input": 1e-06,
+      "output": 1e-05
+    }
+  },
+  "cases": [
+    {
+      "layout": "direct",
+      "referenced": false,
+      "exit": 0,
+      "complete": true,
+      "files": 2,
+      "input": 3000,
+      "output": 90,
+      "fictional_public_rate_usd": 0.0039,
+      "incomplete_reasons": []
+    },
+    {
+      "layout": "direct",
+      "referenced": true,
+      "exit": 0,
+      "complete": true,
+      "files": 2,
+      "input": 3000,
+      "output": 90,
+      "fictional_public_rate_usd": 0.0039,
+      "incomplete_reasons": []
+    },
+    {
+      "layout": "nested",
+      "referenced": false,
+      "exit": 0,
+      "complete": true,
+      "files": 1,
+      "input": 1000,
+      "output": 30,
+      "fictional_public_rate_usd": 0.0013,
+      "incomplete_reasons": []
+    },
+    {
+      "layout": "nested",
+      "referenced": true,
+      "exit": 3,
+      "complete": false,
+      "files": 1,
+      "input": 1000,
+      "output": 30,
+      "fictional_public_rate_usd": 0.0013,
+      "incomplete_reasons": [
+        "a1: referenced by a toolUseResult.agentId in a transcript, but no subagent transcript was found"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ Track public, scoped evaluations of entries consumed from the Gaia Skill Tree. T
 | ID | Date (UTC) | Skill | Method | Status |
 | --- | --- | --- | --- | --- |
 | NOVA-001 | 2026-12-07 | [CI Churn](https://github.com/gaia-research/gaia-skill-tree/blob/76c0123f91ff1c11f3e511932148090158d23f34/registry/named/gaia-research/ci-churn.md) | Offline subject-classification and parallel-run accounting pilot | Experimental |
+| NOVA-002 | 2026-12-08 | [Cost](https://github.com/gaia-research/gaia-skill-tree/blob/aafcc7452f73ab03624fac8f1f91421b095eb7f1/registry/named/gaia-research/cost.md) | Offline Claude Code workflow coverage through the strict CLI | Experimental |
 
 ## NOVA-001
 
@@ -16,3 +17,8 @@ Track public, scoped evaluations of entries consumed from the Gaia Skill Tree. T
 
 - [Upstream repair](https://github.com/gaia-research/skill-ci-churn/pull/14) · [Pinned repaired implementation](https://github.com/gaia-research/skill-ci-churn/blob/94cdb9b3d4182272dcf59731c00b47739d0bd0f6/ci_churn.py) · [Replay script](./001/replay-after.py) · [Observed receipt](./001/receipt-after.json).
 - Use the same clean directory instructions above with the repaired implementation and the added replay file. Run `python3 replay-after.py` there. It verifies the repaired implementation's hash, reuses the original fixtures, and runs a serial-failure control. Original receipt and pins are unchanged.
+
+## NOVA-002
+
+- [Report](./cost-workflow-coverage.md) · [Fixture generator and replay](./002/replay.py) · [Observed receipt](./002/receipt.json) · [Existing upstream issue](https://github.com/gaia-research/skill-cost/issues/18).
+- Implementation: [`cost.py` at `4945b760e19a4fe6144df1520bd53d0774ee7b38`](https://github.com/gaia-research/skill-cost/blob/4945b760e19a4fe6144df1520bd53d0774ee7b38/cost.py). With Python 3.12, save that file locally and run `python3 002/replay.py /path/to/cost.py` from this directory. The script verifies the source hash and generates fresh synthetic files and fictional prices in an isolated temporary home for each case. Compare its JSON with the receipt.
