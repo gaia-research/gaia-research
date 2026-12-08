@@ -1573,6 +1573,23 @@ class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
         self.assertIn("noFailedProbes", defs)
         self.assertEqual(defs["allProbesPass"]["properties"]["arm_separation"]["properties"]["status"]["const"], "pass")
         self.assertEqual(defs["noFailedProbes"]["properties"]["arm_separation"]["properties"]["status"]["enum"], ["pass", "partial", "unsupported"])
+        # Whitespace-only reviewer must be rejected by both schema (pattern \S) and validate_qualification()
+        formal_then = all_of[0]["then"]["properties"]["independentReview"]["properties"]
+        self.assertEqual(formal_then["reviewer"].get("pattern"), r"\S")
+        with tempfile.TemporaryDirectory() as tmp:
+            qual = run_qualification_battery(agent_id="nova-test", out_dir=Path(tmp) / "q", isolation_mode="unconfined")
+            ws_rev = copy.deepcopy(qual)
+            ws_rev["classification"] = "formally-qualified"
+            ws_rev["b5Status"] = "established"
+            for pname in ws_rev["probes"]:
+                ws_rev["probes"][pname]["status"] = "pass"
+            ws_rev["independentReview"] = {
+                "reviewer": " ",
+                "reviewedAtUtc": "2026-12-08T23:00:00Z",
+                "verdict": "approved",
+            }
+            ws_rev = seal_payload(ws_rev)
+            self.assertTrue(any("reviewer" in e for e in validate_qualification(ws_rev)))
 
     def test_validate_qualification_rejects_inflated_classification_and_runner_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

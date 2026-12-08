@@ -191,7 +191,7 @@
             "type": "object",
             "required": ["reviewer", "reviewedAtUtc", "verdict"],
             "properties": {
-              "reviewer": { "type": "string", "minLength": 1 },
+              "reviewer": { "type": "string", "minLength": 1, "pattern": "\\S" },
               "reviewedAtUtc": { "type": "string", "format": "date-time" },
               "verdict": { "const": "approved" }
             }
@@ -212,6 +212,31 @@
       "then": {
         "properties": {
           "probes": { "$ref": "#/definitions/noFailedProbes" }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["independentReview"],
+        "properties": {
+          "independentReview": {
+            "type": "object",
+            "required": ["verdict"],
+            "properties": { "verdict": { "const": "approved" } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "independentReview": {
+            "type": "object",
+            "required": ["reviewer", "reviewedAtUtc", "verdict"],
+            "properties": {
+              "reviewer": { "type": "string", "minLength": 1, "pattern": "\\S" },
+              "reviewedAtUtc": { "type": "string", "format": "date-time" },
+              "verdict": { "const": "approved" }
+            }
+          }
         }
       }
     }
