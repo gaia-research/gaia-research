@@ -18,8 +18,8 @@ Arbor transitions from a blocked release cut into a durable R&D campaign focused
 
 1. **Informative Fixtures (`H1`–`H3`):** Escape the 27-cell baseline saturation observed in the 2026-12-03 campaign by designing structural verification traps (multi-file deferred defects, seed/env-gated intermittent failures, and schema-coupled fault branches) that challenge baseline heuristics without prompt stuffing.
 2. **Route-Matched Placebos:** Always evaluate skill arms against both an explicit no-skill floor and a route-matched neutral wrapper (control skill/envelope parity) so framing/formatting overhead is separated from genuine skill efficacy.
-3. **Comparator Validity & Pre-Registered Headroom:** Require pre-registered baseline headroom gates before comparative runs; retain inconclusive and negative trials alongside passes.
-4. **Four-Axis Evidence Discipline (`RFC #347`):** Separate execution authenticity, environment integrity, experimental strength, and claim support while preserving ratified B5 (`b5.status` stays `not-established` unless all 9 isolation probes pass AND independent review approves).
+3. **Comparator Validity & Pre-Registered Headroom:** Require pre-registered baseline headroom gates before comparative runs; retain inconclusive and negative trials alongside passes. Follow [`benchmarks/METHODOLOGY_STANDARDS.md`](../../benchmarks/METHODOLOGY_STANDARDS.md) for upstream artifact pinning, separated oracle axes, and distinguishing deterministic repeats from independent samples.
+4. **Four-Axis Evidence Discipline (`RFC #347`):** Separate execution authenticity, environment integrity, experimental strength, and claim support while preserving ratified B5 (`b5.status` stays `not-established` unless all 9 isolation probes pass AND independent review approves, and SHA-256 self-seals are distinguished from external host/model attestation).
 
 ## 3. Execution Lanes & Governance Boundaries
 

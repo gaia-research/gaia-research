@@ -1,0 +1,391 @@
+"""Portable capability-aware isolation backend for Gaia Benchmark Harness.
+
+Probes actual functional support for userspace kernel sandboxing (bwrap / user
+namespaces / netns), enumerates host shared temp roots symbolically without
+leaking local paths, constructs fail-closed isolation plans, and wraps child
+commands inside bwrap namespaces when available and functional.
+"""
+
+from __future__ import annotations
+
+import ctypes
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+SAFE_GUEST_HOME = "/trial/home"
+SAFE_GUEST_TMP = "/trial/tmp"
+SAFE_GUEST_WS = "/trial/ws"
+SAFE_GUEST_BUNDLE = "/trial/ws/bundle"
+SAFE_GUEST_HARNESS = "/trial/harness"
+SAFE_GUEST_ADAPTER = "/trial/adapter"
+
+_SYSTEM_RO_MOUNTS = (
+    "/usr",
+    "/bin",
+    "/sbin",
+    "/lib",
+    "/lib64",
+    "/lib32",
+    "/etc/alternatives",
+    "/etc/ld.so.cache",
+    "/etc/ld.so.conf",
+    "/etc/ld.so.conf.d",
+)
+
+
+def discover_shared_temp_roots() -> list[tuple[str, Path]]:
+    """Return deduplicated (symbolic_label, Path) pairs for shared temp roots.
+
+    Receipts must record ONLY symbolic labels so local paths never leak.
+    """
+    candidates: list[tuple[str, Path]] = [
+        ("sys-tmp", Path("/tmp")),
+        ("var-tmp", Path("/var/tmp")),
+        ("dev-shm", Path("/dev/shm")),
+        ("platform-tempdir", Path(tempfile.gettempdir())),
+    ]
+    seen_resolved: set[str] = set()
+    out: list[tuple[str, Path]] = []
+    for label, path in candidates:
+        try:
+            key = str(path.resolve())
+        except OSError:
+            key = str(path)
+        if key in seen_resolved:
+            continue
+        seen_resolved.add(key)
+        out.append((label, path))
+    return out
+
+
+def _classify_probe_failure(rc: int, stderr_text: str) -> str:
+    low = (stderr_text or "").lower()
+    if "operation not permitted" in low or "eperm" in low or "permission denied" in low:
+        return "userns-denied-eperm"
+    if "invalid argument" in low or "einval" in low:
+        return "einval-unsupported"
+    if "apparmor" in low or "seccomp" in low or "setting up uid map" in low:
+        return "seccomp-or-apparmor-blocked"
+    if "no such file" in low:
+        return "binary-or-mount-missing"
+    return f"nonzero-exit-{rc}"
+
+
+def _python_ro_binds() -> list[tuple[Path, str]]:
+    """Collect read-only mounts needed for sys.executable if outside /usr."""
+    binds: list[tuple[Path, str]] = []
+    seen: set[str] = set()
+    std_roots = ("/usr/", "/bin/", "/lib/", "/lib64/")
+    candidates: list[Path] = []
+    for raw in (sys.prefix, sys.base_prefix, str(Path(sys.executable).resolve().parent.parent)):
+        if raw:
+            candidates.append(Path(raw))
+    for path in candidates:
+        try:
+            resolved = path.resolve()
+        except OSError:
+            continue
+        s = str(resolved)
+        if not resolved.exists() or s in {"/", "/home", "/root", "/tmp", "/var", "/var/tmp", "/dev", "/dev/shm"}:
+            continue
+        if any(s == r.rstrip("/") or s.startswith(r) for r in std_roots):
+            continue
+        if s in seen:
+            continue
+        seen.add(s)
+        binds.append((resolved, s))
+    return binds
+
+
+def _bwrap_base_args(*, unshare_net: bool = False) -> list[str]:
+    bwrap_bin = shutil.which("bwrap")
+    if not bwrap_bin:
+        raise FileNotFoundError("bwrap binary not found")
+    args: list[str] = [
+        bwrap_bin,
+        "--unshare-user",
+        "--unshare-pid",
+        "--unshare-ipc",
+        "--unshare-uts",
+    ]
+    if unshare_net:
+        args.append("--unshare-net")
+    args.extend(
+        [
+            "--die-with-parent",
+            "--new-session",
+            "--tmpfs",
+            "/",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--tmpfs",
+            "/var/tmp",
+            "--tmpfs",
+            "/dev/shm",
+        ]
+    )
+    for sys_path in _SYSTEM_RO_MOUNTS:
+        if Path(sys_path).exists():
+            args.extend(["--ro-bind-try", sys_path, sys_path])
+    for src, dst in _python_ro_binds():
+        args.extend(["--ro-bind-try", str(src), dst])
+    return args
+
+
+def _probe_bwrap(*, unshare_net: bool) -> tuple[bool, str | None]:
+    if not shutil.which("bwrap"):
+        return False, "binary-missing"
+    try:
+        args = _bwrap_base_args(unshare_net=unshare_net)
+        args.extend(
+            [
+                "--dir",
+                "/trial",
+                "--dir",
+                SAFE_GUEST_HOME,
+                "--dir",
+                SAFE_GUEST_TMP,
+                "--dir",
+                SAFE_GUEST_WS,
+                "--chdir",
+                SAFE_GUEST_WS,
+                "--clearenv",
+                "--setenv",
+                "PATH",
+                os.environ.get("PATH", "/usr/bin:/bin"),
+                "--setenv",
+                "HOME",
+                SAFE_GUEST_HOME,
+                "--setenv",
+                "TMPDIR",
+                SAFE_GUEST_TMP,
+                "--",
+                sys.executable,
+                "-I",
+                "-c",
+                "print('BWRAP_OK')",
+            ]
+        )
+        proc = subprocess.run(args, capture_output=True, text=True, timeout=8)
+    except subprocess.TimeoutExpired:
+        return False, "timeout"
+    except OSError:
+        return False, "os-error"
+    if proc.returncode == 0 and "BWRAP_OK" in (proc.stdout or ""):
+        return True, None
+    return False, _classify_probe_failure(proc.returncode, proc.stderr or "")
+
+
+def _probe_unshare(flag: str) -> tuple[bool, str | None]:
+    unshare_bin = shutil.which("unshare")
+    if not unshare_bin:
+        return False, "binary-missing"
+    try:
+        proc = subprocess.run([unshare_bin, "-Ur", flag, "true"], capture_output=True, text=True, timeout=5)
+    except subprocess.TimeoutExpired:
+        return False, "timeout"
+    except OSError:
+        return False, "os-error"
+    if proc.returncode == 0:
+        return True, None
+    return False, _classify_probe_failure(proc.returncode, proc.stderr or "")
+
+
+def _probe_subreaper() -> bool:
+    if sys.platform not in {"linux", "android"} or not Path("/proc/self/stat").exists():
+        return False
+    try:
+        libc = ctypes.CDLL(None)
+        return libc.prctl(36, 1, 0, 0, 0) == 0
+    except (OSError, AttributeError):
+        return False
+
+
+def _probe_rlimit_fsize() -> bool:
+    try:
+        import resource
+
+        return hasattr(resource, "RLIMIT_FSIZE")
+    except ImportError:
+        return False
+
+
+def probe_isolation_capabilities() -> dict[str, Any]:
+    """Actively test what kernel/userspace isolation boundaries work on this host.
+
+    All returned reasons and labels are strictly sanitized symbolic codes (zero
+    local filesystem paths).
+    """
+    bwrap_present = shutil.which("bwrap") is not None
+    unshare_present = shutil.which("unshare") is not None
+
+    bwrap_mount_pid_ok, bwrap_mount_reason = _probe_bwrap(unshare_net=False)
+    bwrap_net_ok, bwrap_net_reason = _probe_bwrap(unshare_net=True) if bwrap_mount_pid_ok else (False, bwrap_mount_reason)
+    unshare_userns_ok, unshare_mount_reason = _probe_unshare("-m")
+    unshare_net_ok, unshare_net_reason = _probe_unshare("-n")
+    subreaper_ok = _probe_subreaper()
+    rlimit_ok = _probe_rlimit_fsize()
+
+    temp_root_labels = [label for label, _ in discover_shared_temp_roots()]
+
+    return {
+        "bwrapPresent": bwrap_present,
+        "unsharePresent": unshare_present,
+        "bwrapMountPidFunctional": bwrap_mount_pid_ok,
+        "bwrapMountPidFailureReason": bwrap_mount_reason,
+        "bwrapNetFunctional": bwrap_net_ok,
+        "bwrapNetFailureReason": bwrap_net_reason,
+        "unshareUsernsFunctional": unshare_userns_ok,
+        "unshareUsernsFailureReason": unshare_mount_reason,
+        "unshareNetFunctional": unshare_net_ok,
+        "unshareNetFailureReason": unshare_net_reason,
+        "subreaperFunctional": subreaper_ok,
+        "rlimitFsizeFunctional": rlimit_ok,
+        "sharedTempRootLabels": temp_root_labels,
+        "recommendedBackend": "bwrap-userns" if bwrap_mount_pid_ok else "none-same-uid",
+    }
+
+
+def resolve_isolation_plan(
+    requested_mode: str,
+    *,
+    require_enforced: bool,
+    allow_network: bool,
+    capabilities: dict[str, Any],
+) -> dict[str, Any]:
+    """Resolve active isolation backend without ever silently downgrading enforced requests."""
+    if requested_mode not in {"auto", "enforced", "unconfined"}:
+        raise ValueError(f"Unsupported isolation mode: {requested_mode!r}")
+
+    bwrap_fs_ok = bool(capabilities.get("bwrapMountPidFunctional"))
+    bwrap_net_ok = bool(capabilities.get("bwrapNetFunctional"))
+    subreaper_ok = bool(capabilities.get("subreaperFunctional"))
+
+    reasons: list[str] = []
+    if not bwrap_fs_ok:
+        reasons.append(f"bwrap-mount-pid-unavailable:{capabilities.get('bwrapMountPidFailureReason') or 'unknown'}")
+    if not allow_network and not bwrap_net_ok:
+        reasons.append(f"bwrap-netns-unavailable:{capabilities.get('bwrapNetFailureReason') or 'unknown'}")
+
+    if require_enforced and requested_mode == "unconfined":
+        return {
+            "requestedMode": requested_mode,
+            "requireEnforced": True,
+            "activeBackend": "unsupported",
+            "supported": False,
+            "netUnshared": False,
+            "enforcedBoundaries": [],
+            "unsupportedReasons": ["enforced-isolation-required-conflicts-with-unconfined-mode"],
+        }
+
+    must_enforce = require_enforced or requested_mode == "enforced"
+    if must_enforce:
+        net_needed = not allow_network
+        if not bwrap_fs_ok or (net_needed and not bwrap_net_ok):
+            return {
+                "requestedMode": requested_mode,
+                "requireEnforced": require_enforced,
+                "activeBackend": "unsupported",
+                "supported": False,
+                "netUnshared": False,
+                "enforcedBoundaries": [],
+                "unsupportedReasons": reasons,
+            }
+
+    if requested_mode != "unconfined" and bwrap_fs_ok:
+        use_net_ns = (not allow_network) and bwrap_net_ok
+        boundaries = ["userns", "mount-ns", "pid-ns", "ipc-ns", "uts-ns", "private-tmpfs", "clearenv"]
+        if use_net_ns:
+            boundaries.append("net-ns")
+        if subreaper_ok:
+            boundaries.append("subreaper-procfs")
+        return {
+            "requestedMode": requested_mode,
+            "requireEnforced": require_enforced,
+            "activeBackend": "bwrap-userns",
+            "supported": True,
+            "netUnshared": use_net_ns,
+            "enforcedBoundaries": boundaries,
+            "unsupportedReasons": reasons if not use_net_ns and not allow_network else [],
+        }
+
+    # Same-UID fallback only permitted when strict enforcement is not required
+    boundaries = ["per-trial-temp-dirs", "scrubbed-env"]
+    if subreaper_ok:
+        boundaries.append("subreaper-procfs")
+    return {
+        "requestedMode": requested_mode,
+        "requireEnforced": require_enforced,
+        "activeBackend": "none-same-uid",
+        "supported": True,
+        "netUnshared": False,
+        "enforcedBoundaries": boundaries,
+        "unsupportedReasons": reasons,
+    }
+
+
+def build_bwrap_command(
+    inner_cmd: list[str],
+    *,
+    trial_home: Path,
+    trial_tmp: Path,
+    trial_ws: Path,
+    env: dict[str, str],
+    bundle_dir: Path | None = None,
+    harness_dir: Path | None = None,
+    adapter_path: Path | None = None,
+    unshare_net: bool = True,
+) -> tuple[list[str], dict[str, str], str]:
+    """Wrap an inner command in a fail-closed bwrap sandbox with guest paths."""
+    args = _bwrap_base_args(unshare_net=unshare_net)
+    args.extend(
+        [
+            "--dir",
+            "/trial",
+            "--bind",
+            str(trial_home.resolve()),
+            SAFE_GUEST_HOME,
+            "--bind",
+            str(trial_tmp.resolve()),
+            SAFE_GUEST_TMP,
+            "--bind",
+            str(trial_ws.resolve()),
+            SAFE_GUEST_WS,
+        ]
+    )
+    if bundle_dir is not None:
+        args.extend(["--ro-bind", str(bundle_dir.resolve()), SAFE_GUEST_BUNDLE])
+    if harness_dir is not None:
+        args.extend(["--ro-bind", str(harness_dir.resolve()), SAFE_GUEST_HARNESS])
+    if adapter_path is not None:
+        resolved_adapter = adapter_path.resolve()
+        if resolved_adapter.is_file():
+            args.extend(["--ro-bind", str(resolved_adapter), SAFE_GUEST_ADAPTER])
+        elif resolved_adapter.is_dir():
+            args.extend(["--ro-bind", str(resolved_adapter), SAFE_GUEST_ADAPTER])
+
+    guest_env = dict(env)
+    guest_env["HOME"] = SAFE_GUEST_HOME
+    guest_env["USERPROFILE"] = SAFE_GUEST_HOME
+    guest_env["TMPDIR"] = SAFE_GUEST_TMP
+    guest_env["TEMP"] = SAFE_GUEST_TMP
+    guest_env["TMP"] = SAFE_GUEST_TMP
+    guest_env["XDG_CONFIG_HOME"] = f"{SAFE_GUEST_HOME}/.config"
+    guest_env["XDG_CACHE_HOME"] = f"{SAFE_GUEST_HOME}/.cache"
+    guest_env["XDG_DATA_HOME"] = f"{SAFE_GUEST_HOME}/.local/share"
+
+    args.extend(["--chdir", SAFE_GUEST_WS, "--clearenv"])
+    for key in sorted(guest_env.keys()):
+        args.extend(["--setenv", key, str(guest_env[key])])
+    args.append("--")
+    args.extend(inner_cmd)
+    return args, guest_env, SAFE_GUEST_WS

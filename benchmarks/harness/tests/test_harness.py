@@ -16,13 +16,23 @@ HARNESS_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = HARNESS_DIR.parents[1]
 sys.path.insert(0, str(HARNESS_DIR))
 
-from gaia_bench.claims import evaluate_issue_claim
+from gaia_bench.claims import evaluate_issue_claim, summarize_claim_verdict, validate_claim_verdict
 from gaia_bench.contracts import (
     validate_qualification,
     validate_request,
     validate_result,
 )
-from gaia_bench.hashing import scan_for_leaks, seal_payload, strict_json_dumps, strict_json_loads, tree_v1_hash, verify_seal
+from gaia_bench.hashing import (
+    harness_source_tree_hash,
+    scan_for_leaks,
+    seal_payload,
+    sha256_bytes,
+    strict_json_dumps,
+    strict_json_loads,
+    tree_v1_hash,
+    verify_seal,
+)
+from gaia_bench.isolation import build_bwrap_command, discover_shared_temp_roots, resolve_isolation_plan
 from gaia_bench.probe import _normalize_os, collect_environment_probe
 from gaia_bench.qualify import build_scrubbed_env, run_qualification_battery
 from gaia_bench.runner import _format_fraction_fixed, run_benchmark_request
@@ -45,7 +55,7 @@ class TestHashingAndContracts(unittest.TestCase):
     def test_all_checked_in_requests_valid_and_pinned(self) -> None:
         req_dir = REPO_ROOT / "benchmarks" / "requests"
         req_files = sorted(req_dir.glob("BREQ-*.json"))
-        self.assertGreaterEqual(len(req_files), 3)
+        self.assertGreaterEqual(len(req_files), 5)
         for rf in req_files:
             data = json.loads(rf.read_text(encoding="utf-8"))
             errors = validate_request(data)
@@ -208,8 +218,24 @@ class TestProbeAndQualification(unittest.TestCase):
             self.assertEqual(len(receipt["probes"]), 9)
             self.assertIsNone(receipt["independentReview"])
             self.assertIn("probe_ok=True", receipt["probes"]["credential_exposure"]["evidence"])
-            self.assertIn("child-not-launched-inside-kernel-sandbox", receipt["probes"]["fs_and_process_isolation"]["residuals"])
+            self.assertEqual(receipt["probes"]["harness_and_model_identity"]["status"], "partial")
+            self.assertEqual(receipt["provenance"]["attestationScope"], "self-sealed-unattested")
+            self.assertEqual(len(receipt["provenance"]["harnessTreeSha256"]), 64)
+            active_backend = receipt["isolationCapabilities"]["activePlan"]["activeBackend"]
+            if active_backend == "none-same-uid":
+                self.assertIn("child-not-launched-inside-kernel-sandbox", receipt["probes"]["fs_and_process_isolation"]["residuals"])
+                self.assertEqual(receipt["executionProfile"]["recommendedLane"], "bounded-credential-free-offline-exploratory")
+            else:
+                self.assertEqual(receipt["probes"]["fs_and_process_isolation"]["status"], "pass")
+                self.assertEqual(receipt["probes"]["arm_separation"]["status"], "pass")
             self.assertEqual(validate_qualification(receipt), [])
+
+            # Explicit unconfined mode always exercises and exposes same-UID limits
+            unconf_dir = Path(tmp) / "qual-unconf"
+            unconf = run_qualification_battery(agent_id="nova-test", out_dir=unconf_dir, isolation_mode="unconfined")
+            self.assertIn("child-not-launched-inside-kernel-sandbox", unconf["probes"]["fs_and_process_isolation"]["residuals"])
+            self.assertEqual(unconf["executionProfile"]["recommendedLane"], "bounded-credential-free-offline-exploratory")
+            self.assertEqual(validate_qualification(unconf), [])
 
             # Tamper checks: forbidding self-promotion & seal tampering
             promoted = copy.deepcopy(receipt)
@@ -1194,6 +1220,331 @@ class TestRunnerAndClaims(unittest.TestCase):
         submitted_issue["labels"] = [{"name": "benchmark-request"}, {"name": "bench-state:submitted"}]
         res_sub = evaluate_issue_claim(submitted_issue, request_id="BREQ-2026-0001-SMOKE", agent_id="nova-gaia", now=now)
         self.assertFalse(res_sub["claimable"])
+
+
+class TestHardeningV2AndUpstreamFuse(unittest.TestCase):
+    def test_v01_historical_receipts_remain_valid(self) -> None:
+        """Preserve 100% backward compatibility with sealed v0.1.0 receipts (#364/#365/#366)."""
+        smoke_path = REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0001-SMOKE.json"
+        req_sha = sha256_bytes(smoke_path.read_bytes())
+        v01_result = seal_payload(
+            {
+                "schema": "gaia.benchmark-result/v1",
+                "requestId": "BREQ-2026-0001-SMOKE",
+                "requestSha256": req_sha,
+                "runId": "RUN-HIST-01",
+                "agentId": "nova-gaia",
+                "executedAtUtc": "2026-12-08T22:19:43Z",
+                "status": "completed",
+                "unsupportedReason": None,
+                "evidenceClass": "smoke",
+                "b5": {"status": "not-established", "reason": "smoke only", "qualificationRef": None},
+                "evidenceAxes": {
+                    "authenticity": "offline-component",
+                    "environmentIntegrity": "partially-isolated",
+                    "experimentalStrength": "functional-observation",
+                    "claimSupport": "qualified",
+                },
+                "environment": {
+                    "os": "linux",
+                    "arch": "x86_64",
+                    "pythonVersion": "3.12.16",
+                    "harnessIdentity": "gaia-bench-portable/0.1.0",
+                    "envHash": "a" * 64,
+                },
+                "fixtureVerification": {
+                    "expectedBundleSha256": "b" * 64,
+                    "observedBundleSha256": "b" * 64,
+                    "matched": True,
+                },
+                "trials": [
+                    {
+                        "trialIndex": 0,
+                        "repeat": 0,
+                        "armId": "smoke-baseline",
+                        "armKind": "baseline",
+                        "executionMode": "offline-fixture-eval",
+                        "executionOk": True,
+                        "passed": False,
+                        "passRate": 0.5,
+                        "durationMs": 12,
+                        "caseResults": [{"id": "C1", "passed": False}],
+                        "cleanupOk": True,
+                    }
+                ],
+                "armSummaries": {
+                    "smoke-baseline": {
+                        "armKind": "baseline",
+                        "trials": 1,
+                        "meanPassRate": 0.5,
+                        "allPassedCount": 0,
+                        "medianDurationMs": 12.0,
+                    }
+                },
+                "pillars": None,
+                "acceptanceResults": {
+                    "allMet": True,
+                    "checks": [{"criterion": "smoke", "met": True, "detail": "ok"}],
+                },
+                "cleanupVerification": {
+                    "trialDirsCreated": 1,
+                    "trialDirsRemaining": 0,
+                    "orphanProcessesFound": 0,
+                    "clean": True,
+                },
+                "limitations": ["smoke only"],
+                "publicationCompliance": {
+                    "heldClaimsUntouched": True,
+                    "noAutoLedgerAdmit": True,
+                    "noUnsolicitedUpstreamPr": True,
+                    "syntheticFixturesOnly": True,
+                },
+                "independentReview": None,
+            }
+        )
+        self.assertEqual(validate_result(v01_result), [])
+
+        probes = {
+            name: {"status": "partial" if i < 5 else "pass", "evidence": "historical probe", "residuals": []}
+            for i, name in enumerate(
+                [
+                    "arm_separation",
+                    "cross_trial_contamination",
+                    "fs_and_process_isolation",
+                    "credential_exposure",
+                    "network_restrictions",
+                    "harness_and_model_identity",
+                    "reproducible_env_prep",
+                    "cleanup_and_teardown",
+                    "receipt_integrity",
+                ]
+            )
+        }
+        v01_qual = seal_payload(
+            {
+                "schema": "gaia.sandbox-qualification/v1",
+                "qualificationId": "QUAL-20261208-hist01",
+                "executedAtUtc": "2026-12-08T22:20:24Z",
+                "agentId": "nova-gaia",
+                "environment": {
+                    "os": "linux",
+                    "kernel": "6.18.64",
+                    "arch": "x86_64",
+                    "pythonVersion": "3.12.16",
+                    "envHash": "c" * 64,
+                },
+                "syntheticSecretsOnly": True,
+                "probes": probes,
+                "classification": "partially-qualified",
+                "b5Status": "not-established",
+                "limitations": ["same-uid"],
+                "recommendedAlternativeMethods": ["offline only"],
+                "independentReview": None,
+            }
+        )
+        self.assertEqual(validate_qualification(v01_qual), [])
+
+    def test_fail_closed_enforced_isolation_never_downgrades(self) -> None:
+        fake_caps = {
+            "bwrapMountPidFunctional": False,
+            "bwrapMountPidFailureReason": "userns-denied-eperm",
+            "bwrapNetFunctional": False,
+            "bwrapNetFailureReason": "userns-denied-eperm",
+            "subreaperFunctional": True,
+        }
+        plan_enf = resolve_isolation_plan("enforced", require_enforced=False, allow_network=False, capabilities=fake_caps)
+        self.assertFalse(plan_enf["supported"])
+        self.assertEqual(plan_enf["activeBackend"], "unsupported")
+
+        plan_b5 = resolve_isolation_plan("auto", require_enforced=True, allow_network=False, capabilities=fake_caps)
+        self.assertFalse(plan_b5["supported"])
+
+        # Adversarial: verify run_benchmark_request fails closed when b5Required=True without kernel bwrap support
+        smoke_req = json.loads((REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0001-SMOKE.json").read_text())
+        enforced_req = copy.deepcopy(smoke_req)
+        enforced_req["isolationRequirements"]["b5Required"] = True
+        with tempfile.TemporaryDirectory() as tmp:
+            req_p = Path(tmp) / "enforced-req.json"
+            out_dir = Path(tmp) / "out"
+            req_p.write_text(json.dumps(enforced_req), encoding="utf-8")
+            env_probe = collect_environment_probe()
+            if not env_probe["isolationCapabilities"]["bwrapMountPidFunctional"]:
+                receipt = run_benchmark_request(
+                    request_path=req_p,
+                    repo_root=REPO_ROOT,
+                    out_dir=out_dir,
+                    agent_id="nova-test",
+                )
+                self.assertEqual(receipt["status"], "unsupported-environment")
+                self.assertEqual(receipt["isolationBackend"]["activeBackend"], "unsupported")
+                self.assertEqual(receipt["evidenceClass"], "invalid")
+                self.assertEqual(validate_result(receipt), [])
+
+    def test_build_bwrap_command_strips_host_paths_and_mounts_bundle_ro(self) -> None:
+        if not shutil.which("bwrap"):
+            fake_bin = Path(tempfile.mkdtemp(prefix="gaia-fake-bwrap-"))
+            try:
+                fake_bwrap = fake_bin / "bwrap"
+                fake_bwrap.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                fake_bwrap.chmod(0o755)
+                old_path = os.environ.get("PATH", "")
+                os.environ["PATH"] = f"{fake_bin}:{old_path}"
+                argv, guest_env, guest_cwd = build_bwrap_command(
+                    ["/usr/bin/python3", "-I"],
+                    trial_home=fake_bin / "h",
+                    trial_tmp=fake_bin / "t",
+                    trial_ws=fake_bin / "w",
+                    env={"PATH": "/usr/bin", "HOME": "/host/home"},
+                    bundle_dir=fake_bin / "b",
+                    unshare_net=True,
+                )
+            finally:
+                os.environ["PATH"] = old_path
+                shutil.rmtree(fake_bin, ignore_errors=True)
+        else:
+            with tempfile.TemporaryDirectory() as tmp:
+                tp = Path(tmp)
+                argv, guest_env, guest_cwd = build_bwrap_command(
+                    ["/usr/bin/python3", "-I"],
+                    trial_home=tp / "h",
+                    trial_tmp=tp / "t",
+                    trial_ws=tp / "w",
+                    env={"PATH": "/usr/bin", "HOME": "/host/home"},
+                    bundle_dir=tp / "b",
+                    unshare_net=True,
+                )
+        joined = " ".join(argv)
+        self.assertIn("--unshare-user", argv)
+        self.assertIn("--unshare-pid", argv)
+        self.assertIn("--unshare-net", argv)
+        self.assertIn("--clearenv", argv)
+        self.assertIn("--ro-bind", argv)
+        self.assertIn("/trial/ws/bundle", joined)
+        self.assertEqual(guest_env["HOME"], "/trial/home")
+        self.assertEqual(guest_env["TMPDIR"], "/trial/tmp")
+        self.assertEqual(guest_cwd, "/trial/ws")
+
+    def test_cross_trial_contamination_checks_discovered_temp_roots_without_path_leak(self) -> None:
+        roots = discover_shared_temp_roots()
+        labels = [lbl for lbl, _ in roots]
+        self.assertIn("sys-tmp", labels)
+        self.assertIn("platform-tempdir", labels)
+        with tempfile.TemporaryDirectory() as tmp:
+            qual = run_qualification_battery(agent_id="nova-test", out_dir=Path(tmp) / "q", isolation_mode="unconfined")
+            self.assertEqual(scan_for_leaks(qual), [])
+            # On hosts where tempfile.gettempdir() is writable (e.g., Android/Termux TMPDIR or Linux /tmp),
+            # same-UID unconfined mode must NOT false-pass cross_trial_contamination.
+            writable_any = any((r / ".").exists() and os.access(r, os.W_OK) for _l, r in roots)
+            if writable_any:
+                self.assertEqual(qual["probes"]["cross_trial_contamination"]["status"], "partial")
+
+    def test_claim_verdict_roundtrip_and_fail_closed_mismatch(self) -> None:
+        issue = {
+            "number": 399,
+            "state": "OPEN",
+            "labels": [{"name": "benchmark-request"}, {"name": "bench-state:ready"}],
+            "comments": [
+                {
+                    "databaseId": 7771234,
+                    "createdAt": "2026-12-08T20:00:00Z",
+                    "author": {"login": "mbtiongson1"},
+                    "body": '```json\n{"type":"CLAIM_V1","requestId":"BREQ-2026-0001-SMOKE","agentId":"nova-test","runId":"RUN-TEST-777","claimedAtUtc":"2026-12-08T20:00:00Z","leaseHours":24}\n```',
+                }
+            ],
+        }
+        now = datetime(2026, 12, 8, 20, 5, 0, tzinfo=timezone.utc)
+        verdict = evaluate_issue_claim(
+            issue,
+            request_id="BREQ-2026-0001-SMOKE",
+            agent_id="nova-test",
+            run_id="RUN-TEST-777",
+            now=now,
+            issue_snapshot_sha256="d" * 64,
+        )
+        self.assertTrue(verdict["postClaimRaceBarrierPassed"])
+        self.assertEqual(verdict["activeClaim"]["commentNumericId"], 7771234)
+        self.assertEqual(validate_claim_verdict(verdict, expected_request_id="BREQ-2026-0001-SMOKE", expected_agent_id="nova-test"), [])
+        self.assertTrue(validate_claim_verdict(verdict, expected_request_id="BREQ-OTHER", expected_agent_id="nova-test"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            vpath = Path(tmp) / "claim-verdict.json"
+            vpath.write_text(strict_json_dumps(verdict, indent=2), encoding="utf-8")
+            receipt = run_benchmark_request(
+                request_path=REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0001-SMOKE.json",
+                repo_root=REPO_ROOT,
+                out_dir=Path(tmp) / "smoke",
+                agent_id="nova-test",
+                run_id="RUN-TEST-777",
+                claim_verdict_path=vpath,
+            )
+            self.assertEqual(receipt["runId"], "RUN-TEST-777")
+            self.assertEqual(receipt["claimVerification"]["commentNumericId"], 7771234)
+            self.assertTrue(receipt["claimVerification"]["postClaimRaceBarrierPassed"])
+            self.assertEqual(validate_result(receipt), [])
+
+            # Mismatched agentId must fail closed
+            with self.assertRaises(ValueError):
+                run_benchmark_request(
+                    request_path=REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0001-SMOKE.json",
+                    repo_root=REPO_ROOT,
+                    out_dir=Path(tmp) / "smoke-bad",
+                    agent_id="other-agent",
+                    claim_verdict_path=vpath,
+                )
+
+    def test_gaia_fuse_v2_runs_upstream_validate_sh_and_separates_modes(self) -> None:
+        req_path = REPO_ROOT / "benchmarks" / "requests" / "BREQ-2026-0005-GAIA-FUSE-V2.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "fuse-v2-out"
+            receipt = run_benchmark_request(
+                request_path=req_path,
+                repo_root=REPO_ROOT,
+                out_dir=out_dir,
+                agent_id="nova-test",
+            )
+            self.assertEqual(receipt["status"], "completed")
+            self.assertEqual(receipt["evidenceAxes"]["experimentalStrength"], "exploratory-comparison")
+            self.assertEqual(len(receipt["trials"]), 12)
+            self.assertAlmostEqual(receipt["armSummaries"]["fuse-baseline-grep"]["meanPassRate"], 0.5)
+            self.assertAlmostEqual(receipt["armSummaries"]["fuse-comparator-structure"]["meanPassRate"], 0.6)
+            self.assertAlmostEqual(receipt["armSummaries"]["fuse-upstream-heuristic"]["meanPassRate"], 0.9)
+            self.assertAlmostEqual(receipt["armSummaries"]["fuse-upstream-default"]["meanPassRate"], 0.9)
+            self.assertEqual(
+                receipt["armSummaries"]["fuse-upstream-default"]["repetitionIndependence"],
+                "deterministic-repeats-not-independent-samples",
+            )
+            for tr in receipt["trials"]:
+                self.assertEqual(tr["exitCode"], 0)
+                self.assertEqual(len(tr["stdoutSha256"]), 64)
+            # Check heuristic vs default mode behavior
+            h_trial = next(t for t in receipt["trials"] if t["armId"] == "fuse-upstream-heuristic")
+            h_cases = {c["id"]: c for c in h_trial["caseResults"]}
+            self.assertEqual(h_cases["FUSE-08"]["observedParserMode"], "heuristic")
+            self.assertFalse(h_cases["FUSE-08"]["agreedStrictPolicy"])
+            d_trial = next(t for t in receipt["trials"] if t["armId"] == "fuse-upstream-default")
+            d_cases = {c["id"]: c for c in d_trial["caseResults"]}
+            if d_cases["FUSE-06"]["observedParserMode"] == "PyYAML":
+                self.assertTrue(d_cases["FUSE-06"]["agreedYamlAndMetadata"])
+                self.assertFalse(d_cases["FUSE-06"]["agreedStrictPolicy"])
+                self.assertTrue(d_cases["FUSE-08"]["agreedStrictPolicy"])
+            self.assertEqual(validate_result(receipt), [])
+            self.assertGreater(len(harness_source_tree_hash()), 0)
+
+            # Tamper test: mutating upstream/validate.sh in a copied bundle must fail pinnedArtifacts SHA check
+            fake_repo = Path(tmp) / "fake_repo"
+            shutil.copytree(REPO_ROOT / "benchmarks" / "fixtures" / "gaia-fuse-v2", fake_repo / "benchmarks" / "fixtures" / "gaia-fuse-v2")
+            (fake_repo / "benchmarks" / "fixtures" / "gaia-fuse-v2" / "upstream" / "validate.sh").write_text("#!/bin/sh\necho tampered\n")
+            mod_req = copy.deepcopy(json.loads(req_path.read_text()))
+            mod_req["fixtures"]["bundleSha256"] = tree_v1_hash(fake_repo / "benchmarks" / "fixtures" / "gaia-fuse-v2")
+            mod_req_p = Path(tmp) / "mod_req.json"
+            mod_req_p.write_text(json.dumps(mod_req), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                run_benchmark_request(
+                    request_path=mod_req_p,
+                    repo_root=fake_repo,
+                    out_dir=Path(tmp) / "tamper-out",
+                    agent_id="nova-test",
+                )
 
 
 if __name__ == "__main__":

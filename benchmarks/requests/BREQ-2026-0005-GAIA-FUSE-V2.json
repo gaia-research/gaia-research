@@ -1,0 +1,168 @@
+{
+  "schema": "gaia.benchmark-request/v1",
+  "requestId": "BREQ-2026-0005-GAIA-FUSE-V2",
+  "title": "Upstream-Pinned Component Oracle Diagnostic: gaia-research/skill-fuse validate.sh (PyYAML & Heuristic Modes)",
+  "createdAt": "2026-12-08T22:45:00Z",
+  "skill": {
+    "id": "gaia-research/fuse",
+    "name": "Skill Fusion",
+    "author": "Gaia Research",
+    "upstreamSource": "https://github.com/gaia-research/skill-fuse/blob/87f8d3be73d5534d90913ed1a0eabd7cf3f53617/SKILL.md",
+    "registryPath": "registry/named/gaia-research/fuse.md",
+    "exactRevision": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+    "contentSha256": "9738237c2c048b8a443cd6b9711f27f487336036774ac000c465c9f037eb1ea7",
+    "isSyntheticCanary": false,
+    "pinnedArtifacts": [
+      {
+        "role": "upstream-skill-doc",
+        "upstreamUrl": "https://github.com/gaia-research/skill-fuse/blob/87f8d3be73d5534d90913ed1a0eabd7cf3f53617/SKILL.md",
+        "relPath": "upstream/SKILL.md",
+        "exactRevision": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+        "sha256": "9738237c2c048b8a443cd6b9711f27f487336036774ac000c465c9f037eb1ea7"
+      },
+      {
+        "role": "upstream-validator-script",
+        "upstreamUrl": "https://github.com/gaia-research/skill-fuse/blob/87f8d3be73d5534d90913ed1a0eabd7cf3f53617/scripts/validate.sh",
+        "relPath": "upstream/validate.sh",
+        "exactRevision": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+        "sha256": "d6a0748e32e85441caa82b7049862df5c31cbe41391baf7ed0ac4f74931fd832"
+      }
+    ]
+  },
+  "researchQuestion": "When executing unmodified upstream gaia-research/skill-fuse@87f8d3be scripts/validate.sh directly across 10 multi-axis SKILL.md frontmatter cases, how do default mode (PyYAML when installed) and forced heuristic fallback (VALIDATE_NO_YAML=1) perform against YAML-syntax vs semantic-preservation oracles compared with a naive grep baseline and a neutral structural wrapper?",
+  "hypothesis": "Baseline grep achieves 0.50 and the structural sham wrapper achieves 0.60 against the strict semantic-preservation oracle, whereas unmodified upstream validate.sh achieves 0.90 in both forced heuristic mode (accepting FUSE-08 empty quoted description) and PyYAML mode (accepting FUSE-06 silent comment truncation to 'Handles', matching 1.00 on YAML+metadata validity).",
+  "methodology": {
+    "kind": "component-diagnostic",
+    "gsbAlignment": {
+      "pillarsEvaluated": [],
+      "exploratoryOnly": true
+    },
+    "arborAlignment": {
+      "routeMatchedPlacebo": false,
+      "fourAxesRequired": true,
+      "b5TargetStatus": "not-applicable",
+      "heldClaimsUntouched": true
+    },
+    "summary": "Execute pinned unmodified upstream scripts/validate.sh in both default (PyYAML when present) and VALIDATE_NO_YAML=1 heuristic modes alongside naive grep baseline and structural sham comparator over 10 separated-oracle SKILL.md cases.",
+    "protocolRef": "benchmarks/METHODOLOGY_STANDARDS.md",
+    "evaluationScope": "component-oracle-diagnostic",
+    "sampleIndependence": "deterministic-repeats-not-independent-samples",
+    "oracleReviewStatus": "author-draft",
+    "nonClaims": [
+      "Offline component validator agreement does not measure agent-level skill performance, triggering, or code navigation.",
+      "Deterministic 3x repeats check reproducibility only and are not independent statistical samples.",
+      "Does not alter Arbor holds, ledger admission, or Trust Magnitude."
+    ]
+  },
+  "arms": {
+    "baseline": {
+      "armId": "fuse-baseline-grep",
+      "kind": "baseline",
+      "route": "offline-harness",
+      "description": "Naive pre-#7 substring baseline checking opening --- and presence of name: and description: lines (scores 5/10 strict).",
+      "executionMode": "offline-fixture-eval"
+    },
+    "comparators": [
+      {
+        "armId": "fuse-comparator-structure",
+        "kind": "sham-control",
+        "route": "offline-harness",
+        "description": "Structural sham wrapper checking frontmatter closing delimiter and non-empty key regex without YAML scalar grammar (scores 6/10 strict).",
+        "executionMode": "offline-fixture-eval"
+      },
+      {
+        "armId": "fuse-upstream-heuristic",
+        "kind": "upstream-mode-comparator",
+        "route": "offline-harness",
+        "description": "Unmodified upstream scripts/validate.sh executed with VALIDATE_NO_YAML=1 (heuristic parser fallback; scores 9/10 strict, accepting FUSE-08).",
+        "executionMode": "offline-fixture-eval"
+      }
+    ],
+    "skillEnabled": {
+      "armId": "fuse-upstream-default",
+      "kind": "skill-enabled",
+      "route": "offline-harness",
+      "description": "Unmodified upstream scripts/validate.sh executed in default auto-detected mode (PyYAML when available -> 9/10 strict & 10/10 YAML+metadata, accepting FUSE-06 comment truncation; heuristic fallback otherwise).",
+      "executionMode": "offline-fixture-eval"
+    }
+  },
+  "fixtures": {
+    "bundlePath": "benchmarks/fixtures/gaia-fuse-v2",
+    "bundleVersion": "2.0.0",
+    "bundleSha256": "58fdcdf3550d82cd93507c4e7c642704ee1836c57ef2c252f78a666b85406e2a",
+    "expectedOutcomes": {
+      "baselinePassRateRange": [0.45, 0.55],
+      "skillEnabledPassRateRange": [0.85, 0.95],
+      "placeboMaxDeltaPassRate": 0.15,
+      "notes": "Baseline scores 0.50 (5/10), sham structural wrapper scores 0.60 (6/10), and unmodified upstream validate.sh scores 0.90 (9/10) against strict semantic policy in both modes while exposing FUSE-06 vs FUSE-08 divergence."
+    }
+  },
+  "trialCount": {
+    "required": 12,
+    "minimumPerArm": 3,
+    "repeatPolicy": "3 deterministic seeded repeats per arm across 4 arms (reproducibility check only; not independent samples).",
+    "randomizationSeed": 20261210
+  },
+  "environmentRequirements": {
+    "minPython": "3.10",
+    "allowedOS": ["linux", "darwin", "windows"],
+    "networkRequired": false,
+    "privilegesRequired": "none",
+    "vmRequired": false,
+    "notes": "Runs completely offline against pinned upstream/validate.sh and bash; zero network or VM dependency."
+  },
+  "allowedToolsAndPermissions": {
+    "allowedTools": ["python3", "bash"],
+    "forbiddenActions": [
+      "Open PRs or issues against upstream or third-party repositories without explicit maintainer approval",
+      "Modify gaia-skill-tree trust ledger or overwrite historical PR #366 receipt",
+      "Self-ratify held Arbor claims"
+    ],
+    "credentialPolicy": "Credential-free offline execution; child env scrubbed before every trial."
+  },
+  "isolationRequirements": {
+    "targetClass": "smoke",
+    "b5Required": false,
+    "crossTrialSeparation": true,
+    "syntheticSecretsOnly": true
+  },
+  "limits": {
+    "maxCostUsd": 0.0,
+    "maxDurationSeconds": 180,
+    "maxTrialsTotal": 16,
+    "maxDiskMb": 32
+  },
+  "acceptanceCriteria": [
+    "Pinned gaia-fuse-v2 tree-v1 hash AND upstream validate.sh + SKILL.md SHA-256 digests match before execution",
+    "All 12 deterministic trials across 4 arms exit 0 with clean trial directory and process teardown",
+    "Receipt records observedParserMode, pyyamlVersion, per-case strict vs yamlAndMetadata agreement, exitCode, stdoutSha256, and claimVerification",
+    "Results maintain experimentalStrength='exploratory-comparison' and explicit nonClaims matching METHODOLOGY_STANDARDS.md"
+  ],
+  "evidenceAndResultSchema": {
+    "resultSchemaId": "https://research.gaiaskilltree.com/schemas/benchmark-result.v1.schema.json",
+    "qualificationSchemaId": null,
+    "receiptRequired": true,
+    "requiredArtifacts": ["result.json"]
+  },
+  "reportingDestination": {
+    "repository": "gaia-research/gaia-research",
+    "queueLabel": "benchmark-request",
+    "issueNumber": null,
+    "branchPrefix": "nova/bench-fuse-v2-",
+    "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0005-GAIA-FUSE-V2/",
+    "reviewPolicy": "Submit sealed result.json plus bounded README PR referencing queue issue; independent review required before completion."
+  },
+  "publicationRestrictions": {
+    "experimentalOnly": true,
+    "heldClaimsUntouched": true,
+    "noAutoLedgerAdmit": true,
+    "noUnsolicitedUpstreamPr": true,
+    "founderEditorialReviewRequired": true,
+    "notes": "Component oracle diagnostic only; report findings neutrally with dual parser-mode attribution and no agent-lift claim."
+  },
+  "lifecycle": {
+    "state": "ready",
+    "claimProtocol": "CLAIM_V1 comment with post-comment compare-and-check saved via gaia-bench.py claim-check --out",
+    "duplicatePreventionRule": "First CLAIM_V1 comment holds the exclusive 24h execution lease; pass --claim-verdict and --run-id when running."
+  }
+}

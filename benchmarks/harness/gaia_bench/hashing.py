@@ -70,6 +70,43 @@ def digest_json(value: Any) -> str:
 EXCLUDED_BUNDLE_NAMES = {".git", "__pycache__", ".pytest_cache"}
 
 
+def sha256_file(path: Path) -> str | None:
+    """Return lowercase SHA-256 hex digest of a regular file, or None if unreadable."""
+    try:
+        resolved = path.resolve()
+        if not resolved.is_file():
+            return None
+        return sha256_bytes(resolved.read_bytes())
+    except OSError:
+        return None
+
+
+def harness_source_tree_hash(harness_dir: Path | None = None) -> str:
+    """Compute deterministic tree-v1 digest of the portable harness source files (gaia-bench.py + gaia_bench/)."""
+    root = (harness_dir or Path(__file__).resolve().parents[1]).resolve()
+    entries: list[str] = []
+    cli_path = root / "gaia-bench.py"
+    if cli_path.is_file():
+        st = cli_path.lstat()
+        if not stat.S_ISLNK(st.st_mode):
+            exec_bit = "1" if (st.st_mode & 0o111) else "0"
+            entries.append(f"F {exec_bit} gaia-bench.py {st.st_size} {sha256_bytes(cli_path.read_bytes())}\n")
+    pkg_dir = root / "gaia_bench"
+    if pkg_dir.is_dir():
+        entries.append("D gaia_bench\n")
+        for child in sorted(pkg_dir.iterdir(), key=lambda p: p.name.encode("utf-8")):
+            if child.name in EXCLUDED_BUNDLE_NAMES or child.suffix != ".py":
+                continue
+            rel = f"gaia_bench/{child.name}"
+            st = child.lstat()
+            if stat.S_ISLNK(st.st_mode):
+                raise ValueError(f"Symlinks are forbidden inside harness package: {rel}")
+            if stat.S_ISREG(st.st_mode):
+                exec_bit = "1" if (st.st_mode & 0o111) else "0"
+                entries.append(f"F {exec_bit} {rel} {st.st_size} {sha256_bytes(child.read_bytes())}\n")
+    return sha256_text("".join(entries))
+
+
 def tree_v1_hash(root: Path, exclude_names: set[str] | None = None) -> str:
     """Compute a deterministic tree-v1 SHA-256 digest over files, exec bits, and symlinks."""
     resolved = root.resolve()

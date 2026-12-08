@@ -44,10 +44,10 @@ jobs:
             python3 benchmarks/harness/gaia-bench.py validate --request "$req" --check-bundle-hash
           done
 
-      - name: Run smoke benchmark & qualification self-check
+      - name: Run smoke, upstream Fuse v2, & qualification self-checks
         run: |
           out_dir="$(mktemp -d)"
-          python3 benchmarks/harness/gaia-bench.py qualify --agent-id ci-probe --out "$out_dir/qual"
+          python3 benchmarks/harness/gaia-bench.py qualify --agent-id ci-probe --isolation-mode auto --out "$out_dir/qual"
           python3 benchmarks/harness/gaia-bench.py validate --qualification "$out_dir/qual/qualification.json"
           python3 benchmarks/harness/gaia-bench.py run \
             --request benchmarks/requests/BREQ-2026-0001-SMOKE.json \
@@ -55,4 +55,10 @@ jobs:
             --qualification "$out_dir/qual/qualification.json" \
             --out "$out_dir/smoke"
           python3 benchmarks/harness/gaia-bench.py validate --result "$out_dir/smoke/result.json"
+          python3 benchmarks/harness/gaia-bench.py run \
+            --request benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json \
+            --agent-id ci-probe \
+            --qualification "$out_dir/qual/qualification.json" \
+            --out "$out_dir/fuse-v2"
+          python3 benchmarks/harness/gaia-bench.py validate --result "$out_dir/fuse-v2/result.json"
           rm -rf "$out_dir"

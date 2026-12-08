@@ -10,7 +10,7 @@ from pathlib import Path
 from gaia_bench import __version__
 from gaia_bench.claims import evaluate_issue_claim
 from gaia_bench.contracts import validate_qualification, validate_request, validate_result
-from gaia_bench.hashing import strict_json_dumps, strict_json_loads, tree_v1_hash
+from gaia_bench.hashing import scan_for_leaks, sha256_bytes, strict_json_dumps, strict_json_loads, tree_v1_hash
 from gaia_bench.probe import collect_environment_probe
 from gaia_bench.qualify import run_qualification_battery
 from gaia_bench.runner import run_benchmark_request
@@ -35,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     p_qual.add_argument("--agent-id", default="nova-gaia")
     p_qual.add_argument("--out", type=Path, required=True, help="Output directory outside trial workspace")
     p_qual.add_argument("--fixture-bundle", type=Path, default=None)
+    p_qual.add_argument("--isolation-mode", choices=("auto", "enforced", "unconfined"), default="auto")
+    p_qual.add_argument("--repo-root", type=Path, default=_repo_root_default())
+    p_qual.add_argument("--claim-verdict", type=Path, default=None, help="Optional verified output from claim-check --out")
 
     p_val = sub.add_parser("validate", help="Validate request, result, or qualification JSON")
     group = p_val.add_mutually_exclusive_group(required=True)
@@ -51,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--repo-root", type=Path, default=_repo_root_default())
     p_run.add_argument("--adapter-cmd", default=None)
     p_run.add_argument("--qualification", type=Path, default=None)
+    p_run.add_argument("--isolation-mode", choices=("auto", "enforced", "unconfined"), default="auto")
+    p_run.add_argument("--run-id", default=None, help="Optional caller runId matching active CLAIM_V1 lease")
+    p_run.add_argument("--claim-verdict", type=Path, default=None, help="Optional verified output from claim-check --out")
 
     p_claim = sub.add_parser("claim-check", help="Check GitHub issue lifecycle & claim conflict state")
     p_claim.add_argument("--issue-json", type=Path, required=True, help="JSON from gh issue view --json number,state,labels,comments,assignees")
@@ -58,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     p_claim.add_argument("--request-id", required=True)
     p_claim.add_argument("--agent-id", default="nova-gaia")
     p_claim.add_argument("--run-id", default=None)
+    p_claim.add_argument("--out", type=Path, default=None, help="Optional path to save leak-checked claim verdict JSON")
 
     args = parser.parse_args(argv)
 
@@ -79,9 +86,12 @@ def main(argv: list[str] | None = None) -> int:
             agent_id=args.agent_id,
             out_dir=args.out,
             fixture_bundle=args.fixture_bundle,
+            isolation_mode=args.isolation_mode,
+            repo_root=args.repo_root,
+            claim_verdict_path=args.claim_verdict,
         )
         print(strict_json_dumps(receipt, indent=2, ensure_ascii=False))
-        return 0
+        return 0 if receipt.get("executionProfile", {}).get("recommendedLane") != "blocked-remediation-required" else 4
 
     if args.command == "validate":
         try:
@@ -117,6 +127,9 @@ def main(argv: list[str] | None = None) -> int:
             agent_id=args.agent_id,
             adapter_cmd=args.adapter_cmd,
             qualification_path=args.qualification,
+            isolation_mode=args.isolation_mode,
+            run_id=args.run_id,
+            claim_verdict_path=args.claim_verdict,
         )
         summary = {
             "requestId": receipt["requestId"],
@@ -124,6 +137,7 @@ def main(argv: list[str] | None = None) -> int:
             "status": receipt["status"],
             "evidenceClass": receipt["evidenceClass"],
             "b5Status": receipt["b5"]["status"],
+            "activeBackend": (receipt.get("isolationBackend") or {}).get("activeBackend"),
             "allAcceptanceMet": receipt["acceptanceResults"]["allMet"],
             "sealSha256": receipt["seal"]["canonicalSealSha256"],
             "resultFile": str((args.out / "result.json").name),
@@ -132,9 +146,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if receipt["status"] == "completed" else 4
 
     if args.command == "claim-check":
-        issue_obj = strict_json_loads(args.issue_json.read_text(encoding="utf-8"))
+        issue_bytes = args.issue_json.read_bytes()
+        issue_sha = sha256_bytes(issue_bytes)
+        issue_obj = strict_json_loads(issue_bytes.decode("utf-8"))
+        events_sha = None
         if args.events_json is not None:
-            events_obj = strict_json_loads(args.events_json.read_text(encoding="utf-8"))
+            events_bytes = args.events_json.read_bytes()
+            events_sha = sha256_bytes(events_bytes)
+            events_obj = strict_json_loads(events_bytes.decode("utf-8"))
             if isinstance(issue_obj, dict) and isinstance(events_obj, list):
                 issue_obj["labelEvents"] = events_obj
         verdict = evaluate_issue_claim(
@@ -142,8 +161,17 @@ def main(argv: list[str] | None = None) -> int:
             request_id=args.request_id,
             agent_id=args.agent_id,
             run_id=args.run_id,
+            issue_snapshot_sha256=issue_sha,
+            events_snapshot_sha256=events_sha,
         )
-        print(strict_json_dumps(verdict, indent=2))
+        leaks = scan_for_leaks(verdict, at="claimVerdict")
+        if leaks:
+            raise RuntimeError(f"Refusing to emit claim verdict due to leak findings: {leaks}")
+        rendered = strict_json_dumps(verdict, indent=2, ensure_ascii=False) + "\n"
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(rendered, encoding="utf-8")
+        print(rendered, end="")
         return 0 if verdict["claimable"] else 3
 
     return 2

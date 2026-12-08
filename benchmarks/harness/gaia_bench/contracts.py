@@ -10,6 +10,7 @@ from typing import Any
 from .hashing import scan_for_leaks, verify_seal
 
 SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
+SHA40_RE = re.compile(r"^[a-f0-9]{40}$")
 BREQ_RE = re.compile(r"^BREQ-[0-9]{4}-[0-9]{4}-[A-Z0-9-]+$")
 ARM_ID_RE = re.compile(r"^[a-z0-9-]+$")
 PY_VER_RE = re.compile(r"^[0-9]+\.[0-9]+$")
@@ -201,6 +202,7 @@ def _validate_arm(arm: Any, path: str, errors: list[str]) -> None:
             "baseline",
             "route-matched-placebo",
             "sham-control",
+            "upstream-mode-comparator",
             "skill-enabled",
             "qualification-probe",
         },
@@ -243,6 +245,7 @@ def validate_request(data: Any) -> list[str]:
             ("id", "name", "author", "upstreamSource", "registryPath", "exactRevision", "contentSha256", "isSyntheticCanary"),
             "request.skill",
             errors,
+            optional=("pinnedArtifacts",),
         )
         for k in ("id", "name", "author", "upstreamSource", "exactRevision"):
             _require_non_empty_str(skill, k, "request.skill", errors)
@@ -252,6 +255,25 @@ def validate_request(data: Any) -> list[str]:
         reg = skill.get("registryPath")
         if reg is not None and not isinstance(reg, str):
             errors.append("request.skill.registryPath must be string or null")
+        if "pinnedArtifacts" in skill:
+            arts = skill["pinnedArtifacts"]
+            if not isinstance(arts, list):
+                errors.append("request.skill.pinnedArtifacts must be an array")
+            else:
+                for idx, art in enumerate(arts):
+                    apath = f"request.skill.pinnedArtifacts[{idx}]"
+                    if not isinstance(art, dict):
+                        errors.append(f"{apath} must be an object")
+                        continue
+                    _check_object_keys(
+                        art,
+                        ("role", "upstreamUrl", "relPath", "exactRevision", "sha256"),
+                        apath,
+                        errors,
+                    )
+                    for ak in ("role", "upstreamUrl", "relPath", "exactRevision"):
+                        _require_non_empty_str(art, ak, apath, errors)
+                    _require_sha256(art, "sha256", apath, errors)
     else:
         errors.append("request.skill must be an object")
 
@@ -262,9 +284,29 @@ def validate_request(data: Any) -> list[str]:
             ("kind", "gsbAlignment", "arborAlignment", "summary", "protocolRef"),
             "request.methodology",
             errors,
+            optional=("evaluationScope", "sampleIndependence", "oracleReviewStatus", "nonClaims"),
         )
         if not _in_enum(meth.get("kind"), {"smoke", "sandbox-qualification", "component-diagnostic", "skill-benchmark"}):
             errors.append("request.methodology.kind is invalid")
+        if "evaluationScope" in meth and not _in_enum(
+            meth.get("evaluationScope"),
+            {"harness-smoke", "sandbox-qualification", "component-oracle-diagnostic", "paired-agent-benchmark"},
+        ):
+            errors.append("request.methodology.evaluationScope is invalid")
+        if "sampleIndependence" in meth and not _in_enum(
+            meth.get("sampleIndependence"),
+            {"deterministic-repeats-not-independent-samples", "independent-stochastic-trials"},
+        ):
+            errors.append("request.methodology.sampleIndependence is invalid")
+        if "oracleReviewStatus" in meth and not _in_enum(
+            meth.get("oracleReviewStatus"),
+            {"synthetic-canary", "author-draft", "independently-reviewed"},
+        ):
+            errors.append("request.methodology.oracleReviewStatus is invalid")
+        if "nonClaims" in meth:
+            nc = meth["nonClaims"]
+            if not isinstance(nc, list) or not all(isinstance(x, str) and x.strip() for x in nc):
+                errors.append("request.methodology.nonClaims must be an array of non-empty strings")
         gsb = meth.get("gsbAlignment")
         if isinstance(gsb, dict):
             _check_object_keys(gsb, ("pillarsEvaluated", "exploratoryOnly"), "request.methodology.gsbAlignment", errors)
@@ -324,7 +366,7 @@ def validate_request(data: Any) -> list[str]:
             for idx, comp in enumerate(comps):
                 _validate_arm(comp, f"request.arms.comparators[{idx}]", errors)
                 if isinstance(comp, dict):
-                    if not _in_enum(comp.get("kind"), {"route-matched-placebo", "sham-control"}):
+                    if not _in_enum(comp.get("kind"), {"route-matched-placebo", "sham-control", "upstream-mode-comparator"}):
                         errors.append(f"request.arms.comparators[{idx}].kind must be comparator role")
                     cid = comp.get("armId")
                     if isinstance(cid, str):
@@ -555,6 +597,122 @@ def validate_request(data: Any) -> list[str]:
     return errors
 
 
+def _validate_provenance_obj(prov: Any, path: str, errors: list[str]) -> None:
+    if not isinstance(prov, dict):
+        errors.append(f"{path} must be an object")
+        return
+    _check_object_keys(
+        prov,
+        ("runnerVersion", "harnessIdentity", "harnessTreeSha256", "attestationScope", "attestationNote", "reproductionCommand"),
+        path,
+        errors,
+        optional=("gitCommitSha", "gitDirty", "pythonExecutableSha256", "dependencyVersions", "sourceArtifacts"),
+    )
+    for k in ("runnerVersion", "harnessIdentity", "attestationScope", "attestationNote", "reproductionCommand"):
+        _require_non_empty_str(prov, k, path, errors)
+    _require_sha256(prov, "harnessTreeSha256", path, errors)
+    if "gitCommitSha" in prov and prov["gitCommitSha"] is not None:
+        gsha = prov["gitCommitSha"]
+        if not isinstance(gsha, str) or not SHA40_RE.fullmatch(gsha):
+            errors.append(f"{path}.gitCommitSha must be 40-char lowercase hex sha or null")
+    if "gitDirty" in prov and prov["gitDirty"] is not None and not isinstance(prov["gitDirty"], bool):
+        errors.append(f"{path}.gitDirty must be boolean or null")
+    if "pythonExecutableSha256" in prov and prov["pythonExecutableSha256"] is not None:
+        _require_sha256(prov, "pythonExecutableSha256", path, errors)
+    if "dependencyVersions" in prov:
+        dv = prov["dependencyVersions"]
+        if not isinstance(dv, dict) or not all(v is None or isinstance(v, str) for v in dv.values()):
+            errors.append(f"{path}.dependencyVersions must map tool names to string or null")
+    if "sourceArtifacts" in prov:
+        sarts = prov["sourceArtifacts"]
+        if not isinstance(sarts, list):
+            errors.append(f"{path}.sourceArtifacts must be an array")
+        else:
+            for idx, item in enumerate(sarts):
+                ipath = f"{path}.sourceArtifacts[{idx}]"
+                if not isinstance(item, dict):
+                    errors.append(f"{ipath} must be an object")
+                    continue
+                _check_object_keys(item, ("name", "relPath", "sha256", "revision"), ipath, errors)
+                for sk in ("name", "relPath"):
+                    if sk in item and not isinstance(item[sk], str):
+                        errors.append(f"{ipath}.{sk} must be a string")
+                if "sha256" in item and item["sha256"] is not None:
+                    _require_sha256(item, "sha256", ipath, errors)
+                if "revision" in item and item["revision"] is not None and not isinstance(item["revision"], str):
+                    errors.append(f"{ipath}.revision must be string or null")
+
+
+def _validate_claim_verification_obj(cv: Any, path: str, errors: list[str]) -> None:
+    if cv is None:
+        return
+    if not isinstance(cv, dict):
+        errors.append(f"{path} must be an object or null")
+        return
+    _check_object_keys(
+        cv,
+        ("requestId", "agentId", "queueLeaseRunId", "checkedAtUtc", "postClaimRaceBarrierPassed", "attestationScope"),
+        path,
+        errors,
+        optional=("issueNumber", "commentId", "commentNumericId", "claimedAtUtc", "issueSnapshotSha256", "eventsSnapshotSha256"),
+    )
+    for sk in ("requestId", "agentId", "queueLeaseRunId", "attestationScope"):
+        if sk in cv and not isinstance(cv[sk], str):
+            errors.append(f"{path}.{sk} must be a string")
+    if "checkedAtUtc" in cv and not _is_valid_datetime(cv["checkedAtUtc"]):
+        errors.append(f"{path}.checkedAtUtc must be a valid RFC 3339 date-time string")
+    if "postClaimRaceBarrierPassed" in cv and not isinstance(cv["postClaimRaceBarrierPassed"], bool):
+        errors.append(f"{path}.postClaimRaceBarrierPassed must be a boolean")
+    for ik in ("issueNumber", "commentNumericId"):
+        if ik in cv and cv[ik] is not None and not _is_int(cv[ik], minimum=1):
+            errors.append(f"{path}.{ik} must be integer >= 1 or null")
+    for osk in ("commentId", "claimedAtUtc"):
+        if osk in cv and cv[osk] is not None and not isinstance(cv[osk], str):
+            errors.append(f"{path}.{osk} must be string or null")
+    for hkey in ("issueSnapshotSha256", "eventsSnapshotSha256"):
+        if hkey in cv and cv[hkey] is not None:
+            _require_sha256(cv, hkey, path, errors)
+
+
+def _validate_isolation_backend_obj(ib: Any, path: str, errors: list[str]) -> None:
+    if not isinstance(ib, dict):
+        errors.append(f"{path} must be an object")
+        return
+    _check_object_keys(
+        ib,
+        ("requestedMode", "requireEnforced", "activeBackend", "supported", "netUnshared", "enforcedBoundaries", "unsupportedReasons"),
+        path,
+        errors,
+    )
+    if not _in_enum(ib.get("requestedMode"), {"auto", "enforced", "unconfined"}):
+        errors.append(f"{path}.requestedMode is invalid")
+    for bk in ("requireEnforced", "supported", "netUnshared"):
+        if bk in ib and not isinstance(ib[bk], bool):
+            errors.append(f"{path}.{bk} must be a boolean")
+    if "activeBackend" in ib and not isinstance(ib["activeBackend"], str):
+        errors.append(f"{path}.activeBackend must be a string")
+    for ak in ("enforcedBoundaries", "unsupportedReasons"):
+        if ak in ib and (not isinstance(ib[ak], list) or not all(isinstance(x, str) for x in ib[ak])):
+            errors.append(f"{path}.{ak} must be an array of strings")
+
+
+def _validate_execution_profile_obj(ep: Any, path: str, errors: list[str]) -> None:
+    if not isinstance(ep, dict):
+        errors.append(f"{path} must be an object")
+        return
+    _check_object_keys(
+        ep,
+        ("isolationTier", "recommendedLane", "allowedWorkloads", "disallowedWorkloads", "b5GapSummary"),
+        path,
+        errors,
+    )
+    for sk in ("isolationTier", "recommendedLane"):
+        _require_non_empty_str(ep, sk, path, errors)
+    for ak in ("allowedWorkloads", "disallowedWorkloads", "b5GapSummary"):
+        if ak in ep and (not isinstance(ep[ak], list) or not all(isinstance(x, str) for x in ep[ak])):
+            errors.append(f"{path}.{ak} must be an array of strings")
+
+
 def validate_qualification(data: Any, forbidden_literals: list[str] | None = None) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
@@ -575,7 +733,13 @@ def validate_qualification(data: Any, forbidden_literals: list[str] | None = Non
         "independentReview",
         "seal",
     ]
-    _check_object_keys(data, required, "qualification", errors)
+    _check_object_keys(
+        data,
+        required,
+        "qualification",
+        errors,
+        optional=("isolationCapabilities", "executionProfile", "provenance", "claimVerification"),
+    )
 
     if data.get("schema") != "gaia.sandbox-qualification/v1":
         errors.append("schema must equal 'gaia.sandbox-qualification/v1'")
@@ -613,7 +777,7 @@ def validate_qualification(data: Any, forbidden_literals: list[str] | None = Non
                     errors.append(f"probes.{name} must be an object")
                 all_probes_passed = False
                 continue
-            _check_object_keys(probe, ("status", "evidence", "residuals"), f"probes.{name}", errors)
+            _check_object_keys(probe, ("status", "evidence", "residuals"), f"probes.{name}", errors, optional=("checks",))
             status = probe.get("status")
             if not _in_enum(status, {"pass", "partial", "fail", "unsupported"}):
                 errors.append(f"probes.{name}.status invalid")
@@ -624,6 +788,21 @@ def validate_qualification(data: Any, forbidden_literals: list[str] | None = Non
             residuals = probe.get("residuals")
             if not isinstance(residuals, list) or not all(isinstance(r, str) for r in residuals):
                 errors.append(f"probes.{name}.residuals must be an array of strings")
+            if "checks" in probe:
+                chks = probe["checks"]
+                if not isinstance(chks, list):
+                    errors.append(f"probes.{name}.checks must be an array")
+                else:
+                    for cidx, chk in enumerate(chks):
+                        cpath = f"probes.{name}.checks[{cidx}]"
+                        if not isinstance(chk, dict):
+                            errors.append(f"{cpath} must be an object")
+                            continue
+                        _check_object_keys(chk, ("id", "status", "detail"), cpath, errors)
+                        _require_non_empty_str(chk, "id", cpath, errors)
+                        _require_non_empty_str(chk, "detail", cpath, errors)
+                        if not _in_enum(chk.get("status"), {"pass", "partial", "fail", "unsupported"}):
+                            errors.append(f"{cpath}.status invalid")
 
     classification = data.get("classification")
     if not _in_enum(classification, {"smoke", "partially-qualified", "candidate-for-formal-review", "formally-qualified"}):
@@ -664,6 +843,17 @@ def validate_qualification(data: Any, forbidden_literals: list[str] | None = Non
             "formally-qualified / b5Status='established' forbidden without approved independentReview and 9/9 passing probes"
         )
 
+    if "isolationCapabilities" in data:
+        ic = data["isolationCapabilities"]
+        if not isinstance(ic, dict) or not isinstance(ic.get("recommendedBackend"), str):
+            errors.append("qualification.isolationCapabilities must be an object with string recommendedBackend")
+    if "executionProfile" in data:
+        _validate_execution_profile_obj(data["executionProfile"], "qualification.executionProfile", errors)
+    if "provenance" in data:
+        _validate_provenance_obj(data["provenance"], "qualification.provenance", errors)
+    if "claimVerification" in data:
+        _validate_claim_verification_obj(data["claimVerification"], "qualification.claimVerification", errors)
+
     _validate_seal_object(data.get("seal"), "qualification.seal", errors)
     ok_seal, seal_msg = verify_seal(data)
     if not ok_seal:
@@ -700,7 +890,13 @@ def validate_result(data: Any, forbidden_literals: list[str] | None = None) -> l
         "independentReview",
         "seal",
     ]
-    _check_object_keys(data, required, "result", errors, optional=("unsupportedReason", "pillars"))
+    _check_object_keys(
+        data,
+        required,
+        "result",
+        errors,
+        optional=("unsupportedReason", "pillars", "provenance", "claimVerification", "isolationBackend"),
+    )
 
     if data.get("schema") != "gaia.benchmark-result/v1":
         errors.append("schema must equal 'gaia.benchmark-result/v1'")
@@ -841,6 +1037,19 @@ def validate_result(data: Any, forbidden_literals: list[str] | None = None) -> l
                 errors.append(f"{tpath}.durationMs must be integer >= 0")
             if "caseResults" in tr and not isinstance(tr["caseResults"], list):
                 errors.append(f"{tpath}.caseResults must be an array")
+            for tk_bool in ("executionOk", "allCasesAgreed", "timedOut", "diskExceeded", "descendantCleanupEstablished"):
+                if tk_bool in tr and not isinstance(tr[tk_bool], bool):
+                    errors.append(f"{tpath}.{tk_bool} must be a boolean")
+            if "exitCode" in tr and (not isinstance(tr["exitCode"], int) or isinstance(tr["exitCode"], bool)):
+                errors.append(f"{tpath}.exitCode must be an integer")
+            for tk_int in ("peakDiskBytes", "orphanProcessesFound", "stderrByteLength"):
+                if tk_int in tr and not _is_int(tr[tk_int], minimum=0):
+                    errors.append(f"{tpath}.{tk_int} must be integer >= 0")
+            if "isolationBackend" in tr and not isinstance(tr["isolationBackend"], str):
+                errors.append(f"{tpath}.isolationBackend must be a string")
+            for tk_sha in ("stdoutSha256", "stderrSha256"):
+                if tk_sha in tr and tr[tk_sha] is not None:
+                    _require_sha256(tr, tk_sha, tpath, errors)
 
     arm_summaries = data.get("armSummaries")
     if not isinstance(arm_summaries, dict):
@@ -858,10 +1067,17 @@ def validate_result(data: Any, forbidden_literals: list[str] | None = None) -> l
             for k in ("trials", "allPassedCount"):
                 if k in summary and not _is_int(summary[k], minimum=0):
                     errors.append(f"{spath}.{k} must be integer >= 0")
+            for opt_int in ("executionOkCount", "uniqueCaseCount"):
+                if opt_int in summary and not _is_int(summary[opt_int], minimum=0):
+                    errors.append(f"{spath}.{opt_int} must be integer >= 0")
             if "meanPassRate" in summary and not _is_num(summary["meanPassRate"], minimum=0.0, maximum=1.0):
                 errors.append(f"{spath}.meanPassRate must be number in [0, 1]")
+            if "meanCaseAgreementRate" in summary and not _is_num(summary["meanCaseAgreementRate"], minimum=0.0, maximum=1.0):
+                errors.append(f"{spath}.meanCaseAgreementRate must be number in [0, 1]")
             if "medianDurationMs" in summary and not _is_num(summary["medianDurationMs"], minimum=0.0):
                 errors.append(f"{spath}.medianDurationMs must be number >= 0")
+            if "repetitionIndependence" in summary and not isinstance(summary["repetitionIndependence"], str):
+                errors.append(f"{spath}.repetitionIndependence must be a string")
 
     acc_res = data.get("acceptanceResults")
     if not isinstance(acc_res, dict):
@@ -960,6 +1176,13 @@ def validate_result(data: Any, forbidden_literals: list[str] | None = None) -> l
             errors.append("result.publicationCompliance.syntheticFixturesOnly must be a boolean")
     else:
         errors.append("result.publicationCompliance must be an object")
+
+    if "provenance" in data:
+        _validate_provenance_obj(data["provenance"], "result.provenance", errors)
+    if "claimVerification" in data:
+        _validate_claim_verification_obj(data["claimVerification"], "result.claimVerification", errors)
+    if "isolationBackend" in data:
+        _validate_isolation_backend_obj(data["isolationBackend"], "result.isolationBackend", errors)
 
     _validate_seal_object(data.get("seal"), "result.seal", errors)
     ok_seal, seal_msg = verify_seal(data)

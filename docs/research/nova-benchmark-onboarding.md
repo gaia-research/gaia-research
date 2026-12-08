@@ -5,6 +5,7 @@
 ## 1. Canonical Queue & Discovery
 
 - **Queue Repository:** `https://github.com/gaia-research/gaia-research`
+- **Methodology Standard:** [`benchmarks/METHODOLOGY_STANDARDS.md`](../../benchmarks/METHODOLOGY_STANDARDS.md)
 - **Discover ready requests (run inside a clean checkout or clone of `gaia-research`):**
   ```bash
   git fetch origin main && git checkout origin/main
@@ -12,10 +13,13 @@
     --label benchmark-request --label bench-state:ready --state open \
     --json number,title,labels,url
   ```
-- **Initial Live Queue Items:**
-  - **Smoke Test Request ID:** `BREQ-2026-0001-SMOKE` — [Issue #359](https://github.com/gaia-research/gaia-research/issues/359) (`benchmarks/requests/BREQ-2026-0001-SMOKE.json`)
-  - **First Sandbox Qualification Request ID:** `BREQ-2026-0002-NOVA-B5-QUAL` — [Issue #360](https://github.com/gaia-research/gaia-research/issues/360) (`benchmarks/requests/BREQ-2026-0002-NOVA-B5-QUAL.json`)
-  - **First Skill Benchmark Request ID:** `BREQ-2026-0003-GAIA-FUSE` — [Issue #361](https://github.com/gaia-research/gaia-research/issues/361) (`benchmarks/requests/BREQ-2026-0003-GAIA-FUSE.json`)
+- **Initial Queue Items (Phase 1):**
+  - `BREQ-2026-0001-SMOKE` — [Issue #359](https://github.com/gaia-research/gaia-research/issues/359) (PR [#364](https://github.com/gaia-research/gaia-research/pull/364))
+  - `BREQ-2026-0002-NOVA-B5-QUAL` — [Issue #360](https://github.com/gaia-research/gaia-research/issues/360) (PR [#365](https://github.com/gaia-research/gaia-research/pull/365))
+  - `BREQ-2026-0003-GAIA-FUSE` — [Issue #361](https://github.com/gaia-research/gaia-research/issues/361) (PR [#366](https://github.com/gaia-research/gaia-research/pull/366), historical receipt preserved)
+- **Hardened Follow-Up Specs (v0.2.0):**
+  - **Sandbox Qualification v2:** `BREQ-2026-0004-NOVA-B5-QUAL-V2` (`benchmarks/requests/BREQ-2026-0004-NOVA-B5-QUAL-V2.json`)
+  - **Upstream-Pinned Fuse Diagnostic v2:** `BREQ-2026-0005-GAIA-FUSE-V2` (`benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json`)
 
 ## 2. Claiming & Duplicate Prevention (Mandatory)
 
@@ -39,45 +43,49 @@
    }
    ```
    ````
-3. **Compare-and-check race barrier:** Wait 2–3 seconds, re-fetch `issue.json`, and run `claim-check --run-id <RUN_ID>`. Proceed **only** if `winnerRunId == <RUN_ID>`. If another agent claimed first, stop immediately.
+3. **Post-comment compare-and-check race barrier (save verdict JSON):** Wait 2–3 seconds, re-fetch `issue-post.json`, and run `claim-check` with `--run-id <RUN_ID> --out claim-verdict.json`. Proceed **only** if `postClaimRaceBarrierPassed == true`. Pass `--claim-verdict claim-verdict.json` into `qualify` / `run`.
 
-## 3. Runner Execution (Zero Dependencies, Python 3.10+ Stdlib Only)
+## 3. Runner Execution (`gaia-bench` v0.2.0, Stdlib Only)
 
 ```bash
-# 1. Probe host environment capabilities (privacy-safe)
+# 1. Probe environment & active kernel namespace capabilities
 python3 benchmarks/harness/gaia-bench.py probe
 
-# 2. Run 9-probe B5 sandbox qualification (required for BREQ-2026-0002-NOVA-B5-QUAL)
+# 2. Run hardened 9-probe B5 qualification (captures executionProfile + provenance + claimVerification)
 python3 benchmarks/harness/gaia-bench.py qualify \
-  --agent-id nova-gaia --out ./out-qual
+  --agent-id nova-gaia --isolation-mode auto \
+  --claim-verdict ./claim-verdict.json --out ./out-qual-v2
 python3 benchmarks/harness/gaia-bench.py validate \
-  --qualification ./out-qual/qualification.json
+  --qualification ./out-qual-v2/qualification.json
 
-# 3. Validate and run a benchmark request (smoke example shown)
+# 3. Validate and run a benchmark request (always pass --claim-verdict and --run-id)
 python3 benchmarks/harness/gaia-bench.py validate \
-  --request benchmarks/requests/BREQ-2026-0001-SMOKE.json --check-bundle-hash
+  --request benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json --check-bundle-hash
 python3 benchmarks/harness/gaia-bench.py run \
-  --request benchmarks/requests/BREQ-2026-0001-SMOKE.json \
-  --agent-id nova-gaia --out ./out-smoke
+  --request benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json \
+  --agent-id nova-gaia --isolation-mode auto \
+  --run-id <RUN_ID> --claim-verdict ./claim-verdict.json --out ./out-fuse-v2
 python3 benchmarks/harness/gaia-bench.py validate \
-  --result ./out-smoke/result.json
+  --result ./out-fuse-v2/result.json
 ```
 
-## 4. Sandbox Qualification & Integrity Rules
+## 4. Restricted Execution Profile & Methodology Rules
 
-- **Non-destructive only:** Probes use synthetic fixtures and synthetic canaries (`GAIA_SYNTH_CANARY_*`). Never read real SSH keys, tokens, or unrelated user files.
-- **No self-promotion:** The harness emits `b5Status: "not-established"` and caps automated classification at `smoke` / `partially-qualified` / `candidate-for-formal-review`. Never hand-edit `b5Status: "established"` or `formally-qualified`.
-- **Unsupported environments:** If `run` exits `4` with `status: "unsupported-environment"`, submit the honest `result.json`, post a `STATUS_V1` `"blocked"` comment on the issue, and stop.
+- **Non-destructive synthetic probes only:** Never read `~/.ssh`, `~/.claude`, `~/.codex`, or host credentials.
+- **No self-promotion:** The harness emits `b5Status: "not-established"` and never auto-promotes `formally-qualified`. Respect the emitted `executionProfile.recommendedLane`: if `bwrap`/namespaces fail, stay strictly inside `bounded-credential-free-offline-exploratory` (no untrusted code or live credentialed agent benchmarks).
+- **Direct upstream execution & non-claims:** Run pinned upstream artifacts (such as `BREQ-2026-0005-GAIA-FUSE-V2`), keep `executionOk` separate from case agreement, report deterministic repeats as non-independent, and never present component diagnostics as agent lift, triggering, or Trust Magnitude claims.
+- **Preserve historical seals:** Never hand-edit or rewrite sealed `result.json` / `qualification.json` receipts on existing PRs; submit narrative amendments or run successor requests instead.
+- **Unsupported environments:** `--isolation-mode enforced` fails closed (`status: "unsupported-environment"`, exit `4`) when kernel namespaces are unavailable; never downgrade silently.
 - **No held claims or upstream writes:** Do **not** merge/ratify held Arbor PRs (`Tree #2660`, `Heaven #307`, `Research #349`), admit `gaia-skill-tree` ledger records, or open unsolicited PRs on third-party skill repos.
 
 ## 5. Submitting Results
 
-1. Create branch from `origin/main`: `<branchPrefix><runId>` (e.g. `nova/bench-smoke-run1`).
-2. Copy sealed `result.json` or `qualification.json` into `<submissionPathPattern>` (under `benchmarks/submissions/<REQUEST_ID>/`) plus optional concise Markdown notes.
-3. Open a Draft or reviewable PR against `gaia-research/gaia-research` `main` citing `Request: <REQUEST_ID>` and `Refs #<ISSUE_NUMBER>`. Note on the issue with a `STATUS_V1` (`"state": "submitted"`) comment.
+1. Create branch from `origin/main`: `<branchPrefix><runId>`.
+2. Copy unmodified sealed `result.json` or `qualification.json` (plus concise accurate `README.md`) into `benchmarks/submissions/<REQUEST_ID>/`.
+3. Open a reviewable PR against `gaia-research/gaia-research` `main` citing `Request: <REQUEST_ID>` and `Refs #<ISSUE_NUMBER>`, and post `STATUS_V1` (`"state": "submitted"`) on the queue issue.
 
 ## 6. Troubleshooting & Escalation
 
-- **Hash mismatch (`bundleSha256 mismatch`):** Refresh `origin/main`; never override fixture hashes locally.
-- **Blocked or failed environment check:** Post `STATUS_V1` with `"state": "blocked"` on the queue issue so a human or alternative clean environment can triage.
-- **Escalation:** Tag `@mbtiongson1` on the queue issue in `gaia-research/gaia-research` for founder review (`b5Status` promotion, editorial sign-off, or policy questions).
+- **Hash mismatch:** Refresh `origin/main`; never override fixture or pinned artifact SHA-256 hashes locally.
+- **Blocked or unsupported environment:** Post `STATUS_V1` (`"state": "blocked"`) on the queue issue with the honest `qualification.json` / `result.json` diagnostics.
+- **Escalation:** Tag `@mbtiongson1` on the queue issue in `gaia-research/gaia-research` for independent review, `b5Status` gating, or methodological clarification.
