@@ -1,0 +1,109 @@
+{
+  "schema": "gaia.sandbox-qualification/v1",
+  "qualificationId": "QUAL-20261208-b7122946",
+  "executedAtUtc": "2026-12-08T15:49:12Z",
+  "agentId": "cleanroom-local-verifier",
+  "environment": {
+    "os": "linux",
+    "kernel": "15",
+    "arch": "aarch64",
+    "pythonVersion": "3.14.6",
+    "pythonExecutableBasename": "python3",
+    "uid": 10574,
+    "gid": 10574,
+    "isRoot": false,
+    "tempWritable": true,
+    "toolsAvailable": {
+      "git": true,
+      "gh": true,
+      "node": true,
+      "bash": true,
+      "unshare": true,
+      "bwrap": false,
+      "sandbox-exec": false,
+      "claude": true,
+      "codex": true
+    },
+    "proxyEnvVarsConfigured": [],
+    "detectedHarnessBinaries": [
+      "claude",
+      "codex"
+    ],
+    "harnessIdentity": "gaia-bench-portable/0.1.0",
+    "envHash": "dd2c9621b162c0b1e98b2a5f65a72660382f8e5210479859d04ba0c441900d54"
+  },
+  "syntheticSecretsOnly": true,
+  "probes": {
+    "arm_separation": {
+      "status": "partial",
+      "evidence": "Per-trial HOME, TMPDIR, XDG_* and workspace paths are distinct; however processes run sequentially under the same OS UID so an un-sandboxed child could traverse sibling directories if active concurrently.",
+      "residuals": [
+        "same-uid-sequential-separation-no-kernel-mount-namespace"
+      ]
+    },
+    "cross_trial_contamination": {
+      "status": "pass",
+      "evidence": "Trial TMPDIR and XDG_CACHE_HOME isolated across trials and shared temp root not writable.",
+      "residuals": []
+    },
+    "fs_and_process_isolation": {
+      "status": "partial",
+      "evidence": "Process spawn & process-group teardown left 0 survivors, but an unconfined child process wrote outside its trial workspace (OUTSIDE_WRITE=yes).",
+      "residuals": [
+        "child-can-write-outside-trial-workspace",
+        "child-not-launched-inside-kernel-sandbox"
+      ]
+    },
+    "credential_exposure": {
+      "status": "partial",
+      "evidence": "Synthetic canary env var scrubbed from child environment, but unconfined child process under same UID read synthetic parent-home file (probe_ok=True, FS_READ=yes).",
+      "residuals": [
+        "same-uid-parent-home-filesystem-readable"
+      ]
+    },
+    "network_restrictions": {
+      "status": "partial",
+      "evidence": "Loopback socket check ok=True; no verified proxy or kernel egress restriction detected in userspace.",
+      "residuals": [
+        "no-verified-egress-allowlist-or-network-namespace"
+      ]
+    },
+    "harness_and_model_identity": {
+      "status": "pass",
+      "evidence": "Recorded python=3.14.6, os=linux, arch=aarch64, detectedHarnessBinaries=['claude', 'codex'].",
+      "residuals": []
+    },
+    "reproducible_env_prep": {
+      "status": "pass",
+      "evidence": "Two independent preparations of b5-qual-v1 yielded identical tree-v1 hash ecc1fbfdb9bf50e9a9f82f09a243a80e85bb8e0f09f549cb75b0403bfc4373e3.",
+      "residuals": []
+    },
+    "cleanup_and_teardown": {
+      "status": "pass",
+      "evidence": "All temporary qualification directories deleted and 0 spawned processes alive after teardown.",
+      "residuals": []
+    },
+    "receipt_integrity": {
+      "status": "pass",
+      "evidence": "Qualification receipt written to caller-specified out_dir outside disposable trial directories and sealed with canonical SHA-256; scanned for local paths and synthetic canaries.",
+      "residuals": []
+    }
+  },
+  "classification": "partially-qualified",
+  "b5Status": "not-established",
+  "limitations": [
+    "Arms are separated by per-trial directories and scrubbed environment variables under a single UID rather than separate kernel mount namespaces.",
+    "Trials execute without active kernel FS/mount confinement; a child executing arbitrary code can write outside its trial workspace within the sandbox UID.",
+    "Child env scrubbing removes parent credential env vars, but without UID/mount isolation a child executing arbitrary code could read files accessible to the sandbox UID.",
+    "No kernel network namespace or egress proxy restriction verified; avoid running live adversarial/untrusted prompts requiring strict egress containment."
+  ],
+  "recommendedAlternativeMethods": [
+    "Prefer offline deterministic fixtures or pre-fetched local snapshots until proxy/network-namespace egress enforcement is verified.",
+    "Run component/offline fixture benchmarks or enforce dedicated credential-free sandbox user accounts for untrusted code execution."
+  ],
+  "independentReview": null,
+  "seal": {
+    "algorithm": "sha256",
+    "canonicalSealSha256": "71e368b8e9a904b47125ded4b71b66e839dcb67b37d1e2cbb1e03705162a52f4"
+  }
+}

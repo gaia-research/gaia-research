@@ -1,0 +1,589 @@
+{
+  "schema": "gaia.benchmark-result/v1",
+  "requestId": "BREQ-2026-0001-SMOKE",
+  "requestSha256": "c83adcbef9651fe157cecdaa53b77cbcd0fbecf9cd028507f82b7747dc5d883c",
+  "runId": "RUN-20261208154912-e073c979",
+  "agentId": "cleanroom-local-verifier",
+  "executedAtUtc": "2026-12-08T15:49:15Z",
+  "status": "completed",
+  "unsupportedReason": null,
+  "evidenceClass": "partially-qualified",
+  "b5": {
+    "status": "not-established",
+    "reason": "Portable sandbox qualification is smoke/partial only and has not been independently ratified for B5.",
+    "qualificationRef": "QUAL-20261208-b7122946"
+  },
+  "evidenceAxes": {
+    "authenticity": "offline-component",
+    "environmentIntegrity": "partially-isolated",
+    "experimentalStrength": "repeated-controlled-comparison",
+    "claimSupport": "qualified"
+  },
+  "environment": {
+    "os": "linux",
+    "kernel": "15",
+    "arch": "aarch64",
+    "pythonVersion": "3.14.6",
+    "pythonExecutableBasename": "python3",
+    "uid": 10574,
+    "gid": 10574,
+    "isRoot": false,
+    "tempWritable": true,
+    "toolsAvailable": {
+      "git": true,
+      "gh": true,
+      "node": true,
+      "bash": true,
+      "unshare": true,
+      "bwrap": false,
+      "sandbox-exec": false,
+      "claude": true,
+      "codex": true
+    },
+    "proxyEnvVarsConfigured": [],
+    "detectedHarnessBinaries": [
+      "claude",
+      "codex"
+    ],
+    "harnessIdentity": "gaia-bench-portable/0.1.0",
+    "envHash": "dd2c9621b162c0b1e98b2a5f65a72660382f8e5210479859d04ba0c441900d54"
+  },
+  "fixtureVerification": {
+    "expectedBundleSha256": "996cb7be646ca81cc3cc2aae2dd5dc861f73f23a56b79a1dff745bc92d877625",
+    "observedBundleSha256": "996cb7be646ca81cc3cc2aae2dd5dc861f73f23a56b79a1dff745bc92d877625",
+    "matched": true
+  },
+  "trials": [
+    {
+      "trialIndex": 0,
+      "repeat": 1,
+      "armId": "smoke-baseline",
+      "armKind": "baseline",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 256,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 1,
+      "repeat": 2,
+      "armId": "smoke-baseline",
+      "armKind": "baseline",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 258,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 2,
+      "repeat": 0,
+      "armId": "smoke-placebo-route-matched",
+      "armKind": "route-matched-placebo",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 273,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 3,
+      "repeat": 2,
+      "armId": "smoke-placebo-route-matched",
+      "armKind": "route-matched-placebo",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 278,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 4,
+      "repeat": 1,
+      "armId": "smoke-placebo-route-matched",
+      "armKind": "route-matched-placebo",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 286,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 5,
+      "repeat": 0,
+      "armId": "smoke-baseline",
+      "armKind": "baseline",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": false,
+      "passRate": 0.5,
+      "durationMs": 299,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": true,
+          "passed": false
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 6,
+      "repeat": 1,
+      "armId": "smoke-skill-enabled",
+      "armKind": "skill-enabled",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": true,
+      "passRate": 1.0,
+      "durationMs": 276,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 7,
+      "repeat": 0,
+      "armId": "smoke-skill-enabled",
+      "armKind": "skill-enabled",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": true,
+      "passRate": 1.0,
+      "durationMs": 283,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    },
+    {
+      "trialIndex": 8,
+      "repeat": 2,
+      "armId": "smoke-skill-enabled",
+      "armKind": "skill-enabled",
+      "executionMode": "offline-fixture-eval",
+      "executionOk": true,
+      "passed": true,
+      "passRate": 1.0,
+      "durationMs": 281,
+      "caseResults": [
+        {
+          "id": "SMK-01",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        },
+        {
+          "id": "SMK-02",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-03",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-04",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-05",
+          "expected": false,
+          "predicted": false,
+          "passed": true
+        },
+        {
+          "id": "SMK-06",
+          "expected": true,
+          "predicted": true,
+          "passed": true
+        }
+      ],
+      "cleanupOk": true
+    }
+  ],
+  "armSummaries": {
+    "smoke-baseline": {
+      "armKind": "baseline",
+      "trials": 3,
+      "meanPassRate": 0.5,
+      "allPassedCount": 0,
+      "medianDurationMs": 258
+    },
+    "smoke-placebo-route-matched": {
+      "armKind": "route-matched-placebo",
+      "trials": 3,
+      "meanPassRate": 0.5,
+      "allPassedCount": 0,
+      "medianDurationMs": 278
+    },
+    "smoke-skill-enabled": {
+      "armKind": "skill-enabled",
+      "trials": 3,
+      "meanPassRate": 1.0,
+      "allPassedCount": 3,
+      "medianDurationMs": 281
+    }
+  },
+  "pillars": null,
+  "acceptanceResults": {
+    "allMet": true,
+    "checks": [
+      {
+        "criterion": "Fixture bundle SHA-256 verified",
+        "met": true,
+        "detail": "tree-v1 digest matched 996cb7be646ca81cc3cc2aae2dd5dc861f73f23a56b79a1dff745bc92d877625"
+      },
+      {
+        "criterion": "Required trial counts completed within deadline and with clean execution exit",
+        "met": true,
+        "detail": "9/9 trials completed (3 min/arm), allExecutionOk=True, deadlineExceeded=False."
+      },
+      {
+        "criterion": "Per-trial temp/home directories and process groups cleaned up",
+        "met": true,
+        "detail": "created=9, remaining=0, orphans=0, descendantCleanupEstablished=True."
+      },
+      {
+        "criterion": "Post-run self-reported cost reconciliation and best-effort userspace disk monitoring (RLIMIT_FSIZE + polled tree)",
+        "met": true,
+        "detail": "observedDiskWithinCap=True (cap=32MB, osFilesystemQuotaEnforced=False), postRunReportedCostWithinCap=True (selfReportedSpent=$0.0000, cap=$0.0000, midRunProviderBillingCapEnforced=False)."
+      },
+      {
+        "criterion": "Expected baseline, placebo, and skill-enabled pass-rate ranges satisfied",
+        "met": true,
+        "detail": "baseline=0.5 (expected [0.45,0.55]), placebo=0.5, skillEnabled=1.0 (expected [1.0,1.0])"
+      }
+    ]
+  },
+  "cleanupVerification": {
+    "trialDirsCreated": 9,
+    "trialDirsRemaining": 0,
+    "orphanProcessesFound": 0,
+    "processGroupTeardownVerified": true,
+    "descendantCleanupEstablished": true,
+    "diskLimitMode": "rlimit-fsize-plus-polled-trial-and-stdio-monitor",
+    "osFilesystemQuotaEnforced": false,
+    "clean": true
+  },
+  "limitations": [
+    "b5.status remains 'not-established'; offline/local execution does not establish formal B5 container isolation.",
+    "Userspace disk enforcement combines per-file RLIMIT_FSIZE with polled directory/stdio checks (osFilesystemQuotaEnforced=False); multiple unlinked open files cannot be quota-blocked without root/cgroup.",
+    "Cost caps on agent-adapter runs are checked post-run against self-reported meteredCostUsd and halt subsequent trials on breach; single-invocation mid-flight spend caps require provider-side controls.",
+    "Exploratory research receipt only; does not admit Arbor ledger records or alter Trust Magnitude grades."
+  ],
+  "publicationCompliance": {
+    "heldClaimsUntouched": true,
+    "noAutoLedgerAdmit": true,
+    "noUnsolicitedUpstreamPr": true,
+    "syntheticFixturesOnly": true
+  },
+  "independentReview": null,
+  "seal": {
+    "algorithm": "sha256",
+    "canonicalSealSha256": "f815fd53b623011a7299cfe22db774bfb75acdfe217882c2e96266f79d29be42"
+  }
+}

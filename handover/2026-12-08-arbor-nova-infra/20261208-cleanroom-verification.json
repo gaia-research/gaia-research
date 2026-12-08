@@ -1,0 +1,116 @@
+{
+  "verifiedAtUtc": "2026-12-08T15:53:30Z",
+  "verifiedHeadSha": "c683a14d030c25c756f9034cb3b06d449ce435c0",
+  "wiredQueueCommitSha": "0b8be713dcc41ce72c7c2a14913838aed8572338",
+  "cleanroomEnvKeys": [
+    "PATH",
+    "HOME",
+    "TMPDIR"
+  ],
+  "cleanroomProbe": {
+    "os": "linux",
+    "kernel": "15",
+    "arch": "aarch64",
+    "pythonVersion": "3.14.6",
+    "pythonExecutableBasename": "python3",
+    "uid": 10574,
+    "gid": 10574,
+    "isRoot": false,
+    "tempWritable": true,
+    "toolsAvailable": {
+      "git": true,
+      "gh": true,
+      "node": true,
+      "bash": true,
+      "unshare": true,
+      "bwrap": false,
+      "sandbox-exec": false,
+      "claude": true,
+      "codex": true
+    },
+    "proxyEnvVarsConfigured": [],
+    "detectedHarnessBinaries": [
+      "claude",
+      "codex"
+    ],
+    "harnessIdentity": "gaia-bench-portable/0.1.0",
+    "envHash": "dd2c9621b162c0b1e98b2a5f65a72660382f8e5210479859d04ba0c441900d54"
+  },
+  "syntheticClaimChecks": {
+    "readyCheck": {
+      "exitCode": 0,
+      "output": {
+        "claimable": true,
+        "requestId": "BREQ-2026-0001-SMOKE",
+        "currentState": "ready",
+        "activeClaim": null,
+        "conflict": false,
+        "winnerRunId": null,
+        "reason": "Request is open, unclaimed, and ready."
+      }
+    },
+    "duplicateClaimCheck": {
+      "exitCode": 3,
+      "output": {
+        "claimable": false,
+        "requestId": "BREQ-2026-0001-SMOKE",
+        "currentState": "claimed",
+        "activeClaim": {
+          "agentId": "nova-dots",
+          "commentAuthor": "nova-dots",
+          "runId": "run-1",
+          "claimedAtUtc": "2026-12-08T12:00:00Z",
+          "expiresAtUtc": "2026-12-09T12:00:00Z",
+          "commentId": "IC_101"
+        },
+        "conflict": true,
+        "winnerRunId": "run-1",
+        "reason": "Active claim held by nova-dots (runId=run-1) until 2026-12-09T12:00:00Z."
+      }
+    },
+    "blockedLabelCheck": {
+      "exitCode": 3,
+      "output": {
+        "claimable": false,
+        "requestId": "BREQ-2026-0001-SMOKE",
+        "currentState": "blocked",
+        "activeClaim": null,
+        "conflict": true,
+        "winnerRunId": null,
+        "reason": "Request lifecycle label is 'blocked'."
+      }
+    }
+  },
+  "liveQueueIssueClaimCheck": {
+    "repository": "gaia-research/gaia-research",
+    "issueNumber": 359,
+    "issueUrl": "https://github.com/gaia-research/gaia-research/issues/359",
+    "exitCode": 0,
+    "output": {
+      "claimable": true,
+      "requestId": "BREQ-2026-0001-SMOKE",
+      "currentState": "ready",
+      "activeClaim": null,
+      "conflict": false,
+      "winnerRunId": null,
+      "reason": "Request is open, unclaimed, and ready."
+    }
+  },
+  "smokeSummary": {
+    "requestId": "BREQ-2026-0001-SMOKE",
+    "runId": "RUN-20261208154912-e073c979",
+    "status": "completed",
+    "evidenceClass": "partially-qualified",
+    "b5Status": "not-established",
+    "allAcceptanceMet": true,
+    "sealSha256": "f815fd53b623011a7299cfe22db774bfb75acdfe217882c2e96266f79d29be42",
+    "resultFile": "result.json"
+  },
+  "qualificationSummary": {
+    "qualificationId": "QUAL-20261208-b7122946",
+    "classification": "partially-qualified",
+    "b5Status": "not-established",
+    "canonicalSealSha256": "71e368b8e9a904b47125ded4b71b66e839dcb67b37d1e2cbb1e03705162a52f4",
+    "note": "Local cleanroom reference only; Nova's Dots environment remains un-qualified until Nova executes #360."
+  }
+}
