@@ -1,0 +1,58 @@
+name: benchmark-infra-ci
+
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/**'
+      - 'docs/research/nova-benchmark-onboarding.md'
+      - 'docs/plans/arbor-continuation-campaign.md'
+      - 'lib/benchmark-contracts.test.ts'
+      - '.github/workflows/benchmark-infra-ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'benchmarks/**'
+      - 'docs/research/nova-benchmark-onboarding.md'
+      - 'docs/plans/arbor-continuation-campaign.md'
+      - 'lib/benchmark-contracts.test.ts'
+      - '.github/workflows/benchmark-infra-ci.yml'
+
+jobs:
+  verify:
+    name: Portable Benchmark Harness & Contracts (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run Python benchmark harness unit & e2e tests
+        run: python3 -m unittest discover -s benchmarks/harness/tests -v
+
+      - name: Validate all checked-in benchmark requests and bundle hashes
+        run: |
+          for req in benchmarks/requests/BREQ-*.json; do
+            python3 benchmarks/harness/gaia-bench.py validate --request "$req" --check-bundle-hash
+          done
+
+      - name: Run smoke benchmark & qualification self-check
+        run: |
+          out_dir="$(mktemp -d)"
+          python3 benchmarks/harness/gaia-bench.py qualify --agent-id ci-probe --out "$out_dir/qual"
+          python3 benchmarks/harness/gaia-bench.py validate --qualification "$out_dir/qual/qualification.json"
+          python3 benchmarks/harness/gaia-bench.py run \
+            --request benchmarks/requests/BREQ-2026-0001-SMOKE.json \
+            --agent-id ci-probe \
+            --qualification "$out_dir/qual/qualification.json" \
+            --out "$out_dir/smoke"
+          python3 benchmarks/harness/gaia-bench.py validate --result "$out_dir/smoke/result.json"
+          rm -rf "$out_dir"

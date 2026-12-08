@@ -1,0 +1,57 @@
+name: Benchmark Request
+description: Queue a scoped benchmark or sandbox qualification request for independent execution
+title: "[BENCH] <BREQ-YYYY-NNNN-SLUG>: "
+labels:
+  - benchmark-request
+  - bench-state:ready
+body:
+  - type: input
+    id: request_id
+    attributes:
+      label: Request ID
+      description: Unique ID matching ^BREQ-[0-9]{4}-[0-9]{4}-[A-Z0-9-]+$
+      placeholder: BREQ-2026-0004-SKILL-SLUG
+    validations:
+      required: true
+  - type: input
+    id: request_spec_path
+    attributes:
+      label: Machine-Readable Request Spec Path
+      description: Repo-relative path to validated gaia.benchmark-request/v1 JSON
+      placeholder: benchmarks/requests/BREQ-2026-0004-SKILL-SLUG.json
+    validations:
+      required: true
+  - type: textarea
+    id: skill_identity
+    attributes:
+      label: Skill Identity, Author, Upstream Source & Exact Revision
+      description: Include canonical registry ID (or synthetic canary tag), upstream repo URL, commit SHA, and content SHA-256.
+    validations:
+      required: true
+  - type: textarea
+    id: question_hypothesis
+    attributes:
+      label: Research Question & Hypothesis
+    validations:
+      required: true
+  - type: textarea
+    id: methodology_arms
+    attributes:
+      label: Methodology, Baseline, Comparators (incl. Route-Matched Placebo) & Fixtures
+      description: Specify fixture bundle path, tree-v1 SHA-256, expected outcomes, and required trial count.
+    validations:
+      required: true
+  - type: textarea
+    id: env_isolation_limits
+    attributes:
+      label: Environment Requirements, Allowed Tools, Isolation & Cost/Time Limits
+      description: Must confirm vmRequired=false and syntheticSecretsOnly=true.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_reporting_restrictions
+    attributes:
+      label: Acceptance Criteria, Result Schema, Reporting Destination & Publication Restrictions
+      description: Specify gaia.benchmark-result/v1 destination and confirm held Arbor claims remain untouched.
+    validations:
+      required: true

@@ -1,0 +1,141 @@
+{
+  "schema": "gaia.benchmark-request/v1",
+  "requestId": "BREQ-2026-0001-SMOKE",
+  "title": "Smoke Benchmark: End-to-End Harness, Placebo Contrast & Receipt Pipeline",
+  "createdAt": "2026-12-08T14:35:00Z",
+  "skill": {
+    "id": "gaia-research/smoke-canary-validator",
+    "name": "Smoke Canary Frontmatter Validator",
+    "author": "Gaia Research (synthetic smoke fixture)",
+    "upstreamSource": "https://github.com/gaia-research/gaia-research/tree/main/benchmarks/fixtures/smoke-v1",
+    "registryPath": null,
+    "exactRevision": "benchmarks/fixtures/smoke-v1@1.0.0",
+    "contentSha256": "4da375ad640aa876ea9ef71d0934da6b0d940d3ca169abc83aa738d783ab1683",
+    "isSyntheticCanary": true
+  },
+  "researchQuestion": "Does the portable gaia-bench harness execute baseline, route-matched placebo, and skill-enabled arms in isolated per-trial environments and produce a valid, leak-free sealed receipt distinguishing arm behavior?",
+  "hypothesis": "Across the 6 synthetic SKILL.md cases in smoke-v1, baseline and route-matched placebo achieve <= 0.50 pass rate while the rule-enforcing smoke validator achieves 1.00 across 3 randomized repeats per arm.",
+  "methodology": {
+    "kind": "smoke",
+    "gsbAlignment": {
+      "pillarsEvaluated": ["performance", "reliability", "efficiency"],
+      "exploratoryOnly": true
+    },
+    "arborAlignment": {
+      "routeMatchedPlacebo": true,
+      "fourAxesRequired": true,
+      "b5TargetStatus": "not-applicable",
+      "heldClaimsUntouched": true
+    },
+    "summary": "Offline deterministic smoke check running 3 randomized repeats per arm across baseline, route-matched placebo, and synthetic skill-enabled validator.",
+    "protocolRef": "benchmarks/QUEUE_PROTOCOL.md"
+  },
+  "arms": {
+    "baseline": {
+      "armId": "smoke-baseline",
+      "kind": "baseline",
+      "route": "offline-harness",
+      "description": "Naive YAML opening delimiter check without required field or quoting checks.",
+      "executionMode": "offline-fixture-eval",
+      "scriptRelPath": "arms/baseline.py"
+    },
+    "comparators": [
+      {
+        "armId": "smoke-placebo-route-matched",
+        "kind": "route-matched-placebo",
+        "route": "offline-harness",
+        "description": "Neutral structural wrapper matching skill envelope metadata without domain validation rules.",
+        "executionMode": "offline-fixture-eval",
+        "scriptRelPath": "arms/placebo-route-matched.py"
+      }
+    ],
+    "skillEnabled": {
+      "armId": "smoke-skill-enabled",
+      "kind": "skill-enabled",
+      "route": "offline-harness",
+      "description": "Synthetic validator enforcing closed frontmatter, required name/description, and unquoted colon checks.",
+      "executionMode": "offline-fixture-eval",
+      "scriptRelPath": "arms/skill-enabled.py"
+    }
+  },
+  "fixtures": {
+    "bundlePath": "benchmarks/fixtures/smoke-v1",
+    "bundleVersion": "1.0.0",
+    "bundleSha256": "996cb7be646ca81cc3cc2aae2dd5dc861f73f23a56b79a1dff745bc92d877625",
+    "expectedOutcomes": {
+      "baselinePassRateRange": [0.45, 0.55],
+      "skillEnabledPassRateRange": [1.0, 1.0],
+      "placeboMaxDeltaPassRate": 0.25,
+      "notes": "Baseline scores 3/6 (0.50), route-matched placebo scores 3/6 (0.50), and skill-enabled scores 6/6 (1.0)."
+    }
+  },
+  "trialCount": {
+    "required": 9,
+    "minimumPerArm": 3,
+    "repeatPolicy": "3 randomized repeats per arm (seeded); smoke check only.",
+    "randomizationSeed": 20261208
+  },
+  "environmentRequirements": {
+    "minPython": "3.10",
+    "allowedOS": ["linux", "darwin", "windows"],
+    "networkRequired": false,
+    "privilegesRequired": "none",
+    "vmRequired": false,
+    "notes": "Runs completely offline with Python 3.10+ stdlib only; no Herdr, Neon, Unraid, or VM."
+  },
+  "allowedToolsAndPermissions": {
+    "allowedTools": ["python3"],
+    "forbiddenActions": [
+      "Modify host HOME or user config",
+      "Read real user credentials",
+      "Mutate upstream repositories"
+    ],
+    "credentialPolicy": "No credentials permitted; environment scrubbed to allowlisted minimal variables."
+  },
+  "isolationRequirements": {
+    "targetClass": "smoke",
+    "b5Required": false,
+    "crossTrialSeparation": true,
+    "syntheticSecretsOnly": true
+  },
+  "limits": {
+    "maxCostUsd": 0.0,
+    "maxDurationSeconds": 120,
+    "maxTrialsTotal": 12,
+    "maxDiskMb": 32
+  },
+  "acceptanceCriteria": [
+    "Fixture bundle tree-v1 SHA-256 matches before execution",
+    "9 randomized trials (3 per arm) complete with exit 0",
+    "Skill-enabled arm exceeds baseline and route-matched placebo separates cleanly",
+    "gaia-bench.py validate --result exits 0 with zero local-path or secret leaks",
+    "Per-trial temporary HOME and TMPDIR directories are removed after execution"
+  ],
+  "evidenceAndResultSchema": {
+    "resultSchemaId": "https://research.gaiaskilltree.com/schemas/benchmark-result.v1.schema.json",
+    "qualificationSchemaId": null,
+    "receiptRequired": true,
+    "requiredArtifacts": ["result.json"]
+  },
+  "reportingDestination": {
+    "repository": "gaia-research/gaia-research",
+    "queueLabel": "benchmark-request",
+    "issueNumber": null,
+    "branchPrefix": "nova/bench-smoke-",
+    "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0001-SMOKE/",
+    "reviewPolicy": "Submit via PR referencing the queue issue; independent pi-reviewer check before completion."
+  },
+  "publicationRestrictions": {
+    "experimentalOnly": true,
+    "heldClaimsUntouched": true,
+    "noAutoLedgerAdmit": true,
+    "noUnsolicitedUpstreamPr": true,
+    "founderEditorialReviewRequired": true,
+    "notes": "Smoke pipeline verification only; makes no skill rating or Arbor claim."
+  },
+  "lifecycle": {
+    "state": "ready",
+    "claimProtocol": "CLAIM_V1 comment with post-comment compare-and-check via gaia-bench.py claim-check",
+    "duplicatePreventionRule": "First CLAIM_V1 comment on the queue issue wins the 24h lease; conflicting claims abort immediately."
+  }
+}

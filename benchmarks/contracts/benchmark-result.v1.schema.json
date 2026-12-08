@@ -1,0 +1,206 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://research.gaiaskilltree.com/schemas/benchmark-result.v1.schema.json",
+  "title": "Gaia Research Benchmark Result Receipt v1",
+  "description": "Portable receipt schema unifying Arbor four-axis classification, B5 honesty guard, and optional GSB exploratory metrics.",
+  "type": "object",
+  "required": [
+    "schema",
+    "requestId",
+    "requestSha256",
+    "runId",
+    "agentId",
+    "executedAtUtc",
+    "status",
+    "evidenceClass",
+    "b5",
+    "evidenceAxes",
+    "environment",
+    "fixtureVerification",
+    "trials",
+    "armSummaries",
+    "acceptanceResults",
+    "cleanupVerification",
+    "limitations",
+    "publicationCompliance",
+    "independentReview",
+    "seal"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "const": "gaia.benchmark-result/v1" },
+    "requestId": { "type": "string", "pattern": "^BREQ-[0-9]{4}-[0-9]{4}-[A-Z0-9-]+$" },
+    "requestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "runId": { "type": "string", "minLength": 4 },
+    "agentId": { "type": "string", "minLength": 2 },
+    "executedAtUtc": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "blocked", "unsupported-environment", "failed"]
+    },
+    "unsupportedReason": { "type": ["string", "null"] },
+    "evidenceClass": {
+      "type": "string",
+      "enum": ["invalid", "smoke", "partially-qualified", "formally-qualified"]
+    },
+    "b5": {
+      "type": "object",
+      "required": ["status", "reason", "qualificationRef"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["not-established", "established"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "qualificationRef": { "type": ["string", "null"] }
+      }
+    },
+    "evidenceAxes": {
+      "type": "object",
+      "required": ["authenticity", "environmentIntegrity", "experimentalStrength", "claimSupport"],
+      "additionalProperties": false,
+      "properties": {
+        "authenticity": { "type": "string", "enum": ["simulated", "offline-component", "unverified-adapter", "live-real-runtime"] },
+        "environmentIntegrity": {
+          "type": "string",
+          "enum": ["clean-isolated", "partially-isolated", "native-configured", "contaminated-or-unknown"]
+        },
+        "experimentalStrength": {
+          "type": "string",
+          "enum": ["functional-observation", "exploratory-comparison", "repeated-controlled-comparison", "independently-reproduced"]
+        },
+        "claimSupport": {
+          "type": "string",
+          "enum": ["unsupported", "inconclusive", "qualified", "supported-under-stated-conditions"]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["os", "arch", "pythonVersion", "envHash", "harnessIdentity"],
+      "additionalProperties": true,
+      "properties": {
+        "os": { "type": "string" },
+        "arch": { "type": "string" },
+        "pythonVersion": { "type": "string" },
+        "envHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "harnessIdentity": { "type": "string" }
+      }
+    },
+    "fixtureVerification": {
+      "type": "object",
+      "required": ["expectedBundleSha256", "observedBundleSha256", "matched"],
+      "additionalProperties": false,
+      "properties": {
+        "expectedBundleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "observedBundleSha256": { "type": ["string", "null"] },
+        "matched": { "type": "boolean" }
+      }
+    },
+    "trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trialIndex", "armId", "armKind", "passed", "passRate", "durationMs", "caseResults", "cleanupOk"],
+        "additionalProperties": true,
+        "properties": {
+          "trialIndex": { "type": "integer", "minimum": 0 },
+          "armId": { "type": "string" },
+          "armKind": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "passRate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "caseResults": { "type": "array" },
+          "cleanupOk": { "type": "boolean" }
+        }
+      }
+    },
+    "armSummaries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["trials", "meanPassRate", "allPassedCount", "medianDurationMs"],
+        "additionalProperties": true,
+        "properties": {
+          "trials": { "type": "integer", "minimum": 0 },
+          "meanPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "allPassedCount": { "type": "integer", "minimum": 0 },
+          "medianDurationMs": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "pillars": {
+      "type": ["object", "null"],
+      "description": "Optional exploratory GSB-aligned pillar summary (weights 0.40 / 0.30 / 0.20 / 0.10).",
+      "additionalProperties": true
+    },
+    "acceptanceResults": {
+      "type": "object",
+      "required": ["allMet", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "allMet": { "type": "boolean" },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["criterion", "met", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "criterion": { "type": "string" },
+              "met": { "type": "boolean" },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "cleanupVerification": {
+      "type": "object",
+      "required": ["trialDirsCreated", "trialDirsRemaining", "orphanProcessesFound", "clean"],
+      "additionalProperties": false,
+      "properties": {
+        "trialDirsCreated": { "type": "integer", "minimum": 0 },
+        "trialDirsRemaining": { "type": "integer", "minimum": 0 },
+        "orphanProcessesFound": { "type": "integer", "minimum": 0 },
+        "processGroupTeardownVerified": { "type": "boolean" },
+        "descendantCleanupEstablished": { "type": "boolean" },
+        "diskLimitMode": { "type": "string" },
+        "osFilesystemQuotaEnforced": { "type": "boolean" },
+        "clean": { "type": "boolean" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "publicationCompliance": {
+      "type": "object",
+      "required": ["heldClaimsUntouched", "noAutoLedgerAdmit", "noUnsolicitedUpstreamPr", "syntheticFixturesOnly"],
+      "additionalProperties": false,
+      "properties": {
+        "heldClaimsUntouched": { "type": "boolean", "const": true },
+        "noAutoLedgerAdmit": { "type": "boolean", "const": true },
+        "noUnsolicitedUpstreamPr": { "type": "boolean", "const": true },
+        "syntheticFixturesOnly": { "type": "boolean" }
+      }
+    },
+    "independentReview": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": { "type": "string" },
+        "reviewedAtUtc": { "type": "string", "format": "date-time" },
+        "commitSha": { "type": "string" },
+        "verdict": { "type": "string", "enum": ["approved", "comments", "rejected"] }
+      }
+    },
+    "seal": {
+      "type": "object",
+      "required": ["algorithm", "canonicalSealSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "const": "sha256" },
+        "canonicalSealSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}
