@@ -1,0 +1,6 @@
+{
+  "bundleId": "b5-qual-v1",
+  "version": "1.0.0",
+  "description": "Deterministic synthetic fixture seed used by the 9-probe B5 non-VM isolation qualification battery.",
+  "syntheticOnly": true
+}

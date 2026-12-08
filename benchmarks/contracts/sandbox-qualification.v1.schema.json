@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://research.gaiaskilltree.com/schemas/sandbox-qualification.v1.schema.json",
+  "title": "Gaia Non-VM B5 Sandbox Qualification Battery v1",
+  "description": "Portable non-destructive 9-probe qualification receipt distinguishing smoke, partially-qualified, candidate-for-formal-review, and independently-reviewed formally-qualified sandboxes.",
+  "type": "object",
+  "required": [
+    "schema",
+    "qualificationId",
+    "executedAtUtc",
+    "agentId",
+    "environment",
+    "syntheticSecretsOnly",
+    "probes",
+    "classification",
+    "b5Status",
+    "limitations",
+    "recommendedAlternativeMethods",
+    "independentReview",
+    "seal"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "const": "gaia.sandbox-qualification/v1" },
+    "qualificationId": { "type": "string", "minLength": 6 },
+    "executedAtUtc": { "type": "string", "format": "date-time" },
+    "agentId": { "type": "string", "minLength": 2 },
+    "environment": {
+      "type": "object",
+      "required": ["os", "kernel", "arch", "pythonVersion", "envHash"],
+      "additionalProperties": true,
+      "properties": {
+        "os": { "type": "string" },
+        "kernel": { "type": "string" },
+        "arch": { "type": "string" },
+        "pythonVersion": { "type": "string" },
+        "envHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "syntheticSecretsOnly": { "type": "boolean", "const": true },
+    "probes": {
+      "type": "object",
+      "required": [
+        "arm_separation",
+        "cross_trial_contamination",
+        "fs_and_process_isolation",
+        "credential_exposure",
+        "network_restrictions",
+        "harness_and_model_identity",
+        "reproducible_env_prep",
+        "cleanup_and_teardown",
+        "receipt_integrity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arm_separation": { "$ref": "#/definitions/probeOutcome" },
+        "cross_trial_contamination": { "$ref": "#/definitions/probeOutcome" },
+        "fs_and_process_isolation": { "$ref": "#/definitions/probeOutcome" },
+        "credential_exposure": { "$ref": "#/definitions/probeOutcome" },
+        "network_restrictions": { "$ref": "#/definitions/probeOutcome" },
+        "harness_and_model_identity": { "$ref": "#/definitions/probeOutcome" },
+        "reproducible_env_prep": { "$ref": "#/definitions/probeOutcome" },
+        "cleanup_and_teardown": { "$ref": "#/definitions/probeOutcome" },
+        "receipt_integrity": { "$ref": "#/definitions/probeOutcome" }
+      }
+    },
+    "classification": {
+      "type": "string",
+      "enum": ["smoke", "partially-qualified", "candidate-for-formal-review", "formally-qualified"]
+    },
+    "b5Status": {
+      "type": "string",
+      "enum": ["not-established", "established"]
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommendedAlternativeMethods": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "independentReview": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": { "type": "string" },
+        "reviewedAtUtc": { "type": "string", "format": "date-time" },
+        "verdict": { "type": "string", "enum": ["approved", "comments", "rejected"] }
+      }
+    },
+    "seal": {
+      "type": "object",
+      "required": ["algorithm", "canonicalSealSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "const": "sha256" },
+        "canonicalSealSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  },
+  "definitions": {
+    "probeOutcome": {
+      "type": "object",
+      "required": ["status", "evidence", "residuals"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["pass", "partial", "fail", "unsupported"] },
+        "evidence": { "type": "string", "minLength": 1 },
+        "residuals": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

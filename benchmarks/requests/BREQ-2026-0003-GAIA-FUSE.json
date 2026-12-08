@@ -1,0 +1,137 @@
+{
+  "schema": "gaia.benchmark-request/v1",
+  "requestId": "BREQ-2026-0003-GAIA-FUSE",
+  "title": "Skill Benchmark: gaia-research/fuse SKILL.md YAML Frontmatter Quoting & Validation",
+  "createdAt": "2026-12-08T14:35:00Z",
+  "skill": {
+    "id": "gaia-research/fuse",
+    "name": "Skill Fusion",
+    "author": "Gaia Research",
+    "upstreamSource": "https://github.com/gaia-research/skill-fuse/blob/87f8d3be73d5534d90913ed1a0eabd7cf3f53617/SKILL.md",
+    "registryPath": "registry/named/gaia-research/fuse.md",
+    "exactRevision": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+    "contentSha256": "9738237c2c048b8a443cd6b9711f27f487336036774ac000c465c9f037eb1ea7",
+    "isSyntheticCanary": false
+  },
+  "researchQuestion": "On synthetic SKILL.md consolidation inputs featuring unquoted colons, inline comment markers, and escaped-quote edge cases, how reliably do the pinned skill-fuse validation rules improve defect detection over a naive grep baseline and a route-matched neutral wrapper?",
+  "hypothesis": "Baseline regex and route-matched neutral wrapper miss unquoted colons, unquoted inline comment markers, and unescaped inner quotes (passing <= 0.60 of cases), whereas skill-fuse validation rules achieve 1.00 precision across all 10 cases.",
+  "methodology": {
+    "kind": "component-diagnostic",
+    "gsbAlignment": {
+      "pillarsEvaluated": ["performance", "reliability", "efficiency"],
+      "exploratoryOnly": true
+    },
+    "arborAlignment": {
+      "routeMatchedPlacebo": true,
+      "fourAxesRequired": true,
+      "b5TargetStatus": "not-applicable",
+      "heldClaimsUntouched": true
+    },
+    "summary": "Evaluate pinned gaia-research/fuse@87f8d3be across 10 deterministic SKILL.md validation cases in 3 randomized repeats per arm (baseline grep, route-matched neutral wrapper, skill-fuse rules). Nova may run this offline component suite now and optionally follow up with an agent-adapter run once sandbox qualification is reviewed.",
+    "protocolRef": "benchmarks/QUEUE_PROTOCOL.md"
+  },
+  "arms": {
+    "baseline": {
+      "armId": "fuse-baseline-grep",
+      "kind": "baseline",
+      "route": "offline-harness",
+      "description": "Naive pre-#7 grep check verifying opening --- and presence of name: and description: substrings.",
+      "executionMode": "offline-fixture-eval"
+    },
+    "comparators": [
+      {
+        "armId": "fuse-placebo-route-matched",
+        "kind": "route-matched-placebo",
+        "route": "offline-harness",
+        "description": "Neutral wrapper checking frontmatter closing delimiter and key presence without YAML scalar grammar rules.",
+        "executionMode": "offline-fixture-eval"
+      }
+    ],
+    "skillEnabled": {
+      "armId": "fuse-skill-enabled",
+      "kind": "skill-enabled",
+      "route": "offline-harness",
+      "description": "Validation rules pinned from gaia-research/skill-fuse@87f8d3be73d5534d90913ed1a0eabd7cf3f53617 checking YAML scalar quoting, unescaped inner quotes, inline comments, and non-empty fields.",
+      "executionMode": "offline-fixture-eval"
+    }
+  },
+  "fixtures": {
+    "bundlePath": "benchmarks/fixtures/gaia-fuse-v1",
+    "bundleVersion": "1.0.0",
+    "bundleSha256": "3fe18666990f4e468292a9201d3a0c6e3223002681133a8bcface10c8a211cc5",
+    "expectedOutcomes": {
+      "baselinePassRateRange": [0.4, 0.7],
+      "skillEnabledPassRateRange": [0.95, 1.0],
+      "placeboMaxDeltaPassRate": 0.2,
+      "notes": "Baseline scores 6/10 (misses FUSE-02, FUSE-05, FUSE-06, FUSE-07, FUSE-08 depending on key check), placebo scores 6/10, and skill-fuse validation rules score 10/10."
+    }
+  },
+  "trialCount": {
+    "required": 9,
+    "minimumPerArm": 3,
+    "repeatPolicy": "3 randomized repeats per arm (9 total trials) with fixed randomization seed.",
+    "randomizationSeed": 20261209
+  },
+  "environmentRequirements": {
+    "minPython": "3.10",
+    "allowedOS": ["linux", "darwin", "windows"],
+    "networkRequired": false,
+    "privilegesRequired": "none",
+    "vmRequired": false,
+    "notes": "All fixtures live locally inside benchmarks/fixtures/gaia-fuse-v1; zero network or VM dependency."
+  },
+  "allowedToolsAndPermissions": {
+    "allowedTools": ["python3"],
+    "forbiddenActions": [
+      "Open PRs or issues against upstream or third-party repositories without explicit maintainer approval",
+      "Modify gaia-skill-tree trust ledger directly",
+      "Self-ratify held Arbor claims"
+    ],
+    "credentialPolicy": "No credentials needed; environment scrubbed before every trial."
+  },
+  "isolationRequirements": {
+    "targetClass": "smoke",
+    "b5Required": false,
+    "crossTrialSeparation": true,
+    "syntheticSecretsOnly": true
+  },
+  "limits": {
+    "maxCostUsd": 0.0,
+    "maxDurationSeconds": 180,
+    "maxTrialsTotal": 15,
+    "maxDiskMb": 32
+  },
+  "acceptanceCriteria": [
+    "Fixture bundle gaia-fuse-v1 tree-v1 hash matches before any run",
+    "All 9 randomized trials complete cleanly with zero leftover temporary directories",
+    "Receipt distinguishes baseline, route-matched placebo, and skill-enabled pass rates with per-case attribution",
+    "Results are labelled exploratory and comply with publicationRestrictions (no auto-admittance to gaia-skill-tree)"
+  ],
+  "evidenceAndResultSchema": {
+    "resultSchemaId": "https://research.gaiaskilltree.com/schemas/benchmark-result.v1.schema.json",
+    "qualificationSchemaId": null,
+    "receiptRequired": true,
+    "requiredArtifacts": ["result.json"]
+  },
+  "reportingDestination": {
+    "repository": "gaia-research/gaia-research",
+    "queueLabel": "benchmark-request",
+    "issueNumber": null,
+    "branchPrefix": "nova/bench-fuse-",
+    "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0003-GAIA-FUSE/",
+    "reviewPolicy": "Submit sealed result.json plus concise experimental summary PR; independent review required before merge."
+  },
+  "publicationRestrictions": {
+    "experimentalOnly": true,
+    "heldClaimsUntouched": true,
+    "noAutoLedgerAdmit": true,
+    "noUnsolicitedUpstreamPr": true,
+    "founderEditorialReviewRequired": true,
+    "notes": "Subject belongs to Gaia Research (gaia-research/skill-fuse); still report findings conservatively as component/exploratory evidence until agent-level paired runs and independent review occur."
+  },
+  "lifecycle": {
+    "state": "ready",
+    "claimProtocol": "CLAIM_V1 comment with post-comment compare-and-check via gaia-bench.py claim-check",
+    "duplicatePreventionRule": "First CLAIM_V1 comment holds the exclusive 24h execution lease."
+  }
+}

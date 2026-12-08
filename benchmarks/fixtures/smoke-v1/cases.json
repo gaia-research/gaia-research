@@ -1,0 +1,41 @@
+{
+  "suite": "smoke-v1",
+  "cases": [
+    {
+      "id": "SMK-01",
+      "description": "Valid SKILL.md frontmatter with quoted colon in description",
+      "content": "---\nname: valid-skill\ndescription: \"Use this skill when parsing foo: bar configs.\"\n---\n# Body\n",
+      "expectedValid": true
+    },
+    {
+      "id": "SMK-02",
+      "description": "Missing frontmatter delimiters",
+      "content": "# Plain Markdown\nNo YAML block here.\n",
+      "expectedValid": false
+    },
+    {
+      "id": "SMK-03",
+      "description": "Unquoted colon inside YAML scalar description",
+      "content": "---\nname: broken-colon\ndescription: Triggers on error: timeout cases\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "SMK-04",
+      "description": "Missing required name field",
+      "content": "---\ndescription: \"Missing name key.\"\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "SMK-05",
+      "description": "Empty description string",
+      "content": "---\nname: empty-desc\ndescription: \"\"\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "SMK-06",
+      "description": "Valid multiline plain description with colons in body only",
+      "content": "---\nname: body-colon-ok\ndescription: \"Checks frontmatter without flagging body text.\"\n---\nNote: colons in body are valid.\n",
+      "expectedValid": true
+    }
+  ]
+}

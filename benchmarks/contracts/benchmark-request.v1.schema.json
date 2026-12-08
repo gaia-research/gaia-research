@@ -1,0 +1,319 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://research.gaiaskilltree.com/schemas/benchmark-request.v1.schema.json",
+  "title": "Gaia Research Benchmark Request v1",
+  "description": "Canonical specification for queued benchmark and sandbox qualification requests in gaia-research.",
+  "type": "object",
+  "required": [
+    "schema",
+    "requestId",
+    "title",
+    "createdAt",
+    "skill",
+    "researchQuestion",
+    "hypothesis",
+    "methodology",
+    "arms",
+    "fixtures",
+    "trialCount",
+    "environmentRequirements",
+    "allowedToolsAndPermissions",
+    "isolationRequirements",
+    "limits",
+    "acceptanceCriteria",
+    "evidenceAndResultSchema",
+    "reportingDestination",
+    "publicationRestrictions",
+    "lifecycle"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "gaia.benchmark-request/v1"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^BREQ-[0-9]{4}-[0-9]{4}-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "author",
+        "upstreamSource",
+        "registryPath",
+        "exactRevision",
+        "contentSha256",
+        "isSyntheticCanary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "author": { "type": "string", "minLength": 1 },
+        "upstreamSource": { "type": "string", "minLength": 1 },
+        "registryPath": { "type": ["string", "null"] },
+        "exactRevision": { "type": "string", "minLength": 1 },
+        "contentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "isSyntheticCanary": { "type": "boolean" }
+      }
+    },
+    "researchQuestion": {
+      "type": "string",
+      "minLength": 10
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 10
+    },
+    "methodology": {
+      "type": "object",
+      "required": [
+        "kind",
+        "gsbAlignment",
+        "arborAlignment",
+        "summary",
+        "protocolRef"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["smoke", "sandbox-qualification", "component-diagnostic", "skill-benchmark"]
+        },
+        "gsbAlignment": {
+          "type": "object",
+          "required": ["pillarsEvaluated", "exploratoryOnly"],
+          "additionalProperties": false,
+          "properties": {
+            "pillarsEvaluated": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["performance", "reliability", "triggering", "efficiency"]
+              }
+            },
+            "exploratoryOnly": { "type": "boolean" }
+          }
+        },
+        "arborAlignment": {
+          "type": "object",
+          "required": ["routeMatchedPlacebo", "fourAxesRequired", "b5TargetStatus", "heldClaimsUntouched"],
+          "additionalProperties": false,
+          "properties": {
+            "routeMatchedPlacebo": { "type": "boolean" },
+            "fourAxesRequired": { "type": "boolean" },
+            "b5TargetStatus": { "type": "string", "enum": ["not-applicable", "candidate-probe", "required"] },
+            "heldClaimsUntouched": { "type": "boolean", "const": true }
+          }
+        },
+        "summary": { "type": "string", "minLength": 10 },
+        "protocolRef": { "type": "string", "minLength": 1 }
+      }
+    },
+    "arms": {
+      "type": "object",
+      "required": ["baseline", "comparators", "skillEnabled"],
+      "additionalProperties": false,
+      "properties": {
+        "baseline": { "$ref": "#/definitions/armDefinition" },
+        "comparators": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/armDefinition" }
+        },
+        "skillEnabled": { "$ref": "#/definitions/armDefinition" }
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "required": ["bundlePath", "bundleVersion", "bundleSha256", "expectedOutcomes"],
+      "additionalProperties": false,
+      "properties": {
+        "bundlePath": { "type": "string", "minLength": 1 },
+        "bundleVersion": { "type": "string", "minLength": 1 },
+        "bundleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "expectedOutcomes": {
+          "type": "object",
+          "required": ["baselinePassRateRange", "skillEnabledPassRateRange", "placeboMaxDeltaPassRate", "notes"],
+          "additionalProperties": false,
+          "properties": {
+            "baselinePassRateRange": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "skillEnabledPassRateRange": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "placeboMaxDeltaPassRate": { "type": ["number", "null"] },
+            "notes": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "trialCount": {
+      "type": "object",
+      "required": ["required", "minimumPerArm", "repeatPolicy", "randomizationSeed"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "integer", "minimum": 1 },
+        "minimumPerArm": { "type": "integer", "minimum": 1 },
+        "repeatPolicy": { "type": "string", "minLength": 1 },
+        "randomizationSeed": { "type": "integer" }
+      }
+    },
+    "environmentRequirements": {
+      "type": "object",
+      "required": ["minPython", "allowedOS", "networkRequired", "privilegesRequired", "vmRequired", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "minPython": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "allowedOS": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["linux", "darwin", "windows"] },
+          "minItems": 1
+        },
+        "networkRequired": { "type": "boolean" },
+        "privilegesRequired": { "type": "string", "enum": ["none", "user"] },
+        "vmRequired": { "type": "boolean", "const": false },
+        "notes": { "type": "string" }
+      }
+    },
+    "allowedToolsAndPermissions": {
+      "type": "object",
+      "required": ["allowedTools", "forbiddenActions", "credentialPolicy"],
+      "additionalProperties": false,
+      "properties": {
+        "allowedTools": { "type": "array", "items": { "type": "string" } },
+        "forbiddenActions": { "type": "array", "items": { "type": "string" } },
+        "credentialPolicy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "isolationRequirements": {
+      "type": "object",
+      "required": ["targetClass", "b5Required", "crossTrialSeparation", "syntheticSecretsOnly"],
+      "additionalProperties": false,
+      "properties": {
+        "targetClass": {
+          "type": "string",
+          "enum": ["smoke", "partially-qualified", "formally-qualified"]
+        },
+        "b5Required": { "type": "boolean" },
+        "crossTrialSeparation": { "type": "boolean" },
+        "syntheticSecretsOnly": { "type": "boolean", "const": true }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": ["maxCostUsd", "maxDurationSeconds", "maxTrialsTotal", "maxDiskMb"],
+      "additionalProperties": false,
+      "properties": {
+        "maxCostUsd": { "type": "number", "minimum": 0 },
+        "maxDurationSeconds": { "type": "integer", "minimum": 1 },
+        "maxTrialsTotal": { "type": "integer", "minimum": 1 },
+        "maxDiskMb": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "evidenceAndResultSchema": {
+      "type": "object",
+      "required": ["resultSchemaId", "qualificationSchemaId", "receiptRequired", "requiredArtifacts"],
+      "additionalProperties": false,
+      "properties": {
+        "resultSchemaId": { "type": "string", "minLength": 1 },
+        "qualificationSchemaId": { "type": ["string", "null"] },
+        "receiptRequired": { "type": "boolean" },
+        "requiredArtifacts": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "reportingDestination": {
+      "type": "object",
+      "required": ["repository", "queueLabel", "issueNumber", "branchPrefix", "submissionPathPattern", "reviewPolicy"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": "string", "const": "gaia-research/gaia-research" },
+        "queueLabel": { "type": "string", "const": "benchmark-request" },
+        "issueNumber": { "type": ["integer", "null"], "minimum": 1 },
+        "branchPrefix": { "type": "string", "minLength": 1 },
+        "submissionPathPattern": { "type": "string", "minLength": 1 },
+        "reviewPolicy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "publicationRestrictions": {
+      "type": "object",
+      "required": [
+        "experimentalOnly",
+        "heldClaimsUntouched",
+        "noAutoLedgerAdmit",
+        "noUnsolicitedUpstreamPr",
+        "founderEditorialReviewRequired",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "experimentalOnly": { "type": "boolean" },
+        "heldClaimsUntouched": { "type": "boolean", "const": true },
+        "noAutoLedgerAdmit": { "type": "boolean", "const": true },
+        "noUnsolicitedUpstreamPr": { "type": "boolean", "const": true },
+        "founderEditorialReviewRequired": { "type": "boolean", "const": true },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["state", "claimProtocol", "duplicatePreventionRule"],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["ready", "claimed", "running", "blocked", "submitted", "verified", "completed"]
+        },
+        "claimProtocol": { "type": "string", "minLength": 1 },
+        "duplicatePreventionRule": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "definitions": {
+    "armDefinition": {
+      "type": "object",
+      "required": ["armId", "kind", "route", "description", "executionMode"],
+      "additionalProperties": false,
+      "properties": {
+        "armId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "kind": {
+          "type": "string",
+          "enum": ["baseline", "route-matched-placebo", "sham-control", "skill-enabled", "qualification-probe"]
+        },
+        "route": {
+          "type": "string",
+          "enum": ["floor", "curated", "product-floor", "offline-harness", "sandbox-probe"]
+        },
+        "description": { "type": "string", "minLength": 5 },
+        "executionMode": {
+          "type": "string",
+          "enum": ["offline-fixture-eval", "agent-adapter", "sandbox-qualification"]
+        },
+        "scriptRelPath": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
