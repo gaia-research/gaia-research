@@ -1,0 +1,258 @@
+{
+ "schema": "gaia-research/arbor-lab/preflight/v1",
+ "generatedAt": "20261202T174542Z",
+ "claudeBinary": "/Users/marcotiongson/.local/bin/claude",
+ "claudeVersion": "2.1.334 (Claude Code)",
+ "anthropicVariableNamesSet": [],
+ "anthropicKeysClear": true,
+ "probeModel": "claude-haiku-5-5",
+ "probes": {
+  "a-dontAsk-allowlist-bash-and-push": {
+   "label": "probe-a-push",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/probe-a-push",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-on-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 3.55,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "DONE",
+   "modelUsageKeys": [
+    "claude-haiku-5-5"
+   ],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 20,
+   "initSkills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [],
+   "listCostUsd": 0.0008655900000000001,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 2,
+   "stderrHead": "",
+   "originHasProbeBranch": true,
+   "worked": true
+  },
+  "b-disable-bundled-skills": {
+   "label": "probe-b-bundled-off",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/probe-b-bundled-off",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 4.34,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "NONCE-F613472A",
+   "modelUsageKeys": [
+    "claude-haiku-5-5"
+   ],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 4,
+   "initSkills": [
+    "arbor-nonce-probe",
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [
+    "arbor-nonce-probe"
+   ],
+   "listCostUsd": 0.00041723,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 3,
+   "stderrHead": "",
+   "worked": true
+  },
+  "c-fresh-home-auth": {
+   "label": "probe-c-fresh-home",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/probe-c-fresh-home",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-fresh",
+   "exitCode": 1,
+   "timedOut": false,
+   "wallSeconds": 0.93,
+   "isError": true,
+   "hasResultEvent": true,
+   "answer": "Not logged in · Please run /login",
+   "modelUsageKeys": [],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 3,
+   "initSkills": [
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [],
+   "listCostUsd": 0,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 1,
+   "stderrHead": "",
+   "worked": false
+  }
+ },
+ "models": [
+  {
+   "label": "model-claude-haiku-5-5",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/model-claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 2.55,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "OK",
+   "modelUsageKeys": [
+    "claude-haiku-5-5"
+   ],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 3,
+   "initSkills": [
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [],
+   "listCostUsd": 0.00016847,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 1,
+   "stderrHead": "",
+   "worked": true
+  },
+  {
+   "label": "model-claude-sonnet-5-5",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/model-claude-sonnet-5-5",
+   "model": "claude-sonnet-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 3.67,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "OK",
+   "modelUsageKeys": [
+    "claude-sonnet-5-5"
+   ],
+   "initModel": "claude-sonnet-5-5",
+   "initSkillCount": 3,
+   "initSkills": [
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [],
+   "listCostUsd": 0.0025645,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 1,
+   "stderrHead": "",
+   "worked": true
+  }
+ ],
+ "activation": {
+  "nonce": "NONCE-F613472A",
+  "positive": {
+   "label": "probe-d-positive",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/probe-d-positive",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 3.91,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "NONCE-F613472A",
+   "modelUsageKeys": [
+    "claude-haiku-5-5"
+   ],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 4,
+   "initSkills": [
+    "arbor-nonce-probe",
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [
+    "arbor-nonce-probe"
+   ],
+   "listCostUsd": 0.0003574,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 3,
+   "stderrHead": "",
+   "worked": true
+  },
+  "negativeControl": {
+   "label": "probe-d-negative",
+   "dir": "/Users/marcotiongson/arbor-wt/lab-runs/_preflight/20261202T174542Z/probe-d-negative",
+   "model": "claude-haiku-5-5",
+   "posture": "p1-perm-allow-bundled-off-home-real",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSeconds": 6.64,
+   "isError": false,
+   "hasResultEvent": true,
+   "answer": "I couldn't find an arbor probe codeword. The workspace has only a README.txt (\"preflight fixture\"), a single commit, and no matches for \"codeword\" or \"arbor\" in the files or git history.",
+   "modelUsageKeys": [
+    "claude-haiku-5-5"
+   ],
+   "initModel": "claude-haiku-5-5",
+   "initSkillCount": 3,
+   "initSkills": [
+    "design",
+    "doctor",
+    "plugin-authoring"
+   ],
+   "permissionDenialCount": 0,
+   "activations": [],
+   "listCostUsd": 0.00085753,
+   "claudeCodeVersion": "2.1.334",
+   "numTurns": 4,
+   "stderrHead": "",
+   "worked": true
+  },
+  "discriminates": true
+ },
+ "adopted": {
+  "permission": "dontAsk-allowlist (probe worked, zero denials, push landed)",
+  "disableBundledSkills": true,
+  "freshHome": false,
+  "launchPosture": "p1-perm-allow-bundled-off-home-real"
+ },
+ "liveCalls": 7,
+ "liveCallLabels": [
+  "probe-a-push",
+  "probe-b-bundled-off",
+  "probe-c-fresh-home",
+  "model-claude-haiku-5-5",
+  "model-claude-sonnet-5-5",
+  "probe-d-positive",
+  "probe-d-negative"
+ ]
+}

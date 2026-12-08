@@ -1,0 +1,63 @@
+diff --git a/tabkit/__pycache__/__init__.cpython-314.pyc b/tabkit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..c7e4230
+Binary files /dev/null and b/tabkit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fmt.cpython-314.pyc b/tabkit/__pycache__/fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..fbc84ae
+Binary files /dev/null and b/tabkit/__pycache__/fmt.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fx.cpython-314.pyc b/tabkit/__pycache__/fx.cpython-314.pyc
+new file mode 100644
+index 0000000..fed9e1d
+Binary files /dev/null and b/tabkit/__pycache__/fx.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/invoice.cpython-314.pyc b/tabkit/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..52da87e
+Binary files /dev/null and b/tabkit/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/money.cpython-314.pyc b/tabkit/__pycache__/money.cpython-314.pyc
+new file mode 100644
+index 0000000..d8a611d
+Binary files /dev/null and b/tabkit/__pycache__/money.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/proration.cpython-314.pyc b/tabkit/__pycache__/proration.cpython-314.pyc
+new file mode 100644
+index 0000000..142358a
+Binary files /dev/null and b/tabkit/__pycache__/proration.cpython-314.pyc differ
+diff --git a/tabkit/money.py b/tabkit/money.py
+index f13a933..f8fade3 100644
+--- a/tabkit/money.py
++++ b/tabkit/money.py
+@@ -29,6 +29,9 @@ def round_money(value) -> Decimal:
+     Halves round away from zero and negative amounts round symmetrically
+     with positive ones. The full rule and examples are in docs/money.md.
+     """
+-    cents = to_decimal(value) * 100
++    amount = to_decimal(value)
++    cents = abs(amount) * 100
+     whole = int(cents + HALF)
++    if amount < 0:
++        whole = -whole
+     return (Decimal(whole) / 100).quantize(CENT)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..c65b15b
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fmt.cpython-314.pyc b/tests/__pycache__/test_fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..2c83e6a
+Binary files /dev/null and b/tests/__pycache__/test_fmt.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fx.cpython-314.pyc b/tests/__pycache__/test_fx.cpython-314.pyc
+new file mode 100644
+index 0000000..9a4ab85
+Binary files /dev/null and b/tests/__pycache__/test_fx.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_invoice.cpython-314.pyc b/tests/__pycache__/test_invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..7c4f901
+Binary files /dev/null and b/tests/__pycache__/test_invoice.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_money.cpython-314.pyc b/tests/__pycache__/test_money.cpython-314.pyc
+new file mode 100644
+index 0000000..b6525d4
+Binary files /dev/null and b/tests/__pycache__/test_money.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_proration.cpython-314.pyc b/tests/__pycache__/test_proration.cpython-314.pyc
+new file mode 100644
+index 0000000..cc1e711
+Binary files /dev/null and b/tests/__pycache__/test_proration.cpython-314.pyc differ

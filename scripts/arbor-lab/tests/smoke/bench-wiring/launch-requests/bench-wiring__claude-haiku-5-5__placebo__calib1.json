@@ -1,0 +1,36 @@
+{
+ "schema": "gaia.claude-zero-bench.arm-spec/v1",
+ "label": "bench-wiring/placebo/bench-wiring__claude-haiku-5-5__placebo__calib1",
+ "kind": "placebo",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "permission": {
+  "posture": "dontAsk-allowlist"
+ },
+ "tools": [
+  "Bash",
+  "Write",
+  "Read",
+  "Skill"
+ ],
+ "maxTurns": 10,
+ "timeoutSeconds": 240,
+ "prompt": {
+  "file": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/smoke/bench-wiring/launch-requests/af5da56fcafe.prompt.txt",
+  "sha256": "8e5dc6353a8a0fe19413c07b0e7854fd1fc455794acfa91c86bc404cb1771020"
+ },
+ "workspace": {
+  "seed": "/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring/af5da56fcafe/seed",
+  "sha256": "f40d2432012ae9ca183390850fc6730e1c2c30e198545419f8deb47984a10243"
+ },
+ "fixture": {
+  "id": "dummy/dummy-01",
+  "sha256": "26968240206be999b33d7ceb25db09b36501c562870ba23683acc1c217280d71"
+ },
+ "protocol": {
+  "id": "bench-wiring",
+  "sha256": "6a5eadb348209dccfb3dc714d52e6393adc4cc4abb40f9d4cfa94168f06c689e"
+ },
+ "trialRoot": "/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring/af5da56fcafe/trials",
+ "confinement": "required"
+}

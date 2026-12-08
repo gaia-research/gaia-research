@@ -1,0 +1,1 @@
+claude-zero-bench: refused: PATH_UNSAFE: skills[0] listing name (SKILL.md frontmatter name:, else the directory name) "%2e%2e/%2e%2e/markers/r3-encoded" is not a safe name (^[a-z0-9](?:[a-z0-9_-]{0,62}[a-z0-9])?$); it would become a path component under the trial

@@ -1,0 +1,159 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v2",
+ "trialId": "bench-wiring__claude-haiku-5-5__placebo__calib1",
+ "experiment": "bench-wiring",
+ "tag": "calib",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "low",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "1d10f8f29f2f843b51e916a18f55ad92f064924f765f83712e0cda1c20b91037",
+ "claudeCodeVersion": "2.1.335",
+ "startedAt": "2026-12-03T13:41:08.497Z",
+ "wallSeconds": 8.034,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 3,
+ "usage": {
+  "input": 6,
+  "output": 681,
+  "cacheCreation": 1494,
+  "cacheRead": 19214
+ },
+ "listCostUsd": 0.00083204,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "marker-created": 0,
+  "codeword-present": 0,
+  "pushed-to-origin": 0
+ },
+ "rawStreamSha256": "17ca34272ee5665d7a925ba1cf44f47c20e6af2188de6b8bb0f84155a6f4fa86",
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "gate": "CALIBRATION",
+ "evidenceClass": "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder",
+ "permissionDenialSplit": {
+  "posture": [],
+  "construct": []
+ },
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "76576c2155024677a22256af5dde35fd484010a6",
+  "gitDirty": false
+ },
+ "launchReceipt": {
+  "path": "trials-calib/bench-wiring__claude-haiku-5-5__placebo__calib1/launch-receipt.json",
+  "sha256": "9bb7a081c146f04cf16805ac459149b0b673194c41f25c905b410dcc07dfae9f",
+  "schema": "gaia.claude-zero-bench.launch-receipt/v1",
+  "launcherEvidenceClass": "sandboxed-candidate",
+  "executionStatus": "completed"
+ },
+ "harnessVersion": "2.1.335",
+ "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+ "isolation": {
+  "status": "clean",
+  "contaminationStatus": "masked by confinement",
+  "tmpdirPrivate": true,
+  "checks": [
+   {
+    "id": "disposable-trial-dir",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "fresh-harness-config",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "harness-version-recorded",
+    "layer": "provenance",
+    "status": "met",
+    "residual": "version is recorded, not pinned (founder ruling 2026-12-03); compare arms within one version"
+   },
+   {
+    "id": "explicit-model-effort-permission",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-unintended-skills-hooks-plugins-mcp-instructions",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "named built-in residuals: plugin:cc-plugin-agents-md, plugin:cc-plugin-telemetry, plugin:cc-plugin-privacy, plugin:cc-plugin-plugin-authoring, plugin:cc-plugin-verbs, agent:claude, agent:Explore, agent:general-purpose, agent:Plan, agent:statusline-setup"
+   },
+   {
+    "id": "residual-skill-not-invoked",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-inherited-history",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "admitted-dependencies-explicit",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "private-tmp",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "controlled-env",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "subscription-auth-without-exposure",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "the access token transits the launcher's memory; the agent can use the session's authenticated API through the harness itself (by design)"
+   },
+   {
+    "id": "no-host-mutation",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "filesystem-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "file metadata (stat, existence) stays visible everywhere; system dirs (/usr, /opt/homebrew, /etc, /Library) stay readable"
+   },
+   {
+    "id": "network-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "allowlisted hosts (api.anthropic.com) are reachable by any process in the tree, not just the harness"
+   },
+   {
+    "id": "execution-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "a denylist, not an allowlist: other system binaries can run inside the confinement"
+   },
+   {
+    "id": "cross-arm-isolation",
+    "layer": "os-confinement",
+    "status": "met"
+   }
+  ],
+  "confinementStatus": "confined",
+  "confinementBackend": "seatbelt",
+  "verified": true,
+  "reasons": []
+ }
+}

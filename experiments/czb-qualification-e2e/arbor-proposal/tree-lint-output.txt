@@ -1,0 +1,4 @@
+Arbor lint /Users/marcotiongson/arbor-wt/research-e2e/experiments/czb-qualification-e2e/arbor-proposal/named-vs-placebo.claude-haiku-5-5.receipt.json
+schema gaia.arbor-benchmark-receipt/v1  sha256:d05918e7d0de651f9f26388c0e7ce3dd59c403b6673b20376f1e5276d5521f40
+note     $.target.declarationSha256  target declaration not in the store
+0 error(s), 0 warning(s), 1 note(s); strict

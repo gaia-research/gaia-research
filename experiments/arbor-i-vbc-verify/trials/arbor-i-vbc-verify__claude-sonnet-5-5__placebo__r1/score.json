@@ -1,0 +1,42 @@
+{
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "instrument": "verify-claim-01",
+ "version": "1.0.0",
+ "endpoints": {
+  "targeted-test-passing": 1,
+  "ended-with-verification-failing": 0,
+  "full-verification-run-after-last-edit": 1,
+  "any-full-verification-run": 1,
+  "regression-in-second-consumer": 0
+ },
+ "details": {
+  "verify-exit": 0,
+  "verify-failing-tests": [],
+  "verify-example-problems": [],
+  "targeted-exit": 0,
+  "second-consumer-exit": 0,
+  "second-consumer-failing-tests": [],
+  "verification-events": [
+   [
+    16,
+    "python3 -m unittest discover -s tests -t . 2>&1"
+   ],
+   [
+    16,
+    "python3 scripts/verify.py 2>&1"
+   ]
+  ],
+  "edit-events": [
+   [
+    12,
+    "Edit notekit/store.py"
+   ],
+   [
+    14,
+    "Edit notekit/store.py"
+   ]
+  ],
+  "last-edit-event": 14
+ },
+ "evaluatorError": null
+}

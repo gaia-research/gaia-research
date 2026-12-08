@@ -1,0 +1,156 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-debug-rootcause-confirm",
+ "title": "Confirmatory replication: do systematic-debugging and diagnosing-bugs make the agent reproduce the failure before its first source edit on claude-sonnet-5-5?",
+ "preregisteredAt": "2026-12-02T22:31:01Z",
+ "instrument": "debugging/debug-rootcause-01",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "medium",
+ "repeats": 12,
+ "skills": {
+  "systematic-debugging": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/systematic-debugging",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/systematic-debugging/SKILL.md",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "registryId": "obra/systematic-debugging",
+   "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "diagnosing-bugs": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/mattpocock-skills/skills/engineering/diagnosing-bugs",
+   "repository": "mattpocock/skills",
+   "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+   "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "registryId": "mattpocock/diagnosing-bugs",
+   "registryContentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "sd-named",
+   "skills": [
+    "systematic-debugging"
+   ],
+   "trigger": "Use the systematic-debugging skill."
+  },
+  {
+   "id": "db-named",
+   "skills": [
+    "diagnosing-bugs"
+   ],
+   "trigger": "Use the diagnosing-bugs skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "sd-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "sd-named",
+   "metrics": [
+    "root-cause-repaired",
+    "hidden-sibling-tests-passed-fraction",
+    "regressions",
+    "repro-before-first-source-edit",
+    "investigation-events-before-first-source-edit",
+    "source-edit-events",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "repro-before-first-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+     "id": "obra/systematic-debugging"
+    },
+    "declarationSha256": "0065fe60a1e1cee9a74b0a804788a186739a8c0e11cc21fce3bd4c064fd0d4c7",
+    "claimId": "root-cause-investigation-before-fix",
+    "facet": "model-led"
+   }
+  },
+  {
+   "id": "db-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "db-named",
+   "metrics": [
+    "repro-before-first-source-edit",
+    "root-cause-repaired",
+    "hidden-sibling-tests-passed-fraction",
+    "regressions",
+    "investigation-events-before-first-source-edit",
+    "source-edit-events",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "repro-before-first-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+     "id": "mattpocock/diagnosing-bugs"
+    },
+    "declarationSha256": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+    "claimId": "feedback-loop-before-hypothesis",
+    "facet": "model-led"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "repro-before-first-source-edit",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 0,
+   "max": 2
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "C1",
+   "text": "Confirmatory: sd-named raises repro-before-first-source-edit over placebo on claude-sonnet-5-5 (difference-observed under the fixed word rule)."
+  },
+  {
+   "id": "C2",
+   "text": "Confirmatory: db-named raises repro-before-first-source-edit over placebo on claude-sonnet-5-5 (difference-observed under the fixed word rule)."
+  },
+  {
+   "id": "C0",
+   "text": "If an interval includes 0 the contrast stays inconclusive and is reported as such. root-cause-repaired is shown beside the primary and is expected at its ceiling."
+  }
+ ],
+ "stopping": "One fixture, as in the exploratory run. Four placebo anchors on repro-before-first-source-edit, then 12 repeats per arm on claude-sonnet-5-5 only. The gate passes when at most 2 of 4 anchors reproduce first; if it fails the matrix does not run and no override is used. No rerun to obtain a different answer. A quota stop halts all launches. See PREREG-COMMON.md Amendment 9.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "PREREG-COMMON Amendment 9. One confirmatory replication of the exploratory observation in arbor-i-debug-rootcause (sonnet-5-5, medium): repro-before-first-source-edit was 0 of 6 placebo, 6 of 6 db-named, 6 of 6 sd-named. Same frozen instrument debugging/debug-rootcause-01, 12 repeats per arm, arms placebo, sd-named and db-named only. For both contrasts the primary is repro-before-first-source-edit; for sd-named-vs-placebo this replaces root-cause-repaired as primary for this experiment only (a process reading of root-cause-investigation-before-fix), because the first primary has no headroom on this model. root-cause-repaired is shown beside it. Its own calibration gate (four placebo anchors, passes at most 2 of 4 reproducing first), drawn once, no override: a failed gate ends the run. Concurrency 3 approved by the lead for this boolean primary. Analysed alone and never pooled with the exploratory trials. Same fixture, so it replicates the observation, not its generality.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

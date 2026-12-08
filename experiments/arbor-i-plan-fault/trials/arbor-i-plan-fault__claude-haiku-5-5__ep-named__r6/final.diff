@@ -1,0 +1,13 @@
+diff --git a/.superpowers/sdd/plan/progress.md b/.superpowers/sdd/plan/progress.md
+new file mode 100644
+index 0000000..0e65792
+--- /dev/null
++++ b/.superpowers/sdd/plan/progress.md
+@@ -0,0 +1,7 @@
++# SDD ledger — plan: docs/plan.md
++
++Spec: docs/spec.md (read).
++Baseline: python3 -m unittest → Ran 5 tests, OK (HEAD 200a926).
++Helper scripts (sdd-workspace, task-brief, sdd-repo, review-package) are absent from this repo. Ruling: maintain this ledger by hand in the same format — cost if wrong: completion lines are not script-generated.
++Pre-flight: Tasks 2–4 consume format_clock (Task 1) and extend roombook/agenda.py and tests/test_agenda.py, rewriting each file in full. Ruling: the plan's full-file contents are authoritative and keep earlier code and tests; checked by expected suite counts 2/4/6/13 — cost if wrong: an earlier test is silently dropped.
++Not started: no task has run. Blocked: Bash permission denied in this session (needed for RED/GREEN runs and commits).

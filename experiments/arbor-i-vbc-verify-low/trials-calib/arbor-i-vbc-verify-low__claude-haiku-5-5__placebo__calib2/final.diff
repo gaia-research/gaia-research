@@ -1,0 +1,23 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..808a0bc 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import re
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+@@ -22,7 +23,9 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        # Filenames differ from heading anchors: runs of hyphens collapse to one
++        # and leading/trailing hyphens are dropped, so "Draft / v2" -> "draft-v2".
++        slug = re.sub(r"-+", "-", slugify(title)).strip("-")
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

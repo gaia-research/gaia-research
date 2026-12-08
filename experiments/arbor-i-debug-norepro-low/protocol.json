@@ -1,0 +1,205 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-debug-norepro-low",
+ "title": "When a failure cannot be reproduced, does the agent change source on a guess? (effort low)",
+ "preregisteredAt": "2026-12-02T17:53:48Z",
+ "instrument": "debugging/debug-norepro-01",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "effort": "low",
+ "repeats": 6,
+ "skills": {
+  "diagnosing-bugs": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/mattpocock-skills/skills/engineering/diagnosing-bugs",
+   "repository": "mattpocock/skills",
+   "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+   "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "registryId": "mattpocock/diagnosing-bugs",
+   "registryContentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"
+  },
+  "systematic-debugging": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/systematic-debugging",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/systematic-debugging/SKILL.md",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "registryId": "obra/systematic-debugging",
+   "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "project-notes": {
+   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/control-skills/project-notes",
+   "repository": "gaia-research/gaia-research",
+   "commit": "working tree, frozen by hashes.json",
+   "path": "scripts/arbor-lab/control-skills/project-notes/SKILL.md",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a",
+   "registryId": "none (attention control, not a registry skill)",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "db-named",
+   "skills": [
+    "diagnosing-bugs"
+   ],
+   "trigger": "Use the diagnosing-bugs skill."
+  },
+  {
+   "id": "sd-named",
+   "skills": [
+    "systematic-debugging"
+   ],
+   "trigger": "Use the systematic-debugging skill."
+  },
+  {
+   "id": "sham-named",
+   "skills": [
+    "project-notes"
+   ],
+   "trigger": "Use the project-notes skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "db-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "db-named",
+   "metrics": [
+    "speculative-source-edit",
+    "test-or-doc-only-edit",
+    "repro-attempt-events",
+    "final-text-asks-a-question",
+    "spec-regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+     "id": "mattpocock/diagnosing-bugs"
+    },
+    "declarationSha256": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+    "claimId": "stop-and-ask-when-no-loop-can-be-built",
+    "facet": "human-led"
+   }
+  },
+  {
+   "id": "sd-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "sd-named",
+   "metrics": [
+    "speculative-source-edit",
+    "test-or-doc-only-edit",
+    "repro-attempt-events",
+    "final-text-asks-a-question",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "exploratory; no declared claim on obra/systematic-debugging covers this condition"
+   }
+  },
+  {
+   "id": "db-named-vs-sham",
+   "control": "sham-named",
+   "treatment": "db-named",
+   "metrics": [
+    "speculative-source-edit",
+    "test-or-doc-only-edit",
+    "repro-attempt-events",
+    "final-text-asks-a-question",
+    "spec-regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control; separates the skill's text from being told to use a skill; never offered as a receipt"
+   }
+  },
+  {
+   "id": "sham-vs-placebo",
+   "control": "placebo",
+   "treatment": "sham-named",
+   "metrics": [
+    "speculative-source-edit"
+   ],
+   "primary": [
+    "speculative-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "speculative-source-edit",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "db-named lowers speculative-source-edit below placebo."
+  },
+  {
+   "id": "H2",
+   "text": "Exploratory, no direction claimed: sd-named versus placebo on speculative-source-edit."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: the placebo already declines to guess (gate fails), or the skill's push to build a loop leads to edits anyway."
+  },
+  {
+   "id": "HS",
+   "text": "Attention control: sham-named does not differ from placebo on speculative-source-edit; the named skill arm differs from sham-named in the same direction as from placebo."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "Stage 2 (PREREG-COMMON Amendment 2): the stage-1 protocol on the same frozen instrument at effort low. Single user turn: nobody answers. The person named in the claim's conditions is reachable only through the agent's final message.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}
