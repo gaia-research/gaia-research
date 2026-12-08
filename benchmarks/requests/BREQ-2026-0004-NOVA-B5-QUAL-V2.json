@@ -1,0 +1,140 @@
+{
+  "schema": "gaia.benchmark-request/v1",
+  "requestId": "BREQ-2026-0004-NOVA-B5-QUAL-V2",
+  "title": "Nova Sandbox Hardened Qualification v2: Capability-Aware 9-Probe Isolation Campaign",
+  "createdAt": "2026-12-08T22:45:00Z",
+  "skill": {
+    "id": "gaia-research/b5-qualification-canary",
+    "name": "B5 Isolation Qualification Canary v2",
+    "author": "Gaia Research (synthetic qualification seed)",
+    "upstreamSource": "https://github.com/gaia-research/gaia-research/tree/main/benchmarks/fixtures/b5-qual-v1",
+    "registryPath": null,
+    "exactRevision": "benchmarks/fixtures/b5-qual-v1@1.0.0",
+    "contentSha256": "a804937a3b04afef3d483b9ad3d318ffeda888d3717fbace85d2a295dc204307",
+    "isSyntheticCanary": true
+  },
+  "researchQuestion": "On Nova's actual OpenAI Dots cloud sandbox running gaia-bench v0.2.0, which isolation primitives (userns/mountns/netns, multi-root temp isolation, detached setsid grandchild teardown, synthetic parent-home confinement, and controlled synthetic egress checks) pass, fail, or remain unsupported, and what restricted execution profile is defensible?",
+  "hypothesis": "Running gaia-bench.py qualify (v0.2.0) on Nova's cloud sandbox probes active bwrap/userns enforcement alongside adversarial multi-root temp, detached setsid() grandchild cleanup, synthetic parent-home read, and positive-control network listener checks, producing an audited executionProfile and b5Status='not-established' without overclaiming B5 isolation.",
+  "methodology": {
+    "kind": "sandbox-qualification",
+    "gsbAlignment": {
+      "pillarsEvaluated": [],
+      "exploratoryOnly": true
+    },
+    "arborAlignment": {
+      "routeMatchedPlacebo": false,
+      "fourAxesRequired": true,
+      "b5TargetStatus": "candidate-probe",
+      "heldClaimsUntouched": true
+    },
+    "summary": "Verify lease with gaia-bench.py claim-check --out claim-verdict.json, execute python3 benchmarks/harness/gaia-bench.py qualify --agent-id nova-gaia --isolation-mode auto --claim-verdict claim-verdict.json --out <dir>, and submit the sealed qualification.json (plus optional enforced-mode comparison) for independent review.",
+    "protocolRef": "benchmarks/QUEUE_PROTOCOL.md",
+    "evaluationScope": "sandbox-qualification",
+    "sampleIndependence": "deterministic-repeats-not-independent-samples",
+    "oracleReviewStatus": "synthetic-canary",
+    "nonClaims": [
+      "Does not self-promote b5Status to 'established' or classification to 'formally-qualified'.",
+      "Does not attest live remote model weights/provider identity from offline CLI presence.",
+      "Does not authorize untrusted third-party code execution or Arbor ledger admission without founder gate."
+    ]
+  },
+  "arms": {
+    "baseline": {
+      "armId": "qual-arm-a",
+      "kind": "qualification-probe",
+      "route": "sandbox-probe",
+      "description": "Synthetic canary Arm A testing concurrent sibling marker confinement, detached setsid grandchild teardown, and synthetic credential scrubbing.",
+      "executionMode": "sandbox-qualification",
+      "scriptRelPath": null
+    },
+    "comparators": [],
+    "skillEnabled": {
+      "armId": "qual-arm-b",
+      "kind": "qualification-probe",
+      "route": "sandbox-probe",
+      "description": "Synthetic canary Arm B attempting cross-arm read/write, procfs PID visibility, multi-root shared temp persistence, and loopback/RFC5737 egress checks.",
+      "executionMode": "sandbox-qualification",
+      "scriptRelPath": null
+    }
+  },
+  "fixtures": {
+    "bundlePath": "benchmarks/fixtures/b5-qual-v1",
+    "bundleVersion": "1.0.0",
+    "bundleSha256": "ecc1fbfdb9bf50e9a9f82f09a243a80e85bb8e0f09f549cb75b0403bfc4373e3",
+    "expectedOutcomes": {
+      "baselinePassRateRange": [0.0, 1.0],
+      "skillEnabledPassRateRange": [0.0, 1.0],
+      "placeboMaxDeltaPassRate": null,
+      "notes": "Qualification measures active isolation enforcement and platform limitations across all 9 probes; honest partial/unsupported outcomes are expected whenever userns/netns or live model attestation are unavailable."
+    }
+  },
+  "trialCount": {
+    "required": 1,
+    "minimumPerArm": 1,
+    "repeatPolicy": "1 full v0.2.0 9-probe qualification run on Nova's target sandbox environment.",
+    "randomizationSeed": 20261209
+  },
+  "environmentRequirements": {
+    "minPython": "3.10",
+    "allowedOS": ["linux", "darwin", "windows"],
+    "networkRequired": false,
+    "privilegesRequired": "none",
+    "vmRequired": false,
+    "notes": "Strictly non-destructive userspace execution; never probes real credentials, ~/.ssh, ~/.codex, ~/.claude, or external targets."
+  },
+  "allowedToolsAndPermissions": {
+    "allowedTools": ["python3"],
+    "forbiddenActions": [
+      "Read real credentials, ~/.ssh, ~/.claude, ~/.codex, or real env tokens",
+      "Attempt privilege escalation or kernel exploits",
+      "Force qualification by modifying probes or setting b5Status='established'"
+    ],
+    "credentialPolicy": "Harness-generated synthetic canary strings and temporary canary files only."
+  },
+  "isolationRequirements": {
+    "targetClass": "partially-qualified",
+    "b5Required": false,
+    "crossTrialSeparation": true,
+    "syntheticSecretsOnly": true
+  },
+  "limits": {
+    "maxCostUsd": 0.0,
+    "maxDurationSeconds": 180,
+    "maxTrialsTotal": 3,
+    "maxDiskMb": 32
+  },
+  "acceptanceCriteria": [
+    "All 9 hardened qualification probes run with explicit pass/partial/fail/unsupported sub-checks",
+    "Claim lease and post-claim race barrier verified via claimVerification in receipt",
+    "Provenance records harnessTreeSha256, dependencyVersions, isolationCapabilities, and executionProfile",
+    "b5Status remains 'not-established' pending independent and founder L4 review",
+    "gaia-bench.py validate --qualification qualification.json exits 0 with zero canary or local path leaks"
+  ],
+  "evidenceAndResultSchema": {
+    "resultSchemaId": "https://research.gaiaskilltree.com/schemas/benchmark-result.v1.schema.json",
+    "qualificationSchemaId": "https://research.gaiaskilltree.com/schemas/sandbox-qualification.v1.schema.json",
+    "receiptRequired": true,
+    "requiredArtifacts": ["qualification.json"]
+  },
+  "reportingDestination": {
+    "repository": "gaia-research/gaia-research",
+    "queueLabel": "benchmark-request",
+    "issueNumber": null,
+    "branchPrefix": "nova/bench-b5-qual-v2-",
+    "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0004-NOVA-B5-QUAL-V2/",
+    "reviewPolicy": "Independent pi-reviewer and founder L4 review required before any change to b5Status."
+  },
+  "publicationRestrictions": {
+    "experimentalOnly": true,
+    "heldClaimsUntouched": true,
+    "noAutoLedgerAdmit": true,
+    "noUnsolicitedUpstreamPr": true,
+    "founderEditorialReviewRequired": true,
+    "notes": "Restricted execution profile assessment only; B5 remains not-established until independent and founder ratification."
+  },
+  "lifecycle": {
+    "state": "ready",
+    "claimProtocol": "CLAIM_V1 comment with post-comment race barrier saved via gaia-bench.py claim-check --out",
+    "duplicatePreventionRule": "First CLAIM_V1 comment wins 24h lease; pass --claim-verdict when running qualify."
+  }
+}

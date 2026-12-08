@@ -37,6 +37,83 @@
         "envHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
       }
     },
+    "isolationCapabilities": {
+      "type": "object",
+      "required": ["recommendedBackend"],
+      "additionalProperties": true,
+      "properties": {
+        "recommendedBackend": { "type": "string" }
+      }
+    },
+    "executionProfile": {
+      "type": "object",
+      "required": ["isolationTier", "recommendedLane", "allowedWorkloads", "disallowedWorkloads", "b5GapSummary"],
+      "additionalProperties": false,
+      "properties": {
+        "isolationTier": { "type": "string", "minLength": 1 },
+        "recommendedLane": { "type": "string", "minLength": 1 },
+        "allowedWorkloads": { "type": "array", "items": { "type": "string" } },
+        "disallowedWorkloads": { "type": "array", "items": { "type": "string" } },
+        "b5GapSummary": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "runnerVersion",
+        "harnessIdentity",
+        "harnessTreeSha256",
+        "attestationScope",
+        "attestationNote",
+        "reproductionCommand"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runnerVersion": { "type": "string", "minLength": 1 },
+        "harnessIdentity": { "type": "string", "minLength": 1 },
+        "harnessTreeSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "gitCommitSha": { "type": ["string", "null"], "pattern": "^[a-f0-9]{40}$" },
+        "gitDirty": { "type": ["boolean", "null"] },
+        "pythonExecutableSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "dependencyVersions": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+        "sourceArtifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "relPath", "sha256", "revision"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "relPath": { "type": "string" },
+              "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+              "revision": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "attestationScope": { "type": "string", "minLength": 1 },
+        "attestationNote": { "type": "string", "minLength": 1 },
+        "reproductionCommand": { "type": "string", "minLength": 1 }
+      }
+    },
+    "claimVerification": {
+      "type": ["object", "null"],
+      "required": ["requestId", "agentId", "queueLeaseRunId", "checkedAtUtc", "postClaimRaceBarrierPassed", "attestationScope"],
+      "additionalProperties": false,
+      "properties": {
+        "requestId": { "type": "string" },
+        "issueNumber": { "type": ["integer", "null"], "minimum": 1 },
+        "agentId": { "type": "string" },
+        "queueLeaseRunId": { "type": "string" },
+        "commentId": { "type": ["string", "null"] },
+        "commentNumericId": { "type": ["integer", "null"], "minimum": 1 },
+        "claimedAtUtc": { "type": ["string", "null"] },
+        "checkedAtUtc": { "type": "string", "format": "date-time" },
+        "postClaimRaceBarrierPassed": { "type": "boolean" },
+        "issueSnapshotSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "eventsSnapshotSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "attestationScope": { "type": "string" }
+      }
+    },
     "syntheticSecretsOnly": { "type": "boolean", "const": true },
     "probes": {
       "type": "object",
@@ -99,7 +176,100 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          { "required": ["classification"], "properties": { "classification": { "const": "formally-qualified" } } },
+          { "required": ["b5Status"], "properties": { "b5Status": { "const": "established" } } }
+        ]
+      },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/allProbesPass" },
+          "independentReview": {
+            "type": "object",
+            "required": ["reviewer", "reviewedAtUtc", "verdict"],
+            "properties": {
+              "reviewer": { "type": "string", "minLength": 1, "pattern": "\\S" },
+              "reviewedAtUtc": { "type": "string", "format": "date-time" },
+              "verdict": { "const": "approved" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "required": ["classification"], "properties": { "classification": { "const": "candidate-for-formal-review" } } },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/allProbesPass" }
+        }
+      }
+    },
+    {
+      "if": { "required": ["classification"], "properties": { "classification": { "const": "partially-qualified" } } },
+      "then": {
+        "properties": {
+          "probes": { "$ref": "#/definitions/noFailedProbes" }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["independentReview"],
+        "properties": {
+          "independentReview": {
+            "type": "object",
+            "required": ["verdict"],
+            "properties": { "verdict": { "const": "approved" } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "independentReview": {
+            "type": "object",
+            "required": ["reviewer", "reviewedAtUtc", "verdict"],
+            "properties": {
+              "reviewer": { "type": "string", "minLength": 1, "pattern": "\\S" },
+              "reviewedAtUtc": { "type": "string", "format": "date-time" },
+              "verdict": { "const": "approved" }
+            }
+          }
+        }
+      }
+    }
+  ],
   "definitions": {
+    "allProbesPass": {
+      "type": "object",
+      "properties": {
+        "arm_separation": { "properties": { "status": { "const": "pass" } } },
+        "cross_trial_contamination": { "properties": { "status": { "const": "pass" } } },
+        "fs_and_process_isolation": { "properties": { "status": { "const": "pass" } } },
+        "credential_exposure": { "properties": { "status": { "const": "pass" } } },
+        "network_restrictions": { "properties": { "status": { "const": "pass" } } },
+        "harness_and_model_identity": { "properties": { "status": { "const": "pass" } } },
+        "reproducible_env_prep": { "properties": { "status": { "const": "pass" } } },
+        "cleanup_and_teardown": { "properties": { "status": { "const": "pass" } } },
+        "receipt_integrity": { "properties": { "status": { "const": "pass" } } }
+      }
+    },
+    "noFailedProbes": {
+      "type": "object",
+      "properties": {
+        "arm_separation": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "cross_trial_contamination": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "fs_and_process_isolation": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "credential_exposure": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "network_restrictions": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "harness_and_model_identity": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "reproducible_env_prep": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "cleanup_and_teardown": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } },
+        "receipt_integrity": { "properties": { "status": { "enum": ["pass", "partial", "unsupported"] } } }
+      }
+    },
     "probeOutcome": {
       "type": "object",
       "required": ["status", "evidence", "residuals"],
@@ -107,7 +277,20 @@
       "properties": {
         "status": { "type": "string", "enum": ["pass", "partial", "fail", "unsupported"] },
         "evidence": { "type": "string", "minLength": 1 },
-        "residuals": { "type": "array", "items": { "type": "string" } }
+        "residuals": { "type": "array", "items": { "type": "string" } },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "status", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "status": { "type": "string", "enum": ["pass", "partial", "fail", "unsupported"] },
+              "detail": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
       }
     }
   }

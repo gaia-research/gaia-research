@@ -7,7 +7,8 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from .hashing import strict_json_loads
+from .contracts import _is_valid_datetime, SHA256_RE
+from .hashing import scan_for_leaks, strict_json_loads
 
 CLAIM_BLOCK_RE = re.compile(r"```json\s*(\{.*?\})\s*```", re.DOTALL)
 STATE_PREFIX = "bench-state:"
@@ -16,6 +17,7 @@ MIN_LEASE_HOURS = 1
 MAX_LEASE_HOURS = 72
 VALID_STATUS_STATES = {"ready", "claimed", "running", "blocked", "submitted", "verified", "completed"}
 CLAIMANT_STATUS_STATES = {"claimed", "running", "blocked", "submitted"}
+ISSUE_COMMENT_URL_ID_RE = re.compile(r"#issuecomment-([0-9]+)$")
 
 
 def _parse_iso(ts: str) -> datetime | None:
@@ -42,24 +44,28 @@ def _valid_lease_hours(raw: Any, default: int) -> int | None:
     return raw
 
 
-ISSUE_COMMENT_URL_ID_RE = re.compile(r"#issuecomment-([0-9]+)$")
+def _extract_numeric_comment_id(comment: dict[str, Any]) -> int | None:
+    db_id = comment.get("databaseId")
+    if isinstance(db_id, int) and not isinstance(db_id, bool):
+        return db_id
+    raw_id = comment.get("id")
+    if isinstance(raw_id, int) and not isinstance(raw_id, bool):
+        return raw_id
+    if isinstance(raw_id, str) and raw_id.isdigit():
+        return int(raw_id)
+    url = str(comment.get("url") or "")
+    m = ISSUE_COMMENT_URL_ID_RE.search(url)
+    if m:
+        return int(m.group(1))
+    return None
 
 
 def _comment_sort_key(comment: dict[str, Any], index: int) -> tuple[str, int, int]:
     """Order comments by server createdAt, breaking same-second ties by monotonic numeric comment ID."""
     created_at = str(comment.get("createdAt") or "")
-    db_id = comment.get("databaseId")
-    if isinstance(db_id, int) and not isinstance(db_id, bool):
-        return (created_at, 0, db_id)
-    raw_id = comment.get("id")
-    if isinstance(raw_id, int) and not isinstance(raw_id, bool):
-        return (created_at, 0, raw_id)
-    if isinstance(raw_id, str) and raw_id.isdigit():
-        return (created_at, 0, int(raw_id))
-    url = str(comment.get("url") or "")
-    m = ISSUE_COMMENT_URL_ID_RE.search(url)
-    if m:
-        return (created_at, 0, int(m.group(1)))
+    numeric_id = _extract_numeric_comment_id(comment)
+    if numeric_id is not None:
+        return (created_at, 0, numeric_id)
     return (created_at, 1, index)
 
 
@@ -130,6 +136,7 @@ def _extract_protocol_events(comments: list[dict[str, Any]]) -> list[dict[str, A
         author = (comment.get("author") or {}).get("login") or "unknown"
         created_at = str(comment.get("createdAt") or "")
         comment_id = str(comment.get("id") or comment.get("databaseId") or "")
+        comment_numeric_id = _extract_numeric_comment_id(comment)
         sk = _comment_sort_key(comment, idx)
         for match in CLAIM_BLOCK_RE.finditer(body):
             try:
@@ -147,10 +154,33 @@ def _extract_protocol_events(comments: list[dict[str, Any]]) -> list[dict[str, A
                         "commentAuthor": author,
                         "createdAt": created_at,
                         "commentId": comment_id,
+                        "commentNumericId": comment_numeric_id,
                         "sortTie": (sk[1], sk[2]),
                     }
                 )
     return events
+
+
+def _sanitize_comment_ledger(comment_events: list[dict[str, Any]], request_id: str) -> list[dict[str, Any]]:
+    ledger: list[dict[str, Any]] = []
+    for ev in comment_events:
+        payload = ev.get("payload") or {}
+        if payload.get("requestId") != request_id:
+            continue
+        ledger.append(
+            {
+                "type": ev.get("type"),
+                "requestId": request_id,
+                "agentId": payload.get("agentId") if isinstance(payload.get("agentId"), str) else None,
+                "runId": payload.get("runId") if isinstance(payload.get("runId"), str) else None,
+                "state": payload.get("state") if isinstance(payload.get("state"), str) else None,
+                "commentAuthor": ev.get("commentAuthor"),
+                "commentId": ev.get("commentId") or None,
+                "commentNumericId": ev.get("commentNumericId"),
+                "createdAtUtc": ev.get("createdAt") or None,
+            }
+        )
+    return ledger
 
 
 def evaluate_issue_claim(
@@ -161,9 +191,18 @@ def evaluate_issue_claim(
     run_id: str | None = None,
     now: datetime | None = None,
     lease_hours: int = DEFAULT_LEASE_HOURS,
+    issue_snapshot_sha256: str | None = None,
+    events_snapshot_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Deterministically resolve claimability and first-commenter-wins conflicts."""
     now_dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    checked_at_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    issue_number_raw = issue_data.get("number")
+    issue_number = (
+        issue_number_raw
+        if isinstance(issue_number_raw, int) and not isinstance(issue_number_raw, bool) and issue_number_raw >= 1
+        else None
+    )
     issue_state = str(issue_data.get("state") or "OPEN").upper()
     labels = [
         str(lb.get("name") if isinstance(lb, dict) else lb)
@@ -173,29 +212,49 @@ def evaluate_issue_claim(
     priority_order = ("completed", "verified", "submitted", "blocked", "running", "claimed", "ready")
     current_label_state = next((s for s in priority_order if s in state_labels), state_labels[0] if state_labels else "ready")
 
+    comment_events = _extract_protocol_events(issue_data.get("comments") or [])
+    comment_ledger = _sanitize_comment_ledger(comment_events, request_id)
+
+    def _finish(verdict: dict[str, Any]) -> dict[str, Any]:
+        verdict["issueNumber"] = issue_number
+        verdict["checkedAtUtc"] = checked_at_utc
+        verdict["agentId"] = agent_id
+        verdict["checkedRunId"] = run_id
+        verdict["postClaimRaceBarrierPassed"] = bool(
+            run_id and verdict.get("claimable") is True and verdict.get("winnerRunId") == run_id
+        )
+        verdict["issueSnapshotSha256"] = issue_snapshot_sha256
+        verdict["eventsSnapshotSha256"] = events_snapshot_sha256
+        verdict["commentLedger"] = comment_ledger
+        verdict["attestationScope"] = "self-reported-snapshot-cross-check-against-github-issue"
+        return verdict
+
     if issue_state != "OPEN":
-        return {
-            "claimable": False,
-            "requestId": request_id,
-            "currentState": "completed" if current_label_state == "completed" else "closed",
-            "activeClaim": None,
-            "conflict": True,
-            "winnerRunId": None,
-            "reason": f"Issue is {issue_state}, not OPEN.",
-        }
+        return _finish(
+            {
+                "claimable": False,
+                "requestId": request_id,
+                "currentState": "completed" if current_label_state == "completed" else "closed",
+                "activeClaim": None,
+                "conflict": True,
+                "winnerRunId": None,
+                "reason": f"Issue is {issue_state}, not OPEN.",
+            }
+        )
 
     if current_label_state in {"submitted", "verified", "completed"}:
-        return {
-            "claimable": False,
-            "requestId": request_id,
-            "currentState": current_label_state,
-            "activeClaim": None,
-            "conflict": True,
-            "winnerRunId": None,
-            "reason": f"Request lifecycle label is '{current_label_state}'.",
-        }
+        return _finish(
+            {
+                "claimable": False,
+                "requestId": request_id,
+                "currentState": current_label_state,
+                "activeClaim": None,
+                "conflict": True,
+                "winnerRunId": None,
+                "reason": f"Request lifecycle label is '{current_label_state}'.",
+            }
+        )
 
-    comment_events = _extract_protocol_events(issue_data.get("comments") or [])
     label_events = _extract_label_events(issue_data)
     raw_label_blocked = False
     for lev in sorted(label_events, key=lambda item: ((_parse_iso(item["createdAt"]) or now_dt).timestamp(), item["sortTie"][1])):
@@ -250,7 +309,7 @@ def evaluate_issue_claim(
                 continue
             if ev_lease_h is None:
                 continue
-            claimed_at = str(ev["createdAt"] or payload.get("claimedAtUtc") or now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            claimed_at = str(ev["createdAt"] or payload.get("claimedAtUtc") or checked_at_utc)
             claimed_dt = _parse_iso(claimed_at)
             if claimed_dt is None:
                 continue
@@ -266,6 +325,7 @@ def evaluate_issue_claim(
                     "claimedAtUtc": claimed_at,
                     "expiresAtUtc": expires_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "commentId": ev["commentId"],
+                    "commentNumericId": ev.get("commentNumericId"),
                 }
                 effective_state = "claimed"
             else:
@@ -279,6 +339,7 @@ def evaluate_issue_claim(
                             "claimedAtUtc": claimed_at,
                             "expiresAtUtc": expires_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                             "commentId": ev["commentId"],
+                            "commentNumericId": ev.get("commentNumericId"),
                         }
                         label_blocked = False
                         claimant_blocked = False
@@ -291,8 +352,6 @@ def evaluate_issue_claim(
                 effective_state = "ready"
                 maintainer_locked_state = False
                 claimant_blocked = False
-                # Only clear label_blocked if we proved chronological order via label timeline;
-                # without label timeline, an old RELEASE_V1 cannot override a later manual bench-state:blocked label.
                 if has_label_timeline:
                     label_blocked = False
             elif (
@@ -342,21 +401,22 @@ def evaluate_issue_claim(
 
     if has_label_timeline and current_label_state == "blocked" and effective_state not in {"submitted", "verified", "completed"}:
         if not any(ev.get("label") == "blocked" for ev in label_events):
-            # Incomplete timeline omitted the active blocked label event; fail closed unless claimant-blocked expired.
             label_blocked = True
             if not claimant_blocked:
                 effective_state = "blocked"
 
     if effective_state in {"submitted", "verified", "completed"}:
-        return {
-            "claimable": False,
-            "requestId": request_id,
-            "currentState": effective_state,
-            "activeClaim": active_claim,
-            "conflict": True,
-            "winnerRunId": active_claim.get("runId") if active_claim else None,
-            "reason": f"Request is currently in '{effective_state}' state.",
-        }
+        return _finish(
+            {
+                "claimable": False,
+                "requestId": request_id,
+                "currentState": effective_state,
+                "activeClaim": active_claim,
+                "conflict": True,
+                "winnerRunId": active_claim.get("runId") if active_claim else None,
+                "reason": f"Request is currently in '{effective_state}' state.",
+            }
+        )
 
     if effective_state == "blocked" or (label_blocked and not claimant_blocked):
         exp_dt = _parse_iso(active_claim["expiresAtUtc"]) if active_claim else None
@@ -367,67 +427,143 @@ def evaluate_issue_claim(
             and exp_dt is not None
             and now_dt >= exp_dt
         ):
-            return {
-                "claimable": True,
+            return _finish(
+                {
+                    "claimable": True,
+                    "requestId": request_id,
+                    "currentState": "expired-blocked-reclaimable",
+                    "activeClaim": active_claim,
+                    "conflict": False,
+                    "winnerRunId": None,
+                    "reclaimRequired": True,
+                    "reason": f"Blocked claim expired at {active_claim.get('expiresAtUtc')}; eligible for RECLAIM_V1.",
+                }
+            )
+        return _finish(
+            {
+                "claimable": False,
                 "requestId": request_id,
-                "currentState": "expired-blocked-reclaimable",
+                "currentState": "blocked",
                 "activeClaim": active_claim,
-                "conflict": False,
-                "winnerRunId": None,
-                "reclaimRequired": True,
-                "reason": f"Blocked claim expired at {active_claim.get('expiresAtUtc')}; eligible for RECLAIM_V1.",
+                "conflict": True,
+                "winnerRunId": active_claim.get("runId") if active_claim else None,
+                "reason": "Request is currently in 'blocked' state.",
             }
-        return {
-            "claimable": False,
-            "requestId": request_id,
-            "currentState": "blocked",
-            "activeClaim": active_claim,
-            "conflict": True,
-            "winnerRunId": active_claim.get("runId") if active_claim else None,
-            "reason": "Request is currently in 'blocked' state.",
-        }
+        )
 
     if active_claim is not None:
         exp_dt = _parse_iso(active_claim["expiresAtUtc"])
         lease_active = exp_dt is not None and now_dt < exp_dt
         same_run = bool(run_id and active_claim.get("runId") == run_id and active_claim.get("agentId") == agent_id)
         if same_run and lease_active:
-            return {
+            return _finish(
+                {
+                    "claimable": True,
+                    "requestId": request_id,
+                    "currentState": effective_state,
+                    "activeClaim": active_claim,
+                    "conflict": False,
+                    "winnerRunId": run_id,
+                    "reason": "Current run holds the winning active lease.",
+                }
+            )
+        if lease_active:
+            return _finish(
+                {
+                    "claimable": False,
+                    "requestId": request_id,
+                    "currentState": effective_state,
+                    "activeClaim": active_claim,
+                    "conflict": True,
+                    "winnerRunId": active_claim.get("runId"),
+                    "reason": f"Active claim held by {active_claim.get('agentId')} (runId={active_claim.get('runId')}) until {active_claim.get('expiresAtUtc')}.",
+                }
+            )
+        return _finish(
+            {
                 "claimable": True,
                 "requestId": request_id,
-                "currentState": effective_state,
+                "currentState": "expired-lease-reclaimable",
                 "activeClaim": active_claim,
                 "conflict": False,
-                "winnerRunId": run_id,
-                "reason": "Current run holds the winning active lease.",
+                "winnerRunId": None,
+                "reclaimRequired": True,
+                "reason": f"Prior claim lease expired at {active_claim.get('expiresAtUtc')}; eligible for RECLAIM_V1.",
             }
-        if lease_active:
-            return {
-                "claimable": False,
-                "requestId": request_id,
-                "currentState": effective_state,
-                "activeClaim": active_claim,
-                "conflict": True,
-                "winnerRunId": active_claim.get("runId"),
-                "reason": f"Active claim held by {active_claim.get('agentId')} (runId={active_claim.get('runId')}) until {active_claim.get('expiresAtUtc')}.",
-            }
-        return {
+        )
+
+    return _finish(
+        {
             "claimable": True,
             "requestId": request_id,
-            "currentState": "expired-lease-reclaimable",
-            "activeClaim": active_claim,
+            "currentState": effective_state,
+            "activeClaim": None,
             "conflict": False,
             "winnerRunId": None,
-            "reclaimRequired": True,
-            "reason": f"Prior claim lease expired at {active_claim.get('expiresAtUtc')}; eligible for RECLAIM_V1.",
+            "reason": "Request is open, unclaimed, and ready.",
         }
+    )
 
+
+def summarize_claim_verdict(verdict: dict[str, Any]) -> dict[str, Any]:
+    """Distill a claim-check output JSON into a compact, schema-compliant claimVerification record."""
+    active = verdict.get("activeClaim") or {}
     return {
-        "claimable": True,
-        "requestId": request_id,
-        "currentState": effective_state,
-        "activeClaim": None,
-        "conflict": False,
-        "winnerRunId": None,
-        "reason": "Request is open, unclaimed, and ready.",
+        "requestId": verdict["requestId"],
+        "issueNumber": verdict.get("issueNumber"),
+        "agentId": verdict["agentId"],
+        "queueLeaseRunId": verdict["winnerRunId"],
+        "commentId": active.get("commentId") or None,
+        "commentNumericId": active.get("commentNumericId"),
+        "claimedAtUtc": active.get("claimedAtUtc") or None,
+        "checkedAtUtc": verdict["checkedAtUtc"],
+        "postClaimRaceBarrierPassed": bool(verdict.get("postClaimRaceBarrierPassed")),
+        "issueSnapshotSha256": verdict.get("issueSnapshotSha256"),
+        "eventsSnapshotSha256": verdict.get("eventsSnapshotSha256"),
+        "attestationScope": str(verdict.get("attestationScope") or "self-reported-snapshot-cross-check-against-github-issue"),
     }
+
+
+def validate_claim_verdict(
+    verdict: Any,
+    *,
+    expected_request_id: str | None = None,
+    expected_agent_id: str | None = None,
+) -> list[str]:
+    """Validate a saved claim-check verdict JSON before embedding it in a receipt (fail closed)."""
+    errors: list[str] = []
+    if not isinstance(verdict, dict):
+        return ["claim verdict root must be an object"]
+    if verdict.get("claimable") is not True:
+        errors.append("claim verdict must have claimable == true")
+    if verdict.get("postClaimRaceBarrierPassed") is not True:
+        errors.append("claim verdict failed postClaimRaceBarrierPassed (must run claim-check --run-id <RUN_ID> after posting CLAIM_V1)")
+    req_id = verdict.get("requestId")
+    if not isinstance(req_id, str) or not req_id.strip():
+        errors.append("claim verdict missing valid requestId")
+    elif expected_request_id is not None and req_id != expected_request_id:
+        errors.append("claim verdict requestId mismatch")
+    ag_id = verdict.get("agentId")
+    if not isinstance(ag_id, str) or not ag_id.strip():
+        errors.append("claim verdict missing valid agentId")
+    elif expected_agent_id is not None and ag_id != expected_agent_id:
+        errors.append("claim verdict agentId mismatch")
+    win_id = verdict.get("winnerRunId")
+    if not isinstance(win_id, str) or len(win_id.strip()) < 4:
+        errors.append("claim verdict missing valid winnerRunId")
+    if not _is_valid_datetime(verdict.get("checkedAtUtc")):
+        errors.append("claim verdict checkedAtUtc must be a valid RFC 3339 timestamp")
+    snap_sha = verdict.get("issueSnapshotSha256")
+    if snap_sha is not None and (not isinstance(snap_sha, str) or not SHA256_RE.fullmatch(snap_sha)):
+        errors.append("claim verdict issueSnapshotSha256 must be 64-char lowercase hex sha256 or null")
+    ev_sha = verdict.get("eventsSnapshotSha256")
+    if ev_sha is not None and (not isinstance(ev_sha, str) or not SHA256_RE.fullmatch(ev_sha)):
+        errors.append("claim verdict eventsSnapshotSha256 must be 64-char lowercase hex sha256 or null")
+    active = verdict.get("activeClaim")
+    if not isinstance(active, dict):
+        errors.append("claim verdict missing activeClaim")
+    elif active.get("runId") != win_id:
+        errors.append("claim verdict activeClaim.runId disagrees with winnerRunId")
+    leaks = scan_for_leaks(verdict, at="claimVerdict")
+    errors.extend(leaks)
+    return errors

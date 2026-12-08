@@ -201,6 +201,85 @@
         "algorithm": { "type": "string", "const": "sha256" },
         "canonicalSealSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
       }
+    },
+    "isolationBackend": {
+      "type": "object",
+      "required": [
+        "requestedMode",
+        "requireEnforced",
+        "activeBackend",
+        "supported",
+        "netUnshared",
+        "enforcedBoundaries",
+        "unsupportedReasons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requestedMode": { "type": "string", "enum": ["auto", "enforced", "unconfined"] },
+        "requireEnforced": { "type": "boolean" },
+        "activeBackend": { "type": "string" },
+        "supported": { "type": "boolean" },
+        "netUnshared": { "type": "boolean" },
+        "enforcedBoundaries": { "type": "array", "items": { "type": "string" } },
+        "unsupportedReasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "runnerVersion",
+        "harnessIdentity",
+        "harnessTreeSha256",
+        "attestationScope",
+        "attestationNote",
+        "reproductionCommand"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runnerVersion": { "type": "string", "minLength": 1 },
+        "harnessIdentity": { "type": "string", "minLength": 1 },
+        "harnessTreeSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "gitCommitSha": { "type": ["string", "null"], "pattern": "^[a-f0-9]{40}$" },
+        "gitDirty": { "type": ["boolean", "null"] },
+        "pythonExecutableSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "dependencyVersions": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+        "sourceArtifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "relPath", "sha256", "revision"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "relPath": { "type": "string" },
+              "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+              "revision": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "attestationScope": { "type": "string", "minLength": 1 },
+        "attestationNote": { "type": "string", "minLength": 1 },
+        "reproductionCommand": { "type": "string", "minLength": 1 }
+      }
+    },
+    "claimVerification": {
+      "type": ["object", "null"],
+      "required": ["requestId", "agentId", "queueLeaseRunId", "checkedAtUtc", "postClaimRaceBarrierPassed", "attestationScope"],
+      "additionalProperties": false,
+      "properties": {
+        "requestId": { "type": "string" },
+        "issueNumber": { "type": ["integer", "null"], "minimum": 1 },
+        "agentId": { "type": "string" },
+        "queueLeaseRunId": { "type": "string" },
+        "commentId": { "type": ["string", "null"] },
+        "commentNumericId": { "type": ["integer", "null"], "minimum": 1 },
+        "claimedAtUtc": { "type": ["string", "null"] },
+        "checkedAtUtc": { "type": "string", "format": "date-time" },
+        "postClaimRaceBarrierPassed": { "type": "boolean" },
+        "issueSnapshotSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "eventsSnapshotSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "attestationScope": { "type": "string" }
+      }
     }
   }
 }

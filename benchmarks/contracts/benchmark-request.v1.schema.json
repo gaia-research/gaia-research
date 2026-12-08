@@ -65,7 +65,22 @@
         "registryPath": { "type": ["string", "null"] },
         "exactRevision": { "type": "string", "minLength": 1 },
         "contentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "isSyntheticCanary": { "type": "boolean" }
+        "isSyntheticCanary": { "type": "boolean" },
+        "pinnedArtifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role", "upstreamUrl", "relPath", "exactRevision", "sha256"],
+            "additionalProperties": false,
+            "properties": {
+              "role": { "type": "string", "minLength": 1 },
+              "upstreamUrl": { "type": "string", "minLength": 1 },
+              "relPath": { "type": "string", "minLength": 1 },
+              "exactRevision": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
       }
     },
     "researchQuestion": {
@@ -118,7 +133,23 @@
           }
         },
         "summary": { "type": "string", "minLength": 10 },
-        "protocolRef": { "type": "string", "minLength": 1 }
+        "protocolRef": { "type": "string", "minLength": 1 },
+        "evaluationScope": {
+          "type": "string",
+          "enum": ["harness-smoke", "sandbox-qualification", "component-oracle-diagnostic", "paired-agent-benchmark"]
+        },
+        "sampleIndependence": {
+          "type": "string",
+          "enum": ["deterministic-repeats-not-independent-samples", "independent-stochastic-trials"]
+        },
+        "oracleReviewStatus": {
+          "type": "string",
+          "enum": ["synthetic-canary", "author-draft", "independently-reviewed"]
+        },
+        "nonClaims": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "arms": {
@@ -300,7 +331,14 @@
         "armId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "kind": {
           "type": "string",
-          "enum": ["baseline", "route-matched-placebo", "sham-control", "skill-enabled", "qualification-probe"]
+          "enum": [
+            "baseline",
+            "route-matched-placebo",
+            "sham-control",
+            "upstream-mode-comparator",
+            "skill-enabled",
+            "qualification-probe"
+          ]
         },
         "route": {
           "type": "string",

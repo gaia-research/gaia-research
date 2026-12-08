@@ -26,7 +26,7 @@ describe("Nova benchmark contracts and request queue specifications", () => {
     const reqFiles = fs
       .readdirSync(REQUESTS_DIR)
       .filter((name) => name.startsWith("BREQ-") && name.endsWith(".json"));
-    expect(reqFiles.length).toBeGreaterThanOrEqual(3);
+    expect(reqFiles.length).toBeGreaterThanOrEqual(5);
 
     for (const file of reqFiles) {
       const fullPath = path.join(REQUESTS_DIR, file);

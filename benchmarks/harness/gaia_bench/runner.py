@@ -7,7 +7,6 @@ import math
 import os
 import random
 import shutil
-import signal
 import statistics
 import subprocess
 import sys
@@ -19,17 +18,27 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from .contracts import validate_qualification, validate_request
+from .claims import summarize_claim_verdict, validate_claim_verdict
+from .contracts import REQUIRED_PROBES, validate_qualification, validate_request
 from .hashing import (
     EXCLUDED_BUNDLE_NAMES,
     scan_for_leaks,
     seal_payload,
     sha256_bytes,
+    sha256_file,
     strict_json_dumps,
     strict_json_loads,
     tree_v1_hash,
 )
-from .probe import collect_environment_probe
+from .isolation import (
+    SAFE_GUEST_ADAPTER,
+    SAFE_GUEST_BUNDLE,
+    SAFE_GUEST_HARNESS,
+    SAFE_GUEST_WS,
+    build_bwrap_command,
+    resolve_isolation_plan,
+)
+from .probe import collect_environment_probe, collect_provenance
 from .qualify import SENSITIVE_ENV_SUBSTRINGS, build_scrubbed_env
 
 
@@ -223,6 +232,39 @@ def _emit_receipt(receipt: dict[str, Any], out_dir: Path) -> dict[str, Any]:
     return sealed
 
 
+def _rel_to_repo(path: Path, repo_root: Path) -> str:
+    try:
+        return path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
+def _qualification_supports_clean_isolated(qual_obj: dict[str, Any] | None, *, require_netns: bool) -> bool:
+    """Require verified 9/9 passing probes and bwrap-userns evidence rather than trusting classification alone."""
+    if not isinstance(qual_obj, dict):
+        return False
+    if qual_obj.get("classification") not in {"candidate-for-formal-review", "formally-qualified"}:
+        return False
+    probes = qual_obj.get("probes")
+    if not isinstance(probes, dict):
+        return False
+    for pname in REQUIRED_PROBES:
+        p = probes.get(pname)
+        if not isinstance(p, dict) or p.get("status") != "pass":
+            return False
+    iso_caps = qual_obj.get("isolationCapabilities")
+    if not isinstance(iso_caps, dict):
+        return False
+    active_plan = iso_caps.get("activePlan")
+    if not isinstance(active_plan, dict):
+        return False
+    if active_plan.get("activeBackend") != "bwrap-userns":
+        return False
+    if require_netns and active_plan.get("netUnshared") is not True:
+        return False
+    return True
+
+
 def run_benchmark_request(
     *,
     request_path: Path,
@@ -231,6 +273,9 @@ def run_benchmark_request(
     agent_id: str,
     adapter_cmd: str | None = None,
     qualification_path: Path | None = None,
+    isolation_mode: str = "auto",
+    run_id: str | None = None,
+    claim_verdict_path: Path | None = None,
 ) -> dict[str, Any]:
     """Execute a validated benchmark request and write a sealed gaia.benchmark-result/v1 receipt."""
     raw_bytes = request_path.read_bytes()
@@ -240,14 +285,35 @@ def run_benchmark_request(
     if req_errors:
         raise ValueError(f"Invalid benchmark request {request_path}: {req_errors}")
 
+    if run_id is not None:
+        if not isinstance(run_id, str) or len(run_id.strip()) < 4 or scan_for_leaks({"runId": run_id}):
+            raise ValueError("Invalid --run-id (must be non-empty, length >= 4, and leak-free)")
+        effective_run_id = run_id.strip()
+    else:
+        effective_run_id = f"RUN-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8]}"
+
+    claim_summary: dict[str, Any] | None = None
+    if claim_verdict_path is not None:
+        if not claim_verdict_path.exists():
+            raise FileNotFoundError(f"Claim verdict file not found: {claim_verdict_path}")
+        verdict_obj = strict_json_loads(claim_verdict_path.read_text(encoding="utf-8"))
+        verdict_errs = validate_claim_verdict(
+            verdict_obj,
+            expected_request_id=request["requestId"],
+            expected_agent_id=agent_id,
+        )
+        if verdict_errs:
+            raise ValueError(f"Invalid claim verdict {claim_verdict_path}: {verdict_errs}")
+        claim_summary = summarize_claim_verdict(verdict_obj)
+
     env_info = collect_environment_probe()
-    run_id = f"RUN-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8]}"
-    bundle_dir = (repo_root / request["fixtures"]["bundlePath"]).resolve()
+    bundle_rel = request["fixtures"]["bundlePath"]
+    bundle_dir = (repo_root / bundle_rel).resolve()
     expected_bundle_sha = request["fixtures"]["bundleSha256"]
 
     qual_summary_ref: str | None = None
     qual_class = "smoke"
-    qual_integrity = "partially-isolated"
+    qual_obj: dict[str, Any] | None = None
     if qualification_path is not None:
         if not qualification_path.exists():
             raise FileNotFoundError(f"Qualification file not found: {qualification_path}")
@@ -261,8 +327,39 @@ def run_benchmark_request(
                 "Qualification receipt environment/agent mismatch: expected matching envHash and agentId."
             )
         qual_summary_ref = str(qual_obj["qualificationId"])
-        if qual_obj.get("classification") in {"smoke", "partially-qualified"}:
-            qual_class = qual_obj["classification"]
+        raw_qclass = qual_obj.get("classification")
+        if raw_qclass == "smoke":
+            qual_class = "smoke"
+        elif raw_qclass in {"partially-qualified", "candidate-for-formal-review", "formally-qualified"}:
+            qual_class = "partially-qualified"
+
+    isolation_plan = resolve_isolation_plan(
+        isolation_mode,
+        require_enforced=bool(request["isolationRequirements"]["b5Required"]),
+        allow_network=bool(request["environmentRequirements"]["networkRequired"]),
+        capabilities=env_info.get("isolationCapabilities") or {},
+    )
+
+    source_artifacts: list[dict[str, Any]] = [
+        {
+            "name": request["requestId"],
+            "relPath": _rel_to_repo(request_path, repo_root),
+            "sha256": request_sha256,
+            "revision": None,
+        },
+        {
+            "name": "skill-primary",
+            "relPath": request["skill"].get("registryPath") or request["skill"]["id"],
+            "sha256": request["skill"]["contentSha256"],
+            "revision": request["skill"]["exactRevision"],
+        },
+    ]
+
+    repro_req_rel = _rel_to_repo(request_path, repo_root)
+    repro_cmd = (
+        f"python3 benchmarks/harness/gaia-bench.py run "
+        f"--request {repro_req_rel} --agent-id {agent_id} --isolation-mode {isolation_mode} --out <OUT_DIR>"
+    )
 
     # Default honest B5 & axis baseline; never auto-promote to established/formally-qualified.
     b5_block = {
@@ -279,12 +376,19 @@ def run_benchmark_request(
     }
 
     supported, unsupported_reason = check_environment_support(request, env_info)
+    if supported and not isolation_plan["supported"]:
+        supported = False
+        unsupported_reason = (
+            "Enforced sandbox isolation unavailable: "
+            + "; ".join(isolation_plan.get("unsupportedReasons") or ["kernel isolation unsupported"])
+        )
+
     if not supported:
         receipt = {
             "schema": "gaia.benchmark-result/v1",
             "requestId": request["requestId"],
             "requestSha256": request_sha256,
-            "runId": run_id,
+            "runId": effective_run_id,
             "agentId": agent_id,
             "executedAtUtc": utc_now_iso(),
             "status": "unsupported-environment",
@@ -298,6 +402,14 @@ def run_benchmark_request(
                 "claimSupport": "unsupported",
             },
             "environment": env_info,
+            "isolationBackend": isolation_plan,
+            "provenance": collect_provenance(
+                repo_root,
+                reproduction_cmd=repro_cmd,
+                source_artifacts=source_artifacts,
+                env_info=env_info,
+            ),
+            "claimVerification": claim_summary,
             "fixtureVerification": {
                 "expectedBundleSha256": expected_bundle_sha,
                 "observedBundleSha256": None,
@@ -331,8 +443,39 @@ def run_benchmark_request(
     observed_bundle_sha = tree_v1_hash(bundle_dir) if bundle_dir.exists() else None
     if observed_bundle_sha != expected_bundle_sha:
         raise ValueError(
-            f"Fixture bundle hash mismatch for {request['fixtures']['bundlePath']}: "
+            f"Fixture bundle hash mismatch for {bundle_rel}: "
             f"expected {expected_bundle_sha}, got {observed_bundle_sha}"
+        )
+    source_artifacts.append(
+        {
+            "name": "fixture-bundle",
+            "relPath": bundle_rel,
+            "sha256": observed_bundle_sha,
+            "revision": request["fixtures"]["bundleVersion"],
+        }
+    )
+
+    # Verify all explicitly pinned artifacts (e.g., upstream scripts/validate.sh + SKILL.md) fail closed
+    for art in request["skill"].get("pinnedArtifacts") or []:
+        art_rel = Path(art["relPath"])
+        if art_rel.is_absolute() or ".." in art_rel.parts:
+            raise ValueError(f"Unsafe pinnedArtifact relPath: {art['relPath']!r}")
+        art_file = (bundle_dir / art_rel).resolve()
+        if not art_file.is_file() or not str(art_file).startswith(str(bundle_dir.resolve())):
+            raise FileNotFoundError(f"Pinned artifact missing inside bundle: {art['relPath']}")
+        actual_art_sha = sha256_file(art_file)
+        if actual_art_sha != art["sha256"]:
+            raise ValueError(
+                f"Pinned artifact SHA-256 mismatch for {art['relPath']}: "
+                f"expected {art['sha256']}, got {actual_art_sha}"
+            )
+        source_artifacts.append(
+            {
+                "name": art["role"],
+                "relPath": f"{bundle_rel}/{art['relPath']}",
+                "sha256": actual_art_sha,
+                "revision": art["exactRevision"],
+            }
         )
 
     arms = _all_arms(request)
@@ -392,6 +535,8 @@ def run_benchmark_request(
     descendant_cleanup_established = True
     run_deadline = time.monotonic() + float(min(int(request["limits"]["maxDurationSeconds"]), 365 * 86400))
     deadline_exceeded = False
+    use_bwrap = isolation_plan["activeBackend"] == "bwrap-userns"
+    harness_root = Path(__file__).resolve().parents[1]
 
     for trial_idx, (rep_idx, arm) in enumerate(schedule):
         if run_deadline - time.monotonic() <= 0 or budget_halted:
@@ -411,13 +556,29 @@ def run_benchmark_request(
             trial_ws = trial_root / "ws"
             trial_home.mkdir()
             trial_tmp.mkdir()
-            # Copy only pinned bundle files (excluding __pycache__/.git/.pytest_cache) without dereferencing symlinks
-            shutil.copytree(
-                bundle_dir,
-                trial_ws / "bundle",
-                symlinks=True,
-                ignore=shutil.ignore_patterns(*sorted(EXCLUDED_BUNDLE_NAMES)),
-            )
+            trial_ws.mkdir()
+
+            if use_bwrap:
+                ro_bundle_host = trial_root / "ro_bundle"
+                shutil.copytree(
+                    bundle_dir,
+                    ro_bundle_host,
+                    symlinks=True,
+                    ignore=shutil.ignore_patterns(*sorted(EXCLUDED_BUNDLE_NAMES)),
+                )
+                (trial_ws / "bundle").mkdir(exist_ok=True)
+                guest_bundle_ref = SAFE_GUEST_BUNDLE
+                guest_ws_ref = SAFE_GUEST_WS
+            else:
+                shutil.copytree(
+                    bundle_dir,
+                    trial_ws / "bundle",
+                    symlinks=True,
+                    ignore=shutil.ignore_patterns(*sorted(EXCLUDED_BUNDLE_NAMES)),
+                )
+                ro_bundle_host = None
+                guest_bundle_ref = str(trial_ws / "bundle")
+                guest_ws_ref = str(trial_ws)
 
             rem_budget = max(Fraction(0), max_cost_usd - cumulative_cost_usd)
             child_env = build_scrubbed_env(
@@ -430,37 +591,61 @@ def run_benchmark_request(
                     "GAIA_REMAINING_BUDGET_USD": _format_fraction_fixed(rem_budget, 6),
                 },
             )
-            # Double check sensitive vars cannot enter trial child env
             for k in list(child_env.keys()):
                 if any(s in k.upper() for s in SENSITIVE_ENV_SUBSTRINGS):
                     child_env.pop(k, None)
 
-            # Check shared monotonic deadline immediately before launch
             if run_deadline - time.monotonic() <= 0:
                 deadline_exceeded = True
                 break
 
             execution_ok = False
             eval_payload: dict[str, Any]
+            proc: dict[str, Any]
 
             if exec_mode == "sandbox-qualification":
-                qual_out_dir = trial_ws / "qual-out"
-                qual_cmd = [
-                    sys.executable,
-                    "-s",
-                    str(Path(__file__).resolve().parents[1] / "gaia-bench.py"),
-                    "qualify",
-                    "--agent-id",
-                    agent_id,
-                    "--fixture-bundle",
-                    str(trial_ws / "bundle"),
-                    "--out",
-                    str(qual_out_dir),
-                ]
+                qual_out_host = trial_ws / "qual-out"
+                if use_bwrap:
+                    qual_cmd, launch_env, launch_cwd = build_bwrap_command(
+                        [
+                            sys.executable,
+                            "-s",
+                            f"{SAFE_GUEST_HARNESS}/gaia-bench.py",
+                            "qualify",
+                            "--agent-id",
+                            agent_id,
+                            "--fixture-bundle",
+                            guest_bundle_ref,
+                            "--out",
+                            f"{guest_ws_ref}/qual-out",
+                        ],
+                        trial_home=trial_home,
+                        trial_tmp=trial_tmp,
+                        trial_ws=trial_ws,
+                        env=child_env,
+                        bundle_dir=ro_bundle_host,
+                        harness_dir=harness_root,
+                        unshare_net=bool(isolation_plan.get("netUnshared")),
+                    )
+                else:
+                    qual_cmd = [
+                        sys.executable,
+                        "-s",
+                        str(harness_root / "gaia-bench.py"),
+                        "qualify",
+                        "--agent-id",
+                        agent_id,
+                        "--fixture-bundle",
+                        guest_bundle_ref,
+                        "--out",
+                        str(qual_out_host),
+                    ]
+                    launch_env = child_env
+                    launch_cwd = str(trial_ws)
                 proc = _run_isolated_subprocess(
                     qual_cmd,
-                    cwd=trial_ws,
-                    env=child_env,
+                    cwd=Path(launch_cwd) if not use_bwrap else trial_ws,
+                    env=launch_env,
                     deadline_monotonic=run_deadline,
                     monitor_dir=trial_root,
                     max_disk_bytes=max_disk_bytes,
@@ -473,7 +658,7 @@ def run_benchmark_request(
                     orphan_processes_found += 1
                 if not proc.get("descendantCleanupEstablished"):
                     descendant_cleanup_established = False
-                qual_file = qual_out_dir / "qualification.json"
+                qual_file = qual_out_host / "qualification.json"
                 if proc["returncode"] != 0 or not qual_file.exists():
                     eval_payload = {
                         "passed": False,
@@ -508,22 +693,57 @@ def run_benchmark_request(
                     raise RuntimeError(
                         f"Arm '{arm_id}' requires executionMode='agent-adapter', pass --adapter-cmd."
                     )
-                out_json_path = trial_ws / "eval-output.json"
-                cmd = [
-                    adapter_cmd,
-                    "--request",
-                    str(request_path.resolve()),
-                    "--arm-id",
-                    arm_id,
-                    "--bundle-dir",
-                    str(trial_ws / "bundle"),
-                    "--out-json",
-                    str(out_json_path),
-                ]
+                out_json_host = trial_ws / "eval-output.json"
+                if use_bwrap:
+                    req_copy = trial_ws / "request-spec.json"
+                    shutil.copyfile(request_path.resolve(), req_copy)
+                    os.chmod(req_copy, 0o444)
+                    adapter_p = Path(adapter_cmd)
+                    adapter_mount: Path | None = None
+                    adapter_exec = adapter_cmd
+                    if adapter_p.exists():
+                        adapter_resolved = adapter_p.resolve()
+                        if not str(adapter_resolved).startswith(("/usr/", "/bin/", "/lib/")):
+                            adapter_mount = adapter_resolved
+                            adapter_exec = SAFE_GUEST_ADAPTER
+                    raw_cmd = [
+                        adapter_exec,
+                        "--request",
+                        f"{guest_ws_ref}/request-spec.json",
+                        "--arm-id",
+                        arm_id,
+                        "--bundle-dir",
+                        guest_bundle_ref,
+                        "--out-json",
+                        f"{guest_ws_ref}/eval-output.json",
+                    ]
+                    cmd, launch_env, _ = build_bwrap_command(
+                        raw_cmd,
+                        trial_home=trial_home,
+                        trial_tmp=trial_tmp,
+                        trial_ws=trial_ws,
+                        env=child_env,
+                        bundle_dir=ro_bundle_host,
+                        adapter_path=adapter_mount,
+                        unshare_net=bool(isolation_plan.get("netUnshared")),
+                    )
+                else:
+                    cmd = [
+                        adapter_cmd,
+                        "--request",
+                        str(request_path.resolve()),
+                        "--arm-id",
+                        arm_id,
+                        "--bundle-dir",
+                        guest_bundle_ref,
+                        "--out-json",
+                        str(out_json_host),
+                    ]
+                    launch_env = child_env
                 proc = _run_isolated_subprocess(
                     cmd,
                     cwd=trial_ws,
-                    env=child_env,
+                    env=launch_env,
                     deadline_monotonic=run_deadline,
                     monitor_dir=trial_root,
                     max_disk_bytes=max_disk_bytes,
@@ -536,7 +756,7 @@ def run_benchmark_request(
                     orphan_processes_found += 1
                 if not proc.get("descendantCleanupEstablished"):
                     descendant_cleanup_established = False
-                if proc["returncode"] != 0 or not out_json_path.exists():
+                if proc["returncode"] != 0 or not out_json_host.exists():
                     cost_limit_ok = False
                     budget_halted = True
                     eval_payload = {
@@ -546,13 +766,13 @@ def run_benchmark_request(
                             {
                                 "id": "adapter-exec",
                                 "passed": False,
-                                "detail": f"returncode={proc['returncode']}, outJsonExists={out_json_path.exists()}",
+                                "detail": f"returncode={proc['returncode']}, outJsonExists={out_json_host.exists()}",
                             }
                         ],
                     }
                 else:
                     try:
-                        raw_eval = strict_json_loads(out_json_path.read_text(encoding="utf-8"))
+                        raw_eval = strict_json_loads(out_json_host.read_text(encoding="utf-8"))
                         shape_ok, shape_reason = _validate_eval_payload(
                             raw_eval,
                             expected_case_ids=expected_case_ids,
@@ -584,21 +804,34 @@ def run_benchmark_request(
                             "caseResults": [{"id": "adapter-json", "passed": False, "detail": str(exc)}],
                         }
             else:
-                eval_cmd = [
+                inner_eval_cmd = [
                     sys.executable,
                     "-I",
-                    str(trial_ws / "bundle" / "evaluator.py"),
+                    f"{guest_bundle_ref}/evaluator.py",
                     "--arm-id",
                     arm_id,
                     "--bundle-dir",
-                    str(trial_ws / "bundle"),
+                    guest_bundle_ref,
                     "--trial-index",
                     str(trial_idx),
                 ]
+                if use_bwrap:
+                    eval_cmd, launch_env, _ = build_bwrap_command(
+                        inner_eval_cmd,
+                        trial_home=trial_home,
+                        trial_tmp=trial_tmp,
+                        trial_ws=trial_ws,
+                        env=child_env,
+                        bundle_dir=ro_bundle_host,
+                        unshare_net=bool(isolation_plan.get("netUnshared")),
+                    )
+                else:
+                    eval_cmd = inner_eval_cmd
+                    launch_env = child_env
                 proc = _run_isolated_subprocess(
                     eval_cmd,
                     cwd=trial_ws,
-                    env=child_env,
+                    env=launch_env,
                     deadline_monotonic=run_deadline,
                     monitor_dir=trial_root,
                     max_disk_bytes=max_disk_bytes,
@@ -646,6 +879,9 @@ def run_benchmark_request(
         if Path(trial_root_str).exists():
             trial_dirs_remaining += 1
 
+        stdout_bytes = str(proc.get("stdout") or "").encode("utf-8")
+        stderr_bytes = str(proc.get("stderr") or "").encode("utf-8")
+        all_cases_agreed = bool(eval_payload.get("passed", False))
         trials.append(
             {
                 "trialIndex": trial_idx,
@@ -654,25 +890,50 @@ def run_benchmark_request(
                 "armKind": arm_kind,
                 "executionMode": exec_mode,
                 "executionOk": execution_ok,
-                "passed": bool(eval_payload.get("passed", False)),
+                "allCasesAgreed": all_cases_agreed,
+                "passed": all_cases_agreed,
                 "passRate": float(eval_payload.get("passRate", 0.0)),
+                "exitCode": int(proc.get("returncode", -1)),
+                "timedOut": bool(proc.get("timedOut")),
+                "diskExceeded": bool(proc.get("diskExceeded")),
+                "peakDiskBytes": int(trial_disk_bytes),
+                "orphanProcessesFound": 1 if proc.get("orphanFound") else 0,
+                "descendantCleanupEstablished": bool(proc.get("descendantCleanupEstablished")),
+                "isolationBackend": isolation_plan["activeBackend"],
+                "stdoutSha256": sha256_bytes(stdout_bytes),
+                "stderrSha256": sha256_bytes(stderr_bytes),
+                "stderrByteLength": len(stderr_bytes),
                 "durationMs": duration_ms,
                 "caseResults": list(eval_payload.get("caseResults") or []),
                 "cleanupOk": not Path(trial_root_str).exists(),
             }
         )
 
+    is_det_offline = (
+        request["methodology"]["kind"] in {"smoke", "component-diagnostic", "sandbox-qualification"}
+        or all(t["executionMode"] != "agent-adapter" for t in trials)
+    )
+    rep_label = (
+        "deterministic-repeats-not-independent-samples"
+        if is_det_offline
+        else "stochastic-adapter-repeats"
+    )
     arm_summaries: dict[str, dict[str, Any]] = {}
     for arm in arms:
         aid = arm["armId"]
         rows = [t for t in trials if t["armId"] == aid]
         rates = [t["passRate"] for t in rows]
         durs = [t["durationMs"] for t in rows]
+        mean_rate = round(statistics.fmean(rates), 4) if rows else 0.0
         arm_summaries[aid] = {
             "armKind": arm["kind"],
             "trials": len(rows),
-            "meanPassRate": round(statistics.fmean(rates), 4) if rows else 0.0,
+            "executionOkCount": sum(1 for t in rows if t["executionOk"]),
+            "meanPassRate": mean_rate,
+            "meanCaseAgreementRate": mean_rate,
             "allPassedCount": sum(1 for t in rows if t["passed"]),
+            "uniqueCaseCount": len(expected_case_ids) if expected_case_ids is not None else 9,
+            "repetitionIndependence": rep_label,
             "medianDurationMs": round(statistics.median(durs), 2) if durs else 0.0,
         }
 
@@ -702,7 +963,7 @@ def run_benchmark_request(
         {
             "criterion": "Per-trial temp/home directories and process groups cleaned up",
             "met": trial_dirs_remaining == 0 and orphan_processes_found == 0 and descendant_cleanup_established,
-            "detail": f"created={trial_dirs_created}, remaining={trial_dirs_remaining}, orphans={orphan_processes_found}, descendantCleanupEstablished={descendant_cleanup_established}.",
+            "detail": f"created={trial_dirs_created}, remaining={trial_dirs_remaining}, orphans={orphan_processes_found}, descendantCleanupEstablished={descendant_cleanup_established}, backend={isolation_plan['activeBackend']}.",
         },
         {
             "criterion": "Post-run self-reported cost reconciliation and best-effort userspace disk monitoring (RLIMIT_FSIZE + polled tree)",
@@ -721,39 +982,72 @@ def run_benchmark_request(
         b_min, b_max = expected["baselinePassRateRange"]
         s_min, s_max = expected["skillEnabledPassRateRange"]
         range_ok = (b_min <= baseline_rate <= b_max) and (s_min <= skill_rate <= s_max)
-        placebo_ids = [c["armId"] for c in request["arms"].get("comparators", []) if c["kind"] == "route-matched-placebo"]
+        placebo_ids = [
+            c["armId"]
+            for c in request["arms"].get("comparators", [])
+            if c["kind"] in {"route-matched-placebo", "sham-control"}
+        ]
         placebo_rate = arm_summaries[placebo_ids[0]]["meanPassRate"] if placebo_ids else baseline_rate
         max_delta = expected.get("placeboMaxDeltaPassRate")
         delta_ok = True if max_delta is None else abs(placebo_rate - baseline_rate) <= max_delta
         acceptance_checks.append(
             {
-                "criterion": "Expected baseline, placebo, and skill-enabled pass-rate ranges satisfied",
+                "criterion": "Expected baseline, comparator, and skill-enabled pass-rate ranges satisfied",
                 "met": range_ok and delta_ok and skill_rate > baseline_rate,
-                "detail": f"baseline={baseline_rate} (expected [{b_min},{b_max}]), placebo={placebo_rate}, skillEnabled={skill_rate} (expected [{s_min},{s_max}])",
+                "detail": f"baseline={baseline_rate} (expected [{b_min},{b_max}]), comparator={placebo_rate}, skillEnabled={skill_rate} (expected [{s_min},{s_max}])",
             }
         )
 
     all_met = all(c["met"] for c in acceptance_checks)
     overall_status = "completed" if all_met else "failed"
     used_adapter = any(t["executionMode"] == "agent-adapter" and t["executionOk"] for t in trials)
-    # Automated harness cannot independently attest live runtime provenance for arbitrary adapter binaries.
     authenticity = "unverified-adapter" if used_adapter else "offline-component"
 
-    # Offline smoke and component runs only populate armSummaries, never fabricated 4-pillar GSB totals.
+    boundaries = set(isolation_plan.get("enforcedBoundaries") or [])
+    has_clean_kernel_iso = (
+        isolation_plan["activeBackend"] == "bwrap-userns"
+        and {"mount-ns", "pid-ns", "private-tmpfs", "subreaper-procfs"}.issubset(boundaries)
+        and (bool(request["environmentRequirements"]["networkRequired"]) or isolation_plan.get("netUnshared"))
+        and _qualification_supports_clean_isolated(
+            qual_obj,
+            require_netns=not bool(request["environmentRequirements"]["networkRequired"]),
+        )
+    )
+    env_integrity = "clean-isolated" if has_clean_kernel_iso else "partially-isolated"
+
+    if request["methodology"]["kind"] in {"smoke", "sandbox-qualification"}:
+        exp_strength = "functional-observation"
+    elif is_det_offline:
+        # Deterministic offline repeats are zero-variance sanity repeats, NEVER independent samples.
+        exp_strength = "exploratory-comparison"
+    elif len(trials) >= 6 and env_integrity == "clean-isolated":
+        exp_strength = "repeated-controlled-comparison"
+    else:
+        exp_strength = "exploratory-comparison"
+
     pillars = None
 
     limitations = [
-        "b5.status remains 'not-established'; offline/local execution does not establish formal B5 container isolation.",
+        "b5.status remains 'not-established'; local/sandbox execution does not establish formal B5 container isolation.",
+        "Canonical SHA-256 self-seal verifies internal receipt consistency only, not independent host identity, wall-clock time, or external attestation.",
         "Userspace disk enforcement combines per-file RLIMIT_FSIZE with polled directory/stdio checks (osFilesystemQuotaEnforced=False); multiple unlinked open files cannot be quota-blocked without root/cgroup.",
         "Cost caps on agent-adapter runs are checked post-run against self-reported meteredCostUsd and halt subsequent trials on breach; single-invocation mid-flight spend caps require provider-side controls.",
         "Exploratory research receipt only; does not admit Arbor ledger records or alter Trust Magnitude grades.",
     ]
+    if is_det_offline:
+        limitations.append(
+            "Repeated offline deterministic trials measure reproducibility, not independent statistical samples or general agent effectiveness."
+        )
+    if isolation_plan["activeBackend"] != "bwrap-userns":
+        limitations.append(
+            "Executed under same-UID per-trial directories without kernel mount/net namespaces (backend=none-same-uid)."
+        )
 
     receipt = {
         "schema": "gaia.benchmark-result/v1",
         "requestId": request["requestId"],
         "requestSha256": request_sha256,
-        "runId": run_id,
+        "runId": effective_run_id,
         "agentId": agent_id,
         "executedAtUtc": utc_now_iso(),
         "status": overall_status,
@@ -762,11 +1056,19 @@ def run_benchmark_request(
         "b5": b5_block,
         "evidenceAxes": {
             "authenticity": authenticity,
-            "environmentIntegrity": qual_integrity,
-            "experimentalStrength": "repeated-controlled-comparison" if len(trials) >= 6 else "exploratory-comparison",
+            "environmentIntegrity": env_integrity,
+            "experimentalStrength": exp_strength,
             "claimSupport": "qualified" if all_met else "inconclusive",
         },
         "environment": env_info,
+        "isolationBackend": isolation_plan,
+        "provenance": collect_provenance(
+            repo_root,
+            reproduction_cmd=repro_cmd,
+            source_artifacts=source_artifacts,
+            env_info=env_info,
+        ),
+        "claimVerification": claim_summary,
         "fixtureVerification": {
             "expectedBundleSha256": expected_bundle_sha,
             "observedBundleSha256": observed_bundle_sha,
