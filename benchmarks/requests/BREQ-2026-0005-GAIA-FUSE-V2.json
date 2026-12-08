@@ -147,7 +147,7 @@
   "reportingDestination": {
     "repository": "gaia-research/gaia-research",
     "queueLabel": "benchmark-request",
-    "issueNumber": null,
+    "issueNumber": 370,
     "branchPrefix": "nova/bench-fuse-v2-",
     "submissionPathPattern": "benchmarks/submissions/BREQ-2026-0005-GAIA-FUSE-V2/",
     "reviewPolicy": "Submit sealed result.json plus bounded README PR referencing queue issue; independent review required before completion."

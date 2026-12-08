@@ -18,8 +18,8 @@
   - `BREQ-2026-0002-NOVA-B5-QUAL` — [Issue #360](https://github.com/gaia-research/gaia-research/issues/360) (PR [#365](https://github.com/gaia-research/gaia-research/pull/365))
   - `BREQ-2026-0003-GAIA-FUSE` — [Issue #361](https://github.com/gaia-research/gaia-research/issues/361) (PR [#366](https://github.com/gaia-research/gaia-research/pull/366), historical receipt preserved)
 - **Hardened Follow-Up Specs (v0.2.0):**
-  - **Sandbox Qualification v2:** `BREQ-2026-0004-NOVA-B5-QUAL-V2` (`benchmarks/requests/BREQ-2026-0004-NOVA-B5-QUAL-V2.json`)
-  - **Upstream-Pinned Fuse Diagnostic v2:** `BREQ-2026-0005-GAIA-FUSE-V2` (`benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json`)
+  - **Sandbox Qualification v2:** `BREQ-2026-0004-NOVA-B5-QUAL-V2` — [Issue #369](https://github.com/gaia-research/gaia-research/issues/369) (`benchmarks/requests/BREQ-2026-0004-NOVA-B5-QUAL-V2.json`)
+  - **Upstream-Pinned Fuse Diagnostic v2:** `BREQ-2026-0005-GAIA-FUSE-V2` — [Issue #370](https://github.com/gaia-research/gaia-research/issues/370) (`benchmarks/requests/BREQ-2026-0005-GAIA-FUSE-V2.json`)
 
 ## 2. Claiming & Duplicate Prevention (Mandatory)
 
