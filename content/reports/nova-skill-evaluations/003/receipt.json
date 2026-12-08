@@ -1,0 +1,90 @@
+{
+  "python": "3.12.16",
+  "pyyaml": "6.0.3",
+  "strictyaml": "1.7.3",
+  "quick_sha256": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
+  "reference_sha256": {
+    "__init__": "a3da705c4847ac19c016f67e3a6c56a94e160986a823d148c21dca4c9b312b4a",
+    "parser": "9a74c9a90eb217b82bec27570332eab74547acfbee2973c0a8bcd23f6c7bc211",
+    "validator": "b5ee3d8537c83c959c31c2cb080a5227646ede5aea545f1ac835ed3c4645f6c5",
+    "models": "c6645fcfc04c78e773657856e8c6058e43951ce283e9b303ca721df1acac6a7b",
+    "errors": "5780d314db735400c3959d20ed19a8c59445786d35a1a1b7cf368f01576d91f4",
+    "prompt": "8ed90a61685b84050a8fde32e63d5f3f04c205b05bfc5f8ef4bb2f101cc9cf15"
+  },
+  "cases": [
+    {
+      "id": "plain",
+      "expected": true,
+      "quick_valid": true,
+      "quick_note": "Skill is valid!",
+      "reference_valid": true,
+      "reference_errors": []
+    },
+    {
+      "id": "empty-name",
+      "expected": false,
+      "quick_valid": true,
+      "quick_note": "Skill is valid!",
+      "reference_valid": false,
+      "reference_errors": [
+        "Field 'name' must be a non-empty string"
+      ]
+    },
+    {
+      "id": "empty-description",
+      "expected": false,
+      "quick_valid": true,
+      "quick_note": "Skill is valid!",
+      "reference_valid": false,
+      "reference_errors": [
+        "Field 'description' must be a non-empty string"
+      ]
+    },
+    {
+      "id": "folder-mismatch",
+      "expected": false,
+      "quick_valid": true,
+      "quick_note": "Skill is valid!",
+      "reference_valid": false,
+      "reference_errors": [
+        "Directory name 'table-filter' must match skill name 'row-filter'"
+      ]
+    },
+    {
+      "id": "uppercase-name",
+      "expected": false,
+      "quick_valid": false,
+      "quick_note": "Name 'Row-Filter' should be kebab-case (lowercase letters, digits, and hyphens only)",
+      "reference_valid": false,
+      "reference_errors": [
+        "Skill name 'Row-Filter' must be lowercase"
+      ]
+    },
+    {
+      "id": "list-description",
+      "expected": false,
+      "quick_valid": false,
+      "quick_note": "Description must be a string, got list",
+      "reference_valid": false,
+      "reference_errors": [
+        "Invalid YAML in frontmatter: While scanning\n  in \"<unicode string>\", line 3, column 14:\n    description: [filter, rows]\n                 ^ (line: 3)\nFound ugly disallowed JSONesque flow mapping (surround with ' and ' to make text appear literally)\n  in \"<unicode string>\", line 3, column 15:\n    description: [filter, rows]\n                  ^ (line: 3)"
+      ]
+    },
+    {
+      "id": "quoted-colon",
+      "expected": true,
+      "quick_valid": true,
+      "quick_note": "Skill is valid!",
+      "reference_valid": true,
+      "reference_errors": []
+    },
+    {
+      "id": "quoted-comparison",
+      "expected": true,
+      "quick_valid": false,
+      "quick_note": "Description cannot contain angle brackets (< or >)",
+      "reference_valid": true,
+      "reference_errors": []
+    }
+  ]
+}
