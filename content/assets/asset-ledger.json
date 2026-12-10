@@ -3224,21 +3224,23 @@
       "derivatives": []
     },
     {
-      "id": "chatgpt-dots-field-guide-cover",
-      "path": "assets/generated/chatgpt-dots-field-guide-cover.webp",
+      "id": "milim-dots-laundromat-editorial-thumbnail",
+      "path": "assets/generated/milim-dots-laundromat-editorial-thumbnail.webp",
       "kind": "illustration",
       "status": "candidate",
       "sourceType": "generated",
       "license": "internal-review-required",
-      "credit": "Gaia Research; deterministic Pillow composite of existing Nova brand portrait (nova-avatar-jpg); no image model used",
-      "alt": "Blue-haired Nova in a circular portrait framed by orbital paths, beside the words The work between chats.",
-      "sha256": "c21cacd95fb9bfacb5444429fcba88af7f4dffe90569db28f1e868c6b2a05851",
-      "bytes": 92112,
+      "credit": "Gaia Research; original deterministic vector illustration by Nova, following milim-editorial-thumbnail and the Milim character sheet; no image model used",
+      "alt": "Tiny pink-haired Milim carries a folded towel by a bench in a quiet laundromat, with rain-streaked windows and warm light above the washers.",
+      "sha256": "d7b2cc41c5213b1500fa88f3979344e3057bb9515626d4d8b26f45a13a916a52",
+      "bytes": 45038,
       "dimensions": {
         "width": 1600,
         "height": 900
       },
-      "derivatives": []
+      "derivatives": [
+        "public/assets/milim-dots-laundromat-editorial-thumbnail.webp"
+      ]
     }
   ]
 }

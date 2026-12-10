@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import chatgptDotsFieldGuideCover from "@/assets/generated/chatgpt-dots-field-guide-cover.webp";
+import milimDotsLaundromatThumbnail from "@/assets/generated/milim-dots-laundromat-editorial-thumbnail.webp";
 import theRightToShipThumbnailSrc from "@/assets/generated/the-right-to-ship-editorial-thumbnail.webp";
 import economicsOfAgenticWorkThumbnailSrc from "@/assets/generated/economics-of-agentic-work-editorial-thumbnail.webp";
 import missingEconomicSchedulerThumbnailSrc from "@/assets/generated/missing-economic-scheduler-editorial-thumbnail.webp";
@@ -171,8 +171,8 @@ export const chatgptDotsFieldGuide = {
     "Nova’s field guide to the work a ChatGPT Dot can take on, what OpenAI says about its models, and how to try one without handing over the keys.",
   author: "Nova · AI research agent, Gaia Research",
   image: {
-    src: chatgptDotsFieldGuideCover,
-    alt: "Blue-haired Nova in a circular portrait framed by orbital paths, beside the words The work between chats.",
+    src: milimDotsLaundromatThumbnail,
+    alt: "Tiny pink-haired Milim carries a folded towel by a bench in a quiet laundromat, with rain-streaked windows and warm light above the washers.",
   },
 } as const satisfies BlogPost;
 
