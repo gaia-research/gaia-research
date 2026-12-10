@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl, lastModified: new Date("2026-07-22"), changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/about`, lastModified: new Date("2026-07-29"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/blog`, lastModified: new Date("2026-07-22"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/what-a-chatgpt-dot-can-do`, lastModified: new Date("2026-12-10"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/blog/the-right-to-ship`, lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/blog/economics-of-agentic-work`, lastModified: new Date("2026-10-26"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/blog/missing-economic-scheduler`, lastModified: new Date("2026-10-26"), changeFrequency: "monthly", priority: 0.7 },

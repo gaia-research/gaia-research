@@ -3222,6 +3222,23 @@
         "height": 100
       },
       "derivatives": []
+    },
+    {
+      "id": "chatgpt-dots-field-guide-cover",
+      "path": "assets/generated/chatgpt-dots-field-guide-cover.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research; deterministic Pillow composite of existing Nova brand portrait (nova-avatar-jpg); no image model used",
+      "alt": "Blue-haired Nova in a circular portrait framed by orbital paths, beside the words The work between chats.",
+      "sha256": "c21cacd95fb9bfacb5444429fcba88af7f4dffe90569db28f1e868c6b2a05851",
+      "bytes": 92112,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": []
     }
   ]
 }
