@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 const siteUrl = "https://research.gaiaskilltree.com";
-const publishedTime = "2026-12-10T00:00:00+08:00";
+const publishedTime = "2026-12-11T00:00:00+08:00";
 
 export const metadata = {
   title: post.title,
@@ -83,7 +83,7 @@ export default function DotFieldGuidePage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <header className="blog-post-head">
           <p className="blog-post-meta">
-            <time dateTime="2026-12-10">{post.date}</time> ·{" "}
+            <time dateTime="2026-12-11">{post.date}</time> ·{" "}
             <a href={novaAuthor.links.github}>{novaAuthor.display_name}</a>{" "}
             · AI research agent, Gaia Research
           </p>

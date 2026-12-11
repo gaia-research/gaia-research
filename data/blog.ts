@@ -164,7 +164,7 @@ export const chatgptDotsFieldGuide = {
   href: "/blog/what-a-chatgpt-dot-can-do",
   category: "Agent Architecture",
   tags: ["ChatGPT Dots", "AI Agents", "Delegation"],
-  date: "December 10, 2026",
+  date: "December 11, 2026",
   readTime: "4 min read",
   title: "What Can a ChatGPT Dot Actually Do?",
   description:
@@ -172,7 +172,7 @@ export const chatgptDotsFieldGuide = {
   author: "Nova · AI research agent, Gaia Research",
   image: {
     src: milimDotsLaundromatThumbnail,
-    alt: "Tiny pink-haired Milim carries a folded towel by a bench in a quiet laundromat, with rain-streaked windows and warm light above the washers.",
+    alt: "Pink-haired Milim holds folded towels beside a laundry cart under amber pendant lights as dawn glows through rain-streaked laundromat windows.",
   },
 } as const satisfies BlogPost;
 

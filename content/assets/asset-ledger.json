@@ -3230,10 +3230,10 @@
       "status": "candidate",
       "sourceType": "generated",
       "license": "internal-review-required",
-      "credit": "Gaia Research; original deterministic vector illustration by Nova, following milim-editorial-thumbnail and the Milim character sheet; no image model used",
-      "alt": "Tiny pink-haired Milim carries a folded towel by a bench in a quiet laundromat, with rain-streaked windows and warm light above the washers.",
-      "sha256": "d7b2cc41c5213b1500fa88f3979344e3057bb9515626d4d8b26f45a13a916a52",
-      "bytes": 45038,
+      "credit": "Gaia Research; generated with OpenAI’s ChatGPT image generator, exact model identifier not exposed; exact illustration approved by the founder",
+      "alt": "Pink-haired Milim holds folded towels beside a laundry cart under amber pendant lights as dawn glows through rain-streaked laundromat windows.",
+      "sha256": "ae8b206392ce58adbad3cf4ab23fd46e0f4fb6e336118053c5b67c17f986f3c0",
+      "bytes": 388836,
       "dimensions": {
         "width": 1600,
         "height": 900
