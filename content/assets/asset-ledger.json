@@ -3222,6 +3222,25 @@
         "height": 100
       },
       "derivatives": []
+    },
+    {
+      "id": "milim-dots-laundromat-editorial-thumbnail",
+      "path": "assets/generated/milim-dots-laundromat-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research; generated with OpenAI’s ChatGPT image generator, exact model identifier not exposed; exact illustration approved by the founder",
+      "alt": "Pink-haired Milim holds folded towels beside a laundry cart under amber pendant lights as dawn glows through rain-streaked laundromat windows.",
+      "sha256": "ae8b206392ce58adbad3cf4ab23fd46e0f4fb6e336118053c5b67c17f986f3c0",
+      "bytes": 388836,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/milim-dots-laundromat-editorial-thumbnail.webp"
+      ]
     }
   ]
 }

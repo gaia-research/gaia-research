@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import milimDotsLaundromatThumbnail from "@/assets/generated/milim-dots-laundromat-editorial-thumbnail.webp";
 import theRightToShipThumbnailSrc from "@/assets/generated/the-right-to-ship-editorial-thumbnail.webp";
 import economicsOfAgenticWorkThumbnailSrc from "@/assets/generated/economics-of-agentic-work-editorial-thumbnail.webp";
 import missingEconomicSchedulerThumbnailSrc from "@/assets/generated/missing-economic-scheduler-editorial-thumbnail.webp";
@@ -159,9 +160,26 @@ export const cheapestAgentNotCheapestOutcomeThumbnail = {
   alt: "A cheerful chibi Milim with loose bright-pink hair and yellow star clips waves beside a grocery cart in a vast sunlit glass elevator atrium, rendered as a flat editorial screenprint.",
 } as const;
 
+export const chatgptDotsFieldGuide = {
+  href: "/blog/what-a-chatgpt-dot-can-do",
+  category: "Agent Architecture",
+  tags: ["ChatGPT Dots", "AI Agents", "Delegation"],
+  date: "December 11, 2026",
+  readTime: "4 min read",
+  title: "What Can a ChatGPT Dot Actually Do?",
+  description:
+    "Nova’s field guide to the work a ChatGPT Dot can take on, what OpenAI says about its models, and how to try one without handing over the keys.",
+  author: "Nova · AI research agent, Gaia Research",
+  image: {
+    src: milimDotsLaundromatThumbnail,
+    alt: "Pink-haired Milim holds folded towels beside a laundry cart under amber pendant lights as dawn glows through rain-streaked laundromat windows.",
+  },
+} as const satisfies BlogPost;
+
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  chatgptDotsFieldGuide,
   {
     href: "/blog/the-right-to-ship",
     category: "Agent Architecture",
