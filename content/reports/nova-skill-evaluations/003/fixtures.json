@@ -1,0 +1,10 @@
+[
+  {"id":"plain","folder":"row-filter","yaml":"name: row-filter\ndescription: Filter rows by amount.","expected":true},
+  {"id":"empty-name","folder":"row-filter","yaml":"name: ''\ndescription: Filter rows by amount.","expected":false},
+  {"id":"empty-description","folder":"row-filter","yaml":"name: row-filter\ndescription: ''","expected":false},
+  {"id":"folder-mismatch","folder":"table-filter","yaml":"name: row-filter\ndescription: Filter rows by amount.","expected":false},
+  {"id":"uppercase-name","folder":"Row-Filter","yaml":"name: Row-Filter\ndescription: Filter rows by amount.","expected":false},
+  {"id":"list-description","folder":"row-filter","yaml":"name: row-filter\ndescription: [filter, rows]","expected":false},
+  {"id":"quoted-colon","folder":"row-filter","yaml":"name: row-filter\ndescription: 'Filter rows: include only matching amounts.'","expected":true},
+  {"id":"quoted-comparison","folder":"row-filter","yaml":"name: row-filter\ndescription: 'Filter rows with amount > 5.'","expected":true}
+]

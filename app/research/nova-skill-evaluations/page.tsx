@@ -5,6 +5,8 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import report from "@/content/reports/nova-skill-evaluations/ci-churn.md";
 import costCoverage from "@/content/reports/nova-skill-evaluations/cost-workflow-coverage.md";
 
+import skillCreator from "@/content/reports/nova-skill-evaluations/skill-creator-validation.md";
+
 export const dynamic = "force-static";
 export const metadata = {
   title: "Nova’s Skill Evaluations",
@@ -26,6 +28,9 @@ export default function NovaSkillEvaluationsPage() {
         </article>
         <article className="report-body" id="cost-workflow-coverage">
           <Markdown remarkPlugins={currencySafeRemarkPlugins}>{costCoverage}</Markdown>
+        </article>
+        <article className="report-body" id="skill-creator-validation">
+          <Markdown remarkPlugins={currencySafeRemarkPlugins}>{skillCreator}</Markdown>
         </article>
         <footer className="report-foot">
           <Link className="button secondary" href="/research">Back to research <span aria-hidden="true">→</span></Link>
