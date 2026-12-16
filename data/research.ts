@@ -80,7 +80,7 @@ export { allSkills as skills };
 // href "" renders as plain text (no destination yet). External URLs open in a
 // new tab; internal routes and #anchors navigate in place.
 
-export type LedgerStatus = "ACT" | "PRP" | "VRF" | "REV" | "WIP" | "PLN";
+export type LedgerStatus = "ACT" | "PRP" | "VRF" | "REV" | "WIP" | "PLN" | "DEP";
 
 export const statusText: Record<LedgerStatus, string> = {
   ACT: "ACTIVE",
@@ -89,6 +89,7 @@ export const statusText: Record<LedgerStatus, string> = {
   REV: "IN REVIEW",
   WIP: "EXPERIMENTAL",
   PLN: "PLANNED",
+  DEP: "DEPRECATED",
 } as const;
 
 export type ResearchEntry = {
@@ -169,8 +170,8 @@ export const researchEntries: readonly ResearchEntry[] = [
   {
     title: "Gaia MCP",
     type: "PRODUCT",
-    status: "ACT",
-    description: "MCP server connecting Claude Code, Codex, and Cursor to the Gaia Skill Tree.",
+    status: "DEP",
+    description: "Standalone MCP server decommissioned 2026-08-19. Its summon capability now ships bundled in the Skill Heaven Agent Plugin.",
     href: "/mcp",
     action: "Learn more",
   },
