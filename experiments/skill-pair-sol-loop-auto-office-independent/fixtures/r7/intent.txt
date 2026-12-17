@@ -1,0 +1,16 @@
+fix(teradata): handle overloaded TRUNC and DateTrunc transpilation
+
+* fix(teradata): handle overloaded TRUNC and DateTrunc transpilation
+
+* fix(teradata): translate TRUNC/DateTrunc formats and emit T-SQL DATETRUNC
+
+* fix(teradata, tsql): preserve week-start semantics and flag W/WW units
+
+- Parse Teradata TRUNC DAY/DY/D formats as WeekStart(SUNDAY) so DuckDB shifts to Sunday and Monday-week dialects report UnsupportedError
+- Keep Teradata W/WW round-trips while reporting unsupported on cross-dialect DateTrunc generation
+- Map WeekStart(MONDAY) to ISO_WEEK in T-SQL DATETRUNC without emitting an unsupported warning
+
+* fix(tsql, teradata): inline zone unsupported check for mypyc compatibility
+
+- Extract Generator._warn_unsupported_arg and call it inline in TSQLGenerator.datetrunc_sql and TeradataGenerator.datetrunc_sql instead of @unsupported_args("zone") so mypyc compiles overrides of Generator.datetrunc_sql without KeyError
+- Add T-SQL unit test confirming DateTrunc with zone still raises UnsupportedError under ErrorLevel.RAISE

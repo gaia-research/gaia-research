@@ -1,0 +1,1 @@
+`fix(bigquery): translate ISO week and year extraction` — it makes ISO week and ISO year extraction (e.g. EXTRACT(ISOWEEK FROM d), EXTRACT(ISOYEAR FROM d)) transpile correctly between the supported dialects.

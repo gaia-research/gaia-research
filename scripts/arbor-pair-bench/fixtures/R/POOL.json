@@ -1,0 +1,259 @@
+{
+ "fixture": "stockroom",
+ "mutations": [
+  {
+   "id": "M01",
+   "cls": "boundary/time",
+   "mechanism": "isActive uses now <= expiresAt, so a hold is still active at exactly expiresAt (SPEC: no longer active at expiresAt)",
+   "active": true,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "now < r.expiresAt",
+     "now <= r.expiresAt"
+    ]
+   ]
+  },
+  {
+   "id": "M02",
+   "cls": "ordering",
+   "mechanism": "warehouse comparator tie-break returns a boolean (a.id > b.id), so equal-priority warehouses are not ordered by id",
+   "active": false,
+   "file": "src/warehouse.mjs",
+   "edits": [
+    [
+     "|| cmp(a.id, b.id)",
+     "|| (a.id > b.id)"
+    ]
+   ]
+  },
+  {
+   "id": "M03",
+   "cls": "rounding/accumulation",
+   "mechanism": "discount rounded per unit then multiplied by qty instead of once on the line gross",
+   "active": true,
+   "file": "src/quote.mjs",
+   "edits": [
+    [
+     "const discount = halfUp(gross * pct, 100);",
+     "const discount = halfUp(unit * pct, 100) * l.qty;"
+    ]
+   ]
+  },
+  {
+   "id": "M04",
+   "cls": "rounding/accumulation",
+   "mechanism": "tax rounded per line and summed instead of once on the order subtotal",
+   "active": false,
+   "file": "src/quote.mjs",
+   "edits": [
+    [
+     "let subtotal = 0;",
+     "let subtotal = 0;\n  let tax = 0;"
+    ],
+    [
+     "subtotal += net;",
+     "subtotal += net;\n    tax += halfUp(net * taxBps, 10000);"
+    ],
+    [
+     "  const tax = halfUp(subtotal * taxBps, 10000);\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "M05",
+   "cls": "error-path partial state",
+   "mechanism": "reservation record is stored before allocation completes and not removed when a later SKU is short, leaving partial holds after InsufficientStock",
+   "active": true,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "      byId.set(id, { id, customer, seq: ++seq, status: 'held', createdAt: clock.now(), expiresAt: clock.now() + ttlMs, allocations });\n      return view(byId.get(id));",
+     "      return view(byId.get(id));"
+    ],
+    [
+     "      const allocations = [];\n      const shortfall = [];",
+     "      const allocations = [];\n      const shortfall = [];\n      byId.set(id, { id, customer, seq: ++seq, status: 'held', createdAt: clock.now(), expiresAt: clock.now() + ttlMs, allocations });"
+    ]
+   ]
+  },
+  {
+   "id": "M06",
+   "cls": "spec divergence",
+   "mechanism": "lines naming the same SKU overwrite instead of summing",
+   "active": false,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "m.set(sku, (m.get(sku) ?? 0) + l.qty);",
+     "m.set(sku, l.qty);"
+    ]
+   ]
+  },
+  {
+   "id": "M07",
+   "cls": "idempotency/state",
+   "mechanism": "key-to-reservation binding check removed, so a key can confirm a second reservation",
+   "active": true,
+   "file": "src/confirm.mjs",
+   "edits": [
+    [
+     "      if (prior !== undefined && prior !== id) throw new KeyConflict(key);\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "M08",
+   "cls": "state",
+   "mechanism": "duplicate reservation id check removed, so an id can be reused (SPEC: ids are never reused)",
+   "active": false,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "      if (byId.has(id)) throw new DuplicateReservation(id);\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "M09",
+   "cls": "state",
+   "mechanism": "sweep no longer requires status held, so confirmed reservations past expiresAt are flipped to expired",
+   "active": false,
+   "file": "src/expiry.mjs",
+   "edits": [
+    [
+     "r.status === 'held' && now >= r.expiresAt",
+     "now >= r.expiresAt"
+    ]
+   ]
+  },
+  {
+   "id": "M10",
+   "cls": "pagination",
+   "mechanism": "cursor is an offset into the status-filtered list, so a status change between pages skips items",
+   "active": true,
+   "file": "src/page.mjs",
+   "edits": [
+    [
+     "  const all = reservations.records().filter((r) => r.seq > after && (!status || r.status === status)).sort((a, b) => a.seq - b.seq);\n  const items = all.slice(0, limit).map(reservations.view);\n  return { items, nextCursor: all.length > limit ? encode(items[items.length - 1].seq) : null };",
+     "  const all = reservations.records().filter((r) => !status || r.status === status).sort((a, b) => a.seq - b.seq);\n  const items = all.slice(after, after + limit).map(reservations.view);\n  return { items, nextCursor: all.length > after + limit ? encode(after + limit) : null };"
+    ]
+   ]
+  },
+  {
+   "id": "M11",
+   "cls": "validation",
+   "mechanism": "limit is clamped instead of rejected",
+   "active": false,
+   "file": "src/page.mjs",
+   "edits": [
+    [
+     "  if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError('limit must be an integer 1..100');",
+     "  limit = Math.min(Math.max(Math.trunc(limit) || 1, 1), 100);"
+    ]
+   ]
+  },
+  {
+   "id": "M12",
+   "cls": "cross-file contract",
+   "mechanism": "quote does not canonicalise the SKU before the price-book lookup (reserve and stock do)",
+   "active": true,
+   "file": "src/quote.mjs",
+   "edits": [
+    [
+     "const sku = normalizeSku(l.sku);",
+     "const sku = l.sku;"
+    ]
+   ]
+  },
+  {
+   "id": "M13",
+   "cls": "spec divergence (rare branch)",
+   "mechanism": "free-shipping threshold tested on the gross subtotal instead of the discounted subtotal",
+   "active": true,
+   "file": "src/quote.mjs",
+   "edits": [
+    [
+     "  const out = [];",
+     "  const out = [];\n  let grossSum = 0;"
+    ],
+    [
+     "    const net = gross - discount;",
+     "    const net = gross - discount;\n    grossSum += gross;"
+    ],
+    [
+     "const shipping = subtotal >= 5000 ? 0 : 499;",
+     "const shipping = grossSum >= 5000 ? 0 : 499;"
+    ]
+   ]
+  },
+  {
+   "id": "M14",
+   "cls": "state",
+   "mechanism": "release of a confirmed reservation no longer throws",
+   "active": false,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "      if (r.status === 'confirmed') throw new InvalidState(`${id} is confirmed`);\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "M15",
+   "cls": "boundary/time",
+   "mechanism": "held-quantity helper counts any status-held reservation, ignoring expiry",
+   "active": false,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "if (isActive(r, clock.now())) for",
+     "if (r.status === 'held') for"
+    ]
+   ]
+  },
+  {
+   "id": "M16",
+   "cls": "allocation",
+   "mechanism": "allocation stops after the first warehouse that only partly fills a line",
+   "active": true,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "left -= take; }",
+     "left -= take; if (left > 0) break; }"
+    ]
+   ]
+  },
+  {
+   "id": "M17",
+   "cls": "validation",
+   "mechanism": "qty check only rejects non-positive values, accepting fractions",
+   "active": false,
+   "file": "src/reserve.mjs",
+   "edits": [
+    [
+     "if (!Number.isInteger(l.qty) || l.qty <= 0)",
+     "if (!(l.qty > 0))"
+    ]
+   ]
+  },
+  {
+   "id": "M18",
+   "cls": "atomicity/rollback",
+   "mechanism": "confirm no longer restores already-decremented warehouses when a later allocation fails",
+   "active": true,
+   "file": "src/confirm.mjs",
+   "edits": [
+    [
+     "        for (const a of done) warehouses.adjust(a.wh, a.sku, a.qty);\n",
+     ""
+    ]
+   ]
+  }
+ ]
+}

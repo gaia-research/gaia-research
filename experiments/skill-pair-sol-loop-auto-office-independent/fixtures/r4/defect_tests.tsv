@@ -1,0 +1,5 @@
+sqlglot_generators_hive.py	tests	SUBFAILED[SELECT CHAR(72, 105, x) -> spark] tests/dialects/test_sqlite.py::TestSQLite::test_sqlite;
+sqlglot_generators_oracle.py	tests	SUBFAILED[SELECT CHAR(72, 105, x) -> oracle] tests/dialects/test_sqlite.py::TestSQLite::test_sqlite;
+sqlglot_generators_presto.py	tests	SUBFAILED[SELECT CHAR(72, 105, x) -> trino] tests/dialects/test_sqlite.py::TestSQLite::test_sqlite;
+sqlglot_generators_snowflake.py	tests	SUBFAILED[SELECT CHAR(72, 105, x) -> snowflake] tests/dialects/test_sqlite.py::TestSQLite::test_sqlite;
+sqlglot_generators_tsql.py	tests	SUBFAILED[SELECT CHAR(72, 105, x) -> tsql] tests/dialects/test_sqlite.py::TestSQLite::test_sqlite;

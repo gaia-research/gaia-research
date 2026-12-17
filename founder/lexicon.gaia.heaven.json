@@ -2,15 +2,15 @@
   "lexicon": "2",
   "namespace": "gaia.heaven",
   "extends": "core",
-  "updated": "2026-10-09",
+  "updated": "2026-12-04",
   "about": "Skill Heaven is the umbrella runtime brand (repo `gaia-skill-heaven`) and the Heaven/Hell/Ultra axis namespace: Heaven and Hell are summon directions, Ultra is the top of the line. The clean-slate launcher is Skill Zero (`gaia.zero`), not Heaven. What the line measures is `skill entropy`.",
   "terms": [
     {
       "term": "skill entropy",
       "state": "canonical",
       "group": "posture",
-      "oracle": "N13, N3, N11, D5",
-      "definition": "What the ladder measures: how much skill variety and volume enters a session. Every rung is a skill-entropy level — `zero` is zero skills and therefore zero skill entropy, and `low → med → high → xhigh → max` is rising skill entropy. Heaven converges (the lower-entropy direction); Hell explores (the higher-entropy direction); `ultra` picks the entropy per gap. This is what makes Heaven and Hell one line rather than two products.",
+      "oracle": "N14, N13, N3, N11, D5",
+      "definition": "What the ladder measures: how much skill variety and volume enters a session. Every rung is a skill-entropy level — `zero` is zero skills and therefore zero skill entropy, and `low → med → high → xhigh → max` is rising skill entropy. Heaven converges (the lower-entropy direction); Hell explores (the higher-entropy direction); `ultra` picks the entropy per gap. This is what makes Heaven and Hell one line rather than two products. `converge`, `Heaven`, and `low skill entropy` are interchangeable terms for the lower-entropy direction; `explore`, `Hell`, and `high skill entropy` are interchangeable terms for the higher-entropy direction (FD-6).",
       "note": "Ratified N13 (2026-08-19) as the ladder's subject. PRODUCT CONCEPT, NOT AN INFORMATION-THEORETIC ONE: no formula, no unit, no threshold and no number is ratified, and none may be invented downstream to make it look measurable. IT IS NOT MEASURED TODAY. What the benchmark is being built to find is the ENTROPY CURVE — how quality and cost move together as skill entropy rises — not a token-savings headline. The curve is expected to rise and then turn, because Hell routes its summons through gaia mcp as a mixture-of-agents for skills (D5): more experts in context, better until it isn't. THE BENCHMARK IS NOT BUILT, so the curve is a target and never a result; no surface may render it as one (B4)."
     },
     {
@@ -116,7 +116,7 @@
       "group": "posture",
       "oracle": "N13, N12, N11, N1, N2",
       "definition": "The band a rung falls in, READ from the rung rather than chosen on a second dial (N13-2): Skill Zero at `zero`, Heaven (converge) at `low · med`, Hell (explore) at `high · xhigh · max`, Ultra at `ultra`.",
-      "note": "N13 (2026-08-19) collapsed N5's two dials into one. Selecting a surface selects into its band; selecting a rung fine-tunes within it. A session sits at exactly one rung, so it is in exactly one mode."
+      "note": "N13 (2026-08-19) collapsed N5's two dials into one. Selecting a surface selects into its band; selecting a rung fine-tunes within it. A session sits at exactly one rung, so it is in exactly one mode. In a Skill Ultra campaign, what the campaign is doing right now is its `direction` (N14(9)), not its mode."
     },
     {
       "term": "Heaven-0",
@@ -138,9 +138,9 @@
       "term": "ultra",
       "state": "canonical",
       "group": "posture",
-      "oracle": "N13, N12, N11, N4",
+      "oracle": "N14, N13, N12, N11, N4",
       "definition": "The top of the one line. It picks the skill entropy per capability gap — direction and depth both. Invoked by `/skill-ultra`. Never a fader (N1).",
-      "note": "N13(3) (2026-08-19) places `ultra` on the line as its last position; N12(4)'s off-the-line placement is withdrawn. It has no sub-ladder because it is the top of this one. THE CONTROLLER'S HEURISTICS ARE NOT BUILT — today the agent at `ultra` picks direction and depth unaided, and no surface may present a shipped controller."
+      "note": "N13(3) (2026-08-19) places `ultra` on the line as its last position; N12(4)'s off-the-line placement is withdrawn. It has no sub-ladder because it is the top of this one. N14 (2026-11-30): at the start, the agent searches for skills for each part of the work and writes one plan in plain words that names the skills it will summon and when; the person approves it once. That approval pre-authorizes exploring: the kinds of skills the plan names, at the explore rungs (`high · xhigh · max`) it states, for that part of the work, in that campaign only. The agent then works through the plan, converging (asking the person in the harness's own question dialog) or exploring (summoning on its own), and always shows which direction it is in. It asks again only when a change would widen what was approved. The plan and progress live in the session directory, so they survive compaction and resume; the campaign ends with the session. Ultra has no scoring heuristics: the agent picks direction and depth, and no score or margin steers the campaign."
     },
     {
       "term": "resident",
@@ -285,16 +285,38 @@
       "term": "heaven",
       "state": "canonical",
       "group": "axis",
-      "oracle": "N13, N11",
-      "definition": "The converge/curated summon direction — the LOWER-entropy direction of the one line, occupying the band `low · med` (N13-2). Heaven is not subtraction and not the launcher; Skill Zero owns clean-slate launch. Representative rung `low`, PROVISIONAL until the benchmark lands."
+      "oracle": "N14, N13, N11",
+      "definition": "The converge/curated summon direction — the LOWER-entropy direction of the one line, occupying the band `low · med` (N13-2). Interchangeable with `converge` and `low skill entropy` (FD-6). Heaven is not subtraction and not the launcher; Skill Zero owns clean-slate launch. Representative rung `low`, PROVISIONAL until the benchmark lands."
     },
     {
       "term": "hell",
       "state": "canonical",
       "group": "axis",
-      "oracle": "N13, N11",
-      "definition": "The explore/expand summon direction — the HIGHER-entropy direction of the one line, occupying the band `high · xhigh · max` (N13-2). `skill-hell` remains the standalone explore-direction summon tool. Representative rung `high`, PROVISIONAL until the benchmark lands.",
+      "oracle": "N14, N13, N11",
+      "definition": "The explore/expand summon direction — the HIGHER-entropy direction of the one line, occupying the band `high · xhigh · max` (N13-2). Interchangeable with `explore` and `high skill entropy` (FD-6). `skill-hell` remains the standalone explore-direction summon tool. Representative rung `high`, PROVISIONAL until the benchmark lands.",
       "note": "N13(5) (2026-08-19): nothing on the line refuses. Hell is not gated, locked or sealed — P2's gate was SATISFIED by owner ratification, the condition P2 itself named. What is outstanding on this band is implementation, not permission."
+    },
+    {
+      "term": "converge",
+      "state": "canonical",
+      "group": "axis",
+      "oracle": "N14, N13, N11",
+      "definition": "The lower-entropy summon direction along the one line (`low · med`), interchangeable with `Heaven` and `low skill entropy` (FD-6). In a Skill Ultra campaign, a converge phase is where the agent asks the person a few questions at a time, in the harness's own question dialog, and where human-led skills are used."
+    },
+    {
+      "term": "explore",
+      "state": "canonical",
+      "group": "axis",
+      "oracle": "N14, N13, N11",
+      "definition": "The higher-entropy summon direction along the one line (`high · xhigh · max`), interchangeable with `Hell` and `high skill entropy` (FD-6). In a Skill Ultra campaign, an explore phase is where the agent summons on its own, within what the approved plan pre-authorized."
+    },
+    {
+      "term": "direction",
+      "state": "canonical",
+      "group": "axis",
+      "oracle": "N14, N13",
+      "definition": "In a Skill Ultra campaign, which way the current part of the work is going, shown to the person on every reply and in the status line: `converging` (asking the person), `exploring` (summoning on its own within the approved plan) or `on hold` (waiting on the person).",
+      "note": "N14(9) (2026-12-04). Not `mode`: `mode` is the band a rung falls in (N13-2); `direction` is what a running campaign is doing right now. Older tool inputs still accept `mode` as an alias for it."
     },
     {
       "term": "polarity",

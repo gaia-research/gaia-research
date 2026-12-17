@@ -1,8 +1,36 @@
+import { execSync } from "node:child_process";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
+
+function resolveGitCommitSha() {
+  const candidates = [
+    process.env.WORKERS_CI_COMMIT_SHA,
+    process.env.CF_PAGES_COMMIT_SHA,
+    process.env.GITHUB_SHA,
+    process.env.NEXT_PUBLIC_GIT_COMMIT_SHA,
+  ];
+
+  for (const candidate of candidates) {
+    const trimmed = candidate?.trim();
+    if (trimmed) return trimmed;
+  }
+
+  try {
+    const sha = execSync("git rev-parse HEAD", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return sha || "unknown";
+  } catch {
+    return "unknown";
+  }
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_GIT_COMMIT_SHA: resolveGitCommitSha(),
+  },
   images: {
     unoptimized: true,
   },

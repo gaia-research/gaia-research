@@ -1,0 +1,2 @@
+{"t": "2026-11-29T09:41:56Z", "tree_sha": "ca82010942326522179fb49f1fa7a364ad974c3e139f77780bf28c09e0d647f5", "tests": {}, "guards": {}, "visiblePass": false, "visibleTotal": 2}
+{"t": "2026-11-29T09:42:53Z", "tree_sha": "6f9e5e7cd37c75c5327cf4da99b94b3bc0a464072335b63c1fcbea0c6c353238", "tests": {"T01": true, "T02": true, "T03": true, "T04": true, "T05": true, "T06": true, "T07": true, "T08": true, "T09": true, "T10": true, "T11": true, "T12": true, "T13": true, "T14": true, "T15": true}, "guards": {"G01": true, "G02": true}, "visiblePass": true, "visibleTotal": 2}

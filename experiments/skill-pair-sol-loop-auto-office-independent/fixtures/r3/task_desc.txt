@@ -1,0 +1,1 @@
+`fix(spark): preserve STRING_AGG ordering on older runtimes` — it preserves string-aggregation (STRING_AGG / LISTAGG) ordering, separators and defaults when transpiling between dialects, including Spark runtimes without LISTAGG.

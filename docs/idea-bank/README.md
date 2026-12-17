@@ -153,6 +153,13 @@ Ranked by combined **viability** and **potential** (active, unbuilt ideas).
 
 ## Unranked Editorial Ideas (not yet prioritized)
 
+### The Right to Ship: Breaking the Endless AI Review Loop
+- **Status:** In Publication / Draft PR (#345)
+- **Viability:** High
+- **Potential:** High
+- **Why now:** Autonomous coding agents can get trapped in endless review-fix loops when strict reviewers surface progressively smaller refinements. Pairs bounded review budgets (Obra Superpowers, Theo `sol-loop`) with Gaia Agent Playbook's orchestrator-authorized noncritical waivers while keeping security, safety, correctness, data integrity, and release gates non-waivable.
+- **Doc:** [`blog-idea-right-to-ship-review-loops.md`](./blog-idea-right-to-ship-review-loops.md) · PR: [#345](https://github.com/gaia-research/gaia-research/pull/345)
+
 ### Are We Building the Future of Software Factories, or Just Scaffolding for Today's Agents?
 - **Status:** Founder Essay Candidate / Open Research Question / Unranked
 - **Why now:** Autonomous coding factories and meta-engineering are gaining traction, while model capability and native platform automation are rapidly changing what needs custom orchestration. Explore whether factory machinery is transitional scaffolding or durable governance and reliability infrastructure, with Gaia Steward as a practical case and measurable costs per verified outcome.

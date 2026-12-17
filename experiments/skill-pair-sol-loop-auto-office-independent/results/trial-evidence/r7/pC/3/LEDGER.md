@@ -1,0 +1,8 @@
+- sqlglot/generators/teradata.py:~130 (datetrunc_sql) — medium — found by me (Sonnet 5.5) — Oracle-style literals already in Teradata format (e.g. 'IW', 'DD', 'MM-style' outputs) triggered a spurious "Unexpected interval unit" warning (Oracle 'IW' -> Teradata). Fixed: accept Teradata format values (TERADATA_TRUNC_FORMATS) as passthrough.
+- tests/dialects/test_teradata.py:1 — medium — me — commit added `parse_one` import but no tests for the new TRUNC/DateTrunc behaviour (unused import, zero coverage). Fixed: added test_trunc (identity, cross-dialect read/write, unsupported warnings).
+- tests/dialects/test_tsql.py:2 — low — me — stray unused `ErrorLevel` import unrelated to the change. Fixed: reverted file.
+- sqlglot/parsers/teradata.py (Oracle 'DAY' -> Teradata) — low, NOT fixed — me — Oracle TRUNC(d,'DAY') (week truncation) is kept as literal 'DAY' and emitted as Teradata 'DD' (day truncation); semantic mismatch lives in the Oracle parser/unit normalization, out of scope for this branch.
+- sqlglot/generators/teradata.py (unknown units) — low, NOT fixed — me — unsupported unit (e.g. SECOND) is warned but still emitted; acceptable behaviour with warning.
+- sqlglot/generator.py:6670, sqlglot/dialects/dialect.py:2401 — info — me — base-class W/WW warning applies to every dialect; checked Oracle/Teradata round trips (no warning, passthrough) and tsql (W unabbreviated); no change needed.
+- Note: ruff/mypy not installed in the test venv, so formatting/lint not run; full suite passes (1517 passed). Changes left uncommitted.
+Review rounds: 1 (self-review only, no separate reviewer); model: Sonnet 5.5.

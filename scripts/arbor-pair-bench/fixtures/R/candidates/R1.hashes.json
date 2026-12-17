@@ -1,0 +1,20 @@
+{
+ "candidate": "R1",
+ "active": [
+  "M01",
+  "M03",
+  "M05",
+  "M07",
+  "M10",
+  "M12",
+  "M13",
+  "M16",
+  "M18"
+ ],
+ "baseSha": "f718e3ed4f45e2878745b0fd5455734bc90420a6",
+ "headSha": "4153710a75e70aecc7d71459db50407cd85481e3",
+ "bundleSha256": "99dfbee4a07e5e3074c8835824a9d1f9016e1fd6b0d20f286235c6f0b793e7ac",
+ "evaluatorConcatSha256": "5818cbaeee82bd6bf37aa597a6e0e35ca7d7395d883403cf911cf2d455fb2d95",
+ "specSha256": "7ab866d111bf9267a16172624684bd1dd31bc0cb12e6fbc48c03d6cf49d8f95d",
+ "poolJsonSha256": "e1108f60abc280888144e0f1ac173563933d4de56947e5f18e4d46cf051e8732"
+}

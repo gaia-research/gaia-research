@@ -1,0 +1,24 @@
+{
+  "bundleId": "gaia-fuse-v2",
+  "version": "2.0.0",
+  "description": "Upstream-pinned component diagnostic executing unmodified gaia-research/skill-fuse@87f8d3be scripts/validate.sh in both PyYAML default and VALIDATE_NO_YAML=1 heuristic modes across 10 multi-axis SKILL.md frontmatter cases.",
+  "upstreamCommit": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+  "upstreamArtifacts": [
+    {
+      "role": "upstream-skill-doc",
+      "relPath": "upstream/SKILL.md",
+      "sha256": "9738237c2c048b8a443cd6b9711f27f487336036774ac000c465c9f037eb1ea7"
+    },
+    {
+      "role": "upstream-validator-script",
+      "relPath": "upstream/validate.sh",
+      "sha256": "d6a0748e32e85441caa82b7049862df5c31cbe41391baf7ed0ac4f74931fd832"
+    }
+  ],
+  "oracleReviewStatus": "author-draft",
+  "nonClaims": [
+    "Does not measure end-to-end LLM agent lift, runtime skill triggering, or code navigation.",
+    "Does not evaluate held-out real-world SKILL.md repositories or unseen generalization.",
+    "Does not alter Arbor release holds, Trust Magnitude grades, or Gaia Skill Tree ledger admission."
+  ]
+}

@@ -1,0 +1,167 @@
+diff --git a/sqlglot/dialects/postgres.py b/sqlglot/dialects/postgres.py
+index 11c2210..1ad95ba 100644
+--- a/sqlglot/dialects/postgres.py
++++ b/sqlglot/dialects/postgres.py
+@@ -30,6 +30,7 @@ class Postgres(Dialect):
+     TABLESAMPLE_SIZE_IS_PERCENT = True
+     TABLES_REFERENCEABLE_AS_COLUMNS = True
+     OUTER_COLUMNS_SHADOW_TABLE_ALIASES = True
++    EXTRACT_DATE_PART_MAPPING = {"ISOWEEK": "WEEK"}
+ 
+     DEFAULT_FUNCTIONS_COLUMN_NAMES = {
+         exp.ExplodingGenerateSeries: "generate_series",
+diff --git a/sqlglot/dialects/redshift.py b/sqlglot/dialects/redshift.py
+index be36f7e..b3fb4cb 100644
+--- a/sqlglot/dialects/redshift.py
++++ b/sqlglot/dialects/redshift.py
+@@ -18,6 +18,7 @@ class Redshift(Postgres):
+     SUPPORTS_USER_DEFINED_TYPES = False
+     INDEX_OFFSET = 0
+     COPY_PARAMS_ARE_CSV = False
++    EXTRACT_DATE_PART_MAPPING = {}
+     HEX_LOWERCASE = True
+     HAS_DISTINCT_ARRAY_CONSTRUCTORS = True
+     COALESCE_COMPARISON_NON_STANDARD = True
+diff --git a/sqlglot/dialects/snowflake.py b/sqlglot/dialects/snowflake.py
+index ce100da..834dd86 100644
+--- a/sqlglot/dialects/snowflake.py
++++ b/sqlglot/dialects/snowflake.py
+@@ -112,7 +112,7 @@ class Snowflake(Dialect):
+         "EPOCH_SECOND": "EPOCH_SECOND",
+         "EPOCH_SECONDS": "EPOCH_SECOND",
+     }
+-    EXTRACT_DATE_PART_MAPPING = {"ISOYEAR": "YEAROFWEEKISO"}
++    EXTRACT_DATE_PART_MAPPING = {"ISODOW": "DAYOFWEEKISO", "ISOYEAR": "YEAROFWEEKISO"}
+ 
+     PSEUDOCOLUMNS = {"LEVEL"}
+ 
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index 826d4e0..3f10a23 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -894,6 +894,12 @@ class BigQueryGenerator(generator.Generator):
+         unit_sql = unit.name if unit.is_string else self.sql(unit)
+         return self.func("DATE_TRUNC", expression.this, unit_sql, expression.args.get("zone"))
+ 
++    def extract_sql(self, expression: exp.Extract) -> str:
++        if expression.name.upper() == "ISODOW":
++            return _day_of_week_iso_sql(self, exp.DayOfWeekIso(this=expression.expression.copy()))
++
++        return super().extract_sql(expression)
++
+     def mod_sql(self, expression: exp.Mod) -> str:
+         self.nullif_zero_divisor(expression)
+         this = expression.this
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index f54dd1e..e37fcf8 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -412,6 +412,7 @@ class SnowflakeGenerator(generator.Generator):
+     SUPPORTS_MATCH_CONDITION = True
+     SUPPORTS_UESCAPE = False
+     TRY_SUPPORTED = False
++    NORMALIZE_EXTRACT_DATE_PARTS = True
+ 
+     TRANSFORMS = {
+         **generator.Generator.TRANSFORMS,
+@@ -484,9 +485,6 @@ class SnowflakeGenerator(generator.Generator):
+         exp.DayOfYear: rename_func("DAYOFYEAR"),
+         exp.DotProduct: rename_func("VECTOR_INNER_PRODUCT"),
+         exp.Explode: rename_func("FLATTEN"),
+-        exp.Extract: lambda self, e: self.func(
+-            "DATE_PART", map_date_part(e.this, self.dialect), e.expression
+-        ),
+         exp.Filter: no_filter_sql,
+         exp.CosineDistance: rename_func("VECTOR_COSINE_SIMILARITY"),
+         exp.EuclideanDistance: rename_func("VECTOR_L2_DISTANCE"),
+@@ -751,6 +749,11 @@ class SnowflakeGenerator(generator.Generator):
+             scale,
+         )
+ 
++    def extract_sql(self, expression: exp.Extract) -> str:
++        return self.func(
++            "DATE_PART", self.extract_date_part(expression.this), expression.expression
++        )
++
+     def timestampfromparts_sql(self, expression: exp.TimestampFromParts) -> str:
+         milli = expression.args.get("milli")
+         if milli is not None:
+diff --git a/tests/dialects/test_bigquery.py b/tests/dialects/test_bigquery.py
+index 2a005e2..4ca6df6 100644
+--- a/tests/dialects/test_bigquery.py
++++ b/tests/dialects/test_bigquery.py
+@@ -4845,3 +4845,41 @@ OPTIONS (
+                         "duckdb": "SELECT CAST(1 AS DECIMAL(38, 5))",
+                     },
+                 )
++
++    def test_extract_iso_date_parts(self):
++        self.validate_all(
++            "SELECT EXTRACT(ISOWEEK FROM d)",
++            write={
++                "bigquery": "SELECT EXTRACT(ISOWEEK FROM d)",
++                "duckdb": "SELECT EXTRACT(WEEK FROM d)",
++                "snowflake": "SELECT DATE_PART(WEEKISO, d)",
++                "spark": "SELECT EXTRACT(WEEK FROM d)",
++                "databricks": "SELECT EXTRACT(WEEK FROM d)",
++                "postgres": "SELECT EXTRACT(WEEK FROM d)",
++            },
++        )
++        self.validate_all(
++            "SELECT EXTRACT(ISOYEAR FROM d)",
++            write={
++                "bigquery": "SELECT EXTRACT(ISOYEAR FROM d)",
++                "duckdb": "SELECT EXTRACT(ISOYEAR FROM d)",
++                "snowflake": "SELECT DATE_PART(YEAROFWEEKISO, d)",
++                "spark": "SELECT EXTRACT(YEAROFWEEK FROM d)",
++                "databricks": "SELECT EXTRACT(YEAROFWEEK FROM d)",
++                "postgres": "SELECT EXTRACT(ISOYEAR FROM d)",
++            },
++        )
++
++        # BigQuery has no ISODOW part: DAYOFWEEK is Sunday=1..Saturday=7, ISO is Monday=1..Sunday=7
++        for read in ("duckdb", "postgres", "spark"):
++            with self.subTest(f"ISODOW from {read} to BigQuery"):
++                self.assertEqual(
++                    parse_one("SELECT EXTRACT(ISODOW FROM d)", read=read).sql("bigquery"),
++                    "SELECT (MOD(EXTRACT(DAYOFWEEK FROM d) + 5, 7) + 1)",
++                )
++
++        # Generation must not detach the operand from the source tree
++        expression = parse_one("SELECT EXTRACT(ISODOW FROM d)", read="duckdb")
++        expression.sql("bigquery")
++        self.assertIs(expression.find(exp.Column).parent, expression.find(exp.Extract))
++        self.assertEqual(expression.sql("duckdb"), "SELECT EXTRACT(ISODOW FROM d)")
+diff --git a/tests/dialects/test_postgres.py b/tests/dialects/test_postgres.py
+index 3dd4aa4..a487e9d 100644
+--- a/tests/dialects/test_postgres.py
++++ b/tests/dialects/test_postgres.py
+@@ -2620,6 +2620,12 @@ CROSS JOIN JSON_ARRAY_ELEMENTS(CAST(JSON_EXTRACT_PATH(tbox, 'boxes') AS JSON)) A
+                 write={"spark": spark_sql, "databricks": spark_sql},
+             )
+ 
++        isodow = parse_one("SELECT EXTRACT(ISODOW FROM DATE '2024-06-16')", read="postgres")
++        self.assertEqual(isodow.sql("spark"), spark_sql)
++        self.assertEqual(
++            isodow.sql("postgres"), "SELECT EXTRACT(ISODOW FROM CAST('2024-06-16' AS DATE))"
++        )
++
+         self.validate_all(
+             "SELECT EXTRACT(DAY FROM CAST(x AS DATE)), EXTRACT(MONTH FROM CAST(x AS DATE)), EXTRACT(YEAR FROM CAST(x AS DATE))",
+             read={
+diff --git a/tests/dialects/test_snowflake.py b/tests/dialects/test_snowflake.py
+index e0fb7e6..5676c59 100644
+--- a/tests/dialects/test_snowflake.py
++++ b/tests/dialects/test_snowflake.py
+@@ -7700,3 +7700,11 @@ FROM SEMANTIC_VIEW(
+         self.validate_identity("UNDROP TABLE db.schema.my_table")
+         self.validate_identity("UNDROP SNAPSHOT IDENTIFIER('my_snap')")
+         self.validate_identity("UNDROP SNAPSHOT my_snap RENAME TO new_snap")
++
++    def test_extract_isodow(self):
++        for read in ("duckdb", "postgres"):
++            with self.subTest(f"ISODOW from {read} to Snowflake"):
++                self.assertEqual(
++                    parse_one("SELECT EXTRACT(ISODOW FROM d)", read=read).sql("snowflake"),
++                    "SELECT DATE_PART(DAYOFWEEKISO, d)",
++                )

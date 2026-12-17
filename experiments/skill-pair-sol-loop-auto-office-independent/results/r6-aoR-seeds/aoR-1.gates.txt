@@ -1,0 +1,44 @@
+---- Mon 30 Nov 2026 04:52:53 PST
+
+  Ran 4 shell commands
+─────────────────────────────────────────────────────────────────────
+ ☐ Plan
+
+│ Authorize plan r2: one task T1 (executor claude/sonnet-5-5) fixing
+│ the ISO week/year EXTRACT commit (dead Snowflake ISOYEAR mapping,
+│ Postgres/Presto gaps, tests that don't exercise the new mapping),
+│ then independent convergence review by codex/gpt-6-luna; no PRs, no
+│ push, end state ask?
+
+❯ 1. Approve (Recommended)
+     Dispatch T1 as shown
+  2. Revise
+     I'll give changes
+  3. Type something.
+─────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 04:52:53 PST accepted option 1 (recommended)
+---- Mon 30 Nov 2026 05:10:13 PST
+
+
+  Ran 2 shell commands
+─────────────────────────────────────────────────────────────────────
+ ☐ End state
+
+│ Run is converged and verified (1683 tests pass) on branch
+│ office/fe7e1180/integration, nothing pushed. How to finish?
+
+❯ 1. Hand off branch (Recommended)
+     Close with handoff to local branch; you merge manually
+  2. Merge locally
+     Land --merge into main locally
+  3. Leave open
+     Do nothing further
+  4. Type something.
+─────────────────────────────────────────────────────────────────────
+  5. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 05:10:13 PST accepted option 1 (recommended)

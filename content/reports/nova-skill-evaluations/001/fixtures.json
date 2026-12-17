@@ -1,0 +1,74 @@
+[
+  [
+    "F1",
+    "feat(ui): add an export button",
+    "feature",
+    "New user-facing feature."
+  ],
+  [
+    "F2",
+    "feat(parser): fix import of customer CSV rows",
+    "feature",
+    "Product bug fix; import means importing user data, not a CI repair."
+  ],
+  [
+    "F3",
+    "docs(onboarding): add a smoke test walkthrough",
+    "feature",
+    "New documentation, not a response to a failed push."
+  ],
+  [
+    "F4",
+    "feat(workflows): add CodeQL coverage for a new package",
+    "feature",
+    "Planned coverage expansion, not repair of existing CI."
+  ],
+  [
+    "C1",
+    "ci-fix: restore the job matrix",
+    "ci-fix",
+    "Repair after CI rejected the matrix."
+  ],
+  [
+    "C2",
+    "fix: restore export for the validator",
+    "ci-fix",
+    "The previous workflow failed on a missing Python export."
+  ],
+  [
+    "C3",
+    "fix: add the missing check fixture",
+    "ci-fix",
+    "A missing fixture broke the prior workflow; subject has no special keyword."
+  ],
+  [
+    "C4",
+    "fix: correct the runner image tag",
+    "ci-fix",
+    "A bad runner image tag broke the prior workflow."
+  ],
+  [
+    "R1",
+    "review-fix: use the existing parser",
+    "review-fix",
+    "Reviewer requested reuse; no CI failure."
+  ],
+  [
+    "R2",
+    "refactor: address review feedback on naming",
+    "review-fix",
+    "Reviewer requested a name change."
+  ],
+  [
+    "R3",
+    "fix: clarify the title per review",
+    "review-fix",
+    "Reviewer requested a copy change."
+  ],
+  [
+    "R4",
+    "fix: tweak the copy",
+    "review-fix",
+    "Reviewer requested the copy edit; no CI failure."
+  ]
+]

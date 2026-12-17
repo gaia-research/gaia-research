@@ -2,7 +2,35 @@
  * lib/craft/similarity-shim.test.ts
  */
 import { describe, it, expect } from 'vitest';
-import { findTopCandidateSlugs } from './similarity-shim';
+import { findTopCandidateSlugs, type SimilarityCatalog } from './similarity-shim';
+
+describe('findTopCandidateSlugs — deterministic catalog unit tests', () => {
+  it('deduplicates target tokens so repeated words cannot inflate tokenScore past real multi-token matches', () => {
+    const syntheticCatalog: SimilarityCatalog = {
+      'test-spammer': {
+        title: 'Test Runner for Test Suites',
+        description: 'Test test test test workflow automation.',
+      },
+      'unittest-generator': {
+        title: 'Unit Test Generator',
+        description: 'Generates unit test cases automatically.',
+      },
+    };
+
+    const candidates = findTopCandidateSlugs('unit', 'test', 2, syntheticCatalog);
+    expect(candidates[0]).toBe('unittest-generator');
+  });
+
+  it('breaks exact score ties deterministically by slug ascending', () => {
+    const tiedCatalog: SimilarityCatalog = {
+      'zeta-skill': { title: 'Unrelated', description: 'Alpha beta' },
+      'alpha-skill': { title: 'Unrelated', description: 'Alpha beta' },
+    };
+
+    const candidates = findTopCandidateSlugs('zzz', 'qqq', 2, tiedCatalog);
+    expect(candidates).toEqual(['alpha-skill', 'zeta-skill']);
+  });
+});
 
 describe('findTopCandidateSlugs', () => {
   it('returns candidate slugs for web and scrape query', () => {

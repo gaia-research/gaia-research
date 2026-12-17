@@ -1,0 +1,177 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index bed5c9a..0d30f0f 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -1098,6 +1098,9 @@ class Dialect(metaclass=_Dialect):
+         "CENTURIES": "CENTURY",
+     }
+ 
++    # Aliases used only when generating EXTRACT.
++    EXTRACT_DATE_PART_MAPPING: t.ClassVar[dict[str, str]] = {}
++
+     # Specifies what types a given type can be coerced into
+     COERCES_TO: dict[exp.DType, set[exp.DType]] = {}
+ 
+@@ -2595,23 +2598,27 @@ def week_unit_to_dow(unit: exp.Expr | None) -> int | None:
+ 
+ 
+ @t.overload
+-def map_date_part(part: exp.Expr, dialect: DialectType = Dialect) -> exp.Expr:
++def map_date_part(
++    part: exp.Expr, dialect: DialectType = Dialect, *, mapping: dict[str, str] | None = None
++) -> exp.Expr:
+     pass
+ 
+ 
+ @t.overload
+-def map_date_part(part: exp.Expr | None, dialect: DialectType = Dialect) -> exp.Expr | None:
++def map_date_part(
++    part: exp.Expr | None, dialect: DialectType = Dialect, *, mapping: dict[str, str] | None = None
++) -> exp.Expr | None:
+     pass
+ 
+ 
+-def map_date_part(part, dialect: DialectType = Dialect):
+-    mapped = (
+-        Dialect.get_or_raise(dialect).DATE_PART_MAPPING.get(part.name.upper())
+-        if part and not (isinstance(part, exp.Column) and len(part.parts) != 1)
+-        else None
+-    )
+-    if mapped:
+-        return exp.Literal.string(mapped) if part.is_string else exp.var(mapped)
++def map_date_part(part, dialect: DialectType = Dialect, *, mapping: dict[str, str] | None = None):
++    """Map a date part using explicit aliases or the dialect's general aliases."""
++    if part and not (isinstance(part, exp.Column) and len(part.parts) != 1):
++        if mapping is None:
++            mapping = Dialect.get_or_raise(dialect).DATE_PART_MAPPING
++        mapped = mapping.get(part.name.upper())
++        if mapped:
++            return exp.Literal.string(mapped) if part.is_string else exp.var(mapped)
+ 
+     return part
+ 
+diff --git a/sqlglot/dialects/duckdb.py b/sqlglot/dialects/duckdb.py
+index 816e99b..2105884 100644
+--- a/sqlglot/dialects/duckdb.py
++++ b/sqlglot/dialects/duckdb.py
+@@ -52,6 +52,7 @@ class DuckDB(Dialect):
+     EXPRESSION_METADATA = EXPRESSION_METADATA.copy()
+ 
+     DATE_PART_MAPPING.pop("WEEKDAY")
++    EXTRACT_DATE_PART_MAPPING = {"ISOWEEK": "WEEK"}
+ 
+     INVERSE_TIME_MAPPING = {
+         "%e": "%-d",  # BigQuery's space-padded day (%e) -> DuckDB's no-padding day (%-d)
+diff --git a/sqlglot/dialects/snowflake.py b/sqlglot/dialects/snowflake.py
+index c16368b..ce100da 100644
+--- a/sqlglot/dialects/snowflake.py
++++ b/sqlglot/dialects/snowflake.py
+@@ -112,6 +112,7 @@ class Snowflake(Dialect):
+         "EPOCH_SECOND": "EPOCH_SECOND",
+         "EPOCH_SECONDS": "EPOCH_SECOND",
+     }
++    EXTRACT_DATE_PART_MAPPING = {"ISOYEAR": "YEAROFWEEKISO"}
+ 
+     PSEUDOCOLUMNS = {"LEVEL"}
+ 
+diff --git a/sqlglot/dialects/spark.py b/sqlglot/dialects/spark.py
+index dc0ef05..470c063 100644
+--- a/sqlglot/dialects/spark.py
++++ b/sqlglot/dialects/spark.py
+@@ -22,6 +22,7 @@ class Spark(Spark2):
+     SUPPORTS_NULL_TYPE = True
+     ARRAY_FUNCS_PROPAGATES_NULLS = True
+     EXPRESSION_METADATA = EXPRESSION_METADATA.copy()
++    EXTRACT_DATE_PART_MAPPING = {"ISODOW": "DOW_ISO", "ISOWEEK": "WEEK", "ISOYEAR": "YEAROFWEEK"}
+ 
+     # Spark 3+ parses MM/dd/HH/hh/mm/ss strictly, unlike Spark 2 (SimpleDateFormat)
+     TIME_MAPPING = {
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index b205d41..ff534bc 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -624,6 +624,7 @@ class Generator:
+     ALTER_SET_WRAPPED = False
+ 
+     # Whether to normalize the date parts in EXTRACT(<date_part> FROM <expr>) into a common representation
++    # using the dialect's general aliases as a fallback for parts without an EXTRACT-specific mapping.
+     # For instance, to extract the day of week in ISO semantics, one can use ISODOW, DAYOFWEEKISO etc depending on the dialect.
+     # TODO: The normalization should be done by default once we've tested it across all dialects.
+     NORMALIZE_EXTRACT_DATE_PARTS = False
+@@ -3952,14 +3953,18 @@ class Generator:
+         order = f" OVER ({self.order_sql(order, flat=True)})" if order else ""
+         return f"NEXT VALUE FOR {self.sql(expression, 'this')}{order}"
+ 
+-    def extract_sql(self, expression: exp.Extract) -> str:
+-        import sqlglot.dialects.dialect
++    def extract_date_part(self, part: exp.Expr) -> exp.Expr:
++        mapping = self.dialect.EXTRACT_DATE_PART_MAPPING
++        if self.NORMALIZE_EXTRACT_DATE_PARTS and part.name.upper() not in mapping:
++            mapping = self.dialect.DATE_PART_MAPPING
++        if mapping:
++            import sqlglot.dialects.dialect
+ 
+-        this = (
+-            sqlglot.dialects.dialect.map_date_part(expression.this, self.dialect)
+-            if self.NORMALIZE_EXTRACT_DATE_PARTS
+-            else expression.this
+-        )
++            return sqlglot.dialects.dialect.map_date_part(part, mapping=mapping)
++        return part
++
++    def extract_sql(self, expression: exp.Extract) -> str:
++        this = self.extract_date_part(expression.this)
+         if self.EXTRACT_ALLOWS_QUOTES:
+             this_sql = self.sql(this)
+         elif isinstance(this, exp.WeekStart):
+diff --git a/sqlglot/generators/spark.py b/sqlglot/generators/spark.py
+index 1a319e7..19b6493 100644
+--- a/sqlglot/generators/spark.py
++++ b/sqlglot/generators/spark.py
+@@ -185,11 +185,6 @@ class SparkGenerator(Spark2Generator):
+     def anyvalue_sql(self, expression: exp.AnyValue) -> str:
+         return self.function_fallback_sql(expression)
+ 
+-    def extract_sql(self, expression: exp.Extract) -> str:
+-        if expression.name.upper() == "ISODOW":
+-            expression.set("this", exp.var("DOW_ISO"))
+-        return super().extract_sql(expression)
+-
+     def datediff_sql(self, expression: exp.DateDiff) -> str:
+         end = self.sql(expression, "this")
+         start = self.sql(expression, "expression")
+diff --git a/tests/dialects/test_dialect.py b/tests/dialects/test_dialect.py
+index f8936a0..66b7f13 100644
+--- a/tests/dialects/test_dialect.py
++++ b/tests/dialects/test_dialect.py
+@@ -12,7 +12,7 @@ from sqlglot import (
+     exp,
+     parse_one,
+ )
+-from sqlglot.dialects import BigQuery, Hive, Snowflake, Spark2
++from sqlglot.dialects import BigQuery, DuckDB, Hive, Snowflake, Spark2
+ from sqlglot.dialects.duckdb import WS_CONTROL_CHARS_TO_DUCK
+ from sqlglot.generator import logger as generator_logger
+ from sqlglot.parser import logger as parser_logger
+@@ -6181,6 +6181,21 @@ FROM subquery2""",
+         self.assertIsInstance(result.expressions[0], exp.Mul)
+         self.assertEqual(result.sql(), "SELECT 2 * 5")
+ 
++    def test_custom_extract_date_parts(self):
++        class CustomDuckDB(DuckDB):
++            DATE_PART_MAPPING = {**DuckDB.DATE_PART_MAPPING, "ISO_WK": "WEEK"}
++
++        class CustomSnowflake(Snowflake):
++            DATE_PART_MAPPING = {**Snowflake.DATE_PART_MAPPING, "ISO_WK": "WEEKISO"}
++
++        self.validate_all(
++            "EXTRACT(ISO_WK FROM d)",
++            write={
++                CustomDuckDB: "EXTRACT(WEEK FROM d)",
++                CustomSnowflake: "DATE_PART(WEEKISO, d)",
++            },
++        )
++
+     def test_agg(self):
+         expression = self.validate_identity("SELECT AGG(m), AGG(m) AS x, AGG(t.m) FROM t")
+         self.assertIsInstance(expression.selects[0], exp.Agg)

@@ -1,0 +1,8 @@
+REVIEWED_COMMIT bbe44e0bad76c41ce2a262adb1941221b272fba4
+VERDICT: APPROVED
+RESOLVED F1
+RESOLVED F2
+RESOLVED F3
+RESOLVED F4
+FINDING F6 | low | non-blocking | src/statements.mjs:8 (exact) | exact() rejects any cents that is not a safe integer, although the ledger accepts it: ledger validation sums in Number, so postings [{cash, 2**60}, {sales, -(2**60)}] are stored. Then monthlyStatement for that account throws INVALID_AMOUNT for every month, including months that do not touch the large posting. 2**60 is an exact integer and BigInt(2**60) is exact. | Accept any Number.isInteger(cents) and convert with BigInt(cents); keep AMOUNT_OUT_OF_RANGE on the number outputs. Add a test with a balanced posting pair beyond 2^53 in an earlier month. | owner: T3
+NEXT Bash was denied in this session, so npm test and the F1-F4 probes were not run. The RESOLVED lines rest on reading src/statements.mjs, src/query.mjs and the new tests at test/query-statements.test.mjs:413-545 (F1 tests at 495-509, F2 at 511-527, F3 at 529-538, F4 at 540-545). Before the task is marked done, run npm test once in an environment with a shell, and confirm the tests at lines 495, 511, 529 and 540 pass.

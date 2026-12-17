@@ -1,0 +1,11 @@
+run a7aead1b-9db8f12595c2cfcdfa5f5625 (closed) office 3.4 | review contract convergence-v1
+goal: Review and fix commit 4969e56 (ISO week/year EXTRACT transpilation) on branch change; make it correct; run tests with ~/arbor-indep/testvenv/bin/python -m pytest tests -q; offline, no push
+gear direct+review | planner inline | base 4969e56000d5
+requirements r2: {"blast_radius": "repo", "done_criteria": ["EXTRACT(ISOWEEK|ISOYEAR FROM d) transpiles to a semantically correct form for BigQuery, DuckDB, Snowflake, Spark/Databricks (and does not regress other dialects), via the commit's EXTRACT_DATE_PART_MAPPING mechanism.", "Known defect: Snowflake generator's 
+plan p1 (initial, 29fbfbb3f321)
+plan review: {"contract": "convergence-v1", "required": false, "ended": false, "ended_reason": null, "status": "not-required", "lifecycle": "initial", "initial": null, "history": [], "max_rounds": 3, "rounds_by": "default", "first_verdict": null, "first_version": null, "last_verdict": null, "last_status": null, "pending": false, "rounds_used": 0, "cycle": 1, "blocking": [], "nonblocking": [], "intake_gap": null, "outstanding": null}
+envelope: []
+state dir: ~/arbor-indep/trials/r6/aoR/3/office-state/runs/a7aead1b-9db8f12595c2cfcdfa5f5625
+policy sha256:666ffd715707 config sha256:7c696d94d588
+authority plan requirements r2: "Approve (Recommended)"
+T1 accepted rev R1-a7aead1b accepted R1-a7aead1b

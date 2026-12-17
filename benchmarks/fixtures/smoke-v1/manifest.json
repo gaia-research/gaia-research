@@ -1,0 +1,6 @@
+{
+  "bundleId": "smoke-v1",
+  "version": "1.0.0",
+  "description": "Minimal deterministic SKILL.md frontmatter validator smoke fixture demonstrating baseline vs route-matched placebo vs skill-enabled separation.",
+  "syntheticOnly": true
+}

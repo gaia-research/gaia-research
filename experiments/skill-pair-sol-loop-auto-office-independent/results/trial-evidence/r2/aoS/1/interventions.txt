@@ -1,0 +1,3 @@
+plan approved (option 1)
+23:27 operator error: a pkill of 'office wait' aimed at the stalled aoR/2 also killed this run's orchestrator-side 'office wait' once
+landing: option 1 leave integration branch

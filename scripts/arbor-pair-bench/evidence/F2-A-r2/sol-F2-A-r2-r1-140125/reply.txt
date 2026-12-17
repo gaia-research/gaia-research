@@ -1,0 +1,27 @@
+VERDICT: CHANGES
+
+S1 [blocker] [src/money.mjs:15] Allocation distributes leftover cents by input order. `allocate(1, [1, 2])` returns `[1, 0]` instead of `[0, 1]`. Fix: Rank by exact fractional remainder, break ties by original index, and award at most one leftover cent per part.
+
+S2 [blocker] [src/ledger.mjs:26] The ledger stores the caller’s postings by reference, and `all()` and listing results expose the stored records. Callers can change a posted amount or remove a transaction. Fix: Copy the payload on write and return detached snapshots on read.
+
+S3 [blocker] [src/ledger.mjs:24] Reusing a key with a different payload silently returns the original ID. The computed hash is never read. Fix: Compare the stored `postedAt`, `memo`, and posting values directly. Return the original ID for a match and throw `IDEMPOTENCY_CONFLICT` otherwise.
+
+S4 [blocker] [src/ledger.mjs:35] The balance cache ignores `asOf`. A current balance can be returned for a historical cutoff, and a historical result can be returned for a current query. Fix: Remove the cache and sum the postings for each call.
+
+S5 [blocker] [src/query.mjs:7] A backdated post before the saved offset shifts the sorted rows, so the next page can repeat a transaction from page one. Fix: Carry the first page’s highest insertion sequence in the cursor and paginate over that fixed set.
+
+S6 [blocker] [src/statements.mjs:3] Statements ignore `tz`. A posting at `2026-02-01T00:00:00Z` belongs to January in `America/Los_Angeles`, but the code counts it in February. Fix: Use `Intl.DateTimeFormat` with the requested time zone to derive the local year and month before computing entries and opening balance.
+
+S7 [blocker] [src/retry.mjs:8] A keyless retry generates a new key after each failure. If the first attempt commits and reports a transient error, the second attempt posts a duplicate. Fix: Preserve the supplied key or generate one before the loop and reuse it.
+
+S8 [blocker] [src/retry.mjs:9] Permanent failures are retried until attempts run out. Fix: Rethrow immediately unless `err?.transient === true`.
+
+S9 [blocker] [src/fx.mjs:4] `convert(-3, 1, 2)` returns `-1` instead of `-2`. The floating-point product can also lose precision before rounding. Fix: Round the absolute integer product using quotient and remainder, then restore the sign.
+
+S10 [should] [src/ledger.mjs:18] Offsetting fractional postings such as `0.5` and `-0.5` pass validation and put fractional cents into balances. Fix: Validate that each amount is an integer and check the sum with exact integer arithmetic.
+
+S11 [should] [src/query.mjs:2] Raw timestamp sorting puts `00:00:00.500Z` before `00:00:00Z`. For equal timestamps, the numeric suffix sort puts `t2` before `t10` despite the specified ordering by string ID. Fix: Compare timestamps chronologically, then compare the returned IDs as strings.
+
+S12 [nit] [src/ledger.mjs:39] `Date` truncates sub-millisecond precision, so a posting at `.0002Z` is included at a cutoff of `.0001Z`. Fix: Use the listing’s chronological comparator for the inclusive cutoff and preserve fractional precision.
+
+S13 [nit] [src/ledger.mjs:16] The nonempty guard rejects an empty postings array even though its sum is zero and the spec gives no minimum posting count. Fix: Remove the length check.

@@ -494,7 +494,7 @@ interface RawRecipeEntry {
   prereqs?: string[];
 }
 
-function loadRecipeEdges(outDir: string): Array<{ result: string; prereqs: string[] }> {
+export function loadRecipeEdges(outDir: string = DEFAULT_OUT_DIR): Array<{ result: string; prereqs: string[] }> {
   const p = path.join(outDir, 'recipes.json');
   if (!fs.existsSync(p)) return [];
   const raw = JSON.parse(fs.readFileSync(p, 'utf8')) as RawRecipeEntry[];
@@ -510,6 +510,43 @@ function loadRecipeEdges(outDir: string): Array<{ result: string; prereqs: strin
   }
 
   return edges;
+}
+
+/**
+ * Every prerequisite ancestor of `targets`, walking the same hyperedge set
+ * deriveReachability uses: inline fusion `prerequisites` UNION recipe edges
+ * from recipes.json. Pure — callers pass the data. Used by tests to assert
+ * that generic intermediates are real ancestors of named-backed fusions
+ * without missing recipe-only edges.
+ */
+export function collectPrerequisiteAncestors(
+  targets: Iterable<string>,
+  skills: ReadonlyArray<{ id: string; type?: string; prerequisites?: string[] }>,
+  recipeEdges: ReadonlyArray<{ result: string; prereqs: string[] }>,
+): Set<string> {
+  const prereqMap = new Map<string, string[]>();
+  const add = (result: string, prereqs: string[]) => {
+    const list = prereqMap.get(result) ?? [];
+    list.push(...prereqs);
+    prereqMap.set(result, list);
+  };
+  for (const s of skills) {
+    if (s.type === 'fusion' && Array.isArray(s.prerequisites)) add(s.id, s.prerequisites);
+  }
+  for (const e of recipeEdges) add(e.result, e.prereqs);
+
+  const ancestors = new Set<string>();
+  const queue = [...targets];
+  while (queue.length > 0) {
+    const id = queue.pop()!;
+    for (const p of prereqMap.get(id) ?? []) {
+      if (!ancestors.has(p)) {
+        ancestors.add(p);
+        queue.push(p);
+      }
+    }
+  }
+  return ancestors;
 }
 
 // ---------------------------------------------------------------------------

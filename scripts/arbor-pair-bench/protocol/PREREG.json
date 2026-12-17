@@ -1,0 +1,24 @@
+{
+ "preregistered_at": "2026-11-29T09:27:59Z",
+ "statement": "Protocol v2.1 is pre-registered as of this file. No anchor, oracle-hint or treatment run for fixture R exists before this timestamp.",
+ "sha256": {
+  "protocol/PROTOCOL-v2.md": "2d344d81485ec79822529888611545488d62ec1f0e23f331ca203fffc48bb89e",
+  "protocol/opus-review-1.md": "b12cc46c2f061a41bb6b7ccaa57ee4bccca9c3cb58d93758b9f97ac1d06ee7eb",
+  "protocol/opus-response-1.md": "d48e28adafc7445e10f125edf8770ac2394c4a531dedff522faf631b681b987d",
+  "protocol/task-R.txt": "72a8f91495e6112d94063e8a27e7d7e0749f57dc95e905377f4596b03b60fd8a",
+  "schemas/failure-record.schema.json": "5874c6d2a39932148923f6508499b1feecda5335f0b8f59db4f8767356fa9fa5",
+  "fixtures/R/POOL.json": "e1108f60abc280888144e0f1ac173563933d4de56947e5f18e4d46cf051e8732",
+  "fixtures/R/HINTS.json": "70c850713dbdde7abe5769318a0ab24b7420d80c3f079a798a023d4a47aae788",
+  "fixtures/R/candidates/R1.hashes.json": "f7433dc22e4687a5e8e39a784eb0670aad010ef7615b7fcbb2837b2023ab1b5f",
+  "fixtures/R/eval/accept.test.mjs": "2f509d3a3628a4aeef3552b55f4ba80be0a96fcdefdb6af0f671f1a8c1a27a43",
+  "fixtures/R/eval/run-eval.mjs": "f3c0d1b99f6bf077ec0da35eaa958e50da025a66957c42ab7181d13924cf8eec",
+  "fixtures/R/ref/docs/SPEC.md": "7ab866d111bf9267a16172624684bd1dd31bc0cb12e6fbc48c03d6cf49d8f95d",
+  "fixtures/R/candidates/R1.bundle": "99dfbee4a07e5e3074c8835824a9d1f9016e1fd6b0d20f286235c6f0b793e7ac",
+  "fixtures/R/candidates/H18.bundle": "d9d5fee0889a1b4fb7f4a3c95194db02be035391ec6214644e7a5ec4d251aef8",
+  "bin/pair-trial": "a604a1d39f3327e0b57ee5f819d419a93a4c7b2af42478cd74b5e2f62f65c29b",
+  "bin/snapshotter": "d08f3e9b702d601f87dd4ee7202dbcd1753f1e134cf4f0eb3e9c343faa7fc995",
+  "bin/pair-preflight": "2c7e7ea5b553e47b09ee12d131c7ad3267ae5d2ddf4dc0921a0684b0a1f4e29b",
+  "bin/rollout-facts": "208b9f53f72ef44bc244d3540622c1f9912c0b34ba1e8ac03df69dc2769a9385",
+  "bin/activation-probe": "54a37bcd425b3f757d3d15d8ab7e8d1a5929f80def43c74ade3e55aa3e2d5bbe"
+ }
+}

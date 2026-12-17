@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/postgres.py b/sqlglot/dialects/postgres.py
+index 11c221078..1ad95bacb 100644
+--- a/sqlglot/dialects/postgres.py
++++ b/sqlglot/dialects/postgres.py
+@@ -30,6 +30,7 @@ class Postgres(Dialect):
+     TABLESAMPLE_SIZE_IS_PERCENT = True
+     TABLES_REFERENCEABLE_AS_COLUMNS = True
+     OUTER_COLUMNS_SHADOW_TABLE_ALIASES = True
++    EXTRACT_DATE_PART_MAPPING = {"ISOWEEK": "WEEK"}
+ 
+     DEFAULT_FUNCTIONS_COLUMN_NAMES = {
+         exp.ExplodingGenerateSeries: "generate_series",

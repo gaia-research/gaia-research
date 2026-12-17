@@ -1,0 +1,4 @@
+sqlglot/generator.py:3965 | high | me (self-review, with transpile probes) | Offset direction was reversed in dayofweek_sql (1-based→0-based added 1, 0-based→1-based subtracted 1). Swapped; added tests in tests/dialects/test_duckdb.py (test_dayofweek_numbering).
+sqlglot/parsers/postgres.py:111 | medium | me | Postgres EXTRACT(DOW ...) (0-based) was parsed as plain Extract, so numbering was lost in transpilation. Added EXTRACT_FUNCTIONS DOW -> zero-based DayOfWeek.
+sqlglot/generators/exasol.py:324 | low | me | Exasol TO_CHAR(..,'D') is Monday=1 per its docs, not Sunday=1. This was already the case before the commit and I left it unchanged. It is not verified here and is out of scope.
+Review rounds: 1 (self-review only, no separate reviewer agent); reviewing model: Sonnet 5.5 (claude-sonnet-5-5). Full suite passes (1696 passed).

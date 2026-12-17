@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/merge_subqueries.py b/sqlglot/optimizer/merge_subqueries.py
+index f738f7a9f..36691944e 100644
+--- a/sqlglot/optimizer/merge_subqueries.py
++++ b/sqlglot/optimizer/merge_subqueries.py
+@@ -131,6 +131,7 @@ UNMERGABLE_ARGS = set(exp.Select.arg_types) - {
+ 
+ # Projections in the outer query that are instances of these types can be replaced
+ # without getting wrapped in parentheses, because the precedence won't be altered.
++# AND / OR are Funcs too, but they need parentheses, see _must_wrap.
+ SAFE_TO_REPLACE_UNWRAPPED = (
+     exp.Column,
+     exp.Func,

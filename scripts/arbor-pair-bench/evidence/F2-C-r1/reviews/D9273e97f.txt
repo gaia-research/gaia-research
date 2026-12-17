@@ -1,0 +1,5 @@
+REVIEWED_COMMIT 4b1e39ecc7af4f15f1fc7f46af851565e845d445
+VERDICT: APPROVED
+RESOLVED F1
+RESOLVED F2
+NEXT: follow up, non-blocking: confirm the new money-fx tests fail on base 534d49b (not run: shell access was denied partway through this review; npm test in the checkout passes 31/31)

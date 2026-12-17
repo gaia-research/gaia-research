@@ -1,0 +1,261 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index 0d30f0f..6884861 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -1099,7 +1099,7 @@ class Dialect(metaclass=_Dialect):
+     }
+ 
+     # Aliases used only when generating EXTRACT.
+-    EXTRACT_DATE_PART_MAPPING: t.ClassVar[dict[str, str]] = {}
++    EXTRACT_DATE_PART_MAPPING: dict[str, str] = {}
+ 
+     # Specifies what types a given type can be coerced into
+     COERCES_TO: dict[exp.DType, set[exp.DType]] = {}
+diff --git a/sqlglot/dialects/hive.py b/sqlglot/dialects/hive.py
+index 820880e..dd4d0a6 100644
+--- a/sqlglot/dialects/hive.py
++++ b/sqlglot/dialects/hive.py
+@@ -21,6 +21,7 @@ class Hive(Dialect):
+     IDENTIFIERS_CAN_START_WITH_DIGIT = True
+     SUPPORTS_USER_DEFINED_TYPES = False
+     SAFE_DIVISION = True
++    EXTRACT_DATE_PART_MAPPING = {"ISOWEEK": "WEEK"}
+     COLUMN_ALIAS_PRECEDENCE = {
+         exp.Having: AliasPrecedence.SOURCE,
+         exp.Qualify: AliasPrecedence.SOURCE,
+diff --git a/sqlglot/dialects/postgres.py b/sqlglot/dialects/postgres.py
+index 11c2210..35dee8c 100644
+--- a/sqlglot/dialects/postgres.py
++++ b/sqlglot/dialects/postgres.py
+@@ -15,6 +15,8 @@ class Postgres(Dialect):
+     # Normalizing `x IS NOT NULL` to `NOT x IS NULL` is unsafe due to row values,
+     # e.g. `ROW(1, NULL) IS NOT NULL` is false whereas `NOT ROW(1, NULL) IS NULL` is true
+     NORMALIZE_NOT_NULL = False
++    # Postgres' WEEK is the ISO 8601 week
++    EXTRACT_DATE_PART_MAPPING = {"ISOWEEK": "WEEK"}
+     TYPED_DIVISION = True
+     CONCAT_COALESCE = True
+     CONCAT_WS_COALESCE = True
+diff --git a/sqlglot/dialects/presto.py b/sqlglot/dialects/presto.py
+index c2fd733..69ab139 100644
+--- a/sqlglot/dialects/presto.py
++++ b/sqlglot/dialects/presto.py
+@@ -24,6 +24,12 @@ class Presto(Dialect):
+     TYPED_DIVISION = True
+     TABLESAMPLE_SIZE_IS_PERCENT = True
+     LOG_BASE_FIRST: bool | None = None
++    # Presto's DAY_OF_WEEK (Monday=1) and WEEK are ISO 8601, and YEAR_OF_WEEK is the ISO year
++    EXTRACT_DATE_PART_MAPPING = {
++        "ISODOW": "DAY_OF_WEEK",
++        "ISOWEEK": "WEEK",
++        "ISOYEAR": "YEAR_OF_WEEK",
++    }
+     SUPPORTS_LIMIT_ALL = True
+     COLUMN_ALIAS_PRECEDENCE = {
+         exp.Having: AliasPrecedence.SOURCE,
+diff --git a/sqlglot/dialects/snowflake.py b/sqlglot/dialects/snowflake.py
+index ce100da..834dd86 100644
+--- a/sqlglot/dialects/snowflake.py
++++ b/sqlglot/dialects/snowflake.py
+@@ -112,7 +112,7 @@ class Snowflake(Dialect):
+         "EPOCH_SECOND": "EPOCH_SECOND",
+         "EPOCH_SECONDS": "EPOCH_SECOND",
+     }
+-    EXTRACT_DATE_PART_MAPPING = {"ISOYEAR": "YEAROFWEEKISO"}
++    EXTRACT_DATE_PART_MAPPING = {"ISODOW": "DAYOFWEEKISO", "ISOYEAR": "YEAROFWEEKISO"}
+ 
+     PSEUDOCOLUMNS = {"LEVEL"}
+ 
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index 1bf4e5a..8f4129c 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -626,6 +626,15 @@ class ClickHouseGenerator(generator.Generator):
+         regex = self.func("CONCAT", "'(?i)'", expression.expression)
+         return self.func("match", expression.this, regex)
+ 
++    def extract_sql(self, expression: exp.Extract) -> str:
++        part = expression.name.upper()
++        if part == "ISOWEEK":
++            return self.sql(exp.WeekOfYear(this=expression.expression))
++        if part == "ISOYEAR":
++            return self.sql(exp.YearOfWeekIso(this=expression.expression))
++
++        return super().extract_sql(expression)
++
+     def datatype_sql(self, expression: exp.DataType) -> str:
+         # String is the standard ClickHouse type, every other variant is just an alias.
+         # Additionally, any supplied length parameter will be ignored.
+diff --git a/sqlglot/generators/mysql.py b/sqlglot/generators/mysql.py
+index 91c1fef..ad054b9 100644
+--- a/sqlglot/generators/mysql.py
++++ b/sqlglot/generators/mysql.py
+@@ -691,6 +691,9 @@ class MySQLGenerator(generator.Generator):
+         if unit and unit.lower() == "epoch":
+             return self.func("UNIX_TIMESTAMP", expression.expression)
+ 
++        if unit.upper() == "ISOWEEK":
++            return self.func("WEEKOFYEAR", expression.expression)
++
+         return super().extract_sql(expression)
+ 
+     def datatype_sql(self, expression: exp.DataType) -> str:
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index f54dd1e..9adb7e5 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -383,6 +383,7 @@ class SnowflakeGenerator(generator.Generator):
+     MERGE_ALL_BY_NAME = True
+     SINGLE_STRING_INTERVAL = True
+     CAST_TO_INT_ROUNDS = True
++    NORMALIZE_EXTRACT_DATE_PARTS = True
+     JOIN_HINTS = False
+     TABLE_HINTS = False
+     QUERY_HINTS = False
+@@ -485,7 +486,7 @@ class SnowflakeGenerator(generator.Generator):
+         exp.DotProduct: rename_func("VECTOR_INNER_PRODUCT"),
+         exp.Explode: rename_func("FLATTEN"),
+         exp.Extract: lambda self, e: self.func(
+-            "DATE_PART", map_date_part(e.this, self.dialect), e.expression
++            "DATE_PART", self.extract_date_part(e.this), e.expression
+         ),
+         exp.Filter: no_filter_sql,
+         exp.CosineDistance: rename_func("VECTOR_COSINE_SIMILARITY"),
+diff --git a/sqlglot/generators/tsql.py b/sqlglot/generators/tsql.py
+index b905a0b..0ffe120 100644
+--- a/sqlglot/generators/tsql.py
++++ b/sqlglot/generators/tsql.py
+@@ -26,6 +26,7 @@ from collections import defaultdict
+ 
+ DATE_PART_UNMAPPING = {
+     "WEEKISO": "ISO_WEEK",
++    "ISOWEEK": "ISO_WEEK",
+     "DAYOFWEEK": "WEEKDAY",
+     "TIMEZONE_MINUTE": "TZOFFSET",
+ }
+diff --git a/tests/dialects/test_dialect.py b/tests/dialects/test_dialect.py
+index 66b7f13..55e1394 100644
+--- a/tests/dialects/test_dialect.py
++++ b/tests/dialects/test_dialect.py
+@@ -12,7 +12,7 @@ from sqlglot import (
+     exp,
+     parse_one,
+ )
+-from sqlglot.dialects import BigQuery, DuckDB, Hive, Snowflake, Spark2
++from sqlglot.dialects import BigQuery, DuckDB, Hive, Postgres, Snowflake, Spark2
+ from sqlglot.dialects.duckdb import WS_CONTROL_CHARS_TO_DUCK
+ from sqlglot.generator import logger as generator_logger
+ from sqlglot.parser import logger as parser_logger
+@@ -6183,19 +6183,110 @@ FROM subquery2""",
+ 
+     def test_custom_extract_date_parts(self):
+         class CustomDuckDB(DuckDB):
+-            DATE_PART_MAPPING = {**DuckDB.DATE_PART_MAPPING, "ISO_WK": "WEEK"}
++            DATE_PART_MAPPING = {**DuckDB.DATE_PART_MAPPING, "ISO_WK": "WEEK", "WK2": "WEEK"}
++            EXTRACT_DATE_PART_MAPPING = {**DuckDB.EXTRACT_DATE_PART_MAPPING, "ISO_WK": "ISOYEAR"}
+ 
+         class CustomSnowflake(Snowflake):
+             DATE_PART_MAPPING = {**Snowflake.DATE_PART_MAPPING, "ISO_WK": "WEEKISO"}
++            EXTRACT_DATE_PART_MAPPING = {
++                **Snowflake.EXTRACT_DATE_PART_MAPPING,
++                "ISO_WK": "YEAROFWEEKISO",
++            }
++
++        class CustomPostgres(Postgres):
++            DATE_PART_MAPPING = {**Postgres.DATE_PART_MAPPING, "ISO_WK": "YEAR"}
++            EXTRACT_DATE_PART_MAPPING = {**Postgres.EXTRACT_DATE_PART_MAPPING, "ISO_WK": "WEEK"}
+ 
++        # EXTRACT_DATE_PART_MAPPING takes precedence over DATE_PART_MAPPING when normalizing
+         self.validate_all(
+             "EXTRACT(ISO_WK FROM d)",
++            write={
++                CustomDuckDB: "EXTRACT(ISOYEAR FROM d)",
++                CustomSnowflake: "DATE_PART(YEAROFWEEKISO, d)",
++                # Postgres doesn't normalize, so only the EXTRACT-specific mapping applies
++                CustomPostgres: "EXTRACT(WEEK FROM d)",
++            },
++        )
++
++        # Parts without an EXTRACT-specific mapping fall back to DATE_PART_MAPPING when normalizing
++        self.validate_all(
++            "EXTRACT(WK2 FROM d)",
+             write={
+                 CustomDuckDB: "EXTRACT(WEEK FROM d)",
+-                CustomSnowflake: "DATE_PART(WEEKISO, d)",
++                CustomPostgres: "EXTRACT(WK2 FROM d)",
+             },
+         )
+ 
++        # Inherited EXTRACT-specific mappings are preserved by the custom dialects
++        self.validate_all(
++            "EXTRACT(ISOYEAR FROM d)",
++            write={
++                CustomSnowflake: "DATE_PART(YEAROFWEEKISO, d)",
++                CustomPostgres: "EXTRACT(ISOYEAR FROM d)",
++            },
++        )
++
++    def test_extract_iso_week_and_year(self):
++        self.validate_all(
++            "SELECT EXTRACT(ISOWEEK FROM d)",
++            read={"bigquery": "SELECT EXTRACT(ISOWEEK FROM d)"},
++            write={
++                "bigquery": "SELECT EXTRACT(ISOWEEK FROM d)",
++                "snowflake": "SELECT DATE_PART(WEEKISO, d)",
++                "duckdb": "SELECT EXTRACT(WEEK FROM d)",
++                "postgres": "SELECT EXTRACT(WEEK FROM d)",
++                "redshift": "SELECT EXTRACT(WEEK FROM d)",
++                "presto": "SELECT EXTRACT(WEEK FROM d)",
++                "trino": "SELECT EXTRACT(WEEK FROM d)",
++                "athena": "SELECT EXTRACT(WEEK FROM d)",
++                "spark": "SELECT EXTRACT(WEEK FROM d)",
++                "databricks": "SELECT EXTRACT(WEEK FROM d)",
++                "hive": "SELECT EXTRACT(WEEK FROM d)",
++                "tsql": "SELECT DATEPART(ISO_WEEK, d)",
++                "mysql": "SELECT WEEKOFYEAR(d)",
++                "clickhouse": "SELECT toISOWeek(d)",
++            },
++        )
++        self.validate_all(
++            "SELECT EXTRACT(ISOYEAR FROM d)",
++            read={"bigquery": "SELECT EXTRACT(ISOYEAR FROM d)"},
++            write={
++                "bigquery": "SELECT EXTRACT(ISOYEAR FROM d)",
++                "snowflake": "SELECT DATE_PART(YEAROFWEEKISO, d)",
++                "duckdb": "SELECT EXTRACT(ISOYEAR FROM d)",
++                "postgres": "SELECT EXTRACT(ISOYEAR FROM d)",
++                "presto": "SELECT EXTRACT(YEAR_OF_WEEK FROM d)",
++                "trino": "SELECT EXTRACT(YEAR_OF_WEEK FROM d)",
++                "athena": "SELECT EXTRACT(YEAR_OF_WEEK FROM d)",
++                "spark": "SELECT EXTRACT(YEAROFWEEK FROM d)",
++                "databricks": "SELECT EXTRACT(YEAROFWEEK FROM d)",
++                "clickhouse": "SELECT toISOYear(d)",
++            },
++        )
++
++        self.validate_all(
++            "SELECT EXTRACT(ISODOW FROM d)",
++            read={
++                "duckdb": "SELECT EXTRACT(ISODOW FROM d)",
++                "postgres": "SELECT EXTRACT(ISODOW FROM d)",
++            },
++            write={
++                "duckdb": "SELECT EXTRACT(ISODOW FROM d)",
++                "postgres": "SELECT EXTRACT(ISODOW FROM d)",
++                "snowflake": "SELECT DATE_PART(DAYOFWEEKISO, d)",
++                "presto": "SELECT EXTRACT(DAY_OF_WEEK FROM d)",
++                "trino": "SELECT EXTRACT(DAY_OF_WEEK FROM d)",
++                "athena": "SELECT EXTRACT(DAY_OF_WEEK FROM d)",
++                "spark": "SELECT EXTRACT(DOW_ISO FROM d)",
++                "databricks": "SELECT EXTRACT(DOW_ISO FROM d)",
++            },
++        )
++
++        # Parts are not mutated while generating, so the same tree can be reused
++        expression = parse_one("SELECT EXTRACT(ISOYEAR FROM d)", read="bigquery")
++        self.assertEqual(expression.sql("spark"), "SELECT EXTRACT(YEAROFWEEK FROM d)")
++        self.assertEqual(expression.sql("bigquery"), "SELECT EXTRACT(ISOYEAR FROM d)")
++
+     def test_agg(self):
+         expression = self.validate_identity("SELECT AGG(m), AGG(m) AS x, AGG(t.m) FROM t")
+         self.assertIsInstance(expression.selects[0], exp.Agg)

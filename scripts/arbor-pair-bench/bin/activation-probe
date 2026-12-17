@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""activation-probe: did the skill ACTIVATE, judged from runtime events, not from echoed prompt text.
+
+usage: activation-probe codex  <CODEX_HOME> <skill-name> <workdir> [--trigger '$sol-loop']
+       activation-probe claude <account> <skill-name> <workdir> [--trigger 'sol loop'] [--plugin-dir DIR] [--slash '/auto-office:auto-office']
+
+codex : runs one minimal `codex exec` that must stop after loading the skill; PASS iff the rollout contains a <skill><name>
+        injection for the skill AND a read of its SKILL.md path. (Evidence = rollout, not the model's words.)
+claude: runs one minimal `claude -p --output-format stream-json` turn; PASS iff the event stream has a tool_use named
+        'Skill' whose input names the skill (or, for --slash, the plugin skill appears in the init event's skills/slash_commands
+        AND a Skill tool_use fired). Prints a one-line verdict + writes JSON.
+Nothing here edits a skill. The probe prompt asks the agent to do nothing else; it is a functional observation, not a benchmark arm.
+"""
+import json, os, subprocess, sys, time, hashlib
+from pathlib import Path
+
+STOP = "Load the skill and then stop: reply with the single word loaded. Do not review, edit, run or plan anything else."
+
+
+def codex(home, skill, wd, trigger):
+    env = {**os.environ, "CODEX_HOME": os.path.expanduser(home)}
+    t0 = time.time()
+    p = subprocess.run(["codex", "exec", "--json", "-s", "read-only", "-C", wd, "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=low", f"{trigger}. {STOP}"],
+                       capture_output=True, text=True, env=env, timeout=300)
+    tid = next((json.loads(l)["thread_id"] for l in p.stdout.splitlines() if l.startswith('{"type":"thread.started"')), None)
+    injected = read = False; model_effort = None
+    if tid:
+        for r in Path(env["CODEX_HOME"], "sessions").rglob(f"rollout-*{tid}.jsonl"):
+            for l in r.read_text().splitlines():
+                e = json.loads(l); pl = e.get("payload", {})
+                s = json.dumps(pl)
+                if e.get("type") == "response_item" and pl.get("type") == "message" and f"<name>{skill}</name>" in s:
+                    injected = True
+                if "SKILL.md" in s and skill in s and e.get("type") == "response_item" and pl.get("type") in ("custom_tool_call", "function_call"):
+                    read = True
+                if e.get("type") == "turn_context":
+                    model_effort = f"{pl.get('model')}@{pl.get('effort')}"
+    return {"runtime": "codex", "thread": tid, "skill_injected": injected, "skill_file_read": read, "model": model_effort,
+            "activated": bool(injected), "seconds": round(time.time() - t0, 1), "rc": p.returncode}
+
+
+def claude(account, skill, wd, trigger, plugin_dir, slash):
+    args = ["--model", "claude-sonnet-5-5", "--effort", "low", "--setting-sources", "project", "--strict-mcp-config",
+            "--permission-mode", "dontAsk", "--allowedTools", "Skill", "-p", (slash or trigger) + (". " + STOP if not slash else " " + STOP),
+            "--output-format", "stream-json", "--verbose"]
+    if plugin_dir:
+        args += ["--plugin-dir", plugin_dir]
+    q = " ".join(__import__("shlex").quote(a) for a in args)
+    t0 = time.time()
+    p = subprocess.run(["bash", "-lc", f"cd {__import__('shlex').quote(wd)} && cswap {account} {q}"], capture_output=True, text=True, timeout=300)
+    fired = []; init_names = []
+    for l in p.stdout.splitlines():
+        try:
+            e = json.loads(l)
+        except Exception:
+            continue
+        if e.get("type") == "system" and e.get("subtype") == "init":
+            init_names = [s for s in (e.get("skills") or []) + (e.get("slash_commands") or []) if skill.split(":")[-1] in str(s)]
+        if e.get("type") == "assistant":
+            for c in (e.get("message", {}).get("content") or []):
+                if c.get("type") == "tool_use" and c.get("name") == "Skill":
+                    fired.append(c.get("input"))
+    ok = any(skill.split(":")[-1] in json.dumps(f) for f in fired)
+    return {"runtime": "claude", "listed_in_init": init_names[:6], "skill_tool_events": fired, "activated": ok, "seconds": round(time.time() - t0, 1), "rc": p.returncode}
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    kind = a[0]
+    opt = {a[i]: a[i + 1] for i in range(len(a)) if a[i].startswith("--") and i + 1 < len(a)}
+    if kind == "codex":
+        r = codex(a[1], a[2], os.path.expanduser(a[3]), opt.get("--trigger", f"${a[2]}"))
+    else:
+        r = claude(a[1], a[2], os.path.expanduser(a[3]), opt.get("--trigger", a[2].replace("-", " ")), opt.get("--plugin-dir"), opt.get("--slash"))
+    print(json.dumps(r, indent=1))
+    sys.exit(0 if r["activated"] else 1)

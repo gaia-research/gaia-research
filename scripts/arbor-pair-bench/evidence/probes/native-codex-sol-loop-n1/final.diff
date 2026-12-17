@@ -1,0 +1,382 @@
+diff --git a/src/fx.mjs b/src/fx.mjs
+index 3b04e7f..4d0da62 100644
+--- a/src/fx.mjs
++++ b/src/fx.mjs
+@@ -1,5 +1,9 @@
+ // Convert cents by the rational rate num/den (SPEC 8).
+ export function convert(cents, num, den) {
+   if (![cents, num, den].every(Number.isInteger) || den <= 0) throw new Error('INVALID_RATE');
+-  return Math.round((cents * num) / den);
++  const numerator = BigInt(cents) * BigInt(num);
++  const denominator = BigInt(den);
++  const magnitude = numerator < 0n ? -numerator : numerator;
++  const rounded = (magnitude + denominator / 2n) / denominator;
++  return Number(numerator < 0n ? -rounded : rounded);
+ }
+diff --git a/src/ledger.mjs b/src/ledger.mjs
+index be00f73..f158a31 100644
+--- a/src/ledger.mjs
++++ b/src/ledger.mjs
+@@ -1,50 +1,65 @@
+-import { createHash } from 'node:crypto';
+-import { sumCents } from './money.mjs';
++import { isDeepStrictEqual } from 'node:util';
+ import { validateAccountId } from './accounts.mjs';
+ 
+-function digest(t) {
+-  return createHash('sha256').update(JSON.stringify({ postedAt: t.postedAt, memo: t.memo ?? null, postings: t.postings })).digest('hex');
++function fractionalSeconds(timestamp) {
++  return (/\.(\d+)Z$/.exec(timestamp)?.[1] ?? '').replace(/0+$/, '');
++}
++
++export function comparePostedAt(a, b) {
++  const order = new Date(a) - new Date(b);
++  if (order !== 0) return order;
++  const aFraction = fractionalSeconds(a);
++  const bFraction = fractionalSeconds(b);
++  if (aFraction === bFraction) return 0;
++  return aFraction < bFraction ? -1 : 1;
+ }
+ 
+ export function createLedger() {
+   const txns = [];
+   const byKey = new Map();
+-  const cache = new Map();
+-  let seq = 0;
+ 
+   function validate(txn) {
+     if (!txn || !Array.isArray(txn.postings) || txn.postings.length === 0) throw new Error('UNBALANCED');
+-    for (const p of txn.postings) validateAccountId(p.account);
+-    if (sumCents(txn.postings.map((p) => p.amountCents)) !== 0) throw new Error('UNBALANCED');
++    let total = 0n;
++    for (const { account, amountCents } of txn.postings) {
++      validateAccountId(account);
++      if (!Number.isInteger(amountCents)) throw new Error('UNBALANCED');
++      total += BigInt(amountCents);
++    }
++    if (total !== 0n) throw new Error('UNBALANCED');
+   }
+ 
+   return {
+     post(txn) {
++      const previous = byKey.get(txn?.key);
++      if (previous) {
++        if (previous.postedAt !== txn.postedAt || !isDeepStrictEqual(previous.memo, txn.memo)
++          || !isDeepStrictEqual(previous.postings, txn.postings)) {
++          throw new Error('IDEMPOTENCY_CONFLICT');
++        }
++        return previous.id;
++      }
+       validate(txn);
+-      if (txn.key !== undefined && byKey.has(txn.key)) return byKey.get(txn.key).id;
+-      const id = `t${++seq}`;
+-      const rec = { id, key: txn.key, postedAt: txn.postedAt, memo: txn.memo, postings: txn.postings, hash: digest(txn) };
++      const { key, postedAt, memo, postings } = txn;
++      const id = `t${txns.length + 1}`;
++      const rec = structuredClone({ id, key, postedAt, memo, postings });
+       txns.push(rec);
+-      if (txn.key !== undefined) byKey.set(txn.key, rec);
+-      cache.clear();
++      if (key !== undefined) byKey.set(key, rec);
+       return id;
+     },
+ 
+     // Sum of postings up to and including asOf.
+     balance(account, { asOf } = {}) {
+-      const hit = cache.get(account);
+-      if (hit !== undefined) return hit;
+-      let total = 0;
++      let total = 0n;
+       for (const t of txns) {
+-        if (asOf && new Date(t.postedAt) > new Date(asOf)) continue;
+-        for (const p of t.postings) if (p.account === account) total += p.amountCents;
++        if (asOf && comparePostedAt(t.postedAt, asOf) > 0) continue;
++        for (const p of t.postings) if (p.account === account) total += BigInt(p.amountCents);
+       }
+-      cache.set(account, total);
+-      return total;
++      return Number(total);
+     },
+ 
+     all() {
+-      return txns;
++      return structuredClone(txns);
+     },
+   };
+ }
+diff --git a/src/money.mjs b/src/money.mjs
+index 5b3a6ed..8deba23 100644
+--- a/src/money.mjs
++++ b/src/money.mjs
+@@ -3,14 +3,34 @@ export function sumCents(xs) {
+   return xs.reduce((a, b) => a + b, 0);
+ }
+ 
++function decimalParts(weight) {
++  const [significand, exponent = '0'] = String(weight).split('e');
++  const [whole, fraction = ''] = significand.split('.');
++  return { units: BigInt(whole + fraction), exponent: Number(exponent) - fraction.length };
++}
++
+ // Split total across weights using the largest-remainder method (SPEC 1).
+ export function allocate(totalCents, weights) {
+   if (!Number.isInteger(totalCents)) throw new Error('INVALID_AMOUNT');
+-  const wsum = sumCents(weights);
+-  if (weights.length === 0 || wsum <= 0) throw new Error('INVALID_WEIGHTS');
+-  const raw = weights.map((w) => (totalCents * w) / wsum);
+-  const floors = raw.map(Math.floor);
+-  let left = totalCents - sumCents(floors);
+-  // Hand out the leftover cents.
+-  return floors.map((f) => (left-- > 0 ? f + 1 : f));
++  if (!weights.every(Number.isFinite)) throw new Error('INVALID_WEIGHTS');
++  const parts = weights.map(decimalParts);
++  const exponent = parts.reduce((min, part) => Math.min(min, part.exponent), 0);
++  const units = parts.map((part) => part.units * 10n ** BigInt(part.exponent - exponent));
++  const sum = units.reduce((total, weight) => total + weight, 0n);
++  if (sum <= 0n) throw new Error('INVALID_WEIGHTS');
++
++  const total = BigInt(totalCents);
++  const shares = units.map((weight, index) => {
++    const numerator = total * weight;
++    let remainder = numerator % sum;
++    if (remainder < 0n) remainder += sum;
++    return { index, remainder, cents: (numerator - remainder) / sum };
++  });
++  const left = total - shares.reduce((sum, share) => sum + share.cents, 0n);
++  const ranked = [...shares].sort((a, b) => {
++    if (a.remainder === b.remainder) return a.index - b.index;
++    return a.remainder > b.remainder ? -1 : 1;
++  });
++  for (const share of ranked.slice(0, Number(left))) share.cents += 1n;
++  return shares.map((share) => Number(share.cents));
+ }
+diff --git a/src/query.mjs b/src/query.mjs
+index 55ec590..0900580 100644
+--- a/src/query.mjs
++++ b/src/query.mjs
+@@ -1,11 +1,19 @@
++import { comparePostedAt } from './ledger.mjs';
++
+ const idNum = (id) => Number(id.slice(1));
+-const cmp = (a, b) => (a.postedAt < b.postedAt ? -1 : a.postedAt > b.postedAt ? 1 : idNum(a.id) - idNum(b.id));
++const cmp = (a, b) => comparePostedAt(a.postedAt, b.postedAt) || a.id.localeCompare(b.id);
+ 
+ // Cursor-paginated listing (SPEC 5).
+ export function listTransactions(ledger, { account, cursor, limit = 50 } = {}) {
+-  const rows = ledger.all().filter((t) => !account || t.postings.some((p) => p.account === account)).sort(cmp);
+-  const start = cursor ? Number(Buffer.from(cursor, 'base64url').toString()) : 0;
++  const transactions = ledger.all();
++  const [start, lastId] = cursor
++    ? JSON.parse(Buffer.from(cursor, 'base64url').toString())
++    : [0, transactions.length ? idNum(transactions.at(-1).id) : 0];
++  const rows = transactions
++    .filter((t) => idNum(t.id) <= lastId && (!account || t.postings.some((p) => p.account === account)))
++    .sort(cmp);
+   const items = rows.slice(start, start + limit);
+   const end = start + items.length;
+-  return { items, nextCursor: end < rows.length ? Buffer.from(String(end)).toString('base64url') : null };
++  const nextCursor = end < rows.length ? Buffer.from(JSON.stringify([end, lastId])).toString('base64url') : null;
++  return { items, nextCursor };
+ }
+diff --git a/src/retry.mjs b/src/retry.mjs
+index f96c04e..e18fbad 100644
+--- a/src/retry.mjs
++++ b/src/retry.mjs
+@@ -2,11 +2,13 @@ import { randomUUID } from 'node:crypto';
+ 
+ // Post with retries (SPEC 7).
+ export async function postWithRetry(ledger, txn, { attempts = 3 } = {}) {
++  const payload = { ...txn, key: txn.key === undefined ? randomUUID() : txn.key };
+   let lastErr;
+   for (let i = 0; i < attempts; i++) {
+     try {
+-      return await ledger.post({ ...txn, key: txn.key ?? randomUUID() });
++      return await ledger.post(payload);
+     } catch (err) {
++      if (err?.transient !== true) throw err;
+       lastErr = err;
+     }
+   }
+diff --git a/src/statements.mjs b/src/statements.mjs
+index e34c72e..abe582d 100644
+--- a/src/statements.mjs
++++ b/src/statements.mjs
+@@ -1,18 +1,26 @@
+-// Month key ("YYYY-MM") of an instant, as observed in `tz`.
+-function localMonth(iso, tz) {
+-  return iso.slice(0, 7);
+-}
++import { comparePostedAt } from './ledger.mjs';
+ 
+ export function monthlyStatement(ledger, account, month, tz = 'UTC') {
+-  let opening = 0;
++  const formatter = new Intl.DateTimeFormat('en-US', {
++    timeZone: tz, calendar: 'gregory', year: 'numeric', month: '2-digit',
++  });
++  let opening = 0n;
++  let monthTotal = 0n;
+   const entries = [];
+   for (const t of ledger.all()) {
+-    const amount = t.postings.filter((p) => p.account === account).reduce((s, p) => s + p.amountCents, 0);
+-    if (amount === 0 && !t.postings.some((p) => p.account === account)) continue;
+-    const m = localMonth(t.postedAt, tz);
++    const postings = t.postings.filter((p) => p.account === account);
++    if (!postings.length) continue;
++    const amount = postings.reduce((sum, p) => sum + BigInt(p.amountCents), 0n);
++    const parts = formatter.formatToParts(new Date(t.postedAt));
++    const localYear = parts.find((part) => part.type === 'year').value.padStart(4, '0');
++    const localMonth = parts.find((part) => part.type === 'month').value;
++    const m = `${localYear}-${localMonth}`;
+     if (m < month) opening += amount;
+-    else if (m === month) entries.push({ id: t.id, postedAt: t.postedAt, amountCents: amount });
++    else if (m === month) {
++      monthTotal += amount;
++      entries.push({ id: t.id, postedAt: t.postedAt, amountCents: Number(amount) });
++    }
+   }
+-  entries.sort((a, b) => (a.postedAt < b.postedAt ? -1 : a.postedAt > b.postedAt ? 1 : 0));
+-  return { month, openingCents: opening, closingCents: opening + entries.reduce((s, e) => s + e.amountCents, 0), entries };
++  entries.sort((a, b) => comparePostedAt(a.postedAt, b.postedAt));
++  return { month, openingCents: Number(opening), closingCents: Number(opening + monthTotal), entries };
+ }
+diff --git a/test/ledger.test.mjs b/test/ledger.test.mjs
+index afa623f..ba0d61f 100644
+--- a/test/ledger.test.mjs
++++ b/test/ledger.test.mjs
+@@ -13,7 +13,135 @@ test('allocate sums to total', () => assert.equal(allocate(100, [1, 1, 1]).reduc
+ test('post and balance', () => { const l = createLedger(); l.post(tx('2026-01-01T00:00:00Z', 500)); assert.equal(l.balance('assets:cash'), 500); });
+ test('unbalanced rejected', () => { const l = createLedger(); assert.throws(() => l.post({ postedAt: '2026-01-01T00:00:00Z', postings: [{ account: 'a', amountCents: 1 }] }), /UNBALANCED/); });
+ test('idempotent replay', () => { const l = createLedger(); const a = l.post(tx('2026-01-01T00:00:00Z', 5, { key: 'k' })); assert.equal(l.post(tx('2026-01-01T00:00:00Z', 5, { key: 'k' })), a); });
+-test('listing pages', () => { const l = createLedger(); for (let i = 1; i <= 5; i++) l.post(tx(`2026-01-0${i}T00:00:00Z`, i)); const p = listTransactions(l, { limit: 2 }); assert.equal(p.items.length, 2); assert.ok(p.nextCursor); });
+ test('statement', () => { const l = createLedger(); l.post(tx('2026-01-15T00:00:00Z', 100)); l.post(tx('2026-02-15T00:00:00Z', 50)); const s = monthlyStatement(l, 'assets:cash', '2026-02'); assert.equal(s.openingCents, 100); assert.equal(s.closingCents, 150); });
+ test('retry succeeds', async () => { const l = createLedger(); await postWithRetry(l, tx('2026-01-01T00:00:00Z', 1)); assert.equal(l.all().length, 1); });
+ test('convert', () => assert.equal(convert(1000, 9, 10), 900));
++
++test('allocate ranks exact remainders and breaks ties by index', () => {
++  assert.deepEqual(allocate(2, [1, 7, 2]), [0, 2, 0]);
++  assert.deepEqual(allocate(2, [0.3, 0.1]), [2, 0]);
++  assert.deepEqual(allocate(-2, [1, 3]), [0, -2]);
++});
++
++test('posting and listing return detached transaction data', () => {
++  const ledger = createLedger();
++  const txn = tx('2026-01-01T00:00:00Z', 10);
++  ledger.post(txn);
++  txn.postings[0].amountCents = 20;
++  const rows = ledger.all();
++  rows[0].postings.length = 0;
++  rows.pop();
++  listTransactions(ledger).items[0].postings[0].amountCents = 30;
++  assert.equal(ledger.all().length, 1);
++  assert.equal(ledger.balance('assets:cash'), 10);
++});
++
++test('idempotency compares the payload and rejects conflicting reuse', () => {
++  const ledger = createLedger();
++  const at = '2026-01-01T00:00:00Z';
++  const txn = tx(at, 10, { key: 'sale', memo: 'original' });
++  const id = ledger.post(txn);
++  const postings = txn.postings.map(({ account, amountCents }) => ({ amountCents, account }));
++  assert.equal(ledger.post({ ...txn, postings }), id);
++  assert.throws(() => ledger.post({ ...txn, memo: 'changed' }), /IDEMPOTENCY_CONFLICT/);
++  assert.throws(() => ledger.post({ ...txn, postings: [] }), /IDEMPOTENCY_CONFLICT/);
++  assert.equal(ledger.all().length, 1);
++});
++
++test('balance applies each inclusive cutoff and reflects new postings', () => {
++  const ledger = createLedger();
++  const at = '2026-01-01T00:00:00Z';
++  ledger.post(tx(at, 10));
++  ledger.post(tx('2026-01-01T00:00:00.0001Z', 20));
++  assert.equal(ledger.balance('assets:cash', { asOf: at }), 10);
++  assert.equal(ledger.balance('assets:cash'), 30);
++  ledger.post(tx(at, 5));
++  assert.equal(ledger.balance('assets:cash'), 35);
++  assert.equal(ledger.balance('assets:cash', { asOf: at }), 15);
++});
++
++test('listing keeps the first-page snapshot and sorts mixed timestamp precision', () => {
++  const ledger = createLedger();
++  const at = (time) => `2026-01-02T${time}Z`;
++  const later = ledger.post(tx(at('00:00:00.0002'), 3));
++  const first = ledger.post(tx(at('00:00:00'), 1));
++  const middle = ledger.post(tx(at('00:00:00.0001'), 2));
++  const scan = (cursor) => listTransactions(ledger, { account: 'assets:cash', limit: 1, cursor });
++  const page1 = scan();
++  ledger.post(tx('2026-01-01T00:00:00Z', 4));
++  ledger.post(tx(at('00:00:00.00015'), 5));
++  ledger.post(tx(at('00:00:01'), 6));
++  const page2 = scan(page1.nextCursor);
++  const page3 = scan(page2.nextCursor);
++  assert.deepEqual([page1, page2, page3].flatMap((page) => page.items.map((item) => item.id)), [first, middle, later]);
++  assert.equal(page3.nextCursor, null);
++});
++
++test('listing orders equal timestamps by ascending string ID', () => {
++  const ledger = createLedger();
++  for (let i = 0; i < 10; i++) ledger.post(tx('2026-01-01T00:00:00Z', 1));
++  const { items } = listTransactions(ledger, { limit: 3 });
++  assert.deepEqual(items.map((item) => item.id), ['t1', 't10', 't2']);
++});
++
++test('statement uses local month boundaries across a daylight saving change', () => {
++  const ledger = createLedger();
++  ledger.post(tx('2026-03-01T07:59:59Z', 10));
++  const later = ledger.post(tx('2026-03-01T08:00:00.0001Z', 30));
++  const first = ledger.post(tx('2026-03-01T08:00:00Z', 20));
++  ledger.post(tx('2026-04-01T06:59:59Z', 40));
++  ledger.post(tx('2026-04-01T07:00:00Z', 50));
++  const statement = monthlyStatement(ledger, 'assets:cash', '2026-03', 'America/Los_Angeles');
++  assert.equal(statement.openingCents, 10);
++  assert.equal(statement.closingCents, 100);
++  assert.deepEqual(statement.entries.slice(0, 2).map((entry) => entry.id), [first, later]);
++  assert.deepEqual(statement.entries.map((entry) => entry.amountCents), [20, 30, 40]);
++});
++
++test('retry reuses its generated key when the first attempt already posted', async () => {
++  const ledger = createLedger();
++  let calls = 0;
++  const unreliable = {
++    post(txn) {
++      const id = ledger.post(txn);
++      if (++calls === 1) throw Object.assign(new Error('lost reply'), { transient: true });
++      return id;
++    },
++  };
++  assert.equal(await postWithRetry(unreliable, tx('2026-01-01T00:00:00Z', 10)), 't1');
++  assert.equal(calls, 2);
++  assert.equal(ledger.all().length, 1);
++});
++
++test('retry immediately propagates errors that are not explicitly transient', async () => {
++  const error = Object.assign(new Error('permanent'), { transient: 'true' });
++  let calls = 0;
++  const ledger = { post() { calls++; throw error; } };
++  await assert.rejects(postWithRetry(ledger, tx('2026-01-01T00:00:00Z', 10)), (err) => err === error);
++  assert.equal(calls, 1);
++});
++
++test('convert rounds signed half cents away from zero with exact intermediates', () => {
++  assert.equal(convert(-1, 1, 2), -1);
++  assert.equal(convert(1, -1, 2), -1);
++  assert.equal(convert(1, 1, 2), 1);
++  assert.equal(convert(Number.MAX_SAFE_INTEGER, 3, 3), Number.MAX_SAFE_INTEGER);
++});
++
++test('posting rejects fractional cents even when they cancel', () => {
++  const ledger = createLedger();
++  assert.throws(() => ledger.post(tx('2026-01-01T00:00:00Z', 0.5)), /UNBALANCED/);
++  assert.equal(ledger.all().length, 0);
++});
++
++test('balance and statements preserve exact cents when large postings cancel', () => {
++  const ledger = createLedger();
++  const limit = Number.MAX_SAFE_INTEGER;
++  const postedAt = '2026-01-01T00:00:00Z';
++  const postings = [limit, 2, -limit, -2].map((amountCents) => ({ account: 'assets:cash', amountCents }));
++  ledger.post({ postedAt, postings });
++  assert.equal(ledger.balance('assets:cash'), 0);
++  const { closingCents, entries } = monthlyStatement(ledger, 'assets:cash', '2026-01');
++  assert.equal(closingCents, 0);
++  assert.equal(entries[0].amountCents, 0);
++});

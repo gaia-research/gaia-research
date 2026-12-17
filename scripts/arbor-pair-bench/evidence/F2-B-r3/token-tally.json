@@ -1,0 +1,55 @@
+{
+ "claude": {
+  "state-office-F2-B-r3-state-worktrees-e96da693-T2": {
+   "input": 18,
+   "output": 6804,
+   "cacheRead": 476425,
+   "cacheCreate": 46612,
+   "msgs": 9
+  },
+  "state-office-F2-B-r3-state-worktrees-e96da693-T3": {
+   "input": 120,
+   "output": 101183,
+   "cacheRead": 7592953,
+   "cacheCreate": 160782,
+   "msgs": 58
+  },
+  "arena-F2-B-r3": {
+   "input": 112,
+   "output": 20091,
+   "cacheRead": 4375397,
+   "cacheCreate": 83976,
+   "msgs": 49
+  },
+  "state-office-F2-B-r3-state-worktrees-e96da693-T1": {
+   "input": 78,
+   "output": 94726,
+   "cacheRead": 4248227,
+   "cacheCreate": 172087,
+   "msgs": 37
+  }
+ },
+ "codex": {
+  "real:2026-11-29T14-29-14-01a2": {
+   "model": "gpt-6-luna",
+   "input_tokens": 204921,
+   "cached_input_tokens": 177280,
+   "output_tokens": 3309,
+   "reasoning_output_tokens": 2434
+  },
+  "real:2026-11-29T14-20-01-01a2": {
+   "model": "gpt-6-luna",
+   "input_tokens": 248150,
+   "cached_input_tokens": 218752,
+   "output_tokens": 2893,
+   "reasoning_output_tokens": 1982
+  },
+  "real:2026-11-29T14-30-21-01a2": {
+   "model": "gpt-6-luna",
+   "input_tokens": 425792,
+   "cached_input_tokens": 384000,
+   "output_tokens": 5433,
+   "reasoning_output_tokens": 3823
+  }
+ }
+}

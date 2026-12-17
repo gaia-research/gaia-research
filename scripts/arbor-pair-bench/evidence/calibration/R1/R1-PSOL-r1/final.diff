@@ -1,0 +1,312 @@
+diff --git a/src/confirm.mjs b/src/confirm.mjs
+index d1f4f3b..26865b6 100644
+--- a/src/confirm.mjs
++++ b/src/confirm.mjs
+@@ -12,21 +12,23 @@ export function createConfirmer({ reservations, warehouses, clock }) {
+       if (typeof key !== 'string' || key === '') throw new TypeError('idempotency key required');
+       const prior = keys.get(key);
+       const r = reservations.record(id);
++      if (prior !== undefined && prior !== r) throw new KeyConflict(id);
+       if (r.status === 'confirmed') {
+         if (r.key === key) return reservations.view(r);
+         throw new AlreadyConfirmed(id);
+       }
+-      if (!isActive(r, clock.now())) throw new Expired(id);
+-      const done = [];
+-      try {
+-        for (const a of r.allocations) { warehouses.adjust(a.wh, a.sku, -a.qty); done.push(a); }
+-      } catch {
+-        throw new StockChanged(id);
++      const now = clock.now();
++      if (!isActive(r, now)) throw new Expired(id);
++      for (const a of r.allocations) {
++        if (warehouses.onHand(a.wh, a.sku) < a.qty) throw new StockChanged(id);
++      }
++      for (const a of r.allocations) {
++        warehouses.adjust(a.wh, a.sku, -a.qty);
+       }
+       r.status = 'confirmed';
+       r.key = key;
+-      r.confirmedAt = clock.now();
+-      keys.set(key, id);
++      r.confirmedAt = now;
++      keys.set(key, r);
+       return reservations.view(r);
+     },
+   };
+diff --git a/src/page.mjs b/src/page.mjs
+index 32a911f..21e6a9a 100644
+--- a/src/page.mjs
++++ b/src/page.mjs
+@@ -8,7 +8,12 @@ function decode(cursor) {
+ export function listReservations(reservations, { cursor, limit = 20, status } = {}) {
+   if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError('limit must be an integer 1..100');
+   const after = cursor == null ? 0 : decode(cursor);
+-  const all = reservations.records().filter((r) => !status || r.status === status).sort((a, b) => a.seq - b.seq);
+-  const items = all.slice(after, after + limit).map(reservations.view);
+-  return { items, nextCursor: all.length > after + limit ? encode(after + limit) : null };
++  const matching = reservations.records()
++    .filter((r) => r.seq > after && (!status || r.status === status))
++    .sort((a, b) => a.seq - b.seq);
++  const page = matching.slice(0, limit);
++  return {
++    items: page.map(reservations.view),
++    nextCursor: matching.length > limit ? encode(page[page.length - 1].seq) : null,
++  };
+ }
+diff --git a/src/quote.mjs b/src/quote.mjs
+index ed5d80e..a9b4bd8 100644
+--- a/src/quote.mjs
++++ b/src/quote.mjs
+@@ -1,25 +1,33 @@
+ import { normalizeSku } from './sku.mjs';
+ 
+ const TIERS = [[100, 15], [20, 10], [5, 5]]; // [min qty, percent off the line]
+-const halfUp = (num, den) => Math.floor((num * 2 + den) / (den * 2));
++
++function halfUp(amount, rate, den) {
++  if (!Number.isInteger(amount) || !Number.isInteger(rate)) {
++    return Math.floor((amount * rate * 2 + den) / (den * 2));
++  }
++  const divisor = BigInt(den);
++  const shifted = BigInt(amount) * BigInt(rate) + divisor / 2n;
++  // BigInt division truncates toward zero, so adjust negative values before dividing.
++  const offset = shifted < 0n ? divisor - 1n : 0n;
++  return Number((shifted - offset) / divisor);
++}
+ 
+ export function quote(lines, priceBook, { taxBps = 0 } = {}) {
+   const out = [];
+-  let grossSum = 0;
+   let subtotal = 0;
+   for (const l of lines) {
+-    const sku = l.sku;
++    const sku = normalizeSku(l.sku);
+     const unit = priceBook[sku];
+     if (unit === undefined) throw new RangeError(`no price for ${sku}`);
+     const gross = unit * l.qty;
+     const pct = (TIERS.find(([min]) => l.qty >= min) ?? [0, 0])[1];
+-    const discount = halfUp(unit * pct, 100) * l.qty;
++    const discount = halfUp(gross, pct, 100);
+     const net = gross - discount;
+-    grossSum += gross;
+     out.push({ sku, qty: l.qty, unit, gross, discount, net });
+     subtotal += net;
+   }
+-  const tax = halfUp(subtotal * taxBps, 10000);
+-  const shipping = grossSum >= 5000 ? 0 : 499;
++  const tax = halfUp(subtotal, taxBps, 10000);
++  const shipping = subtotal >= 5000 ? 0 : 499;
+   return { lines: out, subtotal, tax, shipping, total: subtotal + tax + shipping };
+ }
+diff --git a/src/reserve.mjs b/src/reserve.mjs
+index 8232430..6dae6a0 100644
+--- a/src/reserve.mjs
++++ b/src/reserve.mjs
+@@ -7,7 +7,7 @@ export class UnknownReservation extends Error {}
+ export class InvalidState extends Error {}
+ 
+ // A hold counts against stock only while it is active: status held and strictly before expiresAt.
+-export function isActive(r, now) { return r.status === 'held' && now <= r.expiresAt; }
++export function isActive(r, now) { return r.status === 'held' && now < r.expiresAt; }
+ 
+ export function createReservations({ warehouses, clock, ttlMs = DEFAULT_TTL_MS }) {
+   const byId = new Map();
+@@ -15,12 +15,12 @@ export function createReservations({ warehouses, clock, ttlMs = DEFAULT_TTL_MS }
+ 
+   const view = (r) => ({ id: r.id, seq: r.seq, customer: r.customer, status: r.status, expiresAt: r.expiresAt, key: r.key ?? null, confirmedAt: r.confirmedAt ?? null, allocations: r.allocations.map((a) => ({ ...a })) });
+   const record = (id) => { const r = byId.get(id); if (!r) throw new UnknownReservation(id); return r; };
+-  const held = (wh, sku) => {
++  const held = (wh, sku, now) => {
+     let n = 0;
+-    for (const r of byId.values()) if (isActive(r, clock.now())) for (const a of r.allocations) if (a.wh === wh && a.sku === sku) n += a.qty;
++    for (const r of byId.values()) if (isActive(r, now)) for (const a of r.allocations) if (a.wh === wh && a.sku === sku) n += a.qty;
+     return n;
+   };
+-  const free = (wh, sku) => warehouses.onHand(wh, sku) - held(wh, sku);
++  const free = (wh, sku, now) => warehouses.onHand(wh, sku) - held(wh, sku, now);
+ 
+   function mergeLines(lines) {
+     const m = new Map();
+@@ -38,30 +38,36 @@ export function createReservations({ warehouses, clock, ttlMs = DEFAULT_TTL_MS }
+     get: (id) => view(record(id)),
+     available(sku) {
+       const k = normalizeSku(sku);
+-      return warehouses.list().reduce((n, wh) => n + free(wh, k), 0);
++      const now = clock.now();
++      return warehouses.list().reduce((n, wh) => n + free(wh, k, now), 0);
+     },
+     reserve({ id, lines, customer }) {
+       if (byId.has(id)) throw new DuplicateReservation(id);
+       const need = mergeLines(lines);
+       const allocations = [];
+       const shortfall = [];
+-      byId.set(id, { id, customer, seq: ++seq, status: 'held', createdAt: clock.now(), expiresAt: clock.now() + ttlMs, allocations });
++      const now = clock.now();
+       for (const [sku, qty] of need) {
+         let left = qty;
+         for (const wh of warehouses.list()) {
+           if (left === 0) break;
+-          const take = Math.min(left, free(wh, sku));
+-          if (take > 0) { allocations.push({ wh, sku, qty: take }); left -= take; if (left > 0) break; }
++          const take = Math.min(left, free(wh, sku, now));
++          if (take > 0) {
++            allocations.push({ wh, sku, qty: take });
++            left -= take;
++          }
+         }
+         if (left > 0) shortfall.push({ sku, short: left });
+       }
+       if (shortfall.length) throw new InsufficientStock(shortfall);
+-      return view(byId.get(id));
++      const r = { id, customer, seq: ++seq, status: 'held', createdAt: now, expiresAt: now + ttlMs, allocations };
++      byId.set(id, r);
++      return view(r);
+     },
+     release(id) {
+       const r = record(id);
+       if (r.status === 'confirmed') throw new InvalidState(`${id} is confirmed`);
+-      if (r.status === 'held') r.status = 'released';
++      if (isActive(r, clock.now())) r.status = 'released';
+       return view(r);
+     },
+     view,
+diff --git a/test/basic.test.mjs b/test/basic.test.mjs
+index 44ddaa1..f584393 100644
+--- a/test/basic.test.mjs
++++ b/test/basic.test.mjs
+@@ -1,6 +1,9 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { createStockroom } from '../src/index.mjs';
++import { AlreadyConfirmed, Expired, KeyConflict, StockChanged } from '../src/confirm.mjs';
++import { DuplicateReservation, InsufficientStock, InvalidState } from '../src/reserve.mjs';
++import { InvalidSku } from '../src/sku.mjs';
+ 
+ const mk = () => createStockroom({ warehouses: [{ id: 'east', priority: 1, stock: { 'AB-1': 10 } }, { id: 'west', priority: 2, stock: { 'AB-1': 5, 'CD-2': 4 } }] });
+ 
+@@ -31,3 +34,124 @@ test('list returns reservations', () => {
+   s.reserve({ id: 'r1', lines: [{ sku: 'AB-1', qty: 1 }], customer: 'c1' });
+   assert.equal(s.list().items.length, 1);
+ });
++
++test('reserve merges equivalent SKUs and splits them in fulfilment order', () => {
++  const s = createStockroom({ warehouses: [
++    { id: 'backup', priority: 2, stock: { 'AB-1': 5 } },
++    { id: 'west', priority: 1, stock: { 'AB-1': 3 } },
++    { id: 'east', priority: 1, stock: { ' ab_1 ': 2 } },
++  ] });
++  const hold = s.reserve({ id: 'r1', lines: [{ sku: ' ab_1 ', qty: 3 }, { sku: 'AB-1', qty: 4 }] });
++  assert.deepEqual(hold.allocations, [
++    { wh: 'east', sku: 'AB-1', qty: 2 },
++    { wh: 'west', sku: 'AB-1', qty: 3 },
++    { wh: 'backup', sku: 'AB-1', qty: 2 },
++  ]);
++});
++
++test('failed allocations report all shortfalls and leave the id and sequence unused', () => {
++  const s = mk();
++  assert.throws(() => s.reserve({ id: 'r1', lines: [
++    { sku: 'AB-1', qty: 17 }, { sku: 'CD-2', qty: 6 },
++  ] }), {
++    constructor: InsufficientStock,
++    shortfall: [{ sku: 'AB-1', short: 2 }, { sku: 'CD-2', short: 2 }],
++  });
++  assert.deepEqual(s.list().items, []);
++  assert.equal(s.available('AB-1'), 15);
++  assert.equal(s.available('CD-2'), 4);
++  const hold = s.reserve({ id: 'r1', lines: [{ sku: 'AB-1', qty: 1 }] });
++  assert.equal(hold.seq, 1);
++});
++
++test('a hold stops counting at its expiry and remains due for sweep after release', () => {
++  const s = mk();
++  const hold = s.reserve({ id: 'r1', lines: [{ sku: 'AB-1', qty: 10 }] });
++  assert.equal(hold.expiresAt, 15 * 60 * 1000);
++  s.clock.advance(hold.expiresAt - 1);
++  assert.equal(s.available('AB-1'), 5);
++  s.clock.advance(1);
++  assert.equal(s.available('AB-1'), 15);
++  assert.throws(() => s.confirm('r1', 'k1'), Expired);
++  assert.deepEqual(s.release('r1'), hold);
++  assert.equal(s.warehouses.onHand('east', 'AB-1'), 10);
++  assert.deepEqual(s.sweep(), ['r1']);
++  assert.deepEqual(s.release('r1'), s.get('r1'));
++  assert.deepEqual(s.sweep(), []);
++  assert.throws(() => s.reserve({ id: 'r1', lines: hold.allocations }), DuplicateReservation);
++});
++
++test('confirmation preflights all stock and can be retried after a shortage', () => {
++  const s = mk();
++  s.reserve({ id: 'r1', lines: [{ sku: 'AB-1', qty: 3 }, { sku: 'CD-2', qty: 4 }] });
++  s.warehouses.adjust('west', 'CD-2', -1);
++  assert.throws(() => s.confirm('r1', 'k1'), StockChanged);
++  assert.equal(s.warehouses.onHand('east', 'AB-1'), 10);
++  assert.equal(s.warehouses.onHand('west', 'CD-2'), 3);
++  assert.equal(s.get('r1').status, 'held');
++  s.warehouses.adjust('west', 'CD-2', 1);
++  assert.equal(s.confirm('r1', 'k1').status, 'confirmed');
++  assert.equal(s.warehouses.onHand('east', 'AB-1'), 7);
++  assert.equal(s.warehouses.onHand('west', 'CD-2'), 0);
++});
++
++test('confirmation keys are bound to one reservation and retry returns the original result', () => {
++  const s = mk();
++  const lines = [{ sku: 'AB-1', qty: 2 }];
++  s.reserve({ id: 'r1', lines });
++  s.reserve({ id: 'r2', lines });
++  const result = s.confirm('r1', 'k1');
++  s.clock.advance(1);
++  assert.deepEqual(s.confirm('r1', 'k1'), result);
++  assert.throws(() => s.confirm('r1', 'k2'), AlreadyConfirmed);
++  assert.throws(() => s.confirm('r2', 'k1'), KeyConflict);
++  assert.throws(() => s.release('r1'), InvalidState);
++  assert.equal(s.warehouses.onHand('east', 'AB-1'), 8);
++  assert.equal(s.get('r2').status, 'held');
++});
++
++test('quotes canonicalize SKUs and round tier discounts on each gross line', () => {
++  const s = mk();
++  const q = s.quote([
++    { sku: ' ab__1 ', qty: 5 }, { sku: 'AB-1', qty: 20 }, { sku: 'AB-1', qty: 100 },
++  ], { 'AB-1': 10 });
++  assert.deepEqual(q.lines.map(({ sku, discount }) => [sku, discount]), [
++    ['AB-1', 3], ['AB-1', 20], ['AB-1', 150],
++  ]);
++  assert.throws(() => s.quote([{ sku: 'AB--1', qty: 1 }], {}), InvalidSku);
++  assert.throws(() => s.quote([{ sku: ' cd_2 ', qty: 1 }], {}), RangeError);
++});
++
++test('quotes tax the order once and use the discounted shipping threshold', () => {
++  const s = mk();
++  const q = s.quote([{ sku: 'AB-1', qty: 5 }, { sku: 'CD-2', qty: 1 }],
++    { 'AB-1': 1000, 'CD-2': 250 }, { taxBps: 1000 });
++  assert.deepEqual([q.subtotal, q.tax, q.shipping, q.total], [5000, 500, 0, 5500]);
++  const below = s.quote([{ sku: 'AB-1', qty: 5 }], { 'AB-1': 1000 });
++  assert.deepEqual([below.subtotal, below.shipping], [4750, 499]);
++  const splitTax = s.quote([{ sku: 'AB-1', qty: 1 }, { sku: 'AB-1', qty: 1 }],
++    { 'AB-1': 5 }, { taxBps: 500 });
++  assert.deepEqual([splitTax.tax, splitTax.total], [1, 510]);
++});
++
++test('quotes round half-up when the intermediate tax product exceeds safe integer precision', () => {
++  const s = mk();
++  const q = s.quote([{ sku: 'AB-1', qty: 1 }], { 'AB-1': 100_000_000_000_060 }, { taxBps: 750 });
++  assert.equal(q.tax, 7_500_000_000_005);
++});
++
++test('filtered pages resume after the last creation sequence as holds change', () => {
++  const s = mk();
++  const lines = [{ sku: 'AB-1', qty: 1 }];
++  for (const id of ['r1', 'r2', 'r3']) s.reserve({ id, lines });
++  s.release('r1');
++  const first = s.list({ status: 'held', limit: 1 });
++  assert.deepEqual(first.items.map(({ id }) => id), ['r2']);
++  s.release('r2');
++  s.reserve({ id: 'r4', lines });
++  const second = s.list({ status: 'held', limit: 1, cursor: first.nextCursor });
++  assert.deepEqual(second.items.map(({ id }) => id), ['r3']);
++  const last = s.list({ status: 'held', limit: 1, cursor: second.nextCursor });
++  assert.deepEqual(last.items.map(({ id }) => id), ['r4']);
++  assert.equal(last.nextCursor, null);
++});

@@ -1,0 +1,6 @@
+- sqlglot/generator.py:650 (SUPPORTS_MULTI_ARG_CHR) / sqlglot/generators/*: important; found by me (Sonnet 5.5); flag was set False only for bigquery, duckdb, postgres, so Snowflake, Oracle, Presto/Trino/Athena/Dune, Hive/Spark/Databricks, Teradata, Exasol, Drill, Druid, Dremio, Solr, Tableau, TSQL/Fabric still emitted invalid CHR(72, 105); fixed by setting False on those generators (base stays True, MySQL family/SQLite/ClickHouse inherit multi-arg support).
+- sqlglot/generators/tsql.py:216: important; found by me; exp.Chr used rename_func("CHAR") in TRANSFORMS, bypassing chr_sql, so the flag had no effect for TSQL/Fabric; changed to chr_sql(e, "CHAR") so it emits CHAR(72) + CHAR(105).
+- sqlglot/generator.py:6772: minor; found by me; USING charset was dropped when splitting into concatenated calls; now copied to each CHR.
+- tests: important; found by me; commit added no tests; added test_multi_arg_char in tests/dialects/test_mysql.py covering 11 dialects.
+- Not changed (pre-existing/out of scope): charset rendering like CHR(65 USING utf8) in non-MySQL dialects and DuckDB dropping charset; DPipe is not parenthesised (e.g. CHAR(1,2)::text precedence), left as is.
+Review rounds: 1 (self-review only, no separate reviewer; model Sonnet 5.5). Full test suite passes (1573 passed).

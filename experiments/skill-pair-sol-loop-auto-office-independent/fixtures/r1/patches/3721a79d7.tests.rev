@@ -1,0 +1,79 @@
+diff --git a/tests/dialects/test_databricks.py b/tests/dialects/test_databricks.py
+index 00423b238..2a414bc27 100644
+--- a/tests/dialects/test_databricks.py
++++ b/tests/dialects/test_databricks.py
+@@ -717,8 +717,6 @@ class TestDatabricks(Validator):
+             "/* comment */ OPTIMIZE db.t",
+             "OPTIMIZE /* comment */ db.t",
+             "OPTIMIZE db /* comment */ .t",
+-            "OPTIMIZE db. /* comment */ t",
+-            "OPTIMIZE db. -- comment\nt",
+             "OPTIMIZE db.t /* comment */",
+             "OPTIMIZE db.t -- comment\n",
+         ):
+@@ -726,24 +724,6 @@ class TestDatabricks(Validator):
+                 tree = self.validate_identity(sql, "OPTIMIZE db.t /* comment */")
+                 self.assertIsInstance(tree, exp.Optimize)
+                 self.assertIsInstance(tree.this, exp.Table)
+-        tree = self.validate_identity(
+-            "OPTIMIZE catalog. /* first */ db. /* second */ t",
+-            "OPTIMIZE catalog.db.t /* first */ /* second */",
+-        )
+-        self.assertEqual([comment.strip() for comment in tree.this.comments], ["first", "second"])
+-
+-    def test_optimize_comment_order(self):
+-        self.validate_identity(
+-            "/* first */ OPTIMIZE db. /* second */ t /* third */",
+-            "OPTIMIZE db.t /* second */ /* third */ /* first */",
+-        )
+-        tree = self.validate_identity(
+-            "OPTIMIZE CaT. /* sqlglot.meta case_sensitive=true */ "
+-            "Db /* sqlglot.meta case_sensitive=false */",
+-            "OPTIMIZE CaT.Db /* sqlglot.meta case_sensitive=true */ "
+-            "/* sqlglot.meta case_sensitive=false */",
+-        )
+-        self.assertFalse(tree.this.meta["case_sensitive"])
+ 
+     def test_optimize_fallback(self):
+         for sql in (
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index b2dd023e6..013c7b323 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -712,36 +712,6 @@ class TestParser(unittest.TestCase):
+         self.assertEqual(expression.expressions[1].comments, ["# Comment 2"])
+         self.assertEqual(expression.expressions[2].comments, ["# Comment 3"])
+ 
+-    def test_comments_table_parts(self):
+-        for prefix, suffix in (("SELECT * FROM", ""), ("CREATE TABLE", " (x INT)")):
+-            for target, comments in (
+-                ("db. /* comment */ t", ["comment"]),
+-                ("db. -- comment\nt", ["comment"]),
+-                (
+-                    "cat /* first */ . /* second */ db. /* third */ t /* fourth */",
+-                    ["first", "second", "third", "fourth"],
+-                ),
+-            ):
+-                sql = f"{prefix} {target}{suffix}"
+-                with self.subTest(sql=sql):
+-                    expression = parse_one(sql)
+-                    table = expression.find(exp.Table)
+-                    self.assertEqual([comment.strip() for comment in table.comments], comments)
+-                    self.assertTrue(all(not part.comments for part in table.parts))
+-                    self.assertEqual(
+-                        [
+-                            comment.strip()
+-                            for comment in parse_one(expression.sql()).find(exp.Table).comments
+-                        ],
+-                        comments,
+-                    )
+-
+-            expression = parse_one(
+-                f"{prefix} CaT. /* sqlglot.meta case_sensitive=true */ "
+-                f"Db /* sqlglot.meta case_sensitive=false */{suffix}"
+-            )
+-            self.assertFalse(expression.find(exp.Table).meta["case_sensitive"])
+-
+     def test_comments_select_cte(self):
+         expression = parse_one(
+             """

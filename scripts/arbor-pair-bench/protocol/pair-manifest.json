@@ -1,0 +1,22 @@
+{
+  "run_id": "pair-v2-sol-loop-x-auto-office",
+  "version_cmds": {"codex": ["codex", "--version"], "herdr": ["herdr", "--version"], "node": ["node", "--version"], "git": ["git", "--version"], "python3": ["python3", "--version"], "office": ["~/arbor-bench/tools/bin/office", "--version"]},
+  "skills": [
+    {"id": "sol-loop", "repo": "t3dotgg/tstack", "path": "skills/sol-loop/SKILL.md", "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a", "sha256": "1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10",
+     "source_file": "~/arbor-bench/upstream/tstack/skills/sol-loop/SKILL.md", "source_repo": "~/arbor-bench/upstream/tstack",
+     "registry_record": "~/arbor-bench/repos/gaia-skill-tree/registry/named/t3dotgg/sol-loop.md",
+     "installed_copies": ["~/arbor-bench/state/codex-native-home/skills/sol-loop/SKILL.md"]},
+    {"id": "auto-office", "repo": "Hikari9/auto-office", "path": "SKILL.md", "commit": "68f42782e5a4c6a5ab4877c23bc46563a980b0b4", "sha256": "037076865f0e7e77cf0514b728b8aaa6c31445888a63b75427c6a6fc9efd6677",
+     "source_file": "~/arbor-bench/upstream/auto-office/SKILL.md", "source_repo": "~/arbor-bench/upstream/auto-office",
+     "registry_record": "~/arbor-bench/repos/gaia-skill-tree/registry/named/hikari9/auto-office.md"}
+  ],
+  "codex_home": "~/arbor-bench/state/codex-home",
+  "claude_account": "database",
+  "scoped_codex_homes": [
+    {"path": "~/arbor-bench/state/codex-home", "skills": []},
+    {"path": "~/arbor-bench/state/codex-native-home", "skills": ["sol-loop"]}
+  ],
+  "env_probe": {"out_dir": "~/arbor-bench/probes/herdr", "value": "pair-env-ok", "shim_dir": "~/arbor-bench/tools/shim"},
+  "sol": {"model": "gpt-6.2-sol", "effort": "high", "codex_home": "~/arbor-bench/state/codex-home"},
+  "claude": {"account": "database", "model": "claude-sonnet-5-5", "effort": "high"}
+}

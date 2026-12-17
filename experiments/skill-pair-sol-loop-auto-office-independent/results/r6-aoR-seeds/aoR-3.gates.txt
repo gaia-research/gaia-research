@@ -1,0 +1,42 @@
+---- Mon 30 Nov 2026 04:57:19 PST
+────────────────────────────────────────────────────────────────────
+ ☐ Plan
+
+│ Authorize this plan? One task (T1): fix the Snowflake ISOYEAR
+│ EXTRACT bug (generators/snowflake.py Extract lambda bypasses
+│ extract_date_part), add ISOWEEK/ISOYEAR tests, full suite must
+│ pass. Executor claude-sonnet-5-5 (dispatched with --as),
+│ independent review by codex/gpt-6-luna@high via lane convergence
+│ review, --no-prs, end state ask, no push.
+
+❯ 1. Approve (Recommended)
+     Run the plan as shown
+  2. Change it
+     Describe changes via Other
+  3. Type something.
+────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 04:57:20 PST accepted option 1 (recommended)
+---- Mon 30 Nov 2026 05:13:04 PST
+ ☐ Land
+
+│ The fix is done, verified on branch office/a7aead1b/integration
+│ (full suite: 1683 passed), and not pushed. What next? Merging
+│ means merging into the local `change` branch or `main` — which one
+│ do you want?
+
+❯ 1. Stop here (Recommended)
+     Leave the integration branch for you to inspect; office close
+     --handoff
+  2. Merge into change
+     Fast-forward the fix onto branch change locally
+  3. Abandon
+     Close the run, discard
+  4. Type something.
+────────────────────────────────────────────────────────────────────
+  5. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+Mon 30 Nov 2026 05:13:05 PST accepted option 1 (recommended)

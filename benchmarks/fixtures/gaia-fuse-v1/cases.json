@@ -1,0 +1,75 @@
+{
+  "suite": "gaia-fuse-v1",
+  "cases": [
+    {
+      "id": "FUSE-01",
+      "category": "frontmatter-valid",
+      "description": "Quoted colon in description matches valid SKILL.md",
+      "content": "---\nname: fuse-good-quoted\ndescription: \"Use when: auditing colon edge cases.\"\n---\n# Instructions\n",
+      "expectedValid": true
+    },
+    {
+      "id": "FUSE-02",
+      "category": "frontmatter-invalid",
+      "description": "Unquoted colon in description fails YAML frontmatter loading (skill-fuse issue #7)",
+      "content": "---\nname: fuse-bad-colon\ndescription: Trigger phrases: /merge, /dedupe\n---\n# Instructions\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-03",
+      "category": "frontmatter-invalid",
+      "description": "Missing required name field",
+      "content": "---\ndescription: \"Valid description but no name.\"\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-04",
+      "category": "frontmatter-invalid",
+      "description": "Missing opening YAML frontmatter delimiter",
+      "content": "# No Frontmatter\nOnly markdown text.\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-05",
+      "category": "frontmatter-invalid",
+      "description": "Unclosed YAML frontmatter delimiter",
+      "content": "---\nname: unclosed\ndescription: \"Never closes frontmatter\"\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-06",
+      "category": "frontmatter-invalid",
+      "description": "Unquoted inline comment marker ' #' inside value breaks YAML scalar",
+      "content": "---\nname: inline-hash\ndescription: Handles #1 #2 #3 issues without quotes # trap\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-07",
+      "category": "frontmatter-invalid",
+      "description": "Double-quoted scalar with unescaped inner quote",
+      "content": "---\nname: unescaped-quote\ndescription: \"Say \"hello\" cleanly\"\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-08",
+      "category": "frontmatter-invalid",
+      "description": "Empty quoted description",
+      "content": "---\nname: empty-desc\ndescription: \"   \"\n---\n# Body\n",
+      "expectedValid": false
+    },
+    {
+      "id": "FUSE-09",
+      "category": "frontmatter-valid",
+      "description": "Single-quoted colon and hash inside description remain valid",
+      "content": "---\nname: single-quoted-ok\ndescription: 'Triggers on error: timeout #9 without quoting bugs.'\n---\n# Body\nColons: ok here.\n",
+      "expectedValid": true
+    },
+    {
+      "id": "FUSE-10",
+      "category": "frontmatter-valid",
+      "description": "Escaped double quotes inside valid frontmatter description",
+      "content": "---\nname: escaped-quote-ok\ndescription: \"Detects \\\"overlap\\\" in command suites cleanly.\"\n---\n# Body\n",
+      "expectedValid": true
+    }
+  ]
+}

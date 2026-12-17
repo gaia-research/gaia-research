@@ -1,0 +1,9 @@
+Ge7213951 task T1 checks rev R5-0bd3e54f stale     key checks:R5-0bd3e5 
+G5f61333f lane L-T1 convergence_review rev L-T1@e24c051a76 done RECHECK status=COMPLETED  independent key L-T1:e24c051a76e codex@0/gpt-6-luna@high
+G394738d3 task T1 checks rev R4-0bd3e54f done APPROVED status=COMPLETED   key checks:R4-0bd3e5 deterministic
+G37a14975 lane L-T1 convergence_review rev L-T1@f5b3f23e59 done RECHECK status=COMPLETED  independent key L-T1:f5b3f23e59e codex@0/gpt-6-luna@high
+G97f79bd5 task T1 checks rev R3-0bd3e54f done APPROVED status=COMPLETED   key checks:R3-0bd3e5 deterministic
+Gf5965344 lane L-T1 convergence_review rev L-T1@0d8a689240 done RECHECK status=COMPLETED  independent key L-T1:0d8a689240f codex@0/gpt-6-luna@high
+G36a2e936 task T1 checks rev R2-0bd3e54f done APPROVED status=COMPLETED   key checks:R2-0bd3e5 deterministic
+G1c002cee lane L-T1 convergence_review rev L-T1@c6af7902e3 done RECHECK status=COMPLETED  independent key L-T1:c6af7902e38 codex@0/gpt-6-luna@high
+G9f1bbe4f task T1 checks rev R1-0bd3e54f done APPROVED status=COMPLETED   key checks:R1-0bd3e5 deterministic

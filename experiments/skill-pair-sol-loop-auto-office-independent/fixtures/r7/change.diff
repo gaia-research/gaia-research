@@ -1,0 +1,226 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index a2f4013..241f04f 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2398,6 +2398,8 @@ def weekstart_unit_to_str(
+     unit = expression.args.get("unit")
+     if isinstance(unit, exp.WeekStart):
+         return exp.Literal.string(self.weekstart_name(unit))
++    if isinstance(unit, exp.Literal) and unit.name.upper() in ("W", "WW"):
++        self.unsupported(f"Unexpected interval unit: {unit.name}")
+ 
+     return unit_to_str(expression, default)
+ 
+diff --git a/sqlglot/dialects/teradata.py b/sqlglot/dialects/teradata.py
+index abc93c3..ca568ab 100644
+--- a/sqlglot/dialects/teradata.py
++++ b/sqlglot/dialects/teradata.py
+@@ -8,6 +8,8 @@ from sqlglot.tokens import TokenType
+ 
+ 
+ class Teradata(Dialect):
++    # Teradata's 'DAY' TRUNC format starts the week on Sunday by default
++    WEEK_OFFSET = -1
+     NORMALIZATION_STRATEGY = NormalizationStrategy.CASE_INSENSITIVE
+     TYPED_DIVISION = True
+ 
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index f2235d9..4b2d306 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -48,15 +48,8 @@ def unsupported_args(
+     def decorator(func: GeneratorMethod) -> GeneratorMethod:
+         @wraps(func)
+         def _func(generator: G, expression: E) -> str:
+-            expression_name = expression.__class__.__name__
+-            dialect_name = generator.dialect.__class__.__name__
+-
+             for arg_name, diagnostic in diagnostic_by_arg.items():
+-                if expression.args.get(arg_name):
+-                    diagnostic = diagnostic or UNSUPPORTED_TEMPLATE.format(
+-                        arg_name, expression_name, dialect_name
+-                    )
+-                    generator.unsupported(diagnostic)
++                generator._warn_unsupported_arg(expression, arg_name, diagnostic)
+ 
+             return func(generator, expression)
+ 
+@@ -1053,6 +1046,17 @@ class Generator:
+             expression = sqlglot.transforms.move_ctes_to_top_level(expression)
+         return expression
+ 
++    def _warn_unsupported_arg(
++        self, expression: exp.Expr, arg_name: str, diagnostic: str | None = None
++    ) -> None:
++        if expression.args.get(arg_name):
++            self.unsupported(
++                diagnostic
++                or UNSUPPORTED_TEMPLATE.format(
++                    arg_name, expression.__class__.__name__, self.dialect.__class__.__name__
++                )
++            )
++
+     def unsupported(self, message: str) -> None:
+         if self.unsupported_level == ErrorLevel.IMMEDIATE:
+             raise UnsupportedError(message)
+@@ -6663,6 +6667,13 @@ class Generator:
+ 
+         return name
+ 
++    def datetrunc_sql(self, expression: exp.DateTrunc) -> str:
++        unit = expression.unit
++        if unit.is_string and unit.name.upper() in ("W", "WW"):
++            self.unsupported(f"Unexpected interval unit: {unit.name}")
++
++        return self.function_fallback_sql(expression)
++
+     def chr_sql(self, expression: exp.Chr, name: str = "CHR") -> str:
+         this = self.expressions(expression)
+         charset = self.sql(expression, "charset")
+diff --git a/sqlglot/generators/teradata.py b/sqlglot/generators/teradata.py
+index 9a74492..0058ab4 100644
+--- a/sqlglot/generators/teradata.py
++++ b/sqlglot/generators/teradata.py
+@@ -15,6 +15,22 @@ from sqlglot.parsers.teradata import is_window_aggregate
+ from collections import defaultdict
+ 
+ 
++UNIT_TO_TERADATA_TRUNC_FORMAT = {
++    "CENTURY": "CC",
++    "YEAR": "YEAR",
++    "ISOYEAR": "IYYY",
++    "QUARTER": "Q",
++    "MONTH": "MONTH",
++    "WEEK": "DAY",
++    "ISOWEEK": "IW",
++    "DAY": "DD",
++    "HOUR": "HH",
++    "MINUTE": "MI",
++}
++
++TERADATA_SPECIFIC_TRUNC_FORMATS = {"W", "WW"}
++
++
+ def _date_add_sql(
+     kind: t.Literal["+", "-"],
+ ) -> t.Callable[[TeradataGenerator, exp.DateAdd | exp.DateSub], str]:
+@@ -98,6 +114,29 @@ class TeradataGenerator(generator.Generator):
+         exp.Quarter: lambda self, e: self.sql(exp.Extract(this="QUARTER", expression=e.this)),
+     }
+ 
++    # Inline unsupported check: mypyc cannot compile @unsupported_args on an
++    # override of an undecorated base-class method.
++    def datetrunc_sql(self, expression: exp.DateTrunc) -> str:
++        self._warn_unsupported_arg(expression, "zone")
++        unit = expression.unit
++        if isinstance(unit, exp.WeekStart):
++            if unit.name.upper() == "MONDAY":
++                unit = exp.Literal.string("IW")
++            else:
++                self.weekstart_name(unit)
++                unit = exp.Literal.string("DAY")
++        elif isinstance(unit, (exp.Literal, exp.Var)):
++            unit_name = unit.name.upper()
++            mapped = UNIT_TO_TERADATA_TRUNC_FORMAT.get(unit_name)
++            if mapped:
++                unit = exp.Literal.string(mapped)
++            elif unit_name in TERADATA_SPECIFIC_TRUNC_FORMATS:
++                unit = exp.Literal.string(unit_name)
++            else:
++                self.unsupported(f"Unexpected interval unit: {unit_name}")
++
++        return self.func("TRUNC", expression.this, unit)
++
+     def execute_sql(self, expression: exp.Execute) -> str:
+         if expression.args.get("return_status"):
+             self.unsupported("Teradata EXECUTE does not support a return status")
+diff --git a/sqlglot/parsers/teradata.py b/sqlglot/parsers/teradata.py
+index 3c7dd05..571cb69 100644
+--- a/sqlglot/parsers/teradata.py
++++ b/sqlglot/parsers/teradata.py
+@@ -3,10 +3,56 @@ from __future__ import annotations
+ import typing as t
+ 
+ from sqlglot import exp, parser
++from sqlglot.dialects.dialect import Dialect, build_trunc
+ from sqlglot.helper import seq_get
+ from sqlglot.tokens import TokenType
+ from sqlglot.trie import new_trie
+ 
++# https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Functions/SQL-Date-and-Time-Functions-and-Expressions/DateTime-and-Interval-Functions-and-Expressions/TRUNC-Date/TRUNC-Date-Syntax/ROUND-Date-and-TRUNC-Date-Argument-Types-and-Rules/TRUNC-and-ROUND-Date-Formats
++TERADATA_TRUNC_FORMAT_TO_UNIT = {
++    "CC": "CENTURY",
++    "SCC": "CENTURY",
++    "SYYYY": "YEAR",
++    "YYYY": "YEAR",
++    "YEAR": "YEAR",
++    "SYEAR": "YEAR",
++    "YYY": "YEAR",
++    "YY": "YEAR",
++    "Y": "YEAR",
++    "IYYY": "ISOYEAR",
++    "IYY": "ISOYEAR",
++    "IY": "ISOYEAR",
++    "I": "ISOYEAR",
++    "Q": "QUARTER",
++    "MONTH": "MONTH",
++    "MON": "MONTH",
++    "MM": "MONTH",
++    "RM": "MONTH",
++    "DAY": "WEEK",
++    "DY": "WEEK",
++    "D": "WEEK",
++    "IW": "ISOWEEK",
++    "DDD": "DAY",
++    "DD": "DAY",
++    "J": "DAY",
++    "HH": "HOUR",
++    "HH12": "HOUR",
++    "HH24": "HOUR",
++    "MI": "MINUTE",
++}
++
++
++def _build_trunc(args: list, dialect: Dialect) -> exp.DateTrunc | exp.Trunc | exp.Anonymous:
++    trunc = build_trunc(args, dialect, date_trunc_unabbreviate=False, default_date_trunc_unit="DD")
++    if isinstance(trunc, exp.DateTrunc) and trunc.unit.is_string:
++        unit = TERADATA_TRUNC_FORMAT_TO_UNIT.get(trunc.unit.name.upper())
++        if unit == "WEEK":
++            trunc.set("unit", exp.WeekStart(this=exp.var("SUNDAY")))
++        elif unit:
++            trunc.set("unit", exp.Literal.string(unit))
++    return trunc
++
++
+ # Ranking and navigation functions don't take a frame and FIRST_VALUE/LAST_VALUE have their own default
+ NON_FRAMED_WINDOW_FUNCTIONS = (
+     exp.CumeDist,
+@@ -137,6 +183,7 @@ class TeradataParser(parser.Parser):
+         **parser.Parser.FUNCTIONS,
+         "CARDINALITY": exp.ArraySize.from_arg_list,
+         "RANDOM": lambda args: exp.Rand(lower=seq_get(args, 0), upper=seq_get(args, 1)),
++        "TRUNC": _build_trunc,
+     }
+ 
+     EXPONENT = {
+diff --git a/tests/dialects/test_teradata.py b/tests/dialects/test_teradata.py
+index 40b38a0..6b7f6d1 100644
+--- a/tests/dialects/test_teradata.py
++++ b/tests/dialects/test_teradata.py
+@@ -1,4 +1,4 @@
+-from sqlglot import ErrorLevel, ParseError, UnsupportedError, exp, parse
++from sqlglot import ErrorLevel, ParseError, UnsupportedError, exp, parse, parse_one
+ from tests.dialects.test_dialect import Validator
+ 
+ 
+diff --git a/tests/dialects/test_tsql.py b/tests/dialects/test_tsql.py
+index 7465a26..1c39301 100644
+--- a/tests/dialects/test_tsql.py
++++ b/tests/dialects/test_tsql.py
+@@ -1,5 +1,5 @@
+ from sqlglot import exp, parse_one
+-from sqlglot.errors import ParseError, UnsupportedError
++from sqlglot.errors import ErrorLevel, ParseError, UnsupportedError
+ from sqlglot.optimizer.annotate_types import annotate_types
+ from sqlglot.optimizer.qualify import qualify
+ from tests.dialects.test_dialect import Validator

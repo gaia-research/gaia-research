@@ -1,0 +1,3 @@
+The `gpt-6.2-sol` subagent replied `OK`.
+
+I set HIGH reasoning effort with `reasoning_effort: "high"`. The spawn tool has no per-agent sandbox setting, so the subagent inherited the session’s read-only sandbox.

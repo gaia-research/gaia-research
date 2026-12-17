@@ -1,0 +1,9 @@
+{
+  "bundleId": "gaia-fuse-v1",
+  "version": "1.0.0",
+  "subjectSkillId": "gaia-research/fuse",
+  "subjectUpstream": "https://github.com/gaia-research/skill-fuse",
+  "subjectRevision": "87f8d3be73d5534d90913ed1a0eabd7cf3f53617",
+  "description": "10 synthetic SKILL.md frontmatter validation & consolidation edge cases aligned with gaia-research/skill-fuse scripts/validate.sh issue #7 & #10 criteria.",
+  "syntheticOnly": true
+}

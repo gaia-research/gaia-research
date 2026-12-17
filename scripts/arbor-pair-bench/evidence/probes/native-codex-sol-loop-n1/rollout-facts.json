@@ -1,0 +1,114 @@
+{
+ "codex_home": "<scoped>",
+ "threads": [
+  {
+   "file": "rollout-2026-11-29T17-10-14-01a22691-b8bf-7320-bf16-bc4a502555ca.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "high"
+    ]
+   ],
+   "sandbox": "workspace-write",
+   "skills": [
+    "sol-loop"
+   ],
+   "tool_calls": {
+    "exec": 14,
+    "spawn_agent": 1,
+    "followup_task": 2
+   },
+   "spawn": [
+    {
+     "tool": "spawn_agent",
+     "task_name": "sol",
+     "fork_turns": "none",
+     "model": "gpt-6.2-sol",
+     "message": "<encrypted>"
+    },
+    {
+     "tool": "followup_task",
+     "target": "sol",
+     "message": "<encrypted>"
+    },
+    {
+     "tool": "followup_task",
+     "target": "sol",
+     "message": "<encrypted>"
+    }
+   ],
+   "tokens": {
+    "input_tokens": 814645,
+    "cached_input_tokens": 758528,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14978,
+    "reasoning_output_tokens": 6003,
+    "total_tokens": 829623
+   },
+   "skill_path_reads": [
+    "~/arbor-bench/state/codex-native-home/skills/sol-loop/SKILL.md"
+   ],
+   "parent": null,
+   "depth": 0,
+   "nickname": null,
+   "cwd": "~/arbor-bench/probes/native/p0",
+   "ts": [
+    "2026-11-29T09:10:15.664Z",
+    "2026-11-29T09:15:45.027Z"
+   ],
+   "encrypted_bodies": true,
+   "id": "01a22691-b8bf-7320-bf16-bc4a502555ca"
+  },
+  {
+   "file": "rollout-2026-11-29T17-10-53-01a22692-51d9-73a2-aaf3-b39e7204a5e1.jsonl",
+   "model_effort": [
+    [
+     "gpt-6.2-sol",
+     "low"
+    ]
+   ],
+   "sandbox": "workspace-write",
+   "skills": [],
+   "tool_calls": {
+    "exec": 5,
+    "send_message": 3
+   },
+   "spawn": [
+    {
+     "tool": "send_message",
+     "target": "/root",
+     "message": "<encrypted>"
+    },
+    {
+     "tool": "send_message",
+     "target": "/root",
+     "message": "<encrypted>"
+    },
+    {
+     "tool": "send_message",
+     "target": "/root",
+     "message": "<encrypted>"
+    }
+   ],
+   "tokens": {
+    "input_tokens": 402510,
+    "cached_input_tokens": 367488,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2527,
+    "reasoning_output_tokens": 273,
+    "total_tokens": 405037
+   },
+   "skill_path_reads": [],
+   "parent": "01a22691-b8bf-7320-bf16-bc4a502555ca",
+   "depth": 1,
+   "nickname": "Volta",
+   "cwd": "~/arbor-bench/probes/native/p0",
+   "ts": [
+    "2026-11-29T09:10:53.267Z",
+    "2026-11-29T09:15:35.684Z"
+   ],
+   "encrypted_bodies": true,
+   "id": "01a22692-51d9-73a2-aaf3-b39e7204a5e1"
+  }
+ ]
+}

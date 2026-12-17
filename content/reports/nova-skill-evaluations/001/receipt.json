@@ -1,0 +1,92 @@
+{
+  "python": "3.12.16",
+  "source_sha256": "78fb45b719601b3975a418ef4bf0a0dd3e29506e9b4aba663a28dfde000af505",
+  "classification": [
+    {
+      "id": "F1",
+      "expected": "feature",
+      "prefix": "feature",
+      "skill": "feature"
+    },
+    {
+      "id": "F2",
+      "expected": "feature",
+      "prefix": "feature",
+      "skill": "ci-fix"
+    },
+    {
+      "id": "F3",
+      "expected": "feature",
+      "prefix": "feature",
+      "skill": "feature"
+    },
+    {
+      "id": "F4",
+      "expected": "feature",
+      "prefix": "feature",
+      "skill": "ci-fix"
+    },
+    {
+      "id": "C1",
+      "expected": "ci-fix",
+      "prefix": "ci-fix",
+      "skill": "ci-fix"
+    },
+    {
+      "id": "C2",
+      "expected": "ci-fix",
+      "prefix": "feature",
+      "skill": "ci-fix"
+    },
+    {
+      "id": "C3",
+      "expected": "ci-fix",
+      "prefix": "feature",
+      "skill": "feature"
+    },
+    {
+      "id": "C4",
+      "expected": "ci-fix",
+      "prefix": "feature",
+      "skill": "feature"
+    },
+    {
+      "id": "R1",
+      "expected": "review-fix",
+      "prefix": "review-fix",
+      "skill": "feature"
+    },
+    {
+      "id": "R2",
+      "expected": "review-fix",
+      "prefix": "feature",
+      "skill": "review-fix"
+    },
+    {
+      "id": "R3",
+      "expected": "review-fix",
+      "prefix": "feature",
+      "skill": "review-fix"
+    },
+    {
+      "id": "R4",
+      "expected": "review-fix",
+      "prefix": "feature",
+      "skill": "feature"
+    }
+  ],
+  "correct": {
+    "prefix": 6,
+    "skill": 6
+  },
+  "accounting": {
+    "total_commits": 3,
+    "avoidable_count": 2,
+    "churn_pct": 66.7,
+    "avoidable_ci_s": 90,
+    "avoidable_wall_s": 60,
+    "failed_ci_s": 70,
+    "agent_wait_min_s": 70,
+    "agent_wait_full_s": 60
+  }
+}

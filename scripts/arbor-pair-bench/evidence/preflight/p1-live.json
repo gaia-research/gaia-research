@@ -1,0 +1,255 @@
+{
+  "at": "2026-11-29T09:32:56Z",
+  "checks": [
+    {
+      "evidence": {
+        "codex": {
+          "rc": 0,
+          "text": "codex-cli 0.172.0"
+        },
+        "git": {
+          "rc": 0,
+          "text": "git version 2.50.1 (Apple Git-155)"
+        },
+        "herdr": {
+          "rc": 0,
+          "text": "herdr 0.9.5"
+        },
+        "node": {
+          "rc": 0,
+          "text": "v22.23.5"
+        },
+        "office": {
+          "rc": 0,
+          "text": "3.31.23"
+        },
+        "python3": {
+          "rc": 0,
+          "text": "Python 3.14.7"
+        }
+      },
+      "id": "C01-versions",
+      "required": true,
+      "status": "PASS",
+      "what": "runtime versions"
+    },
+    {
+      "evidence": {
+        "actual_head": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "actual_sha256": "1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10",
+        "dirty": false,
+        "expected_commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "expected_sha256": "1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10",
+        "installed": {
+          "~/arbor-bench/state/codex-native-home/skills/sol-loop/SKILL.md": true
+        },
+        "path": "skills/sol-loop/SKILL.md",
+        "registry_pin": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "registry_pin_matches_tested": true,
+        "registry_record_sha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+        "repo": "t3dotgg/tstack"
+      },
+      "id": "C02-pin-sol-loop",
+      "required": true,
+      "status": "PASS",
+      "what": "skill source pin, content hash, clean tree, byte-identical installed copies"
+    },
+    {
+      "evidence": {
+        "actual_head": "68f42782e5a4c6a5ab4877c23bc46563a980b0b4",
+        "actual_sha256": "037076865f0e7e77cf0514b728b8aaa6c31445888a63b75427c6a6fc9efd6677",
+        "dirty": false,
+        "expected_commit": "68f42782e5a4c6a5ab4877c23bc46563a980b0b4",
+        "expected_sha256": "037076865f0e7e77cf0514b728b8aaa6c31445888a63b75427c6a6fc9efd6677",
+        "path": "SKILL.md",
+        "registry_pin": "da6aa9a93dbab98c03d2fbb3593f994acf85d7a7",
+        "registry_pin_matches_tested": false,
+        "registry_record_sha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+        "repo": "Hikari9/auto-office"
+      },
+      "id": "C02-pin-auto-office",
+      "required": true,
+      "status": "PASS",
+      "what": "skill source pin, content hash, clean tree, byte-identical installed copies"
+    },
+    {
+      "evidence": {
+        "present_names": []
+      },
+      "id": "C03a-no-api-keys",
+      "required": true,
+      "status": "PASS",
+      "what": "no pay-as-you-go API key variables in the environment (names only)"
+    },
+    {
+      "evidence": {
+        "status": "Logged in using ChatGPT"
+      },
+      "id": "C03b-codex-auth",
+      "required": true,
+      "status": "PASS",
+      "what": "Codex login is the ChatGPT subscription"
+    },
+    {
+      "evidence": {
+        "apiProvider": "firstParty",
+        "authMethod": "claude.ai",
+        "loggedIn": true
+      },
+      "id": "C03c-claude-auth",
+      "required": true,
+      "status": "PASS",
+      "what": "Claude login is the claude.ai subscription (not an API key or cloud provider)"
+    },
+    {
+      "evidence": {
+        "auth_is_symlink": true,
+        "expected_skills": [],
+        "has_agents_md": false,
+        "has_hooks": false,
+        "path": "~/arbor-bench/state/codex-home",
+        "skills": []
+      },
+      "id": "C04-scoped-home-codex-home",
+      "required": true,
+      "status": "PASS",
+      "what": "scoped CODEX_HOME: auth is a symlink (no credential copy), no AGENTS.md/hooks, exactly the declared skills"
+    },
+    {
+      "evidence": {
+        "auth_is_symlink": true,
+        "expected_skills": [
+          "sol-loop"
+        ],
+        "has_agents_md": false,
+        "has_hooks": false,
+        "path": "~/arbor-bench/state/codex-native-home",
+        "skills": [
+          "sol-loop"
+        ]
+      },
+      "id": "C04-scoped-home-codex-native-home",
+      "required": true,
+      "status": "PASS",
+      "what": "scoped CODEX_HOME: auth is a symlink (no credential copy), no AGENTS.md/hooks, exactly the declared skills"
+    },
+    {
+      "evidence": {
+        "count": 50,
+        "names": [
+          "codex-playbook",
+          "cost-measurement",
+          "disk",
+          "ego-browser",
+          "firecrawl",
+          "firecrawl-deep-research",
+          "firecrawl-interact",
+          "firecrawl-research-index",
+          "firecrawl-research-papers",
+          "firecrawl-scrape",
+          "firecrawl-search",
+          "firecrawl-seo-audit",
+          "gdrive-documents",
+          "harness-door-pattern",
+          "helpmate-benchmark",
+          "helpmate-demo",
+          "helpmate-demo-actual",
+          "helpmate-demo-kb",
+          "helpmate-live",
+          "helpmate-reset",
+          "helpmate-tickets",
+          "herdr",
+          "herdr-benchmark-pane",
+          "herdr-dispatch",
+          "hyperframes",
+          "hyperframes-animation",
+          "hyperframes-audio",
+          "hyperframes-cli",
+          "hyperframes-core",
+          "hyperframes-creative",
+          "hyperframes-keyframes",
+          "hyperframes-registry",
+          "hyperframes-studio",
+          "impeccable",
+          "macdash",
+          "marco-closeout",
+          "media-use",
+          "open-ports",
+          "pi-config",
+          "pi-cost",
+          "pi-playbook",
+          "progress",
+          "skill-heaven",
+          "skill-hell",
+          "skill-ultra",
+          "skill-zero",
+          "speak-like-favor",
+          "start",
+          "summon",
+          "unraid-stream"
+        ]
+      },
+      "id": "C04b-shared-skill-surface",
+      "required": false,
+      "status": "PASS",
+      "what": "shared ~/.agents/skills surface that a scoped CODEX_HOME does not remove (recorded, not changed)"
+    },
+    {
+      "evidence": {
+        "server_reachable": true,
+        "version": "herdr 0.9.5"
+      },
+      "id": "C05-herdr",
+      "required": true,
+      "status": "PASS",
+      "what": "Herdr present and the user's visible session server reachable"
+    },
+    {
+      "evidence": {
+        "expected": "pair-env-ok",
+        "got": "pair-env-ok"
+      },
+      "id": "C06a-herdr-env",
+      "required": true,
+      "status": "PASS",
+      "what": "Herdr workspace --env reaches the pane child (read from the child's own shell)"
+    },
+    {
+      "evidence": {
+        "out": "~/arbor-bench/tools/shim/codex\nCODEX_HOME=~/arbor-bench/state/codex-home"
+      },
+      "id": "C06b-path-shim",
+      "required": true,
+      "status": "PASS",
+      "what": "PATH-only child resolves the scoped-CODEX_HOME shim (Office propagates PATH but not CODEX_HOME)"
+    },
+    {
+      "evidence": {
+        "observed": "gpt-6.2-sol@high",
+        "requested": "gpt-6.2-sol@high",
+        "thread": "01a226a6-5d0f-7120-880b-5b4e1f877a07"
+      },
+      "id": "C07a-live-sol",
+      "required": true,
+      "status": "PASS",
+      "what": "one real call reaches the declared model at the declared effort (read from the rollout, not from the request)"
+    },
+    {
+      "evidence": {
+        "observed_models": [
+          "claude-sonnet-5-5"
+        ],
+        "requested": "claude-sonnet-5-5@high"
+      },
+      "id": "C07b-live-claude",
+      "required": true,
+      "status": "PASS",
+      "what": "one real call reaches the declared Claude model"
+    }
+  ],
+  "failed": [],
+  "receipt_sha256": "832a61d398592231e615d9f547b6b33e7baaacc40a40888c4d9ee4038c0bbd92",
+  "result": "PASS",
+  "run": "pair-v2-sol-loop-x-auto-office",
+  "schema": "gaia-research/arbor-pair-bench/preflight-receipt/v1"
+}

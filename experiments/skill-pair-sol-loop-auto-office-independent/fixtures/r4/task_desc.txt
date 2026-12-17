@@ -1,0 +1,1 @@
+`fix(generator): concatenate CHR calls for multi-argument CHAR` — it makes a multi-argument CHAR/CHR call (e.g. CHAR(72, 105)) transpile correctly to every supported dialect whose CHR accepts only one code point.

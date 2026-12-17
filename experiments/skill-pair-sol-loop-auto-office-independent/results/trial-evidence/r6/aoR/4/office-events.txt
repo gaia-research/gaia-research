@@ -1,0 +1,11 @@
+run 9348b03f-21c385763c27841eae138e83 (closed) office 3.4 | review contract convergence-v1
+goal: Review and fix commit 4969e56 (ISO week/year extraction transpile) on branch change; make it correct; tests: ~/arbor-indep/testvenv/bin/python -m pytest tests -q
+gear direct+review | planner inline | base 4969e56000d5
+requirements r2: {"blast_radius": "repo", "done_criteria": ["Commit 4969e56 on branch change is reviewed and any defects are fixed in this checkout (as new commit(s) on top, not pushed).", "EXTRACT(ISOWEEK|ISOYEAR|ISODOW FROM d) transpiles correctly between BigQuery, DuckDB, Snowflake, Spark, Postgres and the base d
+plan p1 (initial, fafdd459359c)
+plan review: {"contract": "convergence-v1", "required": false, "ended": false, "ended_reason": null, "status": "not-required", "lifecycle": "initial", "initial": null, "history": [], "max_rounds": 3, "rounds_by": "default", "first_verdict": null, "first_version": null, "last_verdict": null, "last_status": null, "pending": false, "rounds_used": 0, "cycle": 1, "blocking": [], "nonblocking": [], "intake_gap": null, "outstanding": null}
+envelope: []
+state dir: ~/arbor-indep/trials/r6/aoR/4/office-state/runs/9348b03f-21c385763c27841eae138e83
+policy sha256:666ffd715707 config sha256:7c696d94d588
+authority plan requirements r2: "Approve (Recommended)"
+T1 accepted rev R2-9348b03f accepted R2-9348b03f

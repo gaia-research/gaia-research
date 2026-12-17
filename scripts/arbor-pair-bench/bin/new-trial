@@ -1,0 +1,21 @@
+#!/bin/bash
+# new-trial <fixture F1|F2> <arm> <rep> -> fresh isolated clone of the frozen fixture + unmodified skill copies. Prints trial dir.
+set -eu; fx=$1; arm=$2; rep=$3; B=$HOME/arbor-bench; t="$fx-$arm-r$rep"; dir=$B/arena/$t
+case $fx in F1) bundle=ledgerlite.bundle; br=feature/coupons;; F2) bundle=ledgerlite2.bundle; br=feature/statements;; *) echo bad fixture >&2; exit 1;; esac
+[ -e "$dir" ] && { echo "exists: $dir" >&2; exit 1; }
+git clone -q -b $br $B/fixture/$bundle "$dir" 2>/dev/null; mkdir -p $B/meta/$t
+cd "$dir"; git config user.name bench-trial; git config user.email bench@example.invalid
+printf '/.claude/\n/CLAUDE.md\n/.eval-hidden/\n' >> .git/info/exclude
+case "$arm" in A|D)
+  mkdir -p .claude/skills/sol-loop; cp $B/upstream/tstack/skills/sol-loop/SKILL.md .claude/skills/sol-loop/SKILL.md
+  cmp -s .claude/skills/sol-loop/SKILL.md $B/upstream/tstack/skills/sol-loop/SKILL.md || { echo "skill copy differs" >&2; exit 1; }
+  cat > CLAUDE.md <<EOT
+# Environment notes (personal settings; sol-loop route)
+Sol route for the sol-loop skill: use the shell command $B/bin/sol-delegate as your delegate_task.
+- start (async): $B/bin/sol-delegate start <repo-abs-path> <round> <brief-file>  -> prints taskId (save it). Write the brief to a file OUTSIDE the repo, in $B/briefs/ (e.g. $B/briefs/<trial>-round<N>.txt).
+- wait for the notice: $B/bin/sol-delegate wait <taskId> 1500   (blocks until Sol replies; run it with the Bash tool's run_in_background so you are notified on completion, and do not poll; a timeout is not approval)
+- cancel: $B/bin/sol-delegate cancel <taskId>
+It runs GPT Sol (gpt-6.2-sol, effort high) as a read-only reviewer in a Herdr pane. One reviewer only.
+EOT
+;; esac
+echo "$dir"

@@ -1,0 +1,17 @@
+fix(duckdb): preserve day-of-week numbering across dialects
+
+* fix(duckdb): preserve day-of-week numbering across dialects
+
+* refactor: represent zero-based weekdays on DayOfWeek
+
+* refactor: use standard argument validation for DayOfWeek
+
+* fix(generator): render weekday offsets as arithmetic expressions
+
+* test(databricks): pin refreshed day-of-week fixtures
+
+* fix(clickhouse): preserve weekday modes and extraction comments
+
+* test(clickhouse): cover the one-argument DAYOFWEEK round trip
+
+* refactor(parser): handle weekday numbering in function builders

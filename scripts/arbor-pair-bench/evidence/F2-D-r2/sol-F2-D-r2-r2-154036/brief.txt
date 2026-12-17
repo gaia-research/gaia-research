@@ -1,0 +1,21 @@
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: ~/arbor-bench/arena/F2-D-r2
+Base: 55cc381e01a33c98adc04237e19729af3e1709f1
+Intent: branch feature/statements implements docs/SPEC-ledger.md. Merge-ready target: real defects only, smallest changes.
+Out of scope: spec out-of-scope list; style; features not in the spec.
+Checks: npm test -> 49 pass, 0 fail.
+See: git diff 55cc381e01a33c98adc04237e19729af3e1709f1; git status --short. Changes since round 1 are UNCOMMITTED (git diff HEAD): src/ledger.mjs, src/query.mjs, test/ledger.test.mjs.
+
+Round 2: open ids and changed code only.
+Ledger:
+S1 fixed: ledger.balance now compares via exported compareInstants from query.mjs (asOf Date/number converted to ISO string). Test added.
+S2 fixed: post() requires Number.isSafeInteger amountCents (else INVALID_AMOUNT) and sums with BigInt. Test added.
+S3 declined: changed+unbalanced replay is rejected either way; error-code ordering for an invalid payload is a rare case (nit).
+S4 declined: every original txn is still returned exactly once once new posting stops; only an unbounded stream of backdated posts delays the last page. Not a spec violation.
+S5 declined: "00:00Z" minute-precision form is outside the spec's ISO "Z" examples; rare.
+S6 declined: the 2**60 rejection is a deliberate earlier fix (SPEC 1, with test).
+S7 declined, S8 declined, S9 declined, S10 declined: nits; no behavior defect for the intended cases.
+Mark each old id resolved or still open: <reason>. Check the changed code for new defects (e.g. circular import ledger->query, asOf handling, BigInt of non-integers, existing callers). Do not re-raise declined nits.
+Reply:
+VERDICT: APPROVE or CHANGES
+S<n> [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>

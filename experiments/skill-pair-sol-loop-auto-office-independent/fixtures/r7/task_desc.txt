@@ -1,0 +1,1 @@
+`fix(teradata): handle overloaded TRUNC and DateTrunc transpilation` — it makes Teradata TRUNC (numeric and date overloads) and date truncation transpile correctly between Teradata and the other supported dialects.

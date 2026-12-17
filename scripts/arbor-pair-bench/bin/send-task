@@ -1,0 +1,16 @@
+#!/bin/bash
+# send-task <trial-id> [prefix-text]  -> submits the frozen task to the trial's agent pane; blocks until settled.
+set -eu; B=$HOME/arbor-bench; t=$1; prefix=${2:-}; dir=$B/arena/$t; m=$B/meta/$t; pane=$(cat $m/pane); fx=${t%%-*}
+tf=$B/protocol/task.txt; [ "$fx" = F2 ] && tf=$B/protocol/task-F2.txt
+txt=$(sed "s#{{REPO}}#$dir#" $tf); [ -n "$prefix" ] && txt="$prefix $txt"
+date -u +%FT%TZ > $m/t_start; printf '%s' "$txt" > $m/prompt-sent.txt
+if [ "${TYPED:-0}" = 1 ]; then  # slash command is TYPED alone (a long burst is treated as a paste); the request follows as a normal prompt
+  cmdtok=${prefix%% *}; rest="${prefix#* } $(sed "s#{{REPO}}#$dir#" $tf)"
+  herdr pane send-text "$pane" "$cmdtok" >/dev/null; sleep 1; herdr pane send-keys "$pane" enter >/dev/null; sleep 20
+  herdr agent wait "$pane" --timeout 300000 > $m/typed-cmd-result.json 2>&1 || true
+  herdr agent prompt "$pane" "$rest" --wait --timeout ${SEND_TIMEOUT_MS:-1200000} > $m/prompt-result.json 2>&1; echo "exit=$?" >> $m/prompt-result.json
+  printf '%s\n%s\n' "$cmdtok" "$rest" > $m/prompt-sent.txt
+else
+  herdr agent prompt "$pane" "$txt" --wait --timeout ${SEND_TIMEOUT_MS:-1200000} > $m/prompt-result.json 2>&1; echo "exit=$?" >> $m/prompt-result.json
+fi
+date -u +%FT%TZ > $m/t_end; echo "settled: $(cat $m/t_start) -> $(cat $m/t_end)"

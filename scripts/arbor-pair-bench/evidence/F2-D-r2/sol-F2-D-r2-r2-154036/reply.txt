@@ -1,0 +1,15 @@
+VERDICT: CHANGES
+
+S11 [should] src/ledger.mjs:51 `balance` can misorder valid `asOf` values. A posting at `2026-01-01T00:00:00Z` is included for `2026-01-01T01:00:00+02:00`, even though the cutoff is an hour earlier. A `Date` in year 10000 can also exclude ordinary postings. Fix: Use the exact comparison for fixed-width UTC timestamps and preserve chronological `Date` comparison for other accepted forms.
+
+S12 [should] src/ledger.mjs:27 `post` now rejects balanced transactions with exactly representable integer amounts outside the safe integer range. A pair of `10 ** 16` and `-(10 ** 16)` previously posted successfully, and SPEC 2 sets no amount cap. Fix: Use `Number.isInteger` and keep the exact `BigInt` sum.
+
+- S1 resolved. Whole-second and fractional UTC cutoffs compare exactly and inclusively.
+- S2 resolved. Fractional cents are rejected before conversion, and the `BigInt` sum catches the one-cent imbalance.
+- S3 resolved as declined. The invalid replay is rejected.
+- S4 resolved as declined. Original rows appear exactly once when intervening posts are finite.
+- S5 resolved as declined. The review accepts the stated timestamp format.
+- S6 resolved as declined. The SPEC 1 allocation limit was deliberate and tested.
+- S7, S8, S9, and S10 each resolved as declined nits.
+
+`npm test` passed all 49 tests. I reproduced both regressions against `HEAD` and found no circular import.

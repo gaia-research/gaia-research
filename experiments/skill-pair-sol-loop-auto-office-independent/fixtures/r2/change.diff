@@ -1,0 +1,362 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index bd42bdb..344a622 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2126,6 +2126,10 @@ def timestrtotime_sql(
+     return self.sql(exp.cast(expression.this, datatype, dialect=self.dialect))
+ 
+ 
++def build_dayofweek_zero_based(args: BuilderArgs) -> exp.DayOfWeek:
++    return exp.DayOfWeek(this=seq_get(args, 0), zero_based=True)
++
++
+ def datestrtodate_sql(self: Generator, expression: exp.DateStrToDate) -> str:
+     return self.sql(exp.cast(expression.this, exp.DType.DATE))
+ 
+@@ -2441,10 +2445,10 @@ def ts_or_ds_add_cast(expression: exp.TsOrDsAdd) -> exp.TsOrDsAdd:
+ 
+ 
+ def remove_ts_or_ds_to_date(
+-    to_sql: t.Callable[[Generator, exp.Expr], str] | None = None,
++    to_sql: t.Callable[[Generator, F], str] | None = None,
+     args: tuple[str, ...] = ("this",),
+-) -> t.Callable[[Generator, exp.Func], str]:
+-    def func(self: Generator, expression: exp.Func) -> str:
++) -> t.Callable[[Generator, F], str]:
++    def func(self: Generator, expression: F) -> str:
+         for arg_key in args:
+             arg = expression.args.get(arg_key)
+             if isinstance(arg, (exp.TsOrDsToDate, exp.TsOrDsToTimestamp)) and not arg.args.get(
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 2466884..d292209 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -223,6 +223,9 @@ class DayOfMonth(Expression, Func):
+ 
+ 
+ class DayOfWeek(Expression, Func):
++    """Sunday is 1 by default, or 0 when zero_based is set."""
++
++    arg_types = {"this": True, "zero_based": False}
+     _sql_names = ["DAY_OF_WEEK", "DAYOFWEEK"]
+ 
+ 
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 93d48af..8da3eb8 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -635,6 +635,9 @@ class Generator:
+     # The function name of the exp.ArraySize expression
+     ARRAY_SIZE_NAME: str = "ARRAY_LENGTH"
+ 
++    DAYOFWEEK_NAME = ""
++    DAYOFWEEK_ZERO_BASED = False
++
+     # Override for sample variance; otherwise use the expression's function name.
+     VARIANCE_NAME: str = ""
+ 
+@@ -3955,6 +3958,19 @@ class Generator:
+         order = f" OVER ({self.order_sql(order, flat=True)})" if order else ""
+         return f"NEXT VALUE FOR {self.sql(expression, 'this')}{order}"
+ 
++    def dayofweek_sql(self, expression: exp.DayOfWeek) -> str:
++        if bool(expression.args.get("zero_based")) == self.DAYOFWEEK_ZERO_BASED:
++            return self._native_dayofweek_sql(expression)
++
++        adjusted = expression + 1 if self.DAYOFWEEK_ZERO_BASED else expression - 1
++        adjusted.this.set("zero_based", self.DAYOFWEEK_ZERO_BASED)
++        # The outer DayOfWeek already emits the function's comments.
++        adjusted.this.pop_comments()
++        return self.sql(exp.paren(adjusted, copy=False))
++
++    def _native_dayofweek_sql(self, expression: exp.DayOfWeek) -> str:
++        return self.func(self.DAYOFWEEK_NAME or self.function_name(expression), expression.this)
++
+     def extract_date_part(self, part: exp.Expr) -> exp.Expr:
+         mapping = self.dialect.EXTRACT_DATE_PART_MAPPING
+         if self.NORMALIZE_EXTRACT_DATE_PARTS and part.name.upper() not in mapping:
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index 826d4e0..6e01590 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -517,7 +517,6 @@ class BigQueryGenerator(generator.Generator):
+         exp.DateFromUnixDate: rename_func("DATE_FROM_UNIX_DATE"),
+         exp.Day: _extract_part("DAY"),
+         exp.DayOfMonth: _extract_part("DAY"),
+-        exp.DayOfWeek: _extract_part("DAYOFWEEK"),
+         exp.DayOfWeekIso: _day_of_week_iso_sql,
+         exp.DayOfYear: _extract_part("DAYOFYEAR"),
+         exp.Filter: no_filter_sql,
+@@ -982,6 +981,9 @@ class BigQueryGenerator(generator.Generator):
+         )
+         return self.sql(like)
+ 
++    def _native_dayofweek_sql(self, expression: exp.DayOfWeek) -> str:
++        return self.sql(exp.Extract(this=exp.var("DAYOFWEEK"), expression=expression.this))
++
+     def attimezone_sql(self, expression: exp.AtTimeZone) -> str:
+         parent = expression.parent
+ 
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index bf58b5f..b141791 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1607,6 +1607,8 @@ def _unqualify_pivot_columns(expression: exp.Expr) -> exp.Expr:
+ 
+ 
+ class DuckDBGenerator(generator.Generator):
++    DAYOFWEEK_NAME = "DAYOFWEEK"
++    DAYOFWEEK_ZERO_BASED = True
+     PARAMETER_TOKEN = "$"
+     NAMED_PLACEHOLDER_TOKEN = "$"
+     JOIN_HINTS = False
+@@ -1718,7 +1720,6 @@ class DuckDBGenerator(generator.Generator):
+         exp.CurrentVersion: rename_func("version"),
+         exp.Localtime: unsupported_args("this")(lambda *_: "LOCALTIME"),
+         exp.DayOfMonth: rename_func("DAYOFMONTH"),
+-        exp.DayOfWeek: rename_func("DAYOFWEEK"),
+         exp.DayOfWeekIso: rename_func("ISODOW"),
+         exp.DayOfYear: rename_func("DAYOFYEAR"),
+         exp.Dayname: lambda self, e: (
+diff --git a/sqlglot/generators/exasol.py b/sqlglot/generators/exasol.py
+index 9dce360..cbdbe13 100644
+--- a/sqlglot/generators/exasol.py
++++ b/sqlglot/generators/exasol.py
+@@ -320,6 +320,9 @@ class ExasolGenerator(generator.Generator):
+         processed = _group_by_all(processed)
+         return super().select_sql(t.cast(exp.Select, processed))
+ 
++    def _native_dayofweek_sql(self, expression: exp.DayOfWeek) -> str:
++        return f"CAST(TO_CHAR({self.sql(expression, 'this')}, 'D') AS INTEGER)"
++
+     def datatype_sql(self, expression: exp.DataType) -> str:
+         # Exasol supports a fixed default precision of 3 for TIMESTAMP WITH LOCAL TIME ZONE
+         # and does not allow specifying a different custom precision
+@@ -352,7 +355,6 @@ class ExasolGenerator(generator.Generator):
+         # https://docs.exasol.com/db/latest/sql_references/functions/alphabeticallistfunctions/div.htm#DIV
+         exp.IntDiv: rename_func("DIV"),
+         exp.TsOrDsDiff: _date_diff_sql,
+-        exp.DayOfWeek: lambda self, e: f"CAST(TO_CHAR({self.sql(e, 'this')}, 'D') AS INTEGER)",
+         exp.DatetimeTrunc: timestamptrunc_sql(),
+         exp.GroupConcat: lambda self, e: groupconcat_sql(self, e, on_overflow=True),
+         # https://docs.exasol.com/db/latest/sql_references/functions/alphabeticallistfunctions/edit_distance.htm#EDIT_DISTANCE
+diff --git a/sqlglot/generators/hive.py b/sqlglot/generators/hive.py
+index 9c748aa..f033b07 100644
+--- a/sqlglot/generators/hive.py
++++ b/sqlglot/generators/hive.py
+@@ -224,6 +224,7 @@ def _to_date_sql(self: HiveGenerator, expression: exp.TsOrDsToDate) -> str:
+ 
+ 
+ class HiveGenerator(generator.Generator):
++    DAYOFWEEK_NAME = "DAYOFWEEK"
+     BYTE_STRING_FUNCTION = "UNHEX"
+     SELECT_KINDS = ()
+     TRY_SUPPORTED = False
+@@ -394,7 +395,6 @@ class HiveGenerator(generator.Generator):
+         exp.PrimaryKeyColumnConstraint: lambda *_: "PRIMARY KEY",
+         exp.WeekOfYear: rename_func("WEEKOFYEAR"),
+         exp.DayOfMonth: rename_func("DAYOFMONTH"),
+-        exp.DayOfWeek: rename_func("DAYOFWEEK"),
+         exp.Levenshtein: unsupported_args("ins_cost", "del_cost", "sub_cost", "max_dist")(
+             rename_func("LEVENSHTEIN")
+         ),
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index bbc3720..6371519 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -286,6 +286,7 @@ def _left_right_sql(self: PostgresGenerator, expression: exp.Left | exp.Right) -
+ 
+ 
+ class PostgresGenerator(generator.Generator):
++    DAYOFWEEK_ZERO_BASED = True
+     SELECT_KINDS = ()
+     VARIANCE_NAME = "VAR_SAMP"
+     DATE_PART_WITH_EXPRESSION = "DATE_PART"
+@@ -505,6 +506,9 @@ class PostgresGenerator(generator.Generator):
+         post_sql = self.expressions(sqls=post_with, sep=" ", indent=False)
+         return sql + self.seg(post_sql, sep=" " if sql else "") if post_sql else sql
+ 
++    def _native_dayofweek_sql(self, expression: exp.DayOfWeek) -> str:
++        return self.sql(exp.Extract(this=exp.var("DOW"), expression=expression.this))
++
+     def extract_sql(self, expression: exp.Extract) -> str:
+         if not expression.args.get("date_part"):
+             return super().extract_sql(expression)
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index 1f8b937..a082716 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -375,6 +375,8 @@ def _eliminate_dot_variant_lookup(expression: exp.Expr) -> exp.Expr:
+ 
+ 
+ class SnowflakeGenerator(generator.Generator):
++    DAYOFWEEK_NAME = "DAYOFWEEK"
++    DAYOFWEEK_ZERO_BASED = True
+     BYTE_STRING_FUNCTION = "HEX_DECODE_BINARY"
+     SELECT_KINDS = ()
+     PARAMETER_TOKEN = "$"
+@@ -480,7 +482,6 @@ class SnowflakeGenerator(generator.Generator):
+             e.args.get("aead"),
+         ),
+         exp.DayOfMonth: rename_func("DAYOFMONTH"),
+-        exp.DayOfWeek: rename_func("DAYOFWEEK"),
+         exp.DayOfWeekIso: rename_func("DAYOFWEEKISO"),
+         exp.DayOfYear: rename_func("DAYOFYEAR"),
+         exp.DotProduct: rename_func("VECTOR_INNER_PRODUCT"),
+diff --git a/sqlglot/generators/teradata.py b/sqlglot/generators/teradata.py
+index 633e4f7..9bb0ac8 100644
+--- a/sqlglot/generators/teradata.py
++++ b/sqlglot/generators/teradata.py
+@@ -40,6 +40,7 @@ def _date_add_sql(
+ 
+ 
+ class TeradataGenerator(generator.Generator):
++    DAYOFWEEK_NAME = "DAYOFWEEK"
+     SELECT_KINDS = ()
+     TRY_SUPPORTED = False
+     SUPPORTS_UESCAPE = False
+@@ -99,7 +100,6 @@ class TeradataGenerator(generator.Generator):
+         exp.DateTrunc: date_trunc_to_trunc_sql,
+         exp.DateAdd: _date_add_sql("+"),
+         exp.DateSub: _date_add_sql("-"),
+-        exp.DayOfWeek: rename_func("DAYOFWEEK"),
+         exp.Quarter: lambda self, e: self.sql(exp.Extract(this="QUARTER", expression=e.this)),
+     }
+ 
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 813e228..057882a 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -421,6 +421,9 @@ class Parser:
+             this=seq_get(args, 0),
+             to=exp.DataType(this=exp.DType.TEXT),
+         ),
++        **dict.fromkeys(
++            exp.DayOfWeek.sql_names(), lambda args: exp.DayOfWeek(this=seq_get(args, 0))
++        ),
+         "GENERATE_DATE_ARRAY": lambda args: exp.GenerateDateArray(
+             start=seq_get(args, 0),
+             end=seq_get(args, 1),
+@@ -1590,6 +1593,8 @@ class Parser:
+ 
+     KEY_VALUE_DEFINITIONS: t.ClassVar = (exp.Alias, exp.EQ, exp.PropertyEQ, exp.Slice)
+ 
++    EXTRACT_FUNCTIONS: t.ClassVar[dict[str, t.Callable[[list], exp.Expr]]] = {}
++
+     FUNCTION_PARSERS: t.ClassVar[dict[str, t.Callable]] = {
+         **{
+             name: lambda self: self._parse_distinct_arg_function(exp.ArgMax)
+@@ -8569,16 +8574,19 @@ class Parser:
+             )
+         )
+ 
+-    def _parse_extract(self) -> exp.Extract | exp.Anonymous:
++    def _parse_extract(self) -> exp.Expr:
+         this = self._parse_function() or self._parse_var_or_string(upper=True)
+ 
+-        if self._match(TokenType.FROM):
+-            return self.expression(exp.Extract(this=this, expression=self._parse_bitwise()))
+-
+-        if not self._match(TokenType.COMMA):
++        if not self._match_set((TokenType.FROM, TokenType.COMMA)):
+             self.raise_error("Expected FROM or comma after EXTRACT", self._prev)
+ 
+-        return self.expression(exp.Extract(this=this, expression=self._parse_bitwise()))
++        expression = self._parse_bitwise()
++        if expression and isinstance(this, (exp.Var, exp.Literal)):
++            func = self.EXTRACT_FUNCTIONS.get(this.name.upper())
++            if func:
++                return self.expression(func([expression]), comments=this.pop_comments())
++
++        return self.expression(exp.Extract(this=this, expression=expression))
+ 
+     def _parse_table_argument(self, table_token: Token | None = None) -> exp.Expr | None:
+         if table_token is None and self._match(TokenType.TABLE):
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 4a5c7cd..4236f6b 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -189,6 +189,8 @@ MAKE_INTERVAL_KWARGS = ["year", "month", "day", "hour", "minute", "second"]
+ 
+ 
+ class BigQueryParser(parser.Parser):
++    EXTRACT_FUNCTIONS = {"DAYOFWEEK": exp.DayOfWeek.from_arg_list}
++
+     PREFIXED_PIVOT_COLUMNS: t.ClassVar = True
+     LOG_DEFAULTS_TO_LN: t.ClassVar = True
+     SUPPORTS_IMPLICIT_UNNEST: t.ClassVar = True
+diff --git a/sqlglot/parsers/duckdb.py b/sqlglot/parsers/duckdb.py
+index 915226a..908b8a0 100644
+--- a/sqlglot/parsers/duckdb.py
++++ b/sqlglot/parsers/duckdb.py
+@@ -6,6 +6,7 @@ from sqlglot import exp, parser
+ from sqlglot.trie import new_trie
+ from sqlglot.dialects.dialect import (
+     binary_from_function,
++    build_dayofweek_zero_based,
+     build_default_decimal_type,
+     build_formatted_time,
+     build_regexp_extract,
+@@ -120,6 +121,8 @@ _parse_regexp_full_match = binary_range_parser(exp.RegexpFullMatch)
+ 
+ 
+ class DuckDBParser(parser.Parser):
++    EXTRACT_FUNCTIONS = dict.fromkeys(("DAYOFWEEK", "DOW", "WEEKDAY"), build_dayofweek_zero_based)
++
+     SUPPORTS_TABLE_QUERY = True
+ 
+     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.LOW
+@@ -201,6 +204,7 @@ class DuckDBParser(parser.Parser):
+         "DATE_DIFF": _build_date_diff,
+         "DATE_TRUNC": _build_date_trunc,
+         "DATETRUNC": _build_date_trunc,
++        **dict.fromkeys(("DAYOFWEEK", "WEEKDAY"), build_dayofweek_zero_based),
+         "DECODE": lambda args: exp.Decode(
+             this=seq_get(args, 0), charset=exp.Literal.string("utf-8")
+         ),
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index cd36ad0..1dbf3c3 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -6,6 +6,7 @@ from sqlglot import exp, parser
+ from sqlglot.dialects.dialect import (
+     Dialect,
+     binary_from_function,
++    build_dayofweek_zero_based,
+     build_default_decimal_type,
+     build_formatted_time,
+     build_like,
+@@ -549,6 +550,8 @@ class SnowflakeParser(parser.Parser):
+             date_part_boundary=True,
+         ),
+         "DAYNAME": lambda args: exp.Dayname(this=seq_get(args, 0), abbreviated=True),
++        # With the default WEEK_START = 0, Sunday is zero.
++        "DAYOFWEEK": build_dayofweek_zero_based,
+         "DAYOFWEEKISO": exp.DayOfWeekIso.from_arg_list,
+         "DIV0": _build_if_from_div0,
+         "DIV0NULL": _build_if_from_div0null,
+diff --git a/sqlglot/parsers/spark.py b/sqlglot/parsers/spark.py
+index 16bdad7..cdcdef2 100644
+--- a/sqlglot/parsers/spark.py
++++ b/sqlglot/parsers/spark.py
+@@ -53,6 +53,8 @@ def _build_dateadd(args: list) -> exp.Expr:
+ 
+ 
+ class SparkParser(Spark2Parser):
++    EXTRACT_FUNCTIONS = dict.fromkeys(("DAYOFWEEK", "DOW"), Spark2Parser.FUNCTIONS["DAYOFWEEK"])
++
+     DECIMAL_LITERALS_ALLOW_NEGATIVE_SCALE = False
+     STRING_AGG_DEFAULT_SEPARATOR = ""
+ 
+diff --git a/tests/dialects/test_duckdb.py b/tests/dialects/test_duckdb.py
+index 77c689c..509925a 100644
+--- a/tests/dialects/test_duckdb.py
++++ b/tests/dialects/test_duckdb.py
+@@ -3580,7 +3580,6 @@ class TestDuckDB(Validator):
+             self.validate_identity(f"EXTRACT({part} FROM foo)", "EXTRACT(WEEK FROM foo)")
+ 
+         for part in (
+-            "WEEKDAY",
+             "ISOYEAR",
+             "ISODOW",
+             "YEARWEEK",

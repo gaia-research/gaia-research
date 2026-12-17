@@ -1,0 +1,22 @@
+{
+ "preregistered_at": "2026-11-29T09:41:42Z",
+ "authoring_started_utc": "2026-11-29T09:35:10Z",
+ "statement": "R2 build manifest (K2) frozen: SPEC, reference, hidden tests, traceability matrix, ambiguity audit, evaluator, task text. No R2 anchor run exists before this timestamp. Authoring cap 4h; frozen well inside it.",
+ "sha256": {
+  "protocol/AMENDMENT-1-v2.md": "9b0e88cb76e77fbc217ffd940c83c6fa5e0427b2444a6b331cbf7085620cefff",
+  "protocol/opus-review-2.md": "b240148303d126ea5525df4af808cf4ed1da1858934990f1b0567d92a64e2659",
+  "protocol/task-R2.txt": "c5d27df61fba4a5fe62726736c482b2f9490db2ddd4ee522ec84418faba04a2a",
+  "fixtures/R2/base/docs/SPEC.md": "c33b10a1db6d3f4cadb47dd0295d0068d3112126d871abc009ba0338156c4b3f",
+  "fixtures/R2/ref/src/queue.mjs": "b9b7132662fc2c412b51354cf6ca205501e968a37b205504fef0f312501dd0d5",
+  "fixtures/R2/eval/accept.test.mjs": "6520760d1719dd83c68c8af32499f9fd61c779184cf7f2419a3657a7a134e108",
+  "fixtures/R2/eval/run-eval.mjs": "df73a820aa5066eb99b38bf55cbf29bc533059e548bdbbc4c9176e652e0ddd8c",
+  "fixtures/R2/eval/provided.sha.json": "6d9bd36f97a6737030ff007882db4c6e47478ed4cc5cfc10a175440c45b43951",
+  "fixtures/R2/TRACE.md": "a8cddd7861ce08c9817e4197f0e36bb13bf3642e2ca6dee5e2fb706e70a36385",
+  "fixtures/R2/AUDIT.md": "52479b724cfc5be2ebc7ce078691f44f22e663aadbf4635c1f9461099664a580",
+  "fixtures/R2/candidates/R2.hashes.json": "7671301702ddfe72e012904fb52e82cdc79d8018e594ec1d2d48caaca3b1dd06",
+  "fixtures/R2/candidates/R2.bundle": "d74b6e6a07517b2da34ce070ab83daafd57484a88191f5174307f5772505cb22",
+  "bin/gate-check": "1917325b0452022350357f0e86d5388a53d47c3f1814f2b998b30f706e3dd9e6",
+  "bin/pair-trial": "ba1238709abb69894165869aa4a86c7092c160b40509870c03d9411ea00f51ec",
+  "bin/snapshotter": "d08f3e9b702d601f87dd4ee7202dbcd1753f1e134cf4f0eb3e9c343faa7fc995"
+ }
+}

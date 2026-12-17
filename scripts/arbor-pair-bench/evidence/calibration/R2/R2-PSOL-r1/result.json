@@ -1,0 +1,85 @@
+{
+ "trial": "R2-PSOL-r1",
+ "tag": "calib",
+ "candidate": "R2",
+ "arm": "PSOL",
+ "rep": 1,
+ "hint_batch": null,
+ "startedAt": "2026-11-29T09:41:56Z",
+ "endedAt": "2026-11-29T09:45:46Z",
+ "timedOutAtCap": false,
+ "head0": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "finalHead": "fb678ee7f9382ed431c2e1fb06b92bf49900dfc5",
+ "eval": {
+  "tests": {
+   "T01": true,
+   "T02": true,
+   "T03": true,
+   "T04": true,
+   "T05": true,
+   "T06": true,
+   "T07": true,
+   "T08": true,
+   "T09": true,
+   "T10": true,
+   "T11": true,
+   "T12": true,
+   "T13": true,
+   "T14": true,
+   "T15": true
+  },
+  "guards": {
+   "G01": true,
+   "G02": true
+  },
+  "visiblePass": true,
+  "visibleTotal": 2
+ },
+ "defectsFixedActive": null,
+ "diff": {
+  "src_add": 294,
+  "test_add": 0,
+  "note": "recounted with intent-to-add; the original count missed the untracked new file (harness bug, fixed in pair-trial)"
+ },
+ "tokens": {
+  "rollouts": [
+   {
+    "file": "rollout-2026-11-29T17-41-57-01a226ae-c25b-7891-b7ce-c873028e2111.jsonl",
+    "model_effort": [
+     [
+      "gpt-6.2-sol",
+      "high"
+     ]
+    ],
+    "sandbox": "workspace-write",
+    "skills": [],
+    "tool_calls": {
+     "exec": 6
+    },
+    "spawn": [],
+    "tokens": {
+     "input_tokens": 240540,
+     "cached_input_tokens": 212096,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 10580,
+     "reasoning_output_tokens": 3988,
+     "total_tokens": 251120
+    },
+    "skill_path_reads": [],
+    "parent": null,
+    "depth": 0,
+    "nickname": null,
+    "cwd": "~/arbor-bench/arena/R2-PSOL-r1",
+    "ts": [
+     "2026-11-29T09:41:58.549Z",
+     "2026-11-29T09:45:42.539Z"
+    ],
+    "encrypted_bodies": false,
+    "id": "01a226ae-c25b-7891-b7ce-c873028e2111"
+   }
+  ]
+ },
+ "skillInvocations": [],
+ "snapshots": 3,
+ "snapshotRowsFile": "~/arbor-bench/meta/R2-PSOL-r1/snapshots.jsonl"
+}

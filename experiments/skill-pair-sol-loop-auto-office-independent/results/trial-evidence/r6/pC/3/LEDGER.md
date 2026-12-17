@@ -1,0 +1,4 @@
+sqlglot/generators/snowflake.py:487 | important | me | Snowflake's exp.Extract transform bypassed extract_sql, so the new EXTRACT_DATE_PART_MAPPING (ISOYEAR -> YEAROFWEEKISO) was never applied (output was DATE_PART(ISOYEAR, d)); fixed by routing through self.extract_date_part, and added a test.
+tests/dialects/test_dialect.py:6184 | minor | me | The commit's only test covered a custom-dialect mapping, not the real ISOWEEK/ISOYEAR transpilations; added test_iso_extract_date_parts covering bigquery/duckdb/snowflake/spark.
+(commit message) | nit | me | Message says "bigquery" but the change touches no BigQuery code (it adds dialect-level EXTRACT mappings); left as is, since history is not rewritten.
+Review rounds: 1 (self-review only, no separate reviewer; model Sonnet 5.5). Full test suite passes: 1683 passed.

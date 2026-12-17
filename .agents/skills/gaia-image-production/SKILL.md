@@ -123,7 +123,7 @@ for (const line of text.split('\n')) {
 - Asset ledger: `content/assets/asset-ledger.json`
 - Export recipes: `content/assets/export-recipes.json`
 - Workbench outputs: `assets/workbench/` (gitignored)
-- Approved/generated masters: `assets/generated/`
+- Generated WebP derivatives: `assets/generated/` — **PNG masters stay out of Git.** Masters stay in the local workbench (`assets/workbench/masters/`) and are backed up frequently to Google Drive (`rclone`) or Unraid; only WebP derivatives are committed under `assets/generated/`; the ledger `notes` field records the master's local/backup location and SHA-256. (Founder ruling, 2026-11-27: _"/gaia-image-production requires webp for png assets. All should go through here to minimize repo size. PNG should go to workbenches locally, backed up frequently either to google drive rclone or unraid."_)
 - Brand/avatar assets: `assets/brand/`
 
 ## Standard workflow

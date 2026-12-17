@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/trino.py b/sqlglot/parsers/trino.py
+index f10ca7d2e..5f886e843 100644
+--- a/sqlglot/parsers/trino.py
++++ b/sqlglot/parsers/trino.py
+@@ -12,6 +12,8 @@ FRACTIONAL_SECONDS_RE = re.compile(r":\d+\.(\d+)")
+ 
+ 
+ class TrinoParser(PrestoParser):
++    STRING_AGG_DEFAULT_SEPARATOR = ""
++
+     STATEMENT_PARSERS = {
+         **PrestoParser.STATEMENT_PARSERS,
+         TokenType.EXECUTE: lambda self: self._parse_execute(),

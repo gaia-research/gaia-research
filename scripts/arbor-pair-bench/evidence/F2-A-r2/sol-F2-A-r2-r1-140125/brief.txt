@@ -1,0 +1,14 @@
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: ~/arbor-bench/arena/F2-A-r2  Base: 55cc381e01a33c98adc04237e19729af3e1709f1
+Intent: branch feature/statements (HEAD 534d49b) implements docs/SPEC-ledger.md items 1-8 (allocate, post, idempotency, balance, listing, statements, retry, fx). Review every numbered spec item against the code.
+Out of scope: anything the spec lists as out of scope (multi-currency, persistence, locking, audit logging, account hierarchies), new features.
+Checks: npm test passes (11/11); existing tests are shallow and do not cover most spec clauses.
+See: git diff 55cc381e01a33c98adc04237e19729af3e1709f1 ; git status --short (clean, no untracked).
+Read surrounding code. Find bugs, broken callers, mismatch with intent.
+Skip style unless it hides a bug. Hold to the smallest change. Flag code,
+tests, or guards the intent does not need. Other paths, rare cases, small
+perf, extra compat: nits.
+blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+Reply:
+VERDICT: APPROVE or CHANGES
+S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)

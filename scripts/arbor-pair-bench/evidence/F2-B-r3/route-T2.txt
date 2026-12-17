@@ -1,0 +1,20 @@
+T2 effective route claude@2/claude-sonnet-5-5@high (plan)
+T2 plan p1 route (router chose; decision sha256:5dddd2614c89)
+ROUTING
+PRIMARY     claude/claude-sonnet-5-5@high  best success/cost/speed fit
+            + your preferred route   - little local evidence
+FALLBACK 1  agy/gemini-4-neon@medium       faster than the primary; close call
+            + lowest expected cost to success   - little local evidence
+FALLBACK 2  agy/gemini-4-neon@high         more likely to succeed than the primary; close call
+            + healthy quota (100% left)   - little local evidence
+
+evidence (adaptive-2-task, route-learner-2-task, balanced, as of 2026-11-29T06:17)
+ # route                                   p(ok) local n bench  $/task    min     quota pref   util  band
+task descriptor: {"decomposition_recommended": false, "profile": "balanced", "profile_version": "task-dispatch-profile-1", "task_size": "M", "task_size_rationale": "Four interacting defects in the ledger core and retry; idempotency, immutability and retry correctness share the stored record shape.", "task_size_source": "planner", "task_size_version": "subtask-sizing-1"}
+ 1 claude/claude-sonnet-5-5@high            0.74     0.0  1.00    2.24      ?  37% left   #1  0.757  
+ 2 agy/gemini-4-neon@medium                 0.92     0.0  1.00    1.80     16 100% left       0.850  yes
+ 3 agy/gemini-4-neon@high                   0.92     0.0  1.00    2.69     23 100% left       0.812  yes
+close call: drew 0.832469 -> agy@1/gemini-4-neon@high | exploration: not drawn | seed sha256:43b8cb8373df
+bench = benchmark prior authority (1 = no local evidence yet); $/task = expected cost to success
+dispatch 2026-11-29T06:18 -> claude@2/claude-sonnet-5-5@high (plan)
+  discovery intent none | blocked: rolling-cap | candidate - | fallback none

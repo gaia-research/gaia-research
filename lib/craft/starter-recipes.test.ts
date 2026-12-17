@@ -75,14 +75,21 @@ describe('deterministic real-skill coverage (regression floor, not a target)', (
     expect(distinctRealSlugs.size).toBeGreaterThanOrEqual(36);
   });
 
-  it('every reachable "real skill" slug still resolves in the live named-index (no stale/renamed references)', () => {
+  it('every reachable "real skill" slug still resolves in the live named-index with matching contributor', () => {
     const withSlug = Object.values(STARTER_RECIPES).filter((r) => r.slug);
+    const issues: string[] = [];
     for (const recipe of withSlug) {
-      expect(
-        lookupNamedSkill(recipe.slug as string),
-        `${recipe.name} claims slug "${recipe.slug}" but it no longer resolves in named-index.json`
-      ).toBeDefined();
+      const slug = recipe.slug as string;
+      const resolved = lookupNamedSkill(slug);
+      if (!resolved) {
+        issues.push(`${recipe.name}: slug "${slug}" missing from named-index.json`);
+      } else if (resolved.contributor !== recipe.contributor) {
+        issues.push(
+          `${recipe.name}: slug "${slug}" contributor mismatch (recipe="${recipe.contributor}", named-index="${resolved.contributor}")`,
+        );
+      }
     }
+    expect(issues, `Stale or mismatched STARTER_RECIPES entries:\n${issues.join('\n')}`).toEqual([]);
   });
 });
 

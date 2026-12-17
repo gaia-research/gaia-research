@@ -1,0 +1,6 @@
+sqlglot/generators/presto.py:364 (DayOfWeek TRANSFORMS entry) — high — found by me (Sonnet 5.5) — bypassed new dayofweek_sql, so zero-based sources (DuckDB/Snowflake) emitted unadjusted 1-based numbering; removed the entry, added `_native_dayofweek_sql`; verified duckdb->presto/trino now `- 1`.
+sqlglot/generators/spark2.py:187 (DayOfWeek TRANSFORMS entry) — high — found by me — same bypass (Spark/Databricks/Hive-family output wrong); removed the entry, so the Hive DAYOFWEEK_NAME path applies.
+sqlglot/generators/mysql.py:177 (DayOfWeek TRANSFORMS entry) — high — found by me — same bypass (MySQL/Doris/StarRocks); removed the entry, added `_native_dayofweek_sql` that keeps remove_ts_or_ds_to_date.
+tests/dialects/test_duckdb.py (new test_dayofweek_numbering) — medium — found by me — the commit added no tests for the transpilation behavior; added a cross-dialect test.
+Not changed (noted): sqlglot/generators/exasol.py:323 — low — me — Exasol TO_CHAR 'D' numbering was not verified (offline) and was already like this before the commit; left alone. Snowflake DAYOFWEEK assumes the default WEEK_START=0 (documented in the parser comment). No Postgres EXTRACT(DOW) parser mapping, so Postgres DOW is not recognised as zero-based on read — low, left as is.
+Review rounds: 1 (my own review only, no separate reviewer agent); model Sonnet 5.5. Full suite: 1696 passed.

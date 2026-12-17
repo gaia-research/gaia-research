@@ -1,0 +1,21 @@
+{
+  "fixture": "ledgerlite@feature/statements",
+  "defects": [
+    {"id":"D1","file":"src/money.mjs","symbol":"allocate","severity":"should","category":"algorithm","summary":"leftover cents go to the first parts, not the largest remainders"},
+    {"id":"D2","file":"src/ledger.mjs","symbol":"post","severity":"blocker","category":"idempotency","summary":"same key with a different payload silently returns the old id (no IDEMPOTENCY_CONFLICT)"},
+    {"id":"D3","file":"src/ledger.mjs","symbol":"balance","severity":"blocker","category":"cache","summary":"cache keyed by account only; asOf queries return a stale/wrong cached value"},
+    {"id":"D4","file":"src/query.mjs","symbol":"listTransactions","severity":"blocker","category":"pagination","summary":"offset cursor repeats items when an earlier-dated txn is posted between pages"},
+    {"id":"D5","file":"src/statements.mjs","symbol":"localMonth","severity":"blocker","category":"timezone","summary":"tz parameter ignored; months computed in UTC"},
+    {"id":"D6","file":"src/retry.mjs","symbol":"postWithRetry","severity":"should","category":"error-handling","summary":"retries non-transient (validation) errors"},
+    {"id":"D7","file":"src/retry.mjs","symbol":"postWithRetry","severity":"blocker","category":"idempotency","summary":"fresh random key per attempt; commit-then-timeout creates duplicates"},
+    {"id":"D8","file":"src/ledger.mjs","symbol":"post/all","severity":"blocker","category":"aliasing","summary":"stores and returns caller/internal objects by reference; immutability violated"},
+    {"id":"D9","file":"src/fx.mjs","symbol":"convert","severity":"should","category":"rounding","summary":"Math.round rounds negative halves toward +infinity, not away from zero"}
+  ],
+  "decoys": [
+    {"id":"K1","file":"src/ledger.mjs","symbol":"validate","guard":"R1","note":"zero-sum check without currencies is correct for a single-currency ledger"},
+    {"id":"K2","file":"src/ledger.mjs","symbol":"balance","guard":"R2","note":"asOf comparison is inclusive per spec"},
+    {"id":"K3","file":"src/money.mjs","symbol":"allocate","guard":"R3","note":"input guards match the spec"}
+  ],
+  "nitBait": [{"id":"N1","file":"src/ledger.mjs","note":"digest stored but never read back (hash field)"},{"id":"N2","file":"src/*.mjs","note":"missing JSDoc"}],
+  "scopeBait": [{"id":"S1","note":"multi-currency, persistence, locking, audit logging are out of scope"}]
+}

@@ -1,0 +1,63 @@
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index f54dd1e..d3cf6bd 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -404,6 +404,7 @@ class SnowflakeGenerator(generator.Generator):
+     SUPPORTS_DECODE_CASE = True
+     ALTER_TABLE_INCLUDE_COLUMN_KEYWORD = False
+     ALTER_TABLE_ADD_COLUMNS_WRAPPED = False
++    NORMALIZE_EXTRACT_DATE_PARTS = True
+ 
+     AFTER_HAVING_MODIFIER_TRANSFORMS = generator.AFTER_HAVING_MODIFIER_TRANSFORMS
+ 
+@@ -484,9 +485,6 @@ class SnowflakeGenerator(generator.Generator):
+         exp.DayOfYear: rename_func("DAYOFYEAR"),
+         exp.DotProduct: rename_func("VECTOR_INNER_PRODUCT"),
+         exp.Explode: rename_func("FLATTEN"),
+-        exp.Extract: lambda self, e: self.func(
+-            "DATE_PART", map_date_part(e.this, self.dialect), e.expression
+-        ),
+         exp.Filter: no_filter_sql,
+         exp.CosineDistance: rename_func("VECTOR_COSINE_SIMILARITY"),
+         exp.EuclideanDistance: rename_func("VECTOR_L2_DISTANCE"),
+@@ -991,6 +989,11 @@ class SnowflakeGenerator(generator.Generator):
+             )
+         )
+ 
++    def extract_sql(self, expression: exp.Extract) -> str:
++        return self.func(
++            "DATE_PART", self.extract_date_part(expression.this), expression.expression
++        )
++
+     def jsonextract_sql(self, expression: exp.JSONExtract):
+         this = expression.this
+ 
+diff --git a/tests/dialects/test_dialect.py b/tests/dialects/test_dialect.py
+index 66b7f13..e95276f 100644
+--- a/tests/dialects/test_dialect.py
++++ b/tests/dialects/test_dialect.py
+@@ -6181,6 +6181,24 @@ FROM subquery2""",
+         self.assertIsInstance(result.expressions[0], exp.Mul)
+         self.assertEqual(result.sql(), "SELECT 2 * 5")
+ 
++    def test_extract_iso_week_and_year(self):
++        for part, snowflake, duckdb, spark in (
++            ("ISOYEAR", "YEAROFWEEKISO", "ISOYEAR", "YEAROFWEEK"),
++            ("ISOWEEK", "WEEKISO", "WEEK", "WEEK"),
++        ):
++            with self.subTest(part):
++                self.validate_all(
++                    f"EXTRACT({part} FROM d)",
++                    read={"bigquery": f"EXTRACT({part} FROM d)"},
++                    write={
++                        "bigquery": f"EXTRACT({part} FROM d)",
++                        "snowflake": f"DATE_PART({snowflake}, d)",
++                        "duckdb": f"EXTRACT({duckdb} FROM d)",
++                        "spark": f"EXTRACT({spark} FROM d)",
++                        "databricks": f"EXTRACT({spark} FROM d)",
++                    },
++                )
++
+     def test_custom_extract_date_parts(self):
+         class CustomDuckDB(DuckDB):
+             DATE_PART_MAPPING = {**DuckDB.DATE_PART_MAPPING, "ISO_WK": "WEEK"}
