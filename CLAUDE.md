@@ -176,7 +176,7 @@ When generating or refining images for this repo, use the project skill/playbook
 - Asset ledger: `content/assets/asset-ledger.json`
 - Export recipes: `content/assets/export-recipes.json`
 
-Hard rule (founder ruling, 2026-09-15, updated 2026-11-05): **prefer `image-gen-2.6` (`gpt-image-2.6`); fall back to `nano-banana-2` or `gemini-3-pro-image` when `image-gen-2.6` is unavailable. Never use `nano-banana` (v1) for Gaia Research production assets.** Confirm the active model before generating; if it cannot be confirmed, ask before proceeding.
+Only GPT Image 2.6 (preferred; resolved `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`) and Nano Banana 3 (`gemini-nano-banana-3`, via verified AGY) are approved for new image generation, including mockups. Verify the actual model and route before every call; stop if unverified or unavailable, and never silently substitute. Record the resolved model and route in provenance. Deterministic local editing is unaffected.
 
 This supersedes the previous rules (*always `gpt-image-2`*, and later `2.5`), following the release of `gpt-image-2.6`. Record the model actually used in the asset ledger `credit` field — the fallbacks are permitted, not invisible.
 

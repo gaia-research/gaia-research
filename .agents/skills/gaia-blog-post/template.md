@@ -367,8 +367,7 @@ Current convention (`thumbnail-prompt.md` is the older handoff format, frozen).
 Generate via the **`milim-editorial-thumbnail`** skill
 (`.agents/skills/milim-editorial-thumbnail/SKILL.md`) — its prompt skeleton,
 scale and negative-space rules, and character guardrails are the authority.
-Model is **`image-gen-2.5`** preferred, with `nano-banana-2` or
-`gemini-3-pro-image` as fallbacks (CLAUDE.md hard rule; never `nano-banana` v1).
+Only GPT Image 2.6 (preferred) and Nano Banana 3 (`gemini-nano-banana-3`, verified AGY) are approved. Confirm the resolved route and model, never silently substitute, and record the actual model in ledger `credit`.
 
 Topic: **[slice-of-life setting]**. Palette: [setting palette], single
 Milim-pink accent `#ec4899`.

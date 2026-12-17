@@ -306,15 +306,9 @@ Write the spec to `content/blog/<slug>/THUMBNAIL.md` (the current convention;
 `.agents/skills/milim-editorial-thumbnail/SKILL.md` — its prompt skeleton,
 scale and negative-space rules, and character guardrails are the authority.
 
-**Model: prefer `image-gen-2.5`**, falling back to `nano-banana-2` or
-`gemini-3-pro-image`. `CLAUDE.md` is the source of truth and it overrides any
-alternate-model line in a downstream skill: never `nano-banana` (v1) for a
-production asset. Record the model actually used in the ledger `credit`.
+Only GPT Image 2.6 (preferred) and Nano Banana 3 (`gemini-nano-banana-3`, verified AGY) are approved. Confirm the resolved route and model, never silently substitute, and record the actual model in ledger `credit`.
 
-> **Model conflict resolved (founder ruling, 2026-09-15).**
-> `scripts/assets/generate-scout-fleet-thumbnail.mjs` pins
-> `model: 'gemini-3.1-flash-image' // nano-banana-2`. That model choice is now a
-> permitted fallback, so it no longer contradicts the rule above.
+> **Legacy script:** `scripts/assets/generate-scout-fleet-thumbnail.mjs` pins a retired model. Do not execute it for new generation until its route is migrated and verified.
 > **Still open:** the script writes straight to `assets/generated/` and
 > `public/assets/` (lines 106–113), skipping the workbench-then-promote step. Do
 > not copy that path as a pattern, and do not "fix" it as a side effect of
