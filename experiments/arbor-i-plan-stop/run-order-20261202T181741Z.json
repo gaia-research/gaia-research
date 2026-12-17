@@ -1,0 +1,147 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "arbor-i-plan-stop",
+ "freezeId": "95b7c90c87c050a4234ea3f312c59254c8d4fb442636b7960d66a18cd01d96b6",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "ep-named",
+  "sham-named"
+ ],
+ "repeats": 6,
+ "gate": {
+  "claude-sonnet-5-5": "PASS"
+ },
+ "writtenAt": "2026-12-02T18:17:41Z",
+ "order": [
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__sham-named__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "sham-named",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__ep-named__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "ep-named",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-plan-stop__claude-sonnet-5-5__placebo__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 6,
+   "tag": "matrix"
+  }
+ ]
+}

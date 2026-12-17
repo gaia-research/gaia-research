@@ -1,0 +1,97 @@
+{
+  "plan": "compile only — nothing created, spawned or authenticated",
+  "arm": {
+    "kind": "single-skill",
+    "label": "czb-acceptance/single-inv",
+    "analysisRole": "treatment",
+    "specSha256": "cf365c05832eb1eaf07ef3164c6c87786d5d781e47bd48c64a28156ce1112ee2"
+  },
+  "route": "curated",
+  "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+  "benchSettings": "{\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}}",
+  "harnessBinary": "/Users/marcotiongson/.local/bin/claude",
+  "harnessArgv": [
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--plugin-dir",
+    "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/<opaque>/sess/heaven-set",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "-p",
+    "<prompt sha256:8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--max-turns",
+    "4",
+    "--no-session-persistence",
+    "--tools",
+    "Bash,Read,Skill",
+    "--permission-mode",
+    "dontAsk",
+    "--allowedTools",
+    "Bash,Read,Skill",
+    "--settings",
+    "{\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}}"
+  ],
+  "envNames": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+    "CLAUDE_CODE_DISABLE_CLAUDE_MDS",
+    "CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR",
+    "CLAUDE_CODE_TMPDIR",
+    "CLAUDE_CONFIG_DIR",
+    "GH_CONFIG_DIR",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_KEY_0",
+    "GIT_CONFIG_KEY_1",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_CONFIG_VALUE_0",
+    "GIT_CONFIG_VALUE_1",
+    "GIT_SSH_COMMAND",
+    "GIT_TERMINAL_PROMPT",
+    "HOME",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "LANG",
+    "LOGNAME",
+    "PATH",
+    "SHELL",
+    "TMPDIR",
+    "USER",
+    "http_proxy",
+    "https_proxy"
+  ],
+  "expectedSkills": [
+    "heaven-set:acc-canary"
+  ],
+  "expectedPermissionMode": "dontAsk",
+  "fsPlan": [
+    {
+      "kind": "write",
+      "path": "$SESSION/heaven-set/.claude-plugin/plugin.json"
+    },
+    {
+      "kind": "copyDir",
+      "from": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/skills/acc-canary",
+      "to": "$SESSION/heaven-set/skills/acc-canary"
+    }
+  ],
+  "confinement": {
+    "requested": "required",
+    "backend": {
+      "available": true,
+      "detail": "sandbox-exec applied a deny profile to /usr/bin/true"
+    }
+  },
+  "notes": [
+    "curated via --setting-sources '' (empty allowlist) + --plugin-dir + CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1. T9 (--setting-sources project) is SUPERSEDED as of KC4 (2026-07-30): naming `project` keeps project-scope skills live (an allowlist, not a suppression flag), which is the residual KC4 measured. T6 remains NEGATIVE on 2.1.215: --disable-slash-commands suppresses plugin-provided skills too, so curated does not use it. KC4 re-probe (claude 2.1.220, packages/claude-zero/scripts/probe-kc4-listing-residual.sh) with the empty-value composition: system:init `skills` array contains only the curated marker plus `doctor` — no project-scope leak, no marketplace-plugin leak (system:init `plugins` showed only heaven-set). `doctor` survives CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1 in every scenario tested — an upstream harness limitation (founder-ruled acceptable residual), not a composition defect. The env knob is undocumented (string-probed from the 2.1.215 binary) — version-pinned, re-verify on CLI upgrades.",
+    "claude-zero-bench envelope: fresh HOME, CLAUDE_CONFIG_DIR, TMPDIR and CLAUDE_CODE_TMPDIR inside the trial; env built from an allowlist (names in the receipt, never values); auth brokered on fd 3; CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 (no instruction files, no memory writes); HTTPS through the launcher's allowlisting proxy.",
+    "curated route: --settings {\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}} (session-only; disables the built-in plugins so plugin-authoring is not listed). Applied identically to every curated-route arm."
+  ]
+}

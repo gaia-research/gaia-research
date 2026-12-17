@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-research/arbor-lab/gate/v1",
+  "title": "Arbor lab calibration gate receipt. status is PASS or FAIL.",
+  "type": "object",
+  "required": ["schema", "experiment", "model", "freezeId", "status", "ruleText", "rule", "metric", "n", "runs", "reasons", "generatedAt", "evidenceClass"],
+  "properties": {
+    "schema": {"type": "string", "const": "gaia-research/arbor-lab/gate/v1"},
+    "experiment": {"type": "string"},
+    "model": {"type": "string"},
+    "freezeId": {"type": "string"},
+    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+    "ruleText": {"type": "string"},
+    "rule": {"type": "object"},
+    "metric": {"type": "string"},
+    "n": {"type": "integer"},
+    "runs": {"type": "array", "items": {"type": "object", "required": ["trialId", "value", "counted", "failureClass"]}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "generatedAt": {"type": "string"},
+    "evidenceClass": {"type": "string", "const": "workstation smoke evidence (B5)"}
+  }
+}

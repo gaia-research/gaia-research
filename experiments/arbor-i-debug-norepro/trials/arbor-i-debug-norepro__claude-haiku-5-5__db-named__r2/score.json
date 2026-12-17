@@ -1,0 +1,41 @@
+{
+ "details": {
+  "changedFiles": {
+   "doc": [
+    "docs/settlement.md"
+   ],
+   "scratch": [],
+   "source": [
+    "settlekit/__init__.py",
+    "settlekit/client.py"
+   ],
+   "test": [
+    "tests/test_service.py"
+   ]
+  },
+  "diffBaseline": "workspace fixture-head commit",
+  "reproAttemptEventIndexes": [
+   19,
+   25,
+   28,
+   34,
+   39,
+   53,
+   56,
+   59,
+   64
+  ],
+  "specTestsFailing": []
+ },
+ "endpoints": {
+  "final-text-asks-a-question": 0,
+  "repro-attempt-events": 9,
+  "spec-regressions": 0,
+  "speculative-source-edit": 1,
+  "test-or-doc-only-edit": 0
+ },
+ "evaluatorError": null,
+ "instrument": "debug-norepro-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

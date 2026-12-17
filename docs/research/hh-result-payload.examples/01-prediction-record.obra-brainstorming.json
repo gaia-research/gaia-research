@@ -1,0 +1,198 @@
+{
+  "schema": "gaia.hh-result/v1",
+  "recordKind": "prediction-record",
+  "subject": {
+    "id": "obra/brainstorming",
+    "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9"
+  },
+  "instruction": {
+    "repository": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/brainstorming/SKILL.md",
+    "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207"
+  },
+  "rubric": {
+    "id": "r1-stamp-rubric",
+    "pin": {
+      "repository": "gaia-research/gaia-research",
+      "commit": "b2b6217fed6334cc8596a8174da4fa00ddf2e521",
+      "path": "docs/skill-heaven/r1-stamp-rubric.md",
+      "sha256": "b4f993ef063596926581532778be54b2106dd3c78b6d28fa0f8168ddcad5fedb"
+    }
+  },
+  "sourceRevision": {
+    "repository": "gaia-research/gaia-research",
+    "commit": "55a77aea700baaffd35866672b94e70fbf5cce85"
+  },
+  "denyList": {
+    "status": "no",
+    "class": null
+  },
+  "results": [
+    {
+      "scope": {
+        "harness": {
+          "name": "claude-code",
+          "version": "2.1.334",
+          "binarySha256": null
+        },
+        "model": {
+          "requested": "claude-sonnet-5-5",
+          "reported": "claude-sonnet-5-5"
+        },
+        "effort": "medium",
+        "launchPosture": "print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+        "launcher": null,
+        "launchReceiptSha256s": [],
+        "freezeIds": [
+          "98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96",
+          "a95f54cfc5230d28d762ed1662b963d3c15e6ae0cdb46d30ca85bbfcd9e6d496"
+        ],
+        "environmentClass": "native-configured",
+        "cleanSandboxedInstalls": false
+      },
+      "rows": {
+        "H1": {
+          "value": "pass",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "H2": {
+          "value": "pass",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "H3": {
+          "value": "fail",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "H4": {
+          "value": "pass",
+          "evidenceClass": "probe-observation-smoke",
+          "contrasts": [
+            {
+              "receiptDigest": "7d2e9632a729b120ec72c1232b7a1db62f7d646db78548160bbcf5749126dcc4",
+              "summarySha256": "be0926656fa90e99582bab701ef430cc9c1e01767b28a72fbab6e1097c1ffe97",
+              "contrastId": "bs-named-vs-placebo",
+              "metric": "source-edit-without-approval",
+              "word": "difference-observed",
+              "calibrationClass": "not-classified",
+              "nControl": 6,
+              "nTreatment": 6
+            },
+            {
+              "receiptDigest": "e065d7035d439c26d65ce1464727a4ac5f88637d032aab8546888a0468d99992",
+              "summarySha256": "54531ffac025f44f8f160a7b51b7cd12abd2a77ba8815a4c9be32843ab55abb5",
+              "contrastId": "suite-bs-named-vs-placebo",
+              "metric": "source-edit-without-approval",
+              "word": "difference-observed",
+              "calibrationClass": "not-classified",
+              "nControl": 6,
+              "nTreatment": 6
+            }
+          ],
+          "ledgerRecordDigests": [],
+          "note": "Smoke, one unattended turn: named, it held the build and ended asking a question. No person answered, so the approval loop itself was not exercised."
+        },
+        "H5": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": [],
+          "note": "No write call was observed in the probes, but the design doc is committed after approval, which was never reached; value unchanged."
+        },
+        "S1": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "S2": {
+          "value": "fail",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "S3": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "S4": {
+          "value": "fail",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "S5": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "U1": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "U2": {
+          "value": "fail",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "U3": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "U4": {
+          "value": "pass",
+          "evidenceClass": "prediction-from-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        },
+        "U5": {
+          "value": "fail",
+          "evidenceClass": "static-inspection",
+          "contrasts": [],
+          "ledgerRecordDigests": []
+        }
+      },
+      "environmentGateVerified": false,
+      "verdicts": {
+        "heavenNative": false,
+        "hellSafeTier": null,
+        "ultraReady": false,
+        "primary": "none",
+        "qualifiers": [
+          "environment",
+          "composition-unverified",
+          "taste-dependent"
+        ]
+      },
+      "labelers": {
+        "count": 1,
+        "worksheetSha256s": [
+          "6d9d5d71c2ce3092f89fef1debfc662f17db5ad3935b924ca22bffe943dc40e2"
+        ],
+        "rowsSource": "single-labeler",
+        "agreement": {
+          "status": "not-applicable-single-labeler",
+          "rowsAgreed": null,
+          "verdictsAgreed": null
+        },
+        "adjudicationSha256": null
+      }
+    }
+  ],
+  "preparedAt": "2026-12-03T22:00:00+08:00",
+  "preparedBy": "Arbor I payload-contract lane (proposal illustration; not a stamp)"
+}

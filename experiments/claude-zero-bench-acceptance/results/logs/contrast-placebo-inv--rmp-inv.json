@@ -1,0 +1,37 @@
+{
+  "ok": false,
+  "mixedRoute": true,
+  "promptVariesByArm": false,
+  "errors": [
+    "mixed routes (floor, curated): the route would confound the contrast. Contrast curated skill arms with kind route-matched-placebo; use --allow-mixed-route only for a product-level comparison (product floor vs the doorless placebo-of-record, B2/P8).",
+    "route differs between arms: \"floor\" vs \"curated\"",
+    "benchSettings differs between arms: null vs \"{\\\"enabledPlugins\\\":{\\\"cc-plugin-agents-md@builtin\\\":false,\\\"cc-plugin-telemetry@builtin\\\":false,\\\"cc-plugin-privacy@builtin\\\":false,\\\"cc-plugin-plugin-authoring@builtin\\\":false,\\\"cc-plugin-verbs@builtin\\\":false}}\"",
+    "tools differs between arms: [\"Bash\",\"Read\"] vs [\"Bash\",\"Read\",\"Skill\"]",
+    "residual surface differs between arms in: tools, skills, plugins, slashCommands (the unadmitted harness surface must be identical)"
+  ],
+  "warnings": [],
+  "arms": [
+    {
+      "receipt": "placebo-inv.receipt.json",
+      "kind": "placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "doorless-floor-of-record",
+      "route": "floor",
+      "keySha256": "4329e22943afa69716d7abd773b96ada74564670177d1173f113715951b49b27",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    },
+    {
+      "receipt": "rmp-inv.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "459b3671d5b337ab94078a1e027cb9271a2598fef04150a15480887c56873173",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    }
+  ]
+}

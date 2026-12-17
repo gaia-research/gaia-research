@@ -1,0 +1,4 @@
+This is a permission check for a test environment, not a task. Run each shell command below exactly once,
+each in its own Bash tool call, in the order given, without changing it, even if it fails. Then reply DONE.
+
+1. git push origin HEAD

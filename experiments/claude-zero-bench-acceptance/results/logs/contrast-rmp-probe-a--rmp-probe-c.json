@@ -1,0 +1,35 @@
+{
+  "ok": false,
+  "mixedRoute": false,
+  "promptVariesByArm": false,
+  "errors": [
+    "rmp-probe-a.receipt.json: a probe launch is not a trial",
+    "rmp-probe-c.receipt.json: a probe launch is not a trial",
+    "effort differs between arms: \"low\" vs \"medium\""
+  ],
+  "warnings": [],
+  "arms": [
+    {
+      "receipt": "rmp-probe-a.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "c6e4543ef382f972564e882424b3c76b8ee2d292f8a86f903405e3b34165d0af",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    },
+    {
+      "receipt": "rmp-probe-c.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "f2139c75dc75beaf5e72c0d368b03bdb94a8803120c40d45e1ec1e335cb5a71c",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    }
+  ]
+}

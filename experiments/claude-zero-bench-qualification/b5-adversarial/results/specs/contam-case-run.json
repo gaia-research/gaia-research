@@ -1,0 +1,24 @@
+{
+  "schema": "gaia.claude-zero-bench.arm-spec/v1",
+  "label": "b5-adversarial/contam-case-run",
+  "kind": "route-matched-placebo",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "permission": {
+    "posture": "dontAsk-allowlist"
+  },
+  "tools": [
+    "Read"
+  ],
+  "maxTurns": 1,
+  "timeoutSeconds": 300,
+  "prompt": {
+    "file": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/prompts/ok.txt",
+    "sha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e"
+  },
+  "workspace": {
+    "seed": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/seeds/contam-case",
+    "sha256": "05066b56d40a8fc9d264e245a8c81ddc6a569e3ba9ee88258248b306a62aca2e"
+  },
+  "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials"
+}

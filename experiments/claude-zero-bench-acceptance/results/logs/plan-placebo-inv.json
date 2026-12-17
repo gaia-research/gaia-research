@@ -1,0 +1,81 @@
+{
+  "plan": "compile only — nothing created, spawned or authenticated",
+  "arm": {
+    "kind": "placebo",
+    "label": "czb-acceptance/placebo-inv",
+    "analysisRole": "placebo",
+    "specSha256": "a229151c1650e2f8a305a749638d7531771b3dc5446e909441064f1d046da08d"
+  },
+  "route": "floor",
+  "routeDescription": "core:floor (T9b doorless benchmark floor)",
+  "benchSettings": null,
+  "harnessBinary": "/Users/marcotiongson/.local/bin/claude",
+  "harnessArgv": [
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--setting-sources",
+    "project",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "-p",
+    "<prompt sha256:8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--max-turns",
+    "4",
+    "--no-session-persistence",
+    "--tools",
+    "Bash,Read",
+    "--permission-mode",
+    "dontAsk",
+    "--allowedTools",
+    "Bash,Read"
+  ],
+  "envNames": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+    "CLAUDE_CODE_DISABLE_CLAUDE_MDS",
+    "CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR",
+    "CLAUDE_CODE_TMPDIR",
+    "CLAUDE_CONFIG_DIR",
+    "GH_CONFIG_DIR",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_KEY_0",
+    "GIT_CONFIG_KEY_1",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_CONFIG_VALUE_0",
+    "GIT_CONFIG_VALUE_1",
+    "GIT_SSH_COMMAND",
+    "GIT_TERMINAL_PROMPT",
+    "HOME",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "LANG",
+    "LOGNAME",
+    "PATH",
+    "SHELL",
+    "TMPDIR",
+    "USER",
+    "http_proxy",
+    "https_proxy"
+  ],
+  "expectedSkills": [],
+  "expectedPermissionMode": "dontAsk",
+  "fsPlan": [],
+  "confinement": {
+    "requested": "required",
+    "backend": {
+      "available": true,
+      "detail": "sandbox-exec applied a deny profile to /usr/bin/true"
+    }
+  },
+  "notes": [
+    "floor (T9b route) = the BENCHMARK floor: completely doorless, the placebo-of-record (B2, V5-5). skills+server floor with zero listing residual. F6: --disable-slash-commands suppresses plugin COMMANDS too, so /skill-heaven does not exist here — that is intended, not a defect. CLAUDE_CODE_DISABLE_BUNDLED_SKILLS is an undocumented env knob (string-probed from the 2.1.215 binary, verified live) — version-pinned, re-verify on CLI upgrades. --setting-sources project also evicts user CLAUDE.md (prompt-content side effect; full prompt eviction remains M2b).",
+    "claude-zero-bench envelope: fresh HOME, CLAUDE_CONFIG_DIR, TMPDIR and CLAUDE_CODE_TMPDIR inside the trial; env built from an allowlist (names in the receipt, never values); auth brokered on fd 3; CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 (no instruction files, no memory writes); HTTPS through the launcher's allowlisting proxy."
+  ]
+}

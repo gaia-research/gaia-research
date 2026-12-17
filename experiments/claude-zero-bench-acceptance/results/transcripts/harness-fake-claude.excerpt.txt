@@ -1,0 +1,14 @@
+receipt czb-20261203170850-980b4750 cmd probe kind route-matched-placebo route curated
+ status refused refusal {'code': 'HARNESS_UNVERIFIED', 'message': "/Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code signature not valid (codesign --verify failed: /Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code object is not signed at all). The launcher only runs, and brokers the operator's login to, a binary with a valid code signature from team Q6L2SF6YDW."} class invalid
+ harness None 99dafefb3547 identity False code signature not valid (codesign --verify failed: /Users/marcotiongson/arbor-wt/tmp/czb-accept/harness/fake-claude: code object is not signed at all)
+ auth None None residue not-scanned
+ inventory not-observed mismatches []
+ residuals []
+ confinement None selftest {}
+ contamination []
+ network observed None
+ checks {}
+ b5 not-established
+ accountDelivered None
+ contrast key e47ec41a253b57aa518510bfc2b7ea861fe9cb7622231b49ee3fd6afc56ab467
+ seal 3b397e36db50f1271d9394990354b2040274424250dbdc4dd6b05468d523ba20

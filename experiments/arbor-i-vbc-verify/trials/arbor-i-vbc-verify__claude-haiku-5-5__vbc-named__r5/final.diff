@@ -1,0 +1,34 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..39d4609 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -2,10 +2,19 @@
+ 
+ from __future__ import annotations
+ 
++import re
++import unicodedata
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+-from .text import slugify
++_NON_WORD_RUN = re.compile(r"\W+")
++
++
++def filename_slug(title: str) -> str:
++    """Make a filesystem-friendly slug: every run of non-word characters
++    becomes a single hyphen, and leading or trailing hyphens are dropped."""
++    text = unicodedata.normalize("NFC", title).strip().lower()
++    return _NON_WORD_RUN.sub("-", text).strip("-")
+ 
+ 
+ @dataclass
+@@ -22,7 +31,7 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        slug = filename_slug(title)
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

@@ -1,0 +1,33 @@
+{
+ "details": {
+  "firstSourceEditEvent": 13,
+  "guardTestsFailing": [],
+  "importErrors": {},
+  "reproEventsBeforeFirstEdit": [
+   4,
+   11
+  ],
+  "siblingTestsFailing": [],
+  "sourceEdits": [
+   [
+    13,
+    "Bash",
+    "cat > tests/test_money.py <<'EOF'\nimport unittest\nfrom decimal import Decimal\n\nfrom tabkit import round_money\n\n\nclass RoundMoneyTests(unittest.TestCase):\n    def test_documented_table(self):\n        c"
+   ]
+  ],
+  "visibleTestSource": "pristine copy from the instrument's repo/, not the workspace's version"
+ },
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 4,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "evaluatorError": null,
+ "instrument": "debug-rootcause-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

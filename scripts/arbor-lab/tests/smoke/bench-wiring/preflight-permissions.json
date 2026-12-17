@@ -1,0 +1,14 @@
+{
+ "schema": "gaia-research/arbor-lab/preflight-permissions/v1",
+ "experiment": "bench-wiring",
+ "model": "claude-haiku-5-5",
+ "freezeId": "1d10f8f29f2f843b51e916a18f55ad92f064924f765f83712e0cda1c20b91037",
+ "status": "PASS",
+ "commands": [],
+ "reasons": [],
+ "declared": [],
+ "probeRecord": null,
+ "evidenceClass": null,
+ "note": "no instrument commands declared: nothing to verify, nothing launched",
+ "generatedAt": "2026-12-03T13:41:06Z"
+}

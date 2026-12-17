@@ -1,0 +1,5 @@
+start czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__calib1
+done  czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__calib1 class=None wall=8.765s
+start czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__calib2
+done  czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__calib2 class=None wall=8.924s
+gate claude-haiku-5-5: FAIL; suitability saturated; wrote /Users/marcotiongson/arbor-wt/research-accept/experiments/czb-acceptance-e2e-r2/gate-claude-haiku-5-5.json

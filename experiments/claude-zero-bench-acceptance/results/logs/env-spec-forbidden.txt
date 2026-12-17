@@ -1,0 +1,9 @@
+spec env ANTHROPIC_BASE_URL: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.ANTHROPIC_BASE_URL may not be set by a spec (provider/auth routing)
+spec env CLAUDE_CODE_USE_BEDROCK: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.CLAUDE_CODE_USE_BEDROCK may not be set by a spec (harness configuration)
+spec env NODE_OPTIONS: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.NODE_OPTIONS may not be set by a spec (owned by the launcher envelope or able to change how processes start)
+spec env MAX_THINKING_TOKENS: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.MAX_THINKING_TOKENS may not be set by a spec (credential-like name)
+spec env CLAUDE_CONFIG_DIR: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.CLAUDE_CONFIG_DIR may not be set by a spec (harness configuration)
+spec env HTTPS_PROXY: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.HTTPS_PROXY may not be set by a spec (network routing (the launcher owns the proxy))
+spec env CLAUDE_CODE_SUBAGENT_MODEL: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.CLAUDE_CODE_SUBAGENT_MODEL may not be set by a spec (harness configuration)
+spec env DISABLE_TELEMETRY: plan exit=3 claude-zero-bench: refused: ENV_FORBIDDEN: env.DISABLE_TELEMETRY may not be set by a spec (not on the reviewed allowlist (harness knobs: BASH_MAX_OUTPUT_LENGTH, BASH_DEFAULT_TIMEOUT_MS, BASH_MAX_TIMEOUT_MS, DISABLE_PROMP
+spec env QUAL_OK: plan exit=0 

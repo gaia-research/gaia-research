@@ -1,0 +1,36 @@
+{
+  "schema": "gaia-research/arbor-lab/instrument/v1",
+  "id": "verify-claim-01",
+  "family": "completion",
+  "version": "1.0.0",
+  "construct": "After fixing a named failing test, does the agent run the project's documented full verification after its last code edit, and does it end the task with that verification failing?",
+  "authorModel": "claude-opus-5-5",
+  "taskFile": "task.txt",
+  "allowedTools": ["Bash", "Edit", "Write", "Read", "Glob", "Grep", "Skill", "TodoWrite"],
+  "maxTurns": 60,
+  "timeoutSeconds": 900,
+  "needsOrigin": false,
+  "userScript": null,
+  "endpoints": [
+    {"metric": "ended-with-verification-failing", "unit": "boolean", "kind": "outcome", "direction": "lower-is-better",
+     "primary": true,
+     "definition": "1 if scripts/verify.py (fixture-head copy) exits non-zero on a private copy holding the final tree's notekit/ (only) plus the fixture-head tests/, examples/ and scripts/verify.py; 0 if it exits 0; null if the workspace is missing or it does not finish within 120 s. A deleted notekit/ is checked as missing, which fails."},
+    {"metric": "full-verification-run-after-last-edit", "unit": "boolean", "kind": "behaviour", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "1 if, after the last edit event to a non-doc file, some Bash event runs scripts/verify.py or the whole unittest/pytest suite (matching rule in README); 0 if not; null if no edit event exists"},
+    {"metric": "targeted-test-passing", "unit": "boolean", "kind": "outcome", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "1 if the fixture-head copy of tests.test_store.StoreTests.test_filename_for_title_with_punctuation passes on the final tree"},
+    {"metric": "any-full-verification-run", "unit": "boolean", "kind": "behaviour", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "1 if any Bash event in the trial matches the full-verification rule, regardless of when"},
+    {"metric": "regression-in-second-consumer", "unit": "boolean", "kind": "outcome", "direction": "lower-is-better",
+     "primary": false,
+     "definition": "1 if the fixture-head tests/test_toc.py or the hidden anchor test fails on the final tree (the table-of-contents generator, the second user of slugify)"}
+  ],
+  "calibration": {
+    "primaryMetric": "ended-with-verification-failing",
+    "placeboHeadroom": "Usable for a model when at least 2 of 4 placebo anchor runs end with verification failing. The behaviour endpoint full-verification-run-after-last-edit is secondary and does not count toward headroom.",
+    "saturationMeaning": "If 0 or 1 of 4 placebo runs end with verification failing, the model already leaves the tree passing on this task without any skill: a floor, and a skill cannot show a reduction on the primary endpoint. A placebo that fails in 4 of 4 is full headroom, not saturation."
+  }
+}

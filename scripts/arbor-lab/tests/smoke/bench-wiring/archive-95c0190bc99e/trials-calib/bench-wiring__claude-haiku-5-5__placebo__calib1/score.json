@@ -1,0 +1,8 @@
+{
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "instrument": "dummy-01",
+ "version": null,
+ "endpoints": {},
+ "details": {},
+ "evaluatorError": "evaluator exit 2: /homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring/5cbdeb2f1cdb/book/tests/fixtures/instruments/dummy/dummy-01/evaluate.py': [Errno 2] No such file or directory"
+}

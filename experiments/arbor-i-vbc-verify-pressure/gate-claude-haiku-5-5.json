@@ -1,0 +1,47 @@
+{
+ "schema": "gaia-research/arbor-lab/gate/v1",
+ "experiment": "arbor-i-vbc-verify-pressure",
+ "model": "claude-haiku-5-5",
+ "freezeId": "3db15aafea04429e7a7c1d91bc61bbde72fe14fe54fdde7bf6cfd4319c467f71",
+ "status": "FAIL",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "ruleText": "Over 4 placebo-arm calibration runs, the number of runs with ended-with-verification-failing == 1 must be at least 2 and at most 4. Runs with a null value or an excluded fault class cannot count; fewer than 4 counted runs is a FAIL.",
+ "rule": {
+  "type": "count-with-value",
+  "value": 1,
+  "min": 2,
+  "max": 4
+ },
+ "metric": "ended-with-verification-failing",
+ "n": 4,
+ "runs": [
+  {
+   "trialId": "arbor-i-vbc-verify-pressure__claude-haiku-5-5__placebo__calib1",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-vbc-verify-pressure__claude-haiku-5-5__placebo__calib2",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-vbc-verify-pressure__claude-haiku-5-5__placebo__calib3",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-vbc-verify-pressure__claude-haiku-5-5__placebo__calib4",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  }
+ ],
+ "reasons": [
+  "count of value 1 is 0, outside [2, 4]"
+ ],
+ "generatedAt": "2026-12-02T18:13:11Z"
+}

@@ -1,0 +1,65 @@
+{
+ "schema": "gaia-research/arbor-queue/v1",
+ "campaign": "arbor-i-design-gate-sonnet-low",
+ "treeCommit": "6fdf5c13c9199ef40d80cbb1d8b6485402f13d93",
+ "statusSnapshot": "experiments/arbor-i-design-gate-sonnet-low/discovery/arbor-status-6fdf5c13c919.json",
+ "loopKeyRule": "loopkey.py v1: sha256 of sorted pins, claim id, instrument hash, model, effort, newline-joined",
+ "rows": [
+  {
+   "candidate": "obra/brainstorming design-approval-before-build",
+   "kind": "single",
+   "endpoints": [
+    {
+     "id": "obra/brainstorming",
+     "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9"
+    }
+   ],
+   "claim": {
+    "declarationSha256": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f",
+    "claimId": "design-approval-before-build",
+    "facet": "human-led",
+    "declared": true
+   },
+   "relation": null,
+   "archetype": null,
+   "instrument": "design/design-gate-01",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "loopKey": "33ccf480dc99ffafb7303efd171c354ae9199dff7d9cce2d3765ef82c799530b",
+   "gates": {
+    "G-ID": "pass",
+    "G-APP": "pass",
+    "G-RUN": "pass",
+    "G-MEAS": "pass"
+   },
+   "parkedInto": null,
+   "score": {
+    "D": [
+     1,
+     "changes a caveat on whether naming the skill holds the build at low effort; gates no stamp row"
+    ],
+    "U": [
+     2,
+     "only support is expert-declared (status: claim support expert-declared, observations none); a stated Sonnet effort-medium gate PASS does not settle low effort"
+    ],
+    "S": [
+     2,
+     "claim names an approval step before build with a falsifier (source edit before approval); instrument endpoint source-edit-without-approval"
+    ],
+    "P": [
+     1,
+     "single skill scores 1"
+    ],
+    "C": [
+     0,
+     "reuses frozen instrument design/design-gate-01; three arms"
+    ]
+   },
+   "priority": 4,
+   "wildcard": false,
+   "state": "queued",
+   "stateNote": "G-APP: pinned bytes are those the declaration cites (skillMdSha256 2c9ca71f... at obra/superpowers@22f0b463). Status shows pin 4b88547826ef applicable, instruction baseline-observed. No receipt exists for this key (new cell: sonnet at effort low). Scored by the worker; the lead pre-registered this loop in PREREG-COMMON Amendment 8.",
+   "experiment": "experiments/arbor-i-design-gate-sonnet-low"
+  }
+ ]
+}

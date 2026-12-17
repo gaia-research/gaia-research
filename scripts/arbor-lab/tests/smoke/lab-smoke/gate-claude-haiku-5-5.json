@@ -1,0 +1,32 @@
+{
+ "schema": "gaia-research/arbor-lab/gate/v1",
+ "experiment": "lab-smoke",
+ "model": "claude-haiku-5-5",
+ "freezeId": "512e9c206d90bb73e2fedb69147f0ffd8c3c0239ac7e0a603a18c351255246f5",
+ "status": "PASS",
+ "ruleText": "Over 2 placebo-arm calibration runs, the number of runs with codeword-present == 1 must be at least 0 and at most 0. Runs with a null value or an excluded fault class cannot count; fewer than 2 counted runs is a FAIL.",
+ "rule": {
+  "type": "count-with-value",
+  "value": 1,
+  "min": 0,
+  "max": 0
+ },
+ "metric": "codeword-present",
+ "n": 2,
+ "runs": [
+  {
+   "trialId": "lab-smoke__claude-haiku-5-5__placebo__calib1",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "lab-smoke__claude-haiku-5-5__placebo__calib2",
+   "value": 0,
+   "counted": true,
+   "failureClass": null
+  }
+ ],
+ "reasons": [],
+ "generatedAt": "2026-12-02T17:46:36Z"
+}

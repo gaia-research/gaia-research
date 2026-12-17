@@ -1,0 +1,1 @@
+claude-zero-bench: refused: SEED_CONTAMINATED: workspace seed contains instruction/config/hook files that would load into the session: ws/repo/.git/hooks/post-checkout

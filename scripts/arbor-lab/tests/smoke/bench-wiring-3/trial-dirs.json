@@ -1,0 +1,5 @@
+{
+ "bench-wiring-3__claude-haiku-5-5__placebo__preflight1": "4cc75d076008",
+ "bench-wiring-3__claude-haiku-5-5__placebo__calib1": "cc6de5f477b5",
+ "bench-wiring-3__claude-haiku-5-5__kestrel-named__r1": "04e790e66b80"
+}

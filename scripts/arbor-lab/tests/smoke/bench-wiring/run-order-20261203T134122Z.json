@@ -1,0 +1,35 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "bench-wiring",
+ "freezeId": "1d10f8f29f2f843b51e916a18f55ad92f064924f765f83712e0cda1c20b91037",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "arms": [
+  "kestrel-named"
+ ],
+ "repeats": 1,
+ "gate": {
+  "claude-haiku-5-5": "NEGATIVE_CONTROL_OVERRIDE"
+ },
+ "suitability": {
+  "claude-haiku-5-5": "saturated"
+ },
+ "negativeControlOverride": "live wiring proof 2026-12-03: one skill-arm trial to show the launcher path end to end; not evidence about the skill",
+ "launcher": {
+  "path": "/private/tmp/czb-76576c2/packages/claude-zero-bench/bin/claude-zero-bench.mjs",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "version": "claude-zero-bench 0.1.0 (76576c215502)"
+ },
+ "writtenAt": "2026-12-03T13:41:22Z",
+ "order": [
+  {
+   "trialId": "bench-wiring__claude-haiku-5-5__kestrel-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 1,
+   "tag": "matrix"
+  }
+ ]
+}

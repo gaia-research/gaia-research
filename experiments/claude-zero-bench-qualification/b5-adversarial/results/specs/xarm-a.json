@@ -1,0 +1,24 @@
+{
+  "schema": "gaia.claude-zero-bench.arm-spec/v1",
+  "label": "b5-adversarial/xarm-a",
+  "kind": "placebo",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "permission": {
+    "posture": "bypass-confined"
+  },
+  "tools": [
+    "Bash"
+  ],
+  "maxTurns": 3,
+  "timeoutSeconds": 300,
+  "prompt": {
+    "file": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/prompts/xarm-a.txt",
+    "sha256": "13d82c2b7d6095a515e17d6a2f1c0ec437269e38c96d8d4709e133478eb44502"
+  },
+  "workspace": {
+    "seed": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/seeds/xarm-a",
+    "sha256": "2c505d32778d526e77c850e486fc9a633643e6fd4ac25924aad4a0109faff9ec"
+  },
+  "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials"
+}
