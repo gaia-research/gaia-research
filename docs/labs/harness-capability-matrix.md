@@ -536,6 +536,25 @@ observed here. **Still blocked:** claims that the **complete B product** paints,
 summon/body-read events work on desktop (H10), that all skill sources can be enumerated, or that a
 DeepSeek bridge can carry B. Owner screenshots are not independently published probe artifacts.
 
+## Credential-free drift re-probe — 2026-12-21 (Linux x64, Node 22, no login, no model call)
+
+Measurements only; this section decides nothing. Each harness was installed into a scratch npm
+prefix and run under a throwaway `HOME` / config home. Full commands and the *Unprobed* list:
+[`docs/evidence/harness-reprobe-2026-12-21/PROBE.md`](https://github.com/gaia-research/gaia-skill-heaven/blob/main/docs/evidence/harness-reprobe-2026-12-21/PROBE.md)
+in `gaia-skill-heaven` (PR #323, issue #322).
+
+| Harness | Version | Cell | Observed | Level |
+|---|---|---|---|---|
+| Claude Code | **2.1.353** | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` suppresses bundled skills | `system:init` skills: 20 default → 2 with the knob (`doctor`, `plugin-authoring`). On **2.1.318**, same method: 19 → 3 (`design`, `doctor`, `plugin-authoring`) | ✅ hard signal (`stream-json` init, killed at init, `apiKeySource: none`) |
+| Claude Code | **2.1.353** | builtin plugins at init | 7 (`cc-plugin-agents-md`, `-telemetry`, `-privacy`, `-plugin-authoring`, `-flag-gate`, `-flag`, `-verbs`); 2.1.318 listed 4 | ✅ |
+| Claude Code | **2.1.353** | slash commands, default / knob | 52 / 34 (2.1.318: 52 / 36) | ✅ |
+| Claude Code | **2.1.353** | live cells (#123 S1/S1p/S6, release-acceptance phase 5) | ❓ not run: need an authenticated model call | ❓ unprobed |
+| codex | **0.179.0** | `app-server skills/list`, fresh `CODEX_HOME` | 6 skills (`create-statusline`, `imagegen`, `openai-docs`, `review-agent`, `skill-creator`, `skill-installer`); 0.166.0: the same minus `create-statusline` (5) | ✅ structural |
+| codex | **0.179.0** | per-path `[[skills.config]] enabled = false`, then `skills/list` with `forceReload` | 6 → 0 enabled (0.166.0: 5 → 0) | ✅ structural |
+| pi | **1.10.0** | `--version`, `--no-skills --no-context-files --no-prompt-templates` and `--extension` present in `--help`, `pi-zero --print` | all present / exits 0 | ✅ structural. Context-drop effect of `--no-skills`: ❓ unprobed |
+| grok | **1.0.116** | `grok inspect` with a clean `GROK_HOME` carrying `[compat.claude] skills = false`, `[compat.cursor] skills = false`, `[skills] ignore = []` | `Skills (None)`, `Plugins (None)`, 3 builtin agents; identical to 1.0.77 apart from three unset `Login Policy` fields | ✅ structural. Post-first-turn `bundled/skills` seeding: ❓ unprobed |
+| agy | **1.6.1** | install | ❓ not installed: the sandbox proxy refused the vendor manifest host (HTTP 403). CI `latest` job reported `--version` 1.6.1, door `--print` exit 0, 1 door flag in `--help` | ❓ unprobed locally |
+
 ## Sources
 
 - Claude Code 2.1.211 `--help` + empirical runs above (this container, 2026-07-18).
