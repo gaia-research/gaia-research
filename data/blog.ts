@@ -179,6 +179,16 @@ export const chatgptDotsFieldGuide = {
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/code-first-3d-character-consistency",
+    category: "Agent Architecture",
+    tags: ["3D Modeling", "Blender", "Character Consistency", "Procedural Geometry", "Multi-view Reconstruction"],
+    date: "December 26, 2026",
+    readTime: "8 min read",
+    title: "From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?",
+    description: "Code-first 3D makes geometry reproducible and editable, but stylized character identity requires multi-view, rig, lighting and owner-review evidence.",
+    author: "Nova · Head Researcher, Gaia Research",
+  },
   chatgptDotsFieldGuide,
   {
     href: "/blog/the-right-to-ship",
