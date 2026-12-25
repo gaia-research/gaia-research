@@ -1,6 +1,6 @@
 /* Nova's Skill Evaluations: a bench log. Nova's sheet is the pencil blue one,
    the review is a yellow slip, each evaluation is a ruled sheet with its title
-   block in the margin. Markup comes from js/views/hooks/nova.js. */
+   block in the margin. Markup: components/nova. */
 
 .reading [data-key="research/nova-skill-evaluations"] {
 
@@ -91,13 +91,13 @@
   & .nova-toc li { margin: 0; padding: 0; }
 
   @media (min-width: 1000px) {
-    & .nova-mast { grid-template-columns: auto minmax(0, 1fr) minmax(0, 21rem); }
+    & .nova-mast:has(.nova-review) { grid-template-columns: auto minmax(0, 1fr) minmax(0, 21rem); }
     & .nova-review { grid-column: auto; }
-    & .nova-sheet:not([data-framed-rail]) { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); }
+    & .nova-sheet { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); }
     & .nova-sheet > h2 { grid-column: 1 / -1; }
-    & .nova-sheet:not([data-framed-rail]) > .nova-side { grid-column: 2; grid-row: 2; position: sticky; top: 7rem; display: grid; gap: 1.75rem; max-height: calc(100vh - 8.5rem); overflow-y: auto; scrollbar-width: thin; }
-    & .nova-sheet:not([data-framed-rail]) > .nova-body { grid-column: 1; grid-row: 2; }
-    & .nova-sheet:not([data-framed-rail]) .nova-tblock { width: 100%; }
+    & .nova-sheet > .nova-side { grid-column: 2; grid-row: 2; position: sticky; top: 7rem; display: grid; gap: 1.75rem; max-height: calc(100vh - 8.5rem); overflow-y: auto; scrollbar-width: thin; }
+    & .nova-sheet > .nova-body { grid-column: 1; grid-row: 2; }
+    & .nova-sheet .nova-tblock { width: 100%; }
     & .nova-toc { display: block; }
     & .nova-toc a { color: var(--ink-2); text-decoration: none; }
     & .nova-toc a[aria-current="location"] { color: var(--ink); }
@@ -125,7 +125,7 @@
     & .nova-tblock { width: 100%; }
     & .nova-body > p:first-child { font-size: 1.1875rem; }
     /* Three short columns fit a phone; wider tables scroll inside their frame. */
-    & .table-scroll table[data-narrow] { min-width: 0; }
-    & .table-scroll table[data-narrow] :where(th, td):last-child { padding-right: 0; }
+    & .table-scroll table:not(:has(th:nth-child(4))) { min-width: 0; }
+    & .table-scroll table:not(:has(th:nth-child(4))) :where(th, td):last-child { padding-right: 0; }
   }
 }

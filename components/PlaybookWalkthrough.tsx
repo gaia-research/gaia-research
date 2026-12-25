@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { Icon } from "@/components/Icon";
+import { onTabKeys } from "@/lib/tab-keys";
 
-export type WalkthroughModeId = "memory" | "skills" | "profile";
-
-interface WalkthroughStage {
+interface Stage {
   step: string;
   nodeLabel: string;
   actor: string;
@@ -15,32 +15,26 @@ interface WalkthroughStage {
   artifactCode: string;
 }
 
-interface WalkthroughMode {
-  id: WalkthroughModeId;
-  glyph: string;
+interface Mode {
+  id: "memory" | "skills" | "profile";
   tabTitle: string;
   badge: string;
-  tone: "emerald" | "amber" | "cyan";
-  colorHex: string;
   tagline: string;
   neverImplies: string;
   jumpHref: string;
   jumpLabel: string;
-  stages: readonly [WalkthroughStage, WalkthroughStage, WalkthroughStage, WalkthroughStage];
+  stages: readonly [Stage, Stage, Stage, Stage];
 }
 
-const MODES: readonly WalkthroughMode[] = [
+const MODES: readonly Mode[] = [
   {
     id: "memory",
-    glyph: "◇",
     tabTitle: "Door A · Read as Memory",
     badge: "NO INSTALL · LAYER 1",
-    tone: "emerald",
-    colorHex: "#34d399",
     tagline: "Conversational context for ChatGPT, Claude, or any assistant—nothing is installed or executed.",
     neverImplies: "Reading never syncs automatically across accounts or authorizes commands, installs, or deploys.",
     jumpHref: "#memory",
-    jumpLabel: "Jump to Path A prompt ↓",
+    jumpLabel: "Jump to Path A prompt",
     stages: [
       {
         step: "01",
@@ -86,15 +80,12 @@ const MODES: readonly WalkthroughMode[] = [
   },
   {
     id: "skills",
-    glyph: "◆",
     tabTitle: "Door B · Install Skills",
     badge: "CONSENT GATED · LAYER 2",
-    tone: "amber",
-    colorHex: "#fbbf24",
     tagline: "Two portable SKILL.md folders (orchestrate, prompting) copied into your coding harness only after your yes.",
     neverImplies: "No one-line installer, no hooks or background daemons, and no widened merge or deploy authority.",
     jumpHref: "#skills",
-    jumpLabel: "Jump to Path B prompt ↓",
+    jumpLabel: "Jump to Path B prompt",
     stages: [
       {
         step: "01",
@@ -140,15 +131,12 @@ const MODES: readonly WalkthroughMode[] = [
   },
   {
     id: "profile",
-    glyph: "◈",
     tabTitle: "Layer 3 · Personal Profile",
     badge: "SWAPPABLE · LAYER 3",
-    tone: "cyan",
-    colorHex: "#38bdf8",
     tagline: "Keep your model roles, concurrency ceiling, and escalation rules in a replaceable folder apart from the skills.",
     neverImplies: "Never certifies live account availability, universal model rankings, or embedded credentials.",
     jumpHref: "#profile",
-    jumpLabel: "Jump to Profile & Template ↓",
+    jumpLabel: "Jump to Profile & Template",
     stages: [
       {
         step: "01",
@@ -194,271 +182,187 @@ const MODES: readonly WalkthroughMode[] = [
   },
 ] as const;
 
+const STAGES = 4;
+/** Middle of each stage in the drawing. */
+const STAGE_X = [95, 265, 435, 605];
+
+/** The four stages, drawn. The step buttons lie over it on wide screens and replace it on narrow ones. */
+function Pipeline({ mode, current, moving }: { mode: Mode; current: number; moving: boolean }) {
+  return (
+    <svg viewBox="0 0 700 108" className="apb-walk-svg" role="img" aria-label={`${mode.tabTitle} four-stage pipeline diagram`}>
+      {STAGE_X.slice(1).map((next, i) => {
+        const from = STAGE_X[i] + 60;
+        const to = next - 60;
+        const passed = current > i;
+        return (
+          <g key={next}>
+            <line
+              x1={from}
+              y1={48}
+              x2={to}
+              y2={48}
+              stroke={passed ? "var(--pink)" : "var(--ink-3)"}
+              strokeWidth="2"
+              strokeDasharray={passed ? undefined : "4 4"}
+            />
+            {moving && current === i && (
+              <circle r="4" fill="var(--pink)" cy="48">
+                <animate attributeName="cx" values={`${from};${to}`} dur="1.6s" repeatCount="indefinite" />
+              </circle>
+            )}
+          </g>
+        );
+      })}
+      {mode.stages.map((stage, i) => {
+        const x = STAGE_X[i];
+        const here = i === current;
+        const quiet = here ? "var(--tx-pink)" : "var(--ink-3)";
+        return (
+          <g key={stage.step} className="apb-walk-svg-node" textAnchor="middle">
+            <rect
+              x={x - 58}
+              y={18}
+              width={116}
+              height={60}
+              rx={6}
+              fill={here ? "var(--pink-wash)" : "var(--paper)"}
+              stroke={here ? "var(--pink)" : "var(--ink-3)"}
+              strokeWidth={here ? 2 : 1.25}
+            />
+            <text x={x} y={38} fill={quiet} fontSize="10" fontWeight="700">STEP {stage.step}</text>
+            <text x={x} y={56} fill="var(--ink)" fontSize="11.5" fontWeight={here ? 900 : 700}>{stage.nodeLabel}</text>
+            <text x={x} y={94} fill={quiet} fontSize="9.5">{stage.actor}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export default function PlaybookWalkthrough() {
   const uid = useId();
-  const [modeIdx, setModeIdx] = useState<number>(0);
-  const [stageIdx, setStageIdx] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [modeIndex, setModeIndex] = useState(0);
+  const [stageIndex, setStageIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
+  // Asking for less motion also pauses the walkthrough, and the button says so.
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = (matches: boolean) => {
-      setReducedMotion(matches);
-      if (matches) setIsPlaying(false);
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      setReducedMotion(query.matches);
+      if (query.matches) setIsPlaying(false);
     };
-    sync(mq.matches);
-    const handler = (e: MediaQueryListEvent) => sync(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
   }, []);
 
+  const moving = isPlaying && !reducedMotion;
   useEffect(() => {
-    if (!isPlaying || reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setStageIdx((prev) => (prev + 1) % 4);
-    }, 3200);
+    if (!moving) return;
+    const timer = window.setInterval(() => setStageIndex((now) => (now + 1) % STAGES), 3200);
     return () => window.clearInterval(timer);
-  }, [isPlaying, reducedMotion]);
+  }, [moving]);
 
-  const mode = MODES[modeIdx];
-  const stage = mode.stages[stageIdx];
-  const animate = isPlaying && !reducedMotion;
-
-  const selectMode = (idx: number) => {
-    setModeIdx(idx);
-    setStageIdx(0);
+  const mode = MODES[modeIndex];
+  const stage = mode.stages[stageIndex];
+  const selectMode = (index: number) => {
+    setModeIndex(index);
+    setStageIndex(0);
   };
-
-  const onModeKey = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      selectMode((idx + 1) % MODES.length);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      selectMode((idx - 1 + MODES.length) % MODES.length);
-    }
-  };
-
-  const onStageKey = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-      e.preventDefault();
-      setStageIdx((idx + 1) % 4);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-      e.preventDefault();
-      setStageIdx((idx + 3) % 4);
-    }
-  };
-
-  // Node center X coordinates in the 680x110 SVG
-  const nodeXs = [95, 265, 435, 605];
 
   return (
-    <div
-      className="apb-walk"
-      data-tone={mode.tone}
-      data-motion={animate ? "running" : "paused"}
-      role="region"
-      aria-labelledby={`${uid}-walk-title`}
-    >
+    <div className="apb-walk" role="region" aria-labelledby={`${uid}-title`}>
       <div className="apb-walk-head">
         <div>
+          <h3 id={`${uid}-title`}>Trace what happens before a single rule is adopted.</h3>
           <p className="apb-walk-kicker">Interactive Walkthrough · Doors &amp; Layers</p>
-          <h3 id={`${uid}-walk-title`}>Trace what happens before a single rule is adopted.</h3>
         </div>
-        <div className="apb-walk-controls">
+        <button
+          type="button"
+          className="apb-walk-play"
+          onClick={() => setIsPlaying((playing) => !playing)}
+          aria-pressed={!isPlaying}
+          aria-label={isPlaying ? "Pause step walkthrough" : "Auto-step walkthrough"}
+        >
+          <span className="apb-walk-dot" aria-hidden="true" />
+          {isPlaying ? "Auto-stepping · Pause" : "Paused · Resume"}
+        </button>
+      </div>
+
+      <div
+        className="apb-walk-tabs"
+        role="tablist"
+        aria-label="Adoption path comparison"
+        onKeyDown={(event) => onTabKeys(event, selectMode)}
+      >
+        {MODES.map(({ id, tabTitle, badge }, i) => (
           <button
+            key={id}
+            id={`${uid}-tab-${id}`}
             type="button"
-            className="apb-walk-play"
-            onClick={() => setIsPlaying((p) => !p)}
-            aria-pressed={!isPlaying}
-            aria-label={isPlaying ? "Pause step walkthrough" : "Auto-step walkthrough"}
+            role="tab"
+            aria-selected={i === modeIndex}
+            aria-controls={`${uid}-panel`}
+            tabIndex={i === modeIndex ? 0 : -1}
+            className="apb-walk-tab"
+            onClick={() => selectMode(i)}
           >
-            <span className="apb-walk-dot" aria-hidden="true" />
-            {isPlaying ? "Auto-stepping · Pause" : "Paused · Resume"}
+            <span className="apb-walk-tab-top">{tabTitle}</span>
+            <small>{badge}</small>
           </button>
-        </div>
+        ))}
       </div>
 
-      {/* Mode Switcher Tabs */}
-      <div className="apb-walk-tabs" role="tablist" aria-label="Adoption path comparison">
-        {MODES.map((m, idx) => {
-          const active = idx === modeIdx;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              data-active={active ? "true" : "false"}
-              data-tone={m.tone}
-              className="apb-walk-tab"
-              onClick={() => selectMode(idx)}
-              onKeyDown={(e) => onModeKey(e, idx)}
-            >
-              <span className="apb-walk-tab-top">
-                <i aria-hidden="true">{m.glyph}</i> {m.tabTitle}
-              </span>
-              <small>{m.badge}</small>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Animated SVG Pipeline + Interactive Stage Nodes */}
-      <div className="apb-walk-stage">
+      <div id={`${uid}-panel`} className="apb-walk-stage" role="tabpanel" aria-labelledby={`${uid}-tab-${mode.id}`}>
         <p className="apb-walk-tagline">{mode.tagline}</p>
 
-        <div className="apb-walk-svg-wrap">
-          <svg
-            viewBox="0 0 700 108"
-            className="apb-walk-svg"
-            role="img"
-            aria-label={`${mode.tabTitle} four-stage pipeline diagram`}
-          >
-            <defs>
-              <linearGradient id={`${uid}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor={mode.colorHex} stopOpacity="0.25" />
-                <stop offset="50%" stopColor={mode.colorHex} stopOpacity="0.95" />
-                <stop offset="100%" stopColor={mode.colorHex} stopOpacity="0.25" />
-              </linearGradient>
-            </defs>
-
-            {/* Connecting rail lines */}
-            {[0, 1, 2].map((segIdx) => {
-              const x1 = nodeXs[segIdx] + 60;
-              const x2 = nodeXs[segIdx + 1] - 60;
-              const passed = stageIdx > segIdx;
-              const current = stageIdx === segIdx;
-              return (
-                <g key={segIdx}>
-                  <line
-                    x1={x1}
-                    y1={48}
-                    x2={x2}
-                    y2={48}
-                    stroke={passed ? mode.colorHex : "rgba(148,163,184,0.28)"}
-                    strokeWidth="2"
-                    strokeDasharray={passed ? undefined : "4 4"}
-                  />
-                  {animate && current && (
-                    <circle r="4" fill={mode.colorHex} cy="48">
-                      <animate attributeName="cx" values={`${x1};${x2}`} dur="1.6s" repeatCount="indefinite" />
-                    </circle>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* 4 Interactive SVG Nodes */}
-            {mode.stages.map((st, idx) => {
-              const cx = nodeXs[idx];
-              const isCurrent = idx === stageIdx;
-              const isDone = idx < stageIdx;
-              return (
-                <g
-                  key={st.step}
-                  className="apb-walk-svg-node"
-                  data-current={isCurrent ? "true" : "false"}
-                  onClick={() => setStageIdx(idx)}
-                  style={{ cursor: "pointer" }}
-                >
-                  <rect
-                    x={cx - 58}
-                    y={18}
-                    width={116}
-                    height={60}
-                    rx={3}
-                    fill={isCurrent ? "rgba(15, 23, 34, 0.96)" : "rgba(8, 11, 18, 0.88)"}
-                    stroke={isCurrent ? mode.colorHex : isDone ? "rgba(148,163,184,0.5)" : "rgba(148,163,184,0.22)"}
-                    strokeWidth={isCurrent ? "2" : "1"}
-                  />
-                  <text
-                    x={cx}
-                    y={38}
-                    textAnchor="middle"
-                    fill={isCurrent ? mode.colorHex : "#94a3b8"}
-                    fontSize="10"
-                    fontFamily="var(--mono)"
-                    fontWeight="700"
-                  >
-                    STEP {st.step}
-                  </text>
-                  <text
-                    x={cx}
-                    y={56}
-                    textAnchor="middle"
-                    fill={isCurrent ? "#f8fafc" : "#cbd5e1"}
-                    fontSize="11.5"
-                    fontFamily="var(--body)"
-                    fontWeight={isCurrent ? "700" : "500"}
-                  >
-                    {st.nodeLabel}
-                  </text>
-                  <text
-                    x={cx}
-                    y={94}
-                    textAnchor="middle"
-                    fill={isCurrent ? mode.colorHex : "#64748b"}
-                    fontSize="9.5"
-                    fontFamily="var(--mono)"
-                  >
-                    {st.actor}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+        <Pipeline mode={mode} current={stageIndex} moving={moving} />
+        <div
+          className="apb-walk-steps"
+          role="tablist"
+          aria-label="Pipeline stage selector"
+          onKeyDown={(event) => onTabKeys(event, setStageIndex)}
+        >
+          {mode.stages.map(({ step, nodeLabel }, i) => (
+            <button
+              key={step}
+              id={`${uid}-step-${step}`}
+              type="button"
+              role="tab"
+              aria-selected={i === stageIndex}
+              aria-controls={`${uid}-stage`}
+              tabIndex={i === stageIndex ? 0 : -1}
+              className="apb-walk-step-btn"
+              onClick={() => setStageIndex(i)}
+            >
+              <b>{step}</b>
+              <span>{nodeLabel}</span>
+            </button>
+          ))}
         </div>
 
-        {/* Accessible Step Buttons (also serves mobile & keyboard users) */}
-        <div className="apb-walk-steps" role="tablist" aria-label="Pipeline stage selector">
-          {mode.stages.map((st, idx) => {
-            const active = idx === stageIdx;
-            return (
-              <button
-                key={st.step}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                data-active={active ? "true" : "false"}
-                className="apb-walk-step-btn"
-                onClick={() => setStageIdx(idx)}
-                onKeyDown={(e) => onStageKey(e, idx)}
-              >
-                <b>{st.step}</b>
-                <span>{st.nodeLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Stage Detail Card */}
-        <div className="apb-walk-inspector" role="region" aria-live="polite" aria-label={`Step ${stage.step} details`}>
+        <div id={`${uid}-stage`} className="apb-walk-inspector" role="tabpanel" aria-live="polite" aria-label={`Step ${stage.step} details`}>
           <div className="apb-walk-inspector-copy">
+            <h4>{stage.headline}</h4>
             <div className="apb-walk-inspector-meta">
               <span className="apb-walk-step-pill">Step {stage.step} / 04</span>
               <span className="apb-walk-actor">{stage.actor}</span>
             </div>
-            <h4>{stage.headline}</h4>
             <p>{stage.detail}</p>
-            <p className="apb-walk-guard">
-              <b>Boundary:</b> {stage.guardrail}
-            </p>
+            <p className="apb-walk-guard"><b>Boundary:</b> {stage.guardrail}</p>
           </div>
           <div className="apb-walk-artifact">
             <span className="apb-walk-artifact-label">{stage.artifactLabel}</span>
             <pre><code>{stage.artifactCode}</code></pre>
             <a className="apb-walk-jump" href={mode.jumpHref}>
-              {mode.jumpLabel}
+              {mode.jumpLabel} <span className="arrow-icon"><Icon name="down" /></span>
             </a>
           </div>
         </div>
 
-        <p className="apb-walk-never">
-          <b>Never implied:</b> {mode.neverImplies}
-        </p>
+        <p className="apb-walk-never"><b>Never implied:</b> {mode.neverImplies}</p>
       </div>
     </div>
   );

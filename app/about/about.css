@@ -1,8 +1,8 @@
 /* About: one system, three names. */
 
-[class*="about-"][data-site="tree"], [class*="about-"] [data-site="tree"] { --eco: var(--gold); }
-[class*="about-"][data-site="research"], [class*="about-"] [data-site="research"] { --eco: var(--pink); }
-[class*="about-"][data-site="heaven"], [class*="about-"] [data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
+.about [data-site="tree"] { --eco: var(--gold); }
+.about [data-site="research"] { --eco: var(--pink); }
+.about [data-site="heaven"] { --eco: var(--violet-peg); }
 
 .about-top-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .about-head { display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
@@ -58,9 +58,10 @@
 .about-loop-art text { font: 900 13px var(--f-form); fill: var(--ink); }
 .about-loop-art .loop-verb { font: 600 14px var(--f-note); fill: var(--blue-ink); }
 .about-loop-art .loop-note { font: 600 12px var(--f-note); fill: var(--ink-3); }
-.about-loop[data-lit="research"] .about-loop-art [data-site="research"] circle,
-.about-loop[data-lit="tree"] .about-loop-art [data-site="tree"] rect,
-.about-loop[data-lit="heaven"] .about-loop-art [data-site="heaven"] rect { transform: scale(1.3); }
+/* Pointing at a step lights its place on the drawing. */
+.about-loop:has(.about-steps [data-site="research"]:hover) .about-loop-art [data-site="research"] circle,
+.about-loop:has(.about-steps [data-site="tree"]:hover) .about-loop-art [data-site="tree"] rect,
+.about-loop:has(.about-steps [data-site="heaven"]:hover) .about-loop-art [data-site="heaven"] rect { transform: scale(1.3); }
 .about-steps { counter-reset: step; margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
 .about-steps li { counter-increment: step; position: relative; padding: 1.1rem 0 1.15rem 3rem; border-bottom: 1px solid var(--rule); font: 400 clamp(1.0625rem, 1.5vw, 1.25rem)/1.5 var(--f-read); color: var(--ink-2); }
 .about-steps li::before { content: counter(step); position: absolute; left: 0; top: 1.05rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--eco); font: 400 0.875rem/1 var(--f-title); color: var(--ink); }

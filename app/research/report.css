@@ -1,8 +1,8 @@
-/* The six plain reports. Every rule hangs off `.rpt`, a class that only
-   js/views/hooks/reports.js sets, so nothing here reaches the claim index, the
-   compaction report, Nova's evaluations or the field manuals. */
+/* The six plain reports. Every rule hangs off `.rpt`, which only PlainReport
+   (components/reading/report-plain.tsx) sets, so nothing here reaches the claim
+   index, the compaction report, Nova's evaluations or the field manuals. */
 
-.reading .rpt .rpt-keep { white-space: nowrap; }
+.reading .rpt .keep { white-space: nowrap; }
 .reading .rpt .report-meta .chip { white-space: normal; }
 .reading .rpt .report-body em { color: inherit; }
 @media (min-width: 900px) {
@@ -29,7 +29,7 @@
 .reading .rpt .rpt-wide { margin: 1.9em 0; min-width: 0; }
 .reading .rpt .rpt-scroll { position: relative; min-width: 0; }
 /* `relative` also holds KaTeX's clipped MathML copy inside the frame. */
-.reading .rpt .rpt-scroll > :is(.table-scroll, .table-scroll-container) { position: relative; margin: 0; scrollbar-width: thin; }
+.reading .rpt .rpt-scroll > .table-scroll { position: relative; margin: 0; scrollbar-width: thin; }
 .reading .rpt .rpt-hint { display: none; }
 .reading .rpt .rpt-wide[data-over="true"] > .rpt-hint {
   display: flex; align-items: center; justify-content: flex-end; gap: 0.4em; margin: 0 0 0.35rem; max-width: none;
@@ -76,9 +76,6 @@
 .reading .rpt .fig-tick, .reading .rpt .fig-xnote { font-size: 12px; fill: var(--ink-2); }
 .reading .rpt .fig-xlabel { font-size: 13px; font-weight: 700; }
 .reading .rpt .fig-val { font-size: 14px; font-weight: 700; fill: var(--ink); }
-/* No measurement: hatched in thin ink inside a broken outline, never a painted bar. */
-.reading .rpt .fig-svg pattern line { stroke: var(--ink-3); stroke-opacity: 0.55; stroke-width: 1.25; }
-.reading .rpt .fig-svg path[fill^="url"] { stroke: var(--ink-3); stroke-opacity: 1; stroke-dasharray: 4 3; }
 @media (min-width: 861px) { .reading .rpt .fig-stats { grid-template-columns: 0.85fr 0.85fr 1.35fr 0.95fr; } }
 @media (max-width: 620px) {
   .reading .rpt .fig-stats { grid-template-columns: minmax(0, 1fr); }
@@ -93,23 +90,18 @@
 
 /* ── cost: an example, and it says so ────────────────────────────────────── */
 
-.reading .rpt .cost-terminal {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem clamp(2rem, 4vw, 3.5rem); align-items: start;
-  max-width: none; margin: 0 0 clamp(2.5rem, 5vw, 4rem); padding: 0; border: 0; background: none;
-}
-.reading .rpt .cost-terminal-head { display: block; }
-.reading .rpt .cost-terminal h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; text-wrap: balance; }
-.reading .rpt .cost-terminal > p { max-width: 36em; margin: 0; font: 400 1rem/1.62 var(--f-read); color: var(--ink-2); }
-.reading .rpt .cost-terminal code { font-family: var(--f-code); }
-.reading .rpt .rpt-run { margin: 0; min-width: 0; }
-.reading .rpt .rpt-run .code-block { margin: 0; border-style: dashed; }
-.reading .rpt .rpt-run .rpt-code-label { color: var(--ink); }
-.reading .rpt .rpt-run pre { font-size: 0.8125rem; }
-.reading .rpt .rpt-run figcaption { margin-top: 0.7rem; font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2); }
+.reading .rpt .rpt-example { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem clamp(2rem, 4vw, 3.5rem); align-items: start; margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
+.reading .rpt :is(.rpt-example, .rpt-reproduce) > h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; text-wrap: balance; }
+.reading .rpt .rpt-example > p { max-width: 36em; margin: 0; font: 400 1rem/1.62 var(--f-read); color: var(--ink-2); }
+.reading .rpt .rpt-example code { font-family: var(--f-code); }
+.reading .rpt .rpt-example figure { margin: 0; min-width: 0; }
+.reading .rpt .rpt-example .code-block { margin: 0; border-style: dashed; }
+.reading .rpt .rpt-example .rpt-code-label { color: var(--ink); }
+.reading .rpt .rpt-example pre { font-size: 0.8125rem; }
+.reading .rpt .rpt-example figcaption { margin-top: 0.7rem; font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2); }
 @media (min-width: 960px) {
-  .reading .rpt .cost-terminal { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; }
-  .reading .rpt .cost-terminal > :is(.cost-terminal-head, p) { grid-column: 1; }
-  .reading .rpt .rpt-run { grid-column: 2; grid-row: 1 / span 2; }
+  .reading .rpt .rpt-example { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; }
+  .reading .rpt .rpt-example > figure { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 /* ── Drawings ────────────────────────────────────────────────────────────── */
@@ -119,18 +111,6 @@
 .reading .rpt :is(.blog-post-figure, .rpt-figure) .rpt-hint { padding: 0.6rem 1rem 0; margin: 0; }
 .reading .rpt .blog-post-figure { max-width: 41rem; margin: 2.25em 0; }
 .reading .rpt .blog-post-figure svg { font-family: var(--f-form); }
-.reading .rpt .blog-post-figure svg > rect:first-of-type { stroke: none; }
-/* Pale tints that carried text on the dark canvas take their deep tone on paper. */
-.reading .rpt .blog-post-figure text[fill="#f69b94"] { fill: oklch(0.47 0.18 28); }
-.reading .rpt .blog-post-figure text[fill="#81d39f"] { fill: oklch(0.42 0.115 155); }
-.reading .rpt .blog-post-figure rect[stroke="#ffe4e1"] { stroke: var(--fig-red-soft); }
-/* The two outcomes of the gate overlap by ten units in the source. */
-.reading .rpt .blog-post-figure rect[width="250"][y="164"] { width: 226px; }
-/* Pass rates: the point of the chart is pink, the arm it is compared with is
-   blue, and the arms between them are the quiet pencil tone. */
-.reading .rpt .blog-post-figure rect[opacity="0.88"] { opacity: 1; }
-.reading .rpt .blog-post-figure rect[opacity="0.88"]:is([fill="#8851d1"], [fill="#007e46"], [fill="#4d4b5b"]) { fill: var(--blue-soft); }
-.reading .rpt .blog-post-figure rect[opacity="0.88"][fill="#d42320"] { fill: var(--pink); }
 
 .reading .rpt .rpt-figure { margin: 2.25em 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); overflow: hidden; }
 .reading .rpt .rpt-figure > h3 { margin: 0; padding: 1.1rem 1.2rem 0; max-width: none; font: 900 1.0625rem/1.3 var(--f-form); }
@@ -147,21 +127,17 @@
 
 /* ── Parallel scouting: reproduce ────────────────────────────────────────── */
 
-.reading .rpt .report-directives { width: auto; max-width: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.15rem 0 0; border: 0; border-top: 1.5px solid var(--ink); background: none; }
-.reading .rpt .report-directives .signal { display: none; }
-.reading .rpt .report-directives-intro { display: block; max-width: 42rem; margin: 0; padding: 0; border: 0; }
-.reading .rpt .report-directives h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; }
-.reading .rpt .report-directives-intro p { margin: 0.7rem 0 0; font: 400 1rem/1.6 var(--f-read); color: var(--ink-2); }
-.reading .rpt .report-directives .code-block { margin: 1.25rem 0 0; }
+.reading .rpt .rpt-reproduce { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.15rem 0 0; border-top: 1.5px solid var(--ink); }
+.reading .rpt .rpt-reproduce > p { max-width: 42rem; margin: 0.7rem 0 0; font: 400 1rem/1.6 var(--f-read); color: var(--ink-2); }
+.reading .rpt .rpt-reproduce .code-block { margin: 1.25rem 0 0; }
 
 /* ── Foot ────────────────────────────────────────────────────────────────── */
 
 .reading .rpt .report-foot { gap: 1.1rem 1.25rem; }
 .reading .rpt .report-foot p { flex: 1 1 100%; }
-.reading .rpt .report-foot p.rpt-back { flex: none; }
 .reading .rpt .report-foot .button { min-height: 2.875rem; color: var(--ink); text-decoration: none; font: 700 var(--t-form)/1 var(--f-form); }
 .reading .rpt .report-foot .report-install { margin: 0; max-width: 100%; }
+.reading .rpt .report-foot .cmd code { padding: 0.75rem 0.9rem; border-radius: 0; background: none; color: var(--ink); font: 400 0.875rem/1.4 var(--f-code); }
 @media (max-width: 620px) {
   .reading .rpt .report-foot .report-install { width: 100%; }
-  .reading .rpt .copy-command-text { white-space: normal; overflow-wrap: anywhere; }
 }

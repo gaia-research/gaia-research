@@ -1,6 +1,6 @@
 /* MCP ( /mcp ): the notice of a move, in Skill Heaven's colour, then calm documentation. */
 
-.mcp { --violet-deep: oklch(0.45 0.2 300); }
+.mcp { }
 .mcp .btn-primary { background: var(--violet-deep); border-color: var(--violet-deep); color: var(--paper); }
 .mcp .btn-primary:hover { background: oklch(0.39 0.18 300); }
 .mcp-prompt { color: var(--fg-3, var(--ink-3)); user-select: none; -webkit-user-select: none; }
@@ -17,7 +17,7 @@
 .mcp-newcomer { margin-top: 1.35rem; font: 500 var(--t-form)/1.5 var(--f-form); color: var(--fg-2); }
 .mcp-newcomer .link { display: inline-block; padding-block: 0.7rem; font-weight: 700; }
 
-.mcp-move { position: relative; margin-top: 0.6rem; padding: 1.3rem 1.4rem 1.2rem; background: var(--yellow); color: var(--ink); border-radius: 2px; box-shadow: var(--lift-sheet); transform: rotate(1.4deg); --line: var(--yellow-edge); --fg-2: oklch(0.36 0.05 85); --fg-3: oklch(0.42 0.07 85); }
+.mcp-move { position: relative; margin-top: 0.6rem; padding: 1.3rem 1.4rem 1.2rem; border-radius: 2px; box-shadow: var(--lift-sheet); transform: rotate(1.4deg); }
 .mcp-move dl { margin-top: 1rem; border-top: 1.5px solid var(--ink); }
 .mcp-move dl > div { padding: 0.8rem 0 0.85rem; border-bottom: 1px solid var(--line); }
 .mcp-move dl > div:last-child { border-bottom: 0; padding-bottom: 0.2rem; }

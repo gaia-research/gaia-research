@@ -1,5 +1,4 @@
-/* The claim index, set as a ledger.
-   Built by js/views/hooks/claims.js from the production tables. */
+/* The claim index, set as a ledger (components/claims). */
 
 .reading .lg { --tether: 15.5rem; --id: 5.25rem; display: grid; gap: clamp(3rem, 6vw, 5rem); }
 .reading .lg > * { min-width: 0; }
@@ -33,8 +32,8 @@
 .reading .lg-door .fig-tick { font: 500 11.5px var(--f-form); fill: var(--ink-3); }
 .reading .lg-door .fig-mark-bound { fill: var(--blue); }
 .reading .lg-door .fig-mark-gap { fill: var(--pink); }
-.reading .lg-door .fig-band { fill: var(--pink-wash); }
-.reading .lg-door .fig-band-edge { stroke: var(--pink-deep); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.reading .lg-door .fig-band { fill: var(--pink-wash); fill-opacity: 0.12; }
+.reading .lg-door .fig-band-edge { stroke: var(--pink-deep); stroke-width: 1.25; stroke-dasharray: 3 3; stroke-opacity: 0.75; }
 .reading .lg-door .fig-axis { stroke: var(--ink); stroke-width: 1.25; }
 @media (min-width: 1000px) {
   .reading .lg-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); }
@@ -151,7 +150,7 @@
 
 .reading .lg-stamp { flex: none; background: var(--paper); border-color: var(--ink); color: var(--ink); }
 .reading .lg-stamp[data-k="record"] { background: var(--pink); }
-.reading .lg-stamp[data-k="run"], .reading .lg-stamp[data-k="path"] { border-color: var(--blue); color: oklch(0.42 0.19 258); }
+.reading .lg-stamp[data-k="run"], .reading .lg-stamp[data-k="path"] { border-color: var(--blue); color: var(--blue-deep); }
 .reading .lg-stamp[data-f="gap"] { background: var(--yellow); }
 .reading .lg-stamp[data-f="outside"] { background: transparent; border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
 
@@ -213,7 +212,8 @@ html[data-light="off"] .reading .lg-strand[data-f] + .lg-note, html[data-light="
 .reading .lg-vocab dt, .reading .lg-vocab dd { margin: 0; }
 .reading .lg-vocab dd { font: 400 1.0313rem/1.6 var(--f-read); color: var(--ink); }
 .reading .lg-prose ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.5rem; }
-.reading .lg-settle li > strong:first-child, .reading .lg-settle li > p > strong:first-child { display: block; margin-bottom: 0.2rem; font: 900 1.0625rem/1.35 var(--f-form); }
+/* So does each point of the closing part. */
+.reading .lg-part li > strong:first-child { display: block; margin-bottom: 0.2rem; font: 900 1.0625rem/1.35 var(--f-form); }
 .reading .lg-prose .claim-table-wrap { margin: 0; border: 0; overflow-x: auto; }
 .reading .lg-prose .claim-table-wrap table { width: 100%; min-width: 36rem; table-layout: auto; font: 400 var(--t-form)/1.5 var(--f-form); }
 .reading .lg-prose .claim-table-wrap :is(th, td) { padding: 0.8rem 1.25rem 0.85rem 0; border: 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; color: var(--ink-2); font: inherit; background: none; }

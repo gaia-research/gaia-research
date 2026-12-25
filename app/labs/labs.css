@@ -1,5 +1,5 @@
 /* Labs index ( /labs ). Scope: .lbx. The home page's two pencil tests, given a
-   whole sheet each. The resting style is the last frame, so the drawing still
+   whole sheet each (components/labs/LabsDrawings.tsx). The resting style is the last frame, so the drawing still
    makes sense when motion is reduced. */
 
 .lbx-top { padding-block: clamp(2.25rem, 4.4vw, 4rem) clamp(4rem, 7vw, 6.5rem); }
@@ -34,13 +34,13 @@
 @keyframes lbx-fuse { 0%, 22% { transform: translateX(0); } 74%, 100% { transform: translateX(var(--to)); } }
 @keyframes lbx-spark { 0%, 56% { transform: translate(-50%, -190%) scale(0); } 78%, 100% { transform: translate(-50%, -50%) scale(1); } }
 
-/* Shrinks to 29,040 / 49,687 = 58.4%: the drawing is to scale. */
+/* --left is the share of the file that is left: the drawing is to scale. */
 .lbx-bars { position: absolute; inset: 19% 14% 21%; display: flex; align-items: flex-end; gap: 4%; border-bottom: 1.5px solid var(--ink); }
 .lbx-bars i { position: relative; flex: 1; height: var(--h); background: var(--blue-wash); }
-.lbx-bars i::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: bottom; transform: scaleY(0.584); animation: lbx-slim 3.6s var(--ease) infinite alternate; }
+.lbx-bars i::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: bottom; transform: scaleY(var(--left)); animation: lbx-slim 3.6s var(--ease) infinite alternate; }
 .lbx-bars i:nth-child(2)::after { animation-delay: 0.06s; } .lbx-bars i:nth-child(3)::after { animation-delay: 0.12s; }
 .lbx-bars i:nth-child(4)::after { animation-delay: 0.18s; } .lbx-bars i:nth-child(5)::after { animation-delay: 0.24s; }
-@keyframes lbx-slim { 0%, 25% { transform: scaleY(1); } 74%, 100% { transform: scaleY(0.584); } }
+@keyframes lbx-slim { 0%, 25% { transform: scaleY(1); } 74%, 100% { transform: scaleY(var(--left)); } }
 .lbx-weight { position: absolute; left: 14%; right: 14%; bottom: 7.5%; display: grid; font: 900 clamp(1rem, 4.4cqw, 1.75rem)/1.1 var(--f-form); }
 .lbx-weight b { grid-area: 1 / 1; font-weight: 900; }
 .lbx-weight b:nth-child(1) { opacity: 0; animation: lbx-before 3.6s linear infinite alternate; }

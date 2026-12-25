@@ -2,7 +2,6 @@
    margin of each group, one yellow note pinned on top. */
 
 .rx-shell { padding-block: clamp(2.25rem, 4.4vw, 4rem) var(--band); }
-.rx [tabindex="-1"]:focus-visible, .rx-error [tabindex="-1"]:focus-visible { outline: none; }
 
 /* ── Heading ─────────────────────────────────────────────────────────────── */
 
@@ -87,7 +86,7 @@
 .rx-children li::before { content: ""; position: absolute; left: 0; top: -0.35rem; width: 1.4rem; height: calc(0.7rem + 0.75em + 0.35rem); border: solid var(--blue); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 9px; }
 .rx-children li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: -0.35rem; bottom: 0; border-left: 1.5px solid var(--blue); }
 
-[data-slot="empty"] { margin-top: 1.25rem; }
+.rx-empty { margin-top: 1.25rem; }
 
 /* ── How to read it ──────────────────────────────────────────────────────── */
 
@@ -95,10 +94,6 @@
 .rx-read-lines { border-top: 1.5px solid var(--ink); }
 .rx-read-lines li { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); font: 400 1.125rem/1.55 var(--f-read); text-wrap: pretty; }
 .rx-read-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.75rem; }
-
-/* ── Error ───────────────────────────────────────────────────────────────── */
-
-.rx-error { min-height: 60vh; }
 
 /* ── Narrower ────────────────────────────────────────────────────────────── */
 
