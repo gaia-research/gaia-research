@@ -32,7 +32,7 @@ const FIRST_PAINT = `(function(d){d.atTop="true";try{if(localStorage.getItem("ga
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-light="on" suppressHydrationWarning>
+    <html lang="en" data-light="on" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: FIRST_PAINT }} /></head>
       <body>
         <SiteHeader />

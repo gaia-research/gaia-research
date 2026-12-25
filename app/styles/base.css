@@ -104,7 +104,7 @@ a { color: inherit; text-decoration: none; }
 .field-milim .btn:not(.btn-primary, .btn-ink):hover { background: color-mix(in oklch, var(--paper) 24%, transparent); } /* ink over pink would fall under 4.5:1 */
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--pink); border-color: var(--ink); color: var(--ink); }
-.btn-primary:hover { background: oklch(0.72 0.2 355); }
+.btn-primary:hover { background: var(--pink-lift); }
 .field-milim .btn-primary, .btn-ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .field-milim .btn-primary:hover, .btn-ink:hover { background: oklch(0.32 0.03 300); }
 .field-night .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--night); }
@@ -128,8 +128,8 @@ a { color: inherit; text-decoration: none; }
 .stamp[data-s="vrf"] { background: var(--pink); border-color: var(--ink); color: var(--ink); }
 .stamp[data-s="act"] { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .stamp[data-s="rev"] { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
-.stamp[data-s="wip"] { background: var(--blue-wash); border-color: var(--blue); color: oklch(0.42 0.19 258); }
-.stamp[data-s="prp"] { background: transparent; border-color: var(--blue); color: oklch(0.45 0.19 258); }
+.stamp[data-s="wip"] { background: var(--blue-wash); border-color: var(--blue); color: var(--blue-deep); }
+.stamp[data-s="prp"] { background: transparent; border-color: var(--blue); color: var(--blue-deep); }
 .stamp[data-s="pln"] { background: transparent; border-style: dashed; border-color: var(--fg-3, var(--ink-3)); color: var(--fg-2, var(--ink-2)); }
 .stamp[data-s="dep"] { background: transparent; border-color: var(--fg-3, var(--ink-3)); color: var(--fg-3, var(--ink-3)); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 /* On ink, night and pink the outlined stamps keep their own paper too. */

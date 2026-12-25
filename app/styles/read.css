@@ -97,7 +97,7 @@
 .read-tblock > dd { font-weight: 500; }
 .read-tblock .by-name { display: block; font-weight: 900; }
 .read-tblock .by-role { display: block; color: var(--ink-2); }
-.read-tblock .by-kind, .reading .report-meta .by-kind { display: inline-block; margin-top: 0.3rem; padding: 0.1em 0.5em 0.14em; border: 1.5px solid var(--blue); border-radius: var(--r-chip); color: oklch(0.42 0.19 258); font-weight: 700; background: var(--blue-wash); }
+.read-tblock .by-kind, .reading .report-meta .by-kind { display: inline-block; margin-top: 0.3rem; padding: 0.1em 0.5em 0.14em; border: 1.5px solid var(--blue); border-radius: var(--r-chip); color: var(--blue-deep); font-weight: 700; background: var(--blue-wash); }
 
 /* The live share control, seated in the title block. */
 .reading .post-share { position: static; display: flex; gap: 0.5rem; z-index: auto; }
@@ -182,8 +182,8 @@
 .reading .chip.vrf { background: var(--pink); border-color: var(--ink); color: var(--ink); }
 .reading .chip.act { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .reading .chip.rev { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
-.reading .chip.wip { background: var(--blue-wash); border-color: var(--blue); color: oklch(0.42 0.19 258); }
-.reading .chip.prp { background: transparent; border-color: var(--blue); color: oklch(0.45 0.19 258); }
+.reading .chip.wip { background: var(--blue-wash); border-color: var(--blue); color: var(--blue-deep); }
+.reading .chip.prp { background: transparent; border-color: var(--blue); color: var(--blue-deep); }
 .reading .chip.pln { background: transparent; border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
@@ -276,7 +276,7 @@
 }
 .reading a.cites-ledger[data-ledger="vrf"]::after { background: var(--pink); }
 .reading a.cites-ledger[data-ledger="act"]::after { background: var(--blue); color: var(--paper); border-color: var(--blue); }
-.reading a.cites-ledger[data-ledger="wip"]::after, .reading a.cites-ledger[data-ledger="prp"]::after { background: var(--blue-wash); border-color: var(--blue); color: oklch(0.42 0.19 258); }
+.reading a.cites-ledger[data-ledger="wip"]::after, .reading a.cites-ledger[data-ledger="prp"]::after { background: var(--blue-wash); border-color: var(--blue); color: var(--blue-deep); }
 html[data-light="off"] .reading a.cites-ledger::after { display: none; }
 
 .reading .report-body ul, .reading .report-body ol, .reading .blog-post-body ul, .reading .blog-post-body ol { margin: 0 0 1.25em; padding-left: 1.35em; }

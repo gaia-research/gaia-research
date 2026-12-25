@@ -23,7 +23,7 @@
 .eco-peg[data-site="research"] > i { width: 0.72rem; height: 0.72rem; }
 .eco-peg[data-site="tree"] { --eco: var(--gold); }
 .eco-peg[data-site="research"] { --eco: var(--pink); }
-.eco-peg[data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
+.eco-peg[data-site="heaven"] { --eco: var(--violet-peg); }
 .eco-peg b { font-weight: 700; color: var(--paper); }
 .eco-peg small { margin-left: 0.45em; font-size: 1em; color: oklch(0.76 0.02 280); }
 .eco-peg .i { width: 0.8em; height: 0.8em; opacity: 0.7; }
@@ -288,3 +288,7 @@ html[data-quiet="true"] .gaia-web-pet__bubble { visibility: hidden !important; }
 @media (max-width: 700px), (pointer: coarse) {
   :root { --bar: calc(2.75rem + 3.75rem + 1.5px); --bar-stuck: calc(3.75rem + 1.5px); }
 }
+
+/* After a client-side navigation the router brings <main> to the top of the
+   window. This keeps it from sliding under the sticky bar. */
+#main { scroll-margin-top: calc(var(--bar) + 1px); }

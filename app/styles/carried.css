@@ -2,8 +2,8 @@
 
 /* ── gaia-research/app/globals.css ── */
 .reading {
-  --bg:var(--paper); --surface:var(--paper); --surface-raised:var(--paper-under); --ink:var(--ink); --muted:var(--ink-2); --dim:var(--ink-3); --line:var(--rule);
-  --blue:var(--blue); --pink:var(--pink); --amber:var(--fig-amber); --danger:var(--fig-red);
+  --bg:var(--paper); --surface:var(--paper); --surface-raised:var(--paper-under);  --muted:var(--ink-2); --dim:var(--ink-3); --line:var(--rule);
+    --amber:var(--fig-amber); --danger:var(--fig-red);
   --display:'Bebas Neue', Impact, sans-serif; --atlas:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif; --brand:Syne, Arial, sans-serif; --body:Manrope, Arial, sans-serif; --mono:'DM Mono', monospace;
   --page-max:1380px; --gutter:clamp(1rem, 4vw, 4rem); --shell-width:min(var(--page-max), calc(100% - (var(--gutter) * 2)));
   --space-tight:clamp(1.25rem, 2vw, 2rem); --space-dense:clamp(3rem, 5vw, 5rem); --space-expansive:clamp(5rem, 10vw, 10rem); --space-spectacle:clamp(6rem, 12vw, 12rem);

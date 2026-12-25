@@ -42,7 +42,20 @@
   --fig-red-wash: oklch(0.945 0.035 25);
   --fig-amber: oklch(0.66 0.145 72);      /* attention */
   --fig-violet-soft: oklch(0.80 0.09 300);
+  --fig-amber-wash: oklch(0.96 0.06 95);
   --fig-rule-strong: oklch(0.74 0.032 255);
+  /* The same families, for lettering on paper. */
+  --fig-blue-deep: oklch(0.40 0.14 256);
+  --fig-green-deep: oklch(0.38 0.10 155);
+  --fig-red-deep: oklch(0.42 0.16 28);
+  --fig-amber-deep: oklch(0.45 0.10 72);
+  --fig-violet-deep: oklch(0.40 0.15 300);
+
+  /* ── Tones that belong to one job ─────────────────────────────────────── */
+  --blue-deep: oklch(0.42 0.19 258);      /* stamps and chips on the blue wash */
+  --violet-deep: oklch(0.45 0.20 300);    /* links in a Skill Heaven field */
+  --violet-peg: oklch(0.72 0.16 300);     /* the Skill Heaven peg on ink */
+  --pink-lift: oklch(0.72 0.20 355);      /* a pressed-on button, hovered */
 
 
   /* ── Type ──────────────────────────────────────────────────────────────── */
@@ -101,7 +114,7 @@
 .field-check   { --bg: var(--yellow);      --fg: var(--ink); --fg-2: oklch(0.36 0.05 85);  --fg-3: oklch(0.42 0.07 85);  --line: var(--yellow-edge); --link: var(--ink); }
 .field-milim   { --bg: var(--pink);        --fg: var(--ink); --fg-2: oklch(0.27 0.06 350); --fg-3: oklch(0.26 0.07 352); --line: oklch(0.56 0.2 355); --link: var(--ink); }
 .field-blush   { --bg: var(--pink-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.06 350); --fg-3: oklch(0.44 0.09 352); --line: oklch(0.84 0.07 350); --link: oklch(0.47 0.2 258); }
-.field-heaven  { --bg: var(--violet-wash); --fg: var(--ink); --fg-2: oklch(0.40 0.07 300); --fg-3: oklch(0.46 0.1 300);  --line: oklch(0.84 0.065 300); --link: oklch(0.45 0.2 300); }
+.field-heaven  { --bg: var(--violet-wash); --fg: var(--ink); --fg-2: oklch(0.40 0.07 300); --fg-3: oklch(0.46 0.1 300);  --line: oklch(0.84 0.065 300); --link: var(--violet-deep); }
 .field-night   { --bg: var(--night);       --fg: var(--night-ink); --fg-2: var(--night-ink-2); --fg-3: oklch(0.72 0.03 95); --line: oklch(0.36 0.04 285); --link: var(--gold); color-scheme: dark; }
 .field-ink     { --bg: var(--ink);         --fg: var(--paper); --fg-2: oklch(0.84 0.015 280); --fg-3: oklch(0.72 0.02 280); --line: oklch(0.40 0.03 295); --link: var(--paper); color-scheme: dark; }
 
