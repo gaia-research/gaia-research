@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isFile } from "@/components/reading/report-links";
 import { Children, isValidElement, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { Icon, type IconName } from "@/components/Icon";
@@ -25,7 +26,7 @@ type WithNode<T extends "a" | "pre" | "table"> = ComponentPropsWithoutRef<T> & {
 
 export function ProseLink({ node: _node, href = "", children, ...rest }: WithNode<"a">) {
   const label = drawArrow(children);
-  return href.startsWith("/") && !href.startsWith("/assets/")
+  return href.startsWith("/") && !isFile(href)
     ? <Link href={href} prefetch={false} {...rest}>{label}</Link>
     : <a href={href} {...rest}>{label}</a>;
 }

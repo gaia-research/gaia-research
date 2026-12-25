@@ -11,7 +11,7 @@ import before from "@/content/reports/context-diet-lab-001/baseline.json";
 export const metadata = {
   title: "Labs & Games",
   description:
-    "Gaia Research labs — little browser toys for poking at agent capability. Everything runs locally; benchmark claims are published separately after review.",
+    "Gaia Research labs — little browser toys for poking at agent capability. They run in your browser, with no login; benchmark claims are published separately after review.",
 };
 
 const cut = ((1 - after.totalChars / before.totalChars) * 100).toFixed(1);

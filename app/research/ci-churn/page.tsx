@@ -51,7 +51,7 @@ export default function CiChurnReportPage() {
       foot={
         <>
           <p>This postmortem is the research behind the <Link href="/#skills">ci-churn</Link> skill. Install it with the Gaia CLI:</p>
-          <CopyCommand className="report-install" command={installCmd(SKILL_SLUG)} />
+          <CopyCommand prompt className="report-install" command={installCmd(SKILL_SLUG)} />
           <BackButton href="/#ledger">Back to the ledger</BackButton>
         </>
       }

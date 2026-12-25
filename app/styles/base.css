@@ -209,6 +209,7 @@ a.slip:hover { transform: translateY(-3px) rotate(0deg); box-shadow: 0 16px 20px
   font: 500 0.875rem/1.3 var(--f-code);
 }
 .cmd code { flex: 1; min-width: 0; padding: 0.7rem 0.85rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: inherit; }
+.cmd-prompt { user-select: none; }
 .cmd code::-webkit-scrollbar { display: none; }
 .cmd button {
   flex: none; display: inline-flex; align-items: center; gap: 0.4em;

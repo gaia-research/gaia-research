@@ -84,6 +84,9 @@
 /* ── The report ──────────────────────────────────────────────────────────── */
 
 .reading .web-single-column-container .report-body { padding-top: clamp(2rem, 4vw, 3rem); }
+/* A long technical read: a step smaller than an essay. */
+.web-single-column-container p { margin: 0 0 1.15rem; font-size: 1rem; line-height: 1.75; }
+.web-single-column-container :is(ul, ol) { line-height: 1.65; color: var(--ink-2); }
 .reading .web-single-column-container :is(.report-h2-anchor, .report-h3-anchor) { scroll-margin-top: 6.75rem; }
 .reading .web-single-column-container .report-body > blockquote:first-child { max-width: none; padding: clamp(1.25rem, 3vw, 2rem); background: var(--blue-wash); }
 .reading .web-single-column-container .report-body > blockquote:first-child > * { max-width: 44rem; }
@@ -102,7 +105,7 @@
 .reading .web-single-column-container .academic-paper-table tbody tr:hover td { background: var(--paper-under); color: var(--ink); }
 
 /* Terminal drawings keep their columns: they scroll, they never wrap. */
-.reading .web-single-column-container pre { margin-block: calc(1.75 * var(--t-body)); line-height: 1.35; }
+.reading .web-single-column-container pre { margin-block: 1.9142rem; line-height: 1.35; }
 
 /* ── The three charts ────────────────────────────────────────────────────── */
 

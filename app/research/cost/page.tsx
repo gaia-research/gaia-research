@@ -80,7 +80,7 @@ export default function CostResearchPage() {
       foot={
         <>
           <p>This research plan supports the <Link href="/#skills">cost</Link> skill. Install it with the Gaia CLI:</p>
-          <CopyCommand className="report-install" command={installCmd(SKILL_SLUG)} />
+          <CopyCommand prompt className="report-install" command={installCmd(SKILL_SLUG)} />
           <BackButton href="/research">Back to research</BackButton>
         </>
       }
