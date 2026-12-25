@@ -26,7 +26,7 @@ export function SupabaseSchemas() {
 
   return (
     <>
-      <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="sbl-sampler-title">
+      <div className="table-scroll" tabIndex={0} role="group" aria-labelledby="sbl-sampler-title">
         <table className="sheet-table sbl-table sbl-master">
           <thead><tr><th scope="col">Schema</th><th scope="col">Status</th><th scope="col">Category</th><th scope="col">Auth mode</th><th scope="col">Migration source</th></tr></thead>
           <tbody>

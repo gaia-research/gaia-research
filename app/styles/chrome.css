@@ -119,7 +119,7 @@
 .colophon-links { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); justify-content: start; align-items: start; }
 .colophon-links > div { display: grid; justify-items: start; }
 .colophon-links p { margin: 0 0 0.35rem; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--fg-3); max-width: none; }
-.colophon-links a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1 var(--f-form); }
+.colophon-links a { display: inline-flex; align-items: center; min-width: 2.75rem; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1 var(--f-form); }
 .colophon-links a span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); }
 .colophon-links a:hover span { text-decoration-color: currentColor; }
 .colophon-foot {

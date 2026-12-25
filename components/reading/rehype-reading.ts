@@ -69,10 +69,12 @@ export function rehypeReading(found: Collected) {
         }
         if (child.tagName === "p") {
           const [only, ...more] = child.children.filter((c) => !(c.type === "text" && !c.value.trim()));
-          if (!more.length && isElement(only) && hasClass(only, "katex")) addClass(child, "formula-line");
+          if (!more.length && isElement(only) && hasClass(only, "katex")) { addClass(child, "formula-line"); child.properties.tabIndex = 0; }
           // A picture and its caption, typed as one paragraph.
           if (isElement(only, "img")) { addClass(child, "body-plate"); addClass(only, "blog-post-body-img"); }
         }
+        // A displayed formula can be wider than a phone, so it can be reached and scrolled by keyboard.
+        if (hasClass(child, "katex-display")) child.properties.tabIndex = 0;
         visit(child);
       }
     };

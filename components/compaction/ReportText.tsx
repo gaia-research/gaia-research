@@ -20,6 +20,8 @@ const shared: Components = {
       <table className="academic-paper-table">{children}</table>
     </ScrollFrame>
   ),
+  // A displayed formula can be wider than a phone, so it can be reached and scrolled by keyboard.
+  span: ({ node: _node, ...rest }) => <span {...rest} tabIndex={rest.className === "katex-display" ? 0 : undefined} />,
   // A drawing made of box characters needs a face that has them all at one width.
   pre: ({ children }) => <pre tabIndex={0} className={/[\u2500-\u257F]/.test(plainText(children)) ? "is-diagram" : undefined}>{children}</pre>,
 };
