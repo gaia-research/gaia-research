@@ -53,7 +53,7 @@ function resolve(hash) {
       return { name, view: "read", def: { path, title: `${entry?.title ?? slug} | ${SITE}` }, params: { kind: "report", key: "research/" + slug, slug, entry } };
     }
   }
-  return { name, view: "unbuilt", def: { path: "/" + name.replace(/-/g, "/"), title: `Not in the prototype | ${SITE}` }, params: { name } };
+  return { name, view: "unbuilt", def: { path: "/" + name.replace(/-/g, "/"), title: `Not found | ${SITE}` }, params: { name } };
 }
 
 // ── Rendering ────────────────────────────────────────────────────────────────

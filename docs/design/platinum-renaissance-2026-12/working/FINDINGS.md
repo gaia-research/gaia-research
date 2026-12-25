@@ -41,3 +41,15 @@ Collected from the subagents' reports while the prototype was built. Two kinds: 
 - Tables: `overflow-wrap: anywhere` on cells splits words; scroll containers need `position: relative`; wide tables need a sticky first column and a visible scroll edge.
 - The code face lacks box-drawing glyphs; text diagrams fall back to a system monospace.
 - The companion: docked by default on tool and game pages, and on phones everywhere except home.
+
+## Added from the article passes
+
+- context-compaction-phase-2 (post): the title says 37 sessions; `data/blog.ts` and the related-post card say 48.
+- context-compaction-curve: "100k cold, $0.39" is plotted near $0.26 and the miss line reads about $0.19 there; "~4k" sits near 2k and "~1.5k" near 0.6k; option B's text is struck through with literal `**`.
+- economics-of-agentic-work: the 4x and 5x bars are about three times too long against 100x.
+- orchestrator-tax-cold-cache: a literal `\$` in a code block.
+- dont-make-the-model-think-harder: a typed warning emoji in figures; the desktop badge hides the "Zone 2" label; some phone-drawing labels are 8 to 11px.
+- The review-loop simulator types `↺`, `✓` and `->` in live labels.
+- Nova's evaluation 001 says the original result "remains below in the ledger", but that ledger is a linked GitHub folder, not on the page.
+- Figure colours used on text need deep tones: soft and bright palette roles fall to about 3:1 on paper. `prototype/tools/figure-palette.mjs` now has a `textTone` rule for this.
+- A video embed must not contact its host before a click: the redesign renders a click-to-play still.

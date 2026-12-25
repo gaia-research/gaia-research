@@ -174,8 +174,8 @@ function frameTables(scope) {
 
 /** A video loads from its host only when asked: until then it is a still frame with a play button. */
 function frameVideos(scope) {
-  scope.querySelectorAll('iframe[src*="youtube"]').forEach((frame) => {
-    const src = frame.getAttribute("src");
+  scope.querySelectorAll('iframe[data-video-src], iframe[src*="youtube"]').forEach((frame) => {
+    const src = frame.dataset.videoSrc ?? frame.getAttribute("src");
     const title = frame.getAttribute("title") || "Video";
     const facade = document.createElement("button");
     facade.type = "button";
@@ -186,6 +186,7 @@ function frameVideos(scope) {
     facade.setAttribute("aria-label", `Play video: ${title}`);
     facade.addEventListener("click", () => {
       const live = frame.cloneNode();
+      live.removeAttribute("data-video-src");
       const url = new URL(src);
       url.searchParams.set("autoplay", "1");
       live.src = url.href;
@@ -369,15 +370,18 @@ export default async function init(root, { params, route }) {
             });
             slip.dataset.tethered = link ? "true" : "false";
             if (!link) return;
+            // The tether continues the citation's underline to the edge of
+            // the column, below the words that follow it, then turns to the slip.
             const rects = link.getClientRects();
             const from = rects[rects.length - 1];
-            const sx = from.right - box.left + 6;
-            const sy = from.top + from.height * 0.6 - box.top;
+            const col = article.getBoundingClientRect();
+            const sx = from.right - box.left + 1;
+            const sy = from.bottom - box.top + 3;
+            const edge = col.right - box.left + 10;
             const ex = to.left - box.left - 3;
             const ey = to.top - box.top + Math.min(22, to.height / 2);
-            const turn = Math.max(sx + 16, ex - 150);
-            const ease = (ex - turn) * 0.5;
-            out += `<path d="M${sx} ${sy} L${turn} ${sy} C${turn + ease} ${sy}, ${ex - ease} ${ey}, ${ex} ${ey}"/><circle cx="${sx}" cy="${sy}" r="3"/><circle cx="${ex}" cy="${ey}" r="3"/>`;
+            const ease = Math.max(18, (ex - edge) * 0.5);
+            out += `<path d="M${sx} ${sy} L${edge} ${sy} C${edge + ease} ${sy}, ${ex - ease} ${ey}, ${ex} ${ey}"/><circle cx="${ex}" cy="${ey}" r="3"/>`;
           });
           svg.innerHTML = out;
         };

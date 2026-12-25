@@ -382,6 +382,10 @@ export default async function hook(page, ctx) {
   if (first?.tagName === "HR") first.classList.add("is-idle");
   // A picture and its caption typed as one paragraph: "image, then an italic line".
   page.querySelectorAll(".blog-post-body p > img.blog-post-body-img").forEach((img) => img.parentElement.classList.add("body-plate"));
+  // A formula alone on its line scrolls in place when it is wider than the phone.
+  page.querySelectorAll(".blog-post-body p > .katex:only-child").forEach((k) => {
+    if (k.parentElement.textContent.trim() === k.textContent.trim()) k.parentElement.classList.add("formula-line");
+  });
   await document.fonts.ready;
   const off = await PAGES[ctx.key]?.(page, ctx);
   tuneFigures(page, ctx.key);

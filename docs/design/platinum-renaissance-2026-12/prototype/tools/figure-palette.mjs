@@ -156,3 +156,20 @@ export function byRule(hex6) {
   if (l < 0.82) return f.main;
   return f.deep;
 }
+
+// ── Colour used as text ──────────────────────────────────────────────────────
+// A soft or bright tone that works as a line or a fill is unreadable as small
+// lettering on paper. Where a colour is typed on text, it takes the deep tone
+// of its family (at least 4.5:1 on paper); neutrals never go lighter than ink-3.
+const TEXT_TONE = new Map([
+  [ROLES.blueSoft.hex, FAMILIES.blue.deep], [ROLES.blueWash.hex, FAMILIES.blue.deep],
+  [ROLES.pink.hex, ROLES.pinkDeep.hex], [ROLES.pinkWash.hex, ROLES.pinkDeep.hex], [FAMILIES.pink.soft, ROLES.pinkDeep.hex],
+  [ROLES.amber.hex, FAMILIES.amber.deep], [ROLES.yellow.hex, FAMILIES.amber.deep], [FAMILIES.amber.wash, FAMILIES.amber.deep],
+  [ROLES.green.hex, FAMILIES.green.deep], [ROLES.greenSoft.hex, FAMILIES.green.deep], [ROLES.greenWash.hex, FAMILIES.green.deep],
+  [ROLES.red.hex, FAMILIES.red.deep], [ROLES.redSoft.hex, FAMILIES.red.deep], [ROLES.redWash.hex, FAMILIES.red.deep],
+  [ROLES.violetSoft.hex, FAMILIES.violet.deep], [FAMILIES.violet.wash, FAMILIES.violet.deep],
+  [ROLES.rule.hex, ROLES.ink3.hex], [ROLES.ruleStrong.hex, ROLES.ink3.hex], [ROLES.paperUnder.hex, ROLES.ink3.hex], [ROLES.paper.hex, ROLES.ink.hex],
+]);
+
+/** The readable tone for a (new-palette) colour when it is used on text. */
+export const textTone = (hex) => TEXT_TONE.get(hex.toLowerCase()) ?? hex;

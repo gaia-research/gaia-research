@@ -129,6 +129,8 @@ a { color: inherit; text-decoration: none; }
 .stamp[data-s="prp"] { background: transparent; border-color: var(--blue); color: oklch(0.45 0.19 258); }
 .stamp[data-s="pln"] { background: transparent; border-style: dashed; border-color: var(--fg-3, var(--ink-3)); color: var(--fg-2, var(--ink-2)); }
 .stamp[data-s="dep"] { background: transparent; border-color: var(--fg-3, var(--ink-3)); color: var(--fg-3, var(--ink-3)); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+/* On ink, night and pink the outlined stamps keep their own paper too. */
+:is(.field-ink, .field-night, .field-milim) .stamp:is([data-s="prp"], [data-s="wip"]) { background: var(--paper); }
 /* On the check sheet the stamps keep their own paper so they stay legible. */
 .field-check .stamp[data-s="rev"] { background: var(--paper); }
 .field-check .stamp[data-s="prp"], .field-check .stamp[data-s="wip"] { background: var(--paper); }
@@ -233,7 +235,7 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 
 .seg { display: inline-flex; border: 1.5px solid var(--fg, var(--ink)); border-radius: var(--r-pill); padding: 3px; gap: 2px; background: var(--bg, var(--paper)); }
 .seg button {
-  min-height: 2.375rem; padding: 0 1rem; border: 0; border-radius: var(--r-pill); background: transparent;
+  min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: var(--r-pill); background: transparent;
   font: 700 var(--t-label)/1 var(--f-form); color: var(--fg-2, var(--ink-2));
   transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
 }
@@ -255,7 +257,7 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 .callout > * + * { margin-top: 0.6rem; }
 .callout .stamp { background: var(--paper); }
 .callout-title { font: 900 var(--t-title)/1.25 var(--f-form); }
-.callout p { font: 400 var(--t-body)/1.6 var(--f-read); }
+.callout p:not([class]) { font: 400 var(--t-body)/1.6 var(--f-read); }
 .callout[data-tone="plain"] { background: var(--paper-under); box-shadow: none; border: 1.5px solid var(--ink); --line: var(--rule); --bg: var(--paper-under); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --link: var(--blue); }
 .callout[data-tone="blush"] { background: var(--pink-wash); box-shadow: none; border: 1.5px solid var(--ink); --bg: var(--pink-wash); --line: oklch(0.84 0.07 350); --link: var(--blue); }
 
@@ -306,7 +308,7 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 /* States: nothing here yet, still loading, something broke. */
 .state { display: grid; gap: 0.8rem; justify-items: start; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1.5px dashed var(--fg-3, var(--ink-3)); border-radius: var(--r-sheet); max-width: 38rem; }
 .state .pegs { --peg-c: var(--fg-3, var(--ink-3)); --peg-w: 1.5rem; --peg-h: 0.32rem; --peg-gap: 1.1rem; }
-.state p { font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2, var(--ink-2)); }
+.state p:not([class]) { font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2, var(--ink-2)); }
 .state[data-kind="error"] { border-style: solid; border-color: var(--ink); background: var(--pink-wash); }
 .skeleton { display: block; border-radius: 3px; background: var(--paper-under); animation: skeleton 1.2s ease-in-out infinite alternate; }
 @keyframes skeleton { from { opacity: 0.55; } to { opacity: 1; } }
@@ -316,4 +318,4 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 @keyframes peg-count { from { opacity: 0.25; } to { opacity: 1; } }
 
 /* A toast: one line of feedback that leaves by itself. */
-.toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 250; transform: translateX(-50%); padding: 0.7rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: var(--r-pill); font: 700 var(--t-form)/1.2 var(--f-form); animation: bubble-in 0.3s var(--ease) both; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 250; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: var(--r-pill); font: 700 var(--t-form)/1.2 var(--f-form); text-align: center; animation: bubble-in 0.3s var(--ease) both; }

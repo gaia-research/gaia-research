@@ -266,7 +266,7 @@
    group is drawn at and throws it into the corner. These move the group from
    where it stands. */
 .legacy .pa .rlh-root[data-animate] .rlh-lead-bob { animation: none; }
-.legacy .pa .rlh-root[data-animate] .rlh-stamp-pop { animation: none; }
+.legacy .pa .rlh-root[data-animate] .rlh-stamp-pop { animation: none; transform-box: view-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .legacy .pa .rlh-root[data-animate="true"] .rlh-lead-bob { animation: pa-bob 2.4s ease-in-out infinite; }
   .legacy .pa .rlh-root[data-animate="true"] .rlh-stamp-pop { animation: pa-stamp 0.28s var(--ease) both; }

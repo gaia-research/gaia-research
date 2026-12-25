@@ -11,7 +11,7 @@
 
 import postcss from "postcss";
 import { readFileSync } from "node:fs";
-import { RECOLOUR, ROLES, byRule } from "./figure-palette.mjs";
+import { RECOLOUR, ROLES, byRule, textTone } from "./figure-palette.mjs";
 
 const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const INK = hexToRgb(ROLES.ink.hex);
@@ -88,6 +88,11 @@ export function transformSource(src, misses) {
   // 1. The prototype shell owns <main>; a rendered page is a region inside it.
   out = out.replace(/<main id="main" className=/g, '<div data-page-main="" className=').replace(/<\/main>/g, "</div>");
 
+  // 1b. A video frame must not contact its host until the reader asks: the
+  //     address moves to a data attribute and the reading view builds a
+  //     click-to-play still from it.
+  out = out.replace(/(<iframe\b[^>]*?)\bsrc=("https:\/\/www\.youtube[^"]*")/g, "$1data-video-src=$2");
+
   // 2. Public files are addressed relative to the document, not the site root.
   out = out.replace(/(["'`(])\/(assets|reports|milim|rive)\//g, "$1$2/");
 
@@ -119,6 +124,12 @@ export function transformSource(src, misses) {
 
   // 8. Typed colours.
   out = recolourAll(out, misses);
+
+  // 9. Colour typed on text takes its family's readable tone: SVG <text> and
+  //    <tspan> fills, and `color` in style objects and inline CSS.
+  const tone = (m, pre, hex) => pre + textTone("#" + hex);
+  out = out.replace(/<(?:text|tspan)\b[^>]*>/g, (tag) => tag.replace(/(\bfill=["'{]+["']?)#([0-9a-fA-F]{6})\b/g, tone));
+  out = out.replace(/(\bcolor\s*:\s*["']?)#([0-9a-fA-F]{6})\b/g, tone);
   return out;
 }
 

@@ -43,8 +43,6 @@
   --fig-violet-soft: oklch(0.80 0.09 300);
   --fig-rule-strong: oklch(0.74 0.032 255);
 
-  /* ── The peg colour follows the sheet you are standing on ──────────────── */
-  --peg: var(--paper);
 
   /* ── Type ──────────────────────────────────────────────────────────────── */
   --f-title: "Dela Gothic One", "Arial Black", sans-serif;
@@ -100,10 +98,10 @@
 .field-paper   { --bg: var(--paper);       --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue); }
 .field-method  { --bg: var(--blue-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.05 262); --fg-3: oklch(0.47 0.07 258); --line: oklch(0.83 0.06 248); --link: oklch(0.47 0.2 258); }
 .field-check   { --bg: var(--yellow);      --fg: var(--ink); --fg-2: oklch(0.36 0.05 85);  --fg-3: oklch(0.42 0.07 85);  --line: var(--yellow-edge); --link: var(--ink); }
-.field-milim   { --bg: var(--pink);        --fg: var(--ink); --fg-2: oklch(0.27 0.06 350); --fg-3: oklch(0.31 0.08 352); --line: oklch(0.56 0.2 355); --link: var(--ink); }
-.field-blush   { --bg: var(--pink-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.06 350); --fg-3: oklch(0.46 0.09 352); --line: oklch(0.84 0.07 350); --link: var(--blue); }
+.field-milim   { --bg: var(--pink);        --fg: var(--ink); --fg-2: oklch(0.27 0.06 350); --fg-3: oklch(0.26 0.07 352); --line: oklch(0.56 0.2 355); --link: var(--ink); }
+.field-blush   { --bg: var(--pink-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.06 350); --fg-3: oklch(0.44 0.09 352); --line: oklch(0.84 0.07 350); --link: oklch(0.47 0.2 258); }
 .field-heaven  { --bg: var(--violet-wash); --fg: var(--ink); --fg-2: oklch(0.40 0.07 300); --fg-3: oklch(0.46 0.1 300);  --line: oklch(0.84 0.065 300); --link: oklch(0.45 0.2 300); }
 .field-night   { --bg: var(--night);       --fg: var(--night-ink); --fg-2: var(--night-ink-2); --fg-3: oklch(0.72 0.03 95); --line: oklch(0.36 0.04 285); --link: var(--gold); color-scheme: dark; }
 .field-ink     { --bg: var(--ink);         --fg: var(--paper); --fg-2: oklch(0.84 0.015 280); --fg-3: oklch(0.72 0.02 280); --line: oklch(0.40 0.03 295); --link: var(--paper); color-scheme: dark; }
 
-[class*="field-"] { background: var(--bg); color: var(--fg); }
+:is(.field-paper, .field-method, .field-check, .field-milim, .field-blush, .field-heaven, .field-night, .field-ink) { background: var(--bg); color: var(--fg); }

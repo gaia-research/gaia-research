@@ -279,6 +279,7 @@
   .guide-layout .report-body > hr { max-width: none; }
   .report-body > :is(p, ul, ol), .report-body > :is(ul, ol) li { color: var(--ink); }
   .report-body > :is(p, ul, ol) em { color: inherit; }
+  .report-body li pre { font-family: var(--f-code); }
   /* A symbol and its subscript stay on one line. */
   .report-body :is(p, li, td) :is(.katex, .katex-html) { display: inline; white-space: normal; }
   .report-body :is(p, li, td) .katex .base { display: inline-block; white-space: nowrap; }
@@ -315,6 +316,7 @@
   .guide-layout .report-body .report-table-wrap thead th { padding-block: 0.55rem; border-bottom: var(--frame); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
   .guide-layout .report-body .report-table-wrap tbody :is(td, th):first-child { color: var(--ink); font-weight: 700; }
   .guide-layout .report-body .report-table-wrap td code { white-space: normal; overflow-wrap: anywhere; font-size: 0.875em; }
+  .guide-layout .report-body .report-table-wrap:has(th:nth-child(8)) td code { white-space: nowrap; }
 
   /* ── The cost equation and its colour key ──────────────────────────────── */
 
@@ -464,7 +466,7 @@
   .och { margin: 1.25rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; }
   .och-track { gap: 0.85rem; }
   .och-row { gap: 0.35rem; }
-  .och-name, .och-worker .och-name { font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink); }
+  .och-name, .och-worker .och-name { position: relative; z-index: 1; background: var(--paper); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink); }
   .och-row[data-status="WARM"] .och-name i { color: var(--tx-green); font-weight: 900; }
   .och-row[data-status="COLD"] .och-name i { color: var(--tx-red); font-weight: 900; }
   .och-lane, .och-worker .och-lane { height: 1.5rem; border-radius: 0; background: var(--paper-under); }
@@ -502,7 +504,11 @@
   @media (max-width: 1023px) {
     .guide-layout { display: flex; }
     .guide-sidebar { position: sticky; top: 5.75rem; z-index: 6; margin: 0 calc(var(--gutter) * -1) 1.75rem; }
-    .report-body :is(h2, h3) { scroll-margin-top: 9.75rem; }
+    .report-body h3 { scroll-margin-top: 9.75rem; }
+    /* The production nav calls a section current once its heading passes 120px,
+       which is behind this bar: the heading carries the difference as padding. */
+    .report-body > h2, .report-body > .og-spec-banner + h2, .report-body > hr + h2 { scroll-margin-top: 7.35rem; padding-top: 2.6rem; }
+    .report-body > hr { margin-bottom: 0; }
     .guide-quick-nav-mobile { position: relative; flex-wrap: wrap; gap: 0 1.25rem; max-width: none; min-height: 3.25rem; padding: 0 var(--gutter); border: 0; border-bottom: var(--frame); border-top: 1px solid var(--rule); background: var(--paper); }
     .guide-quick-nav-label { margin: 0; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
     .guide-quick-nav-mobile a, .guide-quick-nav-mobile a:hover { min-height: 2.75rem; padding: 0; border: 0; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink-2); }
@@ -574,7 +580,8 @@
     .oid-top { margin-inline: -1rem; padding: 0 1rem 1rem; }
     .oid-pause { width: 100%; }
     .oid-gates-label { flex-basis: 100%; }
-    .oid-rung-btn, .oid-rung-btn:hover { padding-right: 0.6rem; }
+    .oid-rung-btn, .oid-rung-btn:hover { flex: none; padding-right: 0.6rem; }
+    .oid-rung-btn small { max-width: 5.5rem; }
     .oid-card > [role="tablist"] { grid-template-columns: minmax(0, 1fr) !important; margin: 0 -1rem !important; }
     .oid-card > [role="tablist"] > button { min-height: 2.875rem; padding: 0.5rem 1rem !important; }
     .oid-card > [role="tablist"] > button + button { border-left: 0 !important; border-top: 1px solid var(--rule) !important; }

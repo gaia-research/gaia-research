@@ -263,3 +263,6 @@
 @media (max-width: 700px) {
   html[data-at-top="true"] .gaia-web-pet__bubble { display: none !important; }
 }
+
+/* On a phone the last line of the page stays clear of the docked companion. */
+@media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }

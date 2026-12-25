@@ -33,6 +33,8 @@
   .blog-post-body blockquote a { color: var(--tx-blue); }
   .blog-post-body blockquote code { background: var(--paper); }
 
+  .formula-line { padding-block: 0.4rem; overflow-x: auto; overflow-y: hidden; }
+
   /* Words in a table wrap at spaces, never inside themselves. */
   .blog-post-body .table-scroll-container table { table-layout: auto !important; }
   .blog-post-body .table-scroll-container :is(th, td) { overflow-wrap: normal; }
@@ -61,7 +63,7 @@
   .fig-halo, .fig-halo-band { paint-order: stroke; stroke-width: 5px; stroke-linejoin: round; stroke: var(--paper); }
   .fig-halo-band { stroke: #d9eae7; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 1240px) {
     .blog-figure-chart svg { min-width: 48rem; }
     .blog-figure-chart svg[viewBox^="0 0 640"] { min-width: 41rem; }
   }
@@ -82,6 +84,7 @@
   .table-scroll-container td:not(:last-child) { white-space: nowrap; }
   svg rect[width="370"]:is([height="38"], [height="40"]) { display: none; }
   svg[viewBox="0 0 820 370"] rect[width="370"][stroke="#006ddd"] { fill: var(--blue-wash); }
+  svg[viewBox="0 0 820 370"] rect[width="370"][stroke="#f5489c"] { fill: var(--pink-wash); }
   svg rect[stroke="#8851d1"] { stroke: var(--ink-2); }
   svg text[fill="#8851d1"] { fill: var(--ink); }
 }
@@ -110,6 +113,7 @@
   svg rect[width="360"]:has(+ rect[fill="#d42320"]) { stroke: var(--fig-red); }
   svg rect[width="280"], svg rect[width="170"] { fill: var(--paper-under); }
   svg line[stroke="#ecf1f6"] { stroke: var(--rule); }
+  svg text[font-weight="800"][x="75"] { fill: var(--paper); } /* sits on the solid blue bar */
 }
 
 /* ── Claude 5: three layers. Violet belongs to Skill Heaven's own row ─────── */
@@ -219,6 +223,7 @@
   .scout-install > h3 { margin: 0 0 0.5rem !important; font: 900 var(--t-title)/1.25 var(--f-form) !important; }
   .scout-install > p { margin: 0 0 1rem !important; font: 400 1rem/1.6 var(--f-read) !important; color: var(--ink-2) !important; }
   .copy-command-text span { color: var(--ink-3); }
+  .copy-command[data-copied="true"] .copy-command-btn { background: var(--pink); color: var(--ink); }
   .copy-command { max-width: none; align-items: stretch; }
   .copy-command .copy-command-text { display: block; align-self: center; padding: 0.75rem 0.9rem; border: 0; background: none; }
 

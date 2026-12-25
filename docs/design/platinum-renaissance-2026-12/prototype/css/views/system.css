@@ -237,6 +237,7 @@
 .nf-shell { display: grid; gap: 1.5rem; justify-items: start; }
 .nf .pegs { --peg-w: 4.5rem; --peg-h: 1rem; --peg-gap: 4rem; margin-bottom: 1rem; color: var(--ink); }
 .nf .pegs i:nth-child(2) { background: var(--pink); }
+.nf-nav { width: 100%; }
 .nf-path { max-width: 100%; padding: 0.55rem 0.85rem; background: var(--paper-under); border-radius: var(--r-chip); font: 500 var(--t-body)/1.5 var(--f-code); overflow-wrap: anywhere; }
 .nf .t-lede { margin: 0; }
 .nf-ways { display: flex; flex-wrap: wrap; column-gap: 2.5rem; width: 100%; max-width: 46rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1.5px solid var(--ink); }
