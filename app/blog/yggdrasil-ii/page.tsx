@@ -31,7 +31,7 @@ const articleDescription =
   "Yggdrasil II rebuilds the Gaia Skill Tree around simpler structure and weighted evidence: four node types collapse to two, a branch view is computed from the graph, and Trust Magnitude replaces a popularity gate.";
 
 export const metadata = {
-  title: "Yggdrasil II: The Skill Tree Stops Storing What It Can Compute — Gaia Research",
+  title: "Yggdrasil II: The Skill Tree Stops Storing What It Can Compute",
   description: articleDescription,
   keywords: [
     "Yggdrasil II",

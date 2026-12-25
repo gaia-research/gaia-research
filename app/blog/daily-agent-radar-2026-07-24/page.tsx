@@ -24,7 +24,7 @@ const articleDescription =
   "SkillOpt (Microsoft Research, 2026) optimizes agent SKILL.md files automatically: a frozen agent runs tasks, an optimizer model proposes structured edits, and only edits that clear a validation gate land in the skill file.";
 
 export const metadata = {
-  title: "SkillOpt: Zeroth-Order Parameter Tuning for Agent Skills — Gaia Research",
+  title: "SkillOpt: Zeroth-Order Parameter Tuning for Agent Skills",
   description: articleDescription,
   keywords: [
     "SkillOpt",

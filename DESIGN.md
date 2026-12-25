@@ -158,7 +158,7 @@ The site is the lab's light table, made from the materials of hand-drawn animati
 
 It replaces the dark research console the site shipped before, and it also avoids the cream-and-serif look of a conventional lab page. The page is bright because its readers are at a desk in daylight.
 
-The system is built as a prototype in `docs/design/platinum-renaissance-2026-12/prototype/`. `docs/design/platinum-renaissance-2026-12/prototype/css/tokens.css` holds the tokens, the stylesheets beside it hold the parts, and the prototype view at `#system` shows both. Production (`app/globals.css`) has not been migrated.
+`app/styles/tokens.css` holds the tokens and the stylesheets beside it hold the shared parts; a page's own styles sit next to its `page.tsx`. The approved design is kept as a frozen prototype in `docs/design/platinum-renaissance-2026-12/prototype/`, and its view at `#system` shows every token and part.
 
 **Key Characteristics:**
 - Near-white paper, near-black ink and 1.5px ink lines.

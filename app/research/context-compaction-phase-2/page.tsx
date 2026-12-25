@@ -11,7 +11,7 @@ import receiptsMd from "@/content/reports/context-compaction-phase-2/receipts.md
 import "./compaction.css";
 
 export const metadata = {
-  title: "Context Compaction in Autonomous Coding Agents: Empirical Benchmark (GAIA-TR-2026-09-02) | Gaia Research",
+  title: "Context Compaction in Autonomous Coding Agents: Empirical Benchmark (GAIA-TR-2026-09-02)",
   description:
     "Empirical study of autocompaction in coding agents across 37 live developer sessions on Gemini 3.8 Flash. Pareto frontier, prompt cache economics, reacquisition thrashing, and super-linear reasoning scaling.",
   authors: [
