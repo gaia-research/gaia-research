@@ -6,48 +6,42 @@ The live site has 45 page routes: 4 core pages, 25 blog posts, 11 research pages
 
 Open any route in the prototype at `http://localhost:4173/#<hash>`. The hash is the production path with slashes turned into dashes, and `home` stands for `/`.
 
-**How this was checked.** All 45 routes were opened in the running prototype on 2026-12-25 between 17:25 and 17:40 UTC, at 1440 by 900. All 45 rendered, with no script errors, failed requests or broken loaded images. Views were still being edited at the time. `working/STATUS.md` is older than the files, so where they differ this document follows the files and says so. Phone layouts were not checked route by route.
+**How this was checked.** All 45 routes were opened in the finished prototype on 2026-12-25, at 1440 by 900 and at 390 by 844. All 45 rendered at both sizes, with one visible main heading, no script errors, no failed requests, no sideways scroll and no request to another host. The prototype is frozen, so this document describes what you will see. Everything ran in Chromium; other browsers, real phones and screen readers were not tested.
 
 ## What needs your attention
 
-These are the places where something is missing, moved or still wrong in the prototype.
+These are the places where something is missing, moved or shown with a known fault. Faults in data and published content are deferred on your instruction of 2026-12-26 and listed in `HANDOFF.md`, section 10.2.
 
 | Item | Detail |
 |---|---|
 | Home field manual is shorter | The A to E ladder tabs and the three-door tabs are gone from the home page. The ladder is on `/research/orchestration-guide` and the doors are on `/research/agent-playbook`. The home page's three deep links to the Playbook's `#memory`, `#skills` and `#profile` sections are gone too; the sections still exist. |
-| Gaia MCP is still stamped ACTIVE | The home page and `/research` print the status in `data/research.ts`, while `/mcp` says the package is deprecated. Pull request #374 adds a DEPRECATED status that would fix this. |
+| Gaia MCP is stamped `ACT` | The home page and `/research` print the status in `data/research.ts`, while `/mcp` says the package is deprecated. The prototype shows the data as it is. The correction is deferred; pull request #374 holds one. |
 | Founder's LinkedIn link | Seven live posts link the reviewer's name to LinkedIn. The new byline prints the name without a link. |
-| Archive and post disagree | The archive reads `data/blog.ts`; the post reads its own page. Three titles and four author credits therefore still differ, as they do on the live site. |
-| Agent Playbook | The page renders and works in the new frame. Its own art direction was being written during this check. |
-| Companion lines | Milim's companion still describes the retired MCP server on `/mcp`, because her production lines are unedited. |
+| Archive and post disagree | The archive reads `data/blog.ts`; the post reads its own page. Three titles and four author credits therefore still differ, as they do on the live site. Deferred. |
+| Companion lines | Milim's companion still describes the retired MCP server on `/mcp`, because her production lines are unedited. Deferred. |
+| Companion, by mouse | On the live site, clicking the docked companion with a mouse does not bring her out. The prototype corrects this from outside her code. Production needs the same rule inside it (`HANDOFF.md`, section 10.1), because she now starts docked on seven pages. |
 | Analytics and page metadata | The prototype does not carry Google Analytics or page metadata such as canonical tags. Production must keep them. |
 
 ## 1. Routes
 
 "Native view" means a page written for the redesign. "Production page in the reading frame" means the live page component, bundled from its source file by `prototype/tools/build.mjs` and placed inside the new frame by `prototype/js/views/read.js`. Its prose is not edited. Colours, label styling and public file addresses are changed as it is bundled.
 
-States used below:
-
-- **Built**: the view exists and rendered.
-- **Built, newer than STATUS**: `working/STATUS.md` lists it as not built, but the files now exist and rendered.
-- **In progress**: the page renders and can be read, and its page-specific styling was still being worked on.
-
-No state here means that the lead has given final approval.
+Every route is **built**: the page exists, renders at both sizes and can be used.
 
 ### Core pages
 
 | Path | What it is | Rendered as | Hash | State | What changed in delivery |
 |---|---|---|---|---|---|
-| `/` | Home | Native view | `home` | Built; final phone and light-off pass outstanding | The argument is re-ordered: claim, latest posts, ledger, labs, skills, manuals, then the three names. Section 6 lists every move. |
-| `/about` | The three names, and which one to use | Native view | `about` | Built; first capture not yet reviewed | Each name has its own full-width room. A "Who is in the lab" section is new. |
-| `/blog` | Archive of 25 posts | Native view | `blog` | Built | Filters use the seven real categories with counts. Author and reading time are shown. |
-| `/research` | Index of 11 ledger entries | Native view | `research` | Built, newer than STATUS | Entries are grouped by status, with status and type filters. Nova's evaluations are pinned. The claim index and the demo are now linked. |
+| `/` | Home | Native view | `home` | Built | The argument is re-ordered: claim, latest posts, ledger, labs, skills, manuals, then the three names. Each phrase in the opening sentence links to the receipt that proves it. Section 5 lists every move. |
+| `/about` | The three names, and which one to use | Native view | `about` | Built | Opens on the statement beside three stacked sheets. Each name has its own full-width room, and the laboratory painting hangs in Research's. The three-names poster moves to the change log. A "Who is in the lab" section is new. |
+| `/blog` | Archive of 25 posts | Native view | `blog` | Built | Filters use the seven real categories with counts. The byline and reading time are shown. |
+| `/research` | Index of 11 ledger entries | Native view | `research` | Built | Entries are grouped by status, with status and type filters. Nova's evaluations are pinned as a signed note. The claim index and the demo are now linked. |
 
 ### Blog posts
 
-Every post gets the same frame: a title block with date, byline, category and reading time; share buttons in that block instead of floating; a list of sections; links to the ledger entries the post cites; copy buttons on code; a signature; and links to the newer and older post. Videos load from YouTube only after the reader presses play.
+Every post gets the same frame: the title first, with no hand-typed line breaks; a title block with date, byline, category and reading time; share buttons in that block instead of floating; a list of sections; links to the ledger entries the post cites; copy buttons on code; a signature; and links to the newer and older post. Videos load from YouTube only after the reader presses play. On a phone the picture comes before the title block.
 
-All 25 use the production page in the reading frame. All 25 are **in progress**: the frame is built, and the figure and chart work continues. The last column names what is specific to each post.
+All 25 use the production page in the reading frame. All 25 are built. The last column names what is specific to each post.
 
 | Path | What it is | Hash | What changed in delivery |
 |---|---|---|---|
@@ -81,36 +75,36 @@ As a check on completeness, the prototype's posts contain the 27 tables, 42 fenc
 
 ### Research
 
-All 11 use the production page in the reading frame.
+All 11 use the production page in the reading frame. Every report head puts the title first at every width.
 
 | Path | What it is | Hash | State | What changed in delivery |
 |---|---|---|---|---|
-| `/research/agent-playbook` | Portable working rules for agents | `research-agent-playbook` | In progress | Its own styling was being written during the check. The walkthrough, session toggle and copyable prompts are present. |
-| `/research/agent-role-intelligence` | Source-audited study of capability floors | `research-agent-role-intelligence` | In progress | All 13 tables scroll in their own frames. The PROPOSED stamp is no longer painted in the verified colour. |
-| `/research/ci-churn` | Postmortem of Epic #780 | `research-ci-churn` | In progress | Charts recoloured; figures drawn in text get captions. |
-| `/research/context-compaction-phase-2` | Compaction benchmark, 37 sessions | `research-context-compaction-phase-2` | In progress | Opens on readable text. The PDF is one press away, reversing the live order. |
-| `/research/cost` | Plan to study self-reported agent cost | `research-cost` | In progress | The example run is set as one labelled figure. |
-| `/research/hh-benchmark` | Hell Heaven Benchmark method | `research-hh-benchmark` | In progress | Video, replay and claim index links kept; section list added. |
-| `/research/hh-benchmark/claims` | Every public Arc I number and its record | `research-hh-benchmark-claims` | In progress | 29 rows are set as a searchable ledger, each claim joined to its record. |
-| `/research/hh-benchmark/demo` | Write-up of the three-minute demo | `research-hh-benchmark-demo` | In progress | Section list and table frames added. It is now reachable from `/research`. |
-| `/research/nova-skill-evaluations` | Nova's evaluations of single skills | `research-nova-skill-evaluations` | Built, newer than STATUS | Set as Nova's bench log: author masthead, dated entries, one sheet per evaluation. |
-| `/research/orchestration-guide` | The A to E coordination guide | `research-orchestration-guide` | In progress | Every simulator, diagram, figure and copy button is kept and restyled. |
-| `/research/parallel-scouting` | Scout fan-out benchmark, 360 runs | `research-parallel-scouting` | In progress | Figure 1 is redrawn for paper and moved beside the table it draws. The reproduction commands gain a copy button. |
+| `/research/agent-playbook` | Portable working rules for agents | `research-agent-playbook` | Built | Set as ruled sheets with a contents strip on phones. The walkthrough, session toggle and copyable prompts are present. |
+| `/research/agent-role-intelligence` | Source-audited study of capability floors | `research-agent-role-intelligence` | Built | All 13 tables scroll in their own frames. The PROPOSED stamp is no longer painted in the verified colour. |
+| `/research/ci-churn` | Postmortem of Epic #780 | `research-ci-churn` | Built | Charts recoloured; figures drawn in text get captions. |
+| `/research/context-compaction-phase-2` | Compaction benchmark, 37 sessions | `research-context-compaction-phase-2` | Built | Opens on readable text. The PDF is one press away, reversing the live order. |
+| `/research/cost` | Plan to study self-reported agent cost | `research-cost` | Built | The example run is set as one labelled figure. |
+| `/research/hh-benchmark` | Hell Heaven Benchmark method | `research-hh-benchmark` | Built | Video, replay and claim index links kept; section list added. |
+| `/research/hh-benchmark/claims` | Every public Arc I number and its record | `research-hh-benchmark-claims` | Built | 29 rows are set as a searchable ledger, each claim joined to its record. |
+| `/research/hh-benchmark/demo` | Write-up of the three-minute demo | `research-hh-benchmark-demo` | Built | Section list and table frames added. It is now reachable from `/research`. |
+| `/research/nova-skill-evaluations` | Nova's evaluations of single skills | `research-nova-skill-evaluations` | Built | Set as Nova's bench log: author masthead, dated entries, one sheet per evaluation. |
+| `/research/orchestration-guide` | The A to E coordination guide | `research-orchestration-guide` | Built | Every simulator, diagram, figure and copy button is kept and restyled. |
+| `/research/parallel-scouting` | Scout fan-out benchmark, 360 runs | `research-parallel-scouting` | Built | Figure 1 is redrawn for paper and moved beside the table it draws. The reproduction commands gain a copy button. |
 
 ### Labs
 
 | Path | What it is | Rendered as | Hash | State | What changed in delivery |
 |---|---|---|---|---|---|
-| `/labs` | Index of three labs | Native view | `labs` | Built; not yet reviewed by the lead | Two public labs lead and the internal tool is set apart. A note explains that a lab result is not a benchmark. |
-| `/labs/context-diet` | Context file analyzer | Native view | `labs-context-diet` | Built; copy pass listed as under way | The tool comes first. Paste and GitHub are tabs, and the result appears beside the input. |
-| `/labs/infinite-skill-craft` | Skill fusion game | Native view | `labs-infinite-skill-craft` | Built; polish pass under way | The canvas takes the page. The FAQ is open text below it. |
-| `/labs/supabase` | Internal database console | Native view | `labs-supabase` | Built; copy pass under way | Health first, then schemas, then commands. The page says plainly that it is an internal tool. |
+| `/labs` | Index of three labs | Native view | `labs` | Built | Two public labs lead and the internal tool is set apart. A note explains that a lab result is not a benchmark. |
+| `/labs/context-diet` | Context file analyzer | Native view | `labs-context-diet` | Built | The tool comes first. Paste and GitHub are tabs, and the result appears beside the input. |
+| `/labs/infinite-skill-craft` | Skill fusion game | Native view | `labs-infinite-skill-craft` | Built | The page opens on the board, with no welcome dialog in front of it. The FAQ is open text below it. |
+| `/labs/supabase` | Internal database console | Native view | `labs-supabase` | Built | Health first, then schemas, then commands. The page says plainly that it is an internal tool. |
 
 ### MCP
 
 | Path | What it is | Rendered as | Hash | State | What changed in delivery |
 |---|---|---|---|---|---|
-| `/mcp` | Notice that Gaia MCP moved into the Skill Heaven plugin | Native view | `mcp` | Built; not yet reviewed by the lead | Opens with the move and the replacement command. The old and new products are compared in one table. |
+| `/mcp` | Notice that Gaia MCP moved into the Skill Heaven plugin | Native view | `mcp` | Built | Opens with the move and the replacement command. The old and new products are compared in one table. |
 
 ## 2. Capabilities
 
@@ -119,7 +113,7 @@ All 11 use the production page in the reading frame.
 | Capability | On the live site | In the prototype | Status and gaps |
 |---|---|---|---|
 | Blog search | `/blog` | `blog` | Works. A term must now start a word, so short searches no longer match almost everything. |
-| Category filter, sort, grid or list | `/blog` | `blog` | Present. Choices last for the browser session. |
+| Category filter, sort, grid or list | `/blog` | `blog` | Present. Choices last for the browser session, and Back returns to the same place in the list. |
 | Research filters | None | `research` | Works. New: filter by status and type. |
 | Copy link and share | 24 posts | The same 24 posts, in the title block | Copy works. `constrained-autonomy` has no share buttons, as on the live site. |
 | Copy a command | Home, `/mcp`, Context Diet, two reports, one post | Same places | Present. `/mcp` gains copy buttons for the PowerShell command, the client configuration and `/summon`. |
@@ -131,7 +125,7 @@ All 11 use the production page in the reading frame.
 | Architecture simulator | Orchestration Guide | Same page | Present, with its timeline slider. |
 | Decision flow, delegation loop, cache horizons | Orchestration Guide | Same page | Decision flow works; all three are present. |
 | Guide navigation and ladder links | Orchestration Guide | Same page | Present. |
-| Phone table folding ("Show more") | Orchestration Guide | Same page | Bundled; not verified on a phone. |
+| Phone table folding ("Show more") | Orchestration Guide | Same page | Bundled. Tables fold on a narrow window; not verified on a real phone. |
 | Playbook session toggle and walkthrough | Agent Playbook | Same page | Present. |
 | Review-loop simulator | `the-right-to-ship` | Same post | Works. |
 | GIF pause | `the-right-to-ship` | Same post, and `agentskills-io-standard` | Present on both; the second is new. |
@@ -146,13 +140,15 @@ All 11 use the production page in the reading frame.
 | Craft: spawn, drag, select, fuse | `/labs/infinite-skill-craft` | Same page | Selecting and fusing works. Dragging was not operated in this check. |
 | Craft: new AI-made fusions | Server and model | Same page | **Needs a server.** The page answers 270 pairs by itself and says when a pair needs the live forge. |
 | Craft: item details | Pointer only | Pointer, or the I key | Works from the keyboard, which is new. |
-| Craft: builders, curses, inventory search, reset, credits, welcome | Same lab | Same page | Welcome works; the rest are present. |
+| Craft: builders, curses, inventory search, reset, credits, welcome | Same lab | Same page | Present. The welcome text is now behind "How to play" and never opens by itself. |
 | Craft: global fusion count | Shows 4,200 when the server has no figure | "No live count here" | The invented number is gone. |
 | Supabase health check | `/labs/supabase` | Same page | **Needs a server.** Reads "Not checked", with labelled sample states. |
 | Supabase schemas and copy buttons | `/labs/supabase` | Same page | Present: six schemas, SQL, snippets and two commands. |
-| Page companion | Every page | Every page | Works. `IDENTITY.md` covers it in detail. |
+| Page companion | Every page | Every page | Works by mouse, touch and keyboard. She starts docked on the three tool and game pages, four full-width reading pages, and phones everywhere except home. If a visitor calls her out or tucks her away, she stays that way. `IDENTITY.md` covers her in detail. |
 | Hero Milim and hand-off | Home | `home` | Works. |
-| "Show the work" switch | None | Every page | Works. New: hides or shows the receipts and annotation layer. |
+| "Show the work" switch | None | Every page | Works. New: hides or shows the receipts and annotation layer. The sheet stays bright either way. |
+| Hold the drawings still | None | `home` and `labs` | Works. New. One control and one remembered choice for both pages; absent under reduced motion. |
+| Copy confirmation for screen readers | Some copy buttons | All but three copy buttons | Works. Three new buttons change their label without announcing it: the prompt in `what-a-chatgpt-dot-can-do`, the example run on `/research/cost` and the commands on `/research/parallel-scouting`. |
 
 ## 3. Components
 
@@ -207,13 +203,30 @@ All 11 use the production page in the reading frame.
 | `labs/craft/CraftCanvas.tsx` | The game | Re-implemented |
 | `labs/craft/CraftChromeBar.tsx` | Lab toolbar | Re-implemented |
 | `labs/craft/TrafficCounter.tsx` | Global fusion count | Superseded by an honest empty state |
-| `labs/craft/OnboardingModal.tsx` | Welcome dialog | Re-implemented |
+| `labs/craft/OnboardingModal.tsx` | Welcome dialog | Re-implemented as the "How to play" dialog |
 | `labs/craft/AboutModal.tsx` | Credits and Neal Agarwal attribution | Re-implemented; attribution and takedown promise kept |
 | `labs/craft/ContributorCollection.tsx` | Builders collection | Re-implemented |
 | `labs/craft/CraftTooltip.tsx` | Tooltip | Re-implemented |
 | `labs/craft/CraftFaq.tsx` | FAQ | Re-implemented as open text |
 | `labs/craft/MilimDragon.tsx` | CSS dragon | Not used on the live site |
 | `labs/supabase/SupabaseConsole.tsx` | Diagnostics and schemas | Re-implemented |
+
+### Stand-ins that exist only in the prototype
+
+These make the production code run without its server. None of them ships.
+
+| Stand-in | What it replaces |
+|---|---|
+| `prototype/tools/shims/next-image.tsx`, `next-link.tsx`, `next-navigation.ts`, `next-script.tsx` | The Next.js image, link, navigation and script modules |
+| `prototype/tools/shims/site-chrome.tsx` | The header and footer that production pages import, so they are not printed twice |
+| `prototype/tools/shims/rive-webgl2.ts` | The export format of the character's animation runtime |
+| Hash routing, with the production path in `data-path` | Real addresses. The five redirects are not reproduced |
+| Relative public addresses | Addresses from the site root |
+| Sample rows and "Preview a state" controls | Server answers on Context Diet and Supabase Hub, labelled as synthetic |
+| The prototype note, the button that deals skills and the simulated discovery ledger | The live forge in Infinite Skill Craft |
+| Storage keys that begin `gaia-proto:` | The production key names in `HANDOFF.md`, section 6.9 |
+| `#system` | Nothing. It is a specimen of every part |
+| `prototype/tools/export.mjs` and `.export/` | Nothing. They write a copy for static hosting that differs in six small ways that are not design decisions |
 
 ## 4. Surfaces that are not pages
 
@@ -248,7 +261,7 @@ The prototype changes none of these in production.
 | Skill Tree | Last navigation item | In the strip above the navigation on every page, and in the footer |
 | Skill Heaven | In neither | In the same strip and in the footer |
 | Footer | About, Research, Blog, MCP, GitHub | Adds Labs, Skill Tree, Skill Heaven and House rules |
-| Header behaviour | Scrolls away; no current-page mark | Stays in view and marks the current section |
+| Header behaviour | Scrolls away; no current-page mark | Stays in view and marks the current section. On phones the peg strip scrolls away and the navigation row stays |
 
 Issue #244 leaves the future of the Gaia MCP card to you. Removing MCP from the navigation is likewise a proposal.
 
@@ -256,17 +269,17 @@ Issue #244 leaves the future of the Gaia MCP card to you. Removing MCP from the 
 
 | Live position | Live section | Redesign position | What happened |
 |---|---|---|---|
-| 1 | Hero | 1 | New headline and copy. The main button is now "Open the ledger"; "Read the blog" is second. |
-| 1 | Laboratory status rail | 1 | Replaced by counts taken from the site's data. "Labs live 02" is dropped. |
-| 2 | Three latest posts | 2 | Same place. |
+| 1 | Hero | 1 | New headline and copy. Three phrases in the opening sentence are links, each tied to a yellow receipt: the parallel-scouting benchmark, the compaction benchmark and the claim index. The main button is now "Open the ledger"; "Read the blog" is second. |
+| 1 | Laboratory status rail | 1 | Replaced by a title block with counts taken from the site's data. "Labs live 02" is dropped. |
+| 2 | Three latest posts | 2 | Same place. Cards show title, description, date, category and one compact byline. |
 | 7 | Ledger | 3 | Moved up. Verified entries keep their notes. The other seven show title, type and stamp; their notes are on `/research`. |
-| 6 | Labs and games | 4 | Moved up, with a link to `/labs`. |
+| 6 | Labs and games | 4 | Moved up, with a link to `/labs` and a button that holds the drawings still. |
 | 5 | Installable skills | 5 | Same six skills, set as rows. |
 | 3 | Field manual | 6 | Moved down and shortened. The tabs now live on the guide and the Playbook. |
 | None | One system, three names | 7 | New on the home page. A short form of the loop explained on `/about`. |
 | 4 | Skill Heaven and Skill Hell | 8 | Moved down. The two cards become one line of seven rungs. "Gated" is removed, following `founder/RATIFICATION.md` N13. |
-| 8 | "Take root" Skill Tree scene | 9 | Kept, as the night scene. |
-| 9 | Directives | 10 | Kept as house rules. Its button now opens the ledger instead of the Skill Tree. |
+| 8 | "Take root" Skill Tree scene | 9 | Kept, as the night scene. The picture comes to rest on the roots, where a very small Milim sits. |
+| 9 | Directives | 10 | Kept as house rules. The rules lose their numbers, and the button now opens the ledger instead of the Skill Tree. |
 
 The section addresses `#blog`, `#field-manual`, `#skill-heaven-hell`, `#skills`, `#labs`, `#ledger`, `#skill-tree` and `#directives` all still exist.
 
@@ -274,20 +287,21 @@ The section addresses `#blog`, `#field-manual`, `#skill-heaven-hell`, `#skills`,
 
 | Page | Change |
 |---|---|
-| `/about` | "What is Gaia?" becomes "Four questions, kept apart". The loop, chooser table and dated changes are kept. "Who is in the lab" is new. |
+| `/about` | The poster no longer opens the page: three stacked sheets do, and the poster sits in the change log. "What is Gaia?" becomes "Four questions, kept apart". The loop, chooser table and dated changes are kept. "Who is in the lab" is new. |
 | `/research` | Array order becomes grouping by status. The claim index and demo gain their first links from an index. |
+| `/labs/infinite-skill-craft` | Opens on the board instead of a welcome dialog. |
 | `/labs/context-diet` | The top banner is gone. Version, source link and the two modes are kept further down the page. |
 | `/mcp` | The two comparison cards become one table. The seven-rung line is added. |
 
 ## 6. Defects the redesign should not inherit
 
-This summarises section 3 of the inventory. "Resolved" means resolved in the prototype; production still has the defect.
+This summarises section 3 of the inventory. "Resolved" means resolved in the prototype; production still has the defect. "Deferred" means a matter of data or published content that you have asked to leave for now: the prototype shows it as it is, and it is not part of the first engineering campaign.
 
 ### Routing and structure
 
 | Ref | Defect | In the prototype |
 |---|---|---|
-| A1 | A finished draft post, `skills-api-adoption`, has no page | Open |
+| A1 | A finished draft post, `skills-api-adoption`, has no page | Deferred |
 | A2 | `/labs` has no links to it | Resolved |
 | A3 | Internal Supabase tool is public | Open; the page now says so clearly |
 | A4 | Claim index and demo are missing from the research index | Resolved |
@@ -304,21 +318,21 @@ This summarises section 3 of the inventory. "Resolved" means resolved in the pro
 
 | Ref | Defect | In the prototype |
 |---|---|---|
-| B1 | `/mcp` contradicts its title, ledger row and companion lines | Partly. Page and title fixed; ledger row and companion lines are not |
-| B2 | `data/mcp.ts` is rendered nowhere | Open |
-| B3 | Skill Heaven's state differs by page | Partly. About uses the standard stamp; your ruling is needed |
-| B4 | Archive and posts disagree on titles, authors and descriptions | Open |
-| B5 | Nine byline formats | Resolved for posts. Report headers still print their own author lines |
+| B1 | `/mcp` contradicts its title, ledger row and companion lines | Partly. The page and its title are clear; the ledger row, the companion's lines and four install facts are deferred |
+| B2 | `data/mcp.ts` is rendered nowhere | Deferred |
+| B3 | Skill Heaven's state differs by page | Partly. About uses the standard stamp, `WIP`; the wording elsewhere is deferred, and which word is right is question 2 in `HANDOFF.md`, section 12 |
+| B4 | Archive and posts disagree on titles, authors and descriptions | Deferred |
+| B5 | Nine byline formats | Resolved for posts. Report headers keep their own author lines, now with the AI disclosure beside Nova's name |
 | B6 | Archive filters miss most posts | Resolved |
-| B7 | Claim tallies are typed by hand and stale | Resolved |
+| B7 | Claim tallies are typed by hand and stale | Resolved: the page counts its own tables, which are unedited |
 | B8 | A PROPOSED stamp in the verified colour | Resolved |
-| B9 | Wrong install wording and an unsupported Skill Tree link on two reports | Open |
+| B9 | Wrong install wording and an unsupported Skill Tree link on two reports | Deferred |
 | B10 | Literal `$K$` in a report deck | Resolved |
 | B11 | Invented fusion count of 4,200 | Resolved |
-| B12 | Companion lines cite figures no page supports | Open |
+| B12 | Companion lines cite figures no page supports | Deferred |
 | B13 | Context Diet has stale image text, three state labels and no submission form | Open |
-| B14 | About's revision stamp is older than its newest entry, and the copy names a repository | Open |
-| B15 | Page title suffix printed twice on three pages | Not covered; the prototype sets its own titles |
+| B14 | About's revision stamp is older than its newest entry, and the copy names a repository | Deferred |
+| B15 | Page title suffix printed twice on three pages | Not covered; the prototype sets its own titles. Production fixes it |
 | B16 | Several figures are maintained twice | Open |
 
 ### Design system

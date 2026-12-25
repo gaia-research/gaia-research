@@ -42,7 +42,7 @@ So the site is the lab's light table. It suits Gaia for four reasons:
 - **Milim belongs there.** She is a drawing, and this is where drawings live. She stands on the page as a finished cel, not as a sticker on a dashboard.
 - **Evidence becomes something you can see.** A claim runs on a blue pencil line to its receipt. Where there is no receipt, the line is dashed and stops short.
 - **The three names need no diagram.** The peg bar at the top of every page has three pegs: the Skill Tree is the record, Research is the lab, Skill Heaven is the runtime.
-- **The colours already existed.** Pink is the lab's voice and its main action. Blue is the pencil line. Yellow is the check sheet and its receipts. Ink is the black of her hoodie. Gold and violet appear only where the Skill Tree and Skill Heaven do.
+- **The colours already existed.** Pink is the lab's voice and its main action. Blue is the pencil line. Yellow is the check sheet and its receipts. Ink is the black of her hoodie. Gold and violet belong to the Skill Tree and Skill Heaven; the one other use is violet as a data colour in published charts.
 
 It deliberately leaves the dark neon console the site ships today, and it also avoids the cream paper and thin serif of a conventional lab page.
 
@@ -65,11 +65,16 @@ You asked for the core of the content to stay while the wording, structure and d
 | `/mcp` opens with a warning banner above a sales headline | "Gaia MCP has moved into Skill Heaven", the date, and the one command to run |
 | "Labs" in the navigation scrolls to a home section and nothing links to the labs index; the site has no not-found page of its own | "Labs" opens the index, and a lost visitor gets four ways out |
 
-The text, tables and data of published posts and reports are as their authors wrote them. What changed is the frame around them and how the figures are drawn. There is one exception: on the claim index, a chart whose counts no longer match the tables below it is replaced by a count taken from those tables.
+The text, tables and data of published posts and reports are as their authors wrote them. What changed is the frame around them and how the figures are drawn. Four changes go further than that:
+
+- **Who wrote it.** One byline replaces the nine formats, and two reports gain the words "AI research agent" beside Nova's name.
+- **The claim index.** A chart whose counts no longer match the tables below it is replaced by a count taken from those tables.
+- **The parallel scouting report.** Its first chart is redrawn for light paper, with the same marks, and sits beside the table it draws.
+- **Misprints.** Dollar prices that the live site prints as mathematics read as prices again, and hidden editing notes no longer show.
 
 ## How it was checked
 
-- **Every route** was loaded at 1440 by 900 and 390 by 844. None had a script error, a failed request or sideways scrolling.
+- **Every route** was loaded at 1440 by 900 and 390 by 844. None had a script error, a missing file or sideways scrolling.
 - **An independent review** with Impeccable's finish reviewer returned "fix" with eight findings. Six were acted on in full. One was about statuses that contradict each other, which is old data you asked to leave for now. One was about typed symbols: those in static text are now drawn icons, and those inside live components, game pieces and published text are listed for engineering. [`working/DECISIONS-LOG.md`](working/DECISIONS-LOG.md) records each decision.
 - **Keyboard order, visible focus, reduced motion and text contrast** were checked on the main pages.
 - **Not checked:** Safari, Firefox, real phones and screen readers. Everything above ran in Chromium.
@@ -83,6 +88,6 @@ The text, tables and data of published posts and reports are as their authors wr
 
 ## What needs you
 
-The open decisions are in [section 12 of the handoff](HANDOFF.md), most consequential first, each with the answer the prototype currently gives.
+The open decisions are in [section 12 of the handoff](HANDOFF.md), most consequential first. Where the prototype already shows an answer, it is given beside the question.
 
 If you award Platinum, `HANDOFF.md` governs a single engineering campaign. Until then no production work starts.

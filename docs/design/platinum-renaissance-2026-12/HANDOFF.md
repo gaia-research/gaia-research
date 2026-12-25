@@ -1,18 +1,18 @@
 # Handoff: implementing The Light Table in production
 
-For the founder to read, and then for one engineering campaign to follow. Everything here was read from the files or checked in the running prototype on 2026-12-25 unless it says "not verified". The prototype was still being edited that day, so section 12 ends with a list of what was unfinished.
+For the founder to read, and then for one engineering campaign to follow. Everything here was read from the files or checked in the running prototype on 2026-12-25 unless it says "not verified". The prototype is frozen: it is the design being submitted, and nothing in it is waiting to be finished.
 
 Paths beginning `prototype/` and `working/` are in this directory. All other paths start at the repository root. Prototype addresses are written as `#home`, `#about` and so on, at `http://localhost:4173`.
 
-**Contents:** 1 What this document governs · 2 The design in twelve decisions · 3 Tokens · 4 Parts · 5 Page specifications · 6 Interaction specifications · 7 Implementing it in the production app · 8 Assets · 9 Pending work · 10 Defects not to carry over · 11 Order of work and definition of done · 12 Decisions that are the founder's
+**Contents:** 1 What this document governs · 2 The design in twelve decisions · 3 Tokens · 4 Parts · 5 Page specifications · 6 Interaction specifications · 7 Implementing it in the production app · 8 Assets · 9 Pending work · 10 Defects, and who may touch them · 11 Order of work and definition of done · 12 Decisions that are the founder's
 
 ## 1. What this document governs
 
-The approved artefact is the prototype in `prototype/` together with the root design documents, `DESIGN.md` and `PRODUCT.md`. Both root documents were rewritten to match on the date above, and the old `DESIGN.md` was archived in `docs/design/archived/`. Where prose and prototype disagree, the prototype wins for appearance and this document wins for behaviour and constraints. An engineer who finds a case that neither covers stops and asks; the answer is added here.
+The approved artefact is the prototype in `prototype/` together with the root design documents, `DESIGN.md` and `PRODUCT.md`. Both root documents were rewritten to match on the date above, and the old `DESIGN.md` was archived in `docs/design/archived/`. Where prose and prototype disagree, the prototype wins for appearance and this document wins for behaviour and constraints. An engineer who finds a case that neither covers stops and asks; the answer is added here. Engineering works from `prototype/`, never from the exported copy (`prototype/tools/export.mjs`), which differs in six small ways that are not design decisions.
 
 Out of scope: product facts, the text, figures and data of published research, benchmark code, the ledger of record in `scripts/hell-heaven-bench/`, `founder/RATIFICATION.md` and the lexicon. This document presents no pending or held work as shipped.
 
-Two companion documents are not repeated here. `COVERAGE.md` shows where every live route and capability went. `IDENTITY.md` covers Milim, her companion and Nova. `prototype/README.md` holds the concept, the content rules and the voice; its "Never" and "Always" lists bind production too.
+Two companion documents are not repeated here. `COVERAGE.md` shows where every live route and capability went. `IDENTITY.md` covers Milim, her companion and Nova. `prototype/README.md` holds the concept, the content rules and the voice; its "Never" and "Always" lists bind production too. `working/DECISIONS-LOG.md` records why the prototype changed during its reviews; where two entries differ, the later one stands.
 
 ## 2. The design in twelve decisions
 
@@ -23,12 +23,12 @@ Two companion documents are not repeated here. `COVERAGE.md` shows where every l
 | 3 | Five faces, one role each: Dela Gothic One for titles, Zen Kaku Gothic New for controls and labels, Literata for reading, Klee One for pencil notes, M PLUS 1 Code for code and commands. | Type tells you whether you are reading, operating or copying. | `#system`, Type |
 | 4 | The strip above the navigation has three pegs, and they are the three names: Skill Tree, Research, Skill Heaven. | The system is legible, and one press away, before a word of explanation. | Any page, top edge |
 | 5 | Four items in the navigation: Research, Blog, Labs, About, plus GitHub. Ledger is now Research. MCP moves to the footer and the Skill Heaven section. Skill Tree moves to the pegs. Labs opens `/labs` instead of a home page anchor. | Two of the old items were anchors, one led to a retired package and one was a sibling site. | Any page |
-| 6 | "Show the work" turns the working layer on and off across the site. It is on by default. | The lab's method is visible by default and can be lifted away for a clean read. | The switch in the header |
+| 6 | "Show the work" turns the working layer on and off across the site. It is on by default. Off, the same bright sheet stays and only the working layer goes. | The lab's method is visible by default and can be lifted away for a clean read. | The switch in the header |
 | 7 | Claims are tied to receipts by a drawn line. | It is the lab's argument, made visible. | `#home` hero, `#blog-the-right-to-ship`, `#research-hh-benchmark-claims` |
 | 8 | The home page puts evidence first: the claim, the latest work, the ledger, then labs, skills, manuals and the wider system. | A sceptical visitor looks for proof before products. | `#home` |
 | 9 | One reading frame surrounds every publication. The publication inside it is unchanged. | The frame can improve without touching what authors signed. | Any post or report |
 | 10 | One byline component, fed by the author records. Nova's always says "AI research agent". The live site has nine byline formats and many omit it. | `docs/authorship/nova-editorial-authority.md` requires the disclosure on the destination page. | Title block and foot of any Nova post |
-| 11 | The companion is the production one. She starts docked on tools and games, and on phones everywhere except home. | She should never sit on a control or cover a small screen. | `#labs-context-diet`, any page at 390px |
+| 11 | The companion is the production one. She starts docked on the three tool and game pages, on the four full-width reading pages, and on phones everywhere except home. | She should not sit on a tool or cover a small screen. The founder has accepted that she overlaps the edge of other wide pages. | `#labs-context-diet`, any page at 390px |
 | 12 | Motion is three moves from the drawing desk: a sheet settles, a stamp presses, a tether draws. Exponential ease-out, no bounce. | Movement explains the world and then stops. | `#system`, Motion |
 
 ## 3. Tokens
@@ -47,16 +47,16 @@ The source is `prototype/css/tokens.css`. Copy it whole. In production no compon
 | `--ink-2` | `oklch(0.42 0.026 290)` | Secondary text |
 | `--ink-3` | `oklch(0.50 0.03 282)` | Form labels and captions; the lightest neutral allowed on text |
 | `--rule` | `oklch(0.86 0.028 250)` | The printed form rule |
-| `--pink` | `oklch(0.67 0.22 355)` | Her hair: the lab's voice, the primary action, VERIFIED. A fill, a mark or display type; never small text |
+| `--pink` | `oklch(0.67 0.22 355)` | Her hair: the lab's voice, the primary action, the `VRF` stamp. A fill, a mark or display type; never small text |
 | `--pink-deep` | `oklch(0.50 0.20 356)` | Pink that carries small text on paper |
 | `--pink-wash` | `oklch(0.945 0.036 352)` | Her sheet, pale |
-| `--blue` | `oklch(0.55 0.19 256)` | Her eyes: the pencil line. Tethers, construction, focus rings, ACTIVE. A line or a fill; 4.75:1 on paper, less on every other ground |
-| `--blue-ink` | `oklch(0.50 0.19 256)` | Blue that carries links and small text; 5:1 or better on paper and the pale washes |
+| `--blue` | `oklch(0.55 0.19 256)` | Her eyes: the pencil line. Tethers, construction, focus rings, the `ACT` stamp. A line or a fill; 4.75:1 on paper, less on every other ground |
+| `--blue-ink` | `oklch(0.50 0.19 256)` | Blue that carries links and small text; 5:1 or better on paper and the pale washes, 4.59:1 on yellow |
 | `--blue-soft` | `oklch(0.80 0.085 248)` | Construction lines |
 | `--blue-wash` | `oklch(0.955 0.024 244)` | The method sheet |
 | `--yellow` | `oklch(0.905 0.158 98)` | Star clips: the check sheet. Receipts, notes, review |
 | `--yellow-edge` | `oklch(0.80 0.15 92)` | Rules drawn on yellow |
-| `--night` | `oklch(0.155 0.028 285)` | The Skill Tree scene, lights off; the hero's finished cut |
+| `--night` | `oklch(0.155 0.028 285)` | The Skill Tree, lights off: its scene on the home page and its room on About. The switch no longer turns any page dark |
 | `--night-2` | `oklch(0.21 0.03 285)` | Second layer of the night scene (listed in the specimen; no rule outside it uses it) |
 | `--night-ink` | `oklch(0.955 0.012 95)` | Text on night |
 | `--night-ink-2` | `oklch(0.80 0.02 95)` | Secondary text on night |
@@ -120,14 +120,16 @@ The source is `prototype/css/tokens.css`. Copy it whole. In production no compon
 | `--d-1` | `160ms` | Colour and press feedback |
 | `--d-2` | `280ms` | Small moves |
 | `--d-3` | `560ms` | Large fills and crossfades |
-| `--z-plate` | `1` | Plates |
+| `--d-stamp` | `220ms` | A stamp presses once: this long, everywhere |
 | `--z-cel` | `3` | The hero cel |
+| `--bar` | `1.875rem + 3.75rem + 1.5px`; at 700px and below, and on touch screens, `2.75rem + 3.75rem + 1.5px` | The header's height at rest. The game's table fills the rest of the window from it |
+| `--bar-stuck` | the same; at 700px and below, and on touch screens, `3.75rem + 1.5px` | What is left of the header once the page has moved. Every sticky contents bar sits below it |
 | `--z-header` | `60` | Peg bar |
 | `--z-menu` | `70` | Phone menu |
 | `--z-pet` | `200` | Companion |
 | `--z-fly` | `300` | The hand-off clone |
 
-`--night-2` and `--z-plate` are defined but no stylesheet uses them. Leave them out unless a use appears.
+No rule outside the specimen uses `--night-2`, so leave it out unless a use appears. `--bar` and `--bar-stuck` are defined in `css/chrome.css`, beside the header they measure; everything else in this section is in `css/tokens.css`.
 
 ### 3.2 Fields
 
@@ -238,11 +240,10 @@ These are real gaps in the prototype. Resolve them as tokens in the foundation s
 | Value | Where | Production token to add |
 |---|---|---|
 | Text tones for figures and components, `--tx-blue`, `--tx-pink`, `--tx-green`, `--tx-red`, `--tx-amber` | Defined separately, with slightly different values, in `css/views/post.css`, `post-b.css`, `guide.css` and `playbook.css`; `figure-palette.mjs` has a fourth set of deep tones | `--fig-blue-deep`, `--fig-green-deep`, `--fig-red-deep`, `--fig-amber-deep`, `--fig-violet-deep`, with the values in the table above. The visible difference is small; the design owner approves one set on the specimen. |
-| Deep violet `oklch(0.45 0.2 300)` | `.mcp` as `--violet-deep`, and the link colour of `.field-heaven` | `--violet-deep` |
-| Stamp text blue `oklch(0.42 0.19 258)` and `oklch(0.45 0.19 258)` | `.stamp`, `.by-kind`, `.lg-stamp`, `.cites-ledger` | one token, `--blue-deep`, at the darker value |
-| Skill Heaven peg, three violets: `oklch(0.72 0.16 300)`, `oklch(0.78 0.13 300)`, `var(--violet)` | peg bar, home loop, About rooms | `--violet-peg` for the peg on ink; `--violet` elsewhere |
-| Links and small text set in `--blue` instead of `--blue-ink` | `about.css`, `blog.css`, `research.css`, `nova.css`, `playbook.css`, `compaction.css`, `labs-context-diet.css`, `post.css`, `post-b.css` | none; use `--blue-ink`. `--blue` falls to between 4.2 and 4.4:1 on `--paper-under` and the pale washes. |
-| Primary button hover `oklch(0.72 0.2 355)` | `base.css` and several view stylesheets | `--pink-lift` |
+| Deep violet `oklch(0.45 0.2 300)` | `mcp.css` as `--violet-deep`, and the link colour of `.field-heaven` | `--violet-deep` |
+| Stamp text blue `oklch(0.42 0.19 258)` and `oklch(0.45 0.19 258)` | `.stamp`, `.by-kind`, `.lg-stamp`, `.cites-ledger`, `.legacy .chip`, `.paper-format-badge` | one token, `--blue-deep`, at the darker value |
+| Skill Heaven peg, three violets: `oklch(0.72 0.16 300)`, `oklch(0.78 0.13 300)`, `var(--violet)` | peg bar and About; the home page's three-names section; About's Skill Heaven room | `--violet-peg` for the peg on ink; `--violet` elsewhere |
+| Primary button hover `oklch(0.72 0.2 355)` | `css/base.css` and the guide, Playbook, post and specimen stylesheets | `--pink-lift` |
 
 Breakpoints are not tokens either. The prototype's stylesheets use more than 30 different widths. Production may keep each value the prototype uses, because the layouts were tuned to them. Do not round them to a scale during this campaign.
 
@@ -258,10 +259,11 @@ Every part is shown in all its states at `#system`. The class names below are th
 |---|---|---|---|
 | `.t-display-1/2/3`, `.t-title`, `.t-read`, `.t-lede`, `.t-label`, `.t-note` | The type voices | none | Heading rules in `app/globals.css`; the uppercase Bebas headings and `.signal` labels go |
 | `.link` | A pencil line under words | underline at 45% strength; full on hover | Ad hoc link colours and borders |
+| `.hold-motion` | The button that holds every looping drawing on a page | `aria-pressed`; the label changes to "Let the drawings move" | new |
 | `.go` | A way forward: words, then an arrow that leans 4px in the direction of travel | hover, focus; `.out` leans up and right | `.report-links a`, text links that end in a typed arrow |
 | `.btn`, `.btn-primary`, `.btn-ink` | Pill buttons, 48px tall, ink outline, flat paint | hover, active (moves down 1px), focus, disabled at 45% | `.button`, `.button.secondary` |
-| `.stamp[data-s]` | A status: key and word, both printed | `vrf` pink, `act` solid blue, `rev` yellow, `wip` blue wash, `prp` blue outline, `pln` dashed, `dep` grey and struck through | `.chip` and `.research-status`, now one part |
-| `.tblock` | Title block: the ruled form that carries metadata beside a heading | none | `.signal` labels, the home status rail, `.report-meta` |
+| `.stamp[data-s]` | A status. It prints the short key alone (`VRF`). The word ("Verified") is its tooltip and its spoken name | `vrf` pink, `act` solid blue, `rev` yellow, `wip` blue wash, `prp` blue outline, `pln` dashed, `dep` grey and struck through | `.chip` and `.research-status`, now one part |
+| `.tblock` | Title block: the ruled form that carries metadata beside a heading. One that counts statuses decodes the keys: "VRF: 4 verified" | none | `.signal` labels, the home status rail, `.report-meta` |
 | `.slip` | A yellow receipt laid on the sheet | hover lifts 3px | new |
 | `.plate` | A painted picture with registration corners | none | `.blog-post-illustration`, card images |
 | `.pegs` | The peg mark: slot, pin, slot | none; decorative, always `aria-hidden` | new |
@@ -282,7 +284,7 @@ Every part is shown in all its states at `#system`. The class names below are th
 
 | Part | What it is | States | Production counterpart |
 |---|---|---|---|
-| `.pegbar`, `.pegbar-strip`, `.eco-peg` | Sticky header: the three pegs, then the navigation | hover, focus, current site | `.site-header`, which scrolls away |
+| `.pegbar`, `.pegbar-strip`, `.eco-peg` | Sticky header: the three pegs, then the navigation. At 700px and below, and on any touch screen, the peg strip is 2.75rem tall and scrolls away, and the navigation row stays | hover, focus, current site | `.site-header`, which scrolls away |
 | `.brand`, `.nav-links`, `.nav-github` | Mark, four items, GitHub | hover underline in blue; `aria-current="page"` in bold with a pink underline | `SiteHeader` |
 | `.lt-switch` | "Show the work" | `aria-pressed`, hover | new |
 | `.nav-menu` | The menu at 1040px and below, on `details` | open; closes on navigation | `.mobile-nav`, which appears at 700px and does not close itself |
@@ -295,13 +297,15 @@ Every part is shown in all its states at `#system`. The class names below are th
 
 | Part | What it is | Production counterpart |
 |---|---|---|
-| `.blog-post-head`, `.report-head` | Heading area: title and deck at left, title block at right from 900px | same class names |
+| `.blog-post-head`, `.report-head` | Heading area: the title first, then the deck; title block at right from 900px | same class names |
 | `.read-block`, `.read-tblock` | The title block on a post: date, byline, category, reading time, share | `p.blog-post-meta` and the floating share bar |
-| `.report-meta`, `.report-links`, `.chip` | The report's own facts, set as a title block; links; stamps | same class names |
+| `.report-meta`, `.report-links`, `.chip` | The report's own facts, set as a title block; links; stamps, which print the key alone like every other | same class names |
+| `.chip-scope` | A scope that narrows a claim, such as "Arc I", printed beside the key so that the key never says more than the page does | part of the chip's text |
 | `.blog-post-illustration`, `.blog-post-rule` | The plate; a one-line note under it | same class names |
 | `.report-body`, `.blog-post-body` | The reading column: 42rem of prose; figures, tables and code may use the full column | same class names |
 | `.read-rail`, `.read-toc`, `.read-receipts`, `.read-slip`, `.read-tethers` | The margin rail: sections, receipts, and the lines that tie them | new; generalises the guide's contents list |
 | `a.cites-ledger` | A link to a ledger entry prints that entry's status key where there is no rail | new |
+| `.scroll-cue` | "Scroll sideways", above a table or chart that is wider than its frame | new |
 | `.fig-stats`, `.fig-card` | Statistic strips and chart cards | same class names |
 | `.video-facade` | A still that becomes a player when pressed | the YouTube `iframe` |
 | `.read-signed`, `.sig-card`, `.sig-review` | The signature: who made it and who checked it | new |
@@ -336,16 +340,18 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 **Structure**
 
-1. Hero: `h1` "Evidence beats vibes.", a lede of three claims each tied to a receipt, two buttons ("Open the ledger" to `/research`, "Read the blog"), Milim, the lab counted in a title block, three receipt slips, three plain facts along the foot.
+1. Hero: `h1` "Evidence beats vibes.", a lede of three claims, each one a link and each tied to the receipt that proves it, two buttons ("Open the ledger" to `/research`, "Read the blog"), Milim, a title block that names the sheet and counts the lab, three receipt slips, three plain facts along the foot.
 2. `#blog`: the three newest posts, the first set large.
 3. `#ledger`, on the check field: verified entries in full; everything else under "Still on the bench".
-4. `#labs`, on blush: two labs with small drawn loops.
+4. `#labs`, on blush: two labs with small drawn loops, and the button that holds the drawings still.
 5. `#skills`: one ruled row per skill.
 6. `#field-manual`, on the method field: the concept map with two switches, and the two manuals.
 7. `#system`: the loop in four steps, beside three stacked sheets.
 8. `#skill-heaven-hell`, on the Heaven field: the seven-rung line in four bands, then what cannot yet be claimed.
-9. `#skill-tree`, on night: the "take root" scene.
-10. `#directives`, on pink: Milim's house rules.
+9. `#skill-tree`, on night: the "take root" scene, with a very small Milim sitting at the roots.
+10. `#directives`, on pink: Milim's house rules, without numbers.
+
+No label sits above a title on this page. Types, dates and stamps follow the title in ledger rows, lab entries, field manual tickets, the stacked sheets and post cards.
 
 **Copy.** `prototype/views/home.html`; the four field manual captions are in `prototype/js/views/home.js`.
 
@@ -353,42 +359,56 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 | Slot | Source |
 |---|---|
-| Lab counted | `researchEntries.length`; entries with status `VRF`; `blogPosts.length` |
-| Receipts | The first three `VRF` entries in array order: `shortName` or `title`, `type`, `action`, `href` |
-| Latest posts | `blogPosts.slice(0, 3)`: `image`, `date`, `tags` or `category`, `title`, `description`, `author` |
-| Ledger tally | Count per status in the order `VRF REV ACT WIP PRP PLN`; statuses with none are omitted |
+| Title block | Sheet: Home. On the ledger: `researchEntries.length`. `VRF`: entries with that status, printed "4 verified". On the blog: `blogPosts.length`. Source: Public |
+| Receipts | Three fixed bindings (`RECEIPTS` in `prototype/js/views/home.js`): "measure what they can really do" to the parallel-scouting benchmark; "publish how we measured it" to the compaction benchmark; "pin a receipt to every claim" to the claim index, shown with the HH benchmark's stamp. If a bound entry leaves the ledger, the next unused `VRF` entry takes its place |
+| Latest posts | `blogPosts.slice(0, 3)`: `image`, `title`, `description`, `date`, `category`, and the compact byline built from the author record (`compactByline` in `prototype/js/lib.js`) |
+| Ledger tally | Count per status in the order `VRF REV ACT WIP PRP PLN DEP`; each row prints the key, then the count and word, as in "VRF: 4 verified"; statuses with none are omitted |
 | Verified list | `type`, `title`, `description`, `action`, `href` |
 | On the bench | `shortName` or `title`, status stamp, `type` |
 | Skills | `displayName`, `status`, `blurb`, `installCmd`, `repoUrl`; the Skill Tree link only when the data gives one; `surface` when present |
 
-**States and interaction.** The switch, the tethers, the field manual and the hero hand-off are in section 6. Touching a band on the line enlarges its rungs. Touching a step in the loop lifts its sheet. Both are decoration and carry no information.
+**States and interaction.** The switch, the tethers, the field manual, the hero hand-off and the hold button are in section 6. Touching a band on the line enlarges its rungs. Touching a step in the loop lifts its sheet. Both are decoration and carry no information.
 
-**At phone width.** Below 960px the hero is one column: copy, Milim, the title block, then the slips on one vertical blue line in place of tethers. The menu replaces the navigation at 1040px. Posts stack at 900 and 560px, skills at 620px, and the bands go to two columns at 860px and one at 520px while the seven rungs stay in one row.
+**The Skill Tree scene.** Where the browser supports scroll timelines, the picture shows the crown as the scene arrives and has reached the roots by the time it fills the screen, so the small Milim is in view at rest. Without scroll timelines, or under reduced motion, it shows the roots. While the scene is on screen the companion says nothing (section 6.8).
+
+**On short windows.** From 961px wide and up to 880px tall, which is an ordinary laptop's browser window, the hero tightens so that nothing overlaps. The rules are in `prototype/css/sheets.css`.
+
+| Part | Change |
+|---|---|
+| Title block | Moves up to the top of the hero |
+| Receipt slips | Compact: title and stamp on one line, link below, entry type hidden |
+| Milim's speech bubble | Stands beside her head instead of above it |
+
+**At phone width.** Below 960px the hero is one column: copy, Milim, the title block, then the slips on one vertical blue line in place of tethers. The menu replaces the navigation at 1040px. Posts stack at 900 and 560px, skills at 620px, and the bands go to two columns at 860px and one at 520px while the seven rungs stay in one row. Below 900px the Skill Tree picture is brought closer, at 150% of the width and aligned right, so the small Milim is larger and clear of the companion.
 
 **Acceptance**
 
-- [ ] All ten sections are present in this order, with these ids: `blog`, `ledger`, `labs`, `skills`, `field-manual`, `system`, `skill-heaven-hell`, `skill-tree`, `directives`.
+- [ ] The hero and the nine sections after it are present in this order, the nine with these ids: `blog`, `ledger`, `labs`, `skills`, `field-manual`, `system`, `skill-heaven-hell`, `skill-tree`, `directives`.
 - [ ] Adding an entry to `researchEntries` changes every count on the page without another edit.
-- [ ] Three tethers join the three claims to the three slips at 1440px, and none cross.
+- [ ] Three tethers join the three claims to the three slips at 1440px, and none cross. Each claim's link opens the page that proves it.
+- [ ] From 1024 by 700 to 1920 by 950, and down to 1200 by 610, no slip, title block, speech bubble, headline or button covers another.
+- [ ] With the switch off, the hero is the same bright sheet without its working layer.
+- [ ] At rest in the Skill Tree scene, the small Milim at the roots is visible at 1440 and 390px, and no speech bubble covers the scene.
 - [ ] No rung shows a number, nothing is called gated or locked, and the entropy curve is not drawn.
 - [ ] The two buttons go to `/research` and `/blog`.
-- [ ] A visitor can stop the looping drawings (see section 10.3).
+- [ ] The hold button stops every looping drawing on the page, and the choice is remembered (section 6.10).
 
 ### 5.2 About, `/about`
 
 **Purpose.** Say what the three names are, how they fit, and which one a visitor wants.
 
-**Structure.** (1) Statement and the three-names poster. (2) Four questions, each answered by a name. (3) Three rooms, each on its own field: Skill Tree on night, Research on paper, Skill Heaven on violet wash. (4) The loop, drawn and listed. (5) "Which one do you want right now?", a table of six tasks on the check field. (6) `#people`: Milim, Nova and the founder. (7) `#changed`: dated entries for people who learned Gaia earlier. (8) A close on pink.
+**Structure.** (1) The statement, beside three stacked sheets, one for each name. (2) Four questions, each answered by a name. (3) Three rooms, each on its own field: Skill Tree on night; Research on paper, with the laboratory painting as a square plate; Skill Heaven on violet wash. (4) The loop, drawn and listed. (5) "Which one do you want right now?", a table of six tasks on the check field, with one sentence that decodes the stamps. (6) `#people`: Milim, Nova and the founder. (7) `#changed`: dated entries for people who learned Gaia earlier; the entry for 2026-08-11 holds the three-names poster as a smaller plate. (8) A close on pink.
 
 **Copy.** `prototype/views/about.html`.
 
-**Data.** State stamps come from `statusText`: `ACT` for the Tree and Research, `WIP` for Skill Heaven. People come from `content/authors/nova.json` and `marcus.json`: role, organisation, `identity.public_disclosure`, `links.github`, and the reviewer's responsibilities.
+**Data.** State stamps come from `statusText`: `ACT` for the Tree and Research, `WIP` for Skill Heaven. The table prints the keys, and the sentence under it ("ACT is active, WIP experimental.") is built from the same words by `stampKey`. People come from `content/authors/nova.json` and `marcus.json`: role, organisation, `identity.public_disclosure`, `links.github`, and the reviewer's responsibilities.
 
 **At phone width.** Columns collapse at 960px. The task table turns into stacked entries at 760px. People go from three columns to two at 960px and one at 620px.
 
 **Acceptance**
 
 - [ ] No state word on the page is typed; all come from `statusText`.
+- [ ] The page opens on the stacked sheets, and the poster appears once, in the change log.
 - [ ] Nova is labelled an AI research agent beside the name, not only in body text.
 - [ ] Milim is labelled the mascot, and Lucy is named once as Skill Heaven's guide, with no Lucy artwork outside the poster.
 - [ ] Every row of the task table works at 390px without sideways scroll.
@@ -397,11 +417,11 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 **Purpose.** List everything the lab is studying, with its true state.
 
-**Structure.** (1) Heading, with the ledger counted in a title block. (2) Two rows of filters: status and type. (3) A live count, with a "Clear" button once a filter is on. (4) Pinned entries as a yellow note. (5) One group per status, its stamp in the margin; verified entries are set larger. (6) "How to read a stamp" on the check field, with links to the claim index, the blog and the house rules.
+**Structure.** (1) Heading, with the ledger counted in a title block. (2) Two rows of filters: status and type. (3) A live count, with a "Clear" button once a filter is on. (4) Pinned entries as a yellow note; Nova's carries the avatar, the compact byline and the stamp. (5) One group per status, headed by its stamp and a count in words ("4 verified studies"); verified entries are set larger. (6) "How to read a stamp" on the check field, with the key to the stamps as one sentence built from `statusText`, and links to the claim index, the blog and the house rules.
 
 **Copy.** `prototype/views/research.html` and the empty-state text in `prototype/js/views/research.js`.
 
-**Data.** All fields of `researchEntries`. An entry is pinned when `type` starts with `PINNED · `. Groups run `VRF REV ACT WIP PRP PLN`; a status not in that list is appended, so `DEP` needs no code change. Two pages without entries of their own, the claim index and the demo, hang under the HH benchmark entry from a small constant (`CHILDREN`). An entry that leads outside `/research` says where it goes.
+**Data.** All fields of `researchEntries`. An entry is pinned when `type` starts with `PINNED · `. Groups run `VRF REV ACT WIP PRP PLN`; a status not in that list is appended, so an entry marked `DEP` is grouped without a code change. The closing sentence uses a fixed list of six keys, so `DEP` must be added there. Two pages without entries of their own, the claim index and the demo, hang under the HH benchmark entry from a small constant (`CHILDREN`). An entry that leads outside `/research` says where it goes.
 
 **At phone width.** At 1000px the stamp moves above its rows. At 860px each filter is one row that scrolls sideways and the tally lies on its side. At 680px entries are one column.
 
@@ -410,7 +430,8 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 - [ ] Each filter chip shows how many entries it would leave, given the other filter.
 - [ ] A combination with no result names both filters and offers to keep either.
 - [ ] The claim index and the demo are reachable from here.
-- [ ] A new `type` or `status` in the data appears without a change to the page.
+- [ ] A new `type` or `status` in the data appears in the groups and the filters without a change to the page.
+- [ ] Status filters print the word; stamps print the key.
 
 ### 5.4 Claim index, `/research/hh-benchmark/claims`
 
@@ -458,11 +479,11 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 **Routes.** Plain reports: `ci-churn`, `cost`, `agent-role-intelligence`, `parallel-scouting`, `hh-benchmark`, `hh-benchmark/demo`. The compaction report brings its own tabs.
 
-**Structure.** (1) Heading area: title and deck, the kind of document, the report's own facts as a title block, links. (2) An optional block before the body: charts (`ci-churn`), the example run (`cost`), the video (`hh-benchmark`). (3) The body, with the margin rail. (4) The signature, when the page credits an author. (5) The closing sentence and a "Back" button.
+**Structure.** (1) Heading area. The title comes first at every width, then the deck; whatever else a page adds to its head follows them: the kind of document, the report's own facts as a title block, links. (2) An optional block before the body: charts (`ci-churn`), the example run (`cost`), the video (`hh-benchmark`). (3) The body, with the margin rail. (4) The signature, when the page credits an author. (5) The closing sentence and a "Back" button.
 
 **Compaction report.** It opens on the web view, with the PDF one press away. Below that: four numbers, three tabs, a jump list that rides in the margin from 1120px, then the report.
 
-**Copy.** Report prose is unchanged. Labels typed in capitals are set in sentence case.
+**Copy.** Report prose is unchanged. Labels typed in capitals are set in sentence case. Line breaks typed by hand into report and article titles are removed from the source, because the new face breaks and balances its own lines.
 
 **Data.** Markdown in `content/reports/**`; headings and facts are in each `page.tsx`.
 
@@ -470,22 +491,22 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 - Dollar prices that were read as mathematics are restored, and HTML comments no longer print.
 - A PROPOSED stamp is not painted in the verified colour.
-- Wide tables hold their first column, fade at the edge and say "Scroll sideways".
+- Wide tables hold their first column and fade at the edge. The "Scroll sideways" line above them is the shared `.scroll-cue`, which posts and the other reading pages use too.
 - Figures drawn in text are captioned as figures.
 - The external chart in `parallel-scouting` is redrawn for paper and moved beside the table it draws.
 
-**At phone width.** The title block drops under the deck at 900px, the rail disappears at 1120px, tables scroll in their frames, and statistic strips go to two columns at 860px.
+**At phone width.** The kind of document, the title block and the links drop under the deck at 900px, the rail disappears at 1120px, tables scroll in their frames, and statistic strips go to two columns at 860px.
 
 **Acceptance**
 
 - [ ] The words, numbers and tables of each report match the current page, checked by comparing extracted text.
 - [ ] Every table and diagram can be scrolled by keyboard where it overflows.
-- [ ] The compaction report shows readable text first, its view buttons carry `aria-pressed`, and its tabs respond to arrow keys.
+- [ ] The compaction report shows readable text first, and its PDF is not requested until someone asks for it. (In the prototype the live component still mounts on the PDF, and the browser cancels that request.) Its view buttons carry `aria-pressed`, and its tabs respond to arrow keys.
 - [ ] `parallel-scouting` has a way back to `/research`.
 
 ### 5.7 The two field manuals
 
-**Routes.** `/research/orchestration-guide` and `/research/agent-playbook`. Their page styling was being edited on the day this was written; take the current `prototype/css/views/guide.css` and `playbook.css` as the reference.
+**Routes.** `/research/orchestration-guide` and `/research/agent-playbook`. Their page styling is in `prototype/css/views/guide.css` and `playbook.css`.
 
 **Purpose.** Teach a method (how many agents a job needs) and offer a memory (rules written once).
 
@@ -541,12 +562,16 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 |---|---|
 | Nova | "Written by" Nova, Head Researcher, Gaia Research, with the chip "AI research agent"; "Editorial review" Marcus Tiongson, Founder |
 | Nova, then the founder | The same, with the founder in a "With" row |
-| The founder, then Nova | "Written by" the founder; "With" Nova and the chip; no review row, because the lead author is the reviewer |
+| The founder, then Nova | "Written by" the founder; "With" Nova and the chip |
 | The founder | "Written by" the founder |
+
+The order of names is the live page's, in the title block and in the signature. Wherever Nova is named as an author, the disclosure stands beside the name. Reports follow the same rule: the compaction and parallel-scouting reports print the "AI research agent" chip in their Authors row, and `agent-role-intelligence` already says "AI Head Researcher". The review row, and the review slip in the signature, print only when Nova is the sole or lead author. On today's posts that is 19 of the 20 that credit Nova; the exception is `parallel-cheap-scouting-frontier`, where the founder leads.
 
 **Figures.** 22 posts hold 56 inline drawings. Section 7.4 has the migration rules. `hooks/posts-a.js` and `hooks/posts-b.js` move specific labels that collided; those edits belong in the source SVG. A drawing with a phone version keeps both; one without scrolls inside its frame.
 
-**At phone width.** One column: title, title block, plate, body. Citations carry an inline status key in place of the rail.
+**Break marks.** The slot, pin, slot mark stands for a break in long reading. A break placed directly before a heading is dropped, because the heading draws its own rule.
+
+**At phone width.** One column: title, subtitle, deck, plate, title block, body, so the art is on the first screen. Citations carry an inline status key in place of the rail.
 
 **Acceptance**
 
@@ -564,11 +589,13 @@ These apply to every page and are not repeated: header, footer, companion, `id="
 
 **Copy.** `prototype/views/labs.html`.
 
-**Data.** The stamps "Live · Game", "Beta · Tool" and "Dev · Dashboard" and the Lab 001 numbers (49,687 and 29,040 characters, 41.6%) are typed in the prototype. Production reads the numbers from `content/reports/context-diet-lab-001/*.json`.
+**Interaction.** The hold button is the same control as the one on the home page, with one remembered choice for both (section 6.10).
+
+**Data.** The labels "Live · Game", "Beta · Tool" and "Dev · Dashboard" and the Lab 001 numbers (49,687 and 29,040 characters, 41.6%) are typed in the prototype. Production reads the numbers from `content/reports/context-diet-lab-001/*.json`.
 
 **Acceptance**
 
-- [ ] The hold button stops both drawings and reports its state; it is absent under reduced motion.
+- [ ] The hold button stops both drawings, reports its state and is remembered; it is absent under reduced motion.
 - [ ] The page says exactly what each lab sends to the server.
 - [ ] The Lab 001 numbers are not typed.
 
@@ -608,7 +635,7 @@ At 42% the guidance reads as a good place to start, not as a warning: 42 is 41.6
 
 **Purpose.** Play: fuse two skills and find the real ones.
 
-**Structure.** (1) The table: inventory, the Forge bar, the canvas as a sheet of paper, the canvas controls. (2) Three dialogs: welcome, credits, builders. (3) Below the game, open on the page: whether a fusion is a real skill, and five words people mix up.
+**Structure.** (1) The table: inventory, the Forge bar, the canvas as a sheet of paper, the canvas controls. (2) Three dialogs: "How to play", credits, builders. None opens by itself: a visitor arrives on the board, and what the live welcome dialog says is behind "How to play". (3) Below the game, open on the page: whether a fusion is a real skill, and five words people mix up.
 
 **Copy.** `prototype/views/labs-infinite-skill-craft.html` and the tooltips and toasts in its script. The attribution to Neal Agarwal and the takedown promise are kept and must stay.
 
@@ -630,11 +657,12 @@ At 42% the guidance reads as a good place to start, not as a warning: 42 is 41.6
 
 After each fusion the page sends `isc:fused` with the same payload as today. Dialogs are native `dialog` elements.
 
-**At phone width.** At 820px the inventory becomes a tray above the canvas that can expand, and lab and canvas controls share one menu. The table fills the height below the header.
+**At phone width.** At 820px the inventory becomes a tray above the canvas that can expand, and lab and canvas controls share one menu. The table fills the height below the header. On phones shorter than 660px the lab block gives way, so the two starting pieces have room.
 
 **Acceptance**
 
-- [ ] Progress saved before the redesign survives: the five `localStorage` keys keep their names (section 6.9).
+- [ ] The game opens on the board, with no dialog in front of it.
+- [ ] Progress saved before the redesign survives: the four `gaia.craft.*` keys keep their names (section 6.9).
 - [ ] The fusion count shows a server number above zero or no number. The invented 4,200 is gone.
 - [ ] A piece's details open from the keyboard.
 - [ ] A failed fusion says so, keeps both pieces and can be retried.
@@ -665,7 +693,7 @@ After each fusion the page sends `isc:fused` with the same payload as today. Dia
 
 **Structure.** (1) On the Heaven field: the move, one install command, the migration guide, and a "Change of address" card. (2) What changed, as one table. (3) Install, in three tabs: plugin, launchers, your own client. (4) What a summon does: three stacked layers, three steps, then the seven-rung line. (5) Two exits.
 
-**Copy.** `prototype/views/mcp.html`. **Do not ship its install facts as they stand**: section 10.1 lists four that the `gaia-skill-heaven` checkout contradicts.
+**Copy.** `prototype/views/mcp.html`. Its install facts are the live page's, carried over unchanged. Four of them disagree with the `gaia-skill-heaven` checkout. They are recorded in section 10.2 and deferred, so engineering ships them as they are and does not correct them on its own initiative.
 
 **Data.** None today. Page title and description move from selling the old package to announcing the move.
 
@@ -675,7 +703,7 @@ After each fusion the page sends `isc:fused` with the same payload as today. Dia
 
 **Acceptance**
 
-- [ ] Every command on the page has been run against the current plugin release.
+- [ ] Every command on the page matches the live page, unless the founder has scheduled the correction in section 10.2.
 - [ ] The page can be a server component except for the tabs and copy buttons.
 - [ ] Nothing presents stamp-gated routing as running, and no rung carries a count.
 
@@ -689,7 +717,7 @@ After each fusion the page sends `isc:fused` with the same payload as today. Dia
 
 **Acceptance**
 
-- [ ] An unknown address returns status 404 with header, footer and these links.
+- [ ] An unknown address returns status 404 with header, footer and these four links.
 - [ ] `/blog/skills-api-adoption` shows it until that draft is published or removed.
 
 ### 5.16 Error
@@ -717,14 +745,14 @@ The prototype prefixes its storage keys and one event with `gaia-proto` or `prot
 | Default | On. |
 | State | `data-light="on"` or `"off"` on `<html>`, saved in `localStorage` as `on` or `off`. If storage fails, the choice lasts for the page. |
 | Signal | A window event with `detail.on`, so drawn lines can redraw. |
-| Speed | `.anno` fades over `--d-2` (280ms). The hero crossfades over `--d-3` (560ms). |
+| Speed | `.anno` fades over `--d-2` (280ms). |
 
 **What it hides**
 
 | Page | Off |
 |---|---|
 | Any | Everything with `.anno`: opacity 0, `visibility: hidden`, no pointer events |
-| Home | The lab counted, the three slips, the tethers, the pencil lines under the three claims and the frame guide. The hero becomes the finished cut: night field, the painted lab plate, light text. |
+| Home | The title block, the three slips, the tethers, the pencil lines under the three claims and the frame guide. The sheet, Milim and the words stay exactly as they are; the three claims are still links, and their lines return on hover and focus. At 960px and below the hidden parts give up their space. |
 | Posts and reports | The receipts block, the tethers, and the inline status key on ledger citations. The section list stays. |
 | Claim index | The lines and dots of every tether. Stamps, notes, claims and records stay, set as a plain list. |
 | Infinite Skill Craft | The lab title block. |
@@ -737,7 +765,7 @@ The prototype prefixes its storage keys and one event with `gaia-proto` or `prot
 
 - Built on posts and plain reports when the page has three or more `h2` headings, or cites at least one ledger entry. Shown from 1120px.
 - Never built on the guide, the Playbook, the compaction report, the claim index or Nova's evaluations, which bring their own contents.
-- Column 17.5rem, sticky 6.75rem from the top, scrolling on its own when taller than the window less 8rem.
+- Column 17.5rem, sticky 1rem below the header (`calc(var(--bar-stuck) + 1rem)`), scrolling on its own when taller than the window less 8rem.
 - **Sections:** every second-level heading in reading order. Addresses are the heading in lower case, accents and punctuation removed, spaces to hyphens, cut at 80 characters, with `-2` added on a clash.
 - **Current section:** the last heading to enter the band between 18% and 30% of the window height carries `aria-current="location"`.
 - **Receipts:** every link in the body whose path, without hash or trailing slash, equals the `href` of a ledger entry. One slip per entry, in reading order: stamp, `shortName` or `title`, `action`.
@@ -746,7 +774,7 @@ The prototype prefixes its storage keys and one event with `gaia-proto` or `prot
 
 Both kinds are one SVG laid over the content with `aria-hidden="true"` and no pointer events. Stroke is `--blue`, 1.5px.
 
-**Home hero.** Claim 1 ties to slip 1, 2 to 2, 3 to 3.
+**Home hero.** Claim 1 ties to slip 1, 2 to 2, 3 to 3. The bindings are in section 5.1.
 
 | | |
 |---|---|
@@ -771,9 +799,9 @@ Both kinds are one SVG laid over the content with `aria-hidden="true"` and no po
 
 ### 6.4 Pegs, navigation and filters
 
-**Pegs.** Order: Skill Tree, Research, Skill Heaven. The outer two open in a new tab; Research is a link home with `aria-current="true"`. Their one-line roles ("the record", "the lab", "the runtime") hide at 720px. The strip is 30px tall, so its links miss the 44px floor on touch: extend each link's hit area to 44px without moving the bar.
+**Pegs.** Order: Skill Tree, Research, Skill Heaven. The outer two open in a new tab; Research is a link home with `aria-current="true"`. Their one-line roles ("the record", "the lab", "the runtime") hide at 720px. With a mouse on a window wider than 700px the strip is 30px tall. At 700px and below, and on any touch screen (`pointer: coarse`), it is 2.75rem tall, so each peg is a full-height target, and it scrolls away with the page while the navigation row stays (`top: -2.75rem`).
 
-**Navigation.** The current item is the first path segment. The header is sticky and 92px tall in all; section addresses clear it with a scroll margin of 6.5rem.
+**Navigation.** The current item is the first path segment. The header is sticky. With a mouse on a wide window it is 92px tall; on touch it is 106px at rest and 62px once the strip has gone. `--bar` and `--bar-stuck` hold those heights (section 3.1): read them for anything that fills the first screen or sticks under the header, and never type a height. Section addresses clear the header with a scroll margin of 6.5rem.
 
 **Filters**
 
@@ -812,9 +840,9 @@ Text after the status word becomes a note. A traced row whose note also contains
 
 ### 6.6 Video, commands and recordings
 
-**YouTube.** Nine posts carry a player. Until it is pressed the page shows a button with the video's title and the line "Plays from YouTube. Nothing loads from there until you press play." Pressing it inserts the original `iframe` with `autoplay=1` and moves focus to it. The benchmark's own video keeps `preload="none"` and its poster.
+**YouTube.** Nine posts carry a player. The frame's address is held back, so nothing is requested from the host before a press. Until then the page shows a button with the video's title and the line "Plays from YouTube. Nothing loads from there until you press play." Pressing it inserts the original `iframe` with `autoplay=1` and moves focus to it. The benchmark's own video keeps `preload="none"` and its poster.
 
-**Copy.** The label changes to "Copied" on pink for 1.8 seconds, then returns. If the clipboard refuses, it reads "Select and copy". The prototype does not announce the result to a screen reader, and production's `CopyCommand`, `CopyPrompt` and `CopyPage` do: keep their `role="status"` line in every copy button. A button always copies exactly the text beside it, without the `$` prompt.
+**Copy.** The label changes to "Copied" on pink for 1.8 seconds, then returns. If the clipboard refuses, it reads "Select and copy". Success and failure are both announced to a screen reader, through one polite status region in the prototype's shell. Production may use that, or keep the `role="status"` line its own copy components have, but every copy button must announce. A button always copies exactly the text beside it, without the `$` prompt.
 
 **Recordings.** Every looping GIF has a Pause button, and starts paused under reduced motion.
 
@@ -826,16 +854,24 @@ Two switches, both on at rest, place a marker in one of four quadrants and chang
 
 **Hero.** `MilimLive` with its live props: tooltips on, caption "Milim · Chief Capability Scout". `HeroMilimBridge` mounts after `.live-stage` exists. The orbit rings, sparks and reflection are hidden.
 
-**Companion.** The behaviour below is the shell's. Her component is not edited.
+**Companion.** The behaviour below is the shell's. Her component is not edited, apart from the one repair to `lib/pet-sprite.js` in section 10.1.
 
 | Rule | Detail |
 |---|---|
-| Docked at start | On the three labs at every width, and at 700px and below on every page except home |
+| Docked at start, tools and game | `/labs/context-diet`, `/labs/infinite-skill-craft`, `/labs/supabase`, at every width |
+| Docked at start, full-width reading | `/research/hh-benchmark/claims`, `/research/orchestration-guide`, `/research/agent-playbook`, `/research/context-compaction-phase-2`, at every width |
+| Docked at start, phones | At 700px and below, on every page except home |
+| Out at start | Everywhere else. She overlaps the right edge of wide pages, and the founder has accepted that. |
 | How | The shell presses her own minimise button once she exists, and records that it did |
-| Coming back | On a page where she should be out, she is restored only if the shell docked her |
-| Reader's choice | A real press on her minimise or restore button ends the shell's management. Her state is then left alone. |
-| First bubble on a phone | Hidden until the page has scrolled 160px |
-| Docked portrait | 4rem round, 3.25rem on phones |
+| Coming back | On a page where she should be out, she is restored only if the shell docked her, including after a reload |
+| Reader's choice | A real press on her own controls, by mouse, finger or keyboard, ends the shell's management, and the choice lasts across pages and reloads |
+| Called out where she would be docked | She stays out on every later page until the reader tucks her away |
+| Tucked away by hand | She stays tucked away on every page until the reader calls her out |
+| Called out where she would be out anyway | The next docked page still docks her, and leaving it brings her back |
+| Mouse on the docked portrait | A press that moves 6px or less brings her out; a longer one drags her. In the prototype the shell does this. In production it belongs in her own code (section 10.1). |
+| First bubble | Hidden at every screen size until the page has scrolled 160px |
+| Skill Tree scene | No bubble while the scene on the home page is on screen (`html[data-quiet="true"]`) |
+| Docked portrait | 4rem round. On phones 3.25rem, pinned to the bottom right corner. |
 
 What never changes: her artwork, animations and lines; dragging; arrow keys (8px, 24px with Shift); resizing from 0.35 to 1.15; her accessible name; her saved position; her reactions to `isc:fused` and `milim:page-event`; and that only one Milim is active at a time on home.
 
@@ -846,25 +882,30 @@ In production, write the shell as a small client component beside `MilimPet` in 
 | Production name | Prototype name | Holds |
 |---|---|---|
 | `gaia:light` (local) | `gaia-proto:light` | `on` or `off` |
+| `gaia:still` (local) | `gaia-proto:still` | `1` while the looping drawings are held |
 | `gaia:pet-auto-docked` (local) | `gaia-proto:pet-auto-docked` | `1` while the shell has docked her |
+| `gaia:pet-called-out` (local) | `gaia-proto:pet-called-out` | `1` while the reader has called her out where she would be docked |
 | `gaia:blog` (session) | `gaia-proto:blog` | search, category, sort, layout |
 | `gaia:research` (session) | `gaia-proto:research` | status, type |
 | `milim-pet:v1` (local) | the same | position, minimised, scale. Existing key; do not rename. |
-| `gaia.craft.cards.v1`, `gaia.craft.curses.v1`, `gaia.craft.canvas.v1`, `gaia.craft.builders.v1`, `isc-onboarded` (local) | `gaia-proto:isc:*` | The game. **Existing keys: do not rename, or players lose their progress.** |
+| `gaia.craft.cards.v1`, `gaia.craft.curses.v1`, `gaia.craft.canvas.v1`, `gaia.craft.builders.v1` (local) | `gaia-proto:isc:*` | The game. **Existing keys: do not rename, or players lose their progress.** |
+| `isc-onboarded` (local) | none | The live game's mark that the welcome dialog was seen. Nothing needs it once that dialog stops opening by itself. |
 | `gaia:light-change` (window event) | `proto:light` | `detail.on` |
 | `isc:fused`, `milim:page-event`, `milim:*` (window events) | the same | Unchanged |
 
 ### 6.10 Motion
 
-One easing, `cubic-bezier(0.16, 1, 0.3, 1)`, and three lengths: 160ms for colour and press, 280ms for small moves, 560ms for large fills.
+One easing, `cubic-bezier(0.16, 1, 0.3, 1)`, and four lengths: 160ms for colour and press, 280ms for small moves, 560ms for large fills, and 220ms for a stamp.
 
 | Authored move | Where | Length |
 |---|---|---|
 | A sheet settles: up 10px, from 40% opacity | Heading of a post or report; its plate 60ms later | 500ms; 600ms |
-| A stamp presses: scale down onto the page | `/mcp` "Moved"; Supabase status; a landed fusion | 420ms; 280ms; 420ms. The specimen shows 220ms. |
+| A stamp presses: scale down onto the page | `/mcp` "Moved"; Supabase status; a landed fusion; the review-loop simulator | `--d-stamp`, 220ms, in every place. The "New" label on a landed fusion presses at the same speed, holds, and is gone after 1.7s. |
 | A tether draws | Home hero | 1.1s |
 
-Also: the Skill Tree picture pans with the scroll where the browser supports `animation-timeline: view()`, and stays still elsewhere.
+Also: the Skill Tree picture pans from crown to roots with the scroll where the browser supports `animation-timeline: view()`, over the range `entry 5%` to `cover 46%`. Elsewhere it rests on the roots.
+
+**Holding the drawings still.** The small looping drawings (two labs and two on the Heaven line at home, two on `/labs`) run until someone presses "Hold the drawings still". The button reports its state, its label changes to "Let the drawings move", and the choice is remembered in `gaia:still`. One choice governs both pages, and the button is absent under reduced motion.
 
 **Reduced motion.** All animations and transitions drop to 1ms and one iteration; smooth scrolling is off; the live character and the flying clone are not shown; the poster stands in; the field manual and simulators rest in their resolved state. Content never waits for motion to appear.
 
@@ -947,9 +988,8 @@ Eighteen files in `prototype/fonts/`, 297 KB in all, each family in a `latin` an
 | M PLUS 1 Code | `m-plus-1-code-*`, variable | 400, 500 |
 
 - They must be self-hosted. Remove the Google Fonts `@import` from `app/globals.css`. Use `next/font/local`, or copy the files to `public/fonts/` with the declarations.
-- **`css/fonts.css` has a fault.** Five lines of leftover tool output sit between the blocks. The browser discards the block that follows each of the first four, so these four faces never load: the `latin-ext` files of Zen Kaku Gothic New 400, Literata italic 400, Klee One 600 and M PLUS 1 Code 400. Delete the five lines; do not copy the file as it is.
-- Bold code does not exist: `font-synthesis` is off and the heaviest declared weight is 500. Either add 700 or do not ask for it (`.mcp-move` does).
-- The families are under the SIL Open Font License. Its text must travel with the files, and it is not in `prototype/fonts/`.
+- Bold code does not exist: `font-synthesis` is off and the heaviest declared weight is 500. The `/mcp`, Playbook, guide and labs stylesheets ask for 700 on code in places. Either add 700 or do not ask for it.
+- The families are under the SIL Open Font License. Its text must travel with the files: copy the five licence files in `prototype/fonts/licenses/`.
 
 **Mathematics.** `app/layout.tsx` loads the KaTeX 0.18.4 stylesheet, while `rehype-katex` renders with its own copy, 0.16.47, whose class names differ. The prototype loads both. Production should resolve to one version. `components/GuideMathFigures.tsx` also imports `katex` directly, so check the guide's equations after the change.
 
@@ -980,20 +1020,20 @@ No existing test pins the new wording, so a green suite does not prove a page is
 | Prototype-only | Where |
 |---|---|
 | Footer line "Design prototype for founder review ..." | `index.html`. The production line is not written yet (section 12). |
-| Page title and description of the prototype | `index.html` |
+| Page title, description and `claude:search` tag of the prototype | `index.html` |
 | `#system` specimen | Not a public page |
 | "Prototype" note, the button that deals basic skills, the simulated discovery ledger, and the "needs the live forge" notice | Infinite Skill Craft |
 | "No live count here" | Infinite Skill Craft. Show the real count, or omit the row. |
 | "Preview a state" menus, sample rows and synthetic readings | Context Diet, Supabase Hub |
 | `gaia-proto:research-error` | `/research` |
-| The hand-written note that Gaia MCP's status is out of date | `home.js` and `research.js`. Remove it once the data is corrected (#374). |
-| Hash routing and `prototype/tools/shims/` | The whole prototype |
+| Hash routing, `prototype/tools/shims/` and `data-path` on links | The whole prototype |
+| The exported copy and the tool that writes it | `prototype/.export/`, `prototype/tools/export.mjs` |
 
 ## 8. Assets
 
 ### 8.1 Used as they are
 
-The live character file, its poster and runtime; the companion's sprite sheet; `three-names.png`; `north-star-live-lab-plate-v01.webp`; `milim-take-root-final.webp`; `context-diet-hero.webp`; `context-diet-token-compression-motif.webp`; the 25 editorial thumbnails; the six rank medallions; and the Nova avatar exports. `assets/brand/exports/nova-avatar/` is not under `public/`, so the 256 and 512px WebP files must be imported or copied. `three-names.webp` (336 KB) should be served in place of the PNG (2.3 MB), as the live page already does.
+The live character file, its poster and runtime; the companion's sprite sheet; `three-names.png`; `north-star-live-lab-plate-v01.webp`, now a plate in About's Research room; `milim-take-root-final.webp`; `context-diet-hero.webp`; `context-diet-token-compression-motif.webp`; the 25 editorial thumbnails; the six rank medallions; and the Nova avatar exports. `assets/brand/exports/nova-avatar/` is not under `public/`, so the 256 and 512px WebP files must be imported or copied. `three-names.webp` (336 KB) should be served in place of the PNG (2.3 MB), as the live page already does.
 
 ### 8.2 Asset tasks
 
@@ -1002,7 +1042,7 @@ The live character file, its poster and runtime; the companion's sprite sheet; `
 | Recut the slime logo | `gaia-slime-logo-transparent.png` is not a cutout: 73.7% of its pixels are semi-transparent near-black, and it shows as a grey square on paper. There is no vector version. | Uses the opaque `gaia-slime-logo.png` as a black tile with rounded corners |
 | Remove the dark fringe from the hero Milim | The rig's source layers carry black residue around the hair. Dark pages hid it. The fix belongs in the private `milim` repository; then run `sync-rive.mjs`. | Shows it |
 | Correct the hoodie print | It should read "DRAGONOID No. 1" | Shows it |
-| Redraw the three-names poster | "CAPABILITY LAYEM", two corrupted letters, "capabilities who ground ai skills", and Milim with magenta eyes | Shows it on About |
+| Redraw the three-names poster | "CAPABILITY LAYEM", two corrupted letters, "capabilities who ground ai skills", and Milim with magenta eyes | Shows it once, as a smaller plate in About's change log |
 | Approve the Nova avatar | The asset ledger says `candidate`, and no written visual specification exists. | Uses it on About, `/research`, Nova's page and every Nova signature |
 | Default social image | Home, `/research`, `/labs`, two labs, `/mcp` and most reports have none. The existing `research-og` art shows an off-model Milim. | None |
 | About's social image | It is the three-names poster | None |
@@ -1019,9 +1059,9 @@ State on 2026-12-25, from `working/inventory-prs.md`. **None of this is shipped.
 
 | Item | What it changes | How the design absorbs it |
 |---|---|---|
-| #374, ready, awaiting the founder | Adds the status `DEP` "DEPRECATED" and gives it to Gaia MCP | `.stamp[data-s="dep"]` exists. `/research` appends unknown statuses. The home tally uses a fixed order: add `DEP` at the end of it. Then remove the hand-written note. |
+| #374, ready, awaiting the founder | Adds the status `DEP` "DEPRECATED" and gives it to Gaia MCP | `.stamp[data-s="dep"]` exists. `/research` appends unknown statuses. The home tally already ends with `DEP`. The key sentence at the foot of `/research` needs `DEP` added (5.3). Until this merges, the entry prints `ACT`, as the data has it. |
 | #383, ready, awaiting the founder | Skill Tree links appear only when a skill has a `treeId`; new link formats; some builders lose their link | Skill rows take one, two or three links. Builder cards must hold without one. Read `treeUrl()`; never build an address from a slug. |
-| #342, draft, "Do not merge yet" | Gaia Reach: a `PAPER` type, the first `REV` entry, a paged paper reader, a 35-row claim ledger with four statuses of its own, and a post with no image | Stamps, types and image-less cards are ready. The claim ledger part fits, but its families need a second map. The reader needs `ReportFrame` at full width, without the rail. The pink stamp must not mark "31 of 35 claims verified" while the entry is in review. |
+| #342, draft, "Do not merge yet" | Gaia Reach: a `PAPER` type, the first `REV` entry, a paged paper reader, a 35-row claim ledger with four statuses of its own, and a post with no image | Stamps, types and image-less cards are ready. The claim ledger part fits, but its families need a second map. The reader needs `ReportFrame` at full width, without the rail. The pink `VRF` stamp must not mark "31 of 35 claims verified" while the entry is in review. |
 | #357, draft | A third evaluation on Nova's page | The bench log takes any number of dated reports (5.5) |
 | #349, draft, release hold | Arbor I campaign report, no route | Nothing. Do not build a page, a ledger row or a figure from it. |
 | #364, #365, #366, #373 | Nova's benchmark receipts, under review | Nothing. Do not show them as results. |
@@ -1034,78 +1074,78 @@ State on 2026-12-25, from `working/inventory-prs.md`. **None of this is shipped.
 | #50 | A manifesto and an email subscription on About | Not designed |
 | #337, #275, #220 and other content ideas | More posts and entries | Lists grow without layout change |
 
-## 10. Defects not to carry over
+## 10. Defects, and who may touch them
 
-Built from `working/FINDINGS.md`. **Redesign**: gone once the design is implemented as specified. **Campaign**: engineering must fix it. **Founder**: needs a ruling, or the author's hand.
+Built from `working/FINDINGS.md`. They fall into two groups with different rules.
 
-### 10.1 Product facts that have drifted
+- **Section 10.1: behaviour, markup and styling.** Either the redesign already fixes them or the campaign does.
+- **Section 10.2: contradictions and drift in data and published content.** The founder's instruction of 2026-12-26 is not to fix old data first. These are recorded for later. They are not part of the first engineering campaign, and engineering does not correct them on its own initiative. The new pages show each of them as the data has it.
 
-| | Defect | Who |
-|---|---|---|
-| [ ] | `/mcp` omits the step that adds the marketplace (`/plugin marketplace add gaia-research/gaia-skill-heaven`) | Founder confirms, then campaign |
-| [ ] | `/mcp` prints `/summon`; in Claude Code it is typed `/skill-heaven:summon` | Founder confirms, then campaign |
-| [ ] | `/mcp` says five launchers and lists five; there are six, with `agy-zero` | Founder confirms, then campaign |
-| [ ] | `/mcp` prints a server path that does not exist; the file is now `plugins/skill-heaven/mcp/skill-summon.mjs` | Founder confirms, then campaign |
-| [ ] | `data/mcp.ts` and the ledger say Gaia MCP is active | #374 for the ledger; campaign for `data/mcp.ts` |
-| [ ] | About calls Skill Heaven a prototype; `/mcp` says the plugin is released | Founder |
-| [ ] | The home page prints "HELL · GATED", against RATIFICATION N13(5) | Redesign, once the founder confirms |
-| [ ] | Labs copy says nothing leaves your machine; the game sends skill names, and the GitHub scan sends the address | Redesign |
-| [ ] | The HH benchmark is labelled verified while its text says "Not yet executed" in places | Founder |
-| [ ] | The six status words have no published definitions | Founder |
+### 10.1 Behaviour, markup and styling
 
-### 10.2 Published content that contradicts itself
-
-The redesign leaves published work alone, so these need its authors.
+**Redesign**: gone once the design is implemented as specified. **Campaign**: engineering must fix it.
 
 | | Defect | Who |
 |---|---|---|
-| [ ] | Claim index: typed tallies disagree with the tables; the chart says 22 rows | Redesign |
-| [ ] | Claim index: "NOT COMMITTED", "clean", "cited by path" and "unchanged by KC9" are never defined | Founder |
-| [ ] | Compaction report: "Abstract" and all eight receipts links lead nowhere; seven headings share the id `sec-results` | Campaign |
-| [ ] | Compaction report: Figure 1's caption disagrees with its data; Figure 2's label disagrees with its caption | Founder |
-| [ ] | `ci-churn`: charted costs sum to $5.50 against a stated $3.60 to 4.00; Figure 5 disagrees with the chart | Founder |
-| [ ] | `parallel-scouting`: an axis tick is off scale, and costs are a tenth of the table's | Founder |
-| [ ] | `parallel-scouting`: undefined arrow marker; `$K$` prints as typed | Campaign |
-| [ ] | `agent-role-intelligence`: a PROPOSED status in the verified colour | Redesign |
-| [ ] | `agent-role-intelligence`: the figure's formula omits "integration" | Founder |
-| [ ] | `hh-benchmark`: three relative links lead nowhere; an HTML comment prints as text | Campaign |
-| [ ] | `cost`: backticks print as typed | Campaign |
-| [ ] | One finished post, `skills-api-adoption`, has no page | Founder |
-| [ ] | "Architecture" and "Agent Architecture" look like one category | Founder |
-| [ ] | Four posts and the index disagree about the author, and three about the title | Founder |
-
-### 10.3 Behaviour
-
-| | Defect | Who |
-|---|---|---|
-| [ ] | Two KaTeX versions | Campaign |
 | [ ] | Archive filters miss most posts, and search matches almost anything | Redesign |
 | [ ] | Context Diet opens on a warning; a failed leaderboard reads as empty | Redesign |
 | [ ] | The game invents a fusion count of about 4,200 | Redesign |
+| [ ] | Labs copy says nothing leaves your machine; the game sends skill names, and the GitHub scan sends the address | Redesign |
 | [ ] | Supabase Hub copies a longer command than it shows, and misreports its own failure | Redesign |
+| [ ] | The home page prints "HELL · GATED", against RATIFICATION N13(5) | Redesign, once the founder confirms (section 12) |
+| [ ] | Claim index: the typed chart and tallies around the tables disagree with them | Redesign: the page counts its tables, and the tables are untouched |
+| [ ] | `agent-role-intelligence`: a PROPOSED status in the verified colour | Redesign |
 | [ ] | The compaction report opens on a PDF | Redesign |
-| [ ] | Its view buttons have no `aria-pressed` | Campaign; the prototype did not change this |
-| [ ] | The companion describes the retired server on `/mcp`, and cites figures no page supports | Founder; the lines are hers |
-| [ ] | Two companion maps point at pages that do not exist | Campaign, with a test edit |
 | [ ] | `/labs` and the benchmark demo have no links to them; there is no not-found page | Redesign |
-| [ ] | The sitemap lists 21 of 45 pages | Campaign |
-| [ ] | Typed glyphs stand in for icons, including "Copied ✓" | Campaign, following 7.6 |
-| [ ] | Page titles repeat "Gaia Research" on three pages | Campaign |
+| [ ] | The compaction report's view buttons have no `aria-pressed` | Campaign; the prototype did not change this |
+| [ ] | Compaction report: "Abstract" and all eight receipts links lead nowhere; seven headings share the id `sec-results` | Campaign |
+| [ ] | Orchestration Guide: the id `copy-harness-prompts` appears twice; the four pre-flight chips are toggles without `aria-pressed`; the contents bar on tablets may never stick (not verified) | Campaign |
 | [ ] | Tabs without arrow keys: the review simulator, the compaction report and the guide's three diagrams | Campaign |
+| [ ] | `hh-benchmark`: three relative links lead nowhere; an HTML comment prints as text | Campaign |
+| [ ] | Markup that prints as typed: `$K$` on `parallel-scouting`, backticks on `cost`, `\$` in the code block of `orchestrator-tax-cold-cache`, `**` in a figure of `context-compaction-curve` | Campaign |
+| [ ] | Drawing faults: an undefined arrow marker on `parallel-scouting`; a missing arrowhead and a label cut short on `daily-agent-radar-2026-07-24`; a badge over the "Zone 2" label on `dont-make-the-model-think-harder` | Campaign; no number, mark or word changes |
+| [ ] | Some figure labels render at 8 to 11px on a phone | Campaign, following 5.9 |
+| [ ] | Two KaTeX versions | Campaign |
+| [ ] | The benchmark's video has no caption track, and the compaction report's figures have no accessible names | Campaign |
+| [ ] | On the live site, clicking the docked companion with a mouse does not bring her out. Her drag handler captures the pointer, so the click never reaches the button. A tap and the keyboard both work. Found in Chromium; other browsers not tested | Campaign: in `lib/pet-sprite.js`, treat a press of 6px or less on the docked portrait as a restore, and keep dragging for a longer one. The prototype's shell already applies this rule from outside. It is the one change to her code that this design needs, because she now starts docked on seven pages |
+| [ ] | Two companion route maps point at pages that do not exist | Campaign, with a test edit |
+| [ ] | The sitemap lists 21 of 45 pages | Campaign |
+| [ ] | Typed glyphs stand in for icons inside live components, including "Copied ✓" | Campaign, following 7.6 |
+| [ ] | Page titles repeat "Gaia Research" on three pages | Campaign |
 
-### 10.4 Shortfalls in the prototype itself
+### 10.2 Data and published content: recorded, deferred
 
-Found while writing this document. Fix them; do not copy them.
+No one is assigned and nothing is scheduled. When the founder takes one up, it goes to the author of the page or the owner of the data.
 
-| | Shortfall | Resolution |
-|---|---|---|
-| [ ] | The home page's drawings (two labs, two on the Heaven line) loop for ever and cannot be stopped | Add the hold button from `/labs`, or stop them after one pass. WCAG 2.2.2 requires a way to stop. |
-| [ ] | Peg links are 30px tall on phones, report links 36px, the skip link 42px | Extend hit areas to 44px |
-| [ ] | Copy buttons say nothing to a screen reader | Keep production's status line (6.6) |
-| [ ] | Four font faces never load | Fix `fonts.css` (7.5) |
-| [ ] | On the game page two `h2` headings come before the `h1` | Put the `h1` first in the source; its place on the sheet is set by CSS |
-| [ ] | When the founder is the lead author, the title block omits the review row but the signature still prints the review slip | Omit it in both |
-| [ ] | Page-level styles leak: `[data-site]` rules in `about.css` are not scoped | Scope them |
+**The one to read first.** Figure 2 of `/blog/daily-agent-radar-2026-07-24` draws a larger gain than it prints. Against the chart's own gridlines, ALFWorld goes from about 58% to 97%, while the printed figures are 83.6% and 95.5%. All six tasks are affected (`working/FINDINGS.md` has the measurements). The prototype shows the chart as published, in new colours.
+
+| Where | What is recorded |
+|---|---|
+| `/mcp` | The step that adds the marketplace is missing (`/plugin marketplace add gaia-research/gaia-skill-heaven`) |
+| `/mcp` | It prints `/summon`; in Claude Code it is typed `/skill-heaven:summon` |
+| `/mcp` | It says five launchers and lists five; there are six, with `agy-zero` |
+| `/mcp` | It prints a server path that no longer exists; the file is now `plugins/skill-heaven/mcp/skill-summon.mjs` |
+| `data/mcp.ts` and the ledger | Gaia MCP is marked active, and `/mcp` says the package is decommissioned. Pull request #374 would change the ledger entry. Until it merges, every page shows `ACT` |
+| About and `/mcp` | One calls Skill Heaven a prototype, the other says the plugin is released. The stamp the new About prints is question 2 in section 12 |
+| HH benchmark | Labelled verified while its text says "Not yet executed" in places |
+| Ledger | The six status words have no published definitions |
+| Claim index | "NOT COMMITTED", "clean", "cited by path" and "unchanged by KC9" are never defined |
+| `cost`, `ci-churn` | They say "Install it with the Gaia CLI" above an `npx` command, and `cost` links to the Skill Tree for a skill marked as not in it |
+| About | Its revision date, 2026-07-29, is older than its newest dated entry |
+| Compaction report | Figure 1's caption disagrees with its data; Figure 2's label disagrees with its caption |
+| `ci-churn` | Charted costs sum to $5.50 against a stated $3.60 to 4.00; Figure 5 disagrees with the chart |
+| `parallel-scouting` | An axis tick is off scale, and costs are a tenth of the table's |
+| `agent-role-intelligence` | The figure's formula omits "integration" |
+| Orchestration Guide | The simulator shows two costs at once, $1.75 and about $2.40; a band labelled as over 60 minutes is drawn from 60 minutes of data |
+| `context-compaction-phase-2` | The post's title says 37 sessions; `data/blog.ts` and the related-post card say 48 |
+| `context-compaction-curve` | Three labelled values sit away from where the chart draws them |
+| `economics-of-agentic-work` | The 4x and 5x bars are about three times too long beside the 100x bar |
+| `context-ablation`, `rumination-index` | A figure label ends mid-phrase; a labelled peak sits above its curve |
+| Nova's evaluation 001 | It says the original result "remains below in the ledger", but that ledger is a linked folder on GitHub |
+| Archive and posts | Four posts and the index disagree about the author, and three about the title |
+| Categories | "Architecture" and "Agent Architecture" look like one category |
+| `skills-api-adoption` | A finished post with no page |
+| Companion's lines | They describe the retired server on `/mcp`, and cite figures no page supports |
 
 ## 11. Order of work and definition of done
 
@@ -1118,7 +1158,7 @@ The campaign lands on one integration branch and reaches `main` in one reviewed 
 3. **Templates.** `ArticleFrame` and `ReportFrame`, proven on one post by Nova, one by the founder, one co-written, and one plain report. The currency test passes here.
 4. **Pages.** The remaining posts and reports on the templates. Then home, About, both indexes, `/labs`, `/mcp`, not found and error. Then the three labs. Then the claim index, Nova's log, the compaction report and the two manuals.
 5. **Figures.** Post by post, then the components. Each compared by eye with the prototype.
-6. **Clean up.** Delete the old stylesheets, the unused component and the dead CSS. Complete the sitemap. Fix every item marked "Campaign".
+6. **Clean up.** Delete the old stylesheets, the unused component and the dead CSS. Complete the sitemap. Fix every item marked "Campaign" in section 10.1. Leave section 10.2 alone.
 7. **Verification.** Everything below, on the integration branch, before the founder's review.
 
 ### 11.2 Definition of done
@@ -1127,7 +1167,8 @@ The campaign lands on one integration branch and reaches `main` in one reviewed 
 
 - [ ] Every route matches the prototype at 1440 and 390px, with the switch on and off. Any difference is listed and approved.
 - [ ] Every checklist in section 5 passes.
-- [ ] The words, numbers, tables and links of all 25 posts and 11 research pages match the baseline. The only differences are the delivery fixes named here.
+- [ ] The words, numbers, tables and links of all 25 posts and 11 research pages match the baseline. The only differences are the delivery fixes named in section 5 and the markup repairs in section 10.1.
+- [ ] No item in section 10.2 has been changed, unless the founder has scheduled it. The ledger, the archive and `/mcp` print what the data and the live pages say, including `ACT` for Gaia MCP.
 - [ ] No colour, font or easing is typed outside the token file, apart from game and publication content.
 
 **Accessibility**
@@ -1137,7 +1178,7 @@ The campaign lands on one integration branch and reaches `main` in one reviewed 
 - [ ] Touch targets are at least 44 by 44px.
 - [ ] No page scrolls sideways at any width from 360 to 1600px.
 - [ ] Every page works by keyboard alone, and under reduced motion.
-- [ ] Anything that moves for more than five seconds can be stopped.
+- [ ] Anything that moves for more than five seconds can be stopped, and the choice to hold the drawings is remembered.
 
 **Engineering**
 
@@ -1151,39 +1192,28 @@ The campaign lands on one integration branch and reaches `main` in one reviewed 
 **Characters**
 
 - [ ] Milim: live character, poke, lines and hand-off work; reduced motion shows the poster.
-- [ ] The companion: every row in 6.8 holds, including after a reload and after a reader docks her by hand.
+- [ ] The companion: every row in 6.8 holds, including after a reload, and after a reader docks her or calls her out by hand with a mouse, a finger or the keyboard.
 - [ ] Nova: disclosed as an AI research agent in the title block of every post that credits Nova, on About, and on the evaluations page. The review line follows the rules in 5.9.
 
 ## 12. Decisions that are the founder's
 
-Questions 1 to 10 are from `working/STATUS.md` and 11 is from `working/surface-brief.md`. The rest came up while writing this.
+Most consequential first. Where the prototype already shows an answer, that answer stands if the founder agrees; rows 11, 13 and 16 have none to show. Three matters are settled and no longer asked: stamps print the short key alone, the companion may overlap wide pages, and old data is not corrected first.
 
 | # | Question | What the prototype does now |
 |---|---|---|
-| 1 | The live home page says "HELL · GATED", but RATIFICATION N13(5) says nothing on the line refuses. Drop it? | Dropped. About defines the same label but never prints it. |
-| 2 | Is "Open the ledger" the home page's main action, in place of "Read the blog"? | Yes; the blog is second |
-| 3 | May "MCP" and "Ledger" leave the navigation? Issue #244 is still open. | They have left |
-| 4 | Is Skill Heaven a prototype, experimental or released? | Uses the `WIP` stamp, "EXPERIMENTAL", on About |
-| 5 | One byline for Nova on every post, with the AI chip and your review line? | Yes. The live site names you as reviewer on 8 posts; the prototype does so on 19. Please confirm that you reviewed the others. |
-| 6 | May Nova's avatar appear on author surfaces? Its ledger status is `candidate`. | It appears |
-| 7 | Should About have "Who is in the lab", with one line naming Lucy? | Yes |
-| 8 | May the claim index's typed tally be replaced by one counted from its tables? | Replaced |
-| 9 | Who repairs the poster, the logo cutout and the hero's fringe, and must that happen before launch? | All three are shown as they are |
-| 10 | Should the Impeccable update stay in the same pull request as this campaign? | Not a design matter |
-| 11 | What replaces the Gaia MCP entry? | It stays, with a note that its status is out of date |
-| 12 | `assets/brand/BRAND.md` section 7.4 allows the full-colour mark on dark backgrounds only. Amend it for a light site? | The mark sits on its own dark tile. `PRODUCT.md` once ruled for obsidian canvases; the rewrite of 2026-12-25 drops that, so approving it settles the point. |
-| 13 | Which install facts on `/mcp` are right (10.1)? | Repeats the live page's |
-| 14 | What does the last line of the footer say in production? | A prototype notice. Nothing is proposed. |
-| 15 | Should Supabase Hub stay public and indexed? | Public, described as an internal tool |
-| 16 | Should the reviewer's name still link to your LinkedIn, as on seven live posts? | No link |
-| 17 | Should a filtered archive or ledger have an address that can be shared? | No. Filters last for the tab. |
-| 18 | May the companion's lines on `/mcp`, and the lines that cite unsupported figures, be rewritten? | Unedited |
-| 19 | Does the home page's single Playbook button satisfy issue #319, which asked for two? | One button, plus GitHub |
-| 20 | Is consent needed before Google Analytics loads? | Not addressed. The live site has none. |
-
-**Unfinished in the prototype when this was written**
-
-- The two field manuals and the last post figures were being edited that day. A version of all of them is in place, and page styles may still change. All 45 routes rendered at 1440 and 390px, with no script errors and no sideways scroll.
-- The rewrites of `DESIGN.md` and `PRODUCT.md` were new that day and not yet approved.
-- Phone layouts had not had a final design review.
-- `working/STATUS.md` lists the research ledger, Nova's page, the specimen and the not-found page as not built. All four are built.
+| 1 | Did you review every post that will now say so? Eleven of the twenty live posts that credit Nova carry no AI disclosure. The new byline adds it to all twenty, and prints your editorial review wherever Nova is the sole or lead author. | The review line is on 19 posts, against eight on the live site. On the other 11 it is a new public statement about you. |
+| 2 | Is Skill Heaven a prototype, experimental or released? | About stamps it `WIP`, experimental. `/mcp` keeps the live wording. |
+| 3 | The live home page says "HELL · GATED", but RATIFICATION N13(5) says nothing on the line refuses. Drop it? | Dropped. About defines the same label in its source but never prints it. |
+| 4 | May "MCP" and "Ledger" leave the navigation, and what replaces the Gaia MCP entry (issue #244)? | Both have left. The entry stays in the ledger as the data has it. |
+| 5 | Is "Open the ledger" the home page's main action, in place of "Read the blog"? | Yes; the blog is second. |
+| 6 | Must the poster, the logo cutout and the hero's dark fringe be repaired before launch, and by whom? | All three are shown as they are. |
+| 7 | May Nova's avatar appear on author surfaces? Its status in the asset ledger is `candidate`. | It appears on About, `/research`, Nova's page and every Nova signature. |
+| 8 | Should About have "Who is in the lab", with one line naming Lucy as Skill Heaven's guide? | Yes. |
+| 9 | May the claim index's typed tally be replaced by one counted from its tables? | Replaced. The tables are unedited. |
+| 10 | Should Supabase Hub stay public and indexed? | Public, described as an internal tool. |
+| 11 | Is consent needed before Google Analytics loads? | Not addressed. The live site asks for none. |
+| 12 | `assets/brand/BRAND.md` section 7.4 allows the full-colour mark on dark backgrounds only. Amend it for a light site? | The mark sits on its own dark tile. |
+| 13 | What does the last line of the footer say in production? | A prototype notice. Nothing is proposed. |
+| 14 | Should the reviewer's name still link to your LinkedIn, as on seven live posts? | No link. |
+| 15 | Does the home page's single Playbook button satisfy issue #319, which asked for two? | One button, plus GitHub. |
+| 16 | Should the Impeccable update stay in the same pull request as this campaign? | Not a design matter. |

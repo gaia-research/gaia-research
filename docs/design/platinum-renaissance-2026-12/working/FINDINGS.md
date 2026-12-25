@@ -47,6 +47,7 @@ The printed gain on ALFWorld is 12 points and the drawn gain is about 39. The pr
 - Supabase Hub: the "Validate Submission Schemas" button copies a longer command than it shows; when the health route itself fails the page reports the database as offline with a missing key, although nothing was learned.
 - Compaction report: opens on a PDF in an iframe instead of the report; the view toggle has no `aria-pressed`.
 - Mini Milim's speech-bubble lines for `/mcp` still describe the old package; two of her route maps point at routes that do not exist.
+- The live companion, once tucked away, cannot be brought back with a mouse: `onPointerDown` in `lib/pet-sprite.js` captures the pointer for every press, so the click never reaches the portrait's button. A tap and the keyboard work. The prototype's shell works around it; `HANDOFF.md` section 10.1 has the repair for her own code.
 - `/labs` has no inbound link and `/research/hh-benchmark/demo` has none either; there is no not-found page; the sitemap lists 21 of 45 pages.
 - Typed glyphs used as icons. The redesign draws the static ones; those inside live components, game pieces and published text (`Copied ✓`, `⧉`, `○`, `⚠`, `✗`, `❌`, `↺`, `->`) remain for engineering.
 - Orchestration Guide: `id="copy-harness-prompts"` appears twice (`page.tsx:195`, `CopyPage.tsx:140`); the four pre-flight chips are toggles without `aria-pressed` (`OrchestrationInteractiveDiagrams.tsx:372` to `:398`); the tablet contents bar is sticky inside a wrapper of its own height, so it probably never sticks.
@@ -56,7 +57,7 @@ The printed gain on ALFWorld is 12 points and the drawn gain is about 39. The pr
 - Figures and component styles carry about 240 one-off hex colours beyond the main palette; `prototype/tools/figure-palette.mjs` maps them by rule. White used as a surface must map to paper, not ink.
 - Tables: `overflow-wrap: anywhere` on cells splits words; scroll containers need `position: relative`; wide tables need a sticky first column and a visible scroll edge.
 - The code face lacks box-drawing glyphs; text diagrams fall back to a system monospace.
-- The companion: docked by default on tool and game pages, and on phones everywhere except home.
+- The companion: docked by default on the tool and game pages, on four full-width reading pages, and on phones everywhere except home.
 
 ## Added from the article passes
 
