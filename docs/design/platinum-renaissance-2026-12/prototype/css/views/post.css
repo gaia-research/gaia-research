@@ -269,7 +269,7 @@
 .legacy .pa .rlh-root[data-animate] .rlh-stamp-pop { animation: none; transform-box: view-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .legacy .pa .rlh-root[data-animate="true"] .rlh-lead-bob { animation: pa-bob 2.4s ease-in-out infinite; }
-  .legacy .pa .rlh-root[data-animate="true"] .rlh-stamp-pop { animation: pa-stamp 0.28s var(--ease) both; }
+  .legacy .pa .rlh-root[data-animate="true"] .rlh-stamp-pop { animation: pa-stamp var(--d-stamp) var(--ease) both; }
 }
 @keyframes pa-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
 @keyframes pa-stamp { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }

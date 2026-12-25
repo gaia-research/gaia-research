@@ -4,6 +4,8 @@
 // none of these pages re-renders except the copy-command strip, which is left alone.
 // Styles: css/views/report.css, scoped to the `.rpt` class set here.
 
+import { copyFrom } from "../../lib.js";
+
 const el = (tag, className, html = "") => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -143,21 +145,7 @@ export default function hook(page, ctx) {
     const head = el("div", "code-block-head", `<span class="rpt-code-label">${label}</span>${extra}<button type="button">${ctx.icon("copy")}<span data-copy-label>Copy</span></button>`);
     pre.before(wrap);
     wrap.append(head, pre);
-    const btn = head.querySelector("button");
-    let timer;
-    btn.addEventListener("click", async () => {
-      const text = btn.querySelector("[data-copy-label]");
-      try {
-        await navigator.clipboard.writeText(pre.innerText);
-        btn.dataset.done = "true";
-        text.textContent = "Copied";
-      } catch {
-        text.textContent = "Select and copy";
-      }
-      clearTimeout(timer);
-      timer = setTimeout(() => { delete btn.dataset.done; text.textContent = "Copy"; }, 1800);
-    });
-    offs.push(() => clearTimeout(timer));
+    head.querySelector("button").addEventListener("click", (e) => copyFrom(e.currentTarget, pre.innerText));
     return wrap;
   };
 

@@ -49,6 +49,31 @@ export const compactByline = (author) => {
   return author;
 };
 
+/** Say something to assistive technology through the shell's polite status region. */
+export const announce = (text) => {
+  const el = document.getElementById("route-status");
+  if (!el) return;
+  el.textContent = ""; // so the same words are read out again
+  setTimeout(() => { el.textContent = text; }, 40);
+};
+
+const copyTimers = new WeakMap();
+/** Copy text, and confirm it on the button's label and to a screen reader. */
+export async function copyFrom(btn, text) {
+  const label = btn.querySelector("[data-copy-label]");
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.dataset.done = "true";
+    if (label) label.textContent = "Copied";
+    announce("Copied to the clipboard.");
+  } catch {
+    if (label) label.textContent = "Select and copy";
+    announce("Copying was blocked. Select the text and copy it.");
+  }
+  clearTimeout(copyTimers.get(btn));
+  copyTimers.set(btn, setTimeout(() => { delete btn.dataset.done; if (label) label.textContent = "Copy"; }, 1800));
+}
+
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Run fn on the next frame after layout has settled (fonts included). */

@@ -77,7 +77,7 @@
   .legacy .web-single-column-container > * { grid-column: 1; min-width: 0; }
   .legacy .web-single-column-container > :is(.fig-stats, .report-tabs) { grid-column: 1 / -1; }
   .legacy .web-single-column-container > .report-jump-nav {
-    grid-column: 2; grid-row: 3 / span 4; align-self: start; position: sticky; top: 6.75rem; grid-template-columns: minmax(0, 1fr);
+    grid-column: 2; grid-row: 3 / span 4; align-self: start; position: sticky; top: calc(var(--bar-stuck) + 1rem); grid-template-columns: minmax(0, 1fr);
     max-height: calc(100vh - 8rem); overflow-y: auto; margin-top: clamp(2rem, 4vw, 3rem); scrollbar-width: thin;
   }
   .legacy .report-jump-pill { min-height: 2.25rem; }

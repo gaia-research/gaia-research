@@ -6,9 +6,9 @@
 .isc { position: relative; border-bottom: 1.5px solid var(--ink); }
 
 .isc-table {
-  display: grid; gap: 0 1.25rem;
+  position: relative; display: grid; gap: 0 1.25rem;
   grid-template: "inv forge" auto "inv sheet" minmax(0, 1fr) "inv foot" auto / 19.5rem minmax(0, 1fr);
-  height: calc(100svh - 5.3rem); min-height: 36rem;
+  height: calc(100svh - var(--bar)); min-height: 36rem;
   padding: 0 1.5rem 0 1.5rem;
 }
 
@@ -114,7 +114,7 @@
 .isc-sheet {
   grid-area: sheet; position: relative; min-height: 0; overflow: hidden;
   background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-sheet);
-  --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue); --bg: var(--paper);
+  --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue-ink); --bg: var(--paper);
 }
 .isc-pegs { position: absolute; left: 50%; top: 0.75rem; translate: -50% 0; display: flex; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
 .isc-pegs i { width: 2rem; height: 0.5rem; border-radius: var(--r-pill); background: var(--blue-wash); box-shadow: inset 0 0 0 1.5px var(--blue-soft); }
@@ -126,8 +126,9 @@
 .isc-corners i:nth-child(4) { right: 0.7rem; bottom: 0.7rem; border-left: 0; border-top: 0; }
 .isc[data-dragging="true"] .isc-corners i { border-color: var(--blue); }
 
-/* The title is printed on the sheet, and steps back once pieces are down. */
-.isc-print { position: absolute; z-index: 1; left: 1.75rem; top: 2.1rem; right: 1.75rem; pointer-events: none; }
+/* The title comes first in the source, is printed on the sheet, and steps back
+   once pieces are down. */
+.isc-print { grid-area: sheet; position: absolute; z-index: 1; left: 1.75rem; top: 2.1rem; right: 1.75rem; pointer-events: none; }
 .isc-print a { pointer-events: auto; }
 .isc-print a { position: relative; }
 .isc-print a::before { content: ""; position: absolute; inset: -0.75rem -0.25rem; }
@@ -185,7 +186,7 @@
 .isc-node:focus-visible { outline-offset: 2px; }
 
 /* One stamp. */
-.isc-node[data-landed] { animation: isc-press calc(420ms * var(--pace)) var(--ease); }
+.isc-node[data-landed] { animation: isc-press calc(var(--d-stamp) * var(--pace)) var(--ease); }
 .isc-stamp {
   position: absolute; right: -0.9rem; bottom: calc(100% - 0.45rem); display: inline-flex; align-items: center; gap: 0.3em;
   padding: 0.3rem 0.55rem; border: 1.5px solid var(--ink); border-radius: var(--r-chip); rotate: 5deg;
@@ -318,7 +319,7 @@
 /* On a phone the inventory is a tray above the sheet: pieces are pulled down
    onto the canvas, and the bottom corner stays free for the companion. */
 @media (max-width: 820px) {
-  .isc-table { position: relative; grid-template: "inv" auto "sheet" minmax(0, 1fr) "forge" auto / minmax(0, 1fr); padding-inline: 0.75rem; height: calc(100svh - 5.75rem); min-height: 31rem; }
+  .isc-table { position: relative; grid-template: "inv" auto "sheet" minmax(0, 1fr) "forge" auto / minmax(0, 1fr); padding-inline: 0.75rem; height: calc(100svh - var(--bar)); min-height: 31rem; }
   .isc-inv { padding-top: 0.5rem; }
   .isc-inv-head { align-items: center; gap: 0.35rem; }
   .isc-inv-head > div { flex: 1; min-width: 0; }
@@ -410,6 +411,15 @@
   .isc-empty-pair { align-items: flex-start; }
   .isc-big { padding-right: 1rem; }
   .isc-big:nth-child(2) { margin: 1.8rem 0 0 -3.3rem; padding: 0 0.6rem; }
+}
+/* Very short phones: the pieces keep the room, and the lab block gives way. */
+@media (max-width: 820px) and (max-height: 660px) {
+  .isc .isc-block { display: none; }
+  .isc-stage > .isc-empty { bottom: 0.9rem; }
+}
+@media (max-width: 340px) and (max-height: 660px) {
+  .isc-stage > .isc-empty { padding-top: calc(var(--fs) + 5.4rem); }
+  .isc-empty-more { display: none; }
 }
 @media (max-height: 620px) and (min-width: 821px) { .isc-title { font-size: 2.6rem; } }
 @media (hover: none) { .isc-mouse-only { display: none; } }

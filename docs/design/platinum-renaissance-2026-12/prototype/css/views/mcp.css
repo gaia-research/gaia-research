@@ -26,7 +26,7 @@
 .mcp-move code { font-size: 0.9375rem; }
 .mcp-move [data-row="old"] code { text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 500; color: var(--fg-2); }
 .mcp-move [data-row="new"] code { font-weight: 700; }
-.mcp-moved { position: absolute; right: 1.1rem; top: 5.2rem; padding: 0.3em 0.65em 0.34em; border-width: 2px; border-color: var(--violet-deep); color: var(--violet-deep); font-size: 1.0625rem; font-weight: 900; transform: rotate(-9deg); animation: mcp-press 0.42s var(--ease) 0.35s both; }
+.mcp-moved { position: absolute; right: 1.1rem; top: 5.2rem; padding: 0.3em 0.65em 0.34em; border-width: 2px; border-color: var(--violet-deep); color: var(--violet-deep); font-size: 1.0625rem; font-weight: 900; transform: rotate(-9deg); animation: mcp-press var(--d-stamp) var(--ease) 0.35s both; }
 @keyframes mcp-press { from { transform: rotate(-9deg) scale(1.5); opacity: 0.35; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 
 @media (max-width: 960px) {

@@ -99,7 +99,7 @@
 .read-tblock > dd { font-weight: 500; }
 .read-tblock .by-name { display: block; font-weight: 900; }
 .read-tblock .by-role { display: block; color: var(--ink-2); }
-.read-tblock .by-kind { display: inline-block; margin-top: 0.3rem; padding: 0.1em 0.5em 0.14em; border: 1.5px solid var(--blue); border-radius: var(--r-chip); color: oklch(0.42 0.19 258); font-weight: 700; background: var(--blue-wash); }
+.read-tblock .by-kind, .legacy .report-meta .by-kind { display: inline-block; margin-top: 0.3rem; padding: 0.1em 0.5em 0.14em; border: 1.5px solid var(--blue); border-radius: var(--r-chip); color: oklch(0.42 0.19 258); font-weight: 700; background: var(--blue-wash); }
 
 /* The live share control, seated in the title block. */
 .legacy .post-share { position: static; display: flex; gap: 0.5rem; z-index: auto; }
@@ -471,7 +471,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
 .read-rail { display: none; }
 @media (min-width: 1120px) {
   .read-rail { display: block; align-self: stretch; }
-  .read-rail-inner { position: sticky; top: 6.75rem; display: grid; gap: 1.75rem; max-height: calc(100vh - 8rem); overflow-y: auto; padding: 0 0.25rem 1rem 0; scrollbar-width: thin; }
+  .read-rail-inner { position: sticky; top: calc(var(--bar-stuck) + 1rem); display: grid; gap: 1.75rem; max-height: calc(100vh - var(--bar-stuck) - 2.25rem); overflow-y: auto; padding: 0 0.25rem 1rem 0; scrollbar-width: thin; }
   /* With a rail to tether to, citations do not need their inline stamp. */
   .legacy [data-rail-built="true"] a.cites-ledger::after { display: none; }
   html[data-light="off"] .legacy [data-rail-built="true"] a.cites-ledger::after { display: none; }

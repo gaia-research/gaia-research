@@ -13,7 +13,7 @@
 //   - copy buttons on code, scroll frames on wide tables, drawn icons where
 //     the source typed arrow glyphs;
 //   - the signature at the foot and the next sheet in the stack.
-import { data, esc, icon, stamp, posts, prefersReducedMotion, whenSettled } from "../lib.js";
+import { data, esc, icon, stamp, posts, prefersReducedMotion, whenSettled, copyFrom } from "../lib.js";
 import { hookFor } from "./hooks/index.js";
 
 const nova = data.nova;
@@ -22,9 +22,6 @@ const reviewer = nova.editorial.human_editorial_reviewer;
 
 // Pages that bring their own in-page navigation or run as a tool: no rail.
 const OWN_NAV = new Set(["research/orchestration-guide", "research/agent-playbook", "research/context-compaction-phase-2", "research/hh-benchmark/claims"]);
-
-/** Say something to assistive technology through the shell's polite status region. */
-const announce = (text) => { const el = document.getElementById("route-status"); if (el) el.textContent = text; };
 
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 80);
 
@@ -101,6 +98,7 @@ function signature(credits) {
         </div>
       </div>`);
   }
+  if (credits.founderFirst) cards.reverse(); // the same order as the title block
   return cards.length ? `<section class="read-signed" aria-label="Authorship">${cards.join("")}</section>` : "";
 }
 
@@ -152,20 +150,7 @@ function frameCode(scope) {
     head.innerHTML = `<span>${esc(lang || "text")}</span><button type="button">${icon("copy")}<span data-copy-label>Copy</span></button>`;
     pre.before(wrap);
     wrap.append(head, pre);
-    head.querySelector("button").addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      const label = btn.querySelector("[data-copy-label]");
-      try {
-        await navigator.clipboard.writeText(pre.innerText);
-        btn.dataset.done = "true";
-        label.textContent = "Copied";
-        announce("Copied to the clipboard.");
-      } catch {
-        label.textContent = "Select and copy";
-        announce("Copying was blocked. Select the text and copy it.");
-      }
-      setTimeout(() => { delete btn.dataset.done; label.textContent = "Copy"; }, 1800);
-    });
+    head.querySelector("button").addEventListener("click", (e) => copyFrom(e.currentTarget, pre.innerText));
   });
 }
 
@@ -352,6 +337,11 @@ export default async function init(root, { params, route }) {
     const authors = [...(head?.querySelectorAll(".report-meta div") ?? [])].find((d) => /Authors?/i.test(d.querySelector("dt")?.textContent ?? ""));
     const text = authors?.querySelector("dd")?.textContent ?? "";
     credits = { ...creditsFrom(text), nova: /\bNova\b/.test(text) || params.key === "research/nova-skill-evaluations" };
+    // A report that names Nova without saying Nova is an AI says so here, as every post does.
+    if (credits.nova && !/\bAI\b/.test(text)) {
+      [...(authors?.querySelectorAll("dd a") ?? [])].find((a) => /\bNova\b/.test(a.textContent))
+        ?.insertAdjacentHTML("afterend", ` <span class="by-kind">AI research agent</span>`);
+    }
     if (head) head.dataset.framed = "true";
   }
 

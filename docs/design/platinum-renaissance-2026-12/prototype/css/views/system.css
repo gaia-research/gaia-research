@@ -144,6 +144,7 @@
 .sys .go.out.is-hover .i { transform: translate(3px, -3px); }
 .sys .go.is-hover > span { text-decoration-color: currentColor; }
 .sys .btn.is-hover { background: color-mix(in oklch, var(--fg, var(--ink)) 9%, transparent); }
+.sys .field-milim .btn:not(.btn-primary, .btn-ink).is-hover { background: color-mix(in oklch, var(--paper) 24%, transparent); }
 .sys .btn.is-hover .i { transform: translateX(4px); }
 .sys .btn-primary.is-hover { background: oklch(0.72 0.2 355); }
 .sys .btn-ink.is-hover, .sys .field-milim .btn-primary.is-hover { background: oklch(0.32 0.03 300); }
@@ -178,7 +179,7 @@
 .sys-press { display: inline-block; }
 .sys-draw { width: 100%; max-width: 13rem; height: auto; }
 .sys-sheetlet.is-playing { animation: sheet-register 0.5s var(--ease) both; }
-.sys-press.is-playing { animation: sys-press 220ms var(--ease) both; }
+.sys-press.is-playing { animation: sys-press var(--d-stamp) var(--ease) both; }
 .sys-draw .is-playing path { animation: tether-draw 1.1s var(--ease) both; }
 @keyframes sys-press { from { transform: scale(1.25) rotate(-6deg); } to { transform: scale(1) rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) {

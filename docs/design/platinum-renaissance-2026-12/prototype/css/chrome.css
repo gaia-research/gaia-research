@@ -276,10 +276,16 @@ html[data-quiet="true"] .gaia-web-pet__bubble { visibility: hidden !important; }
   .gaia-web-pet__mini-sprite { left: -1.75rem; top: -0.05rem; transform: scale(0.54); }
 }
 
-/* On a phone the three pegs are full-height touch targets, and the strip
-   scrolls away with the page so the bar that stays is only the nav row. */
-@media (max-width: 700px) {
+/* On a phone, and on any touch screen, the three pegs are full-height targets,
+   and the strip scrolls away with the page so only the nav row stays. */
+@media (max-width: 700px), (pointer: coarse) {
   .pegbar-strip { min-height: 2.75rem; }
   .pegbar { top: -2.75rem; }
+}
+/* The header's height at rest, and what is left of it once the page has moved.
+   Anything that fills the first screen or sticks below the header reads these. */
+:root { --bar: calc(1.875rem + 3.75rem + 1.5px); --bar-stuck: var(--bar); }
+@media (max-width: 700px), (pointer: coarse) {
+  :root { --bar: calc(2.75rem + 3.75rem + 1.5px); --bar-stuck: calc(3.75rem + 1.5px); }
 }
 .proto-note { font-style: normal; opacity: 0.8; }

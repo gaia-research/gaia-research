@@ -101,6 +101,7 @@ a { color: inherit; text-decoration: none; }
 .btn:hover .i { transform: translateX(4px); }
 .btn.out:hover .i { transform: translate(3px, -3px); }
 .btn:hover { background: color-mix(in oklch, var(--fg, var(--ink)) 9%, transparent); }
+.field-milim .btn:not(.btn-primary, .btn-ink):hover { background: color-mix(in oklch, var(--paper) 24%, transparent); } /* ink over pink would fall under 4.5:1 */
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--pink); border-color: var(--ink); color: var(--ink); }
 .btn-primary:hover { background: oklch(0.72 0.2 355); }
@@ -260,8 +261,8 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 .callout .stamp { background: var(--paper); }
 .callout-title { font: 900 var(--t-title)/1.25 var(--f-form); }
 .callout p:not([class]) { font: 400 var(--t-body)/1.6 var(--f-read); }
-.callout[data-tone="plain"] { background: var(--paper-under); box-shadow: none; border: 1.5px solid var(--ink); --line: var(--rule); --bg: var(--paper-under); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --link: var(--blue); }
-.callout[data-tone="blush"] { background: var(--pink-wash); box-shadow: none; border: 1.5px solid var(--ink); --bg: var(--pink-wash); --line: oklch(0.84 0.07 350); --link: var(--blue); }
+.callout[data-tone="plain"] { background: var(--paper-under); box-shadow: none; border: 1.5px solid var(--ink); --line: var(--rule); --bg: var(--paper-under); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --link: var(--blue-ink); }
+.callout[data-tone="blush"] { background: var(--pink-wash); box-shadow: none; border: 1.5px solid var(--ink); --bg: var(--pink-wash); --line: oklch(0.84 0.07 350); --link: var(--blue-ink); }
 
 /* Code as it would be typed. */
 .code-block { position: relative; margin: 0; border: 1.5px solid var(--ink); border-radius: var(--r-chip); background: var(--paper-under); overflow: hidden; }
@@ -323,5 +324,6 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 250; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: var(--r-pill); font: 700 var(--t-form)/1.2 var(--f-form); text-align: center; animation: bubble-in 0.3s var(--ease) both; }
 
 /* Held still: every looping drawing stops on the frame it is on. */
-html[data-still="true"] :is(.play-test, .hh-test) * { animation-play-state: paused !important; }
+html[data-still="true"] :is(.play-test, .hh-test, .lbx-sheet) * { animation-play-state: paused !important; }
 .hold-motion { border: 0; background: none; padding: 0; min-height: 2.75rem; }
+@media (prefers-reduced-motion: reduce) { .hold-motion { display: none; } } /* nothing moves, so nothing to hold */

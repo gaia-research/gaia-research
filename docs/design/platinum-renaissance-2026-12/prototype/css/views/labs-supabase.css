@@ -42,7 +42,7 @@
 .sbl-press { display: grid; place-items: center; padding: 1rem; border-right: 1px solid var(--line); }
 .sbl-press .stamp { padding: 0.5em 0.8em 0.55em; border-width: 2px; font-size: 1.0625rem; }
 .sbl-press .stamp[data-s="off"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.sbl-press .stamp[data-pressed="true"] { transform: rotate(-4deg); animation: sbl-press var(--d-2) var(--ease) both; }
+.sbl-press .stamp[data-pressed="true"] { transform: rotate(-4deg); animation: sbl-press var(--d-stamp) var(--ease) both; }
 @keyframes sbl-press { from { opacity: 0.3; transform: rotate(-9deg) scale(1.45); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
 
 .sbl-log { display: flex; align-items: start; justify-content: space-between; gap: 0.25rem 2rem; padding-top: 0.5rem; }

@@ -1,8 +1,8 @@
 /* About: one system, three names. */
 
-[data-site="tree"] { --eco: var(--gold); }
-[data-site="research"] { --eco: var(--pink); }
-[data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
+[class*="about-"][data-site="tree"], [class*="about-"] [data-site="tree"] { --eco: var(--gold); }
+[class*="about-"][data-site="research"], [class*="about-"] [data-site="research"] { --eco: var(--pink); }
+[class*="about-"][data-site="heaven"], [class*="about-"] [data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
 
 .about-top-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .about-head { display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
@@ -56,7 +56,7 @@
 .about-loop-art marker path { fill: var(--blue); }
 .about-loop-art circle, .about-loop-art rect { fill: var(--eco); stroke: var(--ink); stroke-width: 1.5; transition: transform var(--d-2) var(--ease); transform-box: fill-box; transform-origin: center; }
 .about-loop-art text { font: 900 13px var(--f-form); fill: var(--ink); }
-.about-loop-art .loop-verb { font: 600 14px var(--f-note); fill: var(--blue); }
+.about-loop-art .loop-verb { font: 600 14px var(--f-note); fill: var(--blue-ink); }
 .about-loop-art .loop-note { font: 600 12px var(--f-note); fill: var(--ink-3); }
 .about-loop[data-lit="research"] .about-loop-art [data-site="research"] circle,
 .about-loop[data-lit="tree"] .about-loop-art [data-site="tree"] rect,

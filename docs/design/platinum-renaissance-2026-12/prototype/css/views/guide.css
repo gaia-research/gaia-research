@@ -497,15 +497,15 @@
     .report-head.og-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-areas: "copy ladder" "jump ladder"; grid-template-rows: auto 1fr; gap: clamp(1.75rem, 3vw, 2.5rem) clamp(2.5rem, 4.5vw, 4.25rem); }
     .report-head > .og-jump { align-self: end; }
     .guide-layout { grid-template-columns: minmax(0, 1fr) 15.5rem; gap: clamp(2.5rem, 4vw, 4rem); }
-    .guide-sidebar { top: 6.75rem; max-height: calc(100vh - 7.75rem); padding: 0 0.25rem 0 0; }
+    .guide-sidebar { top: calc(var(--bar-stuck) + 1rem); max-height: calc(100vh - var(--bar-stuck) - 2rem); padding: 0 0.25rem 0 0; }
   }
 
   /* ── Narrow: one bar under the header says where you are ───────────────── */
 
   @media (max-width: 1023px) {
     .guide-layout { display: flex; }
-    .guide-sidebar { position: sticky; top: 5.75rem; z-index: 6; margin: 0 calc(var(--gutter) * -1) 1.75rem; }
-    .report-body h3 { scroll-margin-top: 9.75rem; }
+    .guide-sidebar { position: sticky; top: var(--bar-stuck); z-index: 6; margin: 0 calc(var(--gutter) * -1) 1.75rem; }
+    .report-body h3 { scroll-margin-top: calc(var(--bar-stuck) + 4rem); }
     /* The production nav calls a section current once its heading passes 120px,
        which is behind this bar: the heading carries the difference as padding. */
     .report-body > h2, .report-body > .og-spec-banner + h2, .report-body > hr + h2 { scroll-margin-top: 7.35rem; padding-top: 2.6rem; }

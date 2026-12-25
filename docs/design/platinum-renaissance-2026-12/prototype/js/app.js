@@ -6,7 +6,7 @@
 // ("/research/hh-benchmark", "/#ledger"). The router maps each production path
 // to a prototype view, so the link inventory stays readable in the markup.
 
-import { data, posts, esc } from "./lib.js";
+import { data, posts, esc, copyFrom } from "./lib.js";
 
 const main = document.getElementById("main");
 const statusEl = document.getElementById("route-status");
@@ -92,32 +92,55 @@ const DOCKED_VIEWS = new Set([
 // everywhere except the home page, where the hero hands off to her.
 const isPhone = () => window.matchMedia("(max-width: 700px)").matches;
 const shouldDock = (view) => DOCKED_VIEWS.has(view) || (isPhone() && view !== "home");
-// Her own engine saves "minimised" in the browser. Whether this shell did the
-// docking is saved too, so a reload on another page brings her back, while a
-// visitor who tucked her away by hand stays undisturbed.
-const AUTO_DOCK_KEY = "gaia-proto:pet-auto-docked";
-const autoDocked = (on) => {
+// Her own engine saves "minimised" in the browser. Two more facts are saved here.
+// Whether this shell did the docking, so a reload on another page brings her
+// back. And whether the visitor called her out where she would be docked, so she
+// stays as they left her until they tuck her away again.
+const saved = (key) => (on) => {
   try {
-    if (on === undefined) return localStorage.getItem(AUTO_DOCK_KEY) === "1";
-    if (on) localStorage.setItem(AUTO_DOCK_KEY, "1"); else localStorage.removeItem(AUTO_DOCK_KEY);
+    if (on === undefined) return localStorage.getItem(key) === "1";
+    if (on) localStorage.setItem(key, "1"); else localStorage.removeItem(key);
   } catch { /* private mode */ }
   return on;
 };
+const autoDocked = saved("gaia-proto:pet-auto-docked");
+const calledOut = saved("gaia-proto:pet-called-out");
+let viewName = "home";
 function dockCompanion(view) {
+  viewName = view;
   const pet = document.querySelector(".gaia-web-pet");
   if (!pet) return;
   const docked = pet.dataset.minimized === "true";
   if (shouldDock(view)) {
-    if (!docked) { pet.querySelector(".gaia-web-pet__toggle")?.click(); autoDocked(true); }
+    if (!docked && !calledOut()) { pet.querySelector(".gaia-web-pet__toggle")?.click(); autoDocked(true); }
   } else if (docked && autoDocked()) {
     pet.querySelector(".gaia-web-pet__mini")?.click();
     autoDocked(false);
   }
 }
 // A real press on her own controls is the visitor's choice: stop managing it.
+const visitorMoved = (out) => { autoDocked(false); calledOut(out && shouldDock(viewName)); };
 document.addEventListener("click", (e) => {
-  if (e.isTrusted && e.target.closest?.(".gaia-web-pet__toggle, .gaia-web-pet__mini")) autoDocked(false);
+  if (!e.isTrusted) return;
+  if (e.target.closest?.(".gaia-web-pet__mini")) visitorMoved(true);
+  else if (e.target.closest?.(".gaia-web-pet__toggle")) visitorMoved(false);
 }, true);
+// Her drag handler captures the mouse, so a click on the docked portrait never
+// reaches its button (the live site has the same fault). Here a press that hardly
+// moves brings her out, and a longer one still drags her. A tap and the keyboard
+// already work. HANDOFF.md, section 10.1, has the repair for her own code.
+let press = null;
+document.addEventListener("pointerdown", (e) => {
+  const onPortrait = e.button === 0 && e.pointerType !== "touch" && e.target.closest?.(".gaia-web-pet__mini");
+  press = onPortrait ? { x: e.clientX, y: e.clientY } : null;
+}, true);
+window.addEventListener("pointerup", (e) => {
+  const from = press;
+  press = null;
+  if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) return;
+  visitorMoved(true);
+  document.querySelector('.gaia-web-pet[data-minimized="true"] .gaia-web-pet__mini')?.click();
+});
 
 // Her first speech bubble waits until the reader has started to scroll, so it
 // never covers the top of a page as it loads.
@@ -313,21 +336,9 @@ document.addEventListener("click", (e) => {
 
 // ── Copy buttons ─────────────────────────────────────────────────────────────
 
-document.addEventListener("click", async (e) => {
+document.addEventListener("click", (e) => {
   const btn = e.target.closest?.("[data-copy]");
-  if (!btn) return;
-  const text = btn.dataset.copy;
-  const label = btn.querySelector("[data-copy-label]");
-  try {
-    await navigator.clipboard.writeText(text);
-    btn.dataset.done = "true";
-    if (label) label.textContent = "Copied";
-    statusEl.textContent = "Copied to the clipboard.";
-  } catch {
-    if (label) label.textContent = "Select and copy";
-    statusEl.textContent = "Copying was blocked. Select the text and copy it.";
-  }
-  setTimeout(() => { delete btn.dataset.done; if (label) label.textContent = "Copy"; }, 1800);
+  if (btn) copyFrom(btn, btn.dataset.copy);
 });
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
@@ -338,7 +349,7 @@ loadMilim().then((islands) => {
   // The companion builds itself after mounting; dock it once it exists.
   let tries = 0;
   const settle = () => {
-    if (document.querySelector(".gaia-web-pet")) dockCompanion(location.hash.slice(1) || "home");
+    if (document.querySelector(".gaia-web-pet")) dockCompanion(resolve(location.hash.slice(1)).name);
     else if (++tries < 40) setTimeout(settle, 150);
   };
   settle();

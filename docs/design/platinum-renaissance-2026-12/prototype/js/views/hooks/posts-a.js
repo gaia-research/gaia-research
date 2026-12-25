@@ -7,6 +7,8 @@
 // Only static output is touched. The review-loop simulator and the GIF keep
 // their own state and are styled from css/views/post.css alone.
 
+import { copyFrom } from "../../lib.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 
 export default function hook(page, { key, icon }) {
@@ -99,18 +101,7 @@ function copyablePrompt(body, icon) {
   wrap.innerHTML = `<div class="code-block-head"><span>Prompt</span><button type="button">${icon("copy")}<span data-copy-label>Copy</span></button></div>`;
   quote.before(wrap);
   wrap.append(quote);
-  const btn = wrap.querySelector("button");
-  const say = btn.querySelector("[data-copy-label]");
-  btn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(quote.innerText.trim());
-      btn.dataset.done = "true";
-      say.textContent = "Copied";
-    } catch {
-      say.textContent = "Select and copy";
-    }
-    setTimeout(() => { delete btn.dataset.done; say.textContent = "Copy"; }, 1800);
-  });
+  wrap.querySelector("button").addEventListener("click", (e) => copyFrom(e.currentTarget, quote.innerText.trim()));
 }
 
 /** The wide drawing prints its legend across the axis titles. Give each its own line. */
