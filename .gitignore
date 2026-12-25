@@ -40,7 +40,17 @@ assets/workbench/
 .shots/
 
 # Impeccable skill scratch + Playwright screenshot output (keep the check scripts)
-.impeccable/
+# Impeccable: track the project's design context, ignore its runtime folders.
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/live/
+.impeccable/live/*
+!.impeccable/live/config.json
+!.impeccable/critique/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
 scripts/.visual-check/
 scripts/.visual-harness/
 scripts/.visual-audit/

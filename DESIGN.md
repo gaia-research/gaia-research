@@ -1,138 +1,281 @@
-# DESIGN.md — Gaia Research Visual Design Language
-
-> Brand personality, mascot guidelines, and the accessibility baseline live in [`PRODUCT.md`](PRODUCT.md). This document acts as the visual-token, layout, and styling specification.
-
-## Core Metaphor
-While `gaia-skill-tree` uses **The Hunter's Atlas** (scholarly serif meet retro pixel), `gaia-research` uses **The Cyber-Slime Laboratory**—a high-energy, technical research aesthetic inspired by Chief Scout Milim and the tactical fluid wisdom of Rimuru. It features sharp hairline grids, monospaced ledger tables, and high-impact color strikes.
-
+---
+name: Gaia Research
+description: The Light Table. Published work on backlit sheets, with the receipts showing through.
+colors:
+  paper: "oklch(0.985 0.004 250)"
+  paper-under: "oklch(0.955 0.009 250)"
+  ink: "oklch(0.23 0.022 300)"
+  ink-2: "oklch(0.42 0.026 290)"
+  ink-3: "oklch(0.50 0.03 282)"
+  rule: "oklch(0.86 0.028 250)"
+  pink: "oklch(0.67 0.22 355)"
+  pink-deep: "oklch(0.50 0.20 356)"
+  pink-wash: "oklch(0.945 0.036 352)"
+  blue: "oklch(0.55 0.19 256)"
+  blue-ink: "oklch(0.50 0.19 256)"
+  blue-soft: "oklch(0.80 0.085 248)"
+  blue-wash: "oklch(0.955 0.024 244)"
+  yellow: "oklch(0.905 0.158 98)"
+  yellow-edge: "oklch(0.80 0.15 92)"
+  night: "oklch(0.155 0.028 285)"
+  night-ink: "oklch(0.955 0.012 95)"
+  night-ink-2: "oklch(0.80 0.02 95)"
+  gold: "oklch(0.82 0.135 86)"
+  violet: "oklch(0.56 0.19 300)"
+  violet-wash: "oklch(0.948 0.034 302)"
+  fig-green: "oklch(0.52 0.13 155)"
+  fig-green-soft: "oklch(0.80 0.11 155)"
+  fig-green-wash: "oklch(0.945 0.045 155)"
+  fig-red: "oklch(0.56 0.21 28)"
+  fig-red-soft: "oklch(0.78 0.11 25)"
+  fig-red-wash: "oklch(0.945 0.035 25)"
+  fig-amber: "oklch(0.66 0.145 72)"
+  fig-violet-soft: "oklch(0.80 0.09 300)"
+  fig-rule-strong: "oklch(0.74 0.032 255)"
+typography:
+  display-1:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(2.6rem, 6.3vw, 6rem)"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "-0.012em"
+  display-2:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(2.05rem, 4.3vw, 3.9rem)"
+    fontWeight: 400
+    lineHeight: 1.06
+    letterSpacing: "-0.012em"
+  display-3:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(1.55rem, 2.7vw, 2.5rem)"
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: "-0.012em"
+  title:
+    fontFamily: "Zen Kaku Gothic New, system-ui, sans-serif"
+    fontSize: "1.3125rem"
+    fontWeight: 900
+    lineHeight: 1.22
+    letterSpacing: "-0.005em"
+  lede:
+    fontFamily: "Literata, Georgia, serif"
+    fontSize: "clamp(1.0625rem, 1.5vw, 1.3125rem)"
+    fontWeight: 400
+    lineHeight: 1.58
+  body:
+    fontFamily: "Literata, Georgia, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.68
+  form:
+    fontFamily: "Zen Kaku Gothic New, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Zen Kaku Gothic New, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.35
+  note:
+    fontFamily: "Klee One, Zen Kaku Gothic New, cursive"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  code:
+    fontFamily: "M PLUS 1 Code, ui-monospace, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.6
+rounded:
+  chip: "5px"
+  sheet: "8px"
+  frame: "16px"
+  pill: "999px"
+spacing:
+  gutter: "clamp(1.125rem, 4.2vw, 3.75rem)"
+  band: "clamp(4rem, 9vw, 8rem)"
+  page: "82.5rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.4rem"
+  button-primary-hover:
+    backgroundColor: "oklch(0.72 0.2 355)"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.4rem"
+  button-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "0.7rem 1.4rem"
+  stamp-verified:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+  stamp-active:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.chip}"
+  stamp-review:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+  slip:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    rounded: "2px"
+    padding: "0.85rem 1rem 0.95rem"
+  title-block:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "3px"
+  input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+    padding: "0.65rem 0.9rem"
+  command-strip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.code}"
+    rounded: "{rounded.chip}"
 ---
 
-## Color Palette
+# Design System: Gaia Research
 
-The color strategy uses a deep obsidian-midnight background, highlighted by **Milim Pink** (for high-energy callouts, hero states, and active items) and **Rimuru Blue** (for stable borders, standard navigation, and verification signals).
+## Overview
 
-### CSS Tokens (`tokens.css`)
+**Creative North Star: "The Light Table"**
 
-```css
-:root {
-  /* ── Core Backgrounds & Surfaces ───────────────────────── */
-  --bg: #05060a;               /* Deep Obsidian Midnight */
-  --surface: #0b0c13;          /* Dark Slate surface */
-  --border: #141624;           /* Tech Slate border */
-  --border-muted: #0d0f1a;     /* Faint grid line border */
-  
-  /* ── Typography & Ink ──────────────────────────────────── */
-  --text: #f0f1f5;             /* Ice White text */
-  --text-muted: #8c90aa;       /* Muted Steel Slate */
-  --text-dim: #545770;         /* Dim text for tabular headers */
-  
-  /* ── Milim Pink & Rimuru Blue Brand Colors ───────────────── */
-  --milim-pink: #ec4899;       /* Vibrant Hot Pink */
-  --milim-pink-rgb: 236,72,153;
-  --milim-pink-bg: rgba(236, 72, 153, 0.12);
-  --milim-pink-border: rgba(236, 72, 153, 0.35);
-  
-  --rimuru-blue: #38bdf8;      /* Slime / Sky Blue */
-  --rimuru-blue-rgb: 56,189,248;
-  --rimuru-blue-bg: rgba(56, 189, 248, 0.12);
-  --rimuru-blue-border: rgba(56, 189, 248, 0.35);
-  
-  /* ── Research Status Accents ───────────────────────────── */
-  --status-proposed: #545770;  /* Muted Slate */
-  --status-active: var(--rimuru-blue);
-  --status-review: #fbbf24;    /* Amber */
-  --status-verified: var(--milim-pink);
-}
-```
+The site is the lab's light table, made from the materials of hand-drawn animation. Pages are sheets of backlit paper registered on a peg bar. Milim is a cel laid over the sheet. Receipts are slips tethered to the claims they support, and the "Show the work" switch in the header shows or hides that working layer.
 
----
+It replaces the dark research console the site shipped before, and it also avoids the cream-and-serif look of a conventional lab page. The page is bright because its readers are at a desk in daylight.
 
-## Typography (Condensed & Expanded Play)
+The system is built as a prototype in `docs/design/platinum-renaissance-2026-12/prototype/`. `docs/design/platinum-renaissance-2026-12/prototype/css/tokens.css` holds the tokens, the stylesheets beside it hold the parts, and the prototype view at `#system` shows both. Production (`app/globals.css`) has not been migrated.
 
-The typography creates a striking contrast by mixing ultra-condensed and wide, expanded font styles, reflecting both technical structure and high-energy personality.
+**Key Characteristics:**
+- Near-white paper, near-black ink and 1.5px ink lines.
+- Three working colours taken from Milim, each with its own job.
+- Whole regions printed on one colour, not tinted cards.
+- Heavy gothic titles over a calm reading serif.
+- Metadata in ruled title blocks, status in stamps, proof in slips.
 
-| Context | Font Stack | Style | Vibe |
-|---|---|---|---|
-| **Display Headings (H1/H2)** | `Bebas Neue, Impact, sans-serif` | Ultra-condensed, tall, uppercase | Impactful, structured, punchy |
-| **Brand Wordmark** | `Syne, Arial, sans-serif` | Expanded, bold, geometric | Expressive, wide, modern |
-| **Body Copy / Prose** | `Manrope, Arial, sans-serif` | Geometric humanist sans, neutral | High readability, clean |
-| **Monospace / HUD** | `DM Mono, monospace` | Clean technical mono | Technical data logs |
+## Colors
 
-> **Shipped reality (July 2026).** The loaded stack in `app/globals.css` is the source of truth above: **Bebas Neue** carries display headings (`h1`/`h2`), **Syne** is reserved for the brand wordmark and the registry CTA, body copy is **Manrope**, and mono is **DM Mono**. This is a deliberate register split — the condensed Bebas display against the wide Syne wordmark is the "contrast is king" play from `PRODUCT.md`, and Manrope was chosen over Plus Jakarta Sans / Inter for its humanist warmth at body sizes. Earlier drafts of this table listed Syne as the hero display and Plus Jakarta Sans as body; those were exploratory. Do not "fix" the CSS back to them.
+Colours come from Milim's colour model, the paper she is drawn on, or a sibling product's room.
 
-### Typographic Hierarchy
-- **Hero Title (H1):** `clamp(3rem, 7vw, 6rem)`, `font-family: var(--font-display-wide)`, font-weight 800, line-height 0.95. Play with text capitalization and wide spacing.
-- **Section Heading (H2):** `clamp(2rem, 5vw, 3.5rem)`, `font-family: var(--font-display-condensed)`, letter-spacing `0.06em`, line-height 1.0.
-- **Sub-headings (H3):** `1.1rem`, `font-family: var(--font-mono)`, text-transform uppercase, tracking `0.1em`, color: `var(--rimuru-blue)`.
-- **Body Text:** `0.95rem`, line-height `1.6`, `font-family: var(--font-body)`.
-- **HUD Numbers / Stats:** `1.5rem` or higher, `font-family: var(--font-mono)`, color: `var(--milim-pink)`.
+### Primary
+- **Milim Pink** (`pink`): the lab's voice, the primary action, VERIFIED, and the current page. As text it is for display sizes only (3.2:1 on paper). `pink-deep` carries small pink text.
 
----
+### Secondary
+- **Pencil Blue** (`blue`): tethers, construction, focus rings, ACTIVE. `blue-ink` carries links and small text.
 
-## Research Status & Verification Chips
+### Tertiary
+- **Check Yellow** (`yellow`): the check sheet, receipts, notes, IN REVIEW, and the hover or "on" state of small controls.
 
-Papers, releases, and specifications use technical status badges with the following styles:
+### Neutral
+- **Animation Paper** (`paper`, `paper-under`): the ground, and the sheet beneath it.
+- **Hoodie Ink** (`ink`, `ink-2`, `ink-3`): text, secondary text, and labels. `rule` is the light printed line.
 
-| Status | Code | Color Token | Visual Styling |
-|---|---|---|---|
-| **Proposed** | `PRP` | `var(--status-proposed)` | Muted gray border, transparent background |
-| **Active** | `ACT` | `var(--rimuru-blue)` | Rimuru Blue border and subtle background glow |
-| **In Review** | `REV` | `var(--status-review)` | Amber border, high-visibility warning |
-| **Verified** | `VRF` | `var(--milim-pink)` | Milim Pink border, solid background, high-energy glow |
+### Sibling rooms and figures
+- **Night** and **Tree Gold** (`night`, `gold`) belong to the Skill Tree. **Heaven Violet** (`violet`, `violet-wash`) belongs to Skill Heaven.
+- `fig-*` colours show outcomes and warnings inside charts and diagrams only. Article figures may also use violet as a data colour.
 
----
+### Named Rules
+**The Field Rule.** A coloured region uses one of eight field classes: `field-paper`, `field-method` (blue wash), `field-check` (yellow), `field-milim` (pink), `field-blush` (pink wash), `field-heaven` (violet wash), `field-night` and `field-ink`. Text inside takes the field's own `--fg`, `--fg-2`, `--fg-3`, `--line` and `--link`, never a neutral grey.
 
-## Key UI Patterns
+**The Sibling Rule.** Gold and violet name the sibling product they belong to: its room, its peg, its sheet. The lab's own actions do not wear them.
 
-### 1. The Slime & Spark Nav Bar
-- Sits on a `1px` horizontal border of `var(--border)`. 
-- Features a stylized hexagonal lens mark in `var(--milim-pink)` and the wordmark in expanded `Syne`.
-- Left-to-right destination links are separated by thin vertical dividers.
-- Hovering over a nav item triggers a Rimuru Blue bottom slide-line, with a tiny spark icon or marker appearing next to the text.
+## Typography
 
-### 2. High-Contrast Layout Grid
-- Layouts are bounded by `1px` solid `var(--border-muted)` lines that form a structural canvas.
-- Sections utilize horizontal or vertical offset lines to emphasize asymmetry and energy.
-- Background features a faint grid paper pattern styled with `rgba(56, 189, 248, 0.02)` lines.
+**Display:** Dela Gothic One. **Form:** Zen Kaku Gothic New. **Reading:** Literata. **Note:** Klee One. **Code:** M PLUS 1 Code. All are self-hosted under the SIL Open Font License.
 
-### 3. LED Spark Lights
-- Inline circular lights (`.led`) are used to display research status or test verification.
-- Instead of simple static dots, verified items (`.led-verified`) pulse with a fast `1.2s` animation using `var(--milim-pink)` drop-shadows.
+### Hierarchy
+- **Display 1, 2, 3** (400): the opening claim, the heading of a sheet, a section inside it. Reading pages use Display for the title and for `h2`.
+- **Title** (900): the name of a note, a row or a notice.
+- **Lede and Body** (400): the serif, for anything read slowly. Articles set it at 1.0938rem on a 1.72 line in a 42rem column.
+- **Form and Label** (400 to 900): controls, tables, captions and metadata.
+- **Note** (600): a short pencil aside.
+- **Code** (400 to 500): commands, identifiers and measured values.
 
-### 4. Cyber-Slime Cards (`.ledger-card`)
-- **Background:** `var(--surface)`.
-- **Border:** `1px` solid `var(--border)`. Corner radius is a sharp `2px` or completely square `0px` to maintain a rigid blueprint layout.
-- **Accent Corner:** A small `4px x 4px` solid square in the top-right corner, colored in `var(--milim-pink)` or `var(--rimuru-blue)`, acting as a status stamp.
-- **Hover:** The border transitions to solid `var(--rimuru-blue)` and activates a soft back-glow.
+### Named Rules
+**The Sentence Case Rule.** Headings, labels and buttons are in sentence case. The exception is the status stamp, which prints the short key from `statusText` in `data/research.ts`, for example "VRF".
 
-### 5. Tactical Action Buttons
-- **Milim Action (Primary):** Solid `var(--milim-pink)` background, `var(--bg)` text, bold condensed `Bebas Neue`. Hover triggers a Rimuru Blue offset shadow: `box-shadow: 4px 4px 0px var(--rimuru-blue); transform: translate(-2px, -2px);`.
-- **Rimuru Outline (Secondary):** Transparent background, `1px` solid `var(--rimuru-blue)` border, `var(--text)` text. Hover fills the button with a soft `var(--rimuru-blue-bg)` tint.
+## Layout
 
----
+A page is a stack of full-width sheets. Each holds a shell of up to 82.5rem inside a fluid gutter, with a fluid band of space above and below. A sheet heading sits left, with its title block and onward link at the right.
 
-## Locked North Star Decisions — July 2026
+Reading pages are 67rem wide, with the title block beside the heading and, from 1120px, a 17.5rem margin rail for sections and cited receipts. At 1040px the navigation folds into a Menu button. At 960px the hero becomes one column, at 900px most paired columns do, and at 820px the sheet heading stacks. Wide tables scroll inside `.table-scroll`, not the page.
 
-These decisions supersede older exploratory planning notes where they conflict.
+## Elevation & Depth
 
-1. **Context Diet is the priority Lab / Benchmark.** Treat Context Diet as Lab 001 / Benchmark 001 and the first flagship interactive proof point for the Next.js site.
-2. **Gaia Skill Tree is considered complete for this planning phase.** The previous `/atlas` framing is no longer the main product priority; Gaia Skill Tree supersedes Atlas as the canonical registry/product destination.
-3. **Vercel is locked for deployment.** Design and implementation should assume Next.js App Router hosted on Vercel with preview deployments.
-4. **GitHub OAuth and Supabase are locked platform decisions.** Exact callback routes, profile schema, auth copy, and persistence details will land in future PRs.
-5. **Production social surfaces are Twitter/X, Reddit, and GitHub only.** Do not include Discord as a production CTA, footer link, or community icon.
-6. **Milim and Nova avatars are done.** Existing avatar assets should be treated as approved brand assets unless a later explicit art-direction pass requests variants.
-7. **Context Diet assets are mostly done.** Remaining design work should focus on production exports, responsive crops, UI integration pieces, and any missing commission-quality supporting assets.
+Depth means one sheet lies on another. Regions are flat and separated by colour or an ink line.
 
-## Asset Production & Commission Backlog
+### Shadow Vocabulary
+- **Slip** (`0 9px 14px -8px oklch(0.35 0.06 285 / 0.34), 0 2px 3px oklch(0.35 0.06 285 / 0.10)`): receipts and notes.
+- **Sheet** (`0 22px 30px -18px oklch(0.35 0.06 285 / 0.30), 0 3px 6px oklch(0.35 0.06 285 / 0.08)`): stacked sheets.
+- **Cel** (`drop-shadow(0 20px 14px oklch(0.30 0.07 290 / 0.22))`): the hero Milim.
 
-Canonical working list: [`docs/plans/north-star-decisions-and-asset-commission.md`](docs/plans/north-star-decisions-and-asset-commission.md).
+### Motion
+Moves use exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`) at 160, 280 or 560ms. A sheet settles onto the pegs and a tether draws once. Small pencil tests on the home and labs pages loop, and a "Hold the drawings still" control stops them. Under `prefers-reduced-motion`, animations and transitions drop to 1ms and run once.
 
-Priority asset groups:
+## Shapes
 
-- Context Diet hero, Lab 001 / Benchmark 001 badge, token-compression motif, prompt analyzer UI support art, benchmark result icons, OG/social card, and empty/loading/error-state illustrations.
-- Production exports for existing hero, OG, avatar, favicon, app icon, and PWA assets.
-- Production Gaia Research logo lockup as vector SVG.
-- Homepage support assets: reusable hero overlays, lab grid layers, gateway art, ledger icons, and Milim Directive console accents.
-- Social assets for Twitter/X, Reddit, and GitHub only.
+Lines are 1.5px ink for frames and 1px `rule` inside them. Paper things are nearly square (2 to 3px), controls and stamps are 5px, framed figures and sheets 8px, and buttons are pills. The recurring marks are the peg mark (slot, pin, slot) and the two corner brackets that register a plate.
 
-All commission work must preserve originality, avoid direct character/IP copying, avoid rasterized UI text for core site content, and provide responsive production-ready exports.
+## Components
+
+### Buttons
+Ink line, flat paint, at least 3rem tall. Pink is the primary; the others are outlined or ink. On `field-milim` the primary turns ink, and on `field-night` it turns gold. Hover shifts the paint and leans the arrow, active drops 1px, disabled is 45% opacity, and focus is a 3px ring offset 3px (blue; ink on yellow and pink; gold on night and ink).
+
+### Links
+`.link` is a 1.5px underline that darkens on hover. `.go` adds an arrow, forward for internal links and diagonal for external ones.
+
+### Status stamps
+A bordered chip that prints the short key alone, for example "VRF". The word it stands for is the tooltip and the spoken name, and the counted title block on a ledger page spells it out once ("VRF: 4 verified"). A scope that narrows the claim, such as "Arc I", is printed beside the stamp. Verified is pink, active blue, in review yellow, experimental blue wash, proposed outlined, planned dashed.
+
+### Title block
+A ruled two-column list (`.tblock`) for dates, bylines, counts and status. It takes the colours of the field under it.
+
+### Receipt slip and callout
+Yellow notes with the slip shadow. A slip links to evidence. A callout holds a warning or aside and has `plain` and `blush` variants.
+
+### Plate
+A painted image with corner brackets. A post without art shows the peg mark.
+
+### Tables, commands and forms
+Tables are ruled rows with tabular figures. Command strips and code blocks carry a copy button that turns pink when it has worked. Inputs have a visible label, a 1.5px ink border and a written error. The selected tab or segment is filled with ink.
+
+### Navigation
+The ink strip at the top is the peg bar. Its three pegs are the ecosystem switch: Skill Tree (gold), Research (pink, the centre pin) and Skill Heaven (violet). Below it are the wordmark, the page links and the switch.
+
+### Show the work
+The switch toggles the `.anno` layer: tethers, receipts and counts. With it off, every page is the same bright sheet without that layer.
+
+### The two Milims
+The hero character and the page companion are the production components, unedited; only their surroundings are styled. The companion starts docked as a round portrait on tool and game pages, and on phones everywhere except the home page, so it does not cover a control. A visitor's own choice to tuck it away or bring it out is kept.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** give each task one primary button. A sheet that offers two labs gives one to each.
+- **Do** put section metadata in a title block beside the heading, or in the running copy.
+- **Do** print a status as its short key alone, never key and word together, and keep the word in the tooltip and the spoken name. Colour is never the only carrier.
+- **Do** keep anything needed to read or act out of the `.anno` layer.
+- **Do** keep small text at 4.5:1 or better by using `pink-deep`, `blue-ink` and the field's own text colours.
+- **Do** draw icons from the one symbol set in `docs/design/platinum-renaissance-2026-12/prototype/index.html`: 24 by 24, 1.9 stroke, round caps.
+
+### Don't:
+- **Don't** place a small label above a sheet heading.
+- **Don't** use the code face as decoration. It is for commands, identifiers and measured values.
+- **Don't** use gradient text, glass, or hard offset shadows.
+- **Don't** put a decorative grid or stripe pattern behind a page.
+- **Don't** set display type above 6rem, or round a card beyond 16px.
+- **Don't** redraw, recolour or rewrite Milim to fit a page.

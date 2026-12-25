@@ -86,7 +86,7 @@ bash <(curl -sL https://raw.githubusercontent.com/gaia-research/skill-context-di
 | Path | Purpose |
 | :--- | :--- |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Complete system architecture, tool pathways, OAuth/Supabase blueprint. |
-| [`PRODUCT.md`](PRODUCT.md) | Strategic goals, brand voice (Milim's high-energy academic style), audience profiles. |
+| [`PRODUCT.md`](PRODUCT.md) | Users, purpose, positioning, constraints, brand commitments and product principles. |
 | [`DESIGN.md`](DESIGN.md) | Visual system tokens, colors, typography, interactive patterns. |
 | [`CONSOLIDATION_PRD.md`](CONSOLIDATION_PRD.md) | Phased roadmap for merging the Research web interface with the Skill Tree ledger. |
 | [`CLAUDE.md`](CLAUDE.md) | Guidance for Claude Code / agent sessions working in this repo. |
@@ -103,16 +103,9 @@ bash <(curl -sL https://raw.githubusercontent.com/gaia-research/skill-context-di
 
 ---
 
-## 🎨 Visual Design: The Cyber-Slime Laboratory
+## Visual design: The Light Table
 
-Gaia Research embraces a high-impact, technical aesthetic featuring:
-*   **The Slate-to-Obsidian Canvas:** Sleek, high-contrast dark surfaces.
-*   **Brand Highlights:** Vibrant **Milim Pink** (`#ec4899`) for actions and verified states, contrasted with **Rimuru Blue** (`#38bdf8`) for borders and stable navigation.
-*   **Bold Typography:** Punchy, ultra-condensed Bebas Neue headings balanced by geometric body text and monospaced HUD readouts.
-
-For implementation details, see [`DESIGN.md`](DESIGN.md) and [`PRODUCT.md`](PRODUCT.md).
-
----
+Pages are sheets of bright animation paper on a peg bar. Pink is the lab's voice, blue is the pencil line, yellow is the check sheet, and ink is text. Receipts are tethered to the claims they support. The system is specified in [`DESIGN.md`](DESIGN.md) and prototyped in [`docs/design/platinum-renaissance-2026-12/`](docs/design/platinum-renaissance-2026-12/); the production app has not been migrated to it yet.
 
 ## 🚀 Running Scripts
 
