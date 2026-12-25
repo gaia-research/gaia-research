@@ -3241,6 +3241,26 @@
       "derivatives": [
         "public/assets/milim-dots-laundromat-editorial-thumbnail.webp"
       ]
+    },
+    {
+      "id": "sprite-stacking-signal-diagram",
+      "path": "assets/svg/sprite-stacking-signal-diagram.svg",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; original code-native technical illustration; sprite stacking method credited to Daniel White",
+      "alt": "Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background.",
+      "sha256": "31fb893346701fe315c7a18afeac12e84b3d8816db6f1a50e21175d7378ae129",
+      "bytes": 7418,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/sprite-stacking-signal-diagram.svg"
+      ],
+      "notes": "Schematic, exaggerated lift for clarity; not generated character art, upstream output, or benchmark."
     }
   ]
 }
