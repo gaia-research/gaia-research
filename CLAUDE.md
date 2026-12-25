@@ -163,7 +163,7 @@ The CI workflow (`.github/workflows/craft-ci.yml`) pins **Node 22** (`node-versi
 
 ## Brand & Voice
 
-`PRODUCT.md` and `DESIGN.md` define the mascot voice (Milim — high-energy, playful-rigorous) and the visual system (Milim Pink `#ec4899`, Rimuru Blue `#38bdf8`, obsidian dark canvas, Bebas Neue + Syne typography). Copy and UI work in this repo should match that register; the ledger-side (`/atlas` in the future app) uses a more solemn palette per `CONSOLIDATION_PRD.md`.
+`PRODUCT.md` defines the brand commitments and the voice (Milim is high-energy and playful-rigorous, and her voice is kept to her own lines). `DESIGN.md` defines the visual system, The Light Table; its tokens are in `docs/design/platinum-renaissance-2026-12/prototype/css/tokens.css`. Until the production migration lands, `app/globals.css` still carries the previous system, archived in `docs/design/archived/`. Copy and UI work in this repo should match that register; the ledger-side (`/atlas` in the future app) uses a more solemn palette per `CONSOLIDATION_PRD.md`.
 
 ## Image Generation & Asset Production
 
