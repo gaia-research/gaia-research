@@ -1,7 +1,7 @@
 /* Supabase hub ( /labs/supabase ): a dense, calm console. The one flourish is
    the status stamp, pressed onto the end of the health row. */
 
-.sbl { --clear: 0px; }
+.sbl { --clear: 0px; --sbl-err: oklch(0.45 0.19 25); --sbl-type: oklch(0.47 0.19 257); }
 /* The docked companion stands about 11rem in from the right of the window. Where
    there is room, the console stops short of her, so she never covers a control. */
 @media (min-width: 1101px) { .sbl { --clear: max(0px, min(41.25rem, 50vw - var(--gutter)) - 50vw + 12.25rem); } }
@@ -19,13 +19,8 @@
 .sbl-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin: 1.75rem 0 1.25rem; }
 .sbl-controls .btn { min-width: 14.5rem; }
 .sbl-controls .btn:hover .i { transform: none; }
-.sbl-preview { width: min(100%, 19rem); }
-.sbl-preview label { font-weight: 500; color: var(--fg-3); }
-.sbl-preview .input { min-height: 2.75rem; border-style: dashed; }
 
 .sbl-health { border-block: 1.5px solid var(--ink); }
-.sbl-sample { padding: 0.6rem 1rem; background: var(--yellow); border-bottom: 1px solid var(--yellow-edge); font: 500 var(--t-form)/1.45 var(--f-form); color: var(--ink); }
-.sbl-sample b { font-weight: 900; }
 .sbl-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: stretch; }
 .sbl-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sbl-metric { padding: 1rem 1rem 1.05rem; border-right: 1px solid var(--line); min-width: 0; min-height: 6.6rem; }
@@ -36,7 +31,7 @@
 .sbl-metric dd i { font: 500 var(--t-label)/1 var(--f-form); color: var(--fg-3); }
 .sbl-metric dd small { display: block; margin-top: 0.35rem; font: 500 0.75rem/1.4 var(--f-form); color: var(--fg-2); }
 .sbl-metric .is-none { font-size: var(--t-form); font-weight: 500; color: var(--fg-3); }
-.sbl-metric .is-err { color: oklch(0.45 0.19 25); }
+.sbl-metric .is-err { color: var(--sbl-err); }
 .sbl-metric .skeleton { width: 5rem; max-width: 100%; height: 1.5rem; }
 
 .sbl-press { display: grid; place-items: center; padding: 1rem; border-right: 1px solid var(--line); }
@@ -60,8 +55,8 @@
 .sbl-table thead th { padding-block: 0.5rem; }
 .sbl-table code { font-size: 0.875rem; }
 .sbl-table tbody th { overflow-wrap: anywhere; }
-.sbl-table tbody th code { font-weight: 700; }
-.sbl-table .is-type { font-weight: 500; color: oklch(0.47 0.19 257); }
+.sbl-table tbody th code { font-weight: 500; }
+.sbl-table .is-type { font-weight: 500; color: var(--sbl-type); }
 .sbl-master { min-width: 60rem; }
 .sbl-master th, .sbl-master td { padding-block: 0.3rem; }
 .sbl-master th code { font-size: 0.9375rem; }
@@ -98,6 +93,8 @@
 .sbl-code .code-block { margin-top: 0.7rem; }
 .sbl .code-block-head > code { min-width: 0; padding-block: 0.5rem; font: 500 var(--t-label)/1.4 var(--f-code); overflow-wrap: anywhere; }
 .sbl .code-block-head button { flex: none; min-height: 2.75rem; }
+.sbl .code-block-head button[data-kind="sql"] > span::after { content: " SQL"; }
+.sbl .code-block-head button[data-kind="snippet"] > span::after { content: " snippet"; }
 .sbl-back, .sbl-more { display: none; }
 
 .sbl-cli { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 1.5rem; margin-top: 1.5rem; }
@@ -114,9 +111,9 @@
 @media (max-width: 1100px) {
   .sbl-row { grid-template-columns: 1fr; }
   .sbl-press { place-items: center start; padding: 1.1rem 1rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
-  .sbl-health[data-sample="false"] .sbl-press, .sbl-health[data-sample="false"] .sbl-metric:first-child { padding-left: 0; }
+  .sbl-press, .sbl-metric:first-child { padding-left: 0; }
   .sbl-code, .sbl-cli { grid-template-columns: minmax(0, 1fr); }
-  .sbl-what { display: none; }
+  .sbl .code-block-head button[data-kind] > span::after { content: none; }
   .sbl .code-block-head { padding-right: 0; }
   .sbl .code-block-head button { padding-inline: 0.4rem; }
 }
@@ -124,12 +121,10 @@
   .sbl-inspector-head { grid-template-columns: 1fr; }
   .sbl-inspector-side { display: flex; flex-wrap: wrap; align-items: center; }
   .sbl-controls { display: grid; grid-template-columns: 1fr; margin-top: 1.4rem; }
-  .sbl-preview { width: 100%; }
 
   /* The health row turns into a ruled list with the stamp on top. */
   .sbl-metrics { grid-template-columns: 1fr; }
-  .sbl-metric { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: baseline; min-height: 0; padding: 0.55rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
-  .sbl-health[data-sample="false"] .sbl-metric { padding-inline: 0; }
+  .sbl-metric { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: baseline; min-height: 0; padding: 0.55rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .sbl-metric:last-child { border-bottom: 0; }
   .sbl-metric dt { min-height: 0; }
   .sbl-metric dd { margin: 0; font-size: 1.125rem; text-align: right; }

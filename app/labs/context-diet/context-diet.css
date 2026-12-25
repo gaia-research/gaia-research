@@ -1,4 +1,4 @@
-/* labs-context-diet view: the weigh-in bench. Scope: .cdl */
+/* Context Diet ( /labs/context-diet ): the weigh-in bench. Scope: .cdl */
 
 .cdl [id], .cdl-result { scroll-margin-top: 6.5rem; }
 .cdl em { font-style: normal; }
@@ -31,21 +31,15 @@
 .cdl .field-error { background: none; }
 .cdl .field-error:empty { display: none; }
 .cdl-panel > .field-error, .cdl-panel > .cdl-fine { margin-top: 0.6rem; }
-.cdl-note { margin-top: 1rem; padding: 0.9rem 1rem 1rem; }
-.cdl-note p { font: 400 0.9688rem/1.55 var(--f-read); color: var(--ink-2); }
-.cdl-note-acts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.4rem; }
 .cdl-files { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
-.cdl-files legend { padding: 0; font: 700 var(--t-form)/1.3 var(--f-form); }
-.cdl-files > p { margin: 0.5rem 0 0.6rem; }
+.cdl-files legend { margin-bottom: 0.6rem; padding: 0; font: 700 var(--t-form)/1.3 var(--f-form); }
 .cdl-files label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 2.875rem; border-top: 1px solid var(--rule); font: 500 0.875rem/1.3 var(--f-code); cursor: pointer; }
 .cdl-files label:last-of-type { border-bottom: 1px solid var(--rule); }
-.cdl-files label:hover { background: var(--blue-wash); }
-.cdl-files label:has(:checked) { font-weight: 700; background: var(--blue-wash); }
+.cdl-files label:hover, .cdl-files label:has(:checked) { background: var(--blue-wash); }
 .cdl-files input { width: 1.15rem; height: 1.15rem; margin: 0 0 0 0.6rem; accent-color: var(--blue); }
 .cdl-files span { overflow-wrap: anywhere; }
 .cdl-files small { padding-right: 0.6rem; font: 500 var(--t-label)/1 var(--f-form); color: var(--ink-3); }
 .cdl-files .btn { margin-top: 1rem; }
-
 
 /* ── Readout: at rest ────────────────────────────────────────────────────── */
 
@@ -71,10 +65,10 @@
 .cdl-weigh-stacks { position: relative; height: 168px; margin-top: 0.75rem; border-bottom: 1.5px solid var(--ink); }
 .cdl-stack { width: 100%; height: 168px; overflow: visible; }
 .cdl-stack rect { vector-effect: non-scaling-stroke; }
-.s-measured rect { fill: var(--paper); stroke: var(--blue); stroke-width: 1.25; }
-.s-trimmed rect { fill: var(--blue-wash); stroke: var(--blue-soft); stroke-width: 1; }
-.s-kept rect { fill: var(--ink); }
-.s-measured rect, .s-kept rect, .s-trimmed rect { animation: cdl-settle 0.42s var(--ease) calc(var(--i) * 9ms) backwards; }
+.cdl-stack .is-measured rect { fill: var(--paper); stroke: var(--blue); stroke-width: 1.25; }
+.cdl-stack .is-trimmed rect { fill: var(--blue-wash); stroke: var(--blue-soft); stroke-width: 1; }
+.cdl-stack .is-kept rect { fill: var(--ink); }
+.cdl-stack .is-measured rect, .cdl-stack .is-kept rect, .cdl-stack .is-trimmed rect { animation: cdl-settle 0.42s var(--ease) calc(var(--i) * 9ms) backwards; }
 @keyframes cdl-settle { from { transform: translateY(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cdl-stack rect { animation: none; } }
 
@@ -91,8 +85,8 @@
 .cdl-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; color: var(--ink); font-weight: 700; }
 .cdl-key > span { display: inline-flex; align-items: center; gap: 0.5rem; }
 .cdl-key i { flex: none; width: 1.5rem; }
-.k-sheet { height: 5px; border: 1.25px solid var(--blue); }
-.k-limit { height: 0; border-top: 1.5px dashed var(--pink-deep); }
+.cdl-key .is-sheet { height: 5px; border: 1.25px solid var(--blue); }
+.cdl-key .is-limit { height: 0; border-top: 1.5px dashed var(--pink-deep); }
 
 /* Tune */
 .cdl-tune { padding-top: 0.9rem; border-top: 1px solid var(--rule); }
@@ -138,7 +132,7 @@
 
 .cdl-then { padding-bottom: clamp(3.5rem, 6vw, 5rem); }
 .cdl-heavy { padding: 1.75rem 0 2.5rem; }
-.cdl-heavy[hidden] + .cdl-skill { border-top: 0; }
+.cdl-skill:first-child { border-top: 0; }
 .cdl-sections { margin-top: 0.75rem; }
 .cdl-sections th:nth-child(n+2), .cdl-sections td:nth-child(n+2) { width: 8rem; text-align: right; padding-right: 0; }
 .cdl-sections tbody th { font-size: var(--t-form); line-height: 1.4; overflow-wrap: anywhere; }
@@ -156,15 +150,10 @@
 .cdl-meta { margin-left: auto; font: 500 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); text-align: right; }
 .cdl-lb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .cdl-lb > .t-read { max-width: 46em; font-size: 1rem; }
-.cdl-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; font: 700 var(--t-form)/1.4 var(--f-form); color: var(--ink); }
 .cdl-board { min-width: 42rem; }
-.cdl-board tbody th { font-weight: 500; font-style: italic; }
-.cdl-proto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--ink-3); }
-.cdl-states { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.cdl-states button { min-height: 2.75rem; padding: 0; border: 0; background: none; font: 500 var(--t-label)/1 var(--f-form); color: var(--ink-2); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--rule); }
-.cdl-states button:hover { color: var(--ink); text-decoration-color: currentColor; }
-.cdl-states button[aria-pressed="true"] { font-weight: 900; color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
-
+.cdl-board tbody th { font-weight: 500; }
+.cdl-board th, .cdl-board td { white-space: nowrap; }
+.cdl-board .i { display: inline-block; vertical-align: -0.15em; }
 
 /* ── Evidence ────────────────────────────────────────────────────────────── */
 
@@ -253,7 +242,6 @@
   .cdl-top h1 { font-size: 1.95rem; }
   .cdl-top .tblock { font-size: 0.75rem; }
   .cdl-top .tblock > * { padding: 0.25rem 0.5rem; }
-  .cdl-tabs [role="tab"] { flex: 1; }
   .cdl-github-row { grid-template-columns: minmax(0, 1fr); }
   .cdl-actions .btn { flex: 1 1 100%; }
   .cdl-weigh-nums .cdl-after span { flex-basis: 100%; margin-top: 0.25rem; }
