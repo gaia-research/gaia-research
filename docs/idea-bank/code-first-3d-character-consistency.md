@@ -25,7 +25,7 @@ Distinguish a passed build/reproducibility check, a visual review, a founder des
 - [BlenderWorld](https://arxiv.org/abs/2610.23986): reference-driven creation with multiple rendered viewpoints and rubrics; broader scenes, not character fidelity alone.
 - [P3D-Bench](https://arxiv.org/abs/2606.11152) and [Procedura](https://arxiv.org/abs/2608.26238): parametric/assembly structure and constraint checking; hard-surface strengths are not proof for organic characters.
 - [CharacterGen](https://github.com/zjp-shadow/CharacterGen): pose canonicalization and sparse-view textured character reconstruction; especially relevant to anime assets.
-- [NOVA-3D](https://github.com/skyiron/NOVA-3D-anime): non-overlapping front/back anime reference reconstruction; directly relevant to turnaround consistency (unrelated to Gaia's character Nova).
+- [NOVA-3D](https://github.com/ezhangle/NOVA-3D): non-overlapping front/back anime reference reconstruction; directly relevant to turnaround consistency (unrelated to Gaia's character Nova).
 - [Wonder3D](https://github.com/xxlong0/Wonder3D): cross-view colors and surface normals, followed by fusion into a mesh; a useful hybrid comparison.
 - [CodeGen-3D](https://github.com/adityakotha03/codegen3d): six-view rendering evaluation of generated Blender code.
 
@@ -40,3 +40,5 @@ Distinguish a passed build/reproducibility check, a visual review, a founder des
 **Next:** collect primary papers/repo revisions and license terms; verify each cited claim. Prepare an editorial outline and select only owner-cleared examples. If a controlled experiment is later desired, pre-register a separate protocol with the same references, cameras, renderer, prompt and attempt budget, blinded review and explicit limitations. No new generation, paid runs, model dispatch, website changes, merge or publication authorized by this entry.
 
 **Tracking:** [#385](https://github.com/gaia-research/gaia-research/issues/385).
+
+Draft article: `content/blog/code-first-3d-character-consistency/`, tracking #385. Publication, final art and review remain pending.
