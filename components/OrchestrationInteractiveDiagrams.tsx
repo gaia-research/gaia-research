@@ -369,7 +369,7 @@ export function InteractiveDelegationLoop() {
             <h4>{rawDump ? "ANTI-PATTERN: RAW STDOUT / DIFF DUMP" : node.payloadTitle}</h4>
             <span className="oid-detail-badge">{rawDump ? "100k+ BLOAT" : "18k PINNED"}</span>
           </div>
-          <pre><code>{rawDump ? RAW_DUMP : node.payloadCode}</code></pre>
+          <pre tabIndex={0}><code>{rawDump ? RAW_DUMP : node.payloadCode}</code></pre>
           <p className="oid-rule">
             Rule: Read <code>/tmp/results/*.log</code> only when <code>status === &quot;FAILED&quot;</code>.
           </p>

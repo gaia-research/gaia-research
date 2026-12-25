@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 
 type Props = {
   className: string;
-  /** Spoken name of the region. */
+  /** Spoken name. A page can hold several, so it is a group and not a landmark. */
   label?: string;
   as?: "div" | "figure";
   /** Keep it in the tab order even where nothing overflows. */
@@ -36,7 +36,7 @@ export function ScrollFrame({ className, label, as: Tag = "div", always = false,
         ref={ref as React.RefObject<HTMLDivElement & HTMLElement>}
         className={className}
         tabIndex={always || wide ? 0 : undefined}
-        role={label && Tag === "div" ? "region" : undefined}
+        role={label && Tag === "div" ? "group" : undefined}
         aria-label={label}
       >
         {children}

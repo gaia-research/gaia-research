@@ -79,7 +79,7 @@ const components: Components = {
   ),
   table: ({ children, node, ...props }) => {
     const table = (
-      <div className="report-table-wrap" role="region" aria-label="Data table" tabIndex={0}>
+      <div className="report-table-wrap" role="group" aria-label="Data table" tabIndex={0}>
         <table {...props}>{children}</table>
       </div>
     );

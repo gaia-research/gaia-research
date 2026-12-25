@@ -350,7 +350,7 @@ export default function PlaybookWalkthrough() {
           </div>
           <div className="apb-walk-artifact">
             <span className="apb-walk-artifact-label">{stage.artifactLabel}</span>
-            <pre><code>{stage.artifactCode}</code></pre>
+            <pre tabIndex={0}><code>{stage.artifactCode}</code></pre>
             <a className="apb-walk-jump" href={mode.jumpHref}>
               {mode.jumpLabel} <span className="arrow-icon"><Icon name="down" /></span>
             </a>

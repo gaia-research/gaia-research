@@ -54,7 +54,7 @@ export function WideFrame({ label, scrollerClass, holdFirstColumn = false, child
     <div className="rpt-wide" data-over={edges.over} data-more={edges.more} data-moved={edges.moved} data-sticky={holdFirstColumn && edges.narrowFirst}>
       <p className="rpt-hint" aria-hidden="true"><span>Scroll sideways</span> <Icon name="arrow" /></p>
       <div className="rpt-scroll">
-        <div className={scrollerClass} ref={ref} role="region" aria-label={label} tabIndex={edges.over ? 0 : undefined}>{children}</div>
+        <div className={scrollerClass} ref={ref} role="group" aria-label={label} tabIndex={edges.over ? 0 : undefined}>{children}</div>
       </div>
     </div>
   );

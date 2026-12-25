@@ -14,7 +14,7 @@ export function ChartScroll({ openAtEnd = false, children }: {
   }, [openAtEnd]);
 
   return (
-    <div ref={ref} className="scout-scroll" tabIndex={0} role="region" aria-label="Chart, scrolls sideways on small screens">
+    <div ref={ref} className="scout-scroll" tabIndex={0} role="group" aria-label="Chart, scrolls sideways on small screens">
       {children}
     </div>
   );

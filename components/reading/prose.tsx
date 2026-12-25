@@ -39,7 +39,7 @@ export function CodeBlock({ node: _node, children, className, label, ...rest }: 
   return (
     <div className="code-block">
       <div className="code-block-head"><span>{label ?? language ?? "text"}</span><CopyButton /></div>
-      <pre className={[className, drawn && "is-diagram"].filter(Boolean).join(" ") || undefined} {...rest}>{children}</pre>
+      <pre className={[className, drawn && "is-diagram"].filter(Boolean).join(" ") || undefined} tabIndex={0} {...rest}>{children}</pre>
     </div>
   );
 }

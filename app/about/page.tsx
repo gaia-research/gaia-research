@@ -260,7 +260,7 @@ function WhichOne() {
             <p className="t-lede">Find what you came to do. Each row names the place, its true state, and one thing to do next. <StampKey keys={[...new Set(Object.values(STATE))]} /></p>
           </div>
         </header>
-        <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="pick-title">
+        <div className="table-scroll" tabIndex={0} role="group" aria-labelledby="pick-title">
           <table className="sheet-table about-pick-table">
             <thead><tr><th scope="col">If you want to</th><th scope="col">Go to</th><th scope="col">State</th><th scope="col">Do this</th></tr></thead>
             <tbody>
