@@ -1,0 +1,204 @@
+/* Rules carried over from the previous stylesheet that the reading pages still use.
+   Everything here was measured to change something on a page. Do not add to it:
+   new rules belong in read.css or beside the page. */
+.reading {
+  --bg:var(--paper); --surface:var(--paper); --surface-raised:var(--paper-under);  --muted:var(--ink-2); --dim:var(--ink-3); --line:var(--rule);
+    --amber:var(--fig-amber); --danger:var(--fig-red);
+  --page-max:1380px; --gutter:clamp(1rem, 4vw, 4rem); --shell-width:min(var(--page-max), calc(100% - (var(--gutter) * 2)));
+} :where(.reading) a:focus-visible,:where(.reading) button:focus-visible,:where(.reading) textarea:focus-visible{outline:3px solid var(--blue);outline-offset:4px}:where(.reading) .signal span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:.5rem}:where(.reading) h1,:where(.reading) h2{font-family:var(--display);font-weight:400;line-height:.98;text-wrap:balance}:where(.reading) .secondary:hover{background:color-mix(in oklch, var(--blue) 13%, transparent)}:where(.reading) th,:where(.reading) td{text-align:left;padding:1rem;border-bottom:1px solid var(--line)}:where(.reading) thead{color:var(--dim);font-size:.8125rem}:where(.reading) tbody th a:hover{color:var(--pink)}:where(.reading) .blog-post-product-link{display:inline-block;padding:.02em .24em;color:var(--ink);font-weight:750;line-height:1.3;border-bottom:2px solid var(--pink);background:var(--pink-bg);transition:color .18s var(--ease),background-color .18s var(--ease)}:where(.reading) .blog-post-product-link::after{content:" ↗";color:var(--pink);font:600 .72em var(--mono)}:where(.reading) .blog-post-product-link:hover{color:var(--ink);background:color-mix(in oklch, var(--pink) 20%, transparent)}:where(.reading) .blog-post-product-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px}:where(.reading) .blog-post-rule span{flex:none;color:var(--pink);font:.75rem var(--mono)}:where(.reading) .blog-post-rule strong{color:var(--ink);font:600 clamp(1rem,2vw,1.2rem)/1.35 var(--body);text-align:right}:where(.reading) .blog-post-foot a:hover{color:var(--pink)}
+:where(.reading) .post-share{position:fixed;top:calc(72px + .9rem);right:var(--gutter);z-index:4;display:flex;gap:.5rem}
+:where(.reading) .post-share-btn{-webkit-appearance:none;appearance:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:11px;background:color-mix(in oklch, var(--paper) 72%, transparent);color:var(--muted);cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease),transform .12s var(--ease)}
+:where(.reading) .post-share-btn:hover{color:var(--blue);border-color:color-mix(in oklch, var(--blue) 50%, transparent);background:var(--surface-raised)}
+:where(.reading) .post-share-btn:active{transform:translateY(1px)}
+:where(.reading) .post-share-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;color:var(--blue)}
+@media(max-width:700px){:where(.reading) .post-share{top:calc(62px + .75rem);gap:.4rem}}
+@media(prefers-reduced-motion:reduce){:where(.reading) .post-share-btn:active{transform:none}}
+:where(.reading) .blog-svg-desktop{display:block;width:100%}
+:where(.reading) .blog-svg-mobile{display:none;width:100%}
+@media(max-width:640px){:where(.reading) .blog-svg-desktop{display:none!important}:where(.reading) .blog-svg-mobile{display:block!important}}:where(.reading) .blog-video-frame{position:relative;width:100%;aspect-ratio:16/9}:where(.reading) .blog-chart-legend{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:0 0 .75rem;font:.75rem var(--mono);color:var(--muted)}:where(.reading) .blog-chart-legend span{display:inline-flex;align-items:center;gap:.5rem}:where(.reading) .blog-chart-swatch{width:.7rem;height:.7rem;border-radius:2px;display:inline-block;border:1px solid color-mix(in oklch, var(--ink) 25%, transparent)}:where(.reading) .blog-arbor-svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}:where(.reading) .blog-arbor-mobile{display:none}@media(max-width:52rem){:where(.reading) .blog-arbor-svg{display:none}:where(.reading) .blog-post-body .blog-arbor-mobile{display:grid;gap:.45rem;margin:0;padding:1.1rem;list-style:none;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.9375rem;line-height:1.35}:where(.reading) .blog-arbor-mobile li{display:grid;gap:.12rem;margin:0;padding:.7rem 0;border-bottom:1px solid color-mix(in oklch, var(--ink-2) 20%, transparent)}}:where(.reading) .rank-ladder{display:flex;flex-direction:column;gap:1.5rem}:where(.reading) .rank-ladder-tier{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}:where(.reading) .rank-ladder-tier figcaption{padding:.5rem 0 0;display:flex;flex-direction:column;gap:.15rem}
+@media(max-width:480px){:where(.reading) .blog-post-rule{align-items:flex-start;flex-direction:column}}:where(.reading) .report-meta{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin:var(--space-tight) 0 0}:where(.reading) .report-meta dd a:hover{border-color:var(--blue)}:where(.reading) .report-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.5rem;font:var(--type-compact) var(--mono)}:where(.reading) .report-links a{color:var(--muted);border-bottom:1px solid transparent;padding-bottom:2px}:where(.reading) .report-links a:hover{color:var(--blue);border-color:var(--blue)}:where(.reading) .report-links a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;color:var(--blue)}:where(.reading) .report-head .report-meta div{flex-direction:row;align-items:baseline;gap:.45rem}:where(.reading) .report-body a{color:var(--pink);border-bottom:1px solid color-mix(in oklch, var(--pink) 40%, transparent);overflow-wrap:anywhere}:where(.reading) .report-body a:hover{border-color:var(--pink)}:where(.reading) .report-body code{font:.85em var(--mono);overflow-wrap:anywhere;background:var(--surface-raised);border:1px solid var(--line);padding:.1rem .35rem;color:var(--blue)}:where(.reading) .report-body pre{max-width:100%;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-left:2px solid var(--blue);padding:1rem 1.25rem;margin:0 0 1.4rem;font:.8125rem/1.5 var(--mono);white-space:pre}:where(.reading) .report-video figcaption a:hover{border-color:var(--blue)}:where(.reading) .fig-svg{display:block;width:100%;height:auto}:where(.reading) .fig-foot b{color:var(--ink);font-weight:600}:where(.reading) .fig-tick{fill:var(--dim);font:.6875rem var(--mono);font-variant-numeric:tabular-nums}:where(.reading) .fig-xlabel{fill:var(--ink);font:.75rem var(--mono)}:where(.reading) .fig-xnote{fill:var(--dim);font:.625rem var(--mono)}:where(.reading) .fig-val{fill:var(--muted);font:.75rem var(--mono);font-weight:600;font-variant-numeric:tabular-nums}:where(.reading) .claim-table-wrap thead th{position:relative;font:var(--type-compact) var(--mono);color:var(--dim)}:where(.reading) .claim-table-wrap tbody tr:hover{background:var(--surface-raised)}@media(max-width:700px){.reading{--gutter:1rem}}
+@supports (animation-timeline:view()){
+  @keyframes registry-tree-parallax{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+}
+@keyframes milim-fly-land{0%{transform:scale(var(--pet-scale))}55%{transform:scale(calc(var(--pet-scale) * 1.1))}100%{transform:scale(var(--pet-scale))}}
+@keyframes milim-fly-glow{}
+:where(.reading) .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.6rem 0;
+  margin: 1.25rem 0 !important;
+  -webkit-overflow-scrolling: touch;
+}
+:where(.reading) .katex {
+  font-size: 1.05em;
+  color: var(--ink);
+}
+:where(.reading) .table-scroll-container, :where(.reading) .blog-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+:where(.reading) .table-scroll-container td, :where(.reading) .blog-table-wrap td {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+:where(.reading) .table-scroll-container tbody tr:hover, :where(.reading) .blog-table-wrap tbody tr:hover {
+  background: color-mix(in oklch, var(--blue) 4%, transparent);
+}
+:where(.reading) .report-tab-btn:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+:where(.reading) .report-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.2rem;
+  background: color-mix(in oklch, var(--paper) 65%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+:where(.reading) .report-jump-pill:hover {
+  background: color-mix(in oklch, var(--blue) 20%, transparent);
+  border-color: var(--blue);
+  color: var(--ink);
+}
+:where(.reading) .blog-post-research-cta-lede{margin:.75rem 0 1.15rem;color:var(--muted);font-family:var(--body);font-size:clamp(.95rem,1.6vw,1.05rem);line-height:1.65;text-wrap:pretty}
+:where(.reading) .blog-post-research-cta-link:hover{color:var(--pink)}
+:where(.reading) .blog-post-research-cta-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px}:where(.reading) .blog-post-next-card{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem 1.25rem;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:inherit;transition:border-color .18s,background .18s}:where(.reading) .blog-post-next-card:hover{border-color:var(--blue);background:color-mix(in oklch, var(--blue) 4%, transparent)}:where(.reading) .blog-post-next-card h3{margin:0;font:600 clamp(.9rem,1.4vw,1rem)/1.35 var(--body);color:var(--ink);text-wrap:balance}
+:where(.reading) .paper-format-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono), monospace;
+  font-size: 0.82rem;
+}
+:where(.reading) .paper-format-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: none;
+  border-right: 1px solid color-mix(in oklch, var(--ink) 10%, transparent);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono), monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+:where(.reading) .paper-format-btn:hover {
+  color: var(--ink);
+  background: color-mix(in oklch, var(--ink) 5%, transparent);
+}
+:where(.reading) .paper-format-download-link:hover {
+  background: color-mix(in oklch, var(--pink) 25%, transparent);
+  color: var(--ink);
+}
+:where(.reading) .web-single-column-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+:where(.reading) .web-single-column-container .report-body,
+:where(.reading) .web-single-column .report-body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  columns: 1 !important;
+  column-rule: none !important;
+  text-align: left;
+}
+:where(.reading) .web-single-column-container .report-body h2,
+:where(.reading) .web-single-column-container .report-body h3,
+:where(.reading) .web-single-column-container .report-body h4,
+:where(.reading) .web-single-column .report-body h2,
+:where(.reading) .web-single-column .report-body h3,
+:where(.reading) .web-single-column .report-body h4 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+:where(.reading) .web-single-column-container .report-body p,
+:where(.reading) .web-single-column .report-body p {
+  margin: 0 0 1.15rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  max-width: 88ch;
+}
+:where(.reading) .web-single-column-container .report-body ul,
+:where(.reading) .web-single-column-container .report-body ol,
+:where(.reading) .web-single-column .report-body ul,
+:where(.reading) .web-single-column .report-body ol {
+  max-width: 88ch;
+  margin: 0.75rem 0 1.25rem 1.5rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+:where(.reading) .web-single-column-container .academic-table-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 2rem 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  border: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+  background: color-mix(in oklch, var(--paper) 85%, transparent);
+  -webkit-overflow-scrolling: touch;
+}
+:where(.reading) .web-single-column-container .academic-paper-table tr:hover td,
+:where(.reading) .web-single-column-container .report-body tr:hover td {
+  background: color-mix(in oklch, var(--blue) 6%, transparent);
+  color: var(--ink);
+}
+:where(.reading) .academic-table-container {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  column-span: all;
+}
+@media(max-width:700px){
+  :where(.reading) .blog-post-body .table-scroll-container table{min-width:0;table-layout:fixed!important}
+  :where(.reading) .blog-post-body .table-scroll-container th,
+  :where(.reading) .blog-post-body .table-scroll-container td{white-space:normal;overflow-wrap:anywhere;padding:.5rem .5rem;font-size:.78rem}
+}
+:where(.reading) .blog-post-rule a{color:var(--blue);border-bottom:1px solid var(--blue);transition:color .18s var(--ease),border-color .18s var(--ease)}
+:where(.reading) .blog-post-rule a:hover{color:var(--pink);border-color:var(--pink)}
+:where(.reading) .blog-post-rule a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:where(.reading) .report-body .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;-webkit-overflow-scrolling:touch}
+:where(.reading) .report-body .katex-display{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.4rem 0;-webkit-overflow-scrolling:touch}
+:where(.reading) .blog-post-subtitle{max-width:44rem;margin:.85rem 0 0;color:var(--ink);font-size:clamp(1rem,1.7vw,1.15rem);line-height:1.45;font-weight:500;text-wrap:balance}
+:where(.reading) .report-body > p,
+:where(.reading) .report-body > ul > li,
+:where(.reading) .report-body > ol > li,
+:where(.reading) .report-body > ul li,
+:where(.reading) .report-body > ol li {
+  color: var(--ink-2);
+}
+:where(.reading) .report-body p .katex,
+:where(.reading) .report-body li .katex {
+  display: inline;
+  max-width: none;
+  overflow: visible;
+  vertical-align: baseline;
+  font-size: 1em;
+}
+:where(.reading) .report-body {
+  --t-exec: var(--blue);
+  --t-orch: var(--pink);
+  --t-verif: var(--fig-amber);
+  --t-pass: var(--fig-green);
+  --t-w5: var(--blue);
+  --t-w1h: var(--pink);
+  --t-read: var(--fig-green);
+  --t-beat: var(--fig-amber);
+}
