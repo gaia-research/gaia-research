@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { onTabKeys } from "@/lib/tab-keys";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 interface Stage {
   step: string;
@@ -243,27 +244,16 @@ export default function PlaybookWalkthrough() {
   const uid = useId();
   const [modeIndex, setModeIndex] = useState(0);
   const [stageIndex, setStageIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // Plays by itself unless the reader asks for less motion; their own press wins.
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const isPlaying = choice ?? !reducedMotion;
 
-  // Asking for less motion also pauses the walkthrough, and the button says so.
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      setReducedMotion(query.matches);
-      if (query.matches) setIsPlaying(false);
-    };
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, []);
-
-  const moving = isPlaying && !reducedMotion;
-  useEffect(() => {
-    if (!moving) return;
+    if (!isPlaying) return;
     const timer = window.setInterval(() => setStageIndex((now) => (now + 1) % STAGES), 3200);
     return () => window.clearInterval(timer);
-  }, [moving]);
+  }, [isPlaying]);
 
   const mode = MODES[modeIndex];
   const stage = mode.stages[stageIndex];
@@ -282,7 +272,7 @@ export default function PlaybookWalkthrough() {
         <button
           type="button"
           className="apb-walk-play"
-          onClick={() => setIsPlaying((playing) => !playing)}
+          onClick={() => setChoice(!isPlaying)}
           aria-pressed={!isPlaying}
           aria-label={isPlaying ? "Pause step walkthrough" : "Auto-step walkthrough"}
         >
@@ -318,7 +308,7 @@ export default function PlaybookWalkthrough() {
       <div id={`${uid}-panel`} className="apb-walk-stage" role="tabpanel" aria-labelledby={`${uid}-tab-${mode.id}`}>
         <p className="apb-walk-tagline">{mode.tagline}</p>
 
-        <Pipeline mode={mode} current={stageIndex} moving={moving} />
+        <Pipeline mode={mode} current={stageIndex} moving={isPlaying && !reducedMotion} />
         <div
           className="apb-walk-steps"
           role="tablist"
@@ -344,7 +334,7 @@ export default function PlaybookWalkthrough() {
         </div>
 
         <div id={`${uid}-stage`} className="apb-walk-inspector" role="tabpanel" aria-live="polite" aria-label={`Step ${stage.step} details`}>
-          <div className="apb-walk-inspector-copy">
+          <div>
             <h4>{stage.headline}</h4>
             <div className="apb-walk-inspector-meta">
               <span className="apb-walk-step-pill">Step {stage.step} / 04</span>

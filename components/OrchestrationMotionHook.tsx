@@ -284,14 +284,16 @@ export default function OrchestrationMotionHook() {
   const uid = useId();
   // One position on the timeline: three beats for each scenario in turn.
   const [step, setStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const moving = !useReducedMotion() && isPlaying;
+  // Plays by itself unless the reader asks for less motion; their own press wins.
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const isPlaying = choice ?? !reducedMotion;
 
   useEffect(() => {
-    if (!moving) return;
+    if (!isPlaying) return;
     const timer = window.setInterval(() => setStep((now) => (now + 1) % STEPS), BEAT_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [moving]);
+  }, [isPlaying]);
 
   const scenarioIndex = Math.floor(step / BEATS);
   const beatIndex = step % BEATS;
@@ -311,7 +313,7 @@ export default function OrchestrationMotionHook() {
       className="orchestration-motion-hook"
       aria-labelledby={`${uid}-heading`}
       data-scenario={scenario.id}
-      data-paused={!moving}
+      data-paused={!isPlaying}
     >
       <header className="omh-header">
         <div className="omh-title-cluster">
@@ -326,12 +328,12 @@ export default function OrchestrationMotionHook() {
         <button
           type="button"
           className="omh-play-btn"
-          onClick={() => setIsPlaying((playing) => !playing)}
-          aria-pressed={moving}
-          aria-label={moving ? "Pause architecture motion loop" : "Play architecture motion loop"}
+          onClick={() => setChoice(!isPlaying)}
+          aria-pressed={isPlaying}
+          aria-label={isPlaying ? "Pause architecture motion loop" : "Play architecture motion loop"}
         >
           <span className="omh-play-icon" aria-hidden="true" />
-          {moving ? "Pause Loop" : "Play Loop"}
+          {isPlaying ? "Pause Loop" : "Play Loop"}
         </button>
       </header>
 
@@ -388,7 +390,7 @@ export default function OrchestrationMotionHook() {
             accentText={scenario.accentText}
             beatIndex={beatIndex}
             spend={beat.costDisplay}
-            moving={moving}
+            moving={isPlaying && !reducedMotion}
             titleId={`${uid}-svg-title`}
             title={`${scenario.title} — ${scenario.headline}`}
             descId={`${uid}-svg-desc`}

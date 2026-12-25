@@ -133,42 +133,39 @@ const Arrow = ({ name }: { name: "arrow" | "out" | "down" }) => <span className=
 
 export default function AgentPlaybookPage() {
   return (
-    <Sheet name="research/agent-playbook" kind="report" className="apb" ownNav>
+    <Sheet name="research/agent-playbook" kind="report" ownNav>
       <section className="apb-hero" aria-labelledby="apb-title">
-        <div className="apb-hero-copy">
-          <p className="apb-kicker">
-            <Link href="/research">Research</Link> <span aria-hidden="true">/</span> Agent Playbook
-          </p>
-          <h1 id="apb-title">
-            Stop <span className="apb-nowrap">re-explaining</span> yourself to every new agent.
-          </h1>
-          <PlaybookContinuity items={continuity.map(({ ask, src }) => ({ ask, src }))} />
-          <p className="apb-lede">
-            Every fresh session begins with a quiet tax: untangling whether &ldquo;done&rdquo; means merged or merely
-            pushed, whether a missing model may silently downgrade, and when five subagents are worse than one. The
-            Agent Playbook writes those answers down once—a portable operating philosophy you can feed to any
-            assistant as context, or adopt as consented skills in a coding harness.
-          </p>
-          <div className="apb-hero-actions">
-            <a className="apb-btn apb-btn-read" href="#memory">
-              Read as memory <Arrow name="down" />
-            </a>
-            <a className="apb-btn apb-btn-install" href="#skills">
-              Install optional skills <Arrow name="down" />
-            </a>
-            <a className="apb-textlink" href={REPO} {...ext}>
-              View on GitHub <Arrow name="out" /><NewTab />
-            </a>
-          </div>
-          <p className="apb-meta">MIT licensed · plain Markdown &amp; YAML · no runtime, no installer, no account</p>
+        <h1 id="apb-title">
+          Stop <span className="apb-nowrap">re-explaining</span> yourself to every new agent.
+        </h1>
+        <PlaybookContinuity items={continuity.map(({ ask, src }) => ({ ask, src }))} />
+        <p className="apb-lede">
+          Every fresh session begins with a quiet tax: untangling whether &ldquo;done&rdquo; means merged or merely
+          pushed, whether a missing model may silently downgrade, and when five subagents are worse than one. The
+          Agent Playbook writes those answers down once—a portable operating philosophy you can feed to any
+          assistant as context, or adopt as consented skills in a coding harness.
+        </p>
+        <div className="apb-hero-actions">
+          <a className="apb-btn apb-btn-read" href="#memory">
+            Read as memory <Arrow name="down" />
+          </a>
+          <a className="apb-btn apb-btn-install" href="#skills">
+            Install optional skills <Arrow name="down" />
+          </a>
+          <a className="apb-textlink" href={REPO} {...ext}>
+            View on GitHub <Arrow name="out" /><NewTab />
+          </a>
         </div>
+        <p className="apb-meta">MIT licensed · plain Markdown &amp; YAML · no runtime, no installer, no account</p>
+        <p className="apb-kicker">
+          <Link href="/research">Research</Link> <span aria-hidden="true">/</span> Agent Playbook
+        </p>
       </section>
 
       <PlaybookToc />
 
       <section id="why" className="apb-section" aria-labelledby="why-title">
         <header className="apb-section-head">
-          <p className="apb-num">01</p>
           <h2 id="why-title">Four questions you shouldn&rsquo;t answer twice.</h2>
           <p>
             A blank context window remembers none of your standards. Without a shared text, the agent either
@@ -209,7 +206,7 @@ export default function AgentPlaybookPage() {
             <small>5 architectural distinctions</small>
           </summary>
           <div className="apb-table">
-            <table data-stack="true">
+            <table>
               <caption className="sr-only">How the Agent Playbook differs from a prompt template</caption>
               <thead>
                 <tr>
@@ -236,7 +233,6 @@ export default function AgentPlaybookPage() {
 
       <section id="layers" className="apb-section" aria-labelledby="layers-title">
         <header className="apb-section-head">
-          <p className="apb-num">02</p>
           <h2 id="layers-title">Three layers, adopted separately.</h2>
           <p>
             Take one layer or all three. Reading context never installs a skill; installing a skill never adopts
@@ -246,27 +242,27 @@ export default function AgentPlaybookPage() {
 
         <div className="apb-anatomy">
           <div className="apb-layers">
-            <article className="apb-layer apb-layer-1">
-              <p className="apb-layer-tag">Layer 1 · Memory &amp; context</p>
+            <article className="apb-layer">
               <h3>Read by any assistant.</h3>
+              <p className="apb-layer-tag">Layer 1 · Memory &amp; context</p>
               <p>
                 <code>MEMORY.md</code> is distilled for ingestion; <code>PLAYBOOK.md</code> holds the full policy. Your
                 assistant proposes entries and saves only what you approve.
               </p>
               <a href="#memory">Path A: Read it in <Arrow name="arrow" /></a>
             </article>
-            <article className="apb-layer apb-layer-2">
-              <p className="apb-layer-tag">Layer 2 · Optional skills</p>
+            <article className="apb-layer">
               <h3>Two consented coding skills.</h3>
+              <p className="apb-layer-tag">Layer 2 · Optional skills</p>
               <p>
                 <code>orchestrate</code> bounds delegation and handoffs; <code>prompting</code> shapes compact,
                 falsifiable briefs. Neither requires Pi or private infrastructure.
               </p>
               <a href="#skills">Path B: Install with consent <Arrow name="arrow" /></a>
             </article>
-            <article className="apb-layer apb-layer-3">
-              <p className="apb-layer-tag">Layer 3 · Personal configuration</p>
+            <article className="apb-layer">
               <h3>Your convictions, kept apart.</h3>
+              <p className="apb-layer-tag">Layer 3 · Personal configuration</p>
               <p>
                 Model roles, concurrency caps, and effort live in a replaceable profile. Marco&rsquo;s is a dated
                 example; the template is yours to fill in.
@@ -295,17 +291,14 @@ export default function AgentPlaybookPage() {
         <PlaybookWalkthrough />
       </section>
 
-      <section id="memory" className="apb-section apb-path apb-path-read" aria-labelledby="memory-title">
+      <section id="memory" className="apb-section" aria-labelledby="memory-title">
         <header className="apb-section-head">
-          <p className="apb-num">03</p>
-          <p className="apb-path-label">
-            Path A · Read as memory · no installation
-          </p>
           <h2 id="memory-title">Feed a chat assistant the operating context.</h2>
           <p>
             For ChatGPT, Claude, or any conversational AI. This is not an automatic memory importer: the assistant
             reads the documents, proposes dated entries, and saves only what you approve.
           </p>
+          <p className="apb-path-label">Path A · Read as memory · no installation</p>
         </header>
         <div className="apb-path-grid">
           <ol className="apb-steps">
@@ -341,17 +334,14 @@ export default function AgentPlaybookPage() {
         </p>
       </section>
 
-      <section id="skills" className="apb-section apb-path apb-path-install" aria-labelledby="skills-title">
+      <section id="skills" className="apb-section" aria-labelledby="skills-title">
         <header className="apb-section-head">
-          <p className="apb-num">04</p>
-          <p className="apb-path-label">
-            Path B · Install optional skills · requires your consent
-          </p>
           <h2 id="skills-title">Have your coding agent propose a copy plan.</h2>
           <p>
             There is no one-line installer, by design. Each skill is a plain <code>SKILL.md</code> folder; your agent
             checks how your harness discovers skills, shows a copy plan, and writes nothing until you agree.
           </p>
+          <p className="apb-path-label">Path B · Install optional skills · requires your consent</p>
         </header>
         <div className="apb-path-grid">
           <div>
@@ -372,13 +362,13 @@ export default function AgentPlaybookPage() {
               </li>
             </ol>
 
-            <details className="apb-disclosure apb-harness-disclosure">
+            <details className="apb-disclosure">
               <summary>
                 <span>Documented harness discovery paths (Claude Code, Codex, Pi)</span>
                 <small>Checked 2026-11-08</small>
               </summary>
               <div className="apb-table apb-harness">
-                <table data-stack="true">
+                <table>
                   <caption>Documented discovery locations from the repository&rsquo;s harness notes</caption>
                   <thead>
                     <tr>
@@ -423,7 +413,6 @@ export default function AgentPlaybookPage() {
 
       <section id="profile" className="apb-section" aria-labelledby="profile-title">
         <header className="apb-section-head">
-          <p className="apb-num">05</p>
           <h2 id="profile-title">Policy vs. conviction: a real profile and a blank one.</h2>
           <p>
             The portable policy states <i>how</i> to decide; a profile records what one operator actually decided.
@@ -455,7 +444,7 @@ export default function AgentPlaybookPage() {
                 <span>Named specialists fail closed when unavailable—no silent model, provider, or credential swap.</span>
               </li>
             </ul>
-            <CodeBlock className="apb-yaml" aria-label="Excerpt from profiles/marco/roster.yaml">
+            <CodeBlock aria-label="Excerpt from profiles/marco/roster.yaml">
               <code>{`# roster.yaml (excerpt)
 max_subagents: 4
 planner_effort_preference: [max, high]
@@ -472,9 +461,9 @@ credential_changes: never_implicit`}</code>
           </article>
 
           <article className="apb-profile-card apb-profile-yours">
-            <p className="apb-layer-tag">profiles/template · status: not adopted</p>
             <h3>Make it yours.</h3>
-            <ol className="apb-steps apb-steps-tight">
+            <p className="apb-layer-tag">profiles/template · status: not adopted</p>
+            <ol className="apb-steps">
               <li>Fork or copy the repository.</li>
               <li>
                 Edit <code>profiles/template/PROFILE.md</code>, recording only where your rules differ from the
@@ -498,7 +487,6 @@ credential_changes: never_implicit`}</code>
 
       <section id="limits" className="apb-section" aria-labelledby="limits-title">
         <header className="apb-section-head">
-          <p className="apb-num">06</p>
           <h2 id="limits-title">What it refuses to do.</h2>
         </header>
         <ul className="apb-limits">
@@ -522,14 +510,12 @@ credential_changes: never_implicit`}</code>
 
       <section className="apb-pair" aria-labelledby="pair-title">
         <div>
-          <p className="apb-path-label">
-            Companion reading
-          </p>
           <h2 id="pair-title">The guide teaches the decision. The playbook remembers yours.</h2>
           <p>
             The Orchestration Guide measures how much coordination a task actually earns, from one warm agent to a
             human at the wheel. The Playbook is where your chosen rules live.
           </p>
+          <p className="apb-path-label">Companion reading</p>
         </div>
         <div className="apb-pair-actions">
           <Link className="apb-btn apb-btn-read" href="/research/orchestration-guide">
