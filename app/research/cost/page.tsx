@@ -1,13 +1,15 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import CopyCommand from "@/components/CopyCommand";
-import { installCmd, repoUrl, treeUrl } from "@/data/research";
+import { StatusChip } from "@/components/reading/report-chip";
+import { BackButton, PlainReport } from "@/components/reading/report-plain";
+import { CodeFrame } from "@/components/reading/report-scroll";
 // loaded as raw text by webpack asset/source
 import researchPlanMd from "@/content/reports/cost/research-plan.md";
+import { installCmd, repoUrl, treeUrl } from "@/data/research";
 
 export const metadata = {
   title: "When Agents Report Their Own Cost",
@@ -22,46 +24,18 @@ export const revalidate = false;
 
 const SKILL_SLUG = "skill-cost";
 
-function loadResearchPlan() {
-  return researchPlanMd.split("\n").slice(2).join("\n").trim();
-}
+const facts = [
+  { term: "Origin", detail: "Gaia Research · Open study" },
+  { term: "Skill", detail: <Link href="/#skills">cost</Link> },
+  { term: "Status", detail: <StatusChip status="PRP" /> },
+];
 
-export default function CostResearchPage() {
-  const body = loadResearchPlan();
-  return (
-    <>
-      <SiteHeader />
-      <main id="main" className="report-page">
-        <header className="report-head">
-          <p className="signal"><span /> RESEARCH · PLAN</p>
-          <h1>When Agents Report<br />Their Own Cost</h1>
-          <p className="report-sub">A planned study of the gap between self-estimates, rate-card totals, and invoices.</p>
-          <dl className="report-meta">
-            <div><dt>Origin</dt><dd>Gaia Research · Open study</dd></div>
-            <div><dt>Skill</dt><dd><Link href="/#skills">cost</Link></dd></div>
-            <div><dt>Status</dt><dd><span className="chip prp">PRP PROPOSED</span></dd></div>
-          </dl>
-          <div className="report-links">
-            <a href={repoUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">Skill repo ↗</a>
-            <a href={treeUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">In the Skill Tree ↗</a>
-          </div>
-        </header>
+const links = [
+  { href: repoUrl(SKILL_SLUG), label: "Skill repo" },
+  { href: treeUrl(SKILL_SLUG), label: "In the Skill Tree" },
+];
 
-        <section className="cost-terminal" aria-labelledby="cost-terminal-title">
-          <div className="cost-terminal-head">
-            <div>
-              <p className="signal"><span /> SIMULATED LOCAL RUN</p>
-              <h2 id="cost-terminal-title">Trace the tokens. Price every turn.</h2>
-            </div>
-            <span className="cost-terminal-badge">EXAMPLE DATA</span>
-          </div>
-          <p>
-            A documented `cost` run reads a local JSONL session, includes cache reads and writes,
-            and recomputes USD from the pinned LiteLLM rate card. Nothing is executed or uploaded
-            from this page.
-          </p>
-          <div className="cost-terminal-output">
-            <pre><code>{`$ /cost --latest --offline
+const EXAMPLE_RUN = `$ /cost --latest --offline
 
 -- pi  019f4e66-4216-74cc-834b-6633b275a278
    cwd:    C:\\Users\\me\\projects\\web
@@ -70,22 +44,48 @@ export default function CostResearchPage() {
    cost:   $1.6104
 
 ------------------------------------------------------
-1 session(s)   tokens=939,985   cost=$1.6104`}</code></pre>
-          </div>
-          <p className="cost-terminal-note">Example output format and values are drawn from the public `skill-cost` documentation.</p>
-        </section>
+1 session(s)   tokens=939,985   cost=$1.6104`;
 
-        <article className="report-body">
-          <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{body}</Markdown>
-        </article>
+/** The first two lines are the title and subtitle, which the frame prints. */
+const loadResearchPlan = () => researchPlanMd.split("\n").slice(2).join("\n").trim();
 
-        <footer className="report-foot">
+/** An example of the tool's output, labelled as one: the study itself has no measurements yet. */
+function ExampleRun() {
+  return (
+    <section className="rpt-example" aria-labelledby="cost-terminal-title">
+      <h2 id="cost-terminal-title">Trace the tokens. Price every turn.</h2>
+      <p>
+        A documented <code>cost</code> run reads a local JSONL session, includes cache reads and writes,
+        and recomputes USD from the pinned LiteLLM rate card. Nothing is executed or uploaded
+        from this page.
+      </p>
+      <figure>
+        <CodeFrame label="Simulated local run" badge={<span className="stamp" data-s="rev">Example data</span>}><code>{EXAMPLE_RUN}</code></CodeFrame>
+        <figcaption>Example output format and values are drawn from the public <code>skill-cost</code> documentation.</figcaption>
+      </figure>
+    </section>
+  );
+}
+
+export default function CostResearchPage() {
+  return (
+    <PlainReport
+      slug="cost"
+      kind="Research · Plan"
+      title="When Agents Report Their Own Cost"
+      deck="A planned study of the gap between self-estimates, rate-card totals, and invoices."
+      facts={facts}
+      links={links}
+      lead={<ExampleRun />}
+      foot={
+        <>
           <p>This research plan supports the <Link href="/#skills">cost</Link> skill. Install it with the Gaia CLI:</p>
-          <CopyCommand className="report-install" command={installCmd(SKILL_SLUG)} />
-          <Link className="button secondary" href="/research">Back to research <span>→</span></Link>
-        </footer>
-      </main>
-      <SiteFooter />
-    </>
+          <CopyCommand prompt className="report-install" command={installCmd(SKILL_SLUG)} />
+          <BackButton href="/research">Back to research</BackButton>
+        </>
+      }
+    >
+      <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{loadResearchPlan()}</Markdown>
+    </PlainReport>
   );
 }

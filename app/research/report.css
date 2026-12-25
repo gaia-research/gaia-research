@@ -1,0 +1,143 @@
+/* The six plain reports. Every rule hangs off `.rpt`, which only PlainReport
+   (components/reading/report-plain.tsx) sets, so nothing here reaches the claim
+   index, the compaction report, Nova's evaluations or the field manuals. */
+
+.reading .rpt .keep { white-space: nowrap; }
+.reading .rpt .report-meta .chip { white-space: normal; }
+.reading .rpt .report-body em { color: inherit; }
+@media (min-width: 900px) {
+  .reading .rpt:is([data-key="research/ci-churn"], [data-key="research/agent-role-intelligence"]) .report-head h1 { font-size: clamp(2rem, 3.6vw, 3.125rem); line-height: 1.08; }
+}
+
+/* ── The note that opens a report: provenance, on the check sheet ────────── */
+
+.reading .rpt .report-body blockquote.rpt-receipt {
+  margin: 0 0 2.5rem; padding: 1.15rem 1.35rem 1.25rem; background: var(--yellow); color: var(--ink); box-shadow: var(--lift-slip);
+  font: 500 var(--t-form)/1.6 var(--f-form);
+}
+.reading .rpt .rpt-receipt :is(p, li) { font: inherit; }
+.reading .rpt .rpt-receipt p { margin-bottom: 0.7em; }
+.reading .rpt .rpt-receipt ul { margin: 0; }
+.reading .rpt .rpt-receipt strong { font-weight: 900; }
+.reading .rpt .rpt-receipt li::marker { color: var(--ink); }
+.reading .rpt .report-body .rpt-receipt a { color: var(--ink); }
+.reading .rpt .report-body .rpt-receipt :not(pre) > code { padding: 0; background: none; color: inherit; font-weight: 500; }
+.reading .rpt .rpt-receipt :focus-visible { outline-color: var(--ink); }
+
+/* ── Anything wider than the column says so ──────────────────────────────── */
+
+.reading .rpt .rpt-wide { margin: 1.9em 0; min-width: 0; }
+.reading .rpt .rpt-scroll { position: relative; min-width: 0; }
+/* `relative` also holds KaTeX's clipped MathML copy inside the frame. */
+.reading .rpt .rpt-scroll > .table-scroll { position: relative; margin: 0; scrollbar-width: thin; }
+.reading .rpt .rpt-hint { display: none; }
+.reading .rpt .rpt-wide[data-over="true"] > .rpt-hint {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.4em; margin: 0 0 0.35rem; max-width: none;
+  font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3);
+}
+.reading .rpt .rpt-hint .i { width: 1.05em; min-width: 0; height: 1.05em; }
+.reading .rpt .rpt-scroll::after, .reading .rpt .code-block::after {
+  content: ""; position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: 1.75rem; pointer-events: none; opacity: 0;
+  background: linear-gradient(to right, transparent, color-mix(in oklch, var(--ink) 20%, transparent)); transition: opacity var(--d-1) var(--ease);
+}
+.reading .rpt .rpt-wide[data-more="true"] > .rpt-scroll::after, .reading .rpt .code-block[data-more="true"]::after { opacity: 1; }
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+
+.reading .rpt .report-body table { min-width: 0; }
+.reading .rpt .report-body :is(th, td) { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+.reading .rpt .report-body :is(th, td) code { overflow-wrap: break-word; }
+.reading .rpt .report-body td.rpt-short { white-space: nowrap; }
+.reading .rpt .report-body tr > :last-child { padding-right: 0; }
+.reading .rpt .report-body .rpt-dense :is(th, td) { padding-right: 0.85rem; }
+.reading .rpt .rpt-wide[data-over="true"] tr > :last-child { padding-right: 1.75rem; }
+.reading .rpt .rpt-wide[data-sticky="true"] tr > :first-child { position: sticky; left: 0; z-index: 2; background: var(--paper); }
+.reading .rpt .rpt-wide[data-sticky="true"][data-moved="true"] tr > :first-child { box-shadow: 1.5px 0 0 var(--ink); }
+.reading .rpt .rpt-wide[data-sticky="true"] tr > :nth-child(2) { padding-left: 0.9rem; }
+
+/* ── Code, transcripts and figures drawn in text ─────────────────────────── */
+
+.reading .rpt .code-block-head { gap: 0.75rem; position: relative; z-index: 4; } /* above the scroll fade */
+.reading .rpt .rpt-code-label { margin-right: auto; padding: 0.55rem 0; line-height: 1.35; }
+.reading .rpt .code-block-head button { min-height: 2.75rem; flex: none; }
+.reading .rpt .code-block-head .stamp { flex: none; }
+.reading .rpt .rpt-textfig .rpt-code-label { color: var(--ink); }
+/* Box-drawing characters are missing from the code face. One face that has the
+   letters and the lines keeps the columns true. */
+.reading .rpt .rpt-boxart pre { padding-inline: 0.9rem; font: 400 0.78125rem/1.32 "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+
+/* ── ci-churn: the numbers come first ────────────────────────────────────── */
+
+.reading .rpt .report-figs-title { font-size: clamp(1.4375rem, 2.2vw, 1.75rem); }
+.reading .rpt .fig-stat-val { font-size: clamp(2rem, 3.1vw, 2.75rem); white-space: nowrap; }
+.reading .rpt .fig-stat-sub { font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-3); }
+.reading .rpt .fig-foot { color: var(--ink); }
+.reading .rpt .fig-foot b { font-weight: 900; }
+.reading .rpt .fig-tick, .reading .rpt .fig-xnote { font-size: 12px; fill: var(--ink-2); }
+.reading .rpt .fig-xlabel { font-size: 13px; font-weight: 700; }
+.reading .rpt .fig-val { font-size: 14px; font-weight: 700; fill: var(--ink); }
+@media (min-width: 861px) { .reading .rpt .fig-stats { grid-template-columns: 0.85fr 0.85fr 1.35fr 0.95fr; } }
+@media (max-width: 620px) {
+  .reading .rpt .fig-stats { grid-template-columns: minmax(0, 1fr); }
+  .reading .rpt .fig-stat { display: grid; grid-template-columns: 10.75rem minmax(0, 1fr); gap: 0.1rem 0.75rem; align-items: start; padding: 0.9rem 0; border-left: 0; }
+  .reading .rpt .fig-stat + .fig-stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .reading .rpt .fig-stat-val { grid-row: 1 / span 2; font-size: 1.375rem; }
+  .reading .rpt .fig-card { padding: 1rem 0.75rem; }
+  .reading .rpt :is(.fig-tick, .fig-xnote) { font-size: 15.5px; }
+  .reading .rpt .fig-xlabel { font-size: 16.5px; }
+  .reading .rpt .fig-val { font-size: 18px; }
+}
+
+/* ── cost: an example, and it says so ────────────────────────────────────── */
+
+.reading .rpt .rpt-example { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem clamp(2rem, 4vw, 3.5rem); align-items: start; margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
+.reading .rpt :is(.rpt-example, .rpt-reproduce) > h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; text-wrap: balance; }
+.reading .rpt .rpt-example > p { max-width: 36em; margin: 0; font: 400 1rem/1.62 var(--f-read); color: var(--ink-2); }
+.reading .rpt .rpt-example code { font-family: var(--f-code); }
+.reading .rpt .rpt-example figure { margin: 0; min-width: 0; }
+.reading .rpt .rpt-example .code-block { margin: 0; border-style: dashed; }
+.reading .rpt .rpt-example .rpt-code-label { color: var(--ink); }
+.reading .rpt .rpt-example pre { font-size: 0.8125rem; }
+.reading .rpt .rpt-example figcaption { margin-top: 0.7rem; font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2); }
+@media (min-width: 960px) {
+  .reading .rpt .rpt-example { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; }
+  .reading .rpt .rpt-example > figure { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ── Drawings ────────────────────────────────────────────────────────────── */
+
+.reading .rpt .rpt-drawing { overflow-x: auto; scrollbar-width: thin; }
+.reading .rpt :is(.blog-post-figure, .rpt-figure) .rpt-wide { margin: 0; }
+.reading .rpt :is(.blog-post-figure, .rpt-figure) .rpt-hint { padding: 0.6rem 1rem 0; margin: 0; }
+.reading .rpt .blog-post-figure { max-width: 41rem; margin: 2.25em 0; }
+.reading .rpt .blog-post-figure svg { font-family: var(--f-form); }
+
+.reading .rpt .rpt-figure { margin: 2.25em 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); overflow: hidden; }
+.reading .rpt .rpt-figure > h3 { margin: 0; padding: 1.1rem 1.2rem 0; max-width: none; font: 900 1.0625rem/1.3 var(--f-form); }
+.reading .rpt .rpt-figure > p { margin: 0; padding: 0.35rem 1.2rem 0.9rem; font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2); }
+.reading .rpt .rpt-tradeoff { display: block; width: 100%; height: auto; font-family: var(--f-form); font-variant-numeric: tabular-nums; }
+.reading .rpt .rpt-tradeoff text { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .reading .rpt .blog-post-figure svg { min-width: 32.5rem; }
+  .reading .rpt .rpt-tradeoff { min-width: 44rem; }
+}
+
+/* A formula too tall for a line of prose stands on its own. */
+.reading .rpt .report-body .katex.rpt-formula { display: block; margin: 0.7em 0; padding: 0.4rem 0; overflow-x: auto; overflow-y: hidden; font-size: 1.15em; position: relative; }
+
+/* ── Parallel scouting: reproduce ────────────────────────────────────────── */
+
+.reading .rpt .rpt-reproduce { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.15rem 0 0; border-top: 1.5px solid var(--ink); }
+.reading .rpt .rpt-reproduce > p { max-width: 42rem; margin: 0.7rem 0 0; font: 400 1rem/1.6 var(--f-read); color: var(--ink-2); }
+.reading .rpt .rpt-reproduce .code-block { margin: 1.25rem 0 0; }
+
+/* ── Foot ────────────────────────────────────────────────────────────────── */
+
+.reading .rpt .report-foot { gap: 1.1rem 1.25rem; }
+.reading .rpt .report-foot p { flex: 1 1 100%; }
+.reading .rpt .report-foot .button { min-height: 2.875rem; color: var(--ink); text-decoration: none; font: 700 var(--t-form)/1 var(--f-form); }
+.reading .rpt .report-foot .report-install { margin: 0; max-width: 100%; }
+.reading .rpt .report-foot .cmd code { padding: 0.75rem 0.9rem; border-radius: 0; background: none; color: var(--ink); font: 400 0.875rem/1.4 var(--f-code); }
+@media (max-width: 620px) {
+  .reading .rpt .report-foot .report-install { width: 100%; }
+}
