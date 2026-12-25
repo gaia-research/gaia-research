@@ -3,8 +3,7 @@
 // submit()/fetchLeaderboard() are the reusable primitives every lab/benchmark
 // uses. submitContextDiet() is the first typed consumer wrapping submit().
 // All calls degrade gracefully to an offline result when Supabase is
-// unconfigured — nothing throws on the network path. A leaderboard that could
-// not be read is null, never an empty list: the two mean different things.
+// unconfigured — nothing throws on the network path.
 
 import { getSupabase, isSupabaseConfigured as isBrowserSupabaseConfigured } from "@/lib/supabase/client";
 import { validateContextDietEvidence } from "./validate";
@@ -39,24 +38,24 @@ export async function submit(
   return { ok: true };
 }
 
-/** Read a leaderboard for one kind. Returns null when offline or on error. */
+/** Read a leaderboard for one kind. Returns [] when offline or on error. */
 export async function fetchLeaderboard(
   kind: SubmissionKind,
   opts: LeaderboardOpts = {},
-): Promise<SubmissionRow[] | null> {
+): Promise<SubmissionRow[]> {
   if (kind === "context-diet") {
     try {
       const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
       const response = await fetch(`/api/context-diet/leaderboard?limit=${limit}`, { cache: "no-store" });
-      if (!response.ok) return null;
+      if (!response.ok) return [];
       const result = (await response.json()) as { ok: boolean; rows?: SubmissionRow[] };
-      return result.ok && Array.isArray(result.rows) ? result.rows : null;
+      return result.ok && Array.isArray(result.rows) ? result.rows : [];
     } catch {
-      return null;
+      return [];
     }
   }
   const supabase = getSupabase();
-  if (!supabase) return null;
+  if (!supabase) return [];
 
   const { limit = 10, orderBy = "reduction_pct", minReductionPct } = opts;
 
@@ -72,7 +71,7 @@ export async function fetchLeaderboard(
   }
 
   const { data, error } = await query;
-  if (error || !data) return null;
+  if (error || !data) return [];
   return data as unknown as SubmissionRow[];
 }
 

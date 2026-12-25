@@ -1,10 +1,12 @@
 // Infinite Skill Craft — /labs/infinite-skill-craft (Lab 002)
 // A drag-and-drop skill-fusion sandbox. Homage to Neal Agarwal's Infinite Craft
 // (https://neal.fun/infinite-craft/) — an original implementation, NOT a fork.
-import { Icon } from "@/components/Icon";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { CraftCanvas } from "@/components/labs/craft/CraftCanvas";
+import { CraftChromeBar } from "@/components/labs/craft/CraftChromeBar";
 import { CraftFaq } from "@/components/labs/craft/CraftFaq";
 import "./craft.css";
+import "./craft-chrome.css";
 
 export const metadata = {
   title: "Infinite Skill Craft — Lab 002",
@@ -14,18 +16,46 @@ export const metadata = {
 
 export default function InfiniteSkillCraftPage() {
   return (
-    <main id="main" tabIndex={-1}>
-      <CraftCanvas>
-        {/* Printed on the canvas sheet; it steps back once pieces are down. */}
-        <header className="isc-print">
-          <h1 className="isc-title">Infinite <span>Skill Craft</span></h1>
-          <p className="isc-sub">
-            <span className="isc-sub-line">Fuse two skills. See what <em className="hot">hatches</em>. </span>
-            <a className="link" href="https://neal.fun/infinite-craft/" target="_blank" rel="noreferrer">A homage to Neal Agarwal’s Infinite Craft <Icon name="out" /></a>
-          </p>
+    <>
+      <SiteHeader />
+      <main id="main" className="lab-page craft-page">
+        {/* Wave 3b: chrome layer — onboarding, about, FAQ, traffic.
+            CraftChromeBar (client) owns the OnboardingModal (auto-open on
+            first visit + re-openable), AboutModal, and TrafficCounter.
+            CraftFaq is below the canvas. Milim companion comes from
+            the root layout (auto-detects craft context). */}
+
+        <header className="craft-title-bar">
+          <div className="craft-title-bar-inner">
+            <p className="craft-title-kicker">
+              <span className="signal"><span />LAB 002</span>
+            </p>
+            <h1 className="craft-title-h1">
+              Infinite Skill Craft
+            </h1>
+            <p className="craft-title-sub">
+              Fuse two skills — see what <em>hatches</em>.{" "}
+              <a
+                className="craft-title-homage"
+                href="https://neal.fun/infinite-craft/"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                A homage to Neal Agarwal ↗
+              </a>
+            </p>
+          </div>
         </header>
-      </CraftCanvas>
-      <CraftFaq />
-    </main>
+
+        {/* Chrome bar: traffic counter + "What's a skill" + About buttons + modals */}
+        <CraftChromeBar />
+
+        <CraftCanvas />
+
+        {/* FAQ education layer: skill vocabulary, canonical vs experimental */}
+        <CraftFaq />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

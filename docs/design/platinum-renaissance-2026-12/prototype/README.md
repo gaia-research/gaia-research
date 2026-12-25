@@ -2,8 +2,6 @@
 
 A browser prototype of the proposed site-wide redesign. It is a design artifact, isolated from the production app: nothing under `app/`, `components/`, `lib/` or `data/` is changed, and nothing here is deployed.
 
-**Frozen.** This is the design as approved. It is generated from the site as it was before the migration, so it can only be rebuilt from commit `9d3071d`; production has since moved on.
-
 ## Run it
 
 ```bash

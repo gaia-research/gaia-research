@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { onTabKeys } from "@/lib/tab-keys";
-import "./review-loop.css";
+import React, { useEffect, useId, useState } from "react";
 
 type ModeId = "unbounded" | "bounded";
 
@@ -110,55 +107,43 @@ const BOUNDED_BEATS: LoopBeat[] = [
   },
 ];
 
-const MODES: { id: ModeId; label: string }[] = [
-  { id: "unbounded", label: "Unbounded Loop (Turn 20 Sadness)" },
-  { id: "bounded", label: "Bounded + Waiver (Ships at Turn 2)" },
-];
-
 const BEAT_MS = 2400;
-
-const CHECK = "M0.6 4 l3 3.2 5.6 -7";
-
-/** A small mark drawn in the stage, in place of a typed one. */
-function Mark({ d, x, y, color, weight = 1.3 }: { d: string; x: number; y: number; color: string; weight?: number }) {
-  return (
-    <path
-      d={d}
-      transform={`translate(${x} ${y})`}
-      fill="none"
-      stroke={color}
-      strokeWidth={weight}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  );
-}
 
 export function ReviewLoopHook() {
   const headingId = useId();
   const [mode, setMode] = useState<ModeId>("unbounded");
   // Default to Turn 20 frame if reduced motion is enabled; otherwise animate from Turn 1.
   const [beatIndex, setBeatIndex] = useState<number>(0);
-  // Plays by itself unless the reader asks for less motion; their own press wins.
-  const reducedMotion = useReducedMotion();
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const isPlaying = choice ?? !reducedMotion;
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
 
   const beats = mode === "unbounded" ? UNBOUNDED_BEATS : BOUNDED_BEATS;
   const safeIndex = Math.min(beatIndex, beats.length - 1);
   const current = beats[safeIndex];
 
   useEffect(() => {
-    if (reducedMotion) setBeatIndex(UNBOUNDED_BEATS.length - 1);
-  }, [reducedMotion]);
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = (matches: boolean) => {
+      setReducedMotion(matches);
+      if (matches) {
+        setIsPlaying(false);
+        setBeatIndex(UNBOUNDED_BEATS.length - 1);
+      }
+    };
+    sync(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => sync(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying || reducedMotion) return;
     const id = window.setInterval(() => {
       setBeatIndex((prev) => (prev + 1) % beats.length);
     }, BEAT_MS);
     return () => window.clearInterval(id);
-  }, [isPlaying, beats.length]);
+  }, [isPlaying, reducedMotion, beats.length]);
 
   const switchMode = (next: ModeId) => {
     setMode(next);
@@ -166,21 +151,18 @@ export function ReviewLoopHook() {
   };
 
   const stepNext = () => {
-    setChoice(false);
+    setIsPlaying(false);
     setBeatIndex((prev) => (prev + 1) % beats.length);
   };
 
   const jumpToPunchline = () => {
     setMode("unbounded");
-    setChoice(false);
+    setIsPlaying(false);
     setBeatIndex(UNBOUNDED_BEATS.length - 1);
   };
 
   const isRejected = current.leadMood === "devastated";
   const isShipped = current.leadMood === "proud";
-  // The colour of the outcome, for lines and for lettering.
-  const outcome = isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--fig-amber)";
-  const outcomeInk = isRejected ? "var(--tx-red)" : isShipped ? "var(--tx-green)" : undefined;
   const animateLoop = isPlaying && !reducedMotion;
 
   return (
@@ -191,6 +173,286 @@ export function ReviewLoopHook() {
       data-mood={current.leadMood}
       data-animate={animateLoop ? "true" : "false"}
     >
+      <style>{`
+        .rlh-root {
+          --rlh-bg: #05060a;
+          --rlh-surface: #0e1424;
+          --rlh-border: #1e293b;
+          --rlh-ink: #f8fafc;
+          --rlh-muted: #cbd5e1;
+          --rlh-dim: #94a3b8;
+          --rlh-blue: #38bdf8;
+          --rlh-pink: #ec4899;
+          --rlh-amber: #fbbf24;
+          --rlh-red: #f43f5e;
+          --rlh-green: #10b981;
+
+          margin: 24px 0 18px;
+          border-radius: 12px;
+          border: 1px solid var(--rlh-border);
+          background:
+            radial-gradient(100% 80% at 12% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+            radial-gradient(100% 80% at 90% 0%, rgba(236, 72, 153, 0.08) 0%, transparent 55%),
+            linear-gradient(180deg, #0e1424 0%, #05060a 100%);
+          color: var(--rlh-ink);
+          overflow: hidden;
+          box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+        }
+
+        .rlh-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--rlh-border);
+          background: rgba(5, 6, 10, 0.72);
+        }
+
+        .rlh-title-wrap {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .rlh-kicker {
+          font-family: var(--font-mono, monospace);
+          font-size: 0.7rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--rlh-pink);
+        }
+
+        .rlh-title {
+          margin: 0;
+          font-size: 0.98rem;
+          font-weight: 700;
+          color: var(--rlh-ink);
+          line-height: 1.3;
+        }
+
+        .rlh-controls {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .rlh-btn {
+          min-height: 32px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          border: 1px solid #334155;
+          background: #0e1424;
+          color: var(--rlh-ink);
+          font-family: var(--font-mono, monospace);
+          font-size: 0.72rem;
+          cursor: pointer;
+          transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .rlh-btn:hover {
+          border-color: var(--rlh-blue);
+          background: #162036;
+        }
+
+        .rlh-btn:focus-visible {
+          outline: 2px solid var(--rlh-blue);
+          outline-offset: 2px;
+        }
+
+        .rlh-tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+          padding: 10px 16px;
+          border-bottom: 1px solid var(--rlh-border);
+          background: rgba(14, 20, 36, 0.5);
+        }
+
+        .rlh-tab {
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid var(--rlh-border);
+          background: #05060a;
+          color: var(--rlh-muted);
+          font-family: var(--font-mono, monospace);
+          font-size: 0.76rem;
+          font-weight: 600;
+          text-align: left;
+          cursor: pointer;
+          transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .rlh-tab[aria-selected="true"] {
+          border-color: var(--rlh-pink);
+          background: rgba(236, 72, 153, 0.12);
+          color: var(--rlh-ink);
+        }
+
+        .rlh-root[data-mode="bounded"] .rlh-tab[aria-selected="true"] {
+          border-color: var(--rlh-green);
+          background: rgba(16, 185, 129, 0.12);
+        }
+
+        .rlh-hud {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 8px;
+          padding: 10px 16px 0;
+        }
+
+        @media (max-width: 520px) {
+          .rlh-hud {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        .rlh-pill {
+          padding: 6px 8px;
+          border-radius: 6px;
+          border: 1px solid var(--rlh-border);
+          background: rgba(5, 6, 10, 0.75);
+          min-width: 0;
+        }
+
+        .rlh-pill-k {
+          display: block;
+          font-family: var(--font-mono, monospace);
+          font-size: 0.62rem;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--rlh-dim);
+        }
+
+        .rlh-pill-v {
+          display: block;
+          font-family: var(--font-mono, monospace);
+          font-size: 0.78rem;
+          font-weight: 700;
+          color: var(--rlh-ink);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .rlh-root[data-mood="devastated"] .rlh-pill-mood .rlh-pill-v {
+          color: var(--rlh-red);
+        }
+
+        .rlh-root[data-mood="proud"] .rlh-pill-mood .rlh-pill-v {
+          color: var(--rlh-green);
+        }
+
+        .rlh-stage {
+          padding: 10px 16px 6px;
+        }
+
+        .rlh-svg {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 8px;
+          border: 1px solid var(--rlh-border);
+          background: #070a12;
+        }
+
+        .rlh-caption {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding: 8px 16px 12px;
+          font-size: 0.82rem;
+          color: var(--rlh-muted);
+          border-top: 1px solid rgba(30, 41, 59, 0.65);
+        }
+
+        .rlh-dots {
+          display: inline-flex;
+          gap: 5px;
+          align-items: center;
+        }
+
+        .rlh-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          border: 0;
+          padding: 0;
+          background: #334155;
+          cursor: pointer;
+        }
+
+        .rlh-dot[aria-current="step"] {
+          background: var(--rlh-pink);
+          transform: scale(1.2);
+        }
+
+        .rlh-root[data-mode="bounded"] .rlh-dot[aria-current="step"] {
+          background: var(--rlh-green);
+        }
+
+        @keyframes rlh-flow {
+          to {
+            stroke-dashoffset: -44;
+          }
+        }
+
+        @keyframes rlh-bob {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-4px);
+          }
+        }
+
+        @keyframes rlh-tear {
+          0% {
+            opacity: 0;
+            transform: translateY(0px);
+          }
+          25% {
+            opacity: 0.95;
+          }
+          100% {
+            opacity: 0;
+            transform: translateY(22px);
+          }
+        }
+
+        @keyframes rlh-stamp {
+          0% {
+            opacity: 0;
+            transform: scale(1.28) rotate(-10deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(-6deg);
+          }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .rlh-root[data-animate="true"] .rlh-arc-flow {
+            stroke-dasharray: 8 8;
+            animation: rlh-flow 1.4s linear infinite;
+          }
+          .rlh-root[data-animate="true"] .rlh-lead-bob {
+            animation: rlh-bob 2.2s ease-in-out infinite;
+          }
+          .rlh-root[data-animate="true"] .rlh-tear-drop {
+            animation: rlh-tear 1.5s ease-in infinite;
+          }
+          .rlh-root[data-animate="true"] .rlh-stamp-pop {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: rlh-stamp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          }
+        }
+      `}</style>
+
       <div className="rlh-head">
         <div className="rlh-title-wrap">
           <span className="rlh-kicker">Interactive Loop Sim · JS State Machine</span>
@@ -199,8 +461,12 @@ export function ReviewLoopHook() {
           </h2>
         </div>
         <div className="rlh-controls">
-          <button type="button" className="rlh-btn" onClick={() => setChoice(!isPlaying)}>
-            {isPlaying ? "Pause" : "Play"}
+          <button
+            type="button"
+            className="rlh-btn"
+            onClick={() => setIsPlaying((p) => !p)}
+          >
+            {isPlaying && !reducedMotion ? "Pause" : "Play"}
           </button>
           <button type="button" className="rlh-btn" onClick={stepNext}>
             Step
@@ -211,253 +477,364 @@ export function ReviewLoopHook() {
         </div>
       </div>
 
-      <div
-        className="rlh-tabs"
-        role="tablist"
-        aria-label="Review loop mode"
-        onKeyDown={(e) => onTabKeys(e, (i) => switchMode(MODES[i].id))}
-      >
-        {MODES.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`${headingId}-${id}`}
-            aria-selected={mode === id}
-            aria-controls={`${headingId}-panel`}
-            tabIndex={mode === id ? 0 : -1}
-            className="rlh-tab"
-            onClick={() => switchMode(id)}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="rlh-tabs" role="tablist" aria-label="Review loop mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "unbounded"}
+          className="rlh-tab"
+          onClick={() => switchMode("unbounded")}
+        >
+          Unbounded Loop (Turn 20 Sadness)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "bounded"}
+          className="rlh-tab"
+          onClick={() => switchMode("bounded")}
+        >
+          Bounded + Waiver (Ships at Turn 2)
+        </button>
       </div>
 
-      <div role="tabpanel" id={`${headingId}-panel`} aria-labelledby={`${headingId}-${mode}`}>
-        <div className="rlh-hud">
-          <div className="rlh-pill">
-            <span className="rlh-pill-k">Turn</span>
-            <span className="rlh-pill-v">{mode === "unbounded" ? `${current.turn} / 20` : `${current.turn} / 3 max`}</span>
-          </div>
-          <div className="rlh-pill">
-            <span className="rlh-pill-k">Blockers</span>
-            <span className="rlh-pill-v">{current.blockers}</span>
-          </div>
-          <div className="rlh-pill">
-            <span className="rlh-pill-k">Nits</span>
-            <span className="rlh-pill-v">{current.nits}</span>
-          </div>
-          <div className="rlh-pill rlh-pill-mood">
-            <span className="rlh-pill-k">Lead Mood</span>
-            <span className="rlh-pill-v">{current.moodLabel}</span>
-          </div>
+      <div className="rlh-hud">
+        <div className="rlh-pill">
+          <span className="rlh-pill-k">Turn</span>
+          <span className="rlh-pill-v">
+            {mode === "unbounded" ? `${current.turn} / 20` : `${current.turn} / 3 max`}
+          </span>
         </div>
+        <div className="rlh-pill">
+          <span className="rlh-pill-k">Blockers</span>
+          <span className="rlh-pill-v">{current.blockers}</span>
+        </div>
+        <div className="rlh-pill">
+          <span className="rlh-pill-k">Nits</span>
+          <span className="rlh-pill-v">{current.nits}</span>
+        </div>
+        <div className="rlh-pill rlh-pill-mood">
+          <span className="rlh-pill-k">Lead Mood</span>
+          <span className="rlh-pill-v">{current.moodLabel}</span>
+        </div>
+      </div>
 
-        <div className="rlh-stage">
-          <svg
-            viewBox="0 0 640 330"
+      <div className="rlh-stage">
+        <svg
+          viewBox="0 0 640 330"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label={`Turn ${current.turn}: ${current.packetLabel}. ${current.reviewerNote}`}
+          className="rlh-svg"
+        >
+          {/* Subtle grid */}
+          <defs>
+            <pattern id="rlh-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111827" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="640" height="330" fill="url(#rlh-grid)" />
 
-            role="img"
-            aria-label={`Turn ${current.turn}: ${current.packetLabel}. ${current.reviewerNote}`}
-            className="rlh-svg"
-          >
-            {/* Top PR -> Review arrow */}
-            <path
-              d="M 165 110 C 250 56, 390 56, 475 110"
-              fill="none"
-              stroke={isShipped ? "var(--fig-green)" : "var(--blue)"}
-              strokeWidth="2.5"
-              className="rlh-arc-flow rlh-sent"
-            />
-            <polygon className="rlh-sent-tip" points="477,112 465,109 472,100" fill={isShipped ? "var(--fig-green)" : "var(--blue)"} />
+          {/* Top PR -> Review arrow */}
+          <path
+            d="M 165 110 C 250 56, 390 56, 475 110"
+            fill="none"
+            stroke={isShipped ? "#10b981" : "#38bdf8"}
+            strokeWidth="2.5"
+            className="rlh-arc-flow"
+          />
+          <polygon
+            points="477,112 465,109 472,100"
+            fill={isShipped ? "#10b981" : "#38bdf8"}
+          />
 
-            {/* Bottom Reset / Return arrow */}
-            <path
-              d="M 475 215 C 390 272, 250 272, 165 215"
-              fill="none"
-              stroke={outcome}
-              strokeWidth={isRejected ? "3" : "2"}
-              className="rlh-arc-flow rlh-returned"
-            />
-            <polygon className="rlh-returned-tip" points="163,213 175,216 168,225" fill={outcome} />
+          {/* Bottom Reset / Return arrow */}
+          <path
+            d="M 475 215 C 390 272, 250 272, 165 215"
+            fill="none"
+            stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#fbbf24"}
+            strokeWidth={isRejected ? "3" : "2"}
+            className="rlh-arc-flow"
+          />
+          <polygon
+            points="163,213 175,216 168,225"
+            fill={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#fbbf24"}
+          />
 
-            {/* Center Packet Badge */}
-            <g transform="translate(190, 26)" className="rlh-packet">
-              <rect
-                width="260"
-                height="34"
-                rx="17"
-                fill={isRejected ? "var(--pink-wash)" : isShipped ? "var(--fig-green-wash)" : "var(--paper)"}
-                stroke={outcome}
-                strokeWidth="1.5"
-              />
-              <text x="130" y="22" textAnchor="middle" fill={outcomeInk ?? "var(--tx-amber)"} fontSize="12" fontWeight="700">
-                {current.packetLabel}
-              </text>
-            </g>
-
-            {/* Left Character: Lead Agent */}
-            <g
-              transform={isRejected ? "translate(40, 118)" : "translate(40, 108)"}
-              className={isRejected ? "rlh-lead" : "rlh-lead rlh-lead-bob"}
-            >
-              <rect
-                x="0"
-                y="0"
-                width="126"
-                height="122"
-                rx="14"
-                fill="var(--paper)"
-                stroke={isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--blue)"}
-                strokeWidth="2"
-              />
-              {/* Cute blob/agent face */}
-              <circle
-                cx="63"
-                cy="52"
-                r="30"
-                fill={isRejected ? "var(--paper-under)" : "var(--blue)"}
-                fillOpacity={isRejected ? "0.95" : "0.22"}
-                stroke={isRejected ? "var(--fig-red)" : "var(--blue)"}
-                strokeWidth="2"
-              />
-              {/* Eyes by mood */}
-              {current.leadMood === "devastated" && (
-                <>
-                  <line x1="46" y1="47" x2="57" y2="47" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="51.5" y1="47" x2="51.5" y2="55" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" />
-                  <line x1="69" y1="47" x2="80" y2="47" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="74.5" y1="47" x2="74.5" y2="55" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M 54 67 Q 63 59 72 67" fill="none" stroke="var(--fig-red-soft)" strokeWidth="2.5" strokeLinecap="round" />
-                  <circle cx="51.5" cy="56" r="2.8" fill="var(--blue)" className="rlh-tear-drop" />
-                </>
-              )}
-              {current.leadMood === "sweating" && (
-                <>
-                  <circle cx="52" cy="48" r="3" fill="var(--ink)" />
-                  <circle cx="74" cy="48" r="3" fill="var(--ink)" />
-                  <line x1="55" y1="63" x2="71" y2="63" stroke="var(--ink-2)" strokeWidth="2.2" strokeLinecap="round" />
-                  <path d="M 86 34 Q 91 41 86 45 Q 81 41 86 34 Z" fill="var(--blue)" />
-                </>
-              )}
-              {current.leadMood === "hopeful" && (
-                <>
-                  <circle cx="52" cy="48" r="3.2" fill="var(--ink)" />
-                  <circle cx="74" cy="48" r="3.2" fill="var(--ink)" />
-                  <path d="M 55 60 Q 63 67 71 60" fill="none" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round" />
-                </>
-              )}
-              {current.leadMood === "proud" && (
-                <>
-                  <path d="M 47 50 Q 52 43 57 50" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M 69 50 Q 74 43 79 50" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M 53 60 Q 63 70 73 60" fill="none" stroke="var(--fig-green)" strokeWidth="2.6" strokeLinecap="round" />
-                </>
-              )}
-              <text x="63" y="102" textAnchor="middle" fill="var(--ink)" fontSize="12" fontWeight="700">
-                Lead Agent
-              </text>
-            </g>
-
-            {/* Lead speech bubble */}
-            <g transform="translate(22, 266)" className="rlh-speech">
-              <rect width="236" height="44" rx="8" fill="var(--paper)" stroke="var(--ink-3)" strokeWidth="1.2" />
-              <text x="12" y="26" fill={outcomeInk ?? "var(--ink)"} fontSize="11.5">
-                {current.leadSpeech}
-              </text>
-            </g>
-
-            {/* Right Character: Strict Reviewer */}
-            <g transform="translate(474, 108)" className="rlh-reviewer">
-              <rect
-                x="0"
-                y="0"
-                width="126"
-                height="122"
-                rx="14"
-                fill="var(--paper)"
-                stroke={isShipped ? "var(--fig-green)" : "var(--pink)"}
-                strokeWidth="2"
-              />
-              <circle
-                cx="63"
-                cy="52"
-                r="30"
-                fill="var(--pink)"
-                fillOpacity="0.18"
-                stroke={isShipped ? "var(--fig-green)" : "var(--pink)"}
-                strokeWidth="2"
-              />
-              {/* Magnifying glasses / strict eyes */}
-              <circle cx="51" cy="49" r="7" fill="none" stroke="var(--ink)" strokeWidth="2" />
-              <circle cx="75" cy="49" r="7" fill="none" stroke="var(--ink)" strokeWidth="2" />
-              <line x1="58" y1="49" x2="68" y2="49" stroke="var(--ink)" strokeWidth="2" />
-              <circle cx="51" cy="49" r="2" fill="var(--ink)" />
-              <circle cx="75" cy="49" r="2" fill="var(--ink)" />
-              <line x1="56" y1="64" x2="70" y2="62" stroke="var(--pink)" strokeWidth="2.2" strokeLinecap="round" />
-              <text x="63" y="102" textAnchor="middle" fill="var(--ink)" fontSize="12" fontWeight="700">
-                Reviewer
-              </text>
-            </g>
-
-            {/* Center Note / Stamp */}
-            <g transform="translate(188, 126)" className="rlh-verdict">
-              <rect
-                width="264"
-                height="82"
-                rx="10"
-                fill="var(--paper)"
-                stroke={isRejected || isShipped ? outcome : "var(--ink-3)"}
-                strokeWidth="1.5"
-              />
-              <text x="132" y="26" textAnchor="middle" fill="var(--ink-2)" fontSize="10.8">
-                {current.actor === "gate" ? "LEAD DISPOSITION LEDGER" : "REVIEWER VERDICT"}
-              </text>
-              <foreignObject x="12" y="34" width="240" height="44">
-                <div className="rlh-note">{current.reviewerNote}</div>
-              </foreignObject>
-            </g>
-
-            {/* Turn 20 Stamp Overlay */}
-            {isRejected && (
-              <g transform="translate(242, 88)" className="rlh-stamp">
-                <rect width="156" height="30" rx="6" fill="var(--fig-red-wash)" stroke="var(--fig-red)" strokeWidth="2" />
-                <text x="78" y="20" textAnchor="middle" fill="var(--fig-red-deep)" fontSize="12.5" fontWeight="800">
-                  REJECTED · TURN 20
-                </text>
-              </g>
-            )}
-
-            {/* Bounded Ship Stamp Overlay */}
-            {isShipped && (
-              <g transform="translate(242, 88)" className="rlh-stamp">
-                <rect width="156" height="30" rx="6" fill="var(--fig-green-wash)" stroke="var(--fig-green)" strokeWidth="2" />
-                <text x="70.7" y="20" textAnchor="middle" fill="var(--tx-green)" fontSize="12.5" fontWeight="800">
-                  SHIPPED · TURN 2
-                </text>
-                <Mark d={CHECK} x={127} y={11.6} color="var(--tx-green)" weight={2} />
-              </g>
-            )}
-
-            {/* How the loop ended, beside the reply */}
-            <g className="rlh-outcome" fill={outcomeInk ?? "var(--ink-2)"}>
-              {isRejected && <Mark d="M0.6 0.8 v3.4 h3.4 M1.2 4 a4.2 4.2 0 1 1 -0.2 3" x={322} y={282.6} color="var(--tx-red)" />}
-              {isShipped && <Mark d={CHECK} x={304} y={284} color="var(--tx-green)" />}
-              <text x={isRejected || isShipped ? 447 : 440} y="292" textAnchor="middle" fontSize="11.5">
-                {isRejected
-                  ? "Back to Turn 1 (0 blockers, 100% exhaustion)"
+          {/* Center Packet Badge */}
+          <g transform="translate(190, 26)">
+            <rect
+              width="260"
+              height="34"
+              rx="17"
+              fill={
+                isRejected
+                  ? "#2a0b12"
                   : isShipped
-                    ? "Noncritical nit waived on record · release unblocked"
-                    : "Click Step or Turn 20 to inspect the spiral"}
+                  ? "#072118"
+                  : "#0f172a"
+              }
+              stroke={
+                isRejected
+                  ? "#f43f5e"
+                  : isShipped
+                  ? "#10b981"
+                  : "#fbbf24"
+              }
+              strokeWidth="1.5"
+            />
+            <text
+              x="130"
+              y="22"
+              textAnchor="middle"
+              fill={
+                isRejected
+                  ? "#fda4af"
+                  : isShipped
+                  ? "#6ee7b7"
+                  : "#fde68a"
+              }
+              fontSize="12"
+              fontWeight="700"
+              fontFamily="var(--font-mono, monospace)"
+            >
+              {current.packetLabel}
+            </text>
+          </g>
+
+          {/* Left Character: Lead Agent */}
+          <g
+            transform={isRejected ? "translate(40, 118)" : "translate(40, 108)"}
+            className={isRejected ? undefined : "rlh-lead-bob"}
+          >
+            <rect
+              x="0"
+              y="0"
+              width="126"
+              height="122"
+              rx="14"
+              fill="#0b1220"
+              stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#38bdf8"}
+              strokeWidth="2"
+            />
+            {/* Cute blob/agent face */}
+            <circle
+              cx="63"
+              cy="52"
+              r="30"
+              fill={isRejected ? "#1e293b" : "#0ea5e9"}
+              fillOpacity={isRejected ? "0.95" : "0.22"}
+              stroke={isRejected ? "#f43f5e" : "#38bdf8"}
+              strokeWidth="2"
+            />
+            {/* Eyes by mood */}
+            {current.leadMood === "devastated" && (
+              <>
+                <line x1="46" y1="47" x2="57" y2="47" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="51.5" y1="47" x2="51.5" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                <line x1="69" y1="47" x2="80" y2="47" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="74.5" y1="47" x2="74.5" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                <path d="M 54 67 Q 63 59 72 67" fill="none" stroke="#fda4af" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx="51.5" cy="56" r="2.8" fill="#38bdf8" className="rlh-tear-drop" />
+              </>
+            )}
+            {current.leadMood === "sweating" && (
+              <>
+                <circle cx="52" cy="48" r="3" fill="#f8fafc" />
+                <circle cx="74" cy="48" r="3" fill="#f8fafc" />
+                <line x1="55" y1="63" x2="71" y2="63" stroke="#cbd5e1" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M 86 34 Q 91 41 86 45 Q 81 41 86 34 Z" fill="#38bdf8" />
+              </>
+            )}
+            {current.leadMood === "hopeful" && (
+              <>
+                <circle cx="52" cy="48" r="3.2" fill="#f8fafc" />
+                <circle cx="74" cy="48" r="3.2" fill="#f8fafc" />
+                <path d="M 55 60 Q 63 67 71 60" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
+              </>
+            )}
+            {current.leadMood === "proud" && (
+              <>
+                <path d="M 47 50 Q 52 43 57 50" fill="none" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M 69 50 Q 74 43 79 50" fill="none" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M 53 60 Q 63 70 73 60" fill="none" stroke="#10b981" strokeWidth="2.6" strokeLinecap="round" />
+              </>
+            )}
+            <text
+              x="63"
+              y="102"
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="12"
+              fontWeight="700"
+              fontFamily="var(--font-mono, monospace)"
+            >
+              Lead Agent
+            </text>
+          </g>
+
+          {/* Lead speech bubble */}
+          <g transform="translate(22, 248)">
+            <rect width="236" height="44" rx="8" fill="#0b1220" stroke="#334155" strokeWidth="1.2" />
+            <text
+              x="12"
+              y="26"
+              fill={isRejected ? "#fda4af" : isShipped ? "#6ee7b7" : "#e2e8f0"}
+              fontSize="11.5"
+              fontFamily="var(--font-mono, monospace)"
+            >
+              {current.leadSpeech}
+            </text>
+          </g>
+
+          {/* Right Character: Strict Reviewer */}
+          <g transform="translate(474, 108)">
+            <rect
+              x="0"
+              y="0"
+              width="126"
+              height="122"
+              rx="14"
+              fill="#0b1220"
+              stroke={isShipped ? "#10b981" : "#ec4899"}
+              strokeWidth="2"
+            />
+            <circle
+              cx="63"
+              cy="52"
+              r="30"
+              fill="#ec4899"
+              fillOpacity="0.18"
+              stroke={isShipped ? "#10b981" : "#ec4899"}
+              strokeWidth="2"
+            />
+            {/* Magnifying glasses / strict eyes */}
+            <circle cx="51" cy="49" r="7" fill="none" stroke="#f8fafc" strokeWidth="2" />
+            <circle cx="75" cy="49" r="7" fill="none" stroke="#f8fafc" strokeWidth="2" />
+            <line x1="58" y1="49" x2="68" y2="49" stroke="#f8fafc" strokeWidth="2" />
+            <circle cx="51" cy="49" r="2" fill="#f8fafc" />
+            <circle cx="75" cy="49" r="2" fill="#f8fafc" />
+            <line x1="56" y1="64" x2="70" y2="62" stroke="#f472b6" strokeWidth="2.2" strokeLinecap="round" />
+            <text
+              x="63"
+              y="102"
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="12"
+              fontWeight="700"
+              fontFamily="var(--font-mono, monospace)"
+            >
+              Reviewer
+            </text>
+          </g>
+
+          {/* Center Note / Stamp */}
+          <g transform="translate(188, 126)">
+            <rect
+              width="264"
+              height="82"
+              rx="10"
+              fill="#0b1220"
+              stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#334155"}
+              strokeWidth="1.5"
+            />
+            <text
+              x="132"
+              y="26"
+              textAnchor="middle"
+              fill="#94a3b8"
+              fontSize="10.5"
+              fontFamily="var(--font-mono, monospace)"
+            >
+              {current.actor === "gate" ? "LEAD DISPOSITION LEDGER" : "REVIEWER VERDICT"}
+            </text>
+            <foreignObject x="12" y="34" width="240" height="44">
+              <div
+                style={{
+                  color: "#f1f5f9",
+                  fontSize: "12px",
+                  lineHeight: "1.35",
+                  textAlign: "center",
+                  fontFamily: "var(--font-mono, monospace)",
+                }}
+              >
+                {current.reviewerNote}
+              </div>
+            </foreignObject>
+          </g>
+
+          {/* Turn 20 Stamp Overlay */}
+          {isRejected && (
+            <g transform="translate(242, 88)" className="rlh-stamp-pop">
+              <rect
+                width="156"
+                height="30"
+                rx="6"
+                fill="#4c0519"
+                stroke="#f43f5e"
+                strokeWidth="2"
+              />
+              <text
+                x="78"
+                y="20"
+                textAnchor="middle"
+                fill="#fda4af"
+                fontSize="12.5"
+                fontWeight="800"
+                fontFamily="var(--font-mono, monospace)"
+              >
+                REJECTED · TURN 20
               </text>
             </g>
-          </svg>
-        </div>
+          )}
+
+          {/* Bounded Ship Stamp Overlay */}
+          {isShipped && (
+            <g transform="translate(242, 88)" className="rlh-stamp-pop">
+              <rect
+                width="156"
+                height="30"
+                rx="6"
+                fill="#064e3b"
+                stroke="#10b981"
+                strokeWidth="2"
+              />
+              <text
+                x="78"
+                y="20"
+                textAnchor="middle"
+                fill="#a7f3d0"
+                fontSize="12.5"
+                fontWeight="800"
+                fontFamily="var(--font-mono, monospace)"
+              >
+                SHIPPED · TURN 2 ✓
+              </text>
+            </g>
+          )}
+
+          {/* Reset loop indicator at Turn 20 */}
+          <text
+            x="320"
+            y="309"
+            textAnchor="middle"
+            fill={isRejected ? "#fda4af" : isShipped ? "#6ee7b7" : "#64748b"}
+            fontSize="11.5"
+            fontFamily="var(--font-mono, monospace)"
+          >
+            {isRejected
+              ? "↺ Back to Turn 1 (0 blockers, 100% exhaustion)"
+              : isShipped
+              ? "✓ Noncritical nit waived on record · release unblocked"
+              : "Click Step or Turn 20 to inspect the spiral"}
+          </text>
+        </svg>
       </div>
 
       <div className="rlh-caption">
-        <span>Illustrative loop simulation: when every nit blocks merge, Turn 20 feels like Turn 1.</span>
+        <span>
+          Illustrative loop simulation: when every nit blocks merge, Turn 20 feels like Turn 1.
+        </span>
         <div className="rlh-dots" aria-label="Animation steps">
           {beats.map((b, idx) => (
             <button
@@ -467,7 +844,7 @@ export function ReviewLoopHook() {
               aria-label={`Show Turn ${b.turn}`}
               aria-current={idx === safeIndex ? "step" : undefined}
               onClick={() => {
-                setChoice(false);
+                setIsPlaying(false);
                 setBeatIndex(idx);
               }}
             />
@@ -477,3 +854,5 @@ export function ReviewLoopHook() {
     </section>
   );
 }
+
+export default ReviewLoopHook;

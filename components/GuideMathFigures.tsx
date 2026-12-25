@@ -9,9 +9,9 @@ import type { ReactNode } from "react";
 //   blue  = 5-minute cache write      pink  = 1-hour cache write
 //   green = warm cache read / success amber = synthetic heartbeat reads
 
-function Tex({ tex }: { tex: string }) {
+function Tex({ tex, className }: { tex: string; className?: string }) {
   const html = katex.renderToString(tex, { throwOnError: false, output: "html" });
-  return <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 /* ── C_verified ─────────────────────────────────────────────────────────── */
@@ -87,7 +87,7 @@ function Bar({
   sum?: ReactNode;
 }) {
   return (
-    <div>
+    <div className="gmf-bar-row">
       <div className="gmf-bar" aria-hidden="true">
         {segments.map((s, i) => (
           <span
@@ -103,13 +103,13 @@ function Bar({
         {sum ??
           segments.map((s, i) => (
           <span key={i}>
-            {i > 0 && <span> + </span>}
+            {i > 0 && <span className="gmf-op"> + </span>}
             <span className="gmf-num" data-tone={s.tone}>
               {s.value.toFixed(2)}
             </span>
           </span>
           ))}
-        <span> = </span>
+        <span className="gmf-op"> = </span>
         <b className="gmf-total">{total}</b>
         {unit}
       </p>
@@ -192,11 +192,11 @@ export function TtlCompare({ children }: { children: ReactNode }) {
 
 /* ── Case 1 / Case 2 ────────────────────────────────────────────────────── */
 
-const PL = <Tex tex="\times P_{\text{in}}L" />;
+const PL = <Tex className="gmf-pl" tex="\times P_{\text{in}}L" />;
 
 export function TtlCases({ children }: { children: ReactNode }) {
   return (
-    <figure className="gmf-fig" aria-label="Break-even cases, 5-minute versus 1-hour cache">
+    <figure className="gmf-fig gmf-cases" aria-label="Break-even cases, 5-minute versus 1-hour cache">
       <div className="gmf-case">
         <h4>
           <span>Case 1</span> A single pause over 5 minutes (2 turns)

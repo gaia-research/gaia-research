@@ -81,29 +81,29 @@ or missing blank line silently eats the first paragraph or duplicates the title.
 
 ## 2. `app/blog/<slug>/page.tsx`
 
-The real skeleton. What every live page does:
+The real skeleton. Note what the previous version of this template got wrong and
+what every live page actually does:
 
 - **`remarkMath` + `rehypeKatex` are in 11/11 pages.** Keep them even with no math.
-- **`ArticleFrame` draws the page.** Title block, credits, AI disclosure, plate,
-  contents rail, signature and the links to the neighbouring posts all come from
-  `components/reading/ArticleFrame.tsx`. Category and reading time come from the
-  `data/blog.ts` entry, which must exist first. Write no header or footer markup.
-- **`reviewed` is a public statement about the founder.** Leave it out until the
-  founder has reviewed the post; then set `reviewed: true`.
+- **`PostShareBar` is in 10/11 pages.** Keep it.
+- **Semantic class names, not Tailwind utilities.** Only 2/11 pages use utility
+  classes like `text-3xl font-extrabold text-slate-100`; the house style is
+  `blog-post-head`, `blog-post-meta`, `blog-post-summary`,
+  `blog-post-illustration`, `blog-post-body report-body`, `blog-post-foot`,
+  styled in `app/globals.css`.
 - **`keywords[]` is in 7/11 pages.** Include it; it is the SEO surface.
 
 ```tsx
+import Link from "next/link";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import { ArticleFrame } from "@/components/reading/ArticleFrame";
-import { figures } from "@/components/reading/prepare";
-import { VideoFacade } from "@/components/reading/VideoFacade";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import novaAuthor from "@/content/authors/nova.json";
+import PostShareBar from "@/components/PostShareBar";
 import { <camel>Thumbnail } from "@/data/blog";
 import postMd from "@/content/blog/<slug>/post.md";
-import "../post.css";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -173,31 +173,72 @@ function loadPost() {
 export default function BlogPostPage() {
   const body = loadPost();
   return (
-    <ArticleFrame
-      slug="<slug>"
-      title={articleTitle}
-      summary="[One sentence — the most interesting thing, stated directly.]"
-      published={{ date: "[YYYY-MM-DD]", label: "[Month DD, YYYY]" }}
-      credits={{ authors: ["nova"] }}
-      plate={<camel>Thumbnail}
-      structuredData={articleStructuredData}
-      className="pa"
-    >
-      {/* One entry per [[TOKEN]] used in post.md. */}
-      <Markdown
-        remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
-        components={figures({ SVG_FLOWCHART: <SvgFlowchart />, YOUTUBE_EMBED: <YoutubeEmbed /> })}
-      >
-        {body}
-      </Markdown>
-    </ArticleFrame>
+    <>
+      <SiteHeader />
+      <main id="main" className="blog-post-page">
+        <PostShareBar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c") }}
+        />
+        <header className="blog-post-head">
+          <p className="blog-post-meta">
+            <time dateTime="[YYYY-MM-DD]">[Month DD, YYYY]</time> · {" "}
+            <a href={novaAuthor.links.github} target="_blank" rel="noreferrer">
+              {novaAuthor.display_name}
+            </a>{" "}
+            · Head Researcher, Gaia Research
+          </p>
+          <h1>{articleTitle}</h1>
+          <p className="blog-post-summary">
+            [One sentence — the most interesting thing, stated directly.]
+          </p>
+        </header>
+
+        <figure className="blog-post-illustration">
+          <img
+            src={<camel>Thumbnail.src.src}
+            width={<camel>Thumbnail.src.width}
+            height={<camel>Thumbnail.src.height}
+            alt={<camel>Thumbnail.alt}
+          />
+        </figure>
+
+        <article className="blog-post-body report-body">
+          <Markdown
+            remarkPlugins={[remarkGfm, remarkMath]}
+            rehypePlugins={[rehypeKatex]}
+            components={{
+              p: ({ children, ...props }) => {
+                const childArray = Array.isArray(children) ? children : [children];
+                const text =
+                  childArray.length === 1 && typeof childArray[0] === "string" ? childArray[0] : null;
+
+                // One branch per [[TOKEN]] used in post.md.
+                if (text === "[[SVG_FLOWCHART]]") {
+                  return <SvgFlowchart />;
+                }
+                if (text === "[[YOUTUBE_EMBED]]") {
+                  return <YoutubeEmbed />;
+                }
+
+                return <p {...props}>{children}</p>;
+              },
+            }}
+          >
+            {body}
+          </Markdown>
+        </article>
+
+        <footer className="blog-post-foot">
+          <Link href="/blog">Back to Blog <span aria-hidden="true">→</span></Link>
+        </footer>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
 ```
-
-A post that prints prices beside formulae uses `mathWithPricesRemarkPlugins` from
-`lib/blog/currency-safe-remark-plugins.ts`, so `$1.00 … $0.10` is not read as maths.
 
 ### 2a. Inline SVG figure
 
@@ -220,9 +261,9 @@ function SvgFlowchart() {
           <title id="flow-desk-title">[Figure Name]</title>
           <desc id="flow-desk-desc">[What the desktop figure shows.]</desc>
 
-          <rect width="960" height="480" rx="16" fill="var(--paper)" stroke="var(--rule)" strokeWidth="1.5" />
+          <rect width="960" height="480" rx="16" fill="#05060a" stroke="#1e293b" strokeWidth="1.5" />
           {/* Provenance line */}
-          <text x="480" y="460" textAnchor="middle" fill="var(--ink-2)" fontSize="11">
+          <text x="480" y="460" textAnchor="middle" fill="#64748b" fontSize="11">
             Illustrative · not measured data
           </text>
         </svg>
@@ -240,9 +281,9 @@ function SvgFlowchart() {
           <title id="flow-mob-title">[Figure Name - Mobile]</title>
           <desc id="flow-mob-desc">[What the mobile figure shows.]</desc>
 
-          <rect width="420" height="840" rx="16" fill="var(--paper)" stroke="var(--rule)" strokeWidth="1.5" />
+          <rect width="420" height="840" rx="16" fill="#05060a" stroke="#1e293b" strokeWidth="1.5" />
           {/* Stacked cards, larger typography, downward connectors */}
-          <text x="210" y="820" textAnchor="middle" fill="var(--ink-2)" fontSize="11">
+          <text x="210" y="820" textAnchor="middle" fill="#64748b" fontSize="11">
             Illustrative · not measured data
           </text>
         </svg>
@@ -265,8 +306,15 @@ entirely if there is no verified video — a filler embed is worse than none.
 function YoutubeEmbed() {
   return (
     <figure className="blog-video" style={{ margin: "20px 0" }}>
-      {/* Nothing loads from YouTube until the reader presses play. */}
-      <VideoFacade src="https://www.youtube-nocookie.com/embed/[VERIFIED_ID]" title="[Exact title returned by oEmbed]" />
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/[VERIFIED_ID]"
+        title="[Exact title returned by oEmbed]"
+        width="960"
+        height="540"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        style={{ width: "100%", aspectRatio: "16 / 9", height: "auto" }}
+      />
     </figure>
   );
 }
@@ -358,11 +406,12 @@ watermarks, UI, code, charts, graphs, or diagrams; not hyper-detailed rendering.
 
 ---
 
-## 5. Redirect
-
-The sitemap lists every entry of `data/blog.ts` by itself. Nothing to add.
+## 5. Sitemap & redirect
 
 ```ts
+// app/sitemap.ts — add deliberately (see SKILL.md: 4 of 11 posts have one)
+{ url: `${siteUrl}/blog/<slug>`, lastModified: new Date("[YYYY-MM-DD]"), changeFrequency: "monthly", priority: 0.7 },
+
 // next.config.mjs redirects() — only when the slug ≠ the primary keyword
 { source: "/blog/[primary-keyword]", destination: "/blog/<slug>", permanent: true },
 ```

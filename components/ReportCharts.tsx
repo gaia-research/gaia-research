@@ -8,9 +8,11 @@ import { Fragment } from "react";
 // All figures are drawn verbatim from the postmortem's own tables:
 //   §2 / Figure 5  — CI rounds and estimated token cost per failure wave
 //   §2.3 / §7      — ~24h of site-served 404s; Wave 2 has 0 billable rounds
+// Palette is the site's committed brand set (Rimuru Blue / Milim Pink); the
+// blue↔pink pair validates at CVD ΔE 29.3 (dataviz validator, dark surface).
 
-const BLUE = "var(--blue)";
-const PINK = "var(--pink)";
+const BLUE = "#38bdf8";
+const PINK = "#ec4899";
 
 type Bar = { label: string; value: number | null; note?: string; emphasis?: boolean };
 
@@ -75,7 +77,7 @@ function ColumnChart({
       <defs>
         <pattern id={`hatch-${captionId}`} width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
           <rect width="7" height="7" fill="transparent" />
-          <line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-3)" strokeWidth="1.25" strokeOpacity="0.55" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke={PINK} strokeWidth="2" strokeOpacity="0.55" />
         </pattern>
       </defs>
 
@@ -94,9 +96,9 @@ function ColumnChart({
         return (
           <Fragment key={d.label}>
             {d.value === null ? (
-              // No measurement: hatched in thin ink inside a broken outline, never a painted bar
+              // Unmeasured: a full-height hatched ghost column topped with "?"
               <>
-                <path d={colPath(x, y(axisMax), BAR, 4)} fill={`url(#hatch-${captionId})`} stroke="var(--ink-3)" strokeDasharray="4 3" strokeWidth="1" />
+                <path d={colPath(x, y(axisMax), BAR, 4)} fill={`url(#hatch-${captionId})`} stroke={PINK} strokeOpacity="0.7" strokeWidth="1" />
                 <text x={cx} y={y(axisMax) - 8} className="fig-val emph" textAnchor="middle">?</text>
               </>
             ) : d.value === 0 ? (

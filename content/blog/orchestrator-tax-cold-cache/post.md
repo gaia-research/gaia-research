@@ -37,8 +37,8 @@ For the standard five-minute write, cold is **25x the cached-read price**:
 $$\frac{P_{\text{write}}}{P_{\text{read}}} = \frac{1.25 \times P_{\text{in}}}{0.05 \times P_{\text{in}}} = 25\times$$
 
 ```
-Warm turn:  100k tokens × $0.20/M = $0.020 per wakeup
-Cold turn:  100k tokens × $5.00/M = $0.500 per wakeup
+Warm turn:  100k tokens × \$0.20/M = \$0.020 per wakeup
+Cold turn:  100k tokens × \$5.00/M = \$0.500 per wakeup
 ```
 
 The following standard API rates are per 1M tokens; cached-input prices are model-specific:

@@ -1,7 +1,31 @@
 "use client";
 
-import { ErrorSheet } from "@/components/chrome/ErrorSheet";
+import { useEffect } from "react";
+import Link from "next/link";
 
-export default function ResearchError(props: { error: Error & { digest?: string }; reset: () => void }) {
-  return <ErrorSheet {...props} title="This report didn’t load." note="Something broke on the way here. The publication’s source is still public. Try again, or pick another entry from the ledger." />;
+export default function ResearchError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("Research route failed", error);
+  }, [error]);
+
+  return (
+    <main className="research-error" aria-labelledby="research-error-title">
+      <p className="signal"><span /> RESEARCH SYSTEM NOTICE</p>
+      <h1 id="research-error-title">This report is regrouping.</h1>
+      <p>
+        The publication could not load just now. Its source remains public; try again or return to
+        the Research index.
+      </p>
+      <div className="actions">
+        <button className="button primary" type="button" onClick={reset}>Try again <span>→</span></button>
+        <Link className="button secondary" href="/research">Research index <span>→</span></Link>
+      </div>
+    </main>
+  );
 }
