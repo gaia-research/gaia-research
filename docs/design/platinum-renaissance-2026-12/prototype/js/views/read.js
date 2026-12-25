@@ -293,6 +293,10 @@ export default async function init(root, { params, route }) {
   const hasRail = !OWN_NAV.has(params.key);
   page.dataset.rail = hasRail ? "yes" : "no";
 
+  // Titles were broken by hand for the old condensed face. They now balance
+  // their own lines.
+  page.querySelectorAll(".report-head h1 br, .blog-post-head h1 br").forEach((br) => br.replaceWith(" "));
+
   // Labels typed in capitals in the source are set in sentence case.
   page.querySelectorAll(".signal").forEach((el) => {
     const textNode = [...el.childNodes].reverse().find((n) => n.nodeType === 3 && n.nodeValue.trim());

@@ -127,6 +127,7 @@
 }
 .legacy .report-sub { margin: 0; max-width: 36em; font: 400 clamp(1.0625rem, 1.45vw, 1.3125rem)/1.56 var(--f-read); color: var(--ink-2); text-wrap: pretty; }
 /* In one column the title comes first; the kind line joins the title block below it. */
+.legacy .report-head > * { order: 3; } /* anything a page adds to its head follows the title too */
 .legacy .report-head > h1 { order: 1; }
 .legacy .report-head > .report-sub { order: 2; }
 .legacy .report-head > .signal { order: 3; }
@@ -377,6 +378,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
 .legacy .blog-video { margin: 2.5em 0; }
 /* A video is a still frame until it is asked to play. */
 .video-facade {
+  text-decoration: none;
   display: grid; place-content: center; justify-items: center; gap: 1rem; width: 100%; aspect-ratio: 16 / 9; padding: 1.5rem;
   border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper-under); color: var(--ink); text-align: center;
   transition: background-color var(--d-2) var(--ease);
