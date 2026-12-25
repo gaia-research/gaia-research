@@ -1,6 +1,15 @@
 // Small shared helpers for the prototype's views.
 import data from "../build/site-data.js";
 
+// One entry's status has gone stale: the ledger row for Gaia MCP still says
+// ACTIVE, while the page it opens says the standalone package was
+// decommissioned on 2026-08-19. The prototype follows the page and shows the
+// entry as deprecated, with the status key and word that the open pull request
+// #374 adds to data/research.ts. Until that merges this is the one place where
+// the prototype departs from the data, and COVERAGE.md and HANDOFF.md say so.
+data.statusText = { ...data.statusText, DEP: "DEPRECATED" };
+data.researchEntries = data.researchEntries.map((e) => (e.href === "/mcp" && e.status === "ACT" ? { ...e, status: "DEP" } : e));
+
 export { data };
 
 export const esc = (s) =>

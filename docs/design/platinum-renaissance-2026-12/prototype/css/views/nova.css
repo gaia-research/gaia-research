@@ -33,7 +33,7 @@
 
   & .nova-review { transform: rotate(0.7deg); grid-column: 1 / -1; max-width: 26rem; }
   & .nova-review .stamp { background: var(--paper); font-size: 0.75rem; }
-  & .nova-review .sig-reviewer a { display: inline-block; padding-block: 0.6rem 0.55rem; margin-block: -0.6rem -0.55rem; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  & .nova-review .sig-reviewer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
   & .nova-review ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
   & .nova-review li { position: relative; padding-left: 1.15rem; font: 500 0.875rem/1.45 var(--f-form); }
   & .nova-review li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ink); }

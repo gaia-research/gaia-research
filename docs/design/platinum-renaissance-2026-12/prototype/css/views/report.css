@@ -3,6 +3,7 @@
    compaction report, Nova's evaluations or the field manuals. */
 
 .legacy .rpt .rpt-keep { white-space: nowrap; }
+.legacy .rpt .report-meta .chip { white-space: normal; }
 .legacy .rpt .report-body em { color: inherit; }
 @media (min-width: 900px) {
   .legacy .rpt:is([data-key="research/ci-churn"], [data-key="research/agent-role-intelligence"]) .report-head h1 { font-size: clamp(2rem, 3.6vw, 3.125rem); line-height: 1.08; }

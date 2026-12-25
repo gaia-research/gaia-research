@@ -4,6 +4,8 @@
 // here; everything with state (the simulator, the three diagrams, the copy
 // panel, the quick nav) is styled in css/views/guide.css and left alone.
 
+import { icon } from "../../lib.js";
+
 // Labels the source types in capitals, set in sentence case. Words unchanged.
 const LABELS = {
   "Executive Brief · 60-Second Field Guide": "Executive brief · 60-second field guide",
@@ -29,6 +31,12 @@ export function unframeCode(scope, selector) {
 
 export default function hook(page) {
   unframeCode(page, ".oid-card");
+
+  // The status banner sits outside the page body, so the shared arrow pass misses it.
+  const note = page.parentElement?.querySelector(".wip-banner a");
+  if (note && /\u2197\s*$/.test(note.textContent)) {
+    note.innerHTML = `${note.textContent.replace(/\s*\u2197\s*$/, "")} <span class="arrow-icon">${icon("out")}</span>`;
+  }
 
   // A label never sits over its heading: these follow the words they describe.
   const signal = page.querySelector(".og-hero-copy > .signal");

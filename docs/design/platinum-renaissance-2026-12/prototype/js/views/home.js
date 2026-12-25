@@ -9,20 +9,45 @@ import { postCard } from "../parts.js";
 /** Types and status words are stored in capitals; set them in sentence case. */
 const typeLabel = (t) => t.charAt(0) + t.slice(1).toLowerCase();
 
+/** The arrow stays with the last word when the label wraps. */
+const withArrow = (label) => {
+  const cut = label.lastIndexOf(" ") + 1;
+  return `${esc(label.slice(0, cut))}<span class="slip-end">${esc(label.slice(cut))} ${icon("arrow")}</span>`;
+};
+
+/** The ledger entry behind each phrase of the hero lede, in reading order. */
+const RECEIPTS = [
+  { entry: "/research/parallel-scouting" },
+  { entry: "/research/context-compaction-phase-2" },
+  { entry: "/research/hh-benchmark", as: { title: "HH Benchmark claim index", action: "See every claim and its record", href: "/research/hh-benchmark/claims" } },
+];
+/** An entry that has left the ledger is replaced by the next VERIFIED one not already used. */
+function bindReceipts(entries) {
+  const bound = RECEIPTS.map((r) => entries.find((e) => e.href === r.entry));
+  const spare = entries.filter((e) => e.status === "VRF" && !bound.includes(e));
+  return RECEIPTS.map((r, i) => {
+    const e = bound[i] ?? spare.shift();
+    return e && { status: e.status, type: e.type, title: e.shortName ?? e.title, action: e.action, href: e.href, ...(bound[i] && r.as) };
+  }).filter(Boolean);
+}
+
 export default async function init(root, { islands }) {
   const cleanups = [];
   const $ = (sel) => root.querySelector(sel);
 
-  // ── Receipts: the first three VERIFIED entries on the ledger ──────────────
-  const verified = data.researchEntries.filter((e) => e.status === "VRF").slice(0, 3);
-  $('[data-slot="receipts"]').innerHTML = verified
+  // ── Receipts: each phrase in the lede is bound to the entry that proves it ──
+  const receipts = bindReceipts(data.researchEntries);
+  root.querySelectorAll(".tether-from").forEach((a) => {
+    const r = receipts[a.dataset.tether];
+    if (r && a.getAttribute("href") !== r.href) a.setAttribute("href", r.href);
+  });
+  $('[data-slot="receipts"]').innerHTML = receipts
     .map(
-      (e, i) => `
-      <a class="slip" data-receipt="${i}" href="${esc(e.href)}">
-        ${stamp("VRF")}
-        <strong>${esc(e.shortName ?? e.title)}</strong>
-        <span>${esc(typeLabel(e.type))}</span>
-        <span class="slip-foot">${esc(e.action)} ${icon("arrow")}</span>
+      (r, i) => `
+      <a class="slip" data-receipt="${i}" href="${esc(r.href)}">
+        <strong>${esc(r.title)}</strong>
+        <span class="slip-meta">${stamp(r.status)} <span>${esc(typeLabel(r.type))}</span></span>
+        <span class="slip-foot">${withArrow(r.action)}</span>
       </a>`,
     )
     .join("");
@@ -31,6 +56,7 @@ export default async function init(root, { islands }) {
   const entries = data.researchEntries;
   const count = (key) => entries.filter((e) => e.status === key).length;
   $('[data-slot="lab-count"]').innerHTML = `
+    <dt>Sheet</dt><dd>Home</dd>
     <dt>On the ledger</dt><dd class="num">${entries.length} studies</dd>
     <dt>Verified</dt><dd class="num">${count("VRF")}</dd>
     <dt>On the blog</dt><dd class="num">${posts.length} posts</dd>
@@ -46,7 +72,7 @@ export default async function init(root, { islands }) {
     .join("");
 
   // ── Ledger: what is verified, then what is still on the bench ─────────────
-  const order = ["VRF", "REV", "ACT", "WIP", "PRP", "PLN"];
+  const order = ["VRF", "REV", "ACT", "WIP", "PRP", "PLN", "DEP"];
   $('[data-slot="ledger-tally"]').innerHTML = order
     .filter((k) => count(k))
     .map((k) => `<dt>${esc(typeLabel(data.statusText[k]))}</dt><dd class="num">${count(k)}</dd>`)
@@ -58,8 +84,8 @@ export default async function init(root, { islands }) {
     .map(
       (e) => `
       <li class="ledger-row">
-        <p class="ledger-type">${esc(typeLabel(e.type))}</p>
         <h4 class="ledger-title">${linkTo(e, esc(e.title))}</h4>
+        <p class="ledger-type">${esc(typeLabel(e.type))}</p>
         <p class="ledger-note">${esc(e.description)}</p>
         <a class="go" ${linkAttrs(e.href)}><span>${esc(e.action)}</span> ${goIcon(e.href)}</a>
       </li>`,
@@ -72,7 +98,7 @@ export default async function init(root, { islands }) {
       <li>
         <span class="ledger-list-title">${linkTo(e, esc(e.shortName ?? e.title))}</span>
         ${stamp(e.status)}
-        <span class="ledger-list-type">${esc(typeLabel(e.type))}${e.href === "/mcp" ? ` <span class="anno drift-note">Status in the data is out of date: the page it opens says the standalone package is decommissioned.</span>` : ""}</span>
+        <span class="ledger-list-type">${esc(typeLabel(e.type))}</span>
       </li>`,
     )
     .join("");

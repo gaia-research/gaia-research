@@ -94,10 +94,10 @@ function buildCard({ post, by }, eager) {
       <a class="post-card-link" href="${esc(post.href)}">
         ${plate}
         <div class="post-copy">
-          <p class="post-meta"><time datetime="${dateIso(post.date)}">${esc(dateText(post.date))}</time><span data-f="category"></span></p>
           <h3 class="bx-title"><span class="post-title" data-f="title"></span></h3>
           <p class="post-desc" data-f="description"></p>
           <p class="bx-tagged" data-f="tagged" hidden></p>
+          <p class="post-meta"><time datetime="${dateIso(post.date)}">${esc(dateText(post.date))}</time><span data-f="category"></span></p>
           <p class="post-by"><span data-f="by"></span><span class="bx-time">${icon("clock")}${esc(post.readTime)}</span></p>
         </div>
       </a>

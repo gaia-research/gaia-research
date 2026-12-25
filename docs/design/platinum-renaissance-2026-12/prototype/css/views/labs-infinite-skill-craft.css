@@ -362,6 +362,12 @@
   .isc-slots > .i { display: none; }
   .isc-slot { max-width: 100%; padding: 0.22rem 0.45rem; font-size: 0.75rem; }
   .isc-fuse { padding-inline: 0.95rem; }
+  /* The bar has room for the guide or the hint, and the empty sheet already
+     carries the hint. With pieces selected the guide shrinks to its icon. */
+  .isc-forge > [data-tip="help"] .isc-quiet { padding: 0 0.5rem 0 0; }
+  .isc-slots .isc-hint { display: none; }
+  .isc-forge:has(.isc-slot) > [data-tip="help"] .isc-quiet { width: 2.75rem; padding: 0; gap: 0; font-size: 0; }
+  .isc-forge:has(.isc-slot) > [data-tip="help"] .i { width: 1.1rem; height: 1.1rem; }
 
   .isc-foot { display: none; }
   .isc-foot[data-open="true"] {

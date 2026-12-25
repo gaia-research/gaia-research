@@ -1126,15 +1126,9 @@ export default async function init(root) {
   on(el.ledger, "change", () => { state.simulateLedger = el.ledger.checked; save("simulate-ledger", state.simulateLedger); });
 
   // ── Dialogs ────────────────────────────────────────────────────────────────
-  for (const [name, d] of Object.entries(dialogs)) {
+  for (const d of Object.values(dialogs)) {
     on(d, "click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
-    on(d, "close", () => {
-      hideTip();
-      if (name !== "help") return;
-      const firstRun = !load("onboarded", false);
-      save("onboarded", true);
-      if (firstRun) el.list.querySelector("button")?.focus({ preventScroll: true });
-    });
+    on(d, "close", hideTip);
   }
 
   function renderBuilders() {
@@ -1193,10 +1187,13 @@ export default async function init(root) {
   on(window, "scroll", () => { hideTip(); closePopover(false); if (el.menu.dataset.open === "true") setMenu(false); }, { passive: true });
 
   // ── Layout ─────────────────────────────────────────────────────────────────
-  // On a phone the lab buttons live in the same menu as the canvas controls.
+  // On a phone the credits live in the same menu as the canvas controls, and
+  // "How to play" stays in the bar, so the guide is always one press away.
+  const helpBtn = act("help").parentElement;
   const phone = window.matchMedia("(max-width: 820px)");
   const arrange = () => {
     (phone.matches ? el.menu : forgeBar).append(el.lab);
+    (phone.matches ? forgeBar : el.lab).prepend(helpBtn);
     if ("popover" in HTMLElement.prototype) el.menu.popover = phone.matches ? "manual" : null;
     setMenu(false);
     setExpanded(false);
@@ -1213,7 +1210,6 @@ export default async function init(root) {
   renderInventory();
   renderCanvas();
   document.fonts?.ready.then(() => { if (!abort.signal.aborted) state.nodes.forEach((n) => place(n)); });
-  if (!load("onboarded", false)) openDialog("help");
 
   return () => {
     abort.abort();

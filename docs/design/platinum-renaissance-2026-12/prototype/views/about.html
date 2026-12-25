@@ -6,16 +6,33 @@
      package and no repository, apart from the one RFC citation in the change
      log, which the live page also carries. -->
 
-<!-- 1 · The statement, and the poster -->
+<!-- 1 · The statement, and the three sheets it is about (the same object as on the home page) -->
 <section class="sheet field-paper about-top" aria-labelledby="about-title">
-  <div class="shell sheet-pad">
+  <div class="shell sheet-pad about-top-grid">
     <header class="about-head">
       <h1 id="about-title" class="t-display-1">One system.<br>Three <em class="hot">names.</em></h1>
       <p class="t-lede">Gaia is an open capability control system for AI agents: a way to know what agents can do, what that costs, and what should run. It is built as three parts. This page says what each one is, how they fit, and which one you want.</p>
     </header>
-    <figure class="plate about-poster">
-      <img src="assets/three-names.png" width="2056" height="765" alt="Gaia is Three Names: Gaia Research, Gaia Skill Tree, and Gaia Skill Heaven">
-    </figure>
+    <div class="system-stack">
+      <a class="system-sheet" data-site="tree" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Tree</strong>
+        <span class="system-role">The record</span>
+        <span class="go out"><span>Enter the Skill Tree</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+      <div class="system-sheet" data-site="research">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Research</strong>
+        <span class="system-role">The lab</span>
+        <span class="system-here">You are here</span>
+      </div>
+      <a class="system-sheet" data-site="heaven" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Heaven</strong>
+        <span class="system-role">The runtime</span>
+        <span class="go out"><span>Visit Skill Heaven</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -66,6 +83,9 @@
         <a class="btn" href="/blog">Read the blog</a>
       </p>
     </div>
+    <figure class="plate about-lab">
+      <img src="assets/north-star-live/north-star-live-lab-plate-v01.webp" width="1672" height="941" loading="lazy" decoding="async" alt="A dark laboratory lit in blue: a tall glass cylinder holds a glowing, branching form with small spheres budding from it, ringed by thin arcs of light, with smaller glass vessels on the bench around it.">
+    </figure>
   </div>
 </section>
 
@@ -105,10 +125,10 @@
         <path class="loop-path" d="M118 58 C150 30, 210 30, 242 58" marker-end="url(#loop-arrow)"/>
         <path class="loop-path" d="M270 96 C282 140, 262 178, 222 196" marker-end="url(#loop-arrow)"/>
         <path class="loop-path" d="M138 196 C98 178, 78 140, 90 96" marker-end="url(#loop-arrow)"/>
-        <g data-site="research"><circle cx="90" cy="72" r="13"/><text x="90" y="40" text-anchor="middle">Research</text><text class="loop-verb" x="90" y="112" text-anchor="middle">measures</text></g>
-        <g data-site="tree"><rect x="244" y="63" width="52" height="16" rx="8"/><text x="270" y="40" text-anchor="middle">Skill Tree</text><text class="loop-verb" x="300" y="112" text-anchor="middle">records</text></g>
+        <g data-site="research"><circle cx="90" cy="72" r="13"/><text x="90" y="40" text-anchor="middle">Research</text><text class="loop-verb" x="72" y="112" text-anchor="end">measures</text></g>
+        <g data-site="tree"><rect x="244" y="63" width="52" height="16" rx="8"/><text x="270" y="40" text-anchor="middle">Skill Tree</text><text class="loop-verb" x="288" y="112" text-anchor="start">records</text></g>
         <g data-site="heaven"><rect x="154" y="198" width="52" height="16" rx="8"/><text x="180" y="240" text-anchor="middle">Skill Heaven</text><text class="loop-verb" x="180" y="182" text-anchor="middle">decides</text></g>
-        <text class="loop-note" x="60" y="160" text-anchor="middle">the run</text><text class="loop-note" x="60" y="174" text-anchor="middle">reports back</text>
+        <text class="loop-note" x="56" y="160" text-anchor="middle">the run</text><text class="loop-note" x="56" y="174" text-anchor="middle">reports back</text>
       </svg>
     </div>
     <ol class="about-steps">
@@ -205,29 +225,26 @@
     </header>
     <ol class="changes">
       <li>
+        <h3 class="t-title">The three names</h3>
         <time datetime="2026-08-11">2026-08-11</time>
-        <div>
-          <h3 class="t-title">The three names</h3>
-          <p>Gaia is now told as three names: Gaia Skill Tree (the record), Gaia Research (the lab) and Gaia Skill Heaven (the runtime). After the Skill Zero rename (RFC gaia-skill-tree#1509), Skill Zero, the launcher, and Skill Hell, the exploring summon, live inside Skill Heaven instead of standing as names of their own. Inside it, Heaven is the converging direction and Ultra switches between the two for you.</p>
-        </div>
+        <p>Gaia is now told as three names: Gaia Skill Tree (the record), Gaia Research (the lab) and Gaia Skill Heaven (the runtime). After the Skill Zero rename (RFC gaia-skill-tree#1509), Skill Zero, the launcher, and Skill Hell, the exploring summon, live inside Skill Heaven instead of standing as names of their own. Inside it, Heaven is the converging direction and Ultra switches between the two for you.</p>
+        <figure class="plate about-poster">
+          <img src="assets/three-names.png" width="2056" height="765" loading="lazy" decoding="async" alt="Gaia is Three Names: Gaia Research, Gaia Skill Tree, and Gaia Skill Heaven">
+        </figure>
       </li>
       <li>
+        <h3 class="t-title">The four names</h3>
         <time datetime="2026-07-28">2026-07-28</time>
-        <div>
-          <h3 class="t-title">The four names</h3>
-          <p>Before that, Gaia was told as four names: the Skill Tree, Research, Skill Heaven and Skill Hell. That framing was retired when the runtime surfaces came together under Skill Heaven.</p>
-        </div>
+        <p>Before that, Gaia was told as four names: the Skill Tree, Research, Skill Heaven and Skill Hell. That framing was retired when the runtime surfaces came together under Skill Heaven.</p>
       </li>
       <li>
+        <h3 class="t-title">Yggdrasil II</h3>
         <time datetime="2026-07-07">2026-07-07</time>
-        <div>
-          <h3 class="t-title">Yggdrasil II</h3>
-          <p>The Skill Tree&rsquo;s structure changed. If you learned it before this date, three things you know are now wrong: skill types went from four to two, the progression branch is worked out when read and never written down, and the rank words above three stars were renamed. Trust Magnitude became the single gate for ranking up.</p>
-          <p class="changes-links">
-            <a class="go" href="/blog/yggdrasil-ii"><span>Read the explainer</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="go out" href="https://gaiaskilltree.com/meta.html" target="_blank" rel="noreferrer"><span>Open the meta changelog</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </p>
-        </div>
+        <p>The Skill Tree&rsquo;s structure changed. If you learned it before this date, three things you know are now wrong: skill types went from four to two, the progression branch is worked out when read and never written down, and the rank words above three stars were renamed. Trust Magnitude became the single gate for ranking up.</p>
+        <p class="changes-links">
+          <a class="go" href="/blog/yggdrasil-ii"><span>Read the explainer</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="go out" href="https://gaiaskilltree.com/meta.html" target="_blank" rel="noreferrer"><span>Open the meta changelog</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </p>
       </li>
     </ol>
   </div>

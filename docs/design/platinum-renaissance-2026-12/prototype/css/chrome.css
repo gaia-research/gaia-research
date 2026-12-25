@@ -264,15 +264,13 @@
   .gaia-web-pet, .gaia-web-pet[data-hero-hidden="true"] { transition: opacity 200ms linear; }
 }
 
-/* On a phone the companion's bubble waits for the first scroll. */
-@media (max-width: 700px) {
-  html[data-at-top="true"] .gaia-web-pet__bubble { display: none !important; }
-}
+/* The companion's bubble waits for the first scroll, at every size. */
+html[data-at-top="true"] .gaia-web-pet__bubble { visibility: hidden !important; }
 
 /* On a phone the last line of the page stays clear of the docked companion. */
 @media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }
 @media (max-width: 700px) {
-  .gaia-web-pet[data-minimized="true"] { --dock: 3.25rem; }
+  .gaia-web-pet[data-minimized="true"] { --dock: 3.25rem; transform: translate3d(calc(100vw - var(--dock) - 0.75rem), calc(100dvh - var(--dock) - 0.75rem), 0); }
   .gaia-web-pet__mini { width: 3.25rem; height: 3.25rem; }
   .gaia-web-pet__mini-sprite { left: -1.75rem; top: -0.05rem; transform: scale(0.54); }
 }

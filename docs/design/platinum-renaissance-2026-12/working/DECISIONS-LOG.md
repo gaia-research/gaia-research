@@ -1,0 +1,53 @@
+# Decisions log (working note)
+
+What the lead decided after the first drafts of `COVERAGE.md`, `IDENTITY.md` and `HANDOFF.md` were written, in the order the decisions were made. The three documents must agree with this list and with the prototype as it stands.
+
+## From the documentation passes
+
+1. **Fonts.** `css/fonts.css` carried stray text that stopped four faces loading. Removed. The OFL texts for the five families are in `prototype/fonts/licenses/`.
+2. **Small blue text.** `--blue` (oklch 0.55) measures 4.1 to 4.4:1 on the washes. A new token, `--blue-ink` (oklch 0.50 0.19 256), carries links and small text everywhere (5:1 or better on every wash); `--blue` stays for lines, tethers, fills and focus rings. `.field-paper` and the default link colour use `--blue-ink`.
+3. **Looping drawings.** A "Hold the drawings still" control on the home page (and the existing one on `/labs`) pauses every looping drawing. The choice is remembered (`gaia-proto:still`).
+4. **Touch targets.** On phones the peg strip is 2.75rem tall and scrolls away with the page (the header sticks at `top: -2.75rem`), so the pegs are full-height targets and only the nav row stays. Report links and the skip link are 2.75rem.
+5. **Copy buttons** announce success or failure through the shell's polite status region.
+6. **Stamp press** has one length: `--d-stamp: 220ms`.
+7. **Unused tokens** `--peg` and `--z-plate` are removed.
+8. **Bylines.** Where a post credits both Nova and the founder, the title block keeps the order of names the live page gives. The editorial-review row and the review slip at the foot print only when Nova is the lead or sole author.
+9. **Companion docking persists correctly.** The shell remembers that it did the docking (`gaia-proto:pet-auto-docked`), so a reload on another page brings her back; a visitor who tucks her away or brings her out by hand is left alone.
+10. **Internal links are real hash links** (`href="#research"`), with the production path kept in `data-path` and used for routing, so "open in new tab" and "copy link" work on a static host.
+11. **Video embeds** never contact their host before a click: the build moves the frame's address to `data-video-src` and the reading view renders a click-to-play still.
+12. **Figure colours on text** take the deep tone of their family (`textTone` in `tools/figure-palette.mjs`). White used as a surface maps to paper. Near-black navies map to paper. Marker ids named after a colour follow that colour.
+13. **Math.** The prototype loads the KaTeX stylesheet that matches `rehype-katex` (0.16) as well as the one the site loads (0.18). Production should align the versions.
+
+## From the finish review (disposition: fix)
+
+14. **"Show the work" off, on the home page.** No dark scene. Off means the same bright sheet without the working layer (tethers, receipts, counted title block, frame guides), on every page.
+15. **The laboratory painting** (`north-star-live-lab-plate-v01.webp`) moves from the home hero's off state to the Research room on About, as a plate.
+16. **The three-names poster** leaves the top of About. About opens on the stacked sheets. The poster is kept as a smaller plate inside the change-log entry dated 2026-08-11.
+17. **Hero tethers** bind each phrase to a receipt that proves it, and each phrase is a link: "measure what they can really do" to the parallel-scouting benchmark; "publish how we measured it" to the compaction report's methodology; "pin a receipt to every claim" to the claim index (shown with the Hell Heaven benchmark's stamp). The hero's title block names the sheet.
+18. **Companion placement.** She starts docked on tools and the game, on the full-width reading pages (claim index, both field manuals, the compaction report), and on phones everywhere except home. Her first speech bubble waits for the first scroll at every screen size. On phones the docked portrait is pinned to the bottom right corner.
+19. **Gaia MCP's status.** The prototype follows the page, which says the standalone package is decommissioned, and shows the ledger entry as `DEP DEPRECATED`, the status that open pull request #374 adds. This is the one place the prototype departs from `data/research.ts` (`js/lib.js` documents it). The working-layer drift note is gone.
+20. **Labels above titles** are moved below their titles on the home page (ledger rows, lab entries, field-manual tickets, stacked sheets) and on post cards (home and archive). The house rules lose their numbers.
+21. **Infinite Skill Craft** opens on the board. The welcome content is behind "How to play".
+22. **Break marks.** In long reading, a break mark placed just before a heading is dropped (the heading draws its own rule). The slot-pin-slot mark stays for breaks with no heading.
+23. **Pink on the blush field** uses `--pink-deep` for the headline word on `/labs`.
+
+## From the QA sweep
+
+24. **Back** returns the reader to where they were on the previous sheet; a link opens the next sheet at its top.
+25. **On phones a post shows its plate before its title block**, so the art is on the first screen.
+26. **Wide tables and charts** on narrow screens carry a "Scroll sideways" cue (shared, in the reading view), in addition to the fuller treatment on the six plain reports.
+
+## Not changed, and why
+
+- The Hell Heaven benchmark's header says "Arc I verified" while its body says "Not yet executed". Published content: logged in `FINDINGS.md`.
+- Typed glyphs inside the Orchestration Guide's live controls, emoji on game pieces (game data) and in one published contents list. Logged for the engineering pass or the authors.
+- Status stamps print key and word ("VRF VERIFIED"), as the live site does. A reviewer found it reads as stutter; it is kept as the ledger's convention and listed for the founder.
+- The standing companion overlaps the right edge of full-width content at 1440 on Persuade pages (blog lead, labs). She is a floating companion that the visitor can move; her first bubble no longer covers the first screen.
+- Long reports past their first screen were described by the reviewer as "reskinned more than redesigned". The frame, tables, figures and instruments are redesigned; the structure of each published report is its author's.
+
+## Corrections to earlier working notes
+
+- "HELL · GATED" is printed on the live home page only. About defines the label and never renders it.
+- Eleven of the twenty live posts that credit Nova carry no AI disclosure (not ten).
+- The research ledger, Nova's bench log, the specimen and the not-found sheet are built.
+- `surface-brief.md` predates the founder's content instruction and the ecosystem pegs: its headline, action order and "copy is not rewritten" line are superseded by `prototype/README.md`.

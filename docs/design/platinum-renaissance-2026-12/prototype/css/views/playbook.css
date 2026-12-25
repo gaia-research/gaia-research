@@ -350,6 +350,7 @@
     .apc-toggle button, .apc-toggle button + button { min-height: 2.75rem; padding: 0 0.5rem; }
     .apc-list li { grid-template-columns: 2.4rem minmax(0, 1fr); padding: 0.8rem 1rem 0.85rem; }
     .apb-map li, .apb-map li.apb-map-sub { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 0; min-height: 3.25rem; }
+    .apb-map li a, .apb-kicker a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .apb-map li span:not(.sr-only) { font-size: var(--t-label); }
     .apb-pair .apb-btn { width: 100%; }
     .apb-pair-actions { width: 100%; }

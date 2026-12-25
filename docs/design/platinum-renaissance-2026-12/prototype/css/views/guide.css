@@ -611,5 +611,5 @@
   > div { display: flex; flex-flow: row wrap; align-items: center; gap: 0.35rem 1rem; padding: 0.65rem 0; font: 500 var(--t-label)/1.5 var(--f-form); }
   .wip-tag { flex: none; padding: 0.26em 0.6em 0.3em; border: 1.5px solid var(--ink); border-radius: var(--r-chip); background: var(--paper); font: 700 0.75rem/1.2 var(--f-form); color: var(--ink); }
   p { flex: 1 1 min(100%, 24rem); color: var(--ink); }
-  a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2rem; border: 0; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+  a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2.75rem; border: 0; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 }

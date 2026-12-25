@@ -4,9 +4,14 @@
 [data-site="research"] { --eco: var(--pink); }
 [data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
 
-.about-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2.25rem, 5vw, 4rem); }
+.about-top-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.about-head { display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
+/* The home page's three sheets, without the sentence each: the rooms below say it. */
+.about-top .system-stack { padding-block: 0.5rem; }
+.about-top .system-sheet { width: min(100%, 21rem); min-height: 0; padding-bottom: 1.9rem; }
+.about-top .system-sheet[data-site="heaven"] { padding-bottom: 1.1rem; }
 .about-head .t-lede { max-width: 32em; }
-.about-poster { margin: 0; }
+.about-poster { max-width: 40rem; margin-top: 1.5rem; }
 .about-poster img { display: block; width: 100%; height: auto; }
 
 .about-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -30,6 +35,11 @@
 .about-room[data-site="tree"] .stamp { background: transparent; border-color: var(--gold); color: var(--gold); }
 .about-room[data-site="heaven"] .stamp { background: var(--paper); border-color: var(--violet); color: oklch(0.42 0.19 300); }
 .about-here { padding: 0.24em 0.6em 0.28em; border-radius: var(--r-chip); background: var(--pink); font: 900 var(--t-label)/1.2 var(--f-form); color: var(--ink); }
+/* The lab's room is text beside a painting; the plate is cropped to its lit half. */
+.about-room[data-site="research"] .about-room-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-rows: auto 1fr; row-gap: 1.75rem; }
+.about-room[data-site="research"] .about-lab { grid-column: 2; grid-row: 1 / span 2; }
+.about-lab { aspect-ratio: 1; }
+.about-lab img { object-position: 92% 50%; }
 .about-room-body { display: grid; gap: 1.25rem; justify-items: start; }
 .about-room-body .t-lede { max-width: 34em; color: var(--fg); }
 .about-want { max-width: 36em; font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2); }
@@ -92,7 +102,9 @@
 
 /* What changed: a dated log. */
 .changes { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
-.changes > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem 2rem; padding: 1.5rem 0 1.6rem; border-bottom: 1px solid var(--rule); }
+.changes > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2rem; padding: 1.5rem 0 1.6rem; border-bottom: 1px solid var(--rule); }
+.changes > li > * { grid-column: 2; }
+.changes > li > time { grid-column: 1; grid-row: 1; }
 .changes time { font: 500 var(--t-form)/1.5 var(--f-code); color: var(--ink); }
 .changes p { margin-top: 0.5rem; max-width: 44em; font: 400 var(--t-body)/1.62 var(--f-read); color: var(--ink-2); }
 .changes-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.75rem; }
@@ -103,7 +115,8 @@
 .about-close-grid .t-lede { color: var(--fg); margin-bottom: 1.5rem; }
 
 @media (max-width: 960px) {
-  .about-head, .about-split, .about-room-grid, .about-close-grid { grid-template-columns: 1fr; }
+  .about-top-grid, .about-split, .about-room-grid, .about-room[data-site="research"] .about-room-grid, .about-close-grid { grid-template-columns: 1fr; }
+  .about-room[data-site="research"] .about-lab { grid-column: 1; grid-row: auto; }
   .people { grid-template-columns: 1fr 1fr; }
   .person[data-who="founder"] { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 }
@@ -111,6 +124,8 @@
   .people { grid-template-columns: 1fr; }
   .person + .person { padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
   .about-parts { grid-template-columns: 1fr; }
-  .changes > li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .changes > li { grid-template-columns: minmax(0, 1fr); }
+  .changes > li > *, .changes > li > time { grid-column: 1; grid-row: auto; }
+  .changes > li > time { margin-top: 0.2rem; }
   .about-q li { grid-template-columns: 1fr; gap: 0.4rem; }
 }

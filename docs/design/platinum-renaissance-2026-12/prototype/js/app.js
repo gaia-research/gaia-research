@@ -77,7 +77,13 @@ let milim = null; // the production Milim islands, loaded once
 // On a tool or a game the companion starts docked: she waits as a small tab at
 // the edge and comes out when called, so she never sits on a control. The
 // component's own minimise and restore do the work; nothing about her changes.
-const DOCKED_VIEWS = new Set(["labs-context-diet", "labs-infinite-skill-craft", "labs-supabase"]);
+// Docked routes: the tools and the game, and the reading pages that use the
+// whole width of the sheet (a ledger, the two manuals, a report with its own
+// rail), where there is no margin for her to stand in without covering evidence.
+const DOCKED_VIEWS = new Set([
+  "labs-context-diet", "labs-infinite-skill-craft", "labs-supabase",
+  "research-hh-benchmark-claims", "research-orchestration-guide", "research-agent-playbook", "research-context-compaction-phase-2",
+]);
 // On a phone there is no spare margin for her to stand in, so she starts docked
 // everywhere except the home page, where the hero hands off to her.
 const isPhone = () => window.matchMedia("(max-width: 700px)").matches;
@@ -109,8 +115,8 @@ document.addEventListener("click", (e) => {
   if (e.isTrusted && e.target.closest?.(".gaia-web-pet__toggle, .gaia-web-pet__mini")) autoDocked(false);
 }, true);
 
-// On a phone her first speech bubble waits until the reader has started to
-// scroll, so it never covers the top of a page as it loads.
+// Her first speech bubble waits until the reader has started to scroll, so it
+// never covers the top of a page as it loads.
 const markTop = () => { document.documentElement.dataset.atTop = String(window.scrollY < 160); };
 window.addEventListener("scroll", markTop, { passive: true });
 markTop();
@@ -123,7 +129,7 @@ function loadMilim() {
   return milim;
 }
 
-async function show(hash, anchor) {
+async function show(hash, anchor, restoreY = null) {
   const token = ++renderToken;
   const route = resolve(hash);
   document.documentElement.dataset.view = route.view;
@@ -146,7 +152,7 @@ async function show(hash, anchor) {
   const islands = await loadMilim();
   if (token !== renderToken) return;
   islands?.setPathname(route.def.path);
-  dockCompanion(route.view);
+  dockCompanion(route.name);
 
   try {
     const mod = await import(`./views/${route.view}.js`);
@@ -158,8 +164,28 @@ async function show(hash, anchor) {
 
   main.removeAttribute("aria-busy");
   if (stillNow()) setStill(true, false);
+  relink(document.body);
+  // Views that render after their script returns (lists, production pages) are relinked as they settle.
+  setTimeout(() => relink(document.body), 600);
+  setTimeout(() => relink(document.body), 2500);
   if (anchor) scrollToId(anchor, false);
-  else window.scrollTo({ top: 0, behavior: "instant" });
+  else if (restoreY) {
+    // Content that arrives late (plates, a production page) keeps the page
+    // growing for a moment: keep putting the reader back until the place
+    // exists, and stop as soon as they scroll for themselves.
+    let tries = 0;
+    let own = false;
+    const mine = () => { own = true; };
+    window.addEventListener("wheel", mine, { passive: true, once: true });
+    window.addEventListener("touchmove", mine, { passive: true, once: true });
+    window.addEventListener("keydown", mine, { once: true });
+    const settle = () => {
+      if (own || token !== renderToken) return;
+      window.scrollTo({ top: restoreY, behavior: "instant" });
+      if (Math.abs(window.scrollY - restoreY) > 4 && ++tries < 24) setTimeout(settle, 140);
+    };
+    settle();
+  } else window.scrollTo({ top: 0, behavior: "instant" });
   statusEl.textContent = route.def.title;
 }
 
@@ -187,6 +213,11 @@ function scrollToId(id, smooth = true) {
 // ── Navigation ───────────────────────────────────────────────────────────────
 
 let pendingAnchor = null;
+// Back and Forward return to where the reader was on that sheet; a link opens
+// the next sheet at its top.
+let arrivedByLink = false;
+let lastHash = location.hash.slice(1) || "home";
+const scrollMemory = new Map();
 
 export function navigate(href) {
   const url = new URL(href, "https://research.gaiaskilltree.com");
@@ -198,20 +229,39 @@ export function navigate(href) {
     return;
   }
   pendingAnchor = anchor;
+  arrivedByLink = true;
   location.hash = hash;
 }
 
 window.addEventListener("hashchange", () => {
   const anchor = pendingAnchor;
   pendingAnchor = null;
-  show(location.hash.slice(1), anchor);
+  scrollMemory.set(lastHash, window.scrollY);
+  const hash = location.hash.slice(1);
+  const restore = arrivedByLink ? null : scrollMemory.get(hash || "home") ?? null;
+  arrivedByLink = false;
+  lastHash = hash || "home";
+  show(hash, anchor, restore);
 });
+
+// Links are authored with production paths. So that "open in a new tab" and
+// "copy link" also work on a static host, each internal link's href becomes the
+// prototype's own hash address, and the production path is kept beside it.
+function relink(scope) {
+  scope.querySelectorAll('a[href^="/"]').forEach((a) => {
+    const path = a.getAttribute("href");
+    if (path.startsWith("//") || /^\/(reports|assets)\//.test(path)) return;
+    const url = new URL(path, "https://research.gaiaskilltree.com");
+    a.dataset.path = path;
+    a.setAttribute("href", "#" + hashOfPath(url.pathname));
+  });
+}
 
 document.addEventListener("click", (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest?.("a[href]");
   if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-  const href = a.getAttribute("href");
+  const href = a.dataset.path ?? a.getAttribute("href");
   if (href.startsWith("/") && !href.startsWith("//")) {
     // A production path: public files open as files, pages go through the router.
     if (/^\/(reports|assets)\//.test(href)) { a.setAttribute("href", href.slice(1)); return; }
@@ -284,7 +334,7 @@ loadMilim().then((islands) => {
   // The companion builds itself after mounting; dock it once it exists.
   let tries = 0;
   const settle = () => {
-    if (document.querySelector(".gaia-web-pet")) dockCompanion(document.documentElement.dataset.view);
+    if (document.querySelector(".gaia-web-pet")) dockCompanion(location.hash.slice(1) || "home");
     else if (++tries < 40) setTimeout(settle, 150);
   };
   settle();

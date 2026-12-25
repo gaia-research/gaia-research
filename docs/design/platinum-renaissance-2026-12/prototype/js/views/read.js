@@ -78,7 +78,7 @@ function signature(credits) {
   if (credits.nova) {
     cards.push(`
       <div class="sig-card">
-        <img class="sig-face" src="brand/exports/nova-avatar/nova-avatar-256.webp" width="96" height="96" alt="" loading="lazy" onerror="this.remove()">
+        <img class="sig-face" src="brand/exports/nova-avatar/nova-avatar-256.webp" width="96" height="96" alt="" loading="lazy">
         <div class="sig-copy">
           <p class="sig-name">${esc(nova.display_name)} <span>${esc(nova.role)}, ${esc(nova.organization)}</span></p>
           <p class="sig-note">${esc(nova.identity.public_disclosure)}</p>
@@ -181,6 +181,30 @@ function frameTables(scope) {
     table.before(wrap);
     wrap.append(table);
   });
+}
+
+/** Where a table or chart is wider than its frame, a small cue says it scrolls sideways. */
+function cueWideFrames(scope, cleanups) {
+  const scrollers = scope.querySelectorAll(".table-scroll, .table-scroll-container, .blog-figure-chart, .claim-table-wrap");
+  if (!scrollers.length) return;
+  const ro = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const wide = target.scrollWidth > target.clientWidth + 2;
+      const cue = target.previousElementSibling?.classList.contains("scroll-cue") ? target.previousElementSibling : null;
+      if (cue) cue.hidden = !wide;
+    }
+  });
+  scrollers.forEach((el) => {
+    if (el.closest(".rpt-wide, [data-live]") || el.previousElementSibling?.classList.contains("scroll-cue")) return;
+    const cue = document.createElement("p");
+    cue.className = "scroll-cue";
+    cue.hidden = true;
+    cue.setAttribute("aria-hidden", "true");
+    cue.innerHTML = `<span>Scroll sideways</span> ${icon("arrow")}`;
+    el.before(cue);
+    ro.observe(el);
+  });
+  cleanups.push(() => ro.disconnect());
 }
 
 /** A video loads from its host only when asked: until then it is a still frame with a play button. */
@@ -431,6 +455,7 @@ export default async function init(root, { params, route }) {
     const wrap = document.createElement("div");
     wrap.className = "read-tail";
     wrap.innerHTML = tail;
+    wrap.querySelectorAll("img.sig-face").forEach((img) => img.addEventListener("error", () => img.remove()));
     if (foot) foot.before(wrap);
     else page.append(wrap);
   }
@@ -444,6 +469,7 @@ export default async function init(root, { params, route }) {
     console.error("[prototype] page hook failed for", params.key, err);
   }
   refreshers.forEach((fn) => fn());
+  cueWideFrames(page, cleanups);
 
   page.dataset.ready = "true";
   if (!prefersReducedMotion()) page.classList.add("is-registering");
