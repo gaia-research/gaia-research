@@ -5,7 +5,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import CopyCommand from "@/components/CopyCommand";
-import { installCmd, repoUrl, treeUrl } from "@/data/research";
+import { installCmd, repoUrl, treeIdOf, treeUrl } from "@/data/research";
 // loaded as raw text by webpack asset/source
 import researchPlanMd from "@/content/reports/cost/research-plan.md";
 
@@ -21,6 +21,7 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 const SKILL_SLUG = "skill-cost";
+const TREE_ID = treeIdOf(SKILL_SLUG);
 
 function loadResearchPlan() {
   return researchPlanMd.split("\n").slice(2).join("\n").trim();
@@ -43,7 +44,7 @@ export default function CostResearchPage() {
           </dl>
           <div className="report-links">
             <a href={repoUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">Skill repo ↗</a>
-            <a href={treeUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">In the Skill Tree ↗</a>
+            {TREE_ID && <a href={treeUrl(TREE_ID)} target="_blank" rel="noreferrer">In the Skill Tree ↗</a>}
           </div>
         </header>
 

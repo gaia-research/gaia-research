@@ -5,7 +5,7 @@ import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import CopyCommand from "@/components/CopyCommand";
 import ReportCharts from "@/components/ReportCharts";
-import { installCmd, repoUrl, treeUrl } from "@/data/research";
+import { installCmd, repoUrl, treeIdOf, treeUrl } from "@/data/research";
 // loaded as raw text by webpack asset/source
 import postmortemMd from "@/content/reports/ci-churn/postmortem.md";
 
@@ -23,6 +23,7 @@ export const metadata = {
 const GIST_URL =
   "https://gist.github.com/mbtiongson1/a77f8089b1e72f1ac4c537b64f111cdf";
 const SKILL_SLUG = "skill-ci-churn";
+const TREE_ID = treeIdOf(SKILL_SLUG);
 
 // The postmortem is authored markdown committed alongside the site. Read it at
 // build time (this is a static, server-rendered route) and drop the first two
@@ -50,7 +51,7 @@ export default function CiChurnReportPage() {
           <div className="report-links">
             <a href={GIST_URL} target="_blank" rel="noreferrer">Source gist ↗</a>
             <a href={repoUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">Skill repo ↗</a>
-            <a href={treeUrl(SKILL_SLUG)} target="_blank" rel="noreferrer">In the Skill Tree ↗</a>
+            {TREE_ID && <a href={treeUrl(TREE_ID)} target="_blank" rel="noreferrer">In the Skill Tree ↗</a>}
           </div>
         </header>
 
