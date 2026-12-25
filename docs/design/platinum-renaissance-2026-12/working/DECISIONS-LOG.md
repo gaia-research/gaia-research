@@ -48,6 +48,9 @@ What the lead decided after the first drafts of `COVERAGE.md`, `IDENTITY.md` and
 30. **The Skill Tree scene** on the home page. The scroll pan now shows the crown as the scene arrives and the roots by the time it fills the screen, so the very small Milim at the roots is in view at rest. Below 900px the art is brought closer (150% wide, aligned right), which makes her larger and keeps her clear of the companion. While the scene is on screen the companion's speech bubble stays hidden (`html[data-quiet="true"]`). Browsers without scroll timelines, and reduced motion, show the roots.
 31. **One compact byline.** The home page's post cards and the blog archive print the same canonical compact byline from the author records (`compactByline` in `js/lib.js`), not the raw `author` string.
 32. **Page titles** for the claim index and the demo write-up are set in the router ("Claim index", "The three-minute demo").
+33. **The hero on short windows.** From 961px wide and up to 880px tall (a laptop's browser window, or the prototype seen in a viewer), the title block moves up, the three slips become compact (title and stamp on one line, link below), and Milim's speech bubble stands beside her head. Measured from 1024 by 700 to 1920 by 950 and down to 1200 by 610: nothing overlaps.
+34. **Report heads.** Whatever a page adds to its head follows the title, at every width. Line breaks typed by hand into article and report titles are dropped, because the new face breaks and balances its own lines.
+35. **The exported copy** differs from the prototype in six small ways, listed at the top of `prototype/tools/export.mjs` (views are inlined, PDFs point at the live site, the compaction report opens on its web view, video stills open YouTube in a new tab, and the character's file travels as text). None of them is a design decision, and none is for production.
 
 ## Not changed, and why
 

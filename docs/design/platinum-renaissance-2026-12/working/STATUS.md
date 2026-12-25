@@ -1,4 +1,6 @@
-# Campaign status (working note, not a deliverable)
+# Campaign status at the first pause (superseded)
+
+**Kept as a record only.** This was a snapshot from the middle of the campaign, and its "not built" rows and open questions are out of date. For the current state read [`../README.md`](../README.md), [`../COVERAGE.md`](../COVERAGE.md) and [`DECISIONS-LOG.md`](DECISIONS-LOG.md). The founder's open decisions are in section 12 of [`../HANDOFF.md`](../HANDOFF.md).
 
 Snapshot taken 2026-12-26 00:05 Asia/Manila, when the founder paused the campaign until 01:20. This directory holds working papers: the three discovery inventories, the briefs given to subagents, the surface brief, and the capture tools. They will be pruned or folded into the final deliverables before submission.
 

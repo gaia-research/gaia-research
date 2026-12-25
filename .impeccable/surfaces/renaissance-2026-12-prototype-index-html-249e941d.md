@@ -80,3 +80,14 @@ Raises taken from the declined hands:
 
 - The Skill Hell state label on the home and About pages reads as gated while the oracle says nothing on the line refuses. The prototype keeps the shipped copy and flags it.
 - What replaces the Gaia MCP ledger card, and whether the Skill Heaven section becomes Lucy's animation.
+
+## Amendments (2026-12-26)
+
+These replace the matching parts of the contract above. They come from the founder's instructions during the campaign and from the finish review.
+
+- **Copy is redesigned.** The founder asked to keep the core of the content, not its wording. Headlines, structure and delivery were rewritten; facts, numbers, statuses, links and published prose were not.
+- **First viewport.** The headline is "Evidence beats vibes." The primary action is "Open the ledger", the secondary is "Read the blog". Three phrases in the lede are links, each tethered to the receipt that proves it.
+- **The peg bar.** Its three pegs are the ecosystem switch: Skill Tree, Research, Skill Heaven. They no longer take the colour of the sheet.
+- **"Show the work" off** leaves the same bright sheet without its working layer. There is no night scene in the hero.
+- **Stamps** print the short key alone.
+- **Site inventory.** 45 page routes and 25 posts.
