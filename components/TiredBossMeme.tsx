@@ -31,8 +31,8 @@ export function TiredBossMeme() {
         margin: "18px auto 32px",
         padding: "12px",
         borderRadius: "12px",
-        border: "1px solid #1e293b",
-        background: "#080b14",
+        border: "1px solid var(--paper-under)",
+        background: "var(--paper)",
       }}
     >
       <div
@@ -40,7 +40,7 @@ export function TiredBossMeme() {
           position: "relative",
           borderRadius: "8px",
           overflow: "hidden",
-          background: "#05060a",
+          background: "var(--paper)",
         }}
       >
         <img
@@ -69,7 +69,7 @@ export function TiredBossMeme() {
           justifyContent: "space-between",
           gap: "8px",
           fontSize: "0.84rem",
-          color: "#94a3b8",
+          color: "var(--ink-2)",
         }}
       >
         <span>
@@ -90,9 +90,9 @@ export function TiredBossMeme() {
             minHeight: "30px",
             padding: "4px 10px",
             borderRadius: "999px",
-            border: "1px solid #334155",
-            background: "#0e1424",
-            color: "#f8fafc",
+            border: "1px solid var(--rule)",
+            background: "var(--paper)",
+            color: "var(--ink)",
             fontFamily: "var(--font-mono, monospace)",
             fontSize: "0.72rem",
             cursor: "pointer",

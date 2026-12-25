@@ -49,7 +49,7 @@
 /* ── Results ─────────────────────────────────────────────────────────────── */
 
 .bx-results { margin-top: 1.25rem; }
-.bx-results + div { margin-top: 1.75rem; }
+.bx-empty { margin-top: 1.75rem; }
 .bx .post-card-link:focus-visible { outline-offset: 12px; }
 .bx .post-card-link:active { transform: translateY(1px); }
 .bx-title { font: 900 1.25rem/1.22 var(--f-form); text-wrap: balance; overflow-wrap: break-word; }

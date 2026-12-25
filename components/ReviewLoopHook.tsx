@@ -175,28 +175,28 @@ export function ReviewLoopHook() {
     >
       <style>{`
         .rlh-root {
-          --rlh-bg: #05060a;
-          --rlh-surface: #0e1424;
-          --rlh-border: #1e293b;
-          --rlh-ink: #f8fafc;
-          --rlh-muted: #cbd5e1;
-          --rlh-dim: #94a3b8;
-          --rlh-blue: #38bdf8;
-          --rlh-pink: #ec4899;
-          --rlh-amber: #fbbf24;
-          --rlh-red: #f43f5e;
-          --rlh-green: #10b981;
+          --rlh-bg: var(--paper);
+          --rlh-surface: var(--paper);
+          --rlh-border: var(--paper-under);
+          --rlh-ink: var(--ink);
+          --rlh-muted: var(--ink-2);
+          --rlh-dim: var(--ink-2);
+          --rlh-blue: var(--blue);
+          --rlh-pink: var(--pink);
+          --rlh-amber: var(--fig-amber);
+          --rlh-red: var(--fig-red);
+          --rlh-green: var(--fig-green);
 
           margin: 24px 0 18px;
           border-radius: 12px;
           border: 1px solid var(--rlh-border);
           background:
-            radial-gradient(100% 80% at 12% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
-            radial-gradient(100% 80% at 90% 0%, rgba(236, 72, 153, 0.08) 0%, transparent 55%),
-            linear-gradient(180deg, #0e1424 0%, #05060a 100%);
+            radial-gradient(100% 80% at 12% 0%, color-mix(in oklch, var(--blue) 8%, transparent) 0%, transparent 55%),
+            radial-gradient(100% 80% at 90% 0%, color-mix(in oklch, var(--pink) 8%, transparent) 0%, transparent 55%),
+            linear-gradient(180deg, var(--paper) 0%, var(--paper) 100%);
           color: var(--rlh-ink);
           overflow: hidden;
-          box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+          box-shadow: 0 18px 42px color-mix(in oklch, var(--ink) 15%, transparent);
         }
 
         .rlh-head {
@@ -207,7 +207,7 @@ export function ReviewLoopHook() {
           gap: 10px;
           padding: 12px 16px;
           border-bottom: 1px solid var(--rlh-border);
-          background: rgba(5, 6, 10, 0.72);
+          background: color-mix(in oklch, var(--paper) 72%, transparent);
         }
 
         .rlh-title-wrap {
@@ -242,8 +242,8 @@ export function ReviewLoopHook() {
           min-height: 32px;
           padding: 4px 10px;
           border-radius: 999px;
-          border: 1px solid #334155;
-          background: #0e1424;
+          border: 1px solid var(--rule);
+          background: var(--paper);
           color: var(--rlh-ink);
           font-family: var(--font-mono, monospace);
           font-size: 0.72rem;
@@ -253,7 +253,7 @@ export function ReviewLoopHook() {
 
         .rlh-btn:hover {
           border-color: var(--rlh-blue);
-          background: #162036;
+          background: var(--blue-wash);
         }
 
         .rlh-btn:focus-visible {
@@ -267,14 +267,14 @@ export function ReviewLoopHook() {
           gap: 8px;
           padding: 10px 16px;
           border-bottom: 1px solid var(--rlh-border);
-          background: rgba(14, 20, 36, 0.5);
+          background: color-mix(in oklch, var(--paper) 50%, transparent);
         }
 
         .rlh-tab {
           padding: 8px 10px;
           border-radius: 8px;
           border: 1px solid var(--rlh-border);
-          background: #05060a;
+          background: var(--paper);
           color: var(--rlh-muted);
           font-family: var(--font-mono, monospace);
           font-size: 0.76rem;
@@ -286,13 +286,13 @@ export function ReviewLoopHook() {
 
         .rlh-tab[aria-selected="true"] {
           border-color: var(--rlh-pink);
-          background: rgba(236, 72, 153, 0.12);
+          background: color-mix(in oklch, var(--pink) 12%, transparent);
           color: var(--rlh-ink);
         }
 
         .rlh-root[data-mode="bounded"] .rlh-tab[aria-selected="true"] {
           border-color: var(--rlh-green);
-          background: rgba(16, 185, 129, 0.12);
+          background: color-mix(in oklch, var(--fig-green) 12%, transparent);
         }
 
         .rlh-hud {
@@ -312,7 +312,7 @@ export function ReviewLoopHook() {
           padding: 6px 8px;
           border-radius: 6px;
           border: 1px solid var(--rlh-border);
-          background: rgba(5, 6, 10, 0.75);
+          background: color-mix(in oklch, var(--paper) 75%, transparent);
           min-width: 0;
         }
 
@@ -354,7 +354,7 @@ export function ReviewLoopHook() {
           display: block;
           border-radius: 8px;
           border: 1px solid var(--rlh-border);
-          background: #070a12;
+          background: var(--paper);
         }
 
         .rlh-caption {
@@ -366,7 +366,7 @@ export function ReviewLoopHook() {
           padding: 8px 16px 12px;
           font-size: 0.82rem;
           color: var(--rlh-muted);
-          border-top: 1px solid rgba(30, 41, 59, 0.65);
+          border-top: 1px solid color-mix(in oklch, var(--paper-under) 65%, transparent);
         }
 
         .rlh-dots {
@@ -381,7 +381,7 @@ export function ReviewLoopHook() {
           border-radius: 50%;
           border: 0;
           padding: 0;
-          background: #334155;
+          background: var(--rule);
           cursor: pointer;
         }
 
@@ -530,7 +530,7 @@ export function ReviewLoopHook() {
           {/* Subtle grid */}
           <defs>
             <pattern id="rlh-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111827" strokeWidth="1" />
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--paper-under)" strokeWidth="1" />
             </pattern>
           </defs>
           <rect width="640" height="330" fill="url(#rlh-grid)" />
@@ -539,26 +539,26 @@ export function ReviewLoopHook() {
           <path
             d="M 165 110 C 250 56, 390 56, 475 110"
             fill="none"
-            stroke={isShipped ? "#10b981" : "#38bdf8"}
+            stroke={isShipped ? "var(--fig-green)" : "var(--blue)"}
             strokeWidth="2.5"
             className="rlh-arc-flow"
           />
           <polygon
             points="477,112 465,109 472,100"
-            fill={isShipped ? "#10b981" : "#38bdf8"}
+            fill={isShipped ? "var(--fig-green)" : "var(--blue)"}
           />
 
           {/* Bottom Reset / Return arrow */}
           <path
             d="M 475 215 C 390 272, 250 272, 165 215"
             fill="none"
-            stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#fbbf24"}
+            stroke={isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--fig-amber)"}
             strokeWidth={isRejected ? "3" : "2"}
             className="rlh-arc-flow"
           />
           <polygon
             points="163,213 175,216 168,225"
-            fill={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#fbbf24"}
+            fill={isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--fig-amber)"}
           />
 
           {/* Center Packet Badge */}
@@ -569,17 +569,17 @@ export function ReviewLoopHook() {
               rx="17"
               fill={
                 isRejected
-                  ? "#2a0b12"
+                  ? "var(--pink-wash)"
                   : isShipped
-                  ? "#072118"
-                  : "#0f172a"
+                  ? "var(--fig-green-wash)"
+                  : "var(--paper)"
               }
               stroke={
                 isRejected
-                  ? "#f43f5e"
+                  ? "var(--fig-red)"
                   : isShipped
-                  ? "#10b981"
-                  : "#fbbf24"
+                  ? "var(--fig-green)"
+                  : "var(--fig-amber)"
               }
               strokeWidth="1.5"
             />
@@ -589,10 +589,10 @@ export function ReviewLoopHook() {
               textAnchor="middle"
               fill={
                 isRejected
-                  ? "#fda4af"
+                  ? "var(--fig-red-soft)"
                   : isShipped
-                  ? "#6ee7b7"
-                  : "#fde68a"
+                  ? "var(--fig-green-soft)"
+                  : "var(--yellow)"
               }
               fontSize="12"
               fontWeight="700"
@@ -613,8 +613,8 @@ export function ReviewLoopHook() {
               width="126"
               height="122"
               rx="14"
-              fill="#0b1220"
-              stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#38bdf8"}
+              fill="var(--paper)"
+              stroke={isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--blue)"}
               strokeWidth="2"
             />
             {/* Cute blob/agent face */}
@@ -622,49 +622,49 @@ export function ReviewLoopHook() {
               cx="63"
               cy="52"
               r="30"
-              fill={isRejected ? "#1e293b" : "#0ea5e9"}
+              fill={isRejected ? "var(--paper-under)" : "var(--blue)"}
               fillOpacity={isRejected ? "0.95" : "0.22"}
-              stroke={isRejected ? "#f43f5e" : "#38bdf8"}
+              stroke={isRejected ? "var(--fig-red)" : "var(--blue)"}
               strokeWidth="2"
             />
             {/* Eyes by mood */}
             {current.leadMood === "devastated" && (
               <>
-                <line x1="46" y1="47" x2="57" y2="47" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <line x1="51.5" y1="47" x2="51.5" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                <line x1="69" y1="47" x2="80" y2="47" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <line x1="74.5" y1="47" x2="74.5" y2="55" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                <path d="M 54 67 Q 63 59 72 67" fill="none" stroke="#fda4af" strokeWidth="2.5" strokeLinecap="round" />
-                <circle cx="51.5" cy="56" r="2.8" fill="#38bdf8" className="rlh-tear-drop" />
+                <line x1="46" y1="47" x2="57" y2="47" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="51.5" y1="47" x2="51.5" y2="55" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="69" y1="47" x2="80" y2="47" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="74.5" y1="47" x2="74.5" y2="55" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" />
+                <path d="M 54 67 Q 63 59 72 67" fill="none" stroke="var(--fig-red-soft)" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx="51.5" cy="56" r="2.8" fill="var(--blue)" className="rlh-tear-drop" />
               </>
             )}
             {current.leadMood === "sweating" && (
               <>
-                <circle cx="52" cy="48" r="3" fill="#f8fafc" />
-                <circle cx="74" cy="48" r="3" fill="#f8fafc" />
-                <line x1="55" y1="63" x2="71" y2="63" stroke="#cbd5e1" strokeWidth="2.2" strokeLinecap="round" />
-                <path d="M 86 34 Q 91 41 86 45 Q 81 41 86 34 Z" fill="#38bdf8" />
+                <circle cx="52" cy="48" r="3" fill="var(--ink)" />
+                <circle cx="74" cy="48" r="3" fill="var(--ink)" />
+                <line x1="55" y1="63" x2="71" y2="63" stroke="var(--ink-2)" strokeWidth="2.2" strokeLinecap="round" />
+                <path d="M 86 34 Q 91 41 86 45 Q 81 41 86 34 Z" fill="var(--blue)" />
               </>
             )}
             {current.leadMood === "hopeful" && (
               <>
-                <circle cx="52" cy="48" r="3.2" fill="#f8fafc" />
-                <circle cx="74" cy="48" r="3.2" fill="#f8fafc" />
-                <path d="M 55 60 Q 63 67 71 60" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
+                <circle cx="52" cy="48" r="3.2" fill="var(--ink)" />
+                <circle cx="74" cy="48" r="3.2" fill="var(--ink)" />
+                <path d="M 55 60 Q 63 67 71 60" fill="none" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round" />
               </>
             )}
             {current.leadMood === "proud" && (
               <>
-                <path d="M 47 50 Q 52 43 57 50" fill="none" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M 69 50 Q 74 43 79 50" fill="none" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M 53 60 Q 63 70 73 60" fill="none" stroke="#10b981" strokeWidth="2.6" strokeLinecap="round" />
+                <path d="M 47 50 Q 52 43 57 50" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M 69 50 Q 74 43 79 50" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M 53 60 Q 63 70 73 60" fill="none" stroke="var(--fig-green)" strokeWidth="2.6" strokeLinecap="round" />
               </>
             )}
             <text
               x="63"
               y="102"
               textAnchor="middle"
-              fill="#f8fafc"
+              fill="var(--ink)"
               fontSize="12"
               fontWeight="700"
               fontFamily="var(--font-mono, monospace)"
@@ -675,11 +675,11 @@ export function ReviewLoopHook() {
 
           {/* Lead speech bubble */}
           <g transform="translate(22, 248)">
-            <rect width="236" height="44" rx="8" fill="#0b1220" stroke="#334155" strokeWidth="1.2" />
+            <rect width="236" height="44" rx="8" fill="var(--paper)" stroke="var(--rule)" strokeWidth="1.2" />
             <text
               x="12"
               y="26"
-              fill={isRejected ? "#fda4af" : isShipped ? "#6ee7b7" : "#e2e8f0"}
+              fill={isRejected ? "var(--fig-red-soft)" : isShipped ? "var(--fig-green-soft)" : "var(--ink)"}
               fontSize="11.5"
               fontFamily="var(--font-mono, monospace)"
             >
@@ -695,31 +695,31 @@ export function ReviewLoopHook() {
               width="126"
               height="122"
               rx="14"
-              fill="#0b1220"
-              stroke={isShipped ? "#10b981" : "#ec4899"}
+              fill="var(--paper)"
+              stroke={isShipped ? "var(--fig-green)" : "var(--pink)"}
               strokeWidth="2"
             />
             <circle
               cx="63"
               cy="52"
               r="30"
-              fill="#ec4899"
+              fill="var(--pink)"
               fillOpacity="0.18"
-              stroke={isShipped ? "#10b981" : "#ec4899"}
+              stroke={isShipped ? "var(--fig-green)" : "var(--pink)"}
               strokeWidth="2"
             />
             {/* Magnifying glasses / strict eyes */}
-            <circle cx="51" cy="49" r="7" fill="none" stroke="#f8fafc" strokeWidth="2" />
-            <circle cx="75" cy="49" r="7" fill="none" stroke="#f8fafc" strokeWidth="2" />
-            <line x1="58" y1="49" x2="68" y2="49" stroke="#f8fafc" strokeWidth="2" />
-            <circle cx="51" cy="49" r="2" fill="#f8fafc" />
-            <circle cx="75" cy="49" r="2" fill="#f8fafc" />
-            <line x1="56" y1="64" x2="70" y2="62" stroke="#f472b6" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="51" cy="49" r="7" fill="none" stroke="var(--ink)" strokeWidth="2" />
+            <circle cx="75" cy="49" r="7" fill="none" stroke="var(--ink)" strokeWidth="2" />
+            <line x1="58" y1="49" x2="68" y2="49" stroke="var(--ink)" strokeWidth="2" />
+            <circle cx="51" cy="49" r="2" fill="var(--ink)" />
+            <circle cx="75" cy="49" r="2" fill="var(--ink)" />
+            <line x1="56" y1="64" x2="70" y2="62" stroke="var(--pink)" strokeWidth="2.2" strokeLinecap="round" />
             <text
               x="63"
               y="102"
               textAnchor="middle"
-              fill="#f8fafc"
+              fill="var(--ink)"
               fontSize="12"
               fontWeight="700"
               fontFamily="var(--font-mono, monospace)"
@@ -734,15 +734,15 @@ export function ReviewLoopHook() {
               width="264"
               height="82"
               rx="10"
-              fill="#0b1220"
-              stroke={isRejected ? "#f43f5e" : isShipped ? "#10b981" : "#334155"}
+              fill="var(--paper)"
+              stroke={isRejected ? "var(--fig-red)" : isShipped ? "var(--fig-green)" : "var(--rule)"}
               strokeWidth="1.5"
             />
             <text
               x="132"
               y="26"
               textAnchor="middle"
-              fill="#94a3b8"
+              fill="var(--ink-2)"
               fontSize="10.5"
               fontFamily="var(--font-mono, monospace)"
             >
@@ -751,7 +751,7 @@ export function ReviewLoopHook() {
             <foreignObject x="12" y="34" width="240" height="44">
               <div
                 style={{
-                  color: "#f1f5f9",
+                  color: "var(--ink)",
                   fontSize: "12px",
                   lineHeight: "1.35",
                   textAlign: "center",
@@ -770,15 +770,15 @@ export function ReviewLoopHook() {
                 width="156"
                 height="30"
                 rx="6"
-                fill="#4c0519"
-                stroke="#f43f5e"
+                fill="var(--fig-red-wash)"
+                stroke="var(--fig-red)"
                 strokeWidth="2"
               />
               <text
                 x="78"
                 y="20"
                 textAnchor="middle"
-                fill="#fda4af"
+                fill="var(--fig-red-deep)"
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="var(--font-mono, monospace)"
@@ -795,15 +795,15 @@ export function ReviewLoopHook() {
                 width="156"
                 height="30"
                 rx="6"
-                fill="#064e3b"
-                stroke="#10b981"
+                fill="var(--fig-green-wash)"
+                stroke="var(--fig-green)"
                 strokeWidth="2"
               />
               <text
                 x="78"
                 y="20"
                 textAnchor="middle"
-                fill="#a7f3d0"
+                fill="var(--fig-green-deep)"
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="var(--font-mono, monospace)"
@@ -818,7 +818,7 @@ export function ReviewLoopHook() {
             x="320"
             y="309"
             textAnchor="middle"
-            fill={isRejected ? "#fda4af" : isShipped ? "#6ee7b7" : "#64748b"}
+            fill={isRejected ? "var(--fig-red-soft)" : isShipped ? "var(--fig-green-soft)" : "var(--ink-3)"}
             fontSize="11.5"
             fontFamily="var(--font-mono, monospace)"
           >

@@ -1,26 +1,19 @@
-/* Posts, second half of the archive (older 12). Scoped to these pages by key,
-   so nothing here can meet the rules in post.css. */
+/* Posts, second half of the archive (older 12). Everything is scoped to `.pb`,
+   the class those pages give their sheet, or to one page's address. Rules that
+   colour or size a drawing's marks are not here: the drawings carry their own. */
 
-.reading :is(
-  [data-key="blog/arbor-evidence-loop"], [data-key="blog/parallel-cheap-scouting-frontier"],
-  [data-key="blog/skill-evaluator-vs-skillopt"], [data-key="blog/agent-plugins-skill-landscape"],
-  [data-key="blog/context-ablation"], [data-key="blog/constrained-autonomy"],
-  [data-key="blog/rumination-index"], [data-key="blog/agentskills-io-standard"],
-  [data-key="blog/yggdrasil-ii"], [data-key="blog/claude-5-system-prompt-shrink"],
-  [data-key="blog/daily-agent-radar-2026-07-24"], [data-key="blog/skill-evals"]
-) {
-  /* Tones that carry small text on paper and on the pale washes. */
-  --tx-blue: oklch(0.46 0.18 258);
-  --tx-pink: var(--pink-deep);
-  --tx-green: oklch(0.43 0.11 155);
-  --tx-red: oklch(0.47 0.185 28);
-  --tx-amber: oklch(0.47 0.1 68);
+.reading .pb {
+  /* The lettering tones of these drawings: a little lighter than the shared set. */
+  --fig-blue-deep: oklch(0.46 0.18 258);
+  --fig-green-deep: oklch(0.43 0.11 155);
+  --fig-red-deep: oklch(0.47 0.185 28);
+  --fig-amber-deep: oklch(0.47 0.1 68);
 
   /* Two widths: prose keeps the measure, drawings step out of it by the same
      amount on each side. The old sheet pins the article with !important. */
   .blog-post-body { max-width: none !important; margin: 0; --step-out: 0px; }
   .blog-post-body > :is(.code-block, .blog-video, .body-plate, div) { max-width: var(--measure); }
-  .blog-post-body > :is(.blog-figure, .blog-post-figure, .blog-arbor-figure, .scout-chart, .table-scroll-container) {
+  .blog-post-body > :is(.blog-figure, .blog-post-figure, .blog-arbor-figure, .scout-chart) {
     width: auto; max-width: 52rem; margin-inline: calc(var(--step-out) * -1) 0 !important; transform: none;
   }
   @media (min-width: 1120px) { .blog-post-body { --step-out: clamp(0px, calc((100vw - 67rem) / 2 - 1rem), 3.75rem); } }
@@ -29,15 +22,11 @@
   .blog-post-body > hr.is-idle { display: none; }
   .blog-post-body > hr.is-idle + * { margin-top: 0; }
   .blog-post-body > hr.is-idle + h2 { padding-top: 0; border-top: 0; }
-  .blog-post-body :not(pre) > a > code, .blog-post-body a > code { color: var(--tx-blue); }
-  .blog-post-body blockquote a { color: var(--tx-blue); }
+  .blog-post-body :not(pre) > a > code, .blog-post-body a > code { color: var(--fig-blue-deep); }
+  .blog-post-body blockquote a { color: var(--fig-blue-deep); }
   .blog-post-body blockquote code { background: var(--paper); }
 
   .formula-line { padding-block: 0.4rem; overflow-x: auto; overflow-y: hidden; }
-
-  /* Words in a table wrap at spaces, never inside themselves. */
-  .blog-post-body .table-scroll-container table { table-layout: auto !important; }
-  .blog-post-body .table-scroll-container :is(th, td) { overflow-wrap: normal; }
 
   /* ── Drawings ──────────────────────────────────────────────────────────── */
 
@@ -48,26 +37,6 @@
   }
   svg text { font-family: var(--f-form); }
   svg text:not([font-weight]) { font-weight: 500; }
-  /* The paper is the figure's own; a second rounded panel inside the frame is noise. */
-  .blog-figure-chart svg > rect:first-of-type:is([width="820"], [width="960"], [width="1100"], [width="980"]) { fill: none; stroke: none; }
-  /* The hook names each drawing's colour families; each job has one tone. */
-  svg [data-ink="blue"] { fill: var(--blue); }        svg [data-line="blue"] { stroke: var(--blue); }
-  svg [data-ink="pink"] { fill: var(--pink); }        svg [data-line="pink"] { stroke: var(--pink); }
-  svg [data-ink="green"] { fill: var(--fig-green); }  svg [data-line="green"] { stroke: var(--fig-green); }
-  svg [data-ink="red"] { fill: var(--fig-red); }      svg [data-line="red"] { stroke: var(--fig-red); }
-  svg [data-ink="amber"] { fill: var(--fig-amber); }  svg [data-line="amber"] { stroke: var(--fig-amber); }
-  svg text[data-ink="blue"] { fill: var(--tx-blue); }
-  svg text[data-ink="pink"] { fill: var(--tx-pink); }
-  svg text[data-ink="green"] { fill: var(--tx-green); }
-  svg text[data-ink="red"] { fill: var(--tx-red); }
-  svg text[data-ink="amber"] { fill: var(--tx-amber); }
-  svg text[fill="#9eacbf"] { fill: var(--ink-3); }
-  svg rect[stroke="#c4d3e3"] { stroke: var(--fig-rule-strong); }
-  .fig-mark { fill: none; stroke: var(--tx-red); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .fig-mark[data-tone="good"] { stroke: var(--tx-green); }
-  .fig-halo, .fig-halo-band { paint-order: stroke; stroke-width: 5px; stroke-linejoin: round; stroke: var(--paper); }
-  .fig-halo-band { stroke: #d9eae7; }
-
   @media (max-width: 1240px) {
     .blog-figure-chart svg { min-width: 48rem; }
     .blog-figure-chart svg[viewBox^="0 0 640"] { min-width: 41rem; }
@@ -83,17 +52,6 @@
   .body-plate em { font-style: normal; color: inherit; }
 }
 
-/* ── Evaluator and SkillOpt: a header strip was covering its panel's outline ─ */
-
-.reading [data-key="blog/skill-evaluator-vs-skillopt"] {
-  .table-scroll-container td:not(:last-child) { white-space: nowrap; }
-  svg rect[width="370"]:is([height="38"], [height="40"]) { display: none; }
-  svg[viewBox="0 0 820 370"] rect[width="370"][data-line="blue"] { fill: var(--blue-wash); }
-  svg[viewBox="0 0 820 370"] rect[width="370"][data-line="pink"] { fill: var(--pink-wash); }
-  svg rect[data-line="violet"] { stroke: var(--ink-2); }
-  svg text[data-ink="violet"] { fill: var(--ink); }
-}
-
 /* ── Agent Plugins: nine quotations, so quotations are lines, not boxes ───── */
 
 .reading [data-key="blog/agent-plugins-skill-landscape"] {
@@ -102,46 +60,17 @@
     font: 700 1.0625rem/1.45 var(--f-form);
   }
   .blog-post-body > blockquote + blockquote { margin-top: -1.4em; border-top: 0; }
-  .blog-post-body > blockquote.is-opening { padding: 0; margin: 0 0 1.75em; border: 0; font: 400 1.3125rem/1.55 var(--f-read); }
-  /* The bar chart takes the two colours its own key already uses. */
-  svg .fig-track { fill: var(--paper-under); }
-  svg rect[width="520"] { fill: var(--blue); }
+  .blog-post-body > hr.is-idle + blockquote { padding: 0; margin: 0 0 1.75em; border: 0; font: 400 1.3125rem/1.55 var(--f-read); }
   .blog-figure-chart svg[viewBox="0 0 1100 620"] { min-width: 49rem; }
 }
 
-/* ── Rumination Index: cards lose the bar down one side, keep their colour ── */
-
-.reading [data-key="blog/rumination-index"] {
-  svg rect[width="4"] { display: none; }
-  svg rect[width="360"][height="120"], svg rect[width="310"][height="54"] { fill: var(--paper-under); stroke: var(--blue); stroke-width: 1.25; }
-  svg rect[width="360"]:has(+ rect[data-ink="pink"]), svg rect[width="310"]:has(+ rect[data-ink="pink"]) { stroke: var(--pink); }
-  svg rect[width="360"]:has(+ rect[data-ink="red"]) { stroke: var(--fig-red); }
-  svg rect[width="280"], svg rect[width="170"] { fill: var(--paper-under); }
-  svg line[stroke="#ecf1f6"] { stroke: var(--rule); }
-  svg text[font-weight="800"][x="75"] { fill: var(--paper); } /* sits on the solid blue bar */
-}
-
-/* ── Claude 5: three layers. Violet belongs to Skill Heaven's own row ─────── */
-
-.reading [data-key="blog/claude-5-system-prompt-shrink"] {
-  svg rect[width="8"] { display: none; }
-  svg rect[data-line="violet"] { stroke: var(--ink-2); }
-  svg text[data-ink="violet"] { fill: var(--ink-2); }
-  svg[viewBox="0 0 760 330"] rect[data-line="pink"] { stroke: var(--violet); fill: var(--violet-wash); }
-  svg[viewBox="0 0 760 330"] text[data-ink="pink"] { fill: oklch(0.45 0.19 300); }
-}
-
-/* ── Agent radar: the tuned skill is the point, the baseline is the pencil ── */
+/* ── Agent radar: the baseline is the pencil, the tuned skill is the point ── */
 
 .reading [data-key="blog/daily-agent-radar-2026-07-24"] {
-  svg rect.fig-base { fill: var(--blue-soft); opacity: 1; }
-  svg text.fig-base { fill: var(--tx-blue); }
-  svg rect.fig-point { fill: var(--pink); opacity: 1; }
-  svg text.fig-point { fill: var(--tx-pink); }
   .blog-chart-legend { position: sticky; left: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0.75rem 1rem 0; font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
   .blog-chart-legend > span { display: inline-flex; align-items: center; gap: 0.5em; }
-  .blog-chart-swatch { width: 0.8rem; height: 0.8rem; margin: 0; border-radius: 2px; background: var(--blue-soft) !important; }
-  .blog-chart-legend > span + span .blog-chart-swatch { background: var(--pink) !important; }
+  .blog-chart-swatch { width: 0.8rem; height: 0.8rem; margin: 0; border-radius: 2px; background: var(--blue-soft); }
+  .blog-chart-legend > span + span .blog-chart-swatch { background: var(--pink); }
 }
 
 /* ── Yggdrasil II ─────────────────────────────────────────────────────────── */
@@ -152,8 +81,8 @@
   .blog-post-rule { justify-content: flex-start; width: fit-content; }
   .blog-post-rule > span { font: 500 var(--t-form)/1.5 var(--f-form); color: oklch(0.36 0.05 85); }
   .blog-post-rule strong { font-size: 1.0625rem; text-align: left; }
-  @media (min-width: 1120px) { &[data-rail-built="true"] .in-post-toc { display: none; } }
-  svg :is(text[font-weight="bold"]) { font-family: var(--f-code); font-weight: 700; }
+  @media (min-width: 1120px) { &[data-rail-built="true"] .in-post-toc, &[data-rail-built="true"] .in-post-toc + ol { display: none; } }
+  svg text[font-weight="bold"] { font-family: var(--f-code); font-weight: 700; }
 
   .blog-figure-ranks { padding: 0; }
   .blog-figure-ranks > figcaption { border-top: 0; border-bottom: 1px solid var(--rule); font-weight: 700; color: var(--ink); }
@@ -161,12 +90,12 @@
   .rank-ladder { display: grid; gap: 0; }
   .rank-ladder-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; padding: 1.1rem 1rem 1.15rem; }
   .rank-ladder-row + .rank-ladder-row { border-top: 1px solid var(--rule); }
-  .rank-ladder-branch { margin: 0; font: 900 1.0625rem/1.2 var(--f-form); color: var(--ink) !important; }
+  .rank-ladder-branch { margin: 0; font: 900 1.0625rem/1.2 var(--f-form); color: var(--ink); }
   .rank-ladder-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .blog-post-body .rank-ladder-tier { display: grid; justify-items: center; align-content: start; margin: 0; text-align: center; }
   .blog-post-body .rank-ladder-tier img { width: 100%; max-width: 9rem; background: none; border: 0; }
   .blog-post-body .rank-ladder-tier figcaption { display: grid; gap: 0.1rem; padding: 0.5rem 0 0; border: 0; background: none; text-align: center; }
-  .rank-ladder-rank { font: 700 0.875rem/1.3 var(--f-form); color: var(--ink) !important; }
+  .rank-ladder-rank { font: 700 0.875rem/1.3 var(--f-form); color: var(--ink); }
   .rank-ladder-note { font: 500 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
   @media (max-width: 620px) {
     .rank-ladder-row { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
@@ -180,16 +109,6 @@
 
 .reading [data-key="blog/arbor-evidence-loop"] {
   .blog-arbor-svg { border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); }
-  svg > rect:first-of-type { fill: none; }
-  svg .fig-repeat { display: none; }
-  svg g > circle[r="48"] ~ text { fill: var(--ink); }
-  svg circle[cx="190"] { stroke: var(--gold); }
-  svg circle[cx="810"] { fill: var(--blue-wash); stroke: var(--blue); }
-  svg circle[r="62"] { fill: var(--paper); stroke: var(--ink); }
-  svg circle[r="48"] { fill: var(--paper); stroke: var(--blue); }
-  svg g:last-of-type > circle[r="48"] { fill: var(--pink); stroke: var(--ink); }
-  svg path { stroke: var(--ink-3); stroke-width: 2.5; }
-  svg text[data-ink="violet"] { fill: var(--tx-pink); }
   @media (max-width: 52rem) {
     .blog-post-body .blog-arbor-mobile { gap: 0; padding: 0.35rem 1.1rem; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); font: 500 0.9375rem/1.4 var(--f-form); }
     .blog-arbor-mobile li { gap: 0.15rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
@@ -205,36 +124,28 @@
 /* ── Scout Fleet ──────────────────────────────────────────────────────────── */
 
 .reading [data-key="blog/parallel-cheap-scouting-frontier"] {
-  /* Twelve measured columns: numbers never break, the table scrolls if it must. */
-  .table-scroll-container table { min-width: 48rem; table-layout: auto !important; font-size: 0.875rem; }
-  .table-scroll-container :is(th, td) { padding-right: 0; padding-left: 0.85rem; font-size: 0.8125rem; overflow-wrap: normal; }
-  .table-scroll-container :is(th, td):first-child { padding-left: 0; }
-  .table-scroll-container td { white-space: nowrap; }
+  /* Twelve measured columns: numbers never break, the table takes the room of a
+     drawing and scrolls if it must. */
+  .blog-post-body > .table-scroll { max-width: 52rem; margin-inline: calc(var(--step-out) * -1) 0; }
+  .table-scroll table { min-width: 48rem; table-layout: auto !important; font-size: 0.875rem; }
+  .table-scroll :is(th, td) { padding-right: 0; padding-left: 0.85rem; font-size: 0.8125rem; overflow-wrap: normal; }
+  .table-scroll :is(th, td):first-child { padding-left: 0; }
+  .table-scroll td { white-space: nowrap; }
+  @media (max-width: 700px) { .table-scroll :is(th, td) { padding-block: 0.5rem; } }
 
-  .blog-post-body > .scout-chart { margin-block: 2.5em !important; padding: 0 !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; background: var(--paper) !important; overflow: hidden; }
+  .blog-post-body > .scout-chart { margin-block: 2.5em !important; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); overflow: hidden; }
   .scout-chart > h3 { margin: 0 !important; padding: 0.95rem 1rem 0; font: 900 1.0625rem/1.3 var(--f-form) !important; }
   .scout-chart > p { margin: 0 !important; padding: 0.25rem 1rem 0.8rem; border-bottom: 1px solid var(--rule); font: 500 var(--t-label)/1.5 var(--f-form) !important; color: var(--ink-2) !important; }
+  .scout-scroll { overflow-x: auto; }
   .scout-scroll svg { display: block; width: 100%; min-width: 47rem !important; height: auto; padding: 0.75rem 0.5rem; }
   .scout-scroll:focus-visible { outline-offset: -4px; }
-  .scout-scroll svg > rect:first-child { fill: none; }
-  .scout-scroll svg text { opacity: 1; }
-  /* B is the plain baseline, D the finished funnel: grey and ink, not a sibling's violet. */
-  svg:not(.scout-tradeoff) circle:not([data-ink]) { fill: #9eacbf; }
-  svg:not(.scout-tradeoff) circle[data-ink="violet"] { fill: var(--ink); }
-  svg:not(.scout-tradeoff) text[data-ink="violet"] { fill: var(--ink); }
 
   .blog-post-body > .scout-install { margin: 3rem 0 0 !important; padding: 1.2rem 1.35rem 1.4rem !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; background: var(--pink-wash) !important; }
-  .scout-install .signal { display: none; }
   .scout-install > h3 { margin: 0 0 0.5rem !important; font: 900 var(--t-title)/1.25 var(--f-form) !important; }
   .scout-install > p { margin: 0 0 1rem !important; font: 400 1rem/1.6 var(--f-read) !important; color: var(--ink-2) !important; }
-  .copy-command-text span { color: var(--ink-3); }
-  .copy-command[data-copied="true"] .copy-command-btn { background: var(--pink); color: var(--ink); }
-  .copy-command { max-width: none; align-items: stretch; }
-  .copy-command .copy-command-text { display: block; align-self: center; padding: 0.75rem 0.9rem; border: 0; background: none; }
 
   .report-directives { width: auto; max-width: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.5rem 0 0; border: 0; border-top: 1.5px solid var(--ink); }
   .report-directives-intro { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
-  .report-directives-intro .signal { display: none; }
   .report-directives-intro h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; }
   .report-directives-intro p { margin: 0; font: 400 1.0625rem/1.6 var(--f-read); color: var(--ink-2); }
   .report-directives-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
@@ -248,24 +159,12 @@
     .report-directives-grid { grid-template-columns: minmax(0, 1fr); }
     .directive-card { padding-right: 0; }
     .directive-card + .directive-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-    .copy-command-text { white-space: normal; overflow-wrap: anywhere; }
   }
 }
 
-/* ── SKILL.md: a recording with a stop ────────────────────────────────────── */
+/* ── SKILL.md: a recording as wide as the prose ───────────────────────────── */
 
-.reading [data-key="blog/agentskills-io-standard"] {
-  .blog-post-body > .gif-figure { width: fit-content !important; max-width: min(30rem, 100%) !important; margin: 2.5em 0 !important; }
-  .gif-stage { position: relative; background: var(--ink); }
-  .gif-stage :is(img, canvas) { display: block; width: 100% !important; height: auto !important; max-height: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
-  .gif-stage [hidden] { display: none !important; }
-  .gif-toggle {
-    position: absolute; left: 0.75rem; bottom: 0.75rem; display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 1rem;
-    border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); color: var(--ink); font: 700 var(--t-label)/1 var(--f-form);
-    transition: background-color var(--d-1) var(--ease);
-  }
-  .blog-post-figure .gif-toggle svg.i { width: 1.05em; height: 1.05em; }
-  .gif-toggle:hover { background: var(--yellow); }
-  .gif-toggle:active { transform: translateY(1px); }
-  .gif-figure figcaption { margin: 0 !important; font-size: var(--t-label) !important; font-style: normal !important; color: var(--ink-2) !important; text-align: left !important; }
+.reading [data-key="blog/agentskills-io-standard"] .blog-post-body > .is-recording {
+  max-width: var(--measure); margin: 2rem 0 !important;
+  figcaption { line-height: 1.4; }
 }
