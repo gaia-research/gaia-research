@@ -138,9 +138,10 @@ function family(h) {
 /** The rule-based mapping for a six-digit hex that is not in the table. */
 export function byRule(hex6) {
   const [l, c, h] = toOklch(hex6);
-  // Slate greys carry a little blue; they are neutrals, not blues. Dark panels
-  // show their tint at much lower chroma than light text does.
-  if (c < (l < 0.35 ? 0.02 : 0.045)) {
+  // Slate greys carry a little blue; they are neutrals, not blues. The old
+  // canvas and its panels were near-black navies: those are paper, whatever
+  // tint they carry. Only a clearly tinted dark panel becomes a wash.
+  if (c < (l < 0.22 ? 0.05 : l < 0.35 ? 0.03 : 0.045)) {
     if (l < 0.24) return ROLES.paper.hex;
     if (l < 0.34) return ROLES.paperUnder.hex;
     if (l < 0.45) return ROLES.rule.hex;

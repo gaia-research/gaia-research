@@ -1,6 +1,5 @@
 /* About: one system, three names. */
 
-.about-top [data-site], .about-questions [data-site], .about-loop [data-site], .about-room[data-site] { --eco: var(--pink); }
 [data-site="tree"] { --eco: var(--gold); }
 [data-site="research"] { --eco: var(--pink); }
 [data-site="heaven"] { --eco: oklch(0.72 0.16 300); }
@@ -42,7 +41,7 @@
 .about-parts dd { margin-top: 0.2rem; font: 400 0.9688rem/1.5 var(--f-read); color: var(--fg-2); }
 
 /* The loop. */
-.about-loop-art { width: min(100%, 24rem); height: auto; margin-top: 2rem; overflow: visible; }
+.about-loop-art { width: min(100%, 30rem); height: auto; margin-top: 2rem; overflow: visible; }
 .about-loop-art .loop-path { fill: none; stroke: var(--blue); stroke-width: 1.5; }
 .about-loop-art marker path { fill: var(--blue); }
 .about-loop-art circle, .about-loop-art rect { fill: var(--eco); stroke: var(--ink); stroke-width: 1.5; transition: transform var(--d-2) var(--ease); transform-box: fill-box; transform-origin: center; }

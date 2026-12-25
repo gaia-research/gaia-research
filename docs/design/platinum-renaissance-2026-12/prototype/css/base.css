@@ -262,8 +262,8 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 /* Code as it would be typed. */
 .code-block { position: relative; margin: 0; border: 1.5px solid var(--ink); border-radius: var(--r-chip); background: var(--paper-under); overflow: hidden; }
 .code-block pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font: 400 0.875rem/1.6 var(--f-code); color: var(--ink); tab-size: 2; }
-.code-block-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; padding: 0 0.4rem 0 1.1rem; border-bottom: 1px solid var(--rule); font: 700 var(--t-label)/1 var(--f-form); color: var(--ink-3); background: var(--paper); }
-.code-block-head button { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.25rem; min-width: 2.75rem; padding: 0 0.7rem; border: 0; border-radius: 3px; background: transparent; font: 700 var(--t-label)/1 var(--f-form); color: var(--ink); }
+.code-block-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 0.4rem 0 1.1rem; border-bottom: 1px solid var(--rule); font: 700 var(--t-label)/1 var(--f-form); color: var(--ink-3); background: var(--paper); }
+.code-block-head button { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.7rem; border: 0; border-radius: 3px; background: transparent; font: 700 var(--t-label)/1 var(--f-form); color: var(--ink); }
 .code-block-head button:hover { background: var(--yellow); }
 .code-block-head button[data-done="true"] { background: var(--pink); }
 

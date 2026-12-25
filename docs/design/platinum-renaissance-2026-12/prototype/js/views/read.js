@@ -135,6 +135,7 @@ function frameCode(scope) {
     if (pre.parentElement?.matches("[class*='copy'], [class*='terminal']")) return;
     const code = pre.querySelector("code");
     const lang = code?.className.match(/language-([\w-]+)/)?.[1] ?? "";
+    if (/[\u2500-\u257F\u2190-\u21FF]/.test(pre.textContent)) pre.classList.add("is-diagram");
     const wrap = document.createElement("div");
     wrap.className = "code-block";
     const head = document.createElement("div");

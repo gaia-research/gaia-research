@@ -114,7 +114,10 @@ export function transformSource(src, misses) {
     .replace(/(color|background|background-color|fill|stroke)(\s*:\s*)white\b/g, `$1$2${ROLES.ink.hex}`)
     .replace(/(color|background|background-color|fill|stroke)(\s*:\s*)black\b/g, `$1$2${ROLES.paper.hex}`);
 
-  // 7. Typed colours.
+  // 7. White as a surface is paper; white anywhere else was text on the dark canvas.
+  out = out.replace(/\b(background|backgroundColor|background-color)(\s*[:=]\s*)(["']?)#(?:fff|ffffff)\b/gi, `$1$2$3${ROLES.paper.hex}`);
+
+  // 8. Typed colours.
   out = recolourAll(out, misses);
   return out;
 }

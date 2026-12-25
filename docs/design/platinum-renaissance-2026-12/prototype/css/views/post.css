@@ -1,1 +1,316 @@
-/* post view */
+/* Posts, first half of the archive.
+   Everything here is scoped to `.pa`, the class js/views/hooks/posts-a.js puts
+   on the thirteen pages it finishes. The hook also tags what CSS cannot find by
+   itself: `.pa-wide` (a drawing that needs the whole sheet), `data-fig` (which
+   figure of the page this is), `.pa-src` (a list of sources). */
+
+.legacy .pa {
+  /* Accents dark enough to carry small lettering on paper and on every wash. */
+  --tx-blue: oklch(0.45 0.18 258);
+  --tx-pink: oklch(0.47 0.19 356);
+  --tx-amber: oklch(0.44 0.095 72);
+  --tx-green: oklch(0.41 0.105 155);
+  --tx-red: oklch(0.46 0.175 28);
+}
+
+/* The plate already separates the title from the text. */
+.legacy .pa .blog-post-body > hr:first-child { display: none; }
+.legacy .pa .blog-post-body > hr:first-child + * { margin-top: 0; }
+
+/* ── Figures: frame, size, caption ───────────────────────────────────────── */
+
+.legacy .pa .blog-post-body .blog-post-figure {
+  width: auto !important; max-width: none !important; margin: 2.5em 0 !important;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent;
+}
+.legacy .pa .blog-post-figure > figcaption {
+  position: sticky; left: 0; margin: 0 !important; padding: 0.7rem 1rem 0.75rem;
+  font: 500 var(--t-label)/1.5 var(--f-form) !important; color: var(--ink-2) !important; text-align: left !important;
+}
+.legacy .pa .blog-post-figure svg > rect[data-sheet] { fill: none; stroke: none; }
+.legacy .pa .blog-post-figure svg[viewBox="0 0 450 600"] { max-width: 31rem; margin-inline: auto; }
+/* No separate phone drawing: keep the lettering at reading size and let it scroll. */
+.legacy .pa .blog-post-figure svg[viewBox="0 0 600 450"] { min-width: 32rem; }
+
+/* A drawing made 900 units wide takes the whole sheet, over the margin rail. */
+@media (min-width: 1120px) {
+  .legacy .pa[data-rail-built="true"] .blog-post-body .pa-wide {
+    position: relative; z-index: 3; max-width: none; width: calc(100% + 17.5rem + clamp(2rem, 4vw, 3.75rem)) !important; background: var(--paper);
+  }
+  .legacy .pa .read-rail-inner, .legacy .pa .read-tethers { transition: opacity var(--d-1) var(--ease); }
+  .legacy .pa[data-wide="on"] .read-rail-inner:not(:focus-within), .legacy .pa[data-wide="on"] .read-tethers { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 1119px) {
+  .legacy .pa .pa-wide svg[viewBox^="0 0 9"] { min-width: 58rem; }
+}
+@media (max-width: 640px) {
+  /* The phone drawings run edge to edge. */
+  .legacy .pa .blog-post-body .pa-wide:has(.blog-svg-mobile) { margin-inline: calc(var(--gutter) * -1) !important; border-inline: 0; border-radius: 0; }
+}
+/* The scale of these drawings follows the frame, not the old 560px wrapper. */
+.legacy .pa .blog-post-figure > div:not([class]):has(> svg) { max-width: none !important; }
+/* Figures that carry their own heading and line of text. */
+.legacy .pa .blog-post-figure > div:not([class]):not(:has(svg)) { max-width: 46rem; }
+
+/* ── Figures: lettering and colour ───────────────────────────────────────── */
+
+.legacy .pa .blog-post-figure svg text, .legacy .pa .rlh-svg text { font-family: var(--f-form); }
+.legacy .pa .blog-post-figure svg text[font-family="monospace"] { font-family: var(--f-code); }
+.legacy .pa svg text[fill="#606174"], .legacy .pa svg text[fill="#4d4b5b"] { fill: var(--ink-2); }
+.legacy .pa svg :is(text, tspan):is([fill="#006ddd"], [fill="#92c3f2"], [fill="#004591"]) { fill: var(--tx-blue); }
+.legacy .pa svg :is(text, tspan):is([fill="#f5489c"], [fill="#ffe3ef"], [fill="#b20a67"], [fill="#8851d1"], [fill="#c6b1f0"], [fill="#562c8b"]) { fill: var(--tx-pink); }
+.legacy .pa svg :is(text, tspan):is([fill="#c88100"], [fill="#fce053"], [fill="#774a00"]) { fill: var(--tx-amber); }
+.legacy .pa svg :is(text, tspan):is([fill="#007e46"], [fill="#81d39f"], [fill="#005129"]) { fill: var(--tx-green); }
+.legacy .pa svg :is(text, tspan):is([fill="#d42320"], [fill="#f69b94"], [fill="#ffe4e1"]) { fill: var(--tx-red); }
+
+/* Violet is a sibling's colour. Where a figure used it as one more accent, the
+   lab's pink takes its place. */
+.legacy .pa .blog-post-figure svg [fill="#f2e9ff"] { fill: var(--pink-wash); }
+.legacy .pa .blog-post-figure svg [stroke="#f2e9ff"] { stroke: var(--pink-wash); }
+.legacy .pa .blog-post-figure svg :is(rect, circle, path, polygon)[fill="#8851d1"] { fill: var(--pink-deep); }
+.legacy .pa .blog-post-figure svg [stroke="#8851d1"] { stroke: var(--pink-deep); }
+.legacy .pa .blog-post-figure svg :is(rect, path):is([fill="#c6b1f0"], [fill="#b20a67"]) { fill: oklch(0.87 0.075 354); }
+/* Quiet construction lines that the recolour left almost white on white. */
+.legacy .pa .blog-post-figure svg [stroke="#ecf1f6"] { stroke: var(--rule); }
+
+/* The review post: three systems side by side, the lab's own in pink. */
+.legacy .pa[data-key="blog/the-right-to-ship"] .blog-post-figure svg [stroke="#8851d1"] { stroke: var(--ink-2); }
+.legacy .pa[data-key="blog/the-right-to-ship"] .blog-post-figure svg text[fill="#c6b1f0"] { fill: var(--ink); }
+
+/* The unit cost of a fix: labels printed on the bars need lighter bars. */
+.legacy .pa[data-key="blog/economics-of-agentic-work"] .blog-post-figure svg rect[fill="#d42320"] { fill: var(--fig-red-soft); fill-opacity: 1; opacity: 1; }
+.legacy .pa[data-key="blog/economics-of-agentic-work"] .blog-post-figure svg rect[fill="#c88100"] { fill: oklch(0.85 0.125 82); fill-opacity: 1; opacity: 1; }
+
+/* The missing scheduler: the proposed piece is the point. */
+.legacy .pa[data-key="blog/missing-economic-scheduler"] .blog-post-figure svg rect[fill="#ecf1f6"] { fill: var(--paper); }
+
+/* Pass rates: one measure, one colour; the route the post is about in pink. */
+.legacy .pa[data-key="blog/cheapest-agent-not-cheapest-outcome"] [data-fig="0"] svg rect:is([fill="#8851d1"], [fill="#007e46"], [fill="#006ddd"], [fill="#4d4b5b"], [fill="#606174"]) { fill: var(--blue); fill-opacity: 1; opacity: 1; }
+.legacy .pa[data-key="blog/cheapest-agent-not-cheapest-outcome"] [data-fig="0"] svg rect[fill="#d42320"] { fill: var(--pink); fill-opacity: 1; opacity: 1; }
+
+/* The invoice: red is the cost, green what the two fixes bring it to. */
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="0"] svg rect[fill="#8851d1"] { fill: var(--fig-green); }
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="0"] svg text[fill="#8851d1"] { fill: var(--tx-green); }
+/* Price by model: one measure; the orchestrator of the story in pink. */
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="1"] svg rect:is([fill="#c88100"], [fill="#8851d1"], [fill="#006ddd"]) { fill: var(--blue); fill-opacity: 1; opacity: 1; }
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="1"] svg rect[fill="#d42320"] { fill: var(--pink); fill-opacity: 1; opacity: 1; }
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="1"] svg text:not([fill="#1e1b26"]) { fill: var(--ink-2); }
+.legacy .pa[data-key="blog/orchestrator-tax-cold-cache"] [data-fig="1"] svg text[font-weight] { fill: var(--ink); }
+
+/* Compaction bench: legends are read, so they are ink; the swatch has the colour. */
+.legacy .pa[data-key="blog/context-compaction-phase-2"] svg text:is([fill="#92c3f2"], [fill="#ffe3ef"]) { fill: var(--ink); }
+.legacy .pa[data-key="blog/context-compaction-phase-2"] [data-fig="1"] svg circle { fill: var(--blue); }
+.legacy .pa[data-key="blog/context-compaction-phase-2"] [data-fig="1"] svg [stroke="#c88100"] { stroke: var(--pink); }
+.legacy .pa[data-key="blog/context-compaction-phase-2"] [data-fig="1"] svg text[fill="#c88100"] { fill: var(--ink); }
+
+/* The curve: labels sit across the lines, so each carries a paper halo. */
+.legacy .pa[data-key="blog/context-compaction-curve"] .blog-post-figure svg text[fill="#c88100"] { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+.legacy .pa[data-key="blog/context-compaction-curve"] .blog-post-figure svg :is(path, line)[stroke="#c88100"] { stroke: var(--pink); }
+.legacy .pa[data-key="blog/context-compaction-curve"] .blog-post-figure svg circle[fill="#c88100"] { fill: var(--pink); }
+.legacy .pa[data-key="blog/context-compaction-curve"] .blog-post-figure svg text:is([fill="#f69b94"], [fill="#92c3f2"], [fill="#fce053"]) { fill: var(--ink); }
+
+/* The deliberation figures. */
+.legacy .pa .blog-post-figure svg [fill="url(#sweetSpotAreaGrad)"], .legacy .pa .blog-post-figure svg [fill="url(#m-ssc-area-grad)"] { fill: none; }
+.legacy .pa .blog-post-figure svg [stroke="url(#sweetSpotStrokeGrad)"], .legacy .pa .blog-post-figure svg [stroke="url(#m-ssc-stroke-grad)"] { stroke: var(--ink); }
+
+/* The four tiers: the header strips carry their file names. */
+.legacy .pa[data-key="blog/intent-md-spec-driven-agent-sdlc"] .blog-post-figure svg rect[fill="#006ddd"] { fill: var(--blue-soft); }
+.legacy .pa[data-key="blog/intent-md-spec-driven-agent-sdlc"] .blog-post-figure svg rect[fill="#c88100"] { fill: oklch(0.85 0.125 82); }
+.legacy .pa[data-key="blog/intent-md-spec-driven-agent-sdlc"] .blog-post-figure svg rect[fill="#007e46"] { fill: var(--fig-green-soft); }
+
+/* ── From a chat message to work you can check: a four-step strip ────────── */
+
+.legacy .pa .pa-steps { display: flex; flex-direction: column; }
+.legacy .pa .pa-steps > figcaption { order: 2; border-top: 1px solid var(--rule); }
+.legacy .pa .pa-steps ol { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 !important; }
+.legacy .pa .pa-steps li { padding: 1.1rem 1.1rem 1.2rem !important; border: 0 !important; border-radius: 0 !important; background: none !important; font-family: var(--f-form); }
+.legacy .pa .pa-steps li + li { border-left: 1px solid var(--rule) !important; }
+.legacy .pa .pa-steps li > span:first-child {
+  display: grid !important; place-items: center; width: 2rem; height: 2rem; margin: 0 0 0.8rem !important; border: 1.5px solid var(--ink); border-radius: 50%;
+  font: 900 var(--t-label)/1 var(--f-form) !important; color: var(--ink) !important;
+}
+.legacy .pa .pa-steps li:last-child > span:first-child { background: var(--pink); }
+.legacy .pa .pa-steps li strong { font: 900 1.0625rem/1.25 var(--f-form); }
+.legacy .pa .pa-steps li > span:last-child { font: 400 0.9375rem/1.5 var(--f-form) !important; color: var(--ink-2) !important; }
+@media (max-width: 640px) {
+  .legacy .pa .pa-steps ol { grid-template-columns: minmax(0, 1fr) !important; }
+  .legacy .pa .pa-steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: 0.9rem; padding: 0.9rem 1rem 1rem !important; }
+  .legacy .pa .pa-steps li > span:first-child { grid-row: 1 / span 2; margin: 0 !important; }
+  .legacy .pa .pa-steps li + li { border-left: 0 !important; border-top: 1px solid var(--rule) !important; }
+}
+
+/* A prompt to paste. */
+.legacy .pa .pa-prompt { max-width: var(--measure); }
+.legacy .pa .pa-prompt blockquote { max-width: none; margin: 0; padding: 1.05rem 1.1rem 1.15rem; background: transparent; font: 500 1.0313rem/1.62 var(--f-form); }
+
+/* ── Pictures inside the text ────────────────────────────────────────────── */
+
+.legacy .pa .blog-post-body .blog-post-illustration { margin: 2.5em 0 !important; background: none; }
+.legacy .pa .blog-post-body .blog-post-illustration::before, .legacy .pa .blog-post-body .blog-post-illustration::after { display: none; }
+.legacy .pa .blog-post-body .blog-post-illustration img { aspect-ratio: auto; object-fit: contain; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); }
+
+.legacy .pa .blog-post-body .pa-meme {
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: end; max-width: 34rem !important; padding: 0 !important; margin: 2.5em 0 !important;
+  border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; background: var(--paper) !important;
+}
+.legacy .pa .pa-meme > div, .legacy .pa .pa-meme img { border-radius: 0 !important; }
+.legacy .pa .pa-meme > div { border-right: 1.5px solid var(--ink); }
+.legacy .pa .pa-meme > figcaption { display: grid !important; justify-items: start; gap: 0.9rem !important; padding: 1.1rem 1.2rem 1.2rem; border: 0; font-size: var(--t-form) !important; }
+.legacy .pa .pa-meme button {
+  min-height: 2.75rem !important; padding: 0 1.15rem !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-pill) !important;
+  background: var(--paper) !important; color: var(--ink) !important; font: 700 var(--t-label)/1 var(--f-form) !important;
+}
+.legacy .pa .pa-meme button:hover { background: var(--yellow) !important; }
+@media (max-width: 480px) {
+  .legacy .pa .blog-post-body .pa-meme { grid-template-columns: minmax(0, 1fr); max-width: 17rem !important; }
+  .legacy .pa .pa-meme > div { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+
+.legacy .pa .blog-post-body :is(td, th, td code) { overflow-wrap: normal; word-break: normal; }
+.legacy .pa .blog-post-body td:first-child { min-width: 7rem; }
+/* Five columns of prose take the whole sheet, like the wide drawings. */
+.legacy .pa .pa-wide table { min-width: 56rem; }
+.legacy .pa .pa-wide td:first-child { min-width: 11rem; }
+.legacy .pa .pa-wide td:last-child { min-width: 11rem; }
+.legacy .pa[data-key="blog/intent-md-spec-driven-agent-sdlc"] td:nth-child(2) code { white-space: nowrap; }
+
+/* ── Mathematics ─────────────────────────────────────────────────────────── */
+
+.legacy .pa .katex-display { max-width: 100%; scrollbar-width: thin; }
+/* A long chain set as inline math breaks at its arrows, or scrolls by itself. */
+.legacy .pa .pa-math { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; scrollbar-width: thin; }
+
+/* ── Sources ─────────────────────────────────────────────────────────────── */
+
+.legacy .pa .blog-post-body .pa-src { max-width: var(--measure); font: 500 0.9375rem/1.6 var(--f-form); color: var(--ink-2); overflow-wrap: anywhere; }
+.legacy .pa .blog-post-body .pa-src strong { font-weight: 700; }
+.legacy .pa .blog-post-body .pa-src a em { color: inherit; }
+.legacy .pa .blog-post-body .pa-src li { margin-bottom: 0.65em; }
+.legacy .pa .blog-post-body .pa-src em { font-style: normal; color: var(--ink); }
+.legacy .pa .blog-post-body .pa-src-label { margin-bottom: 0.7rem; font: 900 1.0625rem/1.3 var(--f-form); }
+.legacy .pa .blog-post-body .pa-src-label strong { font-weight: 900; }
+
+/* ── Around the body ─────────────────────────────────────────────────────── */
+
+.legacy .pa .blog-post-rule { justify-content: flex-start; }
+.legacy .pa .blog-post-rule > span { font: 500 var(--t-form)/1.5 var(--f-form); color: var(--ink); }
+.legacy .pa .blog-post-rule strong { font: 900 var(--t-form)/1.5 var(--f-form); text-align: left; }
+.legacy .pa .blog-post-rule .arrow-icon { color: inherit; }
+
+.legacy .pa .blog-post-research-cta-link { display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75rem; border: 0; color: var(--blue); font: 700 var(--t-form)/1.3 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+.legacy .pa .blog-post-research-cta-link:hover { text-decoration-color: currentColor; }
+.legacy .pa .blog-post-research-cta-eyebrow { font-size: 1.0625rem; }
+
+/* Two related posts: a ruled pair, no boxes. */
+.legacy .pa .blog-post-next-read { max-width: 42rem; padding: 1.15rem 0 0; border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; background: none; }
+.legacy .pa .blog-post-next-read h2 { margin: 0 0 1rem; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); color: var(--ink); }
+.legacy .pa .blog-post-next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.legacy .pa .blog-post-next-card { display: block; padding: 0.9rem 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; color: var(--ink); text-decoration: none; }
+.legacy .pa .blog-post-next-card h3 { margin: 0; font: 900 1.0625rem/1.28 var(--f-form); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: transparent; transition: text-decoration-color var(--d-1) var(--ease); }
+.legacy .pa .blog-post-next-card:hover h3 { text-decoration-color: currentColor; }
+.legacy .pa .blog-post-next-card p { margin: 0.45rem 0 0; font: 400 0.9688rem/1.55 var(--f-read); color: var(--ink-2); }
+.legacy .pa .blog-post-next-card { display: flex; flex-direction: column; }
+.legacy .pa .blog-post-next-meta { order: 3; margin: 0.6rem 0 0; font: 500 var(--t-label)/1.35 var(--f-form); color: var(--ink-3); }
+@media (max-width: 560px) { .legacy .pa .blog-post-next-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+
+/* ── The review loop: an instrument on the light table ───────────────────── */
+
+.legacy .pa .rlh-root[data-mode] {
+  margin: 2.5em 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); box-shadow: none; color: var(--ink);
+  font-family: var(--f-form); overflow: hidden;
+}
+.legacy .pa .rlh-root .rlh-head { align-items: flex-start; gap: 0.9rem 1.5rem; padding: 1.1rem 1.2rem 1.1rem; border: 0; background: none; }
+.legacy .pa .rlh-root .rlh-title-wrap { flex: 1 1 17rem; flex-direction: column-reverse; gap: 0.35rem; }
+.legacy .pa .blog-post-body .rlh-root .rlh-title { margin: 0; padding: 0; border: 0; font: 900 var(--t-title)/1.22 var(--f-form); letter-spacing: -0.005em; }
+.legacy .pa .rlh-root .rlh-kicker { font: 500 var(--t-label)/1.35 var(--f-form); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.legacy .pa .rlh-root .rlh-controls { gap: 0.5rem; }
+.legacy .pa .rlh-root .rlh-btn {
+  min-height: 2.75rem; min-width: 4.5rem; padding: 0 1.1rem; border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); color: var(--ink);
+  font: 700 var(--t-label)/1 var(--f-form); transition: background-color var(--d-1) var(--ease), transform var(--d-1) var(--ease);
+}
+.legacy .pa .rlh-root .rlh-btn:first-child { background: var(--pink); }
+.legacy .pa .rlh-root .rlh-btn:hover { background: var(--yellow); }
+.legacy .pa .rlh-root .rlh-btn:first-child:hover { background: oklch(0.72 0.2 355); }
+.legacy .pa .rlh-root .rlh-btn:active { transform: translateY(1px); }
+.legacy .pa .rlh-root :is(.rlh-btn, .rlh-tab, .rlh-dot):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.legacy .pa .rlh-root .rlh-tab:focus-visible { outline-offset: -5px; }
+
+.legacy .pa .rlh-root .rlh-tabs { gap: 0; padding: 0; border: 0; border-block: 1.5px solid var(--ink); background: none; }
+.legacy .pa .rlh-root[data-mode] .rlh-tab {
+  min-height: 2.875rem; padding: 0.6rem 1.2rem; border: 0; border-radius: 0; background: var(--paper); color: var(--ink-2);
+  font: 700 var(--t-form)/1.25 var(--f-form); text-align: left; transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+.legacy .pa .rlh-root .rlh-tab + .rlh-tab { border-left: 1.5px solid var(--ink); }
+.legacy .pa .rlh-root .rlh-tab[aria-selected="false"]:hover { background: var(--paper-under); color: var(--ink); }
+.legacy .pa .rlh-root[data-mode] .rlh-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+
+/* Readings: a ruled strip, like the title block. */
+.legacy .pa .rlh-root .rlh-hud { gap: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.legacy .pa .rlh-root .rlh-pill { padding: 0.7rem 1.2rem 0.75rem; border: 0; border-radius: 0; background: none; }
+.legacy .pa .rlh-root .rlh-pill + .rlh-pill { border-left: 1px solid var(--rule); }
+.legacy .pa .rlh-root .rlh-pill-k { font: 500 var(--t-label)/1.3 var(--f-form); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.legacy .pa .rlh-root .rlh-pill-v { margin-top: 0.15rem; font: 900 1.0625rem/1.25 var(--f-form); font-variant-numeric: tabular-nums; color: var(--ink); }
+.legacy .pa .rlh-root[data-mood="devastated"] .rlh-pill-mood .rlh-pill-v { color: var(--tx-red); }
+.legacy .pa .rlh-root[data-mood="proud"] .rlh-pill-mood .rlh-pill-v { color: var(--tx-green); }
+
+.legacy .pa .rlh-root .rlh-stage { padding: 0.75rem 1rem 0.5rem; }
+.legacy .pa .rlh-root .rlh-svg { border: 0; border-radius: 0; background: none; }
+.legacy .pa .rlh-svg > rect[fill="url(#rlh-grid)"] { fill: none; }
+.legacy .pa .rlh-svg [stroke="#c4d3e3"] { stroke: var(--ink-3); }
+.legacy .pa .rlh-svg [stroke="#c88100"] { stroke: var(--fig-amber); }
+.legacy .pa .rlh-svg foreignObject div { font: 500 12px/1.35 var(--f-code) !important; color: var(--ink) !important; }
+
+/* The production keyframes set `transform`, which replaces the position each
+   group is drawn at and throws it into the corner. These move the group from
+   where it stands. */
+.legacy .pa .rlh-root[data-animate] .rlh-lead-bob { animation: none; }
+.legacy .pa .rlh-root[data-animate] .rlh-stamp-pop { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .legacy .pa .rlh-root[data-animate="true"] .rlh-lead-bob { animation: pa-bob 2.4s ease-in-out infinite; }
+  .legacy .pa .rlh-root[data-animate="true"] .rlh-stamp-pop { animation: pa-stamp 0.28s var(--ease) both; }
+}
+@keyframes pa-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes pa-stamp { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+
+.legacy .pa .rlh-root .rlh-caption { flex-wrap: nowrap; gap: 0.5rem 1rem; padding: 0.35rem 1.2rem; border-top: 1px solid var(--rule); font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2); }
+.legacy .pa .rlh-root .rlh-dots { gap: 0; margin-right: -0.55rem; }
+.legacy .pa .rlh-root[data-mode] .rlh-dot { display: grid; place-items: center; width: 1.75rem; height: 2.75rem; border-radius: 3px; background: none; transform: none; }
+.legacy .pa .rlh-root .rlh-dot::before { content: ""; width: 0.6rem; height: 0.6rem; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color var(--d-1) var(--ease); }
+.legacy .pa .rlh-root .rlh-dot:hover::before { background: var(--yellow); }
+.legacy .pa .rlh-root .rlh-dot[aria-current="step"]::before { background: var(--pink); }
+
+/* The reply sits under the return arrow, with the closing line beside it. */
+@media (min-width: 561px) {
+  .legacy .pa .rlh-svg > g:nth-of-type(3) { transform: translate(22px, 266px); }
+  .legacy .pa .rlh-svg > text { transform: translate(120px, -17px); }
+}
+@media (max-width: 560px) {
+  .legacy .pa .rlh-root .rlh-head { padding: 1rem; }
+  .legacy .pa .rlh-root .rlh-controls { width: 100%; }
+  .legacy .pa .rlh-root .rlh-btn { flex: 1; min-width: 0; padding: 0 0.5rem; }
+  .legacy .pa .rlh-root[data-mode] .rlh-tab { padding: 0.7rem 0.9rem; font-size: 0.875rem; }
+  .legacy .pa .rlh-root .rlh-pill { padding: 0.55rem 1rem 0.6rem; }
+  .legacy .pa .rlh-root .rlh-pill:nth-child(3) { border-left: 0; }
+  .legacy .pa .rlh-root .rlh-pill:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .legacy .pa .rlh-root .rlh-stage { padding: 0.75rem 0.75rem 0.5rem; }
+  .legacy .pa .rlh-root .rlh-caption { flex-wrap: wrap; padding: 0.7rem 1rem 0.2rem; }
+
+  /* The stage is drawn 640 units wide. On a phone the same parts are set twice
+     as large and stacked: message, the two agents, the verdict, the reply. The
+     drawing sits centred in a taller box, 210 units below its own top. */
+  .legacy .pa .rlh-svg { height: auto; aspect-ratio: 640 / 750; }
+  .legacy .pa .rlh-svg > path, .legacy .pa .rlh-svg > path.rlh-arc-flow { vector-effect: non-scaling-stroke; stroke-width: 2px; }
+  .legacy .pa .rlh-svg > path:nth-of-type(1) { transform: translate(200.3px, -140px) scale(0.374, 1); }
+  .legacy .pa .rlh-svg > polygon:nth-of-type(1) { transform: translate(-383px, -207px) scale(1.6); }
+  .legacy .pa .rlh-svg > path:nth-of-type(2) { transform: translate(200.3px, -163px) scale(0.374, 1); }
+  .legacy .pa .rlh-svg > polygon:nth-of-type(2) { transform: translate(0px, -289px) scale(1.6); }
+  .legacy .pa .rlh-svg > g:nth-of-type(1) { transform: translate(60px, -200px) scale(2); }
+  .legacy .pa .rlh-svg > g:nth-of-type(2) { transform: translate(4px, -110px) scale(2); }
+  .legacy .pa .rlh-svg > g:nth-of-type(3) { transform: translate(4px, 380px) scale(2); }
+  .legacy .pa .rlh-svg > g:nth-of-type(4) { transform: translate(384px, -110px) scale(2); }
+  .legacy .pa .rlh-svg > g:nth-of-type(5) { transform: translate(56px, 198px) scale(2); }
+  .legacy .pa .rlh-svg > g:nth-of-type(6) { transform: translate(164px, 128px) scale(2); }
+  .legacy .pa .rlh-svg > text { transform: translate(-320px, -98px) scale(2); }
+}

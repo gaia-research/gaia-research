@@ -34,6 +34,9 @@ const MOUNTS = [
   ["/reports/", join(REPO, "public/reports")],
   ["/generated/", join(REPO, "assets/generated")],
   ["/katex/", join(REPO, "node_modules/katex/dist")],
+  // rehype-katex renders markdown math with its own, older KaTeX; its markup
+  // needs the matching stylesheet (the live site loads only the newer one).
+  ["/katex-md/", join(REPO, "node_modules/rehype-katex/node_modules/katex/dist")],
   ["/brand/", join(REPO, "assets/brand")],
   ["/", PROTO],
 ];

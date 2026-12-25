@@ -21,7 +21,7 @@ const VIEWS = {
   research: { path: "/research", title: `Research | ${SITE}` },
   blog: { path: "/blog", title: `Blog | ${SITE}` },
   labs: { path: "/labs", title: `Labs & Games | ${SITE}` },
-  mcp: { path: "/mcp", title: `Gaia MCP | ${SITE}` },
+  mcp: { path: "/mcp", title: `Gaia MCP has moved | ${SITE}` },
   "labs-context-diet": { path: "/labs/context-diet", title: `Context Diet | ${SITE}` },
   "labs-infinite-skill-craft": { path: "/labs/infinite-skill-craft", title: `Infinite Skill Craft | ${SITE}` },
   "labs-supabase": { path: "/labs/supabase", title: `Supabase Hub | ${SITE}` },
@@ -78,12 +78,16 @@ let milim = null; // the production Milim islands, loaded once
 // the edge and comes out when called, so she never sits on a control. The
 // component's own minimise and restore do the work; nothing about her changes.
 const DOCKED_VIEWS = new Set(["labs-context-diet", "labs-infinite-skill-craft", "labs-supabase"]);
+// On a phone there is no spare margin for her to stand in, so she starts docked
+// everywhere except the home page, where the hero hands off to her.
+const isPhone = () => window.matchMedia("(max-width: 700px)").matches;
+const shouldDock = (view) => DOCKED_VIEWS.has(view) || (isPhone() && view !== "home");
 let dockedByRoute = false;
 function dockCompanion(view) {
   const pet = document.querySelector(".gaia-web-pet");
   if (!pet) return;
   const docked = pet.dataset.minimized === "true";
-  if (DOCKED_VIEWS.has(view)) {
+  if (shouldDock(view)) {
     if (!docked) { pet.querySelector(".gaia-web-pet__toggle")?.click(); dockedByRoute = true; }
   } else if (docked && dockedByRoute) {
     pet.querySelector(".gaia-web-pet__mini")?.click();

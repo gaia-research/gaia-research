@@ -16,17 +16,17 @@
 
 /* ── What this is, beside the number people quote ────────────────────────── */
 
-.legacy .lg-intro { display: grid; gap: clamp(2rem, 4vw, 4rem); padding-top: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1.5px solid var(--ink); align-items: start; }
+.legacy .lg-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding-top: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1.5px solid var(--ink); align-items: start; }
 .legacy .lg-prose { font: 400 1.0313rem/1.66 var(--f-read); color: var(--ink); }
 .legacy .lg-prose strong { font-weight: 600; }
-.legacy .lg-prose > * + *, .legacy .lg-about .lg-prose { margin-top: 1.15rem; }
+.legacy .lg .lg-prose > * + *, .legacy .lg .lg-prose blockquote > * + *, .legacy .lg .lg-about .lg-prose { margin-top: 1.15rem; }
 .legacy .lg-prose p { text-wrap: pretty; }
 /* Each paragraph opens with its own question in bold: set that as its title. */
 .legacy .lg-about p > strong:first-child { display: block; margin-bottom: 0.15rem; font: 900 1.0625rem/1.35 var(--f-form); }
 .legacy .lg-about .code-block { margin: 1.15rem 0 0; }
 .legacy .lg-figure { min-width: 0; }
 .legacy .lg-door svg { width: 100%; height: auto; overflow: visible; }
-.legacy .lg-door .fig-xlabel { font: 500 12.5px var(--f-form); fill: var(--ink-2); }
+.legacy .lg-door .fig-xlabel { font: 500 12.5px var(--f-form); fill: var(--ink-2); transform: translateX(6px); }
 .legacy .lg-door .fig-val.strong { font: 900 15px var(--f-form); fill: var(--ink); }
 .legacy .lg-door .fig-val.emph { font: 400 27px var(--f-title); fill: var(--pink-deep); letter-spacing: -0.01em; }
 .legacy .lg-door .fig-xnote { font: 500 12.5px var(--f-form); fill: var(--ink-2); }
@@ -55,7 +55,7 @@
 .legacy .lg-families { display: grid; border-top: 1.5px solid var(--ink); }
 .legacy .lg-family { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; row-gap: 0.25rem; align-content: start; padding: 1.15rem 0 1.35rem; }
 .legacy .lg-family + .lg-family { border-top: 1px solid var(--line); }
-.legacy .lg-family > .lg-n { grid-row: 1 / span 2; min-width: 1.35em; font: 400 clamp(2.75rem, 5vw, 4rem)/0.95 var(--f-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.legacy .lg-family > .lg-n { grid-row: 1 / span 2; min-width: 1.2em; font: 400 clamp(2.75rem, 5vw, 4rem)/0.95 var(--f-title); letter-spacing: -0.02em; font-variant-numeric: proportional-nums; font-feature-settings: "pnum"; }
 .legacy .lg-family h3 { align-self: end; font: 900 1.0625rem/1.25 var(--f-form); color: var(--ink); }
 .legacy .lg-family-line { font: 500 0.875rem/1.45 var(--f-form); color: var(--fg-2); }
 .legacy .lg-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
@@ -116,7 +116,7 @@
 .legacy .lg-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; min-height: 3rem; }
 .legacy .lg-result p { font: 900 var(--t-form)/1.3 var(--f-form); font-variant-numeric: tabular-nums; }
 .legacy .lg-clear { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 700 var(--t-form)/1 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
-@media (min-width: 900px) { .legacy .lg-controls { grid-template-columns: minmax(15rem, 24rem) auto minmax(0, 1fr); } .legacy .lg-result { justify-content: flex-end; } }
+@media (min-width: 900px) { .legacy .lg-controls { grid-template-columns: minmax(15rem, 24rem) auto minmax(0, 1fr); } }
 
 /* ── The ledger ──────────────────────────────────────────────────────────── */
 
@@ -128,13 +128,13 @@
 .legacy .lg-section-intro { grid-column: 1 / -1; max-width: 42rem; font: 400 1.0313rem/1.66 var(--f-read); color: var(--ink-2); }
 .legacy .lg-cols { display: none; }
 .legacy .lg-rows { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
-.legacy .lg-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 6rem; outline-offset: 0; }
+.legacy .lg-row { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 6rem; outline-offset: 0; }
 .legacy .lg .lg-id { font: 400 1.75rem/1 var(--f-title); letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.7rem; }
 .legacy .lg-claim-text { font: 500 1.0313rem/1.5 var(--f-form); color: var(--ink); overflow-wrap: break-word; }
 .legacy .lg .lg-where { margin-top: 0.7rem; font: 500 var(--t-label)/1.55 var(--f-form); color: var(--ink-2); overflow-wrap: anywhere; }
 .legacy .lg-where > span { color: var(--ink-3); }
-.legacy .lg-record { font: 400 0.9375rem/1.6 var(--f-form); color: var(--ink-2); overflow-wrap: break-word; }
-.legacy .lg-record strong { color: var(--ink); font-weight: 700; }
+.legacy .lg-record { font: 500 0.9375rem/1.6 var(--f-form); color: var(--ink-2); overflow-wrap: break-word; }
+.legacy .lg-record strong { color: var(--ink); font-weight: 900; }
 .legacy .lg .lg-ref { text-decoration-style: solid; }
 .legacy .lg-row[data-hit="true"]::before { content: ""; position: absolute; inset: 0 calc(var(--gutter) * -0.4); z-index: -1; background: var(--pink-wash); border-radius: var(--r-sheet); }
 
@@ -179,14 +179,18 @@
   .legacy .lg-strand .lg-line, .legacy .lg-strand .lg-dot { display: none; }
   .legacy .lg-strand .lg-stamp[data-f="outside"] { background: var(--paper); }
   .legacy .lg-note { position: relative; z-index: 1; padding: 0.1rem 0.35rem 0.1rem 0; margin-left: 2.35rem; }
+  /* The open part of a row that is otherwise bound branches off the line. */
+  .legacy .lg-row[data-f="bound"] .lg-strand[data-f="gap"] { margin-left: 1.4rem; }
+  .legacy .lg-row[data-f="bound"] .lg-strand[data-f="gap"] .lg-line { display: block; flex: none; width: 1.1rem; }
+  .legacy .lg-row[data-f="bound"] .lg-strand[data-f="gap"] .lg-end { display: block; }
 }
 
 /* Light table off: the finished frame, a plain two-column list. */
 html[data-light="off"] .legacy .lg-tether { padding: 0; margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
 html[data-light="off"] .legacy .lg-tether::before, html[data-light="off"] .legacy .lg-tether::after,
-html[data-light="off"] .legacy .lg-line, html[data-light="off"] .legacy .lg-dot { display: none; }
-html[data-light="off"] .legacy .lg-strand { padding: 0; }
-html[data-light="off"] .legacy .lg-note { margin: 0; max-width: none; transform: none; }
+html[data-light="off"] .legacy .lg-row .lg-strand[data-f] .lg-line, html[data-light="off"] .legacy .lg-row .lg-strand[data-f] .lg-dot { display: none; }
+html[data-light="off"] .legacy .lg-row .lg-strand[data-f][data-f] { padding: 0; margin: 0; }
+html[data-light="off"] .legacy .lg-strand[data-f] + .lg-note, html[data-light="off"] .legacy .lg-note { margin: 0; max-width: none; transform: none; }
 @media (max-width: 999px) { html[data-light="off"] .legacy .lg-tether { margin-top: 1.1rem; } }
 @media (min-width: 1000px) {
   html[data-light="off"] .legacy .lg-row, html[data-light="off"] .legacy .lg-cols { grid-template-columns: var(--id) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 0; }
@@ -215,6 +219,7 @@ html[data-light="off"] .legacy .lg-note { margin: 0; max-width: none; transform:
 .legacy .lg-prose .claim-table-wrap :is(th, td) { padding: 0.8rem 1.25rem 0.85rem 0; border: 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; color: var(--ink-2); font: inherit; background: none; }
 .legacy .lg-prose .claim-table-wrap thead th { padding-top: 0; border-bottom: 1.5px solid var(--ink); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
 .legacy .lg-prose .claim-table-wrap td:first-child { color: var(--ink); font-weight: 700; }
+.legacy .lg-prose .claim-table-wrap :is(th, td):nth-child(1) { width: 26%; } .legacy .lg-prose .claim-table-wrap :is(th, td):nth-child(2) { width: 36%; } .legacy .lg-prose .claim-table-wrap :is(th, td):nth-child(3) { width: 38%; }
 .legacy .lg-prose .claim-table-wrap tbody tr:hover { background: none; }
 @media (min-width: 700px) { .legacy .lg-vocab > div { grid-template-columns: 9.5rem minmax(0, 1fr); } }
 @media (min-width: 1000px) { .legacy .lg-part { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } .legacy .lg-vocab > div:first-child { padding-top: 0.2rem; } }

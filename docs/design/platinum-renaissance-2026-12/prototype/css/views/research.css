@@ -1,1 +1,137 @@
-/* research view */
+/* Research ( /research ): the ledger in full. Ruled rows on paper, a stamp in the
+   margin of each group, one yellow note pinned on top. */
+
+.rx-shell { padding-block: clamp(2.25rem, 4.4vw, 4rem) var(--band); }
+.rx [tabindex="-1"]:focus-visible, .rx-error [tabindex="-1"]:focus-visible { outline: none; }
+
+/* ── Heading ─────────────────────────────────────────────────────────────── */
+
+.rx-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.rx-head .t-display-1 { font-size: clamp(2.3rem, 5.2vw, 4.75rem); }
+.rx-head .t-lede { margin-top: 1.1rem; max-width: 38em; }
+.rx-head .tblock > dd { min-width: 3rem; text-align: right; }
+
+/* ── Filters ─────────────────────────────────────────────────────────────── */
+
+.rx-filter { display: grid; gap: 0.75rem; margin-top: clamp(1.75rem, 3.2vw, 2.75rem); }
+.rx-filter-row { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); align-items: start; }
+.rx-filter-name { font: 700 var(--t-label)/2.75rem var(--f-form); color: var(--fg-3); }
+.rx-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rx-chip {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.55em; min-height: 2.75rem; min-width: 2.75rem; padding: 0 1rem;
+  border: 1.5px solid var(--rule); border-radius: var(--r-pill); background: transparent; color: var(--ink);
+  font: 700 var(--t-label)/1 var(--f-form); white-space: nowrap;
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+.rx-chip .num { font-weight: 500; color: var(--ink-3); }
+.rx-chip:hover { border-color: var(--ink); }
+.rx-chip:active { transform: translateY(1px); }
+.rx-chip[data-none] { color: var(--ink-3); border-style: dashed; }
+.rx-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); border-style: solid; color: var(--paper); }
+.rx-chip[aria-pressed="true"] .num { color: var(--rule); }
+
+.rx-status { display: flex; align-items: center; gap: 0.25rem 1.25rem; min-height: 2.75rem; margin-top: 1.1rem; padding-top: 0.5rem; border-top: 1.5px solid var(--ink); }
+.rx-count { font: 700 var(--t-form)/2.75rem var(--f-form); }
+.rx-clear { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: var(--blue); font: 700 var(--t-form)/1 var(--f-form); }
+.rx-clear span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+.rx-clear:hover span { text-decoration-color: currentColor; }
+
+/* ── Parts of an entry ───────────────────────────────────────────────────── */
+
+.rx-title { font: 900 1.25rem/1.22 var(--f-form); letter-spacing: -0.008em; text-wrap: balance; overflow-wrap: break-word; }
+.rx .go { position: relative; }
+.rx-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size var(--d-2) var(--ease); }
+.rx-title a:hover, .rx-title a:focus-visible { background-size: 100% 2px; }
+.rx-type { margin-top: 0.4rem; font: 500 var(--t-label)/1.4 var(--f-form); color: var(--fg-3); }
+.rx-note { max-width: 40em; font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2); text-wrap: pretty; }
+
+/* ── The pinned note ─────────────────────────────────────────────────────── */
+
+.rx-pin {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem clamp(1.25rem, 2.6vw, 2.25rem); align-items: center;
+  max-width: 65rem; margin-top: 0.75rem; padding: clamp(1.25rem, 2.4vw, 1.9rem) clamp(1.15rem, 2.6vw, 2.25rem);
+  isolation: isolate; background: none; box-shadow: none; animation: rx-settle var(--d-3) var(--ease);
+}
+/* The note lies a little crooked; its words stay level, so they stay sharp. */
+.rx-pin::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 2px; background: var(--yellow); box-shadow: var(--lift-slip); transform: rotate(-0.5deg); }
+.rx-pin-face { width: clamp(4.5rem, 8.5vw, 7.25rem); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--blue-wash); object-fit: cover; }
+.rx-pin .rx-title { font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.15; }
+.rx-pin-by { margin-top: 0.3rem; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--fg-2); }
+.rx-pin .rx-note { margin-top: 0.7rem; }
+.rx-pin-side { display: grid; justify-items: start; align-self: stretch; align-content: center; padding-left: clamp(1.25rem, 2.6vw, 2.25rem); border-left: 1px solid var(--line); }
+.rx-pin-side .stamp { font-size: 0.75rem; }
+.rx-pin-side .go { margin-top: 0.5rem; }
+@keyframes rx-settle { from { transform: translateY(-8px); } }
+
+/* ── Groups: the stamp stays in the margin while its rows go by ──────────── */
+
+.rx-group { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(3rem, 5.5vw, 4.75rem); align-items: start; border-top: 1.5px solid var(--ink); }
+.rx-group-head { position: sticky; top: 7rem; display: grid; justify-items: start; gap: 0.6rem; padding-top: 1.4rem; font: 700 var(--t-label)/1.45 var(--f-form); color: var(--fg-2); }
+.rx-group-head .stamp { font-size: 0.8125rem; }
+
+.rx-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.35rem clamp(1.5rem, 3vw, 2.75rem); justify-items: start; padding: 1.35rem 0 0.85rem; border-bottom: 1px solid var(--line); }
+.rx-row > .go { grid-column: 2; }
+
+/* What is verified gets the room. */
+.rx-group[data-s="vrf"] .rx-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.9rem clamp(1.5rem, 4vw, 3.5rem); padding: 1.9rem 0 1.7rem; }
+.rx-group[data-s="vrf"] .rx-row-id { grid-column: 1 / -1; }
+.rx-group[data-s="vrf"] .rx-title { font-size: clamp(1.5rem, 2.9vw, 2.25rem); line-height: 1.14; letter-spacing: -0.014em; }
+.rx-group[data-s="vrf"] .rx-type { margin-top: 0.5rem; }
+.rx-group[data-s="vrf"] .rx-note { font-size: 1.125rem; }
+.rx-group[data-s="vrf"] .rx-row > .go { grid-column: 2; align-self: end; margin-bottom: -0.6rem; }
+
+/* Pages filed under an entry hang from it on a pencil line. */
+.rx-children { grid-column: 1 / -1; position: relative; padding-left: 0.6rem; }
+.rx-children li { position: relative; padding-left: 2.1rem; font: 700 var(--t-form)/1.5 var(--f-form); }
+.rx-children a { display: inline-block; padding-block: 0.7rem; }
+.rx-children li::before { content: ""; position: absolute; left: 0; top: -0.35rem; width: 1.4rem; height: calc(0.7rem + 0.75em + 0.35rem); border: solid var(--blue); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 9px; }
+.rx-children li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: -0.35rem; bottom: 0; border-left: 1.5px solid var(--blue); }
+
+[data-slot="empty"] { margin-top: 1.25rem; }
+
+/* ── How to read it ──────────────────────────────────────────────────────── */
+
+.rx-read { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.rx-read-lines { border-top: 1.5px solid var(--ink); }
+.rx-read-lines li { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); font: 400 1.125rem/1.55 var(--f-read); text-wrap: pretty; }
+.rx-read-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.75rem; }
+
+/* ── Error ───────────────────────────────────────────────────────────────── */
+
+.rx-error { min-height: 60vh; }
+
+/* ── Narrower ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .rx-group { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .rx-group-head { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; padding: 0 0 0.85rem; border-bottom: 1.5px solid var(--ink); font-size: var(--t-form); }
+  .rx-pin { grid-template-columns: auto minmax(0, 1fr); }
+  .rx-pin-side { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 0.9rem; padding: 0.75rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .rx-pin-side .rx-type, .rx-pin-side .go { margin-top: 0; }
+}
+@media (max-width: 860px) {
+  .rx-head, .rx-read { grid-template-columns: minmax(0, 1fr); }
+  /* The tally turns on its side: one column for each count. */
+  .rx-head .tblock { grid-template: auto auto / none; grid-auto-flow: column; grid-auto-columns: auto; font-size: 0.75rem; }
+  .rx-head .tblock > dt, .rx-head .tblock > dd { padding: 0.4rem clamp(0.3rem, 1.6vw, 0.8rem); text-align: center; border-right: 1px solid var(--line); }
+  .rx-head .tblock > dt { border-bottom: 1px solid var(--line); }
+  .rx-head .tblock > dd { min-width: 0; border-bottom: 0; }
+  .rx-head .tblock > :nth-last-child(-n+2) { border-right: 0; }
+  /* One row for each filter, scrolled sideways, running off the edge of the sheet. */
+  .rx-chips { flex-wrap: nowrap; margin: -4px calc(var(--gutter) * -1) -4px 0; padding: 4px var(--gutter) 4px 4px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
+  .rx-chips::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 680px) {
+  .rx-row, .rx-group[data-s="vrf"] .rx-row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .rx-row > .go, .rx-group[data-s="vrf"] .rx-row > .go { grid-column: 1; margin: 0; }
+  .rx-group[data-s="vrf"] .rx-row { padding: 1.5rem 0 1.1rem; }
+  .rx-group[data-s="vrf"] .rx-note { font-size: var(--t-body); }
+  .rx-pin { align-items: start; }
+  .rx-pin .rx-note { grid-column: 1 / -1; margin-top: 0; }
+  .rx-pin-copy { display: contents; }
+  .rx-pin .rx-title { grid-column: 2; align-self: end; }
+  .rx-pin-by { grid-column: 2; margin-top: -0.9rem; }
+  .rx-pin-face { grid-row: 1 / span 2; }
+  .rx-pin-side { grid-template-columns: auto 1fr; }
+  .rx-pin-side .go { grid-column: 1 / -1; }
+}

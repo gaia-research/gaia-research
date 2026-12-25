@@ -1,6 +1,6 @@
 // Supabase hub ( /labs/supabase ). The console from
 // components/labs/supabase/SupabaseConsole.tsx: a health row, a schema table with
-// its inspector, and two commands. The health query lives in a server route
+// its details, and two commands. The health check lives in a server route
 // (app/labs/supabase/api/health/route.ts), so the prototype sends nothing: it
 // says so, and shows the other states with samples that are marked as samples.
 import { esc, icon } from "../lib.js";
@@ -310,14 +310,24 @@ const SAMPLES = {
   },
 };
 
-const STAMP = { ONLINE: "vrf", DEGRADED: "rev", OFFLINE: "off", "PINGING...": "wip", UNKNOWN: "pln", "NOT REACHABLE": "pln" };
+// What the page says about each state. The route's own message stays in the raw JSON.
+const STATES = {
+  idle: { stamp: "pln", word: "Not checked", log: "No check has run yet." },
+  unreachable: { stamp: "pln", word: "Not reachable", log: "The health check runs on the live site’s server (GET /labs/supabase/api/health). This prototype is static files, so no request was sent." },
+  checking: { stamp: "wip", word: "Checking", log: "Asking the database…" },
+  online: { stamp: "vrf", word: "Online", log: "All the live tables and triggers are answering." },
+  degraded: { stamp: "rev", word: "Degraded", log: "The database answered, but at least one table returned an error. It’s marked above." },
+  offline: { stamp: "off", word: "Offline", log: "The Supabase client couldn’t start. Set SUPABASE_SECRET_KEY and SUPABASE_URL on the server, then check again." },
+  failed: { stamp: "off", word: "No answer", log: "The health check itself didn’t answer, so this says nothing about the database. Try again." },
+};
+
 const word = (s) => s.charAt(0) + s.slice(1).toLowerCase();
 // Long identifiers and paths may wrap after an underscore or a slash, never mid-word.
 const breakable = (name) => esc(name).replace(/[_/]/g, "$&<wbr>");
 const statusStamp = (s) => `<span class="stamp" data-s="${s.status.toLowerCase()}"><b>${s.status}</b> ${s.enabled ? "Live" : "Planned"}</span>`;
 
 const copyButton = (text, label, after = "") =>
-  `<button type="button" data-copy="${esc(text)}" aria-label="${esc(label)}">${icon("copy")}<span><span data-copy-label>Copy</span>${after}</span></button>`;
+  `<button type="button" data-copy="${esc(text)}" aria-label="${esc(label)}">${icon("copy")}<span><span data-copy-label>Copy</span>${after ? `<span class="sbl-what"> ${after}</span>` : ""}</span></button>`;
 
 export default async function init(root) {
   const $ = (s) => root.querySelector(s);
@@ -326,88 +336,89 @@ export default async function init(root) {
   // ── Health row ────────────────────────────────────────────────────────────
   let timer = 0;
   let rawOpen = false;
-  let view = { status: "UNKNOWN", log: "No query sent yet." }; // idle
+  let state = "idle";
 
   const metric = (label, value, note = "") => `<div class="sbl-metric"><dt>${label}</dt><dd>${value}${note ? `<small>${esc(note)}</small>` : ""}</dd></div>`;
 
   const renderHealth = () => {
-    const { status, log, data, loading, sample } = view;
+    const data = SAMPLES[state];
+    const loading = state === "checking";
+    const sample = Boolean(data) || loading;
+    const { stamp, word: label, log } = STATES[state];
     const wait = `<span class="skeleton" aria-hidden="true"></span><span class="sr-only">Checking</span>`;
-    const none = `<span class="is-none">Not queried</span>`;
-    const pick = (fn) => (loading ? wait : data ? fn(data) : none);
-    const count = (key) => pick((d) => (d.tables[key]?.accessible ? (d.tables[key].count ?? 0).toLocaleString("en-US") : `<span class="is-err">ERR</span>`));
-    const err = (key) => (data && !loading ? data.tables[key]?.error ?? "" : "");
+    const none = (w) => `<span class="is-none">${w}</span>`;
+    // With no answer from the route there is nothing to report, not a list of faults.
+    const pick = (fn) => (loading ? wait : state === "failed" ? none("Unknown") : data ? fn(data) : none("Not checked"));
+    const count = (key) => pick((d) => (d.tables[key]?.accessible ? (d.tables[key].count ?? 0).toLocaleString("en-US") : `<span class="is-err">Error</span>`));
+    const err = (key) => (data ? data.tables[key]?.error ?? "" : "");
 
-    slot("health").dataset.sample = String(Boolean(sample));
+    slot("health").dataset.sample = String(sample);
+    slot("health").dataset.blank = String(!data && !loading);
     slot("health").innerHTML = `
       ${sample ? `<p class="sbl-sample"><b>Synthetic sample data.</b> These values are made up to show this state. Nothing was queried.</p>` : ""}
       <div class="sbl-row">
+        <p class="sbl-press"><span class="stamp" data-s="${stamp}" data-pressed="${Boolean(data)}"><span class="sr-only">Status: </span><b>${label}</b></span></p>
         <dl class="sbl-metrics">
-          ${metric("Diagnostic Latency", pick((d) => `${d.latencyMs} <i>ms</i>`))}
-          ${metric("Service Key Config", pick((d) => (d.env.supabaseSecretKeyConfigured ? "Configured" : `<span class="is-err">Missing</span>`)))}
-          ${metric("craft_stats (fusions)", count("craft_stats"), err("craft_stats"))}
-          ${metric("fusion_events rows", count("craft_fusion_events"), err("craft_fusion_events"))}
-          ${metric("submissions rows", count("submissions"), err("submissions"))}
+          ${metric("Response time", pick((d) => `${d.latencyMs} <i>ms</i>`))}
+          ${metric("Service key", pick((d) => (d.env.supabaseSecretKeyConfigured ? "Configured" : `<span class="is-err">Missing</span>`)))}
+          ${metric("Fusions in <code>craft_stats</code>", count("craft_stats"), err("craft_stats"))}
+          ${metric("Rows in <code>craft_<wbr>fusion_<wbr>events</code>", count("craft_fusion_events"), err("craft_fusion_events"))}
+          ${metric("Rows in <code>submissions</code>", count("submissions"), err("submissions"))}
         </dl>
-        <p class="sbl-press"><span class="stamp" data-s="${STAMP[status]}" data-pressed="${!loading && status !== "UNKNOWN"}"><span>Status:</span> <b>${word(status)}</b></span></p>
       </div>`;
     slot("log").textContent = log;
-    const run = $('[data-act="run"]');
-    run.disabled = Boolean(loading);
-    slot("run-label").textContent = loading ? "Checking..." : "Run diagnostic query";
+    $('[data-act="run"]').disabled = loading;
+    slot("run-label").textContent = loading ? "Checking…" : data || state === "unreachable" ? "Check again" : "Run the health check";
 
     const toggle = $('[data-act="raw"]');
-    toggle.disabled = !data;
+    toggle.hidden = !data;
     const open = rawOpen && Boolean(data);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.firstElementChild.textContent = open ? "Hide Raw JSON" : "View Raw JSON Payload";
+    toggle.textContent = open ? "Hide the raw JSON" : "Show the raw JSON";
     const raw = $("#sbl-raw");
     raw.hidden = !open;
     if (open) {
       const json = JSON.stringify(data, null, 2);
-      raw.innerHTML = `<div class="code-block-head"><span>Synthetic sample payload</span>${copyButton(json, "Copy the raw JSON payload")}</div><pre tabindex="0" role="region" aria-label="Raw JSON payload" data-ovf-ok><code>${esc(json)}</code></pre>`;
+      raw.innerHTML = `<div class="code-block-head"><span>Synthetic sample response</span>${copyButton(json, "Copy the raw JSON")}</div><pre tabindex="0" role="region" aria-label="Raw JSON" data-ovf-ok><code>${esc(json)}</code></pre>`;
     }
   };
 
-  const runQuery = () => {
+  const runCheck = () => {
     clearTimeout(timer);
     const mode = $("#sbl-state").value;
-    if (mode === "live") {
-      view = {
-        status: "NOT REACHABLE",
-        log: "Not reachable from the prototype. This query is answered by a server route (GET /labs/supabase/api/health) and the prototype is static files, so no request was sent.",
-      };
-      return renderHealth();
-    }
-    view = { status: "PINGING...", log: "Initializing query...", loading: true, sample: true };
+    state = mode === "live" ? "unreachable" : "checking";
     renderHealth();
-    if (mode === "checking") return;
-    timer = setTimeout(() => {
-      const data = SAMPLES[mode];
-      view = { status: data.status, log: data.message, data, sample: true };
-      renderHealth();
-    }, 900);
+    if (mode !== "live" && mode !== "checking") timer = setTimeout(() => { state = mode; renderHealth(); }, 900);
   };
 
-  $('[data-act="run"]').addEventListener("click", runQuery);
-  $("#sbl-state").addEventListener("change", runQuery);
+  $('[data-act="run"]').addEventListener("click", runCheck);
+  $("#sbl-state").addEventListener("change", runCheck);
   $('[data-act="raw"]').addEventListener("click", () => { rawOpen = !rawOpen; renderHealth(); });
   renderHealth();
 
   // ── Schemas ───────────────────────────────────────────────────────────────
   const live = SCHEMAS.filter((s) => s.enabled).length;
-  slot("audit").textContent = `${live} live, ${SCHEMAS.length - live} planned`;
+  slot("audit").innerHTML = `<dt>Live</dt><dd class="num">${live}</dd><dt>Planned</dt><dd class="num">${SCHEMAS.length - live}</dd>`;
   slot("schemas").innerHTML = SCHEMAS.map(
     (s) => `
     <tr data-id="${s.id}" data-enabled="${s.enabled}">
-      <th scope="row"><code>${breakable(s.title)}</code></th>
-      <td data-label="Category">${esc(s.category)}</td>
-      <td data-label="Auth mode"><code>auth: '${esc(s.authMode)}'</code></td>
-      <td data-label="Status">${statusStamp(s)}</td>
-      <td data-label="Migration source"><code>${breakable(s.migrationFile)}</code></td>
-      <td><button type="button" class="sbl-inspect" aria-controls="sbl-inspector"><span></span>${icon("arrow")}<span class="sr-only"> ${esc(s.title)}</span></button></td>
+      <th scope="row"><button type="button" class="sbl-pick" aria-controls="sbl-inspector"><code>${breakable(s.title)}</code>${icon("arrow")}</button></th>
+      <td>${statusStamp(s)}</td>
+      <td>${esc(s.category)}</td>
+      <td><code>auth: '${esc(s.authMode)}'</code></td>
+      <td><code>${breakable(s.migrationFile)}</code></td>
     </tr>`,
   ).join("");
+
+  const codeBlock = (id, title, name, text, what, label) => `
+    <div>
+      <h4 id="${id}" class="sbl-h4">${title}</h4>
+      <div class="code-block" data-open="false">
+        <div class="code-block-head"><code>${name}</code>${copyButton(text, label, what)}</div>
+        <pre id="${id}-code" tabindex="0" role="region" aria-labelledby="${id}" data-ovf-ok><code>${esc(text)}</code></pre>
+        <button type="button" class="sbl-more" aria-expanded="false" aria-controls="${id}-code">Show all ${text.split("\n").length} lines</button>
+      </div>
+    </div>`;
 
   const inspector = slot("inspector");
   const select = (id, byUser) => {
@@ -415,9 +426,7 @@ export default async function init(root) {
     slot("schemas").querySelectorAll("tr").forEach((tr) => {
       const on = tr.dataset.id === s.id;
       tr.dataset.on = String(on);
-      const b = tr.querySelector("button");
-      b.setAttribute("aria-pressed", String(on));
-      b.firstElementChild.textContent = on ? "Inspecting" : "Inspect";
+      tr.querySelector("button").setAttribute("aria-pressed", String(on));
     });
     inspector.dataset.enabled = String(s.enabled);
     inspector.innerHTML = `
@@ -428,60 +437,57 @@ export default async function init(root) {
         </div>
         <div class="sbl-inspector-side">
           <span class="stamp" data-s="${s.status.toLowerCase()}">${esc(word(s.statusText))}</span>
-          <dl class="tblock"><dt>Auth requirement</dt><dd><code>auth: '${esc(s.authMode)}'</code></dd></dl>
+          <dl class="tblock"><dt>Needs</dt><dd><code>auth: '${esc(s.authMode)}'</code></dd></dl>
         </div>
       </header>
 
-      <h4 id="sbl-cols" class="sbl-h4">Schema columns &amp; constraints</h4>
+      <h4 id="sbl-cols" class="sbl-h4">Columns</h4>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="sbl-cols">
         <table class="sheet-table sbl-table" aria-labelledby="sbl-cols">
-          <thead><tr><th scope="col">Column</th><th scope="col">Data type</th><th scope="col">Constraints</th><th scope="col">Description</th></tr></thead>
-          <tbody>${s.columns.map((c) => `<tr><th scope="row"><code>${esc(c.name)}</code></th><td data-label="Data type"><code class="is-type">${esc(c.type)}</code></td><td data-label="Constraints"><code>${esc(c.constraints)}</code></td><td data-label="Description">${esc(c.description)}</td></tr>`).join("")}</tbody>
+          <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Constraints</th><th scope="col">What it holds</th></tr></thead>
+          <tbody>${s.columns.map((c) => `<tr><th scope="row"><code>${esc(c.name)}</code></th><td><code class="is-type">${esc(c.type)}</code></td><td><code>${esc(c.constraints)}</code></td><td>${esc(c.description)}</td></tr>`).join("")}</tbody>
         </table>
       </div>
 
-      <h4 id="sbl-rls" class="sbl-h4">Row Level Security (RLS) policies</h4>
+      <h4 id="sbl-rls" class="sbl-h4">Row-level security policies</h4>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="sbl-rls">
         <table class="sheet-table sbl-table" aria-labelledby="sbl-rls">
-          <thead><tr><th scope="col">Policy name</th><th scope="col">Target role</th><th scope="col">Action</th><th scope="col">SQL definition</th></tr></thead>
-          <tbody>${s.rlsPolicies.map((p) => `<tr><th scope="row">${breakable(p.name)}</th><td data-label="Target role"><code>${esc(p.role)}</code></td><td data-label="Action"><code class="is-type">${esc(p.action)}</code></td><td data-label="SQL definition"><code>${esc(p.definition)}</code></td></tr>`).join("")}</tbody>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Action</th><th scope="col">Role</th><th scope="col">Definition</th></tr></thead>
+          <tbody>${s.rlsPolicies.map((p) => `<tr><th scope="row">${breakable(p.name)}</th><td><code class="is-type">${esc(p.action)}</code></td><td><code>${esc(p.role)}</code></td><td><code>${esc(p.definition)}</code></td></tr>`).join("")}</tbody>
         </table>
       </div>
 
       <div class="sbl-code">
-        <div>
-          <h4 id="sbl-sql" class="sbl-h4">Postgres migration DDL</h4>
-          <div class="code-block">
-            <div class="code-block-head"><code>${breakable(s.migrationFile)}</code>${copyButton(s.sql, `Copy SQL for ${s.title}`, " SQL")}</div>
-            <pre tabindex="0" role="region" aria-labelledby="sbl-sql" data-ovf-ok><code>${esc(s.sql)}</code></pre>
-          </div>
-        </div>
-        <div>
-          <h4 id="sbl-ts" class="sbl-h4">Server integration code snippet</h4>
-          <div class="code-block">
-            <div class="code-block-head"><code>@supabase/server</code>${copyButton(s.tsSnippet, `Copy snippet for ${s.title}`, " snippet")}</div>
-            <pre tabindex="0" role="region" aria-labelledby="sbl-ts" data-ovf-ok><code>${esc(s.tsSnippet)}</code></pre>
-          </div>
-        </div>
+        ${codeBlock("sbl-sql", "SQL that creates it", breakable(s.migrationFile), s.sql, "SQL", `Copy the SQL for ${s.title}`)}
+        ${codeBlock("sbl-ts", "Using it from code", "TypeScript", s.tsSnippet, "snippet", `Copy the snippet for ${s.title}`)}
       </div>
-      <a class="go sbl-back" href="#sbl-sampler"><span>All schemas</span></a>`;
+      <a class="go sbl-back" href="#sbl-sampler"><span>Back to the list</span></a>`;
     if (!byUser) return;
-    slot("announce").textContent = `Inspecting ${s.title}`;
-    // On a phone the inspector starts below the whole list, so bring it up.
+    slot("announce").textContent = `Showing ${s.title}`;
+    // On a phone the details start below the whole list, so bring them up.
     if (window.matchMedia("(max-width: 760px)").matches) inspector.scrollIntoView({ block: "start" });
   };
   slot("schemas").addEventListener("click", (e) => {
     const tr = e.target.closest("tr");
     if (tr && !window.getSelection().toString()) select(tr.dataset.id, true);
   });
+  inspector.addEventListener("click", (e) => {
+    const more = e.target.closest(".sbl-more");
+    if (!more) return;
+    const block = more.parentElement;
+    const open = block.dataset.open !== "true";
+    block.dataset.open = String(open);
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show fewer lines" : `Show all ${block.querySelector("pre").textContent.split("\n").length} lines`;
+  });
   select(SCHEMAS[0].id, false);
 
-  // ── Commands: shown and copied as the live console does ───────────────────
+  // ── Commands: what you see is what you copy ───────────────────────────────
   slot("cli").innerHTML = [
-    { title: "Push Migrations to Database", show: "npx supabase db push", copy: "npx supabase db push" },
-    { title: "Validate Submission Schemas", show: "npx tsx scripts/validate-submissions.ts", copy: "npx tsx scripts/validate-submissions.ts content/templates/gsb-submission.json" },
+    { title: "Push migrations to the database", cmd: "npx supabase db push" },
+    { title: "Validate a submission against its schema", cmd: "npx tsx scripts/validate-submissions.ts content/templates/gsb-submission.json" },
   ]
-    .map((c) => `<div><h3 class="sbl-h4">${c.title}</h3><div class="cmd"><code>${c.show}</code>${copyButton(c.copy, `Copy command: ${c.copy}`)}</div></div>`)
+    .map((c) => `<div><h3 class="sbl-h4">${c.title}</h3><div class="cmd"><code>${c.cmd}</code>${copyButton(c.cmd, `Copy command: ${c.cmd}`)}</div></div>`)
     .join("");
 
   return () => clearTimeout(timer);

@@ -584,7 +584,7 @@ export default async function init(root) {
       const x = cx + Math.cos(t) * r * 1.45, y = cy + Math.sin(t) * r;
       const rect = { x: x - w / 2, y: y - h / 2, w, h };
       if (rect.x < 8 || rect.y < (phone.matches ? 132 : 96) || rect.x + w > box.width - 8 || rect.y + h > box.height - 8) continue;
-      if (rect.x + w > box.width - 190 && rect.y + h > box.height - 150) continue; // the companion's corner
+      if (rect.x + w > box.width - 200 && rect.y + h > box.height - 165) continue; // the companion's corner
       if (!state.nodes.some((n) => n.rect && overlaps(rect, n.rect, 14))) return { nx: x / box.width, ny: y / box.height };
     }
     return { nx: 0.3 + Math.random() * 0.35, ny: 0.35 + Math.random() * 0.4 };
