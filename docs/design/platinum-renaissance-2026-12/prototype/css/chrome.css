@@ -265,7 +265,8 @@
 }
 
 /* The companion's bubble waits for the first scroll, at every size. */
-html[data-at-top="true"] .gaia-web-pet__bubble { visibility: hidden !important; }
+html[data-at-top="true"] .gaia-web-pet__bubble,
+html[data-quiet="true"] .gaia-web-pet__bubble { visibility: hidden !important; } /* and beneath the Skill Tree she says nothing */
 
 /* On a phone the last line of the page stays clear of the docked companion. */
 @media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }

@@ -3,7 +3,7 @@
 // change here. The two filters live in sessionStorage, because the prototype's
 // router owns the URL hash.
 
-import { data, esc, icon, stamp, linkAttrs, goIcon, isExternal } from "../lib.js";
+import { data, esc, icon, stamp, stampKey, linkAttrs, goIcon, isExternal } from "../lib.js";
 
 const KEY = "gaia-proto:research";
 const ERROR_KEY = "gaia-proto:research-error";
@@ -72,7 +72,7 @@ const group = (key, list) => {
   const pinned = list.length - rows.length;
   return `
   <section class="rx-group" data-s="${esc(key.toLowerCase())}" aria-labelledby="rx-group-${esc(key)}">
-    <h2 class="rx-group-head" id="rx-group-${esc(key)}">${stamp(key)} <span class="num">${list.length} ${plural(list.length)}${pinned ? `, ${pinned} pinned above` : ""}</span></h2>
+    <h2 class="rx-group-head" id="rx-group-${esc(key)}">${stamp(key)} <span class="num">${list.length} ${esc(statusWord(key).toLowerCase())} ${plural(list.length)}${pinned ? `, ${pinned} pinned above` : ""}</span></h2>
     <ul class="rx-rows" role="list">${rows.map(row).join("")}</ul>
   </section>`;
 };
@@ -111,8 +111,10 @@ export default async function init(root) {
 
   slot("tally").innerHTML = [
     ["Studies", total],
-    ...statuses.map((k) => [statusWord(k), countBy(items, "status", k)]),
-  ].map(([label, n]) => `<dt>${esc(label)}</dt><dd class="num">${n}</dd>`).join("");
+    ...statuses.map((k) => [k, `${countBy(items, "status", k)} ${statusWord(k).toLowerCase()}`]),
+  ].map(([label, n]) => `<dt>${esc(label)}</dt><dd class="num">${esc(n)}</dd>`).join("");
+  // The closing band spells out every stamp the ledger can carry, from statusText.
+  slot("stamp-key").innerHTML = stampKey(["VRF", "REV", "ACT", "WIP", "PRP", "PLN"].filter((k) => data.statusText[k]));
 
   const chips = (values, word) =>
     ["", ...values].map((v) => `<button type="button" class="rx-chip" data-value="${esc(v)}">${esc(v ? word(v) : "All")} <span class="num" data-n></span></button>`).join("");

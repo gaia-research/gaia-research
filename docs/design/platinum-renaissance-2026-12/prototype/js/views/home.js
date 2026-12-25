@@ -3,7 +3,7 @@
 // hand-off to the companion, draws the tethers, and runs the concept map of the
 // two field manuals (same states as components/FieldManual.tsx).
 
-import { data, posts, esc, icon, stamp, linkAttrs, goIcon, isExternal, whenSettled, prefersReducedMotion } from "../lib.js";
+import { data, posts, esc, icon, stamp, linkAttrs, goIcon, isExternal, whenSettled, prefersReducedMotion, statusWord } from "../lib.js";
 import { postCard } from "../parts.js";
 
 /** Types and status words are stored in capitals; set them in sentence case. */
@@ -58,7 +58,7 @@ export default async function init(root, { islands }) {
   $('[data-slot="lab-count"]').innerHTML = `
     <dt>Sheet</dt><dd>Home</dd>
     <dt>On the ledger</dt><dd class="num">${entries.length} studies</dd>
-    <dt>Verified</dt><dd class="num">${count("VRF")}</dd>
+    <dt>VRF</dt><dd class="num">${count("VRF")} ${esc(statusWord("VRF").toLowerCase())}</dd>
     <dt>On the blog</dt><dd class="num">${posts.length} posts</dd>
     <dt>Source</dt><dd>Public</dd>`;
 
@@ -75,11 +75,11 @@ export default async function init(root, { islands }) {
   const order = ["VRF", "REV", "ACT", "WIP", "PRP", "PLN", "DEP"];
   $('[data-slot="ledger-tally"]').innerHTML = order
     .filter((k) => count(k))
-    .map((k) => `<dt>${esc(typeLabel(data.statusText[k]))}</dt><dd class="num">${count(k)}</dd>`)
+    .map((k) => `<dt>${esc(k)}</dt><dd class="num">${count(k)} ${esc(statusWord(k).toLowerCase())}</dd>`)
     .join("");
   const linkTo = (e, text) => `<a ${linkAttrs(e.href)}>${text}${isExternal(e.href) ? " " + icon("out") : ""}</a>`;
   const proven = entries.filter((e) => e.status === "VRF");
-  $('[data-slot="verified-title"]').innerHTML = `${stamp("VRF")} <span class="num">${proven.length} studies with public receipts</span>`;
+  $('[data-slot="verified-title"]').innerHTML = `${stamp("VRF")} <span class="num">${proven.length} ${esc(statusWord("VRF").toLowerCase())} studies, with public receipts</span>`;
   $('[data-slot="ledger-verified"]').innerHTML = proven
     .map(
       (e) => `
@@ -157,6 +157,11 @@ export default async function init(root, { islands }) {
     await waitForStage();
     if (alive) cleanups.push(islands.mountBridge($("#hero-bridge-mount")));
   }
+
+  // ── A quiet place: the companion does not talk over the Skill Tree scene ──
+  const quiet = new IntersectionObserver(([e]) => { document.documentElement.dataset.quiet = String(e.isIntersecting); }, { rootMargin: "-30% 0px -30% 0px" });
+  quiet.observe($(".take-root-art"));
+  cleanups.push(() => { quiet.disconnect(); delete document.documentElement.dataset.quiet; });
 
   // ── Tethers: each claim in the lede is tied to a receipt ──────────────────
   const shell = $(".hero-shell");

@@ -299,6 +299,20 @@ export default async function init(root, { params, route }) {
     if (textNode) textNode.nodeValue = " " + sentenceCase(textNode.nodeValue);
   });
 
+  // Status chips print the short key alone, like every stamp; the full label is
+  // the tooltip and the spoken name. A scope that narrows the claim ("Arc I
+  // verified") stays in view beside the key, so the key never says more than
+  // the page does.
+  page.querySelectorAll(".chip").forEach((chip) => {
+    const m = chip.textContent.trim().match(/^([A-Z]{3})\b[\s·]*(.+)$/);
+    if (!m || !data.statusText[m[1]]) return;
+    const full = sentenceCase(m[2]);
+    chip.title = full;
+    chip.innerHTML = `<b aria-hidden="true">${esc(m[1])}</b> <span class="sr-only">${esc(full)}</span>`;
+    const scope = m[2].match(/^ARC\s+\w+/i)?.[0];
+    if (scope) chip.insertAdjacentHTML("afterend", ` <span class="chip-scope">${esc(sentenceCase(scope))}</span>`);
+  });
+
   const article = page.querySelector("article.report-body, article.blog-post-body, .report-body") ?? page;
   drawArrows(page);
   frameCode(page);

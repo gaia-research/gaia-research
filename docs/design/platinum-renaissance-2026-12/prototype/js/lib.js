@@ -1,15 +1,6 @@
 // Small shared helpers for the prototype's views.
 import data from "../build/site-data.js";
 
-// One entry's status has gone stale: the ledger row for Gaia MCP still says
-// ACTIVE, while the page it opens says the standalone package was
-// decommissioned on 2026-08-19. The prototype follows the page and shows the
-// entry as deprecated, with the status key and word that the open pull request
-// #374 adds to data/research.ts. Until that merges this is the one place where
-// the prototype departs from the data, and COVERAGE.md and HANDOFF.md say so.
-data.statusText = { ...data.statusText, DEP: "DEPRECATED" };
-data.researchEntries = data.researchEntries.map((e) => (e.href === "/mcp" && e.status === "ACT" ? { ...e, status: "DEP" } : e));
-
 export { data };
 
 export const esc = (s) =>
@@ -25,11 +16,19 @@ export const linkAttrs = (href) => (isExternal(href) ? `href="${esc(href)}" targ
 /** The arrow that follows a link label: out for external, forward for internal. */
 export const goIcon = (href) => icon(isExternal(href) ? "out" : "arrow");
 
-/** A status stamp. The key and its word both come from statusText in data/research.ts. */
-export const stamp = (key) => {
-  const label = data.statusText[key];
-  return `<span class="stamp" data-s="${esc(key.toLowerCase())}"><b>${esc(key)}</b> ${esc(label ?? "")}</span>`;
+/** The word a status key stands for, in sentence case ("VRF" -> "Verified"). From statusText in data/research.ts. */
+export const statusWord = (key) => {
+  const w = data.statusText[key] ?? key;
+  return w.charAt(0) + w.slice(1).toLowerCase();
 };
+
+/** A status stamp prints the short key alone. Its word is the tooltip and the spoken name. */
+export const stamp = (key) =>
+  `<span class="stamp" data-s="${esc(key.toLowerCase())}" title="${esc(statusWord(key))}"><b aria-hidden="true">${esc(key)}</b> <span class="sr-only">${esc(statusWord(key))}</span></span>`;
+
+/** The key to the stamps on a page, as one sentence: "VRF is verified, ACT active, WIP experimental." */
+export const stampKey = (keys) =>
+  keys.map((k, i) => `<b>${esc(k)}</b> ${i === 0 ? "is " : ""}${esc(statusWord(k).toLowerCase())}`).join(", ") + ".";
 
 /** "/blog/the-right-to-ship" -> "the-right-to-ship" */
 export const slugOf = (href) => href.split("/").filter(Boolean).pop();
@@ -40,6 +39,14 @@ export const posts = data.blogPosts.map((p) => ({ ...p, slug: slugOf(p.href) }))
 export const parseAuthor = (author) => {
   const [name, ...rest] = author.split("·").map((s) => s.trim());
   return { name, role: rest.join(" · "), isNova: name === "Nova" };
+};
+
+/** The compact canonical byline (docs/authorship/nova-editorial-authority.md), from the author records. */
+export const compactByline = (author) => {
+  const { name } = parseAuthor(author);
+  if (name === data.nova.display_name) return `${name} · ${data.nova.role}, ${data.nova.organization}`;
+  if (/^Marcus/.test(name)) return `Marcus Tiongson · ${data.marcus.role}, ${data.marcus.organization}`;
+  return author;
 };
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

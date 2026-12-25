@@ -1,5 +1,5 @@
 // Markup shared by more than one view.
-import { esc } from "./lib.js";
+import { esc, compactByline } from "./lib.js";
 
 /** A post as a plate with its caption. Used on the home page and the blog archive. */
 export const postCard = (p, { lead = false, eager = false } = {}) => {
@@ -14,7 +14,7 @@ export const postCard = (p, { lead = false, eager = false } = {}) => {
         <h3 class="post-title">${esc(p.title)}</h3>
         <p class="post-desc">${esc(p.description)}</p>
         <p class="post-meta"><time>${esc(p.date)}</time><span>${esc(p.category)}</span></p>
-        <p class="post-by">${esc(p.author)}</p>
+        <p class="post-by">${esc(compactByline(p.author))}</p>
       </div>
     </a>
   </article>`;

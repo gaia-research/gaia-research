@@ -391,11 +391,13 @@ a.system-sheet:hover, .system[data-lit="tree"] .system-sheet[data-site="tree"], 
 .take-root-terms dd { font-weight: 500; }
 .take-root-art { position: relative; align-self: stretch; margin-right: calc(var(--gutter) * -1); min-height: 34rem; }
 .take-root-pan { position: absolute; inset: 0; }
-.take-root-pan img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 82%; }
+/* At rest the scene shows the roots, where a very small Milim sits. */
+.take-root-pan img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
 .take-root-art figcaption { position: absolute; left: 0; bottom: clamp(1.5rem, 5vw, 4rem); max-width: 15em; font: 600 1.0625rem/1.5 var(--f-note); color: var(--night-ink-2); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .take-root-pan img { animation: tree-pan linear both; animation-timeline: view(); animation-range: entry 35% exit 65%; }
+    .take-root-pan img { /* The crown as the scene arrives; the roots by the time it fills the screen. */
+      animation: tree-pan linear both; animation-timeline: view(); animation-range: entry 5% cover 46%; }
     @keyframes tree-pan { from { object-position: 100% 0%; } to { object-position: 100% 100%; } }
   }
 }
@@ -403,7 +405,10 @@ a.system-sheet:hover, .system[data-lit="tree"] .system-sheet[data-site="tree"], 
   .take-root-shell { grid-template-columns: 1fr; gap: 0; min-height: 0; }
   .take-root-copy { padding-bottom: 1rem; }
   .take-root-art { margin-inline: calc(var(--gutter) * -1); height: min(150vw, 46rem); min-height: 0; }
-  .take-root-art figcaption { left: var(--gutter); max-width: 10.5em; }
+  /* Closer in, so the small Milim at the roots is easy to find and stands clear of the companion. */
+  .take-root-pan { overflow: hidden; }
+  .take-root-pan img { position: absolute; right: 0; width: 150%; max-width: none; }
+  .take-root-art figcaption { left: var(--gutter); bottom: 1rem; max-width: 12.5em; }
   .take-root-art::after { content: ""; position: absolute; inset: 55% 35% 0 0; background: radial-gradient(120% 100% at 0% 100%, var(--night) 30%, transparent 75%); pointer-events: none; }
   .take-root-art figcaption { z-index: 1; }
 }

@@ -25,7 +25,7 @@ What the lead decided after the first drafts of `COVERAGE.md`, `IDENTITY.md` and
 16. **The three-names poster** leaves the top of About. About opens on the stacked sheets. The poster is kept as a smaller plate inside the change-log entry dated 2026-08-11.
 17. **Hero tethers** bind each phrase to a receipt that proves it, and each phrase is a link: "measure what they can really do" to the parallel-scouting benchmark; "publish how we measured it" to the compaction report's methodology; "pin a receipt to every claim" to the claim index (shown with the Hell Heaven benchmark's stamp). The hero's title block names the sheet.
 18. **Companion placement.** She starts docked on tools and the game, on the full-width reading pages (claim index, both field manuals, the compaction report), and on phones everywhere except home. Her first speech bubble waits for the first scroll at every screen size. On phones the docked portrait is pinned to the bottom right corner.
-19. **Gaia MCP's status.** The prototype follows the page, which says the standalone package is decommissioned, and shows the ledger entry as `DEP DEPRECATED`, the status that open pull request #374 adds. This is the one place the prototype departs from `data/research.ts` (`js/lib.js` documents it). The working-layer drift note is gone.
+19. **Gaia MCP's status.** Superseded by decision 28: the prototype shows the entry as the data has it.
 20. **Labels above titles** are moved below their titles on the home page (ledger rows, lab entries, field-manual tickets, stacked sheets) and on post cards (home and archive). The house rules lose their numbers.
 21. **Infinite Skill Craft** opens on the board. The welcome content is behind "How to play".
 22. **Break marks.** In long reading, a break mark placed just before a heading is dropped (the heading draws its own rule). The slot-pin-slot mark stays for breaks with no heading.
@@ -37,12 +37,23 @@ What the lead decided after the first drafts of `COVERAGE.md`, `IDENTITY.md` and
 25. **On phones a post shows its plate before its title block**, so the art is on the first screen.
 26. **Wide tables and charts** on narrow screens carry a "Scroll sideways" cue (shared, in the reading view), in addition to the fuller treatment on the six plain reports.
 
+## From the founder, 2026-12-26
+
+27. **Stamps print one part.** The founder: the "VRF VERIFIED" stutter is real; keep one, as a shortcut. A stamp prints the short key alone (`VRF`). The word is its tooltip and its spoken name. The counted title blocks on the home page and the ledger read "VRF: 4 verified", which decodes the keys once per page; About's table and the ledger's closing band carry the key as one sentence, generated from `statusText`. Chips typed in production pages follow the same rule in the reading view; a scope that narrows a claim ("Arc I") stays visible beside the key.
+28. **Old data is not corrected now.** The founder: do not fix old data first. The prototype shows every record as the data has it, so the Gaia MCP ledger entry is `ACT` again although the page it opens says the package is decommissioned. Everything in `FINDINGS.md` under contradictions, drift and data is deferred: recorded, not scheduled, and not part of the engineering campaign's first pass.
+29. **The companion's overlap** on wide pages is accepted as it is.
+
+## Last changes before the freeze
+
+30. **The Skill Tree scene** on the home page. The scroll pan now shows the crown as the scene arrives and the roots by the time it fills the screen, so the very small Milim at the roots is in view at rest. Below 900px the art is brought closer (150% wide, aligned right), which makes her larger and keeps her clear of the companion. While the scene is on screen the companion's speech bubble stays hidden (`html[data-quiet="true"]`). Browsers without scroll timelines, and reduced motion, show the roots.
+31. **One compact byline.** The home page's post cards and the blog archive print the same canonical compact byline from the author records (`compactByline` in `js/lib.js`), not the raw `author` string.
+32. **Page titles** for the claim index and the demo write-up are set in the router ("Claim index", "The three-minute demo").
+
 ## Not changed, and why
 
 - The Hell Heaven benchmark's header says "Arc I verified" while its body says "Not yet executed". Published content: logged in `FINDINGS.md`.
 - Typed glyphs inside the Orchestration Guide's live controls, emoji on game pieces (game data) and in one published contents list. Logged for the engineering pass or the authors.
-- Status stamps print key and word ("VRF VERIFIED"), as the live site does. A reviewer found it reads as stutter; it is kept as the ledger's convention and listed for the founder.
-- The standing companion overlaps the right edge of full-width content at 1440 on Persuade pages (blog lead, labs). She is a floating companion that the visitor can move; her first bubble no longer covers the first screen.
+- The standing companion overlaps the right edge of full-width content at 1440 on Persuade pages (blog lead, labs). The founder has said this is fine.
 - Long reports past their first screen were described by the reviewer as "reskinned more than redesigned". The frame, tables, figures and instruments are redesigned; the structure of each published report is its author's.
 
 ## Corrections to earlier working notes

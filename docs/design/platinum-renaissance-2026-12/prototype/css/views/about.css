@@ -8,7 +8,7 @@
 .about-head { display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
 /* The home page's three sheets, without the sentence each: the rooms below say it. */
 .about-top .system-stack { padding-block: 0.5rem; }
-.about-top .system-sheet { width: min(100%, 21rem); min-height: 0; padding-bottom: 1.9rem; }
+.about-top .system-sheet { width: min(82%, 21rem); min-height: 0; padding-bottom: 1.9rem; }
 .about-top .system-sheet[data-site="heaven"] { padding-bottom: 1.1rem; }
 .about-head .t-lede { max-width: 32em; }
 .about-poster { max-width: 40rem; margin-top: 1.5rem; }
@@ -120,6 +120,7 @@
   .people { grid-template-columns: 1fr 1fr; }
   .person[data-who="founder"] { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 }
+@media (max-width: 520px) { .about-top .system-sheet { width: 100%; } }
 @media (max-width: 620px) {
   .people { grid-template-columns: 1fr; }
   .person + .person { padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }

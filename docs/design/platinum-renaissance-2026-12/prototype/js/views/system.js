@@ -2,7 +2,7 @@
 // live stylesheets (getComputedStyle), records from site data, so the sheet
 // cannot drift from the system it documents.
 
-import { data, posts, esc, icon, stamp, linkAttrs, whenSettled, prefersReducedMotion } from "../lib.js";
+import { data, posts, esc, icon, stamp, statusWord, linkAttrs, whenSettled, prefersReducedMotion } from "../lib.js";
 
 const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
 
@@ -255,9 +255,9 @@ export default async function init(root) {
 
   slot("stamps").innerHTML =
     Object.keys(data.statusText)
-      .map((k) => `<li>${stamp(k)}<span class="t-label">${esc(STAMP_LOOK[k] ?? "Plain outline")}</span></li>`)
+      .map((k) => `<li>${stamp(k)}<span class="t-label">${esc(statusWord(k))}. ${esc(STAMP_LOOK[k] ?? "Plain outline")}</span></li>`)
       .join("") +
-    `<li><span class="stamp" data-s="dep"><b>DEP</b> Reserved</span><span class="t-label">Reserved for a pending status. Not in the site data yet.</span></li>`;
+    `<li><span class="stamp" data-s="dep"><b>DEP</b></span><span class="t-label">Reserved for a pending status. Not in the site data yet.</span></li>`;
 
   const entries = data.researchEntries;
   const count = (key) => entries.filter((e) => e.status === key).length;

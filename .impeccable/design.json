@@ -533,7 +533,7 @@
       {
         "name": "d-3",
         "value": "560ms",
-        "purpose": "The hero changing between the working layer and the finished cut."
+        "purpose": "The hero changing when the working layer is shown or hidden."
       }
     ],
     "breakpoints": [
@@ -592,17 +592,17 @@
       "name": "Status Stamps",
       "kind": "chip",
       "refersTo": "stamp-verified",
-      "description": "A status as key and word, taken from statusText.",
-      "html": "<span class=\"ds-stamps\"><span class=\"ds-stamp ds-stamp-vrf\"><b>VRF</b> VERIFIED</span><span class=\"ds-stamp ds-stamp-act\"><b>ACT</b> ACTIVE</span><span class=\"ds-stamp ds-stamp-rev\"><b>REV</b> IN REVIEW</span></span>",
-      "css": ".ds-stamps { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; } .ds-stamp { display: inline-flex; align-items: baseline; gap: 0.45em; padding: 0.28em 0.6em 0.3em; border: 1.5px solid oklch(0.23 0.022 300); border-radius: 5px; font: 700 0.75rem/1.2 \"Zen Kaku Gothic New\", system-ui, sans-serif; letter-spacing: 0.02em; white-space: nowrap; color: oklch(0.23 0.022 300); } .ds-stamp b { font-weight: 900; } .ds-stamp-vrf { background: oklch(0.67 0.22 355); } .ds-stamp-act { background: oklch(0.55 0.19 256); border-color: oklch(0.55 0.19 256); color: oklch(0.985 0.004 250); } .ds-stamp-rev { background: oklch(0.905 0.158 98); }"
+      "description": "A status as its short key alone, taken from statusText. The word is the tooltip and the spoken name.",
+      "html": "<span class=\"ds-stamps\"><span class=\"ds-stamp ds-stamp-vrf\"><b aria-hidden=\"true\">VRF</b><span class=\"ds-sr\">Verified</span></span><span class=\"ds-stamp ds-stamp-act\"><b aria-hidden=\"true\">ACT</b><span class=\"ds-sr\">Active</span></span><span class=\"ds-stamp ds-stamp-rev\"><b aria-hidden=\"true\">REV</b><span class=\"ds-sr\">In review</span></span></span>",
+      "css": ".ds-stamps { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; } .ds-stamp { display: inline-flex; align-items: baseline; gap: 0.45em; padding: 0.28em 0.6em 0.3em; border: 1.5px solid oklch(0.23 0.022 300); border-radius: 5px; font: 700 0.75rem/1.2 \"Zen Kaku Gothic New\", system-ui, sans-serif; letter-spacing: 0.02em; white-space: nowrap; color: oklch(0.23 0.022 300); } .ds-stamp b { font-weight: 900; } .ds-stamp-vrf { background: oklch(0.67 0.22 355); } .ds-stamp-act { background: oklch(0.55 0.19 256); border-color: oklch(0.55 0.19 256); color: oklch(0.985 0.004 250); } .ds-stamp-rev { background: oklch(0.905 0.158 98); } .ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
     },
     {
       "name": "Receipt Slip",
       "kind": "card",
       "refersTo": "slip",
       "description": "A note laid on the sheet that links to the evidence for a claim.",
-      "html": "<a class=\"ds-slip\" href=\"#\"><span class=\"ds-slip-stamp\"><b>VRF</b> VERIFIED</span><strong>Scout Fan-Out</strong><span>Benchmark</span><span class=\"ds-slip-foot\">Read the benchmark <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></a>",
-      "css": ".ds-slip { display: block; width: 15.5rem; padding: 0.85rem 1rem 0.95rem; background: oklch(0.905 0.158 98); color: oklch(0.23 0.022 300); border-radius: 2px; box-shadow: 0 9px 14px -8px oklch(0.35 0.06 285 / 0.34), 0 2px 3px oklch(0.35 0.06 285 / 0.10); font: 500 0.875rem/1.42 \"Zen Kaku Gothic New\", system-ui, sans-serif; text-decoration: none; transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slip strong { display: block; margin: 0.3rem 0 0.25rem; font: 900 1rem/1.22 \"Zen Kaku Gothic New\", system-ui, sans-serif; } .ds-slip-stamp { display: inline-flex; align-items: baseline; gap: 0.45em; padding: 0.28em 0.6em 0.3em; border: 1.5px solid oklch(0.23 0.022 300); border-radius: 5px; font: 700 0.75rem/1.2 \"Zen Kaku Gothic New\", system-ui, sans-serif; letter-spacing: 0.02em; white-space: nowrap; font-size: 0.6875rem; background: oklch(0.67 0.22 355); } .ds-slip-foot { display: flex; align-items: center; gap: 0.4em; margin-top: 0.5rem; font-weight: 700; } .ds-slip svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .ds-slip:hover { transform: translateY(-3px); box-shadow: 0 16px 20px -10px oklch(0.35 0.06 285 / 0.38), 0 2px 3px oklch(0.35 0.06 285 / 0.10); } .ds-slip:active { transform: none; } .ds-slip:focus-visible { outline: 3px solid oklch(0.23 0.022 300); outline-offset: 3px; }"
+      "html": "<a class=\"ds-slip\" href=\"#\"><span class=\"ds-slip-stamp\"><b aria-hidden=\"true\">VRF</b><span class=\"ds-sr\">Verified</span></span><strong>Scout Fan-Out</strong><span>Benchmark</span><span class=\"ds-slip-foot\">Read the benchmark <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5\"/></svg></span></a>",
+      "css": ".ds-slip { display: block; width: 15.5rem; padding: 0.85rem 1rem 0.95rem; background: oklch(0.905 0.158 98); color: oklch(0.23 0.022 300); border-radius: 2px; box-shadow: 0 9px 14px -8px oklch(0.35 0.06 285 / 0.34), 0 2px 3px oklch(0.35 0.06 285 / 0.10); font: 500 0.875rem/1.42 \"Zen Kaku Gothic New\", system-ui, sans-serif; text-decoration: none; transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slip strong { display: block; margin: 0.3rem 0 0.25rem; font: 900 1rem/1.22 \"Zen Kaku Gothic New\", system-ui, sans-serif; } .ds-slip-stamp { display: inline-flex; align-items: baseline; gap: 0.45em; padding: 0.28em 0.6em 0.3em; border: 1.5px solid oklch(0.23 0.022 300); border-radius: 5px; font: 700 0.75rem/1.2 \"Zen Kaku Gothic New\", system-ui, sans-serif; letter-spacing: 0.02em; white-space: nowrap; font-size: 0.6875rem; background: oklch(0.67 0.22 355); } .ds-slip-foot { display: flex; align-items: center; gap: 0.4em; margin-top: 0.5rem; font-weight: 700; } .ds-slip svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .ds-slip:hover { transform: translateY(-3px); box-shadow: 0 16px 20px -10px oklch(0.35 0.06 285 / 0.38), 0 2px 3px oklch(0.35 0.06 285 / 0.10); } .ds-slip:active { transform: none; } .ds-slip:focus-visible { outline: 3px solid oklch(0.23 0.022 300); outline-offset: 3px; } .ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
     },
     {
       "name": "Title Block",
@@ -666,14 +666,14 @@
       },
       {
         "name": "The Sentence Case Rule",
-        "body": "Headings, labels and buttons are in sentence case. The exception is the status stamp, which prints its key and word as `statusText` in `data/research.ts` spells them.",
+        "body": "Headings, labels and buttons are in sentence case. The exception is the status stamp, which prints the short key from `statusText` in `data/research.ts`, for example \"VRF\".",
         "section": "typography"
       }
     ],
     "dos": [
       "Do give each task one primary button. A sheet that offers two labs gives one to each.",
       "Do put section metadata in a title block beside the heading, or in the running copy.",
-      "Do print a status as key and word, so colour is never the only carrier.",
+      "Do print a status as its short key alone, never key and word together, and keep the word in the tooltip and the spoken name. Colour is never the only carrier.",
       "Do keep anything needed to read or act out of the `.anno` layer.",
       "Do keep small text at 4.5:1 or better by using `pink-deep`, `blue-ink` and the field's own text colours.",
       "Do draw icons from the one symbol set in `docs/design/platinum-renaissance-2026-12/prototype/index.html`: 24 by 24, 1.9 stroke, round caps."
@@ -690,6 +690,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "c53aca28e6a27c8c3b1051fc14c55785b01791f89d636edd4520823a1edc965f"
+    "digest": "4c96238de39e7bb4488f2231995565ed8052ac9eeeaef0ddd5afe135580f88f3"
   }
 }

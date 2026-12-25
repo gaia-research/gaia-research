@@ -177,6 +177,9 @@
   border: 1.5px solid currentColor; border-radius: var(--r-chip); background: transparent;
   font: 700 0.75rem/1.2 var(--f-form); letter-spacing: 0.02em; white-space: nowrap; color: var(--ink);
 }
+.legacy .chip { position: relative; }
+.legacy .chip b { font-weight: 900; }
+.legacy .chip-scope { margin-left: 0.35rem; font-weight: 700; }
 .legacy .chip.vrf { background: var(--pink); border-color: var(--ink); color: var(--ink); }
 .legacy .chip.act { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .legacy .chip.rev { background: var(--yellow); border-color: var(--ink); color: var(--ink); }

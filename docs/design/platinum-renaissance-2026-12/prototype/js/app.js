@@ -36,6 +36,9 @@ const REPORT_SLUGS = [
   "orchestration-guide", "parallel-scouting",
 ];
 
+// Research pages that are not ledger entries of their own.
+const REPORT_TITLES = { "hh-benchmark/claims": "Claim index", "hh-benchmark/demo": "The three-minute demo" };
+
 const hashOfPath = (path) => path.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "home";
 
 function resolve(hash) {
@@ -50,7 +53,8 @@ function resolve(hash) {
     if (slug) {
       const path = "/research/" + slug;
       const entry = data.researchEntries.find((e) => e.href === path);
-      return { name, view: "read", def: { path, title: `${entry?.title ?? slug} | ${SITE}` }, params: { kind: "report", key: "research/" + slug, slug, entry } };
+      const title = entry?.title ?? REPORT_TITLES[slug] ?? slug;
+      return { name, view: "read", def: { path, title: `${title} | ${SITE}` }, params: { kind: "report", key: "research/" + slug, slug, entry } };
     }
   }
   return { name, view: "unbuilt", def: { path: "/" + name.replace(/-/g, "/"), title: `Not found | ${SITE}` }, params: { name } };

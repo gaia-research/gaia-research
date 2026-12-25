@@ -1,6 +1,6 @@
 // About ( /about ). Fills the state stamps from statusText and the people from
 // the author records, so the page cannot drift from either.
-import { data, esc, stamp } from "../lib.js";
+import { data, esc, stamp, stampKey } from "../lib.js";
 
 // The live page gives the Tree and Research the ACTIVE state and marks Skill
 // Heaven as work in progress. The words themselves come from statusText.
@@ -10,6 +10,8 @@ export default function init(root) {
   for (const [site, key] of Object.entries(STATE)) {
     root.querySelectorAll(`[data-slot="stamp-${site}"]`).forEach((el) => { el.innerHTML = stamp(key); });
   }
+
+  root.querySelector('[data-slot="stamp-key"]').innerHTML = stampKey([...new Set(Object.values(STATE))]);
 
   const { nova, marcus } = data;
   const set = (slot, html) => { const el = root.querySelector(`[data-slot="${slot}"]`); if (el) el.innerHTML = html; };

@@ -206,7 +206,7 @@ Colours come from Milim's colour model, the paper she is drawn on, or a sibling 
 - **Code** (400 to 500): commands, identifiers and measured values.
 
 ### Named Rules
-**The Sentence Case Rule.** Headings, labels and buttons are in sentence case. The exception is the status stamp, which prints its key and word as `statusText` in `data/research.ts` spells them.
+**The Sentence Case Rule.** Headings, labels and buttons are in sentence case. The exception is the status stamp, which prints the short key from `statusText` in `data/research.ts`, for example "VRF".
 
 ## Layout
 
@@ -239,7 +239,7 @@ Ink line, flat paint, at least 3rem tall. Pink is the primary; the others are ou
 `.link` is a 1.5px underline that darkens on hover. `.go` adds an arrow, forward for internal links and diagonal for external ones.
 
 ### Status stamps
-A bordered chip with the key and the word, for example "VRF VERIFIED". Verified is pink, active blue, in review yellow, experimental blue wash, proposed outlined, planned dashed.
+A bordered chip that prints the short key alone, for example "VRF". The word it stands for is the tooltip and the spoken name, and the counted title block on a ledger page spells it out once ("VRF: 4 verified"). A scope that narrows the claim, such as "Arc I", is printed beside the stamp. Verified is pink, active blue, in review yellow, experimental blue wash, proposed outlined, planned dashed.
 
 ### Title block
 A ruled two-column list (`.tblock`) for dates, bylines, counts and status. It takes the colours of the field under it.
@@ -257,7 +257,7 @@ Tables are ruled rows with tabular figures. Command strips and code blocks carry
 The ink strip at the top is the peg bar. Its three pegs are the ecosystem switch: Skill Tree (gold), Research (pink, the centre pin) and Skill Heaven (violet). Below it are the wordmark, the page links and the switch.
 
 ### Show the work
-The switch toggles the `.anno` layer: tethers, receipts and counts. With it off, the home hero becomes the finished cut, Milim over the painted lab at night.
+The switch toggles the `.anno` layer: tethers, receipts and counts. With it off, every page is the same bright sheet without that layer.
 
 ### The two Milims
 The hero character and the page companion are the production components, unedited; only their surroundings are styled. The companion starts docked as a round portrait on tool and game pages, and on phones everywhere except the home page, so it does not cover a control. A visitor's own choice to tuck it away or bring it out is kept.
@@ -267,7 +267,7 @@ The hero character and the page companion are the production components, unedite
 ### Do:
 - **Do** give each task one primary button. A sheet that offers two labs gives one to each.
 - **Do** put section metadata in a title block beside the heading, or in the running copy.
-- **Do** print a status as key and word, so colour is never the only carrier.
+- **Do** print a status as its short key alone, never key and word together, and keep the word in the tooltip and the spoken name. Colour is never the only carrier.
 - **Do** keep anything needed to read or act out of the `.anno` layer.
 - **Do** keep small text at 4.5:1 or better by using `pink-deep`, `blue-ink` and the field's own text colours.
 - **Do** draw icons from the one symbol set in `docs/design/platinum-renaissance-2026-12/prototype/index.html`: 24 by 24, 1.9 stroke, round caps.

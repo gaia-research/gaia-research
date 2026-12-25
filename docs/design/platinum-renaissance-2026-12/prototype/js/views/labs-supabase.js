@@ -3,7 +3,7 @@
 // its details, and two commands. The health check lives in a server route
 // (app/labs/supabase/api/health/route.ts), so the prototype sends nothing: it
 // says so, and shows the other states with samples that are marked as samples.
-import { esc, icon } from "../lib.js";
+import { esc, icon, statusWord } from "../lib.js";
 
 // Copied from SupabaseConsole.tsx without edits.
 const SCHEMAS = [
@@ -324,7 +324,11 @@ const STATES = {
 const word = (s) => s.charAt(0) + s.slice(1).toLowerCase();
 // Long identifiers and paths may wrap after an underscore or a slash, never mid-word.
 const breakable = (name) => esc(name).replace(/[_/]/g, "$&<wbr>");
-const statusStamp = (s) => `<span class="stamp" data-s="${s.status.toLowerCase()}"><b>${s.status}</b> ${s.enabled ? "Live" : "Planned"}</span>`;
+// The stamp prints the key alone; whether the table is live or planned is in its tooltip, its spoken name and the details below.
+const statusStamp = (s) => {
+  const says = `${statusWord(s.status)}, ${s.enabled ? "live" : "planned"}`;
+  return `<span class="stamp" data-s="${s.status.toLowerCase()}" title="${says}"><b aria-hidden="true">${s.status}</b> <span class="sr-only">${says}</span></span>`;
+};
 
 const copyButton = (text, label, after = "") =>
   `<button type="button" data-copy="${esc(text)}" aria-label="${esc(label)}">${icon("copy")}<span><span data-copy-label>Copy</span>${after ? `<span class="sbl-what"> ${after}</span>` : ""}</span></button>`;
