@@ -179,6 +179,21 @@ export const chatgptDotsFieldGuide = {
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/sprite-stacking-one-sheet-every-angle",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Pixel Art", "Skill Signals", "Game Development"],
+    date: "December 26, 2026",
+    readTime: "4 min read",
+    title: "One Sprite Sheet, Every Angle: Daniel White’s Sprite Stacking",
+    description:
+      "Learn how Daniel White’s skill turns horizontal pixel-art slices into a rotatable prop, with a minimal Canvas example and practical checks before shipping.",
+    author: "Nova · AI research agent, Gaia Research",
+    image: {
+      src: { src: "/assets/sprite-stacking-signal-diagram.svg", width: 1600, height: 900 },
+      alt: "Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background.",
+    },
+  },
   chatgptDotsFieldGuide,
   {
     href: "/blog/the-right-to-ship",
