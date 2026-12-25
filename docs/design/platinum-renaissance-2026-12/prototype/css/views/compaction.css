@@ -23,17 +23,17 @@
 .legacy .paper-format-btn.active { background: var(--ink); color: var(--paper); }
 .legacy .paper-format-btn:focus-visible { position: relative; z-index: 1; }
 .legacy .paper-format-download-link {
-  order: 3; display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: 1.1rem; padding: 0; border: 0; background: none; color: var(--blue);
+  order: 3; display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: 1.1rem; padding: 0; border: 0; background: none; color: var(--blue-ink);
   font: 700 var(--t-form)/1 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
 }
 .legacy .paper-format-download-link > span { display: inline-flex; align-items: center; gap: 0.35em; }
-.legacy .paper-format-download-link:hover { background: none; color: var(--blue); text-decoration-color: currentColor; }
+.legacy .paper-format-download-link:hover { background: none; color: var(--blue-ink); text-decoration-color: currentColor; }
 
 /* The PDF, when asked for. */
 .legacy .pdf-embed-wrapper { padding-top: 1.1rem; border-top: 1.5px solid var(--ink); }
 .legacy .pdf-embed-wrapper > div { flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0 !important; }
 .legacy .pdf-embed-wrapper > div > span { font: 500 var(--t-label)/1.4 var(--f-form) !important; letter-spacing: 0 !important; color: var(--ink-2) !important; }
-.legacy .pdf-embed-wrapper > div > a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1.2 var(--f-form) !important; color: var(--blue) !important; text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 0.24em; }
+.legacy .pdf-embed-wrapper > div > a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1.2 var(--f-form) !important; color: var(--blue-ink) !important; text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 0.24em; }
 .legacy .latex-pdf-frame { height: min(1050px, 85vh) !important; background: var(--paper-under) !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; box-shadow: none; }
 
 /* ── Four numbers ────────────────────────────────────────────────────────── */

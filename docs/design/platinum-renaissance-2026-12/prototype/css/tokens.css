@@ -14,7 +14,7 @@
   --rule: oklch(0.86 0.028 250);          /* printed form rule */
 
   /* ── Milim's colour model ──────────────────────────────────────────────── */
-  --pink: oklch(0.67 0.22 355);           /* hair: the lab's voice, the primary action, VERIFIED */
+  --pink: oklch(0.67 0.22 355);           /* her pink: the lab's voice, the primary action, VERIFIED */
   --pink-deep: oklch(0.50 0.20 356);      /* pink that carries small text on paper */
   --pink-wash: oklch(0.945 0.036 352);    /* her sheet, pale */
   --blue: oklch(0.55 0.19 256);           /* eyes: the pencil line. Links, tethers, construction */
@@ -84,9 +84,9 @@
   --d-1: 160ms;
   --d-2: 280ms;
   --d-3: 560ms;
+  --d-stamp: 220ms;                       /* a stamp presses once: this long, everywhere */
 
   /* ── Stacking ──────────────────────────────────────────────────────────── */
-  --z-plate: 1;
   --z-cel: 3;
   --z-header: 60;
   --z-menu: 70;

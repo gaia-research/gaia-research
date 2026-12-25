@@ -88,7 +88,7 @@
 .person-review ul { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
 .person-review li { position: relative; padding-left: 1.1rem; font: 500 0.875rem/1.45 var(--f-form); }
 .person-review li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--ink); }
-.person .go { color: var(--blue); }
+.person .go { color: var(--blue-ink); }
 
 /* What changed: a dated log. */
 .changes { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
@@ -96,7 +96,7 @@
 .changes time { font: 500 var(--t-form)/1.5 var(--f-code); color: var(--ink); }
 .changes p { margin-top: 0.5rem; max-width: 44em; font: 400 var(--t-body)/1.62 var(--f-read); color: var(--ink-2); }
 .changes-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.75rem; }
-.changes .go { color: var(--blue); }
+.changes .go { color: var(--blue-ink); }
 
 /* Close. */
 .about-close-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }

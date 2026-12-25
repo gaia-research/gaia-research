@@ -242,7 +242,7 @@
   .directive-card + .directive-card { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
   .directive-card h3 { margin: 0 0 0.35rem; font: 900 1.0625rem/1.3 var(--f-form); }
   .directive-card p { margin: 0 0 0.5rem; font: 500 var(--t-form)/1.5 var(--f-form); color: var(--ink-2); }
-  .directive-link { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; margin-top: auto; font: 700 var(--t-form)/1.2 var(--f-form); color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+  .directive-link { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; margin-top: auto; font: 700 var(--t-form)/1.2 var(--f-form); color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
   .directive-link:hover { text-decoration-color: currentColor; }
   @media (max-width: 720px) {
     .report-directives-grid { grid-template-columns: minmax(0, 1fr); }

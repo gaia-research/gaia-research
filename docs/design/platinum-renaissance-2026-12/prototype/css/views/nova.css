@@ -46,7 +46,7 @@
   & .nova-log-head p { margin: 0; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink-2); }
   & .nova-log ol { margin: 0; padding: 0; list-style: none; }
   & .nova-log li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: start; padding: 1.35rem 0 1.4rem; border-bottom: 1px solid var(--rule); }
-  & .nova-log-no { font: 400 1.75rem/1.2 var(--f-title); color: var(--blue); font-variant-numeric: tabular-nums; }
+  & .nova-log-no { font: 400 1.75rem/1.2 var(--f-title); color: var(--blue-ink); font-variant-numeric: tabular-nums; }
   & .nova-log-q {
     font: 900 var(--t-title)/1.35 var(--f-form); color: var(--ink); text-wrap: balance;
     text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
@@ -54,7 +54,7 @@
   }
   & .nova-log-q:hover { text-decoration-color: currentColor; }
   & .nova-log-what p { margin: 0.35rem 0 0; font: 400 1rem/1.5 var(--f-read); color: var(--ink-2); }
-  & .nova-log-more { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; margin-bottom: -0.6rem; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--blue); }
+  & .nova-log-more { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; margin-bottom: -0.6rem; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--blue-ink); }
   & .nova-log-more span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
   & .nova-log-more:hover span { text-decoration-color: currentColor; }
   & .nova-log-when { display: flex; align-items: center; gap: 1.25rem; min-height: 2.1rem; }
@@ -71,7 +71,7 @@
     max-width: none; margin: 0; padding: 0; border: 0;
     font-size: clamp(1.625rem, 3.3vw, 2.625rem); line-height: 1.1;
   }
-  & .nova-no { color: var(--blue); }
+  & .nova-no { color: var(--blue-ink); }
   & .nova-dot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: pre; }
   & .nova-q { max-width: 22em; text-wrap: balance; }
   & .nova-body { min-width: 0; max-width: var(--measure); }

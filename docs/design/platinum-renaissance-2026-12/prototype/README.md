@@ -59,7 +59,7 @@ The founder's instruction for this redesign: preserve the core of the content, n
 
 `.sheet` `.shell` `.sheet-pad` `.sheet-head` `.sheet-head-side` · fields `.field-paper` `.field-method` `.field-check` `.field-milim` `.field-blush` `.field-heaven` `.field-night` `.field-ink` · type `.t-display-1/2/3` `.t-title` `.t-lede` `.t-read` `.t-label` `.t-note` `.hot` · `.link` `.go` `.btn` `.btn-primary` `.btn-ink` `.actions` · `.stamp[data-s]` · `.tblock` · `.slip` · `.callout` · `.plate` · `.pegs` · `.sheet-table` in `.table-scroll` · `.cmd` with `data-copy` · `.code-block` · `.tabs` · `.fold` · `.field` `.input` `.seg` · `.meter` · `.kv` · `.state` `.skeleton` · `.anno` (hidden when the light table is off).
 
-Icons are the symbols in `index.html`, used as `<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>`: `arrow` `out` `down` `copy` `check` `search` `grid` `list` `close` `plus` `layers` `link` `play` `clock`. Add a symbol there if you need another, in the same 24 by 24, 1.9 stroke, round-cap style.
+Icons are the symbols in `index.html`, used as `<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>`: `arrow` `out` `down` `back` `copy` `check` `search` `grid` `list` `close` `plus` `layers` `link` `share` `play` `clock`. Add a symbol there if you need another, in the same 24 by 24, 1.9 stroke, round-cap style.
 
 **Never**
 

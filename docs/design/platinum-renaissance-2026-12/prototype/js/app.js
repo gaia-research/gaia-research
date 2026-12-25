@@ -157,6 +157,7 @@ async function show(hash, anchor) {
   }
 
   main.removeAttribute("aria-busy");
+  if (stillNow()) setStill(true, false);
   if (anchor) scrollToId(anchor, false);
   else window.scrollTo({ top: 0, behavior: "instant" });
   statusEl.textContent = route.def.title;
@@ -237,6 +238,25 @@ function setLight(on, save = true) {
 try { if (localStorage.getItem(LIGHT_KEY) === "off") setLight(false, false); } catch { /* ignore */ }
 lightSwitch.addEventListener("click", () => setLight(document.documentElement.dataset.light !== "on"));
 
+// ── Hold the drawings still ──────────────────────────────────────────────────
+// Looping drawings (the pencil tests, the drifting dots on the one line) run
+// until someone asks them to stop. One control, remembered, stops them all.
+const STILL_KEY = "gaia-proto:still";
+function setStill(on, save = true) {
+  document.documentElement.dataset.still = String(on);
+  document.querySelectorAll("[data-hold-motion]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(on));
+    const label = b.querySelector("span");
+    if (label) label.textContent = on ? "Let the drawings move" : "Hold the drawings still";
+  });
+  if (save) { try { localStorage.setItem(STILL_KEY, on ? "1" : "0"); } catch { /* private mode */ } }
+}
+const stillNow = () => document.documentElement.dataset.still === "true";
+try { if (localStorage.getItem(STILL_KEY) === "1") setStill(true, false); } catch { /* ignore */ }
+document.addEventListener("click", (e) => {
+  if (e.target.closest?.("[data-hold-motion]")) setStill(!stillNow());
+});
+
 // ── Copy buttons ─────────────────────────────────────────────────────────────
 
 document.addEventListener("click", async (e) => {
@@ -248,8 +268,10 @@ document.addEventListener("click", async (e) => {
     await navigator.clipboard.writeText(text);
     btn.dataset.done = "true";
     if (label) label.textContent = "Copied";
+    statusEl.textContent = "Copied to the clipboard.";
   } catch {
     if (label) label.textContent = "Select and copy";
+    statusEl.textContent = "Copying was blocked. Select the text and copy it.";
   }
   setTimeout(() => { delete btn.dataset.done; if (label) label.textContent = "Copy"; }, 1800);
 });

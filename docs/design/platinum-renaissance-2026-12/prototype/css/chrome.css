@@ -39,7 +39,7 @@
 }
 .pegbar::after { content: ""; display: block; height: 1.5px; background: var(--ink); }
 
-.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.6rem 1rem; background: var(--ink); color: var(--paper); font-weight: 700; border-radius: var(--r-chip); }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1rem; background: var(--ink); color: var(--paper); font-weight: 700; border-radius: var(--r-chip); }
 .skip:focus { top: 1.75rem; }
 
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; min-height: 2.75rem; }
@@ -212,7 +212,7 @@
 /* Docked: a round portrait at the edge. Milim and Gaia look out; a tap brings them back. */
 .gaia-web-pet__mini {
   position: relative; display: block; width: 4rem; height: 4rem; overflow: hidden; padding: 0;
-  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: var(--lift-slip);
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%;
   transition: transform 0.16s ease, background-color 0.16s ease;
 }
 .gaia-web-pet__mini[hidden] { display: none; }
@@ -233,7 +233,12 @@
   font: 700 1rem/1 var(--f-form); transition: background-color 0.16s ease;
 }
 .gaia-web-pet__toggle:hover { background: var(--yellow); }
-.gaia-web-pet[data-minimized="true"] { width: auto; height: auto; }
+/* Docked, the portrait sits where her feet were: the bottom right corner of her box. */
+.gaia-web-pet[data-minimized="true"] {
+  width: auto; height: auto; --dock: 4rem;
+  transform: translate3d(var(--pet-x, calc(100vw - 160px)), var(--pet-y, calc(100vh - 216px)), 0)
+             translate(calc(192px * var(--pet-scale, 0.65) - var(--dock)), calc(208px * var(--pet-scale, 0.65) - var(--dock)));
+}
 .gaia-web-pet[data-minimized="true"] .gaia-web-pet__sprite,
 .gaia-web-pet[data-minimized="true"] .gaia-web-pet__bubble,
 .gaia-web-pet[data-minimized="true"] .gaia-web-pet__controls,
@@ -267,6 +272,15 @@
 /* On a phone the last line of the page stays clear of the docked companion. */
 @media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }
 @media (max-width: 700px) {
+  .gaia-web-pet[data-minimized="true"] { --dock: 3.25rem; }
   .gaia-web-pet__mini { width: 3.25rem; height: 3.25rem; }
   .gaia-web-pet__mini-sprite { left: -1.75rem; top: -0.05rem; transform: scale(0.54); }
 }
+
+/* On a phone the three pegs are full-height touch targets, and the strip
+   scrolls away with the page so the bar that stays is only the nav row. */
+@media (max-width: 700px) {
+  .pegbar-strip { min-height: 2.75rem; }
+  .pegbar { top: -2.75rem; }
+}
+.proto-note { font-style: normal; opacity: 0.8; }

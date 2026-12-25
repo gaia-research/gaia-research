@@ -42,7 +42,7 @@
 
 .bx-status { display: flex; align-items: center; gap: 0.25rem 1.25rem; min-height: 2.75rem; margin-top: 1.1rem; padding-top: 0.5rem; border-top: 1.5px solid var(--ink); }
 .bx-count { font: 700 var(--t-form)/1.4 var(--f-form); }
-.bx-clear { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: var(--blue); font: 700 var(--t-form)/1 var(--f-form); }
+.bx-clear { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: var(--blue-ink); font: 700 var(--t-form)/1 var(--f-form); }
 .bx-clear span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
 .bx-clear:hover span { text-decoration-color: currentColor; }
 

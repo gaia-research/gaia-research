@@ -126,6 +126,12 @@
   text-wrap: balance; overflow-wrap: break-word;
 }
 .legacy .report-sub { margin: 0; max-width: 36em; font: 400 clamp(1.0625rem, 1.45vw, 1.3125rem)/1.56 var(--f-read); color: var(--ink-2); text-wrap: pretty; }
+/* In one column the title comes first; the kind line joins the title block below it. */
+.legacy .report-head > h1 { order: 1; }
+.legacy .report-head > .report-sub { order: 2; }
+.legacy .report-head > .signal { order: 3; }
+.legacy .report-head > .report-meta { order: 4; }
+.legacy .report-head > .report-links { order: 5; }
 /* The kind of document is the first line of its title block, not a label over the title. */
 .legacy .signal {
   display: flex; align-items: center; gap: 0.55rem; margin: 0;
@@ -145,7 +151,7 @@
 .legacy .report-meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; border: 0; }
 .legacy .report-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin: 0; }
 .legacy .report-links a {
-  display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.25rem;
+  display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem;
   font: 700 var(--t-form)/1.2 var(--f-form); color: var(--blue-ink); border: 0;
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
 }

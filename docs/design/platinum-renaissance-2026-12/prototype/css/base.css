@@ -319,3 +319,7 @@ textarea.input { min-height: 11rem; resize: vertical; font-family: var(--f-code)
 
 /* A toast: one line of feedback that leaves by itself. */
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 250; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: var(--r-pill); font: 700 var(--t-form)/1.2 var(--f-form); text-align: center; animation: bubble-in 0.3s var(--ease) both; }
+
+/* Held still: every looping drawing stops on the frame it is on. */
+html[data-still="true"] :is(.play-test, .hh-test) * { animation-play-state: paused !important; }
+.hold-motion { border: 0; background: none; padding: 0; min-height: 2.75rem; }

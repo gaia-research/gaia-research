@@ -23,6 +23,9 @@ const reviewer = nova.editorial.human_editorial_reviewer;
 // Pages that bring their own in-page navigation or run as a tool: no rail.
 const OWN_NAV = new Set(["research/orchestration-guide", "research/agent-playbook", "research/context-compaction-phase-2", "research/hh-benchmark/claims"]);
 
+/** Say something to assistive technology through the shell's polite status region. */
+const announce = (text) => { const el = document.getElementById("route-status"); if (el) el.textContent = text; };
+
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 80);
 
 /** "RESEARCH · FIELD MANUAL 01" -> "Research · Field manual 01". The source types these labels in capitals. */
@@ -71,6 +74,7 @@ function bylineRows(credits) {
 
 function signature(credits) {
   const cards = [];
+  const reviewed = credits.nova && !credits.founderFirst;
   if (credits.nova) {
     cards.push(`
       <div class="sig-card">
@@ -80,12 +84,12 @@ function signature(credits) {
           <p class="sig-note">${esc(nova.identity.public_disclosure)}</p>
           <p class="sig-links"><a class="go" href="${esc(nova.links.github)}" target="_blank" rel="noreferrer">nova-gaia on GitHub ${icon("out")}</a></p>
         </div>
-      </div>
+      </div>${reviewed ? `
       <div class="sig-review slip">
         <span class="stamp" data-s="rev">Editorial review</span>
         <p class="sig-reviewer">${esc(reviewer.name)} <span>${esc(reviewer.role)}</span></p>
         <ul>${reviewer.responsibilities.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-      </div>`);
+      </div>` : ""}`);
   }
   if (credits.founder) {
     cards.push(`
@@ -155,8 +159,10 @@ function frameCode(scope) {
         await navigator.clipboard.writeText(pre.innerText);
         btn.dataset.done = "true";
         label.textContent = "Copied";
+        announce("Copied to the clipboard.");
       } catch {
         label.textContent = "Select and copy";
+        announce("Copying was blocked. Select the text and copy it.");
       }
       setTimeout(() => { delete btn.dataset.done; label.textContent = "Copy"; }, 1800);
     });

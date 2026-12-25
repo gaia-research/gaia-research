@@ -27,8 +27,13 @@
 //      js/app.js reads from it, so no HTML fragment is fetched;
 //   2. PDFs are not shipped: "reports/….pdf" points at the live site;
 //   3. the compaction report starts on its web view, not the PDF frame, so no
-//      frame loads from another host before a click.
-// Each edit matches exact source text and fails the run if that text is gone.
+//      frame loads from another host before a click;
+//   4. the Rive runtime loses its CDN fallback for the wasm file, so a failed
+//      local load cannot reach another host.
+// Each edit matches the expected source text and fails the run if it is gone.
+//
+// The content security policy the export needs, at minimum, is POLICY below
+// ('wasm-unsafe-eval' and img-src blob: are both for the Rive character).
 
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
@@ -427,11 +432,11 @@ function copyInto(url, file) {
   copyFileSync(file, to);
 }
 
-/** Replace exactly one occurrence of `from` in an exported file, or fail. */
+/** Replace exactly one occurrence of `from` (string or RegExp) in an exported file, or fail. */
 function patch(url, from, to, why) {
   const file = join(SITE, url);
   const text = readFileSync(file, "utf8");
-  const count = text.split(from).length - 1;
+  const count = typeof from === "string" ? text.split(from).length - 1 : [...text.matchAll(new RegExp(from, "g"))].length;
   if (count !== 1) fail(`${why}: expected the source text once in ${url}, found it ${count} times:\n${from}`);
   writeFileSync(file, text.replace(from, () => to));
   console.log(`patched ${url}: ${why}`);
@@ -479,6 +484,17 @@ function rewrite() {
     if (next !== text) writeFileSync(file, next);
   }
   print("PDF references rewritten", [...rewrites].map(([k, n]) => `${k} (×${n})`));
+
+  // 4. No CDN fallback in the Rive runtime.
+  let rive = 0;
+  for (const file of texts.filter((f) => extname(f) === ".js")) {
+    if (!readFileSync(file, "utf8").includes("wasmFallbackURL=")) continue;
+    patch(posix(relative(SITE, file)),
+      /\.wasmFallbackURL="https:\/\/cdn\.jsdelivr\.net\/npm\/"\.concat\([\w$]+\.name,"@"\)\.concat\([\w$]+\.version,"\/rive_fallback\.wasm"\)/,
+      ".wasmFallbackURL=null", "Rive runtime no longer falls back to a CDN for its wasm");
+    rive++;
+  }
+  if (!rive) fail("the Rive runtime chunk was not found, so its CDN fallback could not be removed");
 
   // 3. No frame from another host before a click.
   for (const file of texts.filter((f) => posix(relative(SITE, f)).startsWith("build/"))) {
@@ -536,7 +552,7 @@ const TYPES = {
   ".wasm": "application/wasm", ".riv": "application/octet-stream", ".mp4": "video/mp4", ".webm": "video/webm",
 };
 
-const POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; " +
+const POLICY = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; " +
   "font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'";
 
 function staticServer() {
@@ -605,6 +621,7 @@ async function verify() {
 
 // ── Run ──────────────────────────────────────────────────────────────────────
 
+const started = Date.now();
 const key = fingerprint();
 const found = await discover(key);
 
@@ -640,6 +657,7 @@ writeManifest();
 const changed = fingerprint() !== key;
 if (VERIFY) await verify();
 if (changed) {
-  console.log("WARNING: prototype files changed while this ran; run the export again.");
+  console.log("WARNING: prototype files changed while this ran; run the export again. Changed:");
+  for (const [url, f] of baseFiles()) if (statSync(f).mtimeMs > started) console.log("  " + url);
   process.exitCode = 1;
 }

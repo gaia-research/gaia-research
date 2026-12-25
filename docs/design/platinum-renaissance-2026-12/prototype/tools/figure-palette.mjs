@@ -6,8 +6,8 @@
 // reach a typed hex, so moving the figures to the new world is a mapping job:
 // each old hex names one role, and each role has one new colour.
 //
-// The prototype applies this map when it renders the production pages
-// (tools/render-pages.mjs). The same table is the migration rule for the
+// The prototype applies this map when it bundles the production pages
+// (tools/build.mjs, through tools/legacy.mjs). The same table is the migration rule for the
 // engineering campaign: replace each typed hex with the CSS variable named
 // here, then check every figure by eye.
 

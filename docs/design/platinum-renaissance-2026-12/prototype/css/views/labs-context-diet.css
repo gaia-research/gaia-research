@@ -4,7 +4,7 @@
 .cdl em { font-style: normal; }
 .cdl-pad { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .cdl-fine { font: 500 var(--t-label)/1.5 var(--f-form); color: var(--fg-3, var(--ink-3)); }
-.cdl-textbtn { min-height: 2.75rem; padding: 0; border: 0; background: none; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--blue); text-decoration: underline; text-underline-offset: 0.24em; }
+.cdl-textbtn { min-height: 2.75rem; padding: 0; border: 0; background: none; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--blue-ink); text-decoration: underline; text-underline-offset: 0.24em; }
 .cdl-textbtn:hover { color: var(--ink); }
 
 /* ── The bench: input and readout share one screen ───────────────────────── */
@@ -82,7 +82,7 @@
 .cdl-dim { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding-left: 0.5rem; font: 700 var(--t-label)/1 var(--f-form); }
 .cdl-dim > span { position: relative; display: flex; align-items: center; padding-left: 0.7rem; }
 .cdl-dim > span::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 0.35rem; border: 1.5px solid currentColor; border-left: 0; }
-.cdl-dim-trim { color: var(--blue); }
+.cdl-dim-trim { color: var(--blue-ink); }
 .cdl-dim-keep { color: var(--ink); }
 
 .cdl-limit { position: absolute; left: 0; right: 3.4rem; height: 0; border-top: 1.5px dashed var(--pink-deep); }
@@ -113,7 +113,7 @@
 /* The measured mark hangs from the track at 41.6%. */
 .cdl-range { margin-top: -0.25rem; padding-bottom: 1.25rem; }
 .cdl-mark { position: absolute; left: calc(0.8rem + (100% - 1.6rem) * var(--at)); top: 2rem; padding: 0.55rem 0 0 0.5rem; border-left: 1.5px solid var(--ink); font: 700 var(--t-label)/1.1 var(--f-form); white-space: nowrap; pointer-events: none; }
-.cdl-mark a { position: relative; pointer-events: auto; color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+.cdl-mark a { position: relative; pointer-events: auto; color: var(--blue-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .cdl-mark a::after { content: ""; position: absolute; inset: -0.35rem -0.75rem -0.9rem; }
 .cdl-mark a:hover { color: var(--ink); }
 .cdl-guide { min-height: 3em; margin-top: 0.5rem; font: 400 1rem/1.5 var(--f-read); color: var(--ink-2); }
