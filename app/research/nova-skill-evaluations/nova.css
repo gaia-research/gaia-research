@@ -1,0 +1,131 @@
+/* Nova's Skill Evaluations: a bench log. Nova's sheet is the pencil blue one,
+   the review is a yellow slip, each evaluation is a ruled sheet with its title
+   block in the margin. Markup comes from js/views/hooks/nova.js. */
+
+.reading [data-key="research/nova-skill-evaluations"] {
+
+  /* ── Heading area ──────────────────────────────────────────────────────── */
+
+  & .report-head { margin-bottom: 0; border-bottom: 0; }
+  & .nova-head-block { width: 100%; align-self: start; }
+
+  @media (min-width: 900px) {
+    & .report-head > .nova-head-block { grid-column: 2; grid-row: 1 / span 3; }
+  }
+
+  /* ── Masthead ──────────────────────────────────────────────────────────── */
+
+  & .nova-mast {
+    /* The blue runs to both edges of the window without widening the page. */
+    background: none;
+    border-image: conic-gradient(var(--blue-wash) 0 0) fill 0 / 0 / 0 100vw;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); align-items: center;
+    padding: clamp(2rem, 4vw, 3rem) 0;
+  }
+  & .nova-face { width: 9rem; height: 9rem; border-radius: 50%; }
+  & .nova-who h2 { margin: 0; font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--f-title); letter-spacing: -0.012em; }
+  & .nova-role { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0.5rem 0 0; font: 700 1rem/1.35 var(--f-form); color: var(--fg-2); }
+  & .nova-role .stamp { background: var(--paper); font-size: 0.8125rem; }
+  & .nova-disclosure, & .nova-method { max-width: 33em; font: 400 1.0625rem/1.6 var(--f-read); text-wrap: pretty; }
+  & .nova-disclosure { margin: 0.9rem 0 0; }
+  & .nova-method { margin: 0.5rem 0 0; color: var(--fg-2); }
+  & .nova-who .go { margin-top: 0.35rem; }
+
+  & .nova-review { transform: rotate(0.7deg); grid-column: 1 / -1; max-width: 26rem; }
+  & .nova-review .stamp { background: var(--paper); font-size: 0.75rem; }
+  & .nova-review .sig-reviewer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  & .nova-review ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+  & .nova-review li { position: relative; padding-left: 1.15rem; font: 500 0.875rem/1.45 var(--f-form); }
+  & .nova-review li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ink); }
+
+  /* ── The log ───────────────────────────────────────────────────────────── */
+
+  & .nova-log { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  & .nova-log-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; padding-bottom: 1rem; border-bottom: 1.5px solid var(--ink); }
+  & .nova-log-head h2 { margin: 0; font: 400 clamp(1.4375rem, 2.5vw, 2rem)/1.14 var(--f-title); letter-spacing: -0.008em; scroll-margin-top: 7.5rem; }
+  & .nova-log-head p { margin: 0; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink-2); }
+  & .nova-log ol { margin: 0; padding: 0; list-style: none; }
+  & .nova-log li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: start; padding: 1.35rem 0 1.4rem; border-bottom: 1px solid var(--rule); }
+  & .nova-log-no { font: 400 1.75rem/1.2 var(--f-title); color: var(--blue-ink); font-variant-numeric: tabular-nums; }
+  & .nova-log-q {
+    font: 900 var(--t-title)/1.35 var(--f-form); color: var(--ink); text-wrap: balance;
+    text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); transition: text-decoration-color var(--d-1) var(--ease);
+  }
+  & .nova-log-q:hover { text-decoration-color: currentColor; }
+  & .nova-log-what p { margin: 0.35rem 0 0; font: 400 1rem/1.5 var(--f-read); color: var(--ink-2); }
+  & .nova-log-more { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; margin-bottom: -0.6rem; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--blue-ink); }
+  & .nova-log-more span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+  & .nova-log-more:hover span { text-decoration-color: currentColor; }
+  & .nova-log-when { display: flex; align-items: center; gap: 1.25rem; min-height: 2.1rem; }
+  & .nova-log-when time { font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink); white-space: nowrap; }
+
+  /* ── A sheet ───────────────────────────────────────────────────────────── */
+
+  & .nova-sheet {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem clamp(2rem, 4vw, 4rem); align-items: start;
+    margin-top: clamp(4rem, 8vw, 6.5rem); padding-top: 1.6rem; border-top: 1.5px solid var(--ink);
+  }
+  & .nova-sheet > h2 {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55em;
+    max-width: none; margin: 0; padding: 0; border: 0;
+    font-size: clamp(1.625rem, 3.3vw, 2.625rem); line-height: 1.1;
+  }
+  & .nova-no { color: var(--blue-ink); }
+  & .nova-dot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: pre; }
+  & .nova-q { max-width: 22em; text-wrap: balance; }
+  & .nova-body { min-width: 0; max-width: var(--measure); }
+  /* The opening paragraph carries the result, so it is set as the lede. */
+  & .nova-body > p:first-child { font-size: 1.25rem; line-height: 1.6; }
+  & .nova-body td[style*="right"] { white-space: nowrap; }
+  & .nova-total td { border-bottom: 1.5px solid var(--ink); color: var(--ink); font-weight: 900; }
+  & .nova-back { margin: 2.25rem 0 0; }
+  & .nova-back a { text-decoration: none; }
+  & .nova-up { display: inline-flex; transform: rotate(180deg); }
+  & .nova-back .go:hover .i { transform: translateY(3px); }
+
+  & .nova-side { min-width: 0; font: 500 var(--t-label)/1.3 var(--f-form); }
+  & .nova-tblock .stamp { margin-block: -0.1rem; }
+  & .nova-toc { display: none; }
+  & .nova-toc ol { margin: 0; padding: 0; list-style: none; }
+  & .nova-toc li { margin: 0; padding: 0; }
+
+  @media (min-width: 1000px) {
+    & .nova-mast { grid-template-columns: auto minmax(0, 1fr) minmax(0, 21rem); }
+    & .nova-review { grid-column: auto; }
+    & .nova-sheet:not([data-framed-rail]) { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); }
+    & .nova-sheet > h2 { grid-column: 1 / -1; }
+    & .nova-sheet:not([data-framed-rail]) > .nova-side { grid-column: 2; grid-row: 2; position: sticky; top: 7rem; display: grid; gap: 1.75rem; max-height: calc(100vh - 8.5rem); overflow-y: auto; scrollbar-width: thin; }
+    & .nova-sheet:not([data-framed-rail]) > .nova-body { grid-column: 1; grid-row: 2; }
+    & .nova-sheet:not([data-framed-rail]) .nova-tblock { width: 100%; }
+    & .nova-toc { display: block; }
+    & .nova-toc a { color: var(--ink-2); text-decoration: none; }
+    & .nova-toc a[aria-current="location"] { color: var(--ink); }
+  }
+
+  /* ── The foot: Nova has a masthead, so the card is one line here ───────── */
+
+  & .read-signed { align-items: center; }
+  & .read-signed .sig-card { flex-direction: row; align-items: center; gap: 0.85rem; }
+  & .read-signed .sig-face { width: 2.75rem; height: 2.75rem; }
+  & .read-signed .sig-name, & .read-signed .sig-links { display: none; }
+  & .read-signed .sig-note { margin: 0; max-width: none; font: 500 var(--t-form)/1.45 var(--f-form); }
+  @media (min-width: 1000px) { & .read-signed { grid-template-columns: minmax(0, 1fr) 26rem; } & .read-signed .sig-note { white-space: nowrap; } }
+
+  /* ── Phone ─────────────────────────────────────────────────────────────── */
+
+  @media (max-width: 720px) {
+    & .nova-mast { grid-template-columns: minmax(0, 1fr); }
+    & .nova-face { width: 7.5rem; height: 7.5rem; }
+    & .nova-log li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; }
+    & .nova-log-no { grid-row: 1; align-self: center; }
+    & .nova-log-when { grid-row: 1; grid-column: 2; gap: 0.75rem; }
+    & .nova-log-what { grid-column: 1 / -1; }
+    & .nova-sheet > h2 { grid-template-columns: minmax(0, 1fr); }
+    & .nova-tblock { width: 100%; }
+    & .nova-body > p:first-child { font-size: 1.1875rem; }
+    /* Three short columns fit a phone; wider tables scroll inside their frame. */
+    & .table-scroll table[data-narrow] { min-width: 0; }
+    & .table-scroll table[data-narrow] :where(th, td):last-child { padding-right: 0; }
+  }
+}

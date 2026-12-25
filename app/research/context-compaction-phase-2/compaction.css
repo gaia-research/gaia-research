@@ -1,0 +1,142 @@
+/* The context compaction report, web first.
+   The component keeps its own state (view toggle, tabs, jump row): everything
+   here is presentation only. Scope: .compaction-client-container. */
+
+.reading [data-key="research/context-compaction-phase-2"] > .report-head { margin-bottom: 0; }
+.reading .compaction-client-container { min-width: 0; }
+
+/* ── Which form of the report: page or PDF ───────────────────────────────── */
+
+.reading .paper-format-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 2rem; margin: 0; padding: 1.1rem 0; border: 0; border-radius: 0; background: none; }
+.reading .paper-format-info { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.reading .paper-format-badge { padding: 0.28em 0.6em 0.3em; border: 1.5px solid var(--blue); border-radius: var(--r-chip); background: var(--blue-wash); color: oklch(0.42 0.19 258); font: 700 0.75rem/1.2 var(--f-form); letter-spacing: 0.02em; }
+.reading .paper-format-desc { font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
+.reading .paper-format-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.reading .paper-format-btn, .reading .paper-format-btn:last-child {
+  min-height: 2.75rem; margin: 0; padding: 0 1.1rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink-2);
+  font: 700 var(--t-label)/1 var(--f-form); transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+/* The report itself comes first, the PDF second. */
+.reading .paper-format-btn:first-of-type { order: 2; border-left: 0; border-radius: 0 var(--r-pill) var(--r-pill) 0; }
+.reading .paper-format-btn:last-of-type { order: 1; border-right: 1.5px solid var(--ink); border-radius: var(--r-pill) 0 0 var(--r-pill); }
+.reading .paper-format-btn:hover { background: var(--paper-under); color: var(--ink); }
+.reading .paper-format-btn.active { background: var(--ink); color: var(--paper); }
+.reading .paper-format-btn:focus-visible { position: relative; z-index: 1; }
+.reading .paper-format-download-link {
+  order: 3; display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: 1.1rem; padding: 0; border: 0; background: none; color: var(--blue-ink);
+  font: 700 var(--t-form)/1 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+}
+.reading .paper-format-download-link > span { display: inline-flex; align-items: center; gap: 0.35em; }
+.reading .paper-format-download-link:hover { background: none; color: var(--blue-ink); text-decoration-color: currentColor; }
+
+/* The PDF, when asked for. */
+.reading .pdf-embed-wrapper { padding-top: 1.1rem; border-top: 1.5px solid var(--ink); }
+.reading .pdf-embed-wrapper > div { flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0 !important; }
+.reading .pdf-embed-wrapper > div > span { font: 500 var(--t-label)/1.4 var(--f-form) !important; letter-spacing: 0 !important; color: var(--ink-2) !important; }
+.reading .pdf-embed-wrapper > div > a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1.2 var(--f-form) !important; color: var(--blue-ink) !important; text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 0.24em; }
+.reading .latex-pdf-frame { height: min(1050px, 85vh) !important; background: var(--paper-under) !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; box-shadow: none; }
+
+/* ── Four numbers ────────────────────────────────────────────────────────── */
+
+.reading .compaction-client-container .fig-stats { margin: 0 0 clamp(2rem, 4vw, 3rem) !important; }
+.reading .compaction-client-container .fig-stat-val { white-space: nowrap; font-size: clamp(1.25rem, 2.6vw, 2.125rem); font-variant-numeric: proportional-nums; }
+.reading .compaction-client-container .fig-stat-sub { font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
+
+/* ── Tabs: the three readings ────────────────────────────────────────────── */
+
+.reading .report-tabs { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.25rem; margin: 0; padding: 0; border-bottom: 1.5px solid var(--ink); }
+.reading .report-tab-btn {
+  display: inline-flex; align-items: baseline; align-content: center; flex-wrap: wrap; gap: 0.2rem 0.6rem; min-height: 3rem; margin: 0; padding: 0.8rem 1.1rem;
+  border: 1.5px solid transparent; border-bottom: 0; border-radius: var(--r-chip) var(--r-chip) 0 0; background: none; color: var(--ink-2); text-align: left;
+  font: 700 var(--t-form)/1.2 var(--f-form); transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+.reading .report-tab-btn:hover { background: var(--paper-under); color: var(--ink); border-color: transparent; }
+.reading .report-tab-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.reading .report-tab-badge, .reading .report-tab-btn.active .report-tab-badge { padding: 0; border-radius: 0; background: none; font: 500 0.75rem/1.2 var(--f-form); color: var(--ink-3); }
+.reading .report-tab-btn.active .report-tab-badge { color: oklch(0.86 0.02 290); }
+@media (max-width: 760px) {
+  .reading .report-tabs { flex-direction: column; gap: 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); overflow: hidden; }
+  .reading .report-tab-btn { justify-content: space-between; width: 100%; border: 0; border-radius: 0; }
+  .reading .report-tab-btn + .report-tab-btn { border-top: 1px solid var(--rule); }
+  .reading .report-tab-btn:focus-visible { outline-offset: -4px; }
+}
+
+/* ── Jump list: a contents table; on a wide sheet it rides in the margin ─── */
+
+.reading .report-jump-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0 1.5rem; margin: 1.5rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.reading .report-jump-label { grid-column: 1 / -1; margin: 0; padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--ink); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
+.reading .report-jump-pill {
+  min-height: 2.75rem; padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--ink-2); text-align: left; white-space: normal;
+  font: 500 0.875rem/1.35 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; text-decoration-color: transparent;
+  transition: color var(--d-1) var(--ease), text-decoration-color var(--d-1) var(--ease);
+}
+.reading .report-jump-pill:hover { background: none; border-color: var(--rule); color: var(--ink); text-decoration-color: currentColor; }
+.reading .report-jump-pill:active { color: var(--pink-deep); }
+@media (min-width: 1120px) {
+  .reading .web-single-column-container { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; column-gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .reading .web-single-column-container > * { grid-column: 1; min-width: 0; }
+  .reading .web-single-column-container > :is(.fig-stats, .report-tabs) { grid-column: 1 / -1; }
+  .reading .web-single-column-container > .report-jump-nav {
+    grid-column: 2; grid-row: 3 / span 4; align-self: start; position: sticky; top: calc(var(--bar-stuck) + 1rem); grid-template-columns: minmax(0, 1fr);
+    max-height: calc(100vh - 8rem); overflow-y: auto; margin-top: clamp(2rem, 4vw, 3rem); scrollbar-width: thin;
+  }
+  .reading .report-jump-pill { min-height: 2.25rem; }
+}
+@media (pointer: coarse) { .reading .report-jump-pill { min-height: 2.75rem; } }
+
+/* ── The report ──────────────────────────────────────────────────────────── */
+
+.reading .web-single-column-container > .report-body { padding-top: clamp(2rem, 4vw, 3rem); }
+.reading .web-single-column-container :is(.report-h2-anchor, .report-h3-anchor) { scroll-margin-top: 6.75rem; }
+.reading .web-single-column-container .report-body > blockquote:first-child { max-width: none; padding: clamp(1.25rem, 3vw, 2rem); background: var(--blue-wash); }
+.reading .web-single-column-container .report-body > blockquote:first-child > * { max-width: 44rem; }
+/* The abstract is set in italics from end to end in the source; upright reads better at this length. */
+.reading .web-single-column-container .report-body > blockquote:first-child em { font-style: normal; }
+.reading .report-divider { display: flex; align-items: center; gap: 1rem; margin: clamp(3rem, 6vw, 5rem) 0 0; }
+.reading .report-divider hr { flex: 1; order: 2; height: 1.5px; margin: 0; border: 0; background: var(--ink); }
+.reading .report-divider span { padding: 0.28em 0.6em 0.3em; border: 1.5px solid var(--ink); border-radius: var(--r-chip); background: var(--yellow); font: 700 0.75rem/1.3 var(--f-form); color: var(--ink); }
+
+/* Tables: a timesheet that scrolls inside its own frame, first column held. */
+.reading .web-single-column-container .academic-table-container { margin: 1.9em 0; border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; background: none; }
+.reading .web-single-column-container .academic-paper-table { font: 500 0.875rem/1.4 var(--f-form); font-variant-numeric: tabular-nums; }
+.reading .web-single-column-container .academic-paper-table :is(th, td) { padding: 0.65rem 1.35rem 0.7rem 0; border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--ink-2); vertical-align: top; }
+.reading .web-single-column-container .academic-paper-table th { border-bottom: 1.5px solid var(--ink); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
+.reading .web-single-column-container .academic-paper-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); color: var(--ink); }
+.reading .web-single-column-container .academic-paper-table tbody tr:hover td { background: var(--paper-under); color: var(--ink); }
+
+/* Terminal drawings keep their columns: they scroll, they never wrap. */
+.reading .web-single-column-container .pre-scroll-container { margin: 1.75em 0; overflow: visible !important; }
+.reading .web-single-column-container .pre-scroll-container pre { margin: 0; line-height: 1.35; }
+.reading .web-single-column-container .pre-scroll-container pre code { white-space: pre !important; overflow-wrap: normal !important; word-break: normal !important; }
+
+/* ── The three charts ────────────────────────────────────────────────────── */
+
+.reading .academic-visual-figure { max-width: 61rem; margin: 2.5em 0 !important; }
+.reading .academic-visual-figure > div { padding: 0.75rem !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; background: var(--paper) !important; overflow-x: auto; }
+.reading .academic-visual-figure svg { min-width: 47rem; }
+.reading .academic-visual-figure svg > rect[width="720"] { fill: var(--paper); }
+.reading .academic-visual-figure svg text { font-family: var(--f-form); font-weight: 500; fill: var(--ink-2); }
+.reading .academic-visual-figure svg text[font-size="14"] { font-weight: 900; fill: var(--ink); }
+.reading .academic-visual-figure svg text:is([font-size="9"], [font-size="10"]) { font-size: 11px; }
+.reading .academic-visual-figure svg text:is([font-weight="700"], [font-weight="600"]) { font-weight: 700; fill: var(--ink); }
+.reading .academic-visual-figure svg > line[stroke-dasharray="3 3"] { stroke: var(--rule); stroke-dasharray: none; }
+.reading .academic-visual-figure svg > line[stroke-width="1"] { stroke: var(--ink-3); }
+.reading .academic-visual-figure svg > line[stroke-dasharray="4 4"] { stroke: var(--ink-3); }
+.reading .academic-visual-figure svg > circle[stroke] { stroke: var(--ink); stroke-width: 1.5; }
+/* Labels printed over lines keep a paper edge so they stay readable. */
+.reading .academic-visual-figure svg > text { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.reading .academic-visual-figure figcaption { max-width: 46rem; margin: 0.7rem 0 0 !important; font: 500 var(--t-label)/1.5 var(--f-form) !important; color: var(--ink-2) !important; text-align: left !important; }
+
+/* Figure 1. The value labels sit clear of the two lines; no mark moves. */
+.reading .academic-visual-figure svg:has(> rect[x="270"]) > rect[x="270"] { fill: var(--blue-wash); stroke: var(--blue-soft); }
+.reading .academic-visual-figure svg:has(> rect[x="270"]) > text[font-size="9"] { fill: var(--pink-deep); font-weight: 700; }
+.reading .academic-visual-figure svg:has(> rect[x="270"]) > text:is([y="84"], [x="420"]) { fill: oklch(0.45 0.19 258); }
+.reading .academic-visual-figure svg:has(> rect[x="270"]) > text[y="84"] { stroke: var(--blue-wash); }
+.reading .academic-visual-figure svg:has(> rect[x="270"]) > text:is([y="207"], [y="199"], [y="214"], [y="227"], [y="230"]) { transform: translateY(27px); }
+/* Figure 2. The highlighted tier is pink, the fit is the blue line. */
+.reading .academic-visual-figure svg > text[x="575"][y="94"] { fill: var(--pink-deep); transform: translateX(-72px); }
+.reading .academic-visual-figure svg > text[x="300"][y="264"] { transform: translateY(-14px); }
+.reading .academic-visual-figure svg > text[x="445"][y="226"] { transform: translateY(38px); }
+.reading .academic-visual-figure svg > text[x="610"][y="212"] { transform: translateX(-26px); }
+/* Figure 3. The surcharge notes step off the $40 gridline they were printed on. */
+.reading .academic-visual-figure svg > text[x="560"]:not([y="308"]) { transform: translateX(9px); }
