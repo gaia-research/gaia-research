@@ -27,7 +27,8 @@ command -v jq >/dev/null || { echo "need jq"; exit 2; }
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SH_DIR="${SKILL_HEAVEN_DIR:-$HOME/Documents/gaia-skill-heaven}"
 SH_BIN="$SH_DIR/packages/core/bin/skill-zero.mjs"
-IMPECCABLE="$REPO_ROOT/.agents/skills/impeccable"
+# Pinned fixture, not the live tooling copy: see __fixtures__/README.md.
+IMPECCABLE="$REPO_ROOT/scripts/hell-heaven-bench/__fixtures__/impeccable-3.9.1"
 # Sonnet at low reasoning is the owner's preferred probe model: haiku
 # under-reports its own skill listing (a self-report flake that falsified the
 # 2026-07-21 gate-(a) pass). Override with MODEL=/EFFORT= if cost-constrained.
