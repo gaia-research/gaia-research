@@ -206,11 +206,12 @@
   .apb-walk-inspector-copy p { margin: 0.6rem 0 0; font: 400 1rem/1.6 var(--f-read); color: var(--ink); }
   .apb-walk-guard { font: 500 0.875rem/1.5 var(--f-form) !important; }
   .apb-walk-guard b { font: 900 0.875rem/1.5 var(--f-form); color: var(--ink); }
+  .apb-walk-inspector { min-height: 12.1rem; }
   .apb-walk-artifact { gap: 0.5rem; }
   .apb-walk-artifact-label { font: 700 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
   .apb-walk-artifact pre { padding: 0.85rem 0.95rem; border: var(--frame); border-radius: var(--r-chip); background: var(--paper); font: 400 0.875rem/1.6 var(--f-code); }
   .apb-walk-artifact pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .apb-walk-jump { display: inline-flex; align-items: center; min-height: 2.75rem; border: 0; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; }
+  .apb-walk-jump { display: inline-flex; align-items: center; min-height: 2.75rem; border: 0; font: 700 var(--t-form)/1.3 var(--f-form); color: oklch(0.47 0.2 258); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; }
   .apb-walk-never { padding-top: 0.85rem; border-top: 1px solid var(--rule); font: 500 var(--t-form)/1.5 var(--f-form); color: var(--ink-2); }
   .apb-walk-never b { font-weight: 900; color: var(--ink); }
 
@@ -264,6 +265,7 @@
   .apb-pair .apb-path-label { order: 5; margin: 0.8rem 0 0; }
   .apb-pair p:not(.apb-path-label) { max-width: 38em; margin: 0.75rem 0 0; font: 400 1.0313rem/1.6 var(--f-read); color: var(--ink-2); }
   .apb-pair-actions { gap: 0.35rem; }
+  .apb-pair .apb-textlink { color: oklch(0.47 0.2 258); }
   .apb-source { margin: 1.5rem 0 0; padding: 0; border: 0; font: 500 var(--t-label)/1.55 var(--f-form); color: var(--ink-3); }
   .apb-source a { border: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -317,6 +319,8 @@
     .apb-walk-tab { min-height: 3.25rem; padding: 0.6rem 1rem; }
     .apb-walk-tab + .apb-walk-tab { border-left: 0; border-top: 1px solid var(--rule); }
     .apb-walk-stage { padding: 1.1rem 1rem 1rem; }
+    .apb-walk-tagline { min-height: 4.65em; }
+    .apb-walk-inspector { align-content: start; min-height: 29.5rem; }
     .apb-continuity li { grid-template-columns: minmax(0, 1fr); }
     .apb-continuity .apb-ask { padding: 1rem 0 0; }
     .apb-continuity .apb-answer { padding: 0.35rem 0 1.1rem; border: 0; }
@@ -334,6 +338,10 @@
     .apb-table table[data-stack] tbody :is(td, th)::before { margin: 0; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--ink-3); }
     .apb-table table[data-stack] tbody > tr > :first-child { font: 900 1.0625rem/1.35 var(--f-form); background: none; }
     .apb-prefs li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  }
+  @media (max-width: 380px) {
+    .apb-walk-tagline { min-height: 6.2em; }
+    .apb-walk-inspector { min-height: 33.25rem; }
   }
   @media (max-width: 640px) {
     .apc-head { padding: 0.8rem 0.75rem; }

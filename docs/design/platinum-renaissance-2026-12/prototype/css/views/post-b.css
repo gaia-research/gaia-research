@@ -50,14 +50,19 @@
   svg text:not([font-weight]) { font-weight: 500; }
   /* The paper is the figure's own; a second rounded panel inside the frame is noise. */
   .blog-figure-chart svg > rect:first-of-type:is([width="820"], [width="960"], [width="1100"], [width="980"]) { fill: none; stroke: none; }
-  svg text[fill="#006ddd"] { fill: var(--tx-blue); }
-  svg text[fill="#f5489c"] { fill: var(--tx-pink); }
-  svg text[fill="#007e46"] { fill: var(--tx-green); }
-  svg text[fill="#d42320"] { fill: var(--tx-red); }
-  svg text[fill="#c88100"] { fill: var(--tx-amber); }
+  /* The hook names each drawing's colour families; each job has one tone. */
+  svg [data-ink="blue"] { fill: var(--blue); }        svg [data-line="blue"] { stroke: var(--blue); }
+  svg [data-ink="pink"] { fill: var(--pink); }        svg [data-line="pink"] { stroke: var(--pink); }
+  svg [data-ink="green"] { fill: var(--fig-green); }  svg [data-line="green"] { stroke: var(--fig-green); }
+  svg [data-ink="red"] { fill: var(--fig-red); }      svg [data-line="red"] { stroke: var(--fig-red); }
+  svg [data-ink="amber"] { fill: var(--fig-amber); }  svg [data-line="amber"] { stroke: var(--fig-amber); }
+  svg text[data-ink="blue"] { fill: var(--tx-blue); }
+  svg text[data-ink="pink"] { fill: var(--tx-pink); }
+  svg text[data-ink="green"] { fill: var(--tx-green); }
+  svg text[data-ink="red"] { fill: var(--tx-red); }
+  svg text[data-ink="amber"] { fill: var(--tx-amber); }
   svg text[fill="#9eacbf"] { fill: var(--ink-3); }
   svg rect[stroke="#c4d3e3"] { stroke: var(--fig-rule-strong); }
-  svg rect[fill="#f2e9ff"] { fill: var(--pink-wash); }
   .fig-mark { fill: none; stroke: var(--tx-red); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .fig-mark[data-tone="good"] { stroke: var(--tx-green); }
   .fig-halo, .fig-halo-band { paint-order: stroke; stroke-width: 5px; stroke-linejoin: round; stroke: var(--paper); }
@@ -83,10 +88,10 @@
 .legacy [data-key="blog/skill-evaluator-vs-skillopt"] {
   .table-scroll-container td:not(:last-child) { white-space: nowrap; }
   svg rect[width="370"]:is([height="38"], [height="40"]) { display: none; }
-  svg[viewBox="0 0 820 370"] rect[width="370"][stroke="#006ddd"] { fill: var(--blue-wash); }
-  svg[viewBox="0 0 820 370"] rect[width="370"][stroke="#f5489c"] { fill: var(--pink-wash); }
-  svg rect[stroke="#8851d1"] { stroke: var(--ink-2); }
-  svg text[fill="#8851d1"] { fill: var(--ink); }
+  svg[viewBox="0 0 820 370"] rect[width="370"][data-line="blue"] { fill: var(--blue-wash); }
+  svg[viewBox="0 0 820 370"] rect[width="370"][data-line="pink"] { fill: var(--pink-wash); }
+  svg rect[data-line="violet"] { stroke: var(--ink-2); }
+  svg text[data-ink="violet"] { fill: var(--ink); }
 }
 
 /* ── Agent Plugins: nine quotations, so quotations are lines, not boxes ───── */
@@ -109,8 +114,8 @@
 .legacy [data-key="blog/rumination-index"] {
   svg rect[width="4"] { display: none; }
   svg rect[width="360"][height="120"], svg rect[width="310"][height="54"] { fill: var(--paper-under); stroke: var(--blue); stroke-width: 1.25; }
-  svg rect[width="360"]:has(+ rect[fill="#f5489c"]), svg rect[width="310"]:has(+ rect[fill="#f5489c"]) { stroke: var(--pink); }
-  svg rect[width="360"]:has(+ rect[fill="#d42320"]) { stroke: var(--fig-red); }
+  svg rect[width="360"]:has(+ rect[data-ink="pink"]), svg rect[width="310"]:has(+ rect[data-ink="pink"]) { stroke: var(--pink); }
+  svg rect[width="360"]:has(+ rect[data-ink="red"]) { stroke: var(--fig-red); }
   svg rect[width="280"], svg rect[width="170"] { fill: var(--paper-under); }
   svg line[stroke="#ecf1f6"] { stroke: var(--rule); }
   svg text[font-weight="800"][x="75"] { fill: var(--paper); } /* sits on the solid blue bar */
@@ -120,10 +125,10 @@
 
 .legacy [data-key="blog/claude-5-system-prompt-shrink"] {
   svg rect[width="8"] { display: none; }
-  svg rect[stroke="#8851d1"] { stroke: var(--ink-2); }
-  svg text[fill="#8851d1"] { fill: var(--ink-2); }
-  svg[viewBox="0 0 760 330"] rect[stroke="#f5489c"] { stroke: var(--violet); fill: var(--violet-wash); }
-  svg[viewBox="0 0 760 330"] text[fill="#f5489c"] { fill: oklch(0.45 0.19 300); }
+  svg rect[data-line="violet"] { stroke: var(--ink-2); }
+  svg text[data-ink="violet"] { fill: var(--ink-2); }
+  svg[viewBox="0 0 760 330"] rect[data-line="pink"] { stroke: var(--violet); fill: var(--violet-wash); }
+  svg[viewBox="0 0 760 330"] text[data-ink="pink"] { fill: oklch(0.45 0.19 300); }
 }
 
 /* ── Agent radar: the tuned skill is the point, the baseline is the pencil ── */
@@ -177,14 +182,14 @@
   .blog-arbor-svg { border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); }
   svg > rect:first-of-type { fill: none; }
   svg .fig-repeat { display: none; }
-  svg text[fill="#f2e9ff"] { fill: var(--ink); }
-  svg circle[fill="#fef2c5"] { stroke: var(--gold); }
-  svg circle[fill="#92c3f2"] { fill: var(--blue-wash); stroke: var(--blue); }
+  svg g > circle[r="48"] ~ text { fill: var(--ink); }
+  svg circle[cx="190"] { stroke: var(--gold); }
+  svg circle[cx="810"] { fill: var(--blue-wash); stroke: var(--blue); }
   svg circle[r="62"] { fill: var(--paper); stroke: var(--ink); }
   svg circle[r="48"] { fill: var(--paper); stroke: var(--blue); }
   svg g:last-of-type > circle[r="48"] { fill: var(--pink); stroke: var(--ink); }
   svg path { stroke: var(--ink-3); stroke-width: 2.5; }
-  svg text[fill="#562c8b"] { fill: var(--tx-pink); }
+  svg text[data-ink="violet"] { fill: var(--tx-pink); }
   @media (max-width: 52rem) {
     .blog-post-body .blog-arbor-mobile { gap: 0; padding: 0.35rem 1.1rem; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--paper); font: 500 0.9375rem/1.4 var(--f-form); }
     .blog-arbor-mobile li { gap: 0.15rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
@@ -214,9 +219,9 @@
   .scout-scroll svg > rect:first-child { fill: none; }
   .scout-scroll svg text { opacity: 1; }
   /* B is the plain baseline, D the finished funnel: grey and ink, not a sibling's violet. */
-  svg:not(.scout-tradeoff) circle[fill="#4d4b5b"] { fill: #9eacbf; }
-  svg:not(.scout-tradeoff) circle[fill="#8851d1"] { fill: var(--ink); }
-  svg:not(.scout-tradeoff) text[fill="#8851d1"] { fill: var(--ink); }
+  svg:not(.scout-tradeoff) circle:not([data-ink]) { fill: #9eacbf; }
+  svg:not(.scout-tradeoff) circle[data-ink="violet"] { fill: var(--ink); }
+  svg:not(.scout-tradeoff) text[data-ink="violet"] { fill: var(--ink); }
 
   .blog-post-body > .scout-install { margin: 3rem 0 0 !important; padding: 1.2rem 1.35rem 1.4rem !important; border: 1.5px solid var(--ink) !important; border-radius: var(--r-sheet) !important; background: var(--pink-wash) !important; }
   .scout-install .signal { display: none; }

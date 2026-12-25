@@ -88,7 +88,7 @@
 }
 .legacy .blog-post-subtitle { margin: 0; font: 900 clamp(1.125rem, 1.8vw, 1.4375rem)/1.3 var(--f-form); color: var(--ink); max-width: 30em; }
 .legacy .blog-post-summary { margin: 0; max-width: 36em; font: 400 clamp(1.0625rem, 1.45vw, 1.3125rem)/1.56 var(--f-read); color: var(--ink-2); text-wrap: pretty; }
-.legacy .blog-post-summary a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.legacy .blog-post-summary a { color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
 .read-block { display: grid; gap: 0.9rem; justify-items: start; align-content: start; }
 @media (min-width: 900px) {
   .legacy .blog-post-head { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21.5rem); }
@@ -146,7 +146,7 @@
 .legacy .report-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin: 0; }
 .legacy .report-links a {
   display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.25rem;
-  font: 700 var(--t-form)/1.2 var(--f-form); color: var(--blue); border: 0;
+  font: 700 var(--t-form)/1.2 var(--f-form); color: var(--blue-ink); border: 0;
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
 }
 .legacy .report-links a:hover { text-decoration-color: currentColor; }
@@ -225,8 +225,13 @@
 /* Prose keeps the measure; figures, tables and code may use the whole column. */
 .legacy .report-body > :where(p, ul, ol, h2, h3, h4, h5, blockquote, hr, dl),
 .legacy .blog-post-body > :where(p, ul, ol, h2, h3, h4, h5, blockquote, hr, dl) { max-width: var(--measure); }
-.legacy .report-body p, .legacy .blog-post-body p { margin: 0 0 1.25em; text-wrap: pretty; color: inherit; font: inherit; }
-.legacy .report-body li, .legacy .blog-post-body li { color: inherit; }
+/* :where keeps these below a classed paragraph (a figure note, a caption). */
+.legacy :where(.report-body, .blog-post-body) p { margin: 0 0 1.25em; text-wrap: pretty; color: inherit; font: inherit; }
+.legacy :where(.report-body, .blog-post-body) li { color: inherit; }
+/* The old sheet pinned the post body's width with !important. */
+.legacy .blog-post-body { max-width: none !important; }
+/* A formula alone on its line scrolls inside the line instead of widening a phone page. */
+.legacy :where(.report-body, .blog-post-body) p:has(> .katex:only-child) { overflow-x: auto; overflow-y: hidden; }
 .legacy .report-body strong, .legacy .blog-post-body strong { font-weight: 600; color: var(--ink); }
 .legacy .report-body em, .legacy .blog-post-body em { font-style: italic; color: inherit; }
 
@@ -248,12 +253,12 @@
 .legacy .report-body hr + h2, .legacy .blog-post-body hr + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
 
 .legacy .report-body a, .legacy .blog-post-body a {
-  color: var(--blue); border: 0;
+  color: var(--blue-ink); border: 0;
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
   transition: text-decoration-color var(--d-1) var(--ease);
 }
-.legacy .report-body a:hover, .legacy .blog-post-body a:hover { text-decoration-color: currentColor; color: var(--blue); }
+.legacy .report-body a:hover, .legacy .blog-post-body a:hover { text-decoration-color: currentColor; color: var(--blue-ink); }
 /* A citation of a ledger entry carries that entry's stamp where there is no rail to tether it to. */
 .legacy a.cites-ledger::after {
   content: attr(data-ledger); display: inline-block; margin-left: 0.4em; padding: 0.05em 0.4em 0.1em; vertical-align: 0.1em;
@@ -313,7 +318,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
 }
 .legacy .report-body figure, .legacy .blog-post-body figure { margin: 2.25em 0; }
 .legacy .report-body figcaption, .legacy .blog-post-body figcaption { margin-top: 0.7rem; font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-3); text-align: left; }
-.legacy .report-body figcaption a, .legacy .blog-post-body figcaption a { color: var(--blue); }
+.legacy .report-body figcaption a, .legacy .blog-post-body figcaption a { color: var(--blue-ink); }
 
 /* Math */
 .legacy .katex { font-size: 1.06em; }
@@ -350,7 +355,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
   margin: 2.5em 0; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); overflow: hidden;
   background: var(--paper);
 }
-.legacy .blog-post-figure svg, .legacy .blog-figure svg { display: block; width: 100%; height: auto; }
+.legacy .blog-post-figure svg:not(.i), .legacy .blog-figure svg:not(.i) { display: block; width: 100%; height: auto; }
 .legacy .blog-figure figcaption, .legacy .blog-post-figure figcaption {
   margin: 0; padding: 0.7rem 1rem 0.75rem; border-top: 1px solid var(--rule); background: var(--paper);
   font: 500 var(--t-label)/1.5 var(--f-form); color: var(--ink-2);
@@ -411,7 +416,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
 .legacy .report-video { margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
 .legacy .report-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); background: var(--night); }
 .legacy .report-video figcaption { margin-top: 0.7rem; max-width: 46rem; font: 500 var(--t-label)/1.55 var(--f-form); color: var(--ink-2); }
-.legacy .report-video figcaption a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; border: 0; }
+.legacy .report-video figcaption a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 0.2em; border: 0; }
 
 /* ── Copy-a-command strip ────────────────────────────────────────────────── */
 
@@ -441,7 +446,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem;
 }
 .legacy .report-foot p { flex: 1 1 24rem; margin: 0; max-width: 42rem; font: 400 1rem/1.6 var(--f-read); color: var(--ink-2); }
-.legacy .report-foot p a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+.legacy .report-foot p a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .legacy .blog-post-foot a:not(.button) {
   display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75rem;
   font: 700 var(--t-form)/1.2 var(--f-form); color: var(--ink); border: 0;
@@ -492,7 +497,7 @@ html[data-light="off"] .legacy a.cites-ledger::after { display: none; }
 .sig-name span { display: block; margin-top: 0.3rem; font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink-2); }
 .sig-note { margin: 0.65rem 0 0; max-width: 30em; font: 400 1rem/1.6 var(--f-read); color: var(--ink); }
 .sig-links { margin: 0.6rem 0 0; }
-.sig-links .go { color: var(--blue); }
+.sig-links .go { color: var(--blue-ink); }
 .sig-review { transform: rotate(-0.6deg); max-width: 26rem; }
 .sig-review .stamp { background: var(--paper); font-size: 0.6875rem; }
 .sig-reviewer { margin: 0.55rem 0 0.4rem; font: 900 1rem/1.25 var(--f-form); }

@@ -82,18 +82,32 @@ const DOCKED_VIEWS = new Set(["labs-context-diet", "labs-infinite-skill-craft", 
 // everywhere except the home page, where the hero hands off to her.
 const isPhone = () => window.matchMedia("(max-width: 700px)").matches;
 const shouldDock = (view) => DOCKED_VIEWS.has(view) || (isPhone() && view !== "home");
-let dockedByRoute = false;
+// Her own engine saves "minimised" in the browser. Whether this shell did the
+// docking is saved too, so a reload on another page brings her back, while a
+// visitor who tucked her away by hand stays undisturbed.
+const AUTO_DOCK_KEY = "gaia-proto:pet-auto-docked";
+const autoDocked = (on) => {
+  try {
+    if (on === undefined) return localStorage.getItem(AUTO_DOCK_KEY) === "1";
+    if (on) localStorage.setItem(AUTO_DOCK_KEY, "1"); else localStorage.removeItem(AUTO_DOCK_KEY);
+  } catch { /* private mode */ }
+  return on;
+};
 function dockCompanion(view) {
   const pet = document.querySelector(".gaia-web-pet");
   if (!pet) return;
   const docked = pet.dataset.minimized === "true";
   if (shouldDock(view)) {
-    if (!docked) { pet.querySelector(".gaia-web-pet__toggle")?.click(); dockedByRoute = true; }
-  } else if (docked && dockedByRoute) {
+    if (!docked) { pet.querySelector(".gaia-web-pet__toggle")?.click(); autoDocked(true); }
+  } else if (docked && autoDocked()) {
     pet.querySelector(".gaia-web-pet__mini")?.click();
-    dockedByRoute = false;
+    autoDocked(false);
   }
 }
+// A real press on her own controls is the visitor's choice: stop managing it.
+document.addEventListener("click", (e) => {
+  if (e.isTrusted && e.target.closest?.(".gaia-web-pet__toggle, .gaia-web-pet__mini")) autoDocked(false);
+}, true);
 
 // On a phone her first speech bubble waits until the reader has started to
 // scroll, so it never covers the top of a page as it loads.

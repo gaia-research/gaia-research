@@ -9,6 +9,11 @@ import { unframeCode } from "./guide.js";
 export default function hook(page) {
   unframeCode(page, ".apb-walk, .apb-prompt");
 
+  // The walkthrough rewrites this link's words, typed arrow included, so the
+  // shared pass that draws arrows is undone here to keep all three alike.
+  const jump = page.querySelector(".apb-walk-jump");
+  if (jump?.querySelector(".arrow-icon")) jump.textContent = `${jump.textContent.trim()} \u2193`;
+
   // The repository map explains the three layers, so it sits beside them.
   const map = page.querySelector(".apb-map");
   const layers = page.querySelector(".apb-layers");

@@ -26,7 +26,7 @@ const destination = (href) => {
   if (href.startsWith("/research")) return "";
   if (isExternal(href)) return `opens ${new URL(href).hostname}`;
   if (href.startsWith("/labs")) return "opens in Labs";
-  if (href.startsWith("/mcp")) return "opens the Gaia MCP page";
+  if (href.startsWith("/mcp")) return "opens the Gaia MCP page, which now says the standalone package is decommissioned";
   return "opens outside the ledger";
 };
 

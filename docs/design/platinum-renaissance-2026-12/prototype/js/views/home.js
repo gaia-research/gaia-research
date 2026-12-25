@@ -72,7 +72,7 @@ export default async function init(root, { islands }) {
       <li>
         <span class="ledger-list-title">${linkTo(e, esc(e.shortName ?? e.title))}</span>
         ${stamp(e.status)}
-        <span class="ledger-list-type">${esc(typeLabel(e.type))}</span>
+        <span class="ledger-list-type">${esc(typeLabel(e.type))}${e.href === "/mcp" ? ` <span class="anno drift-note">Status in the data is out of date: the page it opens says the standalone package is decommissioned.</span>` : ""}</span>
       </li>`,
     )
     .join("");

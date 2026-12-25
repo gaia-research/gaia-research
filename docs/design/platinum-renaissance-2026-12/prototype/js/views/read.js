@@ -37,10 +37,11 @@ const sentenceCase = (s) =>
 /** Read who the live page credits, from its own byline line. */
 function creditsFrom(text) {
   const withoutReview = text.replace(/Editorial review by[^·]*/i, "");
-  return {
-    nova: /\bNova\b/.test(withoutReview),
-    founder: /Marcus/.test(withoutReview),
-  };
+  const nova = /\bNova\b/.test(withoutReview);
+  const founder = /Marcus/.test(withoutReview);
+  // Where both are credited, the order of names is the live page's.
+  const founderFirst = nova && founder && withoutReview.indexOf("Marcus") < withoutReview.search(/\bNova\b/);
+  return { nova, founder, founderFirst };
 }
 
 const novaCredit = () => `
@@ -59,9 +60,12 @@ const reviewLine = () => `Marcus Tiongson, ${esc(reviewer.role.split(",")[0])}`;
 function bylineRows(credits) {
   let rows = "";
   if (credits.founder && !credits.nova) rows += `<dt>Written by</dt><dd class="by">${founderCredit()}</dd>`;
+  else if (credits.nova && credits.founder && credits.founderFirst) rows += `<dt>Written by</dt><dd class="by">${founderCredit()}</dd><dt>With</dt><dd class="by">${novaCredit()}</dd>`;
   else if (credits.nova && credits.founder) rows += `<dt>Written by</dt><dd class="by">${novaCredit()}</dd><dt>With</dt><dd class="by">${founderCredit()}</dd>`;
   else if (credits.nova) rows += `<dt>Written by</dt><dd class="by">${novaCredit()}</dd>`;
-  if (credits.nova) rows += `<dt>Editorial review</dt><dd>${reviewLine()}</dd>`;
+  // The review line is the standing rule for Nova's own pieces. Where the
+  // founder is the lead author there is no separate reviewer to name.
+  if (credits.nova && !credits.founderFirst) rows += `<dt>Editorial review</dt><dd>${reviewLine()}</dd>`;
   return rows;
 }
 
@@ -102,7 +106,7 @@ function signature(credits) {
 function drawArrows(scope) {
   const GLYPH = { "→": "arrow", "↗": "out", "↓": "down", "←": "back" };
   scope.querySelectorAll("a, .button").forEach((el) => {
-    if (el.closest("[data-live]")) return;
+    if (el.closest("[data-live], .apb-walk, [class*='omh-'], [class*='rlh-'], .oid-card")) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const texts = [];
     while (walker.nextNode()) texts.push(walker.currentNode);
@@ -131,7 +135,8 @@ function drawArrows(scope) {
 
 function frameCode(scope) {
   scope.querySelectorAll("pre").forEach((pre) => {
-    if (pre.closest(".code-block, [data-live], figure.copy-prompt, .cp-figure")) return;
+    // Code inside a stateful component belongs to that component.
+    if (pre.closest(".code-block, [data-live], figure.copy-prompt, .cp-figure, .oid-card, .apb-walk, .apb-prompt, [class*='omh-'], [class*='rlh-']")) return;
     if (pre.parentElement?.matches("[class*='copy'], [class*='terminal']")) return;
     const code = pre.querySelector("code");
     const lang = code?.className.match(/language-([\w-]+)/)?.[1] ?? "";
@@ -298,7 +303,7 @@ export default async function init(root, { params, route }) {
     const head = page.querySelector(".report-head");
     const authors = [...(head?.querySelectorAll(".report-meta div") ?? [])].find((d) => /Authors?/i.test(d.querySelector("dt")?.textContent ?? ""));
     const text = authors?.querySelector("dd")?.textContent ?? "";
-    credits = { nova: /\bNova\b/.test(text) || params.key === "research/nova-skill-evaluations", founder: /Marcus/.test(text) };
+    credits = { ...creditsFrom(text), nova: /\bNova\b/.test(text) || params.key === "research/nova-skill-evaluations" };
     if (head) head.dataset.framed = "true";
   }
 

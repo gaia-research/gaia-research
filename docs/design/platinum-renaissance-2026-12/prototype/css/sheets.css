@@ -5,7 +5,7 @@
 .sheet-pad { padding-block: var(--band); }
 .sheet.field-paper + .sheet.field-paper { border-top: 1.5px solid var(--ink); }
 .sheet em { font-style: normal; }
-.hot-blue { color: var(--blue); }
+.hot-blue { color: var(--blue-ink); }
 .hot-violet { color: var(--violet); }
 .hot-gold { color: var(--gold); }
 
@@ -410,3 +410,6 @@ a.system-sheet:hover, .system[data-lit="tree"] .system-sheet[data-site="tree"], 
   .sheet-head-side { justify-items: start; }
   .head-note { display: block; margin: 0.5rem 0 0; transform: rotate(-1.5deg); transform-origin: left; white-space: normal; }
 }
+
+/* A note in the working layer where the data and the page it leads to disagree. */
+.drift-note { display: block; margin-top: 0.25rem; font: 600 0.875rem/1.35 var(--f-note); color: var(--ink); }

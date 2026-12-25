@@ -52,7 +52,7 @@ a { color: inherit; text-decoration: none; }
 .t-read { font: 400 var(--t-body)/1.68 var(--f-read); text-wrap: pretty; }
 .t-lede { font: 400 clamp(1.0625rem, 1.5vw, 1.3125rem)/1.58 var(--f-read); color: var(--fg-2, var(--ink-2)); text-wrap: pretty; max-width: 34em; }
 .t-label { font: 500 var(--t-label)/1.35 var(--f-form); color: var(--fg-3, var(--ink-3)); }
-.t-note { font: 600 1.0625rem/1.4 var(--f-note); color: var(--blue); }
+.t-note { font: 600 1.0625rem/1.4 var(--f-note); color: var(--blue-ink); }
 .t-code, code, kbd, samp { font-family: var(--f-code); font-size: 0.92em; }
 .hot { color: var(--pink); }
 .field-milim .hot, .field-check .hot { color: inherit; }
@@ -62,7 +62,7 @@ a { color: inherit; text-decoration: none; }
 
 /* A link is a pencil line under the words. */
 .link, .prose a {
-  color: var(--link, var(--blue));
+  color: var(--link, var(--blue-ink));
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
@@ -76,7 +76,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex; align-items: center; gap: 0.5em;
   min-height: 2.75rem;
   font: 700 var(--t-form)/1.2 var(--f-form);
-  color: var(--link, var(--blue));
+  color: var(--link, var(--blue-ink));
 }
 .go .i { transition: transform var(--d-2) var(--ease); }
 .go:hover .i { transform: translateX(4px); }

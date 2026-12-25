@@ -279,6 +279,7 @@
   .guide-layout .report-body > hr { max-width: none; }
   .report-body > :is(p, ul, ol), .report-body > :is(ul, ol) li { color: var(--ink); }
   .report-body > :is(p, ul, ol) em { color: inherit; }
+  .report-body a > code, .report-body blockquote a { color: oklch(0.47 0.2 258); }
   .report-body li pre { font-family: var(--f-code); }
   /* A symbol and its subscript stay on one line. */
   .report-body :is(p, li, td) :is(.katex, .katex-html) { display: inline; white-space: normal; }

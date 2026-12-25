@@ -65,7 +65,7 @@ const staticImages = {
   setup(b) {
     b.onLoad({ filter: /\.(webp|png|jpe?g)$/ }, (args) => {
       const rel = relative(REPO, args.path).split("\\").join("/");
-      const url = rel.startsWith("assets/generated/") ? "generated/" + basename(rel) : rel;
+      const url = rel.startsWith("assets/generated/") ? "generated/" + rel.slice("assets/generated/".length) : rel;
       const size = args.path.endsWith(".webp") ? webpSize(args.path) : { width: 0, height: 0 };
       return { contents: `export default ${JSON.stringify({ src: url, ...size })};`, loader: "js" };
     });

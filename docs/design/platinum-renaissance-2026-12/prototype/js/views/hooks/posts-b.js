@@ -46,11 +46,35 @@ function ownIds(svg, n) {
   }).join(" "));
 }
 
-/** The recolour pass renames url(#arr-<hex>) but not the marker's id, so arrowheads vanish. */
+/** The colour family a typed hex belongs to, or null for ink, greys, paper and pale washes. */
+function family(hex) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex ?? "");
+  if (!m) return null;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b);
+  const c = max - Math.min(r, g, b);
+  if (c < 0.24) return null;
+  const h = 60 * (max === r ? ((g - b) / c + 6) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4);
+  return h < 20 || h >= 345 ? "red" : h < 70 ? "amber" : h < 180 ? "green" : h < 240 ? "blue" : h < 290 ? "violet" : "pink";
+}
+
+/** Name each colour's family on the element, so the stylesheet can pick the tone for its job. */
+function nameColours(svg) {
+  svg.querySelectorAll("[fill], [stroke]").forEach((n) => {
+    const fill = family(n.getAttribute("fill"));
+    const line = family(n.getAttribute("stroke"));
+    if (fill) n.dataset.ink = fill;
+    if (line) n.dataset.line = line;
+  });
+}
+
+/** Arrowheads are referenced by hex, and the recolour pass changes the reference but not the id. */
 function mendMarkers(svg) {
-  svg.querySelectorAll('marker[id^="arr-"]').forEach((m) => {
-    const fill = m.querySelector("[fill]")?.getAttribute("fill");
-    if (fill?.startsWith("#")) m.id = "arr-" + fill.slice(1);
+  const heads = [...svg.querySelectorAll('marker[id^="arr-"]')];
+  svg.querySelectorAll('[marker-end^="url(#arr-"]').forEach((line) => {
+    const want = family("#" + line.getAttribute("marker-end").slice(9, 15));
+    const head = heads.find((m) => m.querySelector("[data-ink]")?.dataset.ink === want);
+    if (head) line.setAttribute("marker-end", `url(#${head.id})`);
   });
 }
 
@@ -222,6 +246,7 @@ const inlineFigures = (page) =>
 function tuneFigures(page, key) {
   inlineFigures(page).forEach((svg, i) => {
     ownIds(svg, i);
+    nameColours(svg);
     mendMarkers(svg);
     liftSmallType(svg);
     FIGURES[key]?.[i]?.(svg);

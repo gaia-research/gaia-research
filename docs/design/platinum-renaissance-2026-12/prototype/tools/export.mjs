@@ -274,7 +274,7 @@ async function crawl(base, label, { extra = [] } = {}) {
   const basePath = new URL(base).pathname;
   const out = {
     paths: new Set(), outside: new Set(), failed: new Set(), errors: new Set(), external: new Set(),
-    console: new Set(), problems: [], actions: [], text: {}, links: new Set(), runs: 0,
+    console: new Set(), problems: [], actions: [], links: new Set(), cancelled: new Set(), leaving: new Set(), runs: 0,
   };
   const names = [...(await routes()), ...extra];
   const queue = SIZES.flatMap((size) => names.map((route) => ({ route, size })));
@@ -284,6 +284,7 @@ async function crawl(base, label, { extra = [] } = {}) {
     const context = await browser.newContext({ viewport: size.viewport, deviceScaleFactor: size.deviceScaleFactor });
     const page = await context.newPage();
     let inflight = 0, last = Date.now(), closing = false;
+    const answered = new Set();
     const idle = async () => {
       const start = Date.now();
       while (Date.now() - start < 12000) {
@@ -300,11 +301,17 @@ async function crawl(base, label, { extra = [] } = {}) {
     context.on("requestfinished", () => { inflight--; last = Date.now(); });
     context.on("requestfailed", (r) => {
       inflight--; last = Date.now();
-      if (!closing) out.failed.add(`${r.url().slice(0, 200)} ${r.failure()?.errorText} ${at}`);
+      if (closing) return;
+      const line = `${r.url().slice(0, 200)} ${r.failure()?.errorText} ${at}`;
+      // A browser drops a media transfer it has read enough of (or cannot
+      // decode). That is not a failure of the file if the server answered it.
+      const media = r.resourceType() === "media" && r.failure()?.errorText === "net::ERR_ABORTED" && answered.has(r.url());
+      (media ? out.cancelled : out.failed).add(line);
     });
     context.on("response", (res) => {
       const u = res.url();
       if (!own(u)) return;
+      if (res.status() < 400) answered.add(u);
       const path = decodeURIComponent(new URL(u).pathname);
       if (res.status() >= 400) out.errors.add(`${res.status()} ${path} ${at}`);
       else if (path.startsWith(basePath)) out.paths.add(path.slice(basePath.length) || "index.html");
@@ -323,29 +330,31 @@ async function crawl(base, label, { extra = [] } = {}) {
         }, null, { timeout: 45000 });
       }
       await idle();
+      await interact(route, page, idle, out);
       await scrollThrough(page);
       await idle();
-      await interact(route, page, idle, out);
       // Videos: ask for their first bytes, so the file itself is exercised.
       await page.evaluate(() => Promise.all([...document.querySelectorAll("video")].map((v) => new Promise((done) => {
         v.preload = "auto";
         if (v.readyState >= 1) return done();
         v.addEventListener("loadedmetadata", done, { once: true });
         setTimeout(done, 5000);
-        v.load();
+        // No v.load(): it would cancel the transfer that "preload" just began.
       }))));
       await idle();
       const state = await page.evaluate(() => ({
-        text: (document.getElementById("main") ?? document.body).textContent.length,
         broken: [...document.images].filter((i) => i.getAttribute("src") && i.complete && !i.naturalWidth).map((i) => i.getAttribute("src")),
         failedSheet: document.body.textContent.includes("This sheet failed to load"),
         links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))
           .filter((h) => !/^([a-z][a-z0-9+.-]*:|#|\/(?!reports\/|assets\/))/i.test(h)),
       }));
-      out.text[`${size.label} ${route}`] = state.text;
       for (const src of state.broken) out.problems.push(`broken image ${src} ${at}`);
       if (state.failedSheet) out.problems.push(`sheet failed to load ${at}`);
-      for (const h of state.links) out.links.add(new URL(h.replace(/^\//, ""), base).href.split("#")[0]);
+      for (const h of state.links) {
+        const url = new URL(h.replace(/^\//, ""), base).href.split("#")[0];
+        if (url.startsWith(base)) out.links.add(url);
+        else out.leaving.add(`"${h}" on ${route}`);
+      }
       out.runs++;
     } catch (err) {
       out.problems.push(`${at} ${err.message.split("\n")[0]}`);
@@ -366,7 +375,6 @@ async function crawl(base, label, { extra = [] } = {}) {
 
   // Local files the pages link to (opened only on a click) must exist too.
   for (const url of out.links) {
-    if (!url.startsWith(base)) continue;
     const res = await fetch(url, { method: "HEAD" });
     if (res.status >= 400) out.errors.add(`${res.status} ${new URL(url).pathname} [linked]`);
     else out.paths.add(decodeURIComponent(new URL(url).pathname).slice(basePath.length) || "index.html");
@@ -474,7 +482,7 @@ function rewrite() {
 
   // 3. No frame from another host before a click.
   for (const file of texts.filter((f) => posix(relative(SITE, f)).startsWith("build/"))) {
-    if (!readFileSync(file, "utf8").includes("latex-pdf-frame\",title:")) continue;
+    if (extname(file) !== ".js" || !readFileSync(file, "utf8").includes("latex-pdf-frame")) continue;
     patch(posix(relative(SITE, file)), 'useState)("pdf-embed")', 'useState)("web-view")',
       "compaction report starts on Web View; the PDF frame mounts only after its tab is clicked");
   }
@@ -566,8 +574,24 @@ async function verify() {
   server.closeAllConnections();
   server.close();
 
+  // Every video, downloaded whole from the export: same bytes as on disk.
+  for (const f of walk(SITE).filter((f) => [".mp4", ".webm"].includes(extname(f)))) {
+    const url = base + posix(relative(SITE, f));
+    const again = await staticServer();
+    const body = Buffer.from(await (await fetch(url)).arrayBuffer());
+    again.closeAllConnections();
+    again.close();
+    const ok = body.equals(readFileSync(f));
+    got.actions.push(`full download ${posix(relative(SITE, f))}: ${body.length} bytes, ${ok ? "identical" : "DIFFERENT"}`);
+    if (!ok) got.problems.push(`video differs: ${url}`);
+  }
+
   console.log(`\nverified ${got.routes} routes × ${SIZES.length} sizes = ${got.runs} completed page loads at ${base}`);
-  print("interactions", new Set(got.actions));
+  const actions = new Map();
+  for (const a of got.actions) actions.set(a, (actions.get(a) ?? 0) + 1);
+  print("interactions", [...actions].sort().map(([a, n]) => (n > 1 ? `${a} (at ${n} sizes)` : a)));
+  print("media transfers the browser cancelled after a good response", got.cancelled);
+  print("page links that point outside the export (not crawled)", new Set([...got.leaving].sort()));
   print("failed requests", got.failed);
   print("HTTP status >= 400", got.errors);
   print("console errors", got.console);
@@ -609,8 +633,13 @@ for (const url of [...new Set([...found.paths, ...scanned])].sort()) {
 }
 console.log(`assets outside the prototype: ${fromBoth} found by crawl and scan, ${fromCrawl} by crawl only, ${fromScan} by scan only`);
 print("referenced but excluded (PDF/TeX/map/over 30 MB)", excluded);
-print("referenced strings with no file on disk", missing);
+print("referenced strings with no file on disk", missing.filter((u) => !u.startsWith("build/")));
 
 rewrite();
 writeManifest();
+const changed = fingerprint() !== key;
 if (VERIFY) await verify();
+if (changed) {
+  console.log("WARNING: prototype files changed while this ran; run the export again.");
+  process.exitCode = 1;
+}

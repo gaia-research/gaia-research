@@ -125,6 +125,13 @@ export function transformSource(src, misses) {
   // 8. Typed colours.
   out = recolourAll(out, misses);
 
+  // 8b. Marker and gradient ids that are named after a colour ("arr-38bdf8")
+  //     follow that colour, so `url(#arr-${colour})` still finds its marker.
+  out = out.replace(/(\bid=)(["'])([\w-]*-)([0-9a-fA-F]{6})\2/g, (m, pre, q, stem, hex) => {
+    const to = mapHex(hex, null);
+    return to ? `${pre}${q}${stem}${to.slice(1)}${q}` : m;
+  });
+
   // 9. Colour typed on text takes its family's readable tone: SVG <text> and
   //    <tspan> fills, and `color` in style objects and inline CSS.
   const tone = (m, pre, hex) => pre + textTone("#" + hex);

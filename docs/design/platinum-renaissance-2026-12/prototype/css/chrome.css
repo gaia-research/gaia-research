@@ -170,7 +170,7 @@
   position: absolute; bottom: -7.5px; right: 22px; width: 12px; height: 12px; background: var(--paper);
   border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg);
 }
-.milim-bubble-link { color: var(--blue); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; pointer-events: auto; }
+.milim-bubble-link { color: var(--blue-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; pointer-events: auto; }
 .milim-bubble-link:hover { color: var(--pink-deep); }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
 
@@ -266,3 +266,7 @@
 
 /* On a phone the last line of the page stays clear of the docked companion. */
 @media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }
+@media (max-width: 700px) {
+  .gaia-web-pet__mini { width: 3.25rem; height: 3.25rem; }
+  .gaia-web-pet__mini-sprite { left: -1.75rem; top: -0.05rem; transform: scale(0.54); }
+}

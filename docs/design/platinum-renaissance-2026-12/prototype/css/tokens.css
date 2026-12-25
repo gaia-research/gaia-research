@@ -18,6 +18,7 @@
   --pink-deep: oklch(0.50 0.20 356);      /* pink that carries small text on paper */
   --pink-wash: oklch(0.945 0.036 352);    /* her sheet, pale */
   --blue: oklch(0.55 0.19 256);           /* eyes: the pencil line. Links, tethers, construction */
+  --blue-ink: oklch(0.50 0.19 256);       /* blue that carries small text on paper and on every wash (5:1 or better) */
   --blue-soft: oklch(0.80 0.085 248);     /* construction lines */
   --blue-wash: oklch(0.955 0.024 244);    /* the method sheet */
   --yellow: oklch(0.905 0.158 98);        /* star clips: the check sheet */
@@ -95,7 +96,7 @@
 
 /* Fields: a sheet printed on a colour owns its whole region, and everything on
    it is tinted from that colour rather than from neutral grey. */
-.field-paper   { --bg: var(--paper);       --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue); }
+.field-paper   { --bg: var(--paper);       --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue-ink); }
 .field-method  { --bg: var(--blue-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.05 262); --fg-3: oklch(0.47 0.07 258); --line: oklch(0.83 0.06 248); --link: oklch(0.47 0.2 258); }
 .field-check   { --bg: var(--yellow);      --fg: var(--ink); --fg-2: oklch(0.36 0.05 85);  --fg-3: oklch(0.42 0.07 85);  --line: var(--yellow-edge); --link: var(--ink); }
 .field-milim   { --bg: var(--pink);        --fg: var(--ink); --fg-2: oklch(0.27 0.06 350); --fg-3: oklch(0.26 0.07 352); --line: oklch(0.56 0.2 355); --link: var(--ink); }
