@@ -1,5 +1,10 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
 import Markdown from "react-markdown";
+import { CopyButton } from "@/components/CopyButton";
+import { Icon } from "@/components/Icon";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
+import { plainText } from "@/components/reading/prose";
 import novaAuthor from "@/content/authors/nova.json";
 import postMd from "@/content/blog/what-a-chatgpt-dot-can-do/post.md";
 import { chatgptDotsFieldGuide as post } from "@/data/blog";
@@ -53,22 +58,33 @@ const stages = [
 
 function DelegationFigure() {
   return (
-    <figure className="blog-post-figure" aria-labelledby="delegation-caption" style={{ margin: "2rem 0" }}>
-      <figcaption id="delegation-caption" style={{ color: "var(--ink)", fontWeight: 700, margin: "0 0 1rem" }}>
-        From a chat message to work you can check
-      </figcaption>
-      <ol style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr))", gap: ".65rem", padding: 0, listStyle: "none", margin: 0 }} role="list">
+    <figure className="blog-post-figure pa-steps" aria-labelledby="delegation-caption">
+      <figcaption id="delegation-caption">From a chat message to work you can check</figcaption>
+      <ol role="list">
         {stages.map(([label, detail], index) => (
-          <li key={label} style={{ margin: 0, padding: ".95rem", border: "1px solid var(--line)", borderRadius: ".6rem", background: "var(--surface-raised)", minWidth: 0 }}>
-            <span aria-hidden="true" style={{ display: "block", font: ".75rem var(--mono)", color: "var(--blue)", marginBottom: ".5rem" }}>
+          <li key={label}>
+            <span className="pa-step-n" aria-hidden="true">
               0{index + 1}
             </span>
-            <strong style={{ display: "block", color: "var(--ink)", marginBottom: ".25rem" }}>{label}</strong>
-            <span style={{ display: "block", fontSize: ".86rem", lineHeight: 1.5, color: "var(--muted)" }}>{detail}</span>
+            <strong>{label}</strong>
+            <span className="pa-step-text">{detail}</span>
           </li>
         ))}
       </ol>
     </figure>
+  );
+}
+
+/** The one quotation in this post is a prompt to paste. */
+function PastePrompt({ children }: { children?: ReactNode }) {
+  return (
+    <div className="code-block pa-prompt">
+      <div className="code-block-head">
+        <span>Prompt</span>
+        <CopyButton text={plainText(children).trim()} />
+      </div>
+      <blockquote>{children}</blockquote>
+    </div>
   );
 }
 
@@ -84,10 +100,18 @@ export default function DotFieldGuidePage() {
       plate={post.image}
       structuredData={structuredData}
       className="pa"
+      foot={
+        <Link className="button secondary" href="/blog">
+          Back to blog{" "}
+          <span className="arrow-icon">
+            <Icon name="arrow" />
+          </span>
+        </Link>
+      }
     >
       <Markdown>{intro.trim()}</Markdown>
-          <DelegationFigure />
-      <Markdown>{guide.trim()}</Markdown>
+      <DelegationFigure />
+      <Markdown components={{ blockquote: PastePrompt }}>{guide.trim()}</Markdown>
     </ArticleFrame>
   );
 }

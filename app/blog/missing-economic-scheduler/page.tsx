@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
 import marcusAuthor from "@/content/authors/marcus.json";
 import { missingEconomicSchedulerThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/missing-economic-scheduler/post.md";
@@ -86,22 +87,15 @@ function loadPost() {
   return postMd.split("\n").slice(4).join("\n").trim();
 }
 
-const figureStyle = { width: "100%", maxWidth: 560, margin: "2rem auto" };
-const svgStyle = { display: "block", width: "100%", height: "auto" };
-
 function EconomicSchedulerArchitectureSvg() {
   return (
-    <figure className="blog-post-figure">
-      <svg
-        viewBox="0 0 600 450"
-        role="img"
-        aria-labelledby="scheduler-arch-title scheduler-arch-desc"
-      >
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="scheduler-arch-title scheduler-arch-desc">
         <title id="scheduler-arch-title">Architectural Shift: Conversational Swarm vs. Economic Scheduler</title>
         <desc id="scheduler-arch-desc">
-          System diagram contrasting conversational LLM orchestrators that suffer from cold cache re-entries and bookkeeping overhead against an economic scheduler with global shared memory and deterministic verification.
+          System diagram contrasting conversational LLM orchestrators that suffer from cold cache re-entries and bookkeeping overhead
+          against an economic scheduler with global shared memory and deterministic verification.
         </desc>
-
 
         {/* Header */}
         <text x="300" y="34" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">
@@ -123,20 +117,32 @@ function EconomicSchedulerArchitectureSvg() {
 
           {/* Flow Nodes */}
           <rect x="20" y="60" width="130" height="52" rx="6" fill="var(--paper)" stroke="var(--rule)" />
-          <text x="85" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">Task Intake</text>
-          <text x="85" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Raw Issue</text>
+          <text x="85" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">
+            Task Intake
+          </text>
+          <text x="85" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+            Raw Issue
+          </text>
 
-          <path d="M 155 86 L 185 86" stroke="var(--fig-red)" strokeWidth="2" markerEnd="url(#arrow-red)" />
+          <path d="M 155 86 L 185 86" stroke="var(--fig-red)" strokeWidth="2" />
 
           <rect x="190" y="60" width="150" height="52" rx="6" fill="var(--fig-red)" fillOpacity="0.15" stroke="var(--fig-red)" />
-          <text x="265" y="84" textAnchor="middle" fill="var(--fig-red-deep)" fontSize="14" fontWeight="600">Frontier Lead LLM</text>
-          <text x="265" y="100" textAnchor="middle" fill="var(--fig-red-deep)" fontSize="13">Continuous Prefill</text>
+          <text x="265" y="84" textAnchor="middle" fill="var(--fig-red-deep)" fontSize="14" fontWeight="600">
+            Frontier Lead LLM
+          </text>
+          <text x="265" y="100" textAnchor="middle" fill="var(--fig-red-deep)" fontSize="13">
+            Continuous Prefill
+          </text>
 
           <path d="M 345 86 L 375 86" stroke="var(--fig-red)" strokeWidth="2" />
 
           <rect x="380" y="60" width="130" height="52" rx="6" fill="var(--paper)" stroke="var(--rule)" />
-          <text x="445" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">Chatty Workers</text>
-          <text x="445" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Ad-hoc Prompts</text>
+          <text x="445" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">
+            Chatty Workers
+          </text>
+          <text x="445" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+            Ad-hoc Prompts
+          </text>
         </g>
 
         {/* Pattern B: Deterministic Economic Scheduler */}
@@ -151,32 +157,48 @@ function EconomicSchedulerArchitectureSvg() {
 
           {/* Node 1: Structured Intake */}
           <rect x="20" y="60" width="115" height="52" rx="6" fill="var(--paper)" stroke="var(--blue)" />
-          <text x="77" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">Envelope</text>
-          <text x="77" y="100" textAnchor="middle" fill="var(--tx-blue)" fontSize="13">Context Pointers</text>
+          <text x="77" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">
+            Envelope
+          </text>
+          <text x="77" y="100" textAnchor="middle" fill="var(--tx-blue)" fontSize="13">
+            Context Pointers
+          </text>
 
           {/* Arrow */}
           <path d="M 140 86 L 160 86" stroke="var(--blue)" strokeWidth="2" />
 
           {/* Node 2: Policy Scheduler */}
           <rect x="165" y="60" width="125" height="52" rx="6" fill="var(--blue)" fillOpacity="0.25" stroke="var(--blue)" />
-          <text x="227" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">Policy Scheduler</text>
-          <text x="227" y="100" textAnchor="middle" fill="var(--tx-blue)" fontSize="13">Queue &amp; Quota</text>
+          <text x="227" y="84" textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">
+            Policy Scheduler
+          </text>
+          <text x="227" y="100" textAnchor="middle" fill="var(--tx-blue)" fontSize="13">
+            Queue &amp; Quota
+          </text>
 
           {/* Arrow */}
           <path d="M 295 86 L 315 86" stroke="var(--blue)" strokeWidth="2" />
 
           {/* Node 3: Leaf Workers */}
           <rect x="320" y="60" width="105" height="52" rx="6" fill="var(--paper)" stroke="var(--fig-green)" />
-          <text x="372" y="84" textAnchor="middle" fill="var(--tx-green)" fontSize="14" fontWeight="600">Leaf Workers</text>
-          <text x="372" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Luna / Flash</text>
+          <text x="372" y="84" textAnchor="middle" fill="var(--tx-green)" fontSize="14" fontWeight="600">
+            Leaf Workers
+          </text>
+          <text x="372" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+            Luna / Flash
+          </text>
 
           {/* Arrow */}
           <path d="M 429 86 L 442 86" stroke="var(--blue)" strokeWidth="2" />
 
           {/* Node 4: Verifier */}
           <rect x="446" y="60" width="76" height="52" rx="6" fill="var(--paper)" stroke="var(--pink-deep)" />
-          <text x="484" y="84" textAnchor="middle" fill="var(--tx-pink)" fontSize="14" fontWeight="600">Verifier</text>
-          <text x="484" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="11.2">Pass / Retry</text>
+          <text x="484" y="84" textAnchor="middle" fill="var(--tx-pink)" fontSize="14" fontWeight="600">
+            Verifier
+          </text>
+          <text x="484" y="100" textAnchor="middle" fill="var(--ink-2)" fontSize="11.2">
+            Pass / Retry
+          </text>
 
           {/* Shared Memory Bus */}
           <rect x="20" y="125" width="500" height="34" rx="6" fill="var(--paper)" stroke="var(--fig-rule-strong)" />
@@ -190,7 +212,7 @@ function EconomicSchedulerArchitectureSvg() {
           Systems architecture model · not benchmark data
         </text>
       </svg>
-    </figure>
+    </ScrollFrame>
   );
 }
 

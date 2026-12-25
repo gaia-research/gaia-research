@@ -5,11 +5,13 @@ import rehypeKatex from "rehype-katex";
 import { VideoFacade } from "@/components/reading/VideoFacade";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
-import ReviewLoopHook from "@/components/ReviewLoopHook";
-import TiredBossMeme from "@/components/TiredBossMeme";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
+import { ReviewLoopHook } from "@/components/ReviewLoopHook";
+import { TiredBossMeme } from "@/components/TiredBossMeme";
 import novaAuthor from "@/content/authors/nova.json";
 import { theRightToShipThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/the-right-to-ship/post.md";
+import { WideTable } from "../CompactTable";
 import "../post.css";
 
 export const dynamic = "force-static";
@@ -89,108 +91,90 @@ function loadPost() {
 
 function ReviewLoopPatternsFigure() {
   return (
-    <figure className="blog-post-figure" style={{ maxWidth: "560px", margin: "32px auto" }}>
-      <svg
-        viewBox="0 0 600 450"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-labelledby="rlp-title rlp-desc"
-        style={{ width: "100%", height: "auto", display: "block" }}
-      >
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="rlp-title rlp-desc">
         <title id="rlp-title">Bounded Review Loops vs. Noncritical Waivers</title>
         <desc id="rlp-desc">
-          Comparison of three AI review-loop controls: Obra Superpowers caps fix loops at 5 rounds
-          and defers minors; Theo sol-loop defaults to 3 rounds and escalates unresolved items at
-          cap; Gaia Agent Playbook pairs bounded rounds with documented noncritical waivers.
+          Comparison of three AI review-loop controls: Obra Superpowers caps fix loops at 5 rounds and defers minors; Theo sol-loop defaults
+          to 3 rounds and escalates unresolved items at cap; Gaia Agent Playbook pairs bounded rounds with documented noncritical waivers.
         </desc>
 
-        <rect width="600" height="450" rx="16" fill="var(--paper)" stroke="var(--paper-under)" strokeWidth="1.5" />
-
-        <text x="24" y="38" fill="var(--ink)" fontSize="21" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="24" y="38" fill="var(--ink)" fontSize="21" fontWeight="700">
           Bounded Review Loops vs. Waivers
         </text>
-        <text x="24" y="60" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="24" y="60" fill="var(--ink-2)" fontSize="13">
           How three agent workflows stop endless critique
         </text>
 
         <g transform="translate(24, 80)">
           <rect width="552" height="96" rx="10" fill="var(--paper)" stroke="var(--blue)" strokeWidth="1.5" />
-          <text x="16" y="26" fill="var(--blue)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+          <text x="16" y="26" fill="var(--tx-blue)" fontSize="16" fontWeight="700">
             Obra Superpowers · 5 rounds per task
           </text>
-          <text x="16" y="52" fill="var(--ink)" fontSize="14" fontFamily="var(--font-mono)">
+          <text x="16" y="52" fill="var(--ink)" fontSize="14">
             Rounds 1-3: resume worker · 4-5: fresh stronger model
           </text>
-          <text x="16" y="76" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+          <text x="16" y="76" fill="var(--ink-2)" fontSize="13">
             Minors deferred · Round 5 cap forces ledger Ruling
           </text>
         </g>
 
         <g transform="translate(24, 190)">
-          <rect width="552" height="96" rx="10" fill="var(--paper)" stroke="var(--violet)" strokeWidth="1.5" />
-          <text x="16" y="26" fill="var(--fig-violet-deep)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+          <rect width="552" height="96" rx="10" fill="var(--paper)" stroke="var(--ink-2)" strokeWidth="1.5" />
+          <text x="16" y="26" fill="var(--tx-pink)" fontSize="16" fontWeight="700">
             Theo sol-loop · 3 rounds default
           </text>
-          <text x="16" y="52" fill="var(--ink)" fontSize="14" fontFamily="var(--font-mono)">
+          <text x="16" y="52" fill="var(--ink)" fontSize="14">
             Extends to 5 for security, auth, data loss, or state
           </text>
-          <text x="16" y="76" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+          <text x="16" y="76" fill="var(--ink-2)" fontSize="13">
             Exits on nits · Cap escalates to human (no auto-approve)
           </text>
         </g>
 
         <g transform="translate(24, 300)">
           <rect width="552" height="96" rx="10" fill="var(--paper)" stroke="var(--pink)" strokeWidth="1.5" />
-          <text x="16" y="26" fill="var(--pink-deep)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+          <text x="16" y="26" fill="var(--tx-pink)" fontSize="16" fontWeight="700">
             Gaia Agent Playbook · Waive noncritical
           </text>
-          <text x="16" y="52" fill="var(--ink)" fontSize="14" fontFamily="var(--font-mono)">
+          <text x="16" y="52" fill="var(--ink)" fontSize="14">
             Terra (pi-reviewer) inspects; lead owns ship/waive
           </text>
-          <text x="16" y="76" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+          <text x="16" y="76" fill="var(--ink-2)" fontSize="13">
             Written waiver: ID, rationale, risk, owner · Never critical
           </text>
         </g>
 
-        <text x="300" y="428" textAnchor="middle" fill="var(--ink-3)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="300" y="428" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
           Verified from primary skill sources · Nov 2026
         </text>
       </svg>
-    </figure>
+    </ScrollFrame>
   );
 }
 
 function WaiverDecisionGateFigure() {
   return (
-    <figure className="blog-post-figure" style={{ maxWidth: "560px", margin: "32px auto" }}>
-      <svg
-        viewBox="0 0 600 450"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-labelledby="wdg-title wdg-desc"
-        style={{ width: "100%", height: "auto", display: "block" }}
-      >
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="wdg-title wdg-desc">
         <title id="wdg-title">Fix, Waive, or Escalate: Stopping Rule</title>
         <desc id="wdg-desc">
-          Decision tree for review findings. Critical security, safety, correctness, data-integrity,
-          and release-gate findings are never waived and must be fixed and tested or escalated at
-          the round cap. Noncritical findings may be waived with a written ledger entry.
+          Decision tree for review findings. Critical security, safety, correctness, data-integrity, and release-gate findings are never
+          waived and must be fixed and tested or escalated at the round cap. Noncritical findings may be waived with a written ledger entry.
         </desc>
 
-        <rect width="600" height="450" rx="16" fill="var(--paper)" stroke="var(--paper-under)" strokeWidth="1.5" />
-
-        <text x="24" y="38" fill="var(--ink)" fontSize="21" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="24" y="38" fill="var(--ink)" fontSize="21" fontWeight="700">
           Fix, Waive, or Escalate
         </text>
-        <text x="24" y="60" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="24" y="60" fill="var(--ink-2)" fontSize="13">
           Every finding routes by severity and remaining budget
         </text>
 
         <rect x="24" y="80" width="552" height="54" rx="8" fill="var(--paper)" stroke="var(--rule)" strokeWidth="1.5" />
-        <text x="300" y="104" textAnchor="middle" fill="var(--ink)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="300" y="104" textAnchor="middle" fill="var(--ink)" fontSize="16" fontWeight="700">
           Reviewer Finding
         </text>
-        <text x="300" y="124" textAnchor="middle" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="300" y="124" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
           Requires severity + file:line + concrete evidence
         </text>
 
@@ -202,16 +186,16 @@ function WaiverDecisionGateFigure() {
 
         {/* Left: Non-waivable */}
         <rect x="24" y="176" width="264" height="122" rx="10" fill="var(--paper)" stroke="var(--fig-red)" strokeWidth="1.5" />
-        <text x="40" y="204" fill="var(--fig-red-deep)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="40" y="204" fill="var(--fig-red-deep)" fontSize="16" fontWeight="700">
           Critical / Blocker
         </text>
-        <text x="40" y="230" fill="var(--ink)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="40" y="230" fill="var(--ink)" fontSize="13">
           Security, safety, correctness,
         </text>
-        <text x="40" y="250" fill="var(--ink)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="40" y="250" fill="var(--ink)" fontSize="13">
           data integrity, release gates
         </text>
-        <text x="40" y="280" fill="var(--fig-red-deep)" fontSize="14" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="40" y="280" fill="var(--fig-red-deep)" fontSize="14" fontWeight="700">
           NEVER WAIVED
         </text>
 
@@ -219,25 +203,25 @@ function WaiverDecisionGateFigure() {
         <path d="M152 318 L160 328 L168 318" fill="none" stroke="var(--fig-red)" strokeWidth="2" />
 
         <rect x="24" y="332" width="264" height="68" rx="8" fill="var(--paper)" stroke="var(--fig-red)" strokeWidth="1.5" />
-        <text x="40" y="358" fill="var(--ink)" fontSize="15" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="40" y="358" fill="var(--ink)" fontSize="15" fontWeight="700">
           Fix + Verify Test
         </text>
-        <text x="40" y="382" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="40" y="382" fill="var(--ink-2)" fontSize="13">
           Or escalate to human at cap
         </text>
 
         {/* Right: Noncritical */}
         <rect x="312" y="176" width="264" height="122" rx="10" fill="var(--paper)" stroke="var(--fig-green)" strokeWidth="1.5" />
-        <text x="328" y="204" fill="var(--fig-green-deep)" fontSize="16" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="328" y="204" fill="var(--tx-green)" fontSize="16" fontWeight="700">
           Noncritical / Nit
         </text>
-        <text x="328" y="230" fill="var(--ink)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="328" y="230" fill="var(--ink)" fontSize="13">
           Naming, local duplication,
         </text>
-        <text x="328" y="250" fill="var(--ink)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="328" y="250" fill="var(--ink)" fontSize="13">
           optional refactor, out-of-scope
         </text>
-        <text x="328" y="280" fill="var(--fig-green-deep)" fontSize="14" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="328" y="280" fill="var(--tx-green)" fontSize="14" fontWeight="700">
           LEAD JUDGMENT
         </text>
 
@@ -245,28 +229,26 @@ function WaiverDecisionGateFigure() {
         <path d="M432 318 L440 328 L448 318" fill="none" stroke="var(--fig-green)" strokeWidth="2" />
 
         <rect x="312" y="332" width="264" height="68" rx="8" fill="var(--paper)" stroke="var(--fig-green)" strokeWidth="1.5" />
-        <text x="328" y="358" fill="var(--ink)" fontSize="15" fontWeight="700" fontFamily="var(--font-mono)">
+        <text x="328" y="358" fill="var(--ink)" fontSize="15" fontWeight="700">
           Waive in Ledger
         </text>
-        <text x="328" y="382" fill="var(--ink-2)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="328" y="382" fill="var(--ink-2)" fontSize="13">
           ID, rationale, risk, owner
         </text>
 
-        <text x="300" y="428" textAnchor="middle" fill="var(--ink-3)" fontSize="13" fontFamily="var(--font-mono)">
+        <text x="300" y="428" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
           Policy diagram · Gaia Agent Playbook (illustrative)
         </text>
       </svg>
-    </figure>
+    </ScrollFrame>
   );
 }
 
 function YoutubeEmbed() {
   return (
-    <figure className="blog-video" style={{ margin: "20px 0" }}>
+    <figure className="blog-video">
       <VideoFacade src="https://www.youtube-nocookie.com/embed/5Bmp9cz1JN8" title="These 3 skills changed my life" />
-      <figcaption>
-        Theo Browne walks through the tstack skills including sol-loop (starting around 03:48).
-      </figcaption>
+      <figcaption>Theo Browne walks through the tstack skills including sol-loop (starting around 03:48).</figcaption>
     </figure>
   );
 }
@@ -287,13 +269,16 @@ export default function BlogPostPage() {
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
-        components={figures({
-          ANIMATED_REVIEW_LOOP: <ReviewLoopHook />,
-          TIRED_BOSS_MEME: <TiredBossMeme />,
-          FIG_REVIEW_LOOP_PATTERNS: <ReviewLoopPatternsFigure />,
-          FIG_WAIVER_DECISION_GATE: <WaiverDecisionGateFigure />,
-          YOUTUBE_EMBED: <YoutubeEmbed />,
-        })}
+        components={{
+          ...figures({
+            ANIMATED_REVIEW_LOOP: <ReviewLoopHook />,
+            TIRED_BOSS_MEME: <TiredBossMeme />,
+            FIG_REVIEW_LOOP_PATTERNS: <ReviewLoopPatternsFigure />,
+            FIG_WAIVER_DECISION_GATE: <WaiverDecisionGateFigure />,
+            YOUTUBE_EMBED: <YoutubeEmbed />,
+          }),
+          table: WideTable,
+        }}
       >
         {body}
       </Markdown>

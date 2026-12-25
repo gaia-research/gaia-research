@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
 import marcusAuthor from "@/content/authors/marcus.json";
 import { ifEverythingCanBeRecreatedThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/if-everything-can-be-recreated/post.md";
@@ -85,22 +86,12 @@ function loadPost() {
   return postMd.split("\n").slice(4).join("\n").trim();
 }
 
-const figureStyle = { width: "100%", maxWidth: 560, margin: "2rem auto" };
-const svgStyle = { display: "block", width: "100%", height: "auto" };
-
 function DualAxisProvenanceSvg() {
   return (
-    <figure className="blog-post-figure">
-      <svg
-        viewBox="0 0 600 450"
-        role="img"
-        aria-labelledby="dual-axis-title dual-axis-desc"
-      >
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="dual-axis-title dual-axis-desc">
         <title id="dual-axis-title">The Dual-Axis Recognition Model</title>
-        <desc id="dual-axis-desc">
-          Separating immutable historical provenance from earned operational trust and verification evidence.
-        </desc>
-
+        <desc id="dual-axis-desc">Separating immutable historical provenance from earned operational trust and verification evidence.</desc>
 
         {/* Header */}
         <text x="300" y="34" textAnchor="middle" fill="var(--ink)" fontSize="19" fontWeight="700">
@@ -111,53 +102,121 @@ function DualAxisProvenanceSvg() {
         </text>
 
         {/* Quadrant grid background */}
-        <rect x="70" y="75" width="225" height="150" rx="10" fill="var(--paper)" stroke="var(--blue)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <rect
+          x="70"
+          y="75"
+          width="225"
+          height="150"
+          rx="10"
+          fill="var(--paper)"
+          stroke="var(--blue)"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+        />
         <rect x="305" y="75" width="225" height="150" rx="10" fill="var(--paper)" stroke="var(--blue)" strokeWidth="2" />
         <rect x="70" y="235" width="225" height="145" rx="10" fill="var(--paper)" stroke="var(--rule)" strokeWidth="1" />
-        <rect x="305" y="235" width="225" height="145" rx="10" fill="var(--paper)" stroke="var(--pink)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <rect
+          x="305"
+          y="235"
+          width="225"
+          height="145"
+          rx="10"
+          fill="var(--paper)"
+          stroke="var(--pink)"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+        />
 
         {/* Top-Right: Canon Pillar (High Provenance + High Trust) */}
         <g transform="translate(315, 85)">
           <rect x="0" y="0" width="205" height="24" rx="4" fill="var(--blue)" fillOpacity="0.15" />
-          <text x="8" y="17" fill="var(--tx-blue)" fontSize="14" fontWeight="700">CANON PILLAR</text>
-          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">Originator + Maintainer</text>
-          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">Original creator who keeps</text>
-          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">testing, verifying, and</text>
-          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">hardening execution.</text>
-          <text x="8" y="126" fill="var(--tx-blue)" fontSize="13" fontWeight="600">Status: Highest Prestige</text>
+          <text x="8" y="17" fill="var(--tx-blue)" fontSize="14" fontWeight="700">
+            CANON PILLAR
+          </text>
+          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">
+            Originator + Maintainer
+          </text>
+          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">
+            Original creator who keeps
+          </text>
+          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">
+            testing, verifying, and
+          </text>
+          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">
+            hardening execution.
+          </text>
+          <text x="8" y="126" fill="var(--tx-blue)" fontSize="13" fontWeight="600">
+            Status: Highest Prestige
+          </text>
         </g>
 
         {/* Top-Left: Disciplined Steward (Derived + High Trust) */}
         <g transform="translate(80, 85)">
           <rect x="0" y="0" width="205" height="24" rx="4" fill="var(--fig-amber)" fillOpacity="0.15" />
-          <text x="8" y="17" fill="var(--tx-amber)" fontSize="14" fontWeight="700">TRUSTED STEWARD</text>
-          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">Improver / Fixer</text>
-          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">Did not invent the idea, but</text>
-          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">fixed edge cases, CI tests,</text>
-          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">and runtime reliability.</text>
-          <text x="8" y="126" fill="var(--tx-amber)" fontSize="13" fontWeight="600">Status: High Trust Magnitude</text>
+          <text x="8" y="17" fill="var(--tx-amber)" fontSize="14" fontWeight="700">
+            TRUSTED STEWARD
+          </text>
+          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">
+            Improver / Fixer
+          </text>
+          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">
+            Did not invent the idea, but
+          </text>
+          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">
+            fixed edge cases, CI tests,
+          </text>
+          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">
+            and runtime reliability.
+          </text>
+          <text x="8" y="126" fill="var(--tx-amber)" fontSize="13" fontWeight="600">
+            Status: High Trust Magnitude
+          </text>
         </g>
 
         {/* Bottom-Right: Historical Pioneer (High Provenance + Untested/Stagnant) */}
         <g transform="translate(315, 245)">
           <rect x="0" y="0" width="205" height="24" rx="4" fill="var(--pink)" fillOpacity="0.15" />
-          <text x="8" y="17" fill="var(--tx-pink)" fontSize="14" fontWeight="700">HISTORICAL PIONEER</text>
-          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">Original Discoverer</text>
-          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">First to uncover the pattern.</text>
-          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">Immutable attribution stays</text>
-          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">permanent even if unkept.</text>
-          <text x="8" y="124" fill="var(--tx-pink)" fontSize="13" fontWeight="600">Status: Permanent Credit</text>
+          <text x="8" y="17" fill="var(--tx-pink)" fontSize="14" fontWeight="700">
+            HISTORICAL PIONEER
+          </text>
+          <text x="8" y="44" fill="var(--ink)" fontSize="13" fontWeight="600">
+            Original Discoverer
+          </text>
+          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">
+            First to uncover the pattern.
+          </text>
+          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">
+            Immutable attribution stays
+          </text>
+          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">
+            permanent even if unkept.
+          </text>
+          <text x="8" y="124" fill="var(--tx-pink)" fontSize="13" fontWeight="600">
+            Status: Permanent Credit
+          </text>
         </g>
 
         {/* Bottom-Left: Ephemeral Echo (Low Provenance + Untested) */}
         <g transform="translate(80, 245)">
           <rect x="0" y="0" width="205" height="24" rx="4" fill="var(--rule)" fillOpacity="0.3" />
-          <text x="8" y="17" fill="var(--ink-2)" fontSize="14" fontWeight="700">EPHEMERAL REPLICA</text>
-          <text x="8" y="44" fill="var(--ink-2)" fontSize="13" fontWeight="600">Fast Prompt / Unverified</text>
-          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">Trivial LLM copies and raw</text>
-          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">star-hype without tests</text>
-          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">or operational verification.</text>
-          <text x="8" y="124" fill="var(--fig-red-deep)" fontSize="13" fontWeight="600">Status: Zero Trust Floor</text>
+          <text x="8" y="17" fill="var(--ink-2)" fontSize="14" fontWeight="700">
+            EPHEMERAL REPLICA
+          </text>
+          <text x="8" y="44" fill="var(--ink-2)" fontSize="13" fontWeight="600">
+            Fast Prompt / Unverified
+          </text>
+          <text x="8" y="66" fill="var(--ink-2)" fontSize="13">
+            Trivial LLM copies and raw
+          </text>
+          <text x="8" y="85" fill="var(--ink-2)" fontSize="13">
+            star-hype without tests
+          </text>
+          <text x="8" y="104" fill="var(--ink-2)" fontSize="13">
+            or operational verification.
+          </text>
+          <text x="8" y="124" fill="var(--fig-red-deep)" fontSize="13" fontWeight="600">
+            Status: Zero Trust Floor
+          </text>
         </g>
 
         {/* Coordinate Labels and Arrows */}
@@ -177,7 +236,7 @@ function DualAxisProvenanceSvg() {
           Conceptual framework · not benchmark data
         </text>
       </svg>
-    </figure>
+    </ScrollFrame>
   );
 }
 

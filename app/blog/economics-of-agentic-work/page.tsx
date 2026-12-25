@@ -5,6 +5,7 @@ import rehypeKatex from "rehype-katex";
 import { VideoFacade } from "@/components/reading/VideoFacade";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
 import marcusAuthor from "@/content/authors/marcus.json";
 import { economicsOfAgenticWorkThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/economics-of-agentic-work/post.md";
@@ -87,22 +88,15 @@ function loadPost() {
   return postMd.split("\n").slice(4).join("\n").trim();
 }
 
-const figureStyle = { width: "100%", maxWidth: 560, margin: "2rem auto" };
-const svgStyle = { display: "block", width: "100%", height: "auto" };
-
 function AgentEconomicsAllocationSvg() {
   return (
-    <figure className="blog-post-figure">
-      <svg
-        viewBox="0 0 600 450"
-        role="img"
-        aria-labelledby="agent-econ-title agent-econ-desc"
-      >
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="agent-econ-title agent-econ-desc">
         <title id="agent-econ-title">Comparing Allocation Strategies by Cost per Verified Result</title>
         <desc id="agent-econ-desc">
-          Horizontal comparison of total expected cost across four execution strategies: Monolithic Frontier, Bounded Cheap Retries, Speculative Cheap Racing, and Ceremonial Orchestrator Swarms.
+          Horizontal comparison of total expected cost across four execution strategies: Monolithic Frontier, Bounded Cheap Retries,
+          Speculative Cheap Racing, and Ceremonial Orchestrator Swarms.
         </desc>
-
 
         {/* Header */}
         <text x="300" y="36" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">
@@ -177,15 +171,21 @@ function AgentEconomicsAllocationSvg() {
           Illustrative economics model · not benchmark data
         </text>
       </svg>
-    </figure>
+    </ScrollFrame>
   );
 }
 
 function YoutubeEmbed() {
   return (
-    <figure className="blog-video" style={{ margin: "20px 0" }}>
-      <VideoFacade src="https://www.youtube-nocookie.com/embed/ybx0mmd22pQ" title="Anthropic's New Subagent Rules Will Change How You Build - Ray Amjad" />
-      <figcaption>Ray Amjad explores Anthropic Applied AI guidance on single-loop subagent folding, Conway&apos;s Law in agent topologies, and avoiding the Ticket Trap.</figcaption>
+    <figure className="blog-video">
+      <VideoFacade
+        src="https://www.youtube-nocookie.com/embed/ybx0mmd22pQ"
+        title="Anthropic's New Subagent Rules Will Change How You Build - Ray Amjad"
+      />
+      <figcaption>
+        Ray Amjad explores Anthropic Applied AI guidance on single-loop subagent folding, Conway&apos;s Law in agent topologies, and
+        avoiding the Ticket Trap.
+      </figcaption>
     </figure>
   );
 }

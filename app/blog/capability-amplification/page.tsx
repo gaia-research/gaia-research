@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
 import novaAuthor from "@/content/authors/nova.json";
 import { capabilityAmplificationThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/capability-amplification/post.md";
@@ -60,69 +61,139 @@ function loadPost() {
   return postMd.split("\n").slice(4).join("\n").trim();
 }
 
-const figureStyle = { width: "100%", maxWidth: 560, margin: "2rem auto" };
-const svgStyle = { display: "block", width: "100%", height: "auto" };
-
 function SvgScaffoldingTaxonomy() {
   const buckets = [
-    { name: "Governance-critical", color: "var(--pink-deep)", role: "Protect authority and irreversible actions.", scale: "Stronger model? No: intelligence is not authority.", rule: "KEEP human approvals and hard boundaries." },
-    { name: "Reliability-critical", color: "var(--blue)", role: "Encode task invariants and required ordering.", scale: "Stronger model? Not if the task still needs it.", rule: "KEEP checks that make execution correct." },
-    { name: "Cost-amplifying", color: "var(--fig-amber-deep)", role: "Help a cheaper worker finish reliably.", scale: "Stronger model? Maybe, but compare total cost.", rule: "MEASURE cost per verified completion." },
-    { name: "Legacy ceremony", color: "var(--ink-2)", role: "Add process without useful protection or lift.", scale: "Stronger model? Neither model benefits.", rule: "DELETE when it buys none of the above." },
+    {
+      name: "Governance-critical",
+      color: "var(--tx-pink)",
+      role: "Protect authority and irreversible actions.",
+      scale: "Stronger model? No: intelligence is not authority.",
+      rule: "KEEP human approvals and hard boundaries.",
+    },
+    {
+      name: "Reliability-critical",
+      color: "var(--tx-blue)",
+      role: "Encode task invariants and required ordering.",
+      scale: "Stronger model? Not if the task still needs it.",
+      rule: "KEEP checks that make execution correct.",
+    },
+    {
+      name: "Cost-amplifying",
+      color: "var(--tx-amber)",
+      role: "Help a cheaper worker finish reliably.",
+      scale: "Stronger model? Maybe, but compare total cost.",
+      rule: "MEASURE cost per verified completion.",
+    },
+    {
+      name: "Legacy ceremony",
+      color: "var(--ink-2)",
+      role: "Add process without useful protection or lift.",
+      scale: "Stronger model? Neither model benefits.",
+      rule: "DELETE when it buys none of the above.",
+    },
   ];
   return (
-    <figure style={figureStyle}>
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
       <svg viewBox="0 0 600 450" role="img" aria-labelledby="scaffold-title scaffold-desc" fontSize={18}>
         <title id="scaffold-title">The Four Scaffolding Buckets</title>
-        <desc id="scaffold-desc">Governance protects authority; reliability encodes task invariants; cost-amplifying structure helps cheaper workers; legacy ceremony adds no benefit. Stronger models do not remove authorization or task requirements. Measure economic scaffolds and delete useless ceremony.</desc>
-        <rect width="600" height="450" rx="12" fill="var(--paper)" stroke="var(--rule)" />
-        <text x="24" y="36" fill="var(--ink)" fontSize={25} fontWeight="bold">The Four Scaffolding Buckets</text>
-        <text x="24" y="62" fill="var(--ink-2)">Role → model-scale test → decision</text>
+        <desc id="scaffold-desc">
+          Governance protects authority; reliability encodes task invariants; cost-amplifying structure helps cheaper workers; legacy
+          ceremony adds no benefit. Stronger models do not remove authorization or task requirements. Measure economic scaffolds and delete
+          useless ceremony.
+        </desc>
+        <text x="24" y="36" fill="var(--ink)" fontSize={25} fontWeight="bold">
+          The Four Scaffolding Buckets
+        </text>
+        <text x="24" y="62" fill="var(--ink-2)">
+          Role → model-scale test → decision
+        </text>
         {buckets.map((bucket, index) => (
           <g key={bucket.name} transform={`translate(24 ${88 + index * 90})`}>
             {index > 0 ? <line x1="0" x2="552" y1="-24" y2="-24" stroke="var(--rule)" /> : null}
-            <text fill={bucket.color} fontSize={21} fontWeight="bold">{bucket.name}</text>
-            <text y="23" fill="var(--ink)">{bucket.role}</text>
-            <text y="42" fill="var(--ink-2)">{bucket.scale}</text>
-            <text y="60" fill={bucket.color}>{bucket.rule}</text>
+            <text fill={bucket.color} fontSize={21} fontWeight="bold">
+              {bucket.name}
+            </text>
+            <text y="23" fill="var(--ink)">
+              {bucket.role}
+            </text>
+            <text y="42" fill="var(--ink-2)">
+              {bucket.scale}
+            </text>
+            <text y="60" fill={bucket.color}>
+              {bucket.rule}
+            </text>
           </g>
         ))}
       </svg>
-      <figcaption>Figure 1. Classify a scaffold by what it buys, not by its length. Authority and task invariants survive model upgrades; economic scaffolds must earn their total cost.</figcaption>
-    </figure>
+      <figcaption>
+        Figure 1. Classify a scaffold by what it buys, not by its length. Authority and task invariants survive model upgrades; economic
+        scaffolds must earn their total cost.
+      </figcaption>
+    </ScrollFrame>
   );
 }
 
 function SvgCapabilityRoutingTradeoff() {
   return (
-    <figure style={figureStyle}>
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
       <svg viewBox="0 0 600 450" role="img" aria-labelledby="routing-title routing-desc" fontSize={18}>
         <title id="routing-title">Inference Cost vs Task Reliability: What the Literature Measures</title>
-        <desc id="routing-desc">Three separate evaluations, not a shared cost-quality frontier. AgentRouter reports 72 percent cost reduction and 97.3 percent retained frontier-only quality. Sub-Goal Distillation reports a 16.7 percentage-point ScienceWorld improvement over action-only imitation learning. METR classifies 51 percent of reviewed consequential GPT-4o mistakes as spurious, not true capability limits.</desc>
-        <text x="24" y="35" fill="var(--ink)" fontSize={24} fontWeight="bold">Inference Cost vs Task Reliability</text>
-        <text x="24" y="62" fill="var(--ink-2)" fontSize="18">What the literature measures</text>
+        <desc id="routing-desc">
+          Three separate evaluations, not a shared cost-quality frontier. AgentRouter reports 72 percent cost reduction and 97.3 percent
+          retained frontier-only quality. Sub-Goal Distillation reports a 16.7 percentage-point ScienceWorld improvement over action-only
+          imitation learning. METR classifies 51 percent of reviewed consequential GPT-4o mistakes as spurious, not true capability limits.
+        </desc>
+        <text x="24" y="35" fill="var(--ink)" fontSize={24} fontWeight="bold">
+          Inference Cost vs Task Reliability
+        </text>
+        <text x="24" y="62" fill="var(--ink-2)" fontSize="18">
+          What the literature measures
+        </text>
         <line x1="24" x2="576" y1="80" y2="80" stroke="var(--rule)" />
         <g transform="translate(24 110)">
-          <text fill="var(--tx-pink)" fontSize={21} fontWeight="bold">AgentRouter · heterogeneous routing</text>
-          <text y="34" fill="var(--ink)" fontSize={27} fontWeight="bold">72% cost cut / 97.3% quality retained</text>
-          <text y="60" fill="var(--ink-2)" fontSize="18">Relative to frontier-only execution on its benchmark.</text>
+          <text fill="var(--tx-pink)" fontSize={21} fontWeight="bold">
+            AgentRouter · heterogeneous routing
+          </text>
+          <text y="34" fill="var(--ink)" fontSize={27} fontWeight="bold">
+            72% cost cut / 97.3% quality retained
+          </text>
+          <text y="60" fill="var(--ink-2)" fontSize="18">
+            Relative to frontier-only execution on its benchmark.
+          </text>
         </g>
         <line x1="24" x2="576" y1="190" y2="190" stroke="var(--rule)" />
         <g transform="translate(24 220)">
-          <text fill="var(--tx-amber)" fontSize={21} fontWeight="bold">Sub-Goal Distillation · planning structure</text>
-          <text y="34" fill="var(--ink)" fontSize={29} fontWeight="bold">+16.7 percentage points</text>
-          <text y="60" fill="var(--ink-2)" fontSize="18">ScienceWorld vs action-only imitation learning.</text>
+          <text fill="var(--tx-amber)" fontSize={21} fontWeight="bold">
+            Sub-Goal Distillation · planning structure
+          </text>
+          <text y="34" fill="var(--ink)" fontSize={29} fontWeight="bold">
+            +16.7 percentage points
+          </text>
+          <text y="60" fill="var(--ink-2)" fontSize="18">
+            ScienceWorld vs action-only imitation learning.
+          </text>
         </g>
         <line x1="24" x2="576" y1="300" y2="300" stroke="var(--rule)" />
         <g transform="translate(24 330)">
-          <text fill="var(--tx-blue)" fontSize={21} fontWeight="bold">METR · GPT-4o autonomy evaluation</text>
-          <text y="34" fill="var(--ink)" fontSize={29} fontWeight="bold">51% spurious mistakes</text>
-          <text y="60" fill="var(--ink-2)" fontSize="18">Share of consequential mistakes reviewed, not tasks.</text>
+          <text fill="var(--tx-blue)" fontSize={21} fontWeight="bold">
+            METR · GPT-4o autonomy evaluation
+          </text>
+          <text y="34" fill="var(--ink)" fontSize={29} fontWeight="bold">
+            51% spurious mistakes
+          </text>
+          <text y="60" fill="var(--ink-2)" fontSize="18">
+            Share of consequential mistakes reviewed, not tasks.
+          </text>
         </g>
-        <text x="24" y="429" fill="var(--ink-2)" fontSize={17}>Separate evaluations. No shared leaderboard or cost curve.</text>
+        <text x="24" y="429" fill="var(--ink-2)" fontSize={17}>
+          Separate evaluations. No shared leaderboard or cost curve.
+        </text>
       </svg>
-      <figcaption>Figure 2. External literature findings, not Gaia benchmark results. Routing measures cost and retained quality; distillation measures performance lift; METR diagnoses mistakes. These quantities cannot be plotted as one comparable frontier.</figcaption>
-    </figure>
+      <figcaption>
+        Figure 2. External literature findings, not Gaia benchmark results. Routing measures cost and retained quality; distillation
+        measures performance lift; METR diagnoses mistakes. These quantities cannot be plotted as one comparable frontier.
+      </figcaption>
+    </ScrollFrame>
   );
 }
 

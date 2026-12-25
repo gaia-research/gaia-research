@@ -3,6 +3,7 @@ import rehypeKatex from "rehype-katex";
 import { VideoFacade } from "@/components/reading/VideoFacade";
 import { ArticleFrame } from "@/components/reading/ArticleFrame";
 import { figures } from "@/components/reading/prepare";
+import { ScrollFrame } from "@/components/reading/ScrollFrame";
 import { currencySafeRemarkPlugins } from "@/lib/blog/currency-safe-remark-plugins";
 import novaAuthor from "@/content/authors/nova.json";
 import { reflexAgentsClassifiersThumbnail } from "@/data/blog";
@@ -57,69 +58,137 @@ const articleStructuredData = {
 
 function SvgReflexArchitecture() {
   return (
-    <figure className="blog-post-figure">
-      <div style={{ maxWidth: "560px", margin: "0 auto" }}>
-        <svg viewBox="0 0 600 450" role="img" aria-labelledby="reflex-title reflex-desc">
-          <title id="reflex-title">Autoregressive LLM vs. Simple Reflex Classifier</title>
-          <desc id="reflex-desc">A frontier model generates and parses text before a branch; a classifier scores fixed options and branches directly. This is an architectural comparison, not a measured timing result.</desc>
-          <text x="300" y="38" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">Two ways to decide</text>
-          <text x="300" y="62" textAnchor="middle" fill="var(--ink-2)" fontSize="14">Same input: should this ticket be escalated?</text>
-          <rect x="24" y="86" width="552" height="140" rx="12" fill="var(--pink-wash)" stroke="var(--pink)" />
-          <text x="42" y="112" fill="var(--tx-pink)" fontSize="18" fontWeight="700">Autoregressive LLM</text>
-          <text x="42" y="140" fill="var(--ink)" fontSize="15">Prompt + context → generate answer tokens</text>
-          <text x="42" y="165" fill="var(--ink)" fontSize="15">→ parse JSON → validate → branch</text>
-          <text x="42" y="201" fill="var(--tx-pink)" fontSize="14">Open-ended text output, even for a binary decision</text>
-          <rect x="24" y="242" width="552" height="140" rx="12" fill="var(--blue-wash)" stroke="var(--blue)" />
-          <text x="42" y="268" fill="var(--tx-blue)" fontSize="18" fontWeight="700">Simple reflex classifier</text>
-          <text x="42" y="296" fill="var(--ink)" fontSize="15">Percept + fixed options → score candidates</text>
-          <text x="42" y="321" fill="var(--ink)" fontSize="15">→ choose an action → branch</text>
-          <text x="42" y="357" fill="var(--tx-blue)" fontSize="14">Bounded decision; state can live in surrounding code</text>
-          <text x="300" y="423" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Architecture analogy · Russell &amp; Norvig, ch. 2 · not timing data</text>
-        </svg>
-      </div>
-      <figcaption>Figure 1: The branch does not need prose. Jev offers a typed decision interface; this diagram does not assert how Jev implements its model internally.</figcaption>
-    </figure>
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="reflex-title reflex-desc">
+        <title id="reflex-title">Autoregressive LLM vs. Simple Reflex Classifier</title>
+        <desc id="reflex-desc">
+          A frontier model generates and parses text before a branch; a classifier scores fixed options and branches directly. This is an
+          architectural comparison, not a measured timing result.
+        </desc>
+        <text x="300" y="38" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">
+          Two ways to decide
+        </text>
+        <text x="300" y="62" textAnchor="middle" fill="var(--ink-2)" fontSize="14">
+          Same input: should this ticket be escalated?
+        </text>
+        <rect x="24" y="86" width="552" height="140" rx="12" fill="var(--pink-wash)" stroke="var(--pink)" />
+        <text x="42" y="112" fill="var(--tx-pink)" fontSize="18" fontWeight="700">
+          Autoregressive LLM
+        </text>
+        <text x="42" y="140" fill="var(--ink)" fontSize="15">
+          Prompt + context → generate answer tokens
+        </text>
+        <text x="42" y="165" fill="var(--ink)" fontSize="15">
+          → parse JSON → validate → branch
+        </text>
+        <text x="42" y="201" fill="var(--tx-pink)" fontSize="14">
+          Open-ended text output, even for a binary decision
+        </text>
+        <rect x="24" y="242" width="552" height="140" rx="12" fill="var(--blue-wash)" stroke="var(--blue)" />
+        <text x="42" y="268" fill="var(--tx-blue)" fontSize="18" fontWeight="700">
+          Simple reflex classifier
+        </text>
+        <text x="42" y="296" fill="var(--ink)" fontSize="15">
+          Percept + fixed options → score candidates
+        </text>
+        <text x="42" y="321" fill="var(--ink)" fontSize="15">
+          → choose an action → branch
+        </text>
+        <text x="42" y="357" fill="var(--tx-blue)" fontSize="14">
+          Bounded decision; state can live in surrounding code
+        </text>
+        <text x="300" y="423" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+          Architecture analogy · Russell &amp; Norvig, ch. 2 · not timing data
+        </text>
+      </svg>
+      <figcaption>
+        Figure 1: The branch does not need prose. Jev offers a typed decision interface; this diagram does not assert how Jev implements its
+        model internally.
+      </figcaption>
+    </ScrollFrame>
   );
 }
 
 function SvgBenchmarkComparison() {
   return (
-    <figure className="blog-post-figure">
-      <div style={{ maxWidth: "560px", margin: "0 auto" }}>
-        <svg viewBox="0 0 600 450" role="img" aria-labelledby="bench-title bench-desc">
-          <title id="bench-title">Accuracy vs. Latency / Cost tradeoff: Custom Classifier vs Jev vs Claude Fable 5.1</title>
-          <desc id="bench-desc">On Janardhan's 200-item benchmark Jev scored 72.5 percent and Claude Fable 5.1 scored 84 percent. A custom classifier's accuracy is task dependent and not plotted on this benchmark. Latency and cost below are separate deployment characteristics, not measurements from that benchmark.</desc>
-          <text x="300" y="36" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">Accuracy is not the only axis</text>
-          <text x="28" y="68" fill="var(--ink-2)" fontSize="15">Janardhan: 200 items, same six-model test</text>
-          <text x="28" y="101" fill="var(--tx-pink)" fontSize="16">Fable 5.1</text>
-          <rect x="185" y="83" width="336" height="24" rx="4" fill="var(--pink)" />
-          <text x="532" y="101" fill="var(--ink)" fontSize="16">84.0%</text>
-          <text x="28" y="143" fill="var(--tx-blue)" fontSize="16">Jev</text>
-          <rect x="185" y="125" width="290" height="24" rx="4" fill="var(--blue)" />
-          <text x="486" y="143" fill="var(--ink)" fontSize="16">72.5%</text>
-          <text x="28" y="181" fill="var(--tx-green)" fontSize="16">Custom</text>
-          <text x="185" y="181" fill="var(--ink-2)" fontSize="14">Not tested on these items</text>
-          <line x1="28" y1="204" x2="572" y2="204" stroke="var(--rule)" />
-          <text x="28" y="234" fill="var(--ink-2)" fontSize="16" fontWeight="700">Deployment tradeoff (different evidence)</text>
-          <text x="28" y="270" fill="var(--tx-green)" fontSize="16">Custom</text>
-          <text x="185" y="270" fill="var(--ink)" fontSize="14">Local, no per-query fee; train on labels</text>
-          <text x="28" y="307" fill="var(--tx-blue)" fontSize="16">Jev</text>
-          <text x="185" y="307" fill="var(--ink)" fontSize="14">70–500 ms; $0.042/M input</text>
-          <text x="28" y="344" fill="var(--tx-pink)" fontSize="16">Frontier</text>
-          <text x="185" y="344" fill="var(--ink)" fontSize="14">More flexible; model-specific cost</text>
-          <text x="300" y="396" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Accuracy: Janardhan · speed/price: TypeSafe claim</text>
-          <text x="300" y="416" textAnchor="middle" fill="var(--ink-2)" fontSize="13">Local row: architecture, not a measured benchmark</text>
-        </svg>
-      </div>
-      <figcaption>Figure 2: Accuracy comes from one small shared test. Speed and price come from TypeSafe's published claims; local economics depend on deployment. Do not compare the custom model's task-specific score directly with Janardhan's test.</figcaption>
-    </figure>
+    <ScrollFrame as="figure" className="blog-post-figure" cue={false}>
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="bench-title bench-desc">
+        <title id="bench-title">Accuracy vs. Latency / Cost tradeoff: Custom Classifier vs Jev vs Claude Fable 5.1</title>
+        <desc id="bench-desc">
+          On Janardhan's 200-item benchmark Jev scored 72.5 percent and Claude Fable 5.1 scored 84 percent. A custom classifier's accuracy
+          is task dependent and not plotted on this benchmark. Latency and cost below are separate deployment characteristics, not
+          measurements from that benchmark.
+        </desc>
+        <text x="300" y="36" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="700">
+          Accuracy is not the only axis
+        </text>
+        <text x="28" y="68" fill="var(--ink-2)" fontSize="15">
+          Janardhan: 200 items, same six-model test
+        </text>
+        <text x="28" y="101" fill="var(--tx-pink)" fontSize="16">
+          Fable 5.1
+        </text>
+        <rect x="185" y="83" width="336" height="24" rx="4" fill="var(--pink)" />
+        <text x="532" y="101" fill="var(--ink)" fontSize="16">
+          84.0%
+        </text>
+        <text x="28" y="143" fill="var(--tx-blue)" fontSize="16">
+          Jev
+        </text>
+        <rect x="185" y="125" width="290" height="24" rx="4" fill="var(--blue)" />
+        <text x="486" y="143" fill="var(--ink)" fontSize="16">
+          72.5%
+        </text>
+        <text x="28" y="181" fill="var(--tx-green)" fontSize="16">
+          Custom
+        </text>
+        <text x="185" y="181" fill="var(--ink-2)" fontSize="14">
+          Not tested on these items
+        </text>
+        <line x1="28" y1="204" x2="572" y2="204" stroke="var(--rule)" />
+        <text x="28" y="234" fill="var(--ink-2)" fontSize="16" fontWeight="700">
+          Deployment tradeoff (different evidence)
+        </text>
+        <text x="28" y="270" fill="var(--tx-green)" fontSize="16">
+          Custom
+        </text>
+        <text x="185" y="270" fill="var(--ink)" fontSize="14">
+          Local, no per-query fee; train on labels
+        </text>
+        <text x="28" y="307" fill="var(--tx-blue)" fontSize="16">
+          Jev
+        </text>
+        <text x="185" y="307" fill="var(--ink)" fontSize="14">
+          70–500 ms; $0.042/M input
+        </text>
+        <text x="28" y="344" fill="var(--tx-pink)" fontSize="16">
+          Frontier
+        </text>
+        <text x="185" y="344" fill="var(--ink)" fontSize="14">
+          More flexible; model-specific cost
+        </text>
+        <text x="300" y="396" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+          Accuracy: Janardhan · speed/price: TypeSafe claim
+        </text>
+        <text x="300" y="416" textAnchor="middle" fill="var(--ink-2)" fontSize="13">
+          Local row: architecture, not a measured benchmark
+        </text>
+      </svg>
+      <figcaption>
+        Figure 2: Accuracy comes from one small shared test. Speed and price come from TypeSafe's published claims; local economics depend
+        on deployment. Do not compare the custom model's task-specific score directly with Janardhan's test.
+      </figcaption>
+    </ScrollFrame>
   );
 }
 
 function YoutubeEmbed() {
   return (
-    <figure className="blog-video" style={{ margin: "20px 0" }}>
-      <VideoFacade src="https://www.youtube-nocookie.com/embed/0zFfcEr1e9U" title="Jev by TypeSafe AI | What is a System-1 Decision Model | CampusX" />
+    <figure className="blog-video">
+      <VideoFacade
+        src="https://www.youtube-nocookie.com/embed/0zFfcEr1e9U"
+        title="Jev by TypeSafe AI | What is a System-1 Decision Model | CampusX"
+      />
       <figcaption>CampusX explainer (third-party commentary, not an official TypeSafe video).</figcaption>
     </figure>
   );
