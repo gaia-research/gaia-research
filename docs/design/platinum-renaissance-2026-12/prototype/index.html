@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-light="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia Research — design prototype: The Light Table</title>
+<meta name="claude:search" content="A design prototype for the Gaia Research website, an open lab for evidence-first AI agent research. Click through the home page, research ledger, blog, labs and ecosystem pages in the proposed look: bright animation-paper sheets, pink, blue and yellow from the mascot Milim, with real receipts tied to each claim. Also called the Platinum Renaissance redesign or The Light Table.">
+<meta name="description" content="Design prototype for the Gaia Research site. Not the production site.">
+<link rel="icon" href="assets/brand/icon/favicon-32x32.png" type="image/png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/sheets.css">
+<link rel="stylesheet" href="build/legacy.css">
+<link rel="stylesheet" href="css/read.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/views/about.css">
+<link rel="stylesheet" href="css/views/labs.css">
+<link rel="stylesheet" href="css/views/mcp.css">
+<link rel="stylesheet" href="css/views/labs-context-diet.css">
+<link rel="stylesheet" href="css/views/labs-infinite-skill-craft.css">
+<link rel="stylesheet" href="css/views/labs-supabase.css">
+<link rel="stylesheet" href="css/views/research.css">
+<link rel="stylesheet" href="css/views/report.css">
+<link rel="stylesheet" href="css/views/post.css">
+<link rel="stylesheet" href="css/views/post-b.css">
+<link rel="stylesheet" href="css/views/playbook.css">
+<link rel="stylesheet" href="css/views/compaction.css">
+<link rel="stylesheet" href="css/views/blog.css">
+<link rel="stylesheet" href="css/views/guide.css">
+<link rel="stylesheet" href="css/views/claims.css">
+<link rel="stylesheet" href="css/views/nova.css">
+<link rel="stylesheet" href="css/views/system.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1"/><rect x="13.5" y="4.5" width="6" height="6" rx="1"/><rect x="4.5" y="13.5" width="6" height="6" rx="1"/><rect x="13.5" y="13.5" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 8.5 12 4l4.5 4.5"/><path d="M5.5 12.5v5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"/></symbol>
+</svg>
+
+<header class="pegbar" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- The three pegs are the three names. This site is the centre pin. -->
+  <nav class="pegbar-strip eco" aria-label="The Gaia system">
+    <a class="eco-peg" data-site="tree" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer"><i aria-hidden="true"></i><span><b>Skill Tree</b><small>the record</small></span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="eco-peg" data-site="research" href="/" aria-current="true"><i aria-hidden="true"></i><span><b>Research</b><small>the lab</small></span></a>
+    <a class="eco-peg" data-site="heaven" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer"><i aria-hidden="true"></i><span><b>Skill Heaven</b><small>the runtime</small></span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </nav>
+  <nav class="pegbar-nav shell" aria-label="Primary navigation">
+    <a class="brand" href="/"><img src="assets/brand/gaia-slime-logo.png" alt="" width="30" height="30"><span>Gaia Research</span></a>
+    <div class="nav-links">
+      <a href="/research">Research</a>
+      <a href="/blog">Blog</a>
+      <a href="/labs">Labs</a>
+      <a href="/about">About</a>
+    </div>
+    <button class="lt-switch" type="button" aria-pressed="true" title="Show the working layer: receipts, sources and stage marks">
+      <span>Show the work</span><span class="lt-track" aria-hidden="true"><span class="lt-knob"></span></span>
+    </button>
+    <a class="nav-github" href="https://github.com/gaia-research" target="_blank" rel="noreferrer">GitHub <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <div class="nav-menu-panel">
+        <a href="/research">Research</a>
+        <a href="/blog">Blog</a>
+        <a href="/labs">Labs</a>
+        <a href="/about">About</a>
+        <a href="https://github.com/gaia-research" target="_blank" rel="noreferrer">GitHub <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" aria-live="off"></main>
+
+<footer class="colophon field-ink">
+  <div class="shell">
+    <div class="colophon-grid">
+      <div>
+        <div class="colophon-brand"><img src="assets/brand/gaia-slime-logo.png" alt="" width="42" height="42"><span>Gaia Research</span></div>
+        <p>An open lab for AI agents. What we claim, we show.</p>
+      </div>
+      <nav class="colophon-links" aria-label="Footer">
+        <div>
+          <p>The lab</p>
+          <a href="/research"><span>Research</span></a>
+          <a href="/blog"><span>Blog</span></a>
+          <a href="/labs"><span>Labs</span></a>
+          <a href="/about"><span>About</span></a>
+        </div>
+        <div>
+          <p>The system</p>
+          <a href="https://gaiaskilltree.com" target="_blank" rel="noreferrer"><span>Gaia Skill Tree</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer"><span>Gaia Skill Heaven</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="/mcp"><span>Gaia MCP has moved</span></a>
+        </div>
+        <div>
+          <p>The source</p>
+          <a href="https://github.com/gaia-research" target="_blank" rel="noreferrer"><span>GitHub</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="/#directives"><span>House rules</span></a>
+        </div>
+      </nav>
+    </div>
+    <div class="colophon-foot">
+      <span>Design prototype for founder review. This is not the production site, and nothing here is deployed.</span>
+      <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</footer>
+
+<div id="milim-pet-mount"></div>
+<div id="route-status" class="sr-only" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

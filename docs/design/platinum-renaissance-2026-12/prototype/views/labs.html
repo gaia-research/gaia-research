@@ -1,0 +1,77 @@
+<!-- Labs index ( /labs ). Mode: Persuade.
+     Two public labs as pencil tests on the blush field, the internal console set
+     apart, then what a lab result is (and is not) worth. Facts: app/labs/page.tsx.
+     The game's pair is a starter recipe (lib/craft/starter-recipes.ts); the diet's
+     numbers are Lab 001 (content/reports/context-diet-lab-001). -->
+<div class="lbx">
+
+<section class="sheet field-blush" aria-labelledby="labs-title">
+  <div class="shell lbx-top">
+    <header class="lbx-head">
+      <h1 id="labs-title" class="t-display-1">Please touch the <em class="hot">experiments.</em></h1>
+      <div class="lbx-head-side">
+        <p class="t-lede">One lab shows you what happens when skills combine. The other weighs the file your agent reads on every run.</p>
+        <button type="button" class="lbx-hold" aria-pressed="false" data-el="hold">Hold the drawings still</button>
+      </div>
+    </header>
+
+    <div class="lbx-pair" data-el="pair">
+      <article class="lbx-lab" aria-labelledby="lbx-craft">
+        <div class="lbx-sheet" data-test="craft" aria-hidden="true">
+          <span class="pegs"><i></i><i></i><i></i></span>
+          <span class="lbx-disc" data-side="a">code</span>
+          <span class="lbx-disc" data-side="b">prompt</span>
+          <span class="lbx-fused">/codegen</span>
+        </div>
+        <div class="lbx-copy">
+          <div class="lbx-name"><h2 id="lbx-craft" class="t-display-3">Infinite Skill Craft</h2><span class="stamp" data-s="act">Live · Game</span></div>
+          <p class="t-read">Drag two developer skills together and see what they fuse into. Then fuse the result with something it has no business meeting.</p>
+          <p class="lbx-after"><strong>After two minutes</strong> you&rsquo;ll have made a few skills that really exist in the Gaia Skill Tree and a few the game invented. Each one says which it is.</p>
+          <a class="btn btn-primary" href="/labs/infinite-skill-craft">Start crafting <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="lbx-lab" aria-labelledby="lbx-diet">
+        <div class="lbx-sheet" data-test="diet" aria-hidden="true">
+          <span class="pegs"><i></i><i></i><i></i></span>
+          <span class="lbx-bars"><i style="--h:82%"></i><i style="--h:100%"></i><i style="--h:66%"></i><i style="--h:91%"></i><i style="--h:57%"></i></span>
+          <span class="lbx-weight num"><b>49,687 characters</b><b>29,040 characters</b></span>
+        </div>
+        <div class="lbx-copy">
+          <div class="lbx-name"><h2 id="lbx-diet" class="t-display-3">Context Diet</h2><span class="stamp" data-s="wip">Beta · Tool</span></div>
+          <p class="t-read">Paste an oversized <code>CLAUDE.md</code>, <code>AGENTS.md</code> or system prompt. In our own test the file above lost 41.6% of its length and none of its rules.</p>
+          <p class="lbx-after"><strong>After two minutes</strong> you&rsquo;ll know what your file weighs, which sections are heaviest, and roughly how much could go without dropping a rule.</p>
+          <a class="btn btn-primary" href="/labs/context-diet">Weigh a file <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sheet field-paper" aria-labelledby="labs-how">
+  <div class="shell sheet-pad lbx-how">
+    <div class="lbx-rules">
+      <h2 id="labs-how" class="t-display-2">How the labs work.</h2>
+      <dl>
+        <div><dt>They run in your browser</dt><dd>No login and nothing to install. Open one and start.</dd></div>
+        <div><dt>Your files stay with you</dt><dd>Text you paste into Context Diet is measured on your machine and never uploaded. The game sends our server one thing: the names of the two skills you fused.</dd></div>
+        <div><dt>You can take the skill home</dt><dd>Context Diet is also a skill your agent can run. It&rsquo;s on the home page with the others the lab ships. <a class="link" href="/#skills">See the skills</a></dd></div>
+      </dl>
+    </div>
+    <aside class="callout lbx-claim" aria-labelledby="labs-claim">
+      <h3 id="labs-claim" class="t-display-3">A lab result is not a benchmark.</h3>
+      <p>Playing with something tells you what it does, not whether it beats anything. When a lab leads to a comparative claim, the claim goes on the research ledger, and only after review.</p>
+      <a class="btn btn-ink" href="/research">Open the ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </aside>
+  </div>
+
+  <div class="shell lbx-internal">
+    <article aria-labelledby="lbx-supabase">
+      <div class="lbx-name"><h2 id="lbx-supabase" class="t-title">Supabase Hub</h2><span class="stamp">Dev · Dashboard</span></div>
+      <p class="t-read">This one is an internal tool that happens to be public. We use it to inspect the lab&rsquo;s database: its schemas, triggers and row-level security policies, with a live health check. You&rsquo;re welcome to look around.</p>
+      <a class="go" href="/labs/supabase"><span>Inspect the schemas</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </article>
+  </div>
+</section>
+
+</div>

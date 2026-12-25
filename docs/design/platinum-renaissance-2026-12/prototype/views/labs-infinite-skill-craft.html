@@ -1,0 +1,198 @@
+<!-- Infinite Skill Craft ( /labs/infinite-skill-craft ). Mode: Experience.
+     The canvas is a sheet on the light table; the skills are cut paper pieces.
+     Inventory, canvas, builders and counts are filled by the view's script. -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="isc-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.8Z"/></symbol>
+  <symbol id="isc-flask" viewBox="0 0 24 24"><path d="M9 4h6M10.2 4v5.6L5.4 17.8A1.6 1.6 0 0 0 6.8 20.2h10.4a1.6 1.6 0 0 0 1.4-2.4L13.8 9.6V4M8.2 14.6h7.6"/></symbol>
+  <symbol id="isc-spark" viewBox="0 0 24 24"><path d="M12 3.8c.6 4.9 3.3 7.6 8.2 8.2-4.9.6-7.6 3.3-8.2 8.2-.6-4.9-3.3-7.6-8.2-8.2 4.9-.6 7.6-3.3 8.2-8.2Z"/></symbol>
+  <symbol id="isc-hex" viewBox="0 0 24 24"><path d="m12 3.8 7.1 4.1v8.2L12 20.2l-7.1-4.1V7.9L12 3.8ZM12 8.4v4.4M12 15.8v.1"/></symbol>
+  <symbol id="isc-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="isc-broom" viewBox="0 0 24 24"><path d="M19.5 4.5 13.2 10.8M9.2 9l5.8 5.8-3.6 5.4-7.6-7.6L9.2 9ZM7 13.2l3.8 3.8"/></symbol>
+  <symbol id="isc-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M9.6 9.8a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7M12 16.4v.1"/></symbol>
+</svg>
+
+<section class="isc field-method" aria-label="Infinite Skill Craft fusion sandbox" data-peg="blue" data-playing="false">
+  <p class="sr-only" role="status" aria-live="polite" data-el="status"></p>
+
+  <div class="isc-table">
+
+    <!-- Discovered skills -->
+    <aside class="isc-inv" aria-label="Discovered skills inventory" data-el="inv" data-expanded="false">
+      <header class="isc-inv-head">
+        <div>
+          <h2 class="isc-h">Inventory</h2>
+          <p class="isc-count" data-tip="count" tabindex="0"><b class="num" data-el="count">0</b> <span data-el="count-word">discoveries</span></p>
+        </div>
+        <button type="button" class="isc-pill" data-act="builders" aria-haspopup="dialog" title="The people behind the real skills you find">
+          <svg class="i" aria-hidden="true"><use href="#i-layers"/></svg> Builders <span class="num"><b data-el="builders-n">0</b>/<span data-el="builders-total"></span></span>
+        </button>
+        <button type="button" class="isc-iconbtn isc-expand" data-act="expand" aria-expanded="false" aria-label="Show the whole inventory"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></button>
+      </header>
+
+      <div class="isc-find">
+        <label class="isc-search">
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" class="input" placeholder="Filter skills…" aria-label="Filter discovered skills" data-el="search" autocomplete="off" spellcheck="false">
+        </label>
+        <span data-tip="cleanse"><button type="button" class="isc-quiet" data-act="cleanse" disabled><svg class="i" aria-hidden="true"><use href="#isc-broom"/></svg> Cleanse</button></span>
+      </div>
+
+      <ul class="isc-curses" aria-label="Active curses" data-el="curses" hidden></ul>
+      <ul data-ovf-ok class="isc-list" data-el="list"></ul>
+    </aside>
+
+    <!-- The Forge: selection, fuse, lab controls -->
+    <div class="isc-forge">
+      <h2 class="isc-h">The Forge</h2>
+      <div class="isc-slots" aria-live="polite" data-el="slots"></div>
+      <button type="button" class="btn btn-primary isc-fuse" data-act="fuse" disabled><span data-el="fuse-label">Fuse selected</span> <svg class="i" aria-hidden="true"><use href="#isc-spark"/></svg></button>
+      <button type="button" class="isc-iconbtn isc-more" data-act="menu" aria-expanded="false" aria-controls="isc-controls" aria-label="Lab and canvas controls"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button>
+      <div class="isc-lab" role="toolbar" aria-label="Lab controls" data-el="lab">
+        <span data-tip="help"><button type="button" class="isc-quiet" data-act="help" aria-haspopup="dialog" aria-label="How to play, and what a skill is"><svg class="i" aria-hidden="true"><use href="#isc-help"/></svg> How to play</button></span>
+        <span data-tip="about"><button type="button" class="isc-quiet" data-act="about" aria-haspopup="dialog" aria-label="Credits and background">Credits</button></span>
+      </div>
+    </div>
+
+    <!-- The canvas: a sheet on the table -->
+    <div class="isc-sheet">
+      <span class="isc-pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="isc-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+      <header class="isc-print">
+        <h1 class="isc-title">Infinite <span>Skill Craft</span></h1>
+        <p class="isc-sub"><span class="isc-sub-line">Fuse two skills. See what <em class="hot">hatches</em>. </span><a class="link" href="https://neal.fun/infinite-craft/" target="_blank" rel="noreferrer">A homage to Neal Agarwal&rsquo;s Infinite Craft <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+      </header>
+      <dl class="tblock isc-block anno" data-tip="traffic" tabindex="0">
+        <dt>Lab</dt><dd>002</dd>
+        <dt>Fusions crafted</dt><dd>No live count here</dd>
+      </dl>
+
+      <div class="isc-stage" role="group" aria-label="Fusion canvas. Drop skills here and drag one onto another to fuse them." data-el="stage">
+        <div class="isc-empty" data-el="empty">
+          <div class="isc-empty-pair">
+            <button type="button" class="isc-big" data-spawn="prompt" aria-label="Drop /prompt onto the canvas"><span aria-hidden="true">🧠</span>/prompt</button>
+            <button type="button" class="isc-big" data-spawn="code" aria-label="Drop /code onto the canvas"><span aria-hidden="true">⚙️</span>/code</button>
+          </div>
+          <div class="isc-empty-copy">
+            <p class="isc-empty-head" data-el="empty-head">Start with these two.</p>
+            <p data-el="empty-body"></p>
+            <p class="isc-empty-more">Every real skill has a builder behind it. Collect all <span data-el="empty-total"></span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="isc-toast" role="status" aria-live="polite" data-el="toast" hidden></div>
+    </div>
+
+    <!-- Canvas controls -->
+    <div class="isc-foot" id="isc-controls" data-el="menu" data-open="false">
+      <p class="isc-hint"><b>Tap a piece</b> for its details<span class="isc-mouse-only">, or <b>Shift-click</b> to select it</span>. Curses are cosmetic, and Cleanse always lifts them.</p>
+      <div class="isc-foot-controls">
+        <span data-tip="tidy"><button type="button" class="isc-quiet" data-act="tidy" disabled>Tidy up</button></span>
+        <span data-tip="clear"><button type="button" class="isc-quiet" data-act="clear" disabled>Clear canvas</button></span>
+        <span data-tip="reset"><button type="button" class="isc-quiet isc-reset" data-act="reset" aria-label="Reset all progress">Reset progress</button></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- What the prototype has loaded -->
+  <aside class="isc-proto" aria-label="Prototype note">
+    <div class="shell">
+      <p data-el="proto-note"></p>
+      <div class="isc-proto-controls">
+        <button type="button" class="isc-quiet" data-act="deal" data-el="deal"></button>
+        <label class="isc-check"><input type="checkbox" data-el="ledger"> <span>Simulate the discovery ledger, to see first-discovery stamps</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Welcome -->
+  <dialog class="isc-dialog" data-dialog="help" aria-labelledby="isc-help-title">
+    <div class="isc-dialog-in field-paper">
+      <header class="isc-dialog-head">
+        <h2 id="isc-help-title" class="t-display-3">Fuse two skills. Keep what hatches.</h2>
+        <button type="button" class="isc-iconbtn" data-close aria-label="Close the guide"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="isc-dialog-body">
+        <p class="t-lede">An <b class="isc-term" data-tip="skill-def" tabindex="0">agent skill</b> is a packaged spec for one thing an AI agent can do. <code>/prompt</code>, <code>/code</code> and <code>/web</code> are skills. Here, each one is a piece you can combine.</p>
+        <ol class="isc-steps">
+          <li><span class="isc-step-art" aria-hidden="true"><span class="isc-mini">🧠 /prompt</span></span><span>Click a skill to drop it on the canvas.</span></li>
+          <li><span class="isc-step-art is-pair" aria-hidden="true"><span class="isc-mini">🧠 /prompt</span><span class="isc-mini">⚙️ /code</span></span><span>Drag one onto another to fuse them.</span></li>
+          <li><span class="isc-step-art" aria-hidden="true"><svg class="i isc-star"><use href="#isc-star"/></svg><svg class="i isc-star"><use href="#isc-star"/></svg><svg class="i isc-star"><use href="#isc-star"/></svg></span><span>Find real skills to collect all <span data-el="help-total"></span> builder cards.</span></li>
+        </ol>
+        <button type="button" class="btn btn-primary" data-close data-autofocus>Start crafting <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Credits -->
+  <dialog class="isc-dialog" data-dialog="about" aria-labelledby="isc-about-title">
+    <div class="isc-dialog-in field-paper">
+      <header class="isc-dialog-head">
+        <h2 id="isc-about-title" class="t-display-3">Credit where it&rsquo;s due</h2>
+        <button type="button" class="isc-iconbtn" data-close aria-label="Close the credits"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="isc-dialog-body">
+        <div class="callout isc-credit" role="note" aria-label="Attribution">
+          <p><strong>Inspired by Infinite Craft by Neal Agarwal.</strong> Drag two things together, see what appears, wonder what comes next: that idea is Neal&rsquo;s. This is a homage, not a fork, and every line of code here is original.</p>
+          <p>Haven&rsquo;t played the original? Play it first: <a class="link" href="https://neal.fun/infinite-craft/" target="_blank" rel="noreferrer">neal.fun/infinite-craft</a>. We&rsquo;ll wait.</p>
+          <p>If Neal ever asks us to take this down, it comes down the same day. No questions, no drama.</p>
+        </div>
+        <dl class="kv isc-kv">
+          <dt>What we changed</dt><dd>The pieces are AI agent skills, the packaged capabilities recorded in the <a class="link" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">Gaia Skill Tree</a>.</dd>
+          <dt>Who wrote the real ones</dt><dd>The Skill Tree&rsquo;s contributors. A canonical result links to the spec its author wrote, and you can use it in your own agent stack.</dd>
+          <dt>What isn&rsquo;t real yet</dt><dd>Experimental results. They are the frontier, and you judge whether they belong.</dd>
+          <dt>Who built the lab</dt><dd>The Gaia Research team, with curiosity and an unhealthy love of skill taxonomies. Milim Nova approves.</dd>
+        </dl>
+        <p class="t-note">We made it because it&rsquo;s fun. We credit Neal because it&rsquo;s right.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Builders -->
+  <dialog class="isc-dialog is-wide" data-dialog="builders" aria-labelledby="isc-builders-title">
+    <div class="isc-dialog-in field-paper">
+      <header class="isc-dialog-head">
+        <h2 id="isc-builders-title" class="t-display-3"><span class="num" data-el="bd-n">0</span> of <span class="num" data-el="bd-total"></span> builders found</h2>
+        <button type="button" class="isc-iconbtn" data-close aria-label="Close the builder collection"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="isc-dialog-body">
+        <p class="t-read">Every real skill has a builder behind it: a contributor to the Gaia Skill Tree. Fuse your way to one of their skills and their card is yours.</p>
+        <div class="isc-progress">
+          <div class="meter" data-tone="pink" role="progressbar" aria-valuemin="0" data-el="bd-meter"><i></i></div>
+          <span class="num" aria-hidden="true" data-el="bd-pct">0%</span>
+        </div>
+        <ul class="isc-builders" data-el="bd-found" aria-label="Builders found"></ul>
+        <h3 class="t-title isc-locked-note" data-el="bd-hint">Still hidden</h3>
+        <ul class="isc-builders" data-el="bd-locked" aria-label="Builders still hidden"></ul>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<!-- What the marks and the words mean: open on the page, nothing to unfold -->
+<section class="isc-faq sheet field-paper" aria-labelledby="isc-faq-title" data-peg="paper">
+  <div class="shell sheet-pad isc-faq-grid">
+    <div class="isc-real-or-not">
+      <h2 id="isc-faq-title" class="t-display-2">Is your fusion a real skill?</h2>
+      <p class="t-lede">Look for the mark on the piece.</p>
+      <dl class="isc-marks">
+        <div><dt><span class="isc-tag"><svg class="i isc-star" aria-hidden="true"><use href="#isc-star"/></svg> Canonical</span></dt><dd>Yes. It is verified in the Gaia Skill Tree, and the piece links to its live spec.</dd></div>
+        <div><dt><span class="isc-tag"><svg class="i" aria-hidden="true"><use href="#isc-flask"/></svg> Experimental</span></dt><dd>Not yet. AI made the combination up, and you decide whether it deserves to exist.</dd></div>
+      </dl>
+      <p class="isc-tree-note">The Gaia Skill Tree is the open registry of verified agent skills.</p>
+      <a class="go out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer"><span>gaiaskilltree.com</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <div>
+      <h3 class="t-title">Five words people mix up</h3>
+      <dl class="kv isc-words">
+        <dt>Skill</dt><dd>A <strong class="isc-term" data-tip="skill-spec" tabindex="0">packaged capability spec</strong>, written in a <code>SKILL.md</code> file, that gives an AI agent one named ability. <code>/prompt</code> and <code>/code</code> are skills. It is the atom of this game.</dd>
+        <dt>Plugin</dt><dd>The code package that delivers a skill.</dd>
+        <dt>Tool</dt><dd>A function a skill can call and coordinate.</dd>
+        <dt>Workflow</dt><dd>Several agent actions in sequence.</dd>
+        <dt>MCP</dt><dd>The protocol that connects agents to APIs.</dd>
+      </dl>
+    </div>
+  </div>
+</section>

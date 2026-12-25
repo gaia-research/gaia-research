@@ -1,0 +1,82 @@
+/* Labs index ( /labs ). Scope: .lbx. The home page's two pencil tests, given a
+   whole sheet each. The resting style is the last frame, so the drawing still
+   makes sense when motion is reduced. */
+
+.lbx-top { padding-block: clamp(2.25rem, 4.4vw, 4rem) clamp(4rem, 7vw, 6.5rem); }
+.lbx-head { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); align-items: end; margin-bottom: clamp(2rem, 3.6vw, 3.25rem); }
+.lbx-head h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+.lbx-head-side { display: grid; gap: 0.35rem; justify-items: start; }
+.lbx-hold { min-height: 2.75rem; padding: 0; border: 0; background: none; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--fg-2); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.26em; text-decoration-color: color-mix(in oklch, currentColor 45%, transparent); }
+.lbx-hold:hover { color: var(--fg); text-decoration-color: currentColor; }
+.lbx-hold[aria-pressed="true"] { color: var(--fg); text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+@media (prefers-reduced-motion: reduce) { .lbx-hold { display: none; } }
+
+.lbx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3.5rem); }
+.lbx-lab { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1.75rem; }
+.lbx-copy { display: grid; gap: 0.9rem; align-content: start; justify-items: start; }
+.lbx-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.lbx-copy .t-read, .lbx-after { max-width: 34em; color: var(--fg-2); }
+.lbx-after { font: 400 var(--t-body)/1.6 var(--f-read); }
+.lbx-after strong { font: 900 1em/1.6 var(--f-form); color: var(--fg); }
+.lbx-copy .btn { margin-top: 0.5rem; }
+/* The button's target covers the drawing too. */
+.lbx-copy .btn::after { content: ""; position: absolute; inset: 0; }
+.lbx-copy .btn:active { transform: none; }
+
+/* ── The sheets ──────────────────────────────────────────────────────────── */
+
+.lbx-sheet { position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--paper); border-radius: var(--r-sheet); box-shadow: var(--lift-sheet); transition: transform var(--d-2) var(--ease); }
+.lbx-lab:hover .lbx-sheet { transform: rotate(-0.8deg) translateY(-4px); }
+.lbx-lab + .lbx-lab:hover .lbx-sheet { transform: rotate(0.8deg) translateY(-4px); }
+.lbx-sheet .pegs { position: absolute; top: 4.5%; left: 50%; transform: translateX(-50%); --peg-c: var(--pink-wash); --peg-w: 2.6rem; --peg-h: 0.6rem; --peg-gap: 3.2rem; }
+.lbx-pair[data-held="true"] .lbx-sheet * { animation-play-state: paused; }
+
+.lbx-disc { --at: 10cqw; position: absolute; top: 45%; width: 37cqw; height: 37cqw; margin-top: -18.5cqw; display: flex; align-items: center; border-radius: 50%; mix-blend-mode: multiply; font: 900 clamp(1rem, 4.4cqw, 1.75rem)/1 var(--f-form); animation: lbx-fuse 3.6s var(--ease) infinite alternate; transform: translateX(var(--to)); }
+.lbx-disc[data-side="a"] { left: var(--at); padding-left: 6cqw; background: var(--blue); color: var(--paper); --to: 11cqw; }
+.lbx-disc[data-side="b"] { right: var(--at); padding-right: 5cqw; justify-content: flex-end; background: var(--pink); color: var(--ink); --to: -11cqw; }
+.lbx-fused { position: absolute; left: 50%; top: 84%; padding: 0.5em 0.8em 0.55em; border-radius: var(--r-pill); background: var(--yellow); color: var(--ink); font: 700 clamp(1rem, 4.4cqw, 1.75rem)/1 var(--f-code); transform: translate(-50%, -50%); animation: lbx-spark 3.6s var(--ease) infinite alternate; }
+@keyframes lbx-fuse { 0%, 22% { transform: translateX(0); } 74%, 100% { transform: translateX(var(--to)); } }
+@keyframes lbx-spark { 0%, 56% { transform: translate(-50%, -190%) scale(0); } 78%, 100% { transform: translate(-50%, -50%) scale(1); } }
+
+/* Shrinks to 29,040 / 49,687 = 58.4%: the drawing is to scale. */
+.lbx-bars { position: absolute; inset: 19% 14% 21%; display: flex; align-items: flex-end; gap: 4%; border-bottom: 1.5px solid var(--ink); }
+.lbx-bars i { position: relative; flex: 1; height: var(--h); background: var(--blue-wash); }
+.lbx-bars i::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: bottom; transform: scaleY(0.584); animation: lbx-slim 3.6s var(--ease) infinite alternate; }
+.lbx-bars i:nth-child(2)::after { animation-delay: 0.06s; } .lbx-bars i:nth-child(3)::after { animation-delay: 0.12s; }
+.lbx-bars i:nth-child(4)::after { animation-delay: 0.18s; } .lbx-bars i:nth-child(5)::after { animation-delay: 0.24s; }
+@keyframes lbx-slim { 0%, 25% { transform: scaleY(1); } 74%, 100% { transform: scaleY(0.584); } }
+.lbx-weight { position: absolute; left: 14%; right: 14%; bottom: 7.5%; display: grid; font: 900 clamp(1rem, 4.4cqw, 1.75rem)/1.1 var(--f-form); }
+.lbx-weight b { grid-area: 1 / 1; font-weight: 900; }
+.lbx-weight b:nth-child(1) { opacity: 0; animation: lbx-before 3.6s linear infinite alternate; }
+.lbx-weight b:nth-child(2) { color: var(--pink-deep); animation: lbx-now 3.6s linear infinite alternate; }
+@keyframes lbx-before { 0%, 44% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes lbx-now { 0%, 46% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+/* ── How they work, and what a result is worth ───────────────────────────── */
+
+.lbx-how { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.lbx-rules dl { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1.5px solid var(--ink); }
+.lbx-rules dl > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.35rem 1.5rem; padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.lbx-rules dt { font: 900 1.0625rem/1.5 var(--f-form); }
+.lbx-rules dd { font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2); }
+.lbx-claim { padding: clamp(1.5rem, 2.6vw, 2.25rem); display: grid; justify-items: start; }
+.lbx-claim > * + * { margin-top: 1rem; }
+.lbx-claim .btn { margin-top: 1.5rem; }
+
+.lbx-internal { padding-bottom: var(--band); }
+.lbx-internal article { display: grid; grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto; gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding: 1.5rem; border: 1.5px dashed var(--fg-3); border-radius: var(--r-sheet); }
+.lbx-internal .lbx-name { display: grid; justify-items: start; }
+.lbx-internal .t-read { max-width: 40em; font-size: 1rem; color: var(--fg-2); }
+
+@media (max-width: 960px) {
+  .lbx-head, .lbx-how { grid-template-columns: minmax(0, 1fr); }
+  .lbx-internal article { grid-template-columns: minmax(0, 1fr); }
+  .lbx-internal .lbx-name { display: flex; }
+}
+@media (max-width: 760px) {
+  .lbx-pair { grid-template-columns: minmax(0, 1fr); gap: 3.25rem; }
+  .lbx-lab { gap: 1.4rem; }
+  .lbx-copy .btn { width: 100%; }
+  .lbx-rules dl > div { grid-template-columns: minmax(0, 1fr); }
+  .lbx-sheet .pegs { --peg-w: 1.8rem; --peg-h: 0.44rem; --peg-gap: 2rem; }
+}
