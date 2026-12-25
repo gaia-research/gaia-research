@@ -1,47 +1,78 @@
-import type { ReactNode } from "react";
-import { Icon } from "@/components/Icon";
-import { CraftIcon } from "./CraftIcon";
+"use client";
+
 import { CraftTooltip } from "./CraftTooltip";
 
-const WORDS: { word: string; meaning: ReactNode }[] = [
-  {
-    word: "Skill",
-    meaning: <>A <CraftTooltip as="strong" className="isc-term" tip="Verbs dressed as nouns: an action the agent can take, a tool it can use or context it understands.">packaged capability spec</CraftTooltip>, written in a <code>SKILL.md</code> file, that gives an AI agent one named ability. <code>/prompt</code> and <code>/code</code> are skills. It is the atom of this game.</>,
-  },
-  { word: "Plugin", meaning: "The code package that delivers a skill." },
-  { word: "Tool", meaning: "A function a skill can call and coordinate." },
-  { word: "Workflow", meaning: "Several agent actions in sequence." },
-  { word: "MCP", meaning: "The protocol that connects agents to APIs." },
-];
-
-/** What the marks on a piece mean, and the words around skills. */
 export function CraftFaq() {
   return (
-    <section className="isc-faq sheet field-paper" aria-labelledby="isc-faq-title" data-peg="paper">
-      <div className="shell sheet-pad isc-faq-grid">
-        <div>
-          <h2 id="isc-faq-title" className="t-display-2">Is your fusion a real skill?</h2>
-          <p className="t-lede">Look for the mark on the piece.</p>
-          <dl className="isc-marks">
-            <div>
-              <dt><span className="isc-tag"><CraftIcon name="star" /> Canonical</span></dt>
-              <dd>Yes. It is verified in the Gaia Skill Tree, and the piece links to its live spec.</dd>
-            </div>
-            <div>
-              <dt><span className="isc-tag"><CraftIcon name="flask" /> Experimental</span></dt>
-              <dd>Not yet. AI made the combination up, and you decide whether it deserves to exist.</dd>
-            </div>
-          </dl>
-          <p className="isc-tree-note">The Gaia Skill Tree is the open registry of verified agent skills.</p>
-          <a className="go out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer"><span>gaiaskilltree.com</span> <Icon name="out" /><span className="sr-only"> (opens in a new tab)</span></a>
-        </div>
-        <div>
-          <h3 className="t-title">Five words people mix up</h3>
-          <dl className="kv isc-words">
-            {WORDS.map(({ word, meaning }) => [<dt key={word}>{word}</dt>, <dd key={`${word}-meaning`}>{meaning}</dd>])}
-          </dl>
-        </div>
+    <section className="craft-faq" aria-label="Frequently asked questions">
+      <div className="craft-faq-head">
+        <p className="craft-faq-kicker">Reference</p>
+        <h2 className="craft-faq-title">The Skill Briefing</h2>
       </div>
+
+      <ul className="craft-faq-items" role="list">
+        <li>
+          <details className="craft-faq-item">
+            <summary className="craft-faq-q">What exactly is a skill?</summary>
+            <div className="craft-faq-a">
+              <p>
+                A <CraftTooltip content="A SKILL.md instruction set — verbs dressed as nouns. Actions an agent can perform, tools it wields, or context it understands." ariaLabel="What is an agent skill?"><strong>packaged capability spec</strong></CraftTooltip>{" "}
+                (<code>SKILL.md</code>) that gives an AI agent a named ability like <code>/prompt</code> or <code>/code</code>.
+              </p>
+            </div>
+          </details>
+        </li>
+
+        <li>
+          <details className="craft-faq-item">
+            <summary className="craft-faq-q">Skill vs. plugin — what&apos;s the difference?</summary>
+            <div className="craft-faq-a">
+              <p>
+                <strong>Skill</strong> = the capability spec. <strong>Plugin</strong> = the code package that delivers it.
+              </p>
+            </div>
+          </details>
+        </li>
+
+        <li>
+          <details className="craft-faq-item">
+            <summary className="craft-faq-q">Skill vs. tool vs. workflow vs. MCP</summary>
+            <div className="craft-faq-a">
+              <ul className="craft-faq-vocab" role="list">
+                <li><strong>Skill:</strong> named capability spec — the atom.</li>
+                <li><strong>Tool:</strong> callable function a skill orchestrates.</li>
+                <li><strong>Workflow:</strong> multi-step sequence of agent actions.</li>
+                <li><strong>MCP:</strong> the protocol pipe connecting agents to APIs.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+
+        <li>
+          <details className="craft-faq-item">
+            <summary className="craft-faq-q">What is the Gaia Skill Tree?</summary>
+            <div className="craft-faq-a">
+              <p>
+                Open registry of verified agent skills at{" "}
+                <a href="https://gaiaskilltree.com" target="_blank" rel="noreferrer noopener">gaiaskilltree.com</a>.
+                {" "}Canonical ✦ fusions link straight to live specs, boss.
+              </p>
+            </div>
+          </details>
+        </li>
+
+        <li>
+          <details className="craft-faq-item">
+            <summary className="craft-faq-q">Is my fusion a real skill?</summary>
+            <div className="craft-faq-a">
+              <p>
+                <span className="craft-faq-tag craft-faq-tag-canon">✦ Canonical</span> = verified in the Gaia Skill Tree.{" "}
+                <span className="craft-faq-tag craft-faq-tag-exp">🧪 Experimental</span> = AI-invented frontier combo — you judge, boss.
+              </p>
+            </div>
+          </details>
+        </li>
+      </ul>
     </section>
   );
 }

@@ -1,275 +1,342 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import "./mcp.css";
-import { CopyButton } from "@/components/CopyButton";
-import { Icon } from "@/components/Icon";
-import { InstallMethods, InstallTabs, MethodLink } from "@/components/mcp/InstallTabs";
-import { SummonStack } from "@/components/mcp/SummonStack";
-import { packageName } from "@/data/mcp";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import CopyCommand from "@/components/CopyCommand";
 
-// The notice of a move, then the documentation for what replaced the package.
-// Someone arrives here for one of two reasons: they used the old package, or they
-// want to try summoning. The first screen answers the first reader and points the
-// second one down the page.
+const PLUGIN_INSTALL_CMD = "claude plugin install skill-heaven@gaia-skill-heaven";
+const LAUNCHER_INSTALL_CMD = "curl -fsSL https://gaia-research.github.io/gaia-skill-heaven/install.sh | sh";
+const SKILL_HEAVEN_URL = "https://gaia-research.github.io/gaia-skill-heaven/";
 
-const TITLE = "Gaia MCP has moved";
-const DESCRIPTION =
-  "The standalone npm packages are deprecated. Summoning now ships inside the Skill Heaven Agent Plugin, which brings its own MCP server. In Claude Code, one command replaces the old setup.";
+export default function McpPage() {
+  const [activeTab, setActiveTab] = useState<"claude-plugin" | "launcher" | "manual-mcp">("claude-plugin");
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },
-};
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="mcp-page">
+        {/* ── Decommission / Deprecation Banner ──────────────────────────── */}
+        <section className="mcp-banner-section section-shell" aria-label="Deprecation notice">
+          <div className="mcp-decommission-banner">
+            <div className="mcp-banner-badge">
+              <span className="mcp-banner-icon" aria-hidden="true">⚠️</span>
+              <span>DECOMMISSION NOTICE · 2026-08-19</span>
+            </div>
+            <div className="mcp-banner-content">
+              <h3>Standalone Gaia MCP and NPX are Decommissioned</h3>
+              <p>
+                The standalone npm packages (<code>@gaia-research/mcp</code> and <code>skill-hell</code>) were
+                officially deprecated on npm. The MCP summon capability is now <strong>bundled natively</strong> into
+                the unified <strong>Skill Heaven Agent Plugin</strong> &mdash; zero npx downloads, zero background daemon debt,
+                and no external binaries required.
+              </p>
+              <div className="mcp-banner-action">
+                <a className="button primary" href={SKILL_HEAVEN_URL} target="_blank" rel="noreferrer">
+                  Read the Migration Guide <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
-const HEAVEN = "https://gaia-research.github.io/gaia-skill-heaven/";
-const PLUGIN = "skill-heaven@gaia-skill-heaven";
-const PLUGIN_INSTALL = `claude plugin install ${PLUGIN}`;
-const LAUNCHER_INSTALL = `curl -fsSL ${HEAVEN}install.sh | sh`;
-const LAUNCHER_INSTALL_WINDOWS = `irm ${HEAVEN}install.ps1 | iex`;
-const LAUNCHERS = ["claude-zero", "pi-zero", "codex-zero", "hermes-zero", "grok-zero"];
-const CLIENT_CONFIG = `{
+        {/* ── Hero ──────────────────────────────────────────────────────── */}
+        <section className="mcp-hero section-shell" aria-labelledby="mcp-title">
+          <div className="mcp-hero-inner">
+            <div className="mcp-hero-copy">
+              <p className="signal">
+                <span /> SKILL HEAVEN RUNTIME UMBRELLA
+              </p>
+              <h1 id="mcp-title">
+                Stop Installing Skills. <br />
+                Start <em>Summoning</em>.
+              </h1>
+              <p className="mcp-hero-lede">
+                The Gaia Skill Tree now connects directly to your agent via the <strong>Skill Heaven Agent Plugin</strong>,
+                which packages its own summon MCP server. Summon skills into ephemeral session context on demand &mdash;
+                with zero diffs on disk, zero ambient skill debt, and no manual MCP server setup.
+              </p>
+              <div className="mcp-badges">
+                <span className="chip act">PLUGIN RELEASED</span>
+                <span className="mcp-version-badge">skill-heaven@gaia-skill-heaven</span>
+              </div>
+              <div className="mcp-hero-install">
+                <CopyCommand command={PLUGIN_INSTALL_CMD} />
+              </div>
+            </div>
+
+            <div className="mcp-hero-diagram" aria-hidden="true">
+              <div className="mcp-diagram">
+                <div className="mcp-node mcp-node-editor">
+                  <span className="mcp-node-label">YOUR AGENT</span>
+                  <div className="mcp-node-chips">
+                    <span>Claude Code</span>
+                    <span>pi</span>
+                    <span>Codex</span>
+                  </div>
+                </div>
+                <div className="mcp-wire">
+                  <span className="mcp-wire-label">/summon</span>
+                  <div className="mcp-wire-line" />
+                </div>
+                <div className="mcp-node mcp-node-server">
+                  <span className="mcp-node-label">SKILL HEAVEN PLUGIN</span>
+                  <code className="mcp-node-pkg">bundled stdio MCP</code>
+                </div>
+                <div className="mcp-wire">
+                  <div className="mcp-wire-line" />
+                </div>
+                <div className="mcp-node mcp-node-tree">
+                  <span className="mcp-node-label">GAIA REGISTRY</span>
+                  <span className="mcp-node-sub">gaiaskilltree.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Architecture Evolution: Standalone vs Plugin ─────────────── */}
+        <section className="mcp-comparison section-shell" aria-labelledby="comp-title">
+          <h2 id="comp-title">The Evolution: From Standalone MCP to Bundled Plugin</h2>
+          <p className="mcp-sublede">
+            Why we moved from ambient daemon configuration to session-locked capability summoning.
+          </p>
+
+          <div className="mcp-comp-grid">
+            <article className="mcp-comp-card mcp-comp-old">
+              <div className="mcp-comp-badge">DECOMMISSIONED</div>
+              <h3>Standalone NPX Package</h3>
+              <p className="mcp-comp-sub"><code>@gaia-research/mcp</code> (Legacy)</p>
+              <ul>
+                <li>❌ Required standalone <code>npx</code> process execution on every invocation.</li>
+                <li>❌ Global editor config mutation; persisted background daemon state.</li>
+                <li>❌ Broad 4-tool surface exposed ambient complexity.</li>
+                <li>❌ Prone to npm registry downtime and version drift.</li>
+              </ul>
+            </article>
+
+            <article className="mcp-comp-card mcp-comp-new">
+              <div className="mcp-comp-badge is-active">CURRENT · RECOMMENDED</div>
+              <h3>Skill Heaven Agent Plugin</h3>
+              <p className="mcp-comp-sub"><code>skill-heaven@gaia-skill-heaven</code></p>
+              <ul>
+                <li>✅ <strong>Self-contained:</strong> Bundles its own MCP server &mdash; no external binary needed.</li>
+                <li>✅ <strong>Zero install debt:</strong> Skills enter context on demand for one session only.</li>
+                <li>✅ <strong>Single mechanic:</strong> Focused on <code>/summon</code> with 0 repository diffs.</li>
+                <li>✅ <strong>Entropy control:</strong> Full access to Skill Zero, Heaven, Hell, and Ultra.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        {/* ── Installation Options ──────────────────────────────────────── */}
+        <section className="mcp-integration section-shell" aria-labelledby="install-guide-title">
+          <h2 id="install-guide-title">How to Install Skill Heaven</h2>
+          <p className="mcp-integration-lede">
+            Choose the installation method suited for your workflow:
+          </p>
+
+          <div className="mcp-tabs" role="tablist" aria-label="Installation methods">
+            <button
+              role="tab"
+              aria-selected={activeTab === "claude-plugin"}
+              className={`mcp-tab${activeTab === "claude-plugin" ? " mcp-tab-active" : ""}`}
+              onClick={() => setActiveTab("claude-plugin")}
+            >
+              Claude Code Plugin (Recommended)
+            </button>
+            <button
+              role="tab"
+              aria-selected={activeTab === "launcher"}
+              className={`mcp-tab${activeTab === "launcher" ? " mcp-tab-active" : ""}`}
+              onClick={() => setActiveTab("launcher")}
+            >
+              Standalone *-zero Launchers
+            </button>
+            <button
+              role="tab"
+              aria-selected={activeTab === "manual-mcp"}
+              className={`mcp-tab${activeTab === "manual-mcp" ? " mcp-tab-active" : ""}`}
+              onClick={() => setActiveTab("manual-mcp")}
+            >
+              Custom MCP Client
+            </button>
+          </div>
+
+          <div className="mcp-tab-panel" role="tabpanel">
+            {activeTab === "claude-plugin" && (
+              <div className="mcp-panel-content">
+                <p className="mcp-panel-desc">
+                  Installs Skill Heaven directly into Claude Code. This automatically sets up the bundled summon MCP server.
+                </p>
+                <div className="mcp-snippet-wrap">
+                  <pre className="mcp-snippet">
+                    <code>{PLUGIN_INSTALL_CMD}</code>
+                  </pre>
+                  <CopyCommand className="mcp-snippet-copy" command={PLUGIN_INSTALL_CMD} />
+                </div>
+                <p className="mcp-panel-note">
+                  Once installed, type <code>/summon "topic"</code> in any Claude Code session to pull verified capabilities into context.
+                </p>
+              </div>
+            )}
+
+            {activeTab === "launcher" && (
+              <div className="mcp-panel-content">
+                <p className="mcp-panel-desc">
+                  Installs the five clean launcher doors (<code>claude-zero</code>, <code>pi-zero</code>, <code>codex-zero</code>, <code>hermes-zero</code>, <code>grok-zero</code>).
+                </p>
+                <div className="mcp-snippet-wrap">
+                  <pre className="mcp-snippet">
+                    <code>{LAUNCHER_INSTALL_CMD}</code>
+                  </pre>
+                  <CopyCommand className="mcp-snippet-copy" command={LAUNCHER_INSTALL_CMD} />
+                </div>
+                <p className="mcp-panel-note">
+                  Windows PowerShell: <code>irm https://gaia-research.github.io/gaia-skill-heaven/install.ps1 | iex</code>
+                </p>
+              </div>
+            )}
+
+            {activeTab === "manual-mcp" && (
+              <div className="mcp-panel-content">
+                <p className="mcp-panel-desc">
+                  If connecting a custom MCP harness to Skill Heaven's bundled server:
+                </p>
+                <div className="mcp-snippet-wrap">
+                  <pre className="mcp-snippet">
+                    <code>{`{
   "mcpServers": {
     "skill-heaven": {
       "command": "node",
       "args": ["<path-to-skill-heaven>/packages/skill-summon/bin/skill-summon.mjs"]
     }
   }
-}`;
+}`}</code>
+                  </pre>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
 
-const CHANGES: readonly { question: string; before: ReactNode; now: ReactNode }[] = [
-  {
-    question: "How it runs",
-    before: <>A separate <code>npx</code> process on every invocation.</>,
-    now: "The MCP server is bundled in the plugin. There is no extra binary to fetch.",
-  },
-  {
-    question: "What it touches",
-    before: "Your global editor config, plus background daemon state that persisted.",
-    now: "The session. A skill enters context when asked for, and nothing is written to your repository.",
-  },
-  {
-    question: "What you work with",
-    before: "Four tools, exposed all the time.",
-    now: <>One command, <code>/summon</code>, across the whole line from Skill Zero to Heaven, Hell and Ultra.</>,
-  },
-  {
-    question: "What it depends on",
-    before: "The npm registry, with its downtime and version drift.",
-    now: <>Its own bundled server, with no <code>npx</code> download.</>,
-  },
-];
-
-const RUNGS = [
-  { name: "zero", band: "zero" }, { name: "low", band: "heaven" }, { name: "med", band: "heaven" }, { name: "high", band: "hell" },
-  { name: "xhigh", band: "hell" }, { name: "max", band: "hell" }, { name: "ultra", band: "ultra" },
-];
-const BANDS = [
-  { band: "zero", name: "Skill Zero", what: "Starts with no skills. You summon by hand." },
-  { band: "heaven", name: "Heaven", what: "Converges on the few skills the work needs." },
-  { band: "hell", name: "Hell", what: "Explores a wider spread of skills." },
-  { band: "ultra", name: "Ultra", what: "Picks for you, gap by gap." },
-];
-
-const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
-
-/** A command with its copy button. A shell command shows a prompt, which is never copied. */
-function Command({ text, label, shell = false }: { text: string; label: string; shell?: boolean }) {
-  return (
-    <div className="cmd">
-      <code>{shell && <span className="mcp-prompt" aria-hidden="true">$ </span>}{text}</code>
-      <CopyButton text={text} aria-label={label} />
-    </div>
-  );
-}
-
-const pluginInstall = <Command text={PLUGIN_INSTALL} label="Copy the Claude Code install command" shell />;
-const summon = <Command text={'/summon "topic"'} label="Copy the summon command" />;
-
-const METHODS = [
-  {
-    id: "plugin",
-    label: "Claude Code plugin",
-    panel: (
-      <>
-        <p className="t-read">The recommended way in. It installs into Claude Code and sets up the bundled summon server for you.</p>
-        <ol className="mcp-steps">
-          <li><p>Run this in a terminal.</p>{pluginInstall}</li>
-          <li><p>Open any Claude Code session and name what you need.</p>{summon}</li>
-        </ol>
-      </>
-    ),
-  },
-  {
-    id: "launcher",
-    label: "Launchers",
-    panel: (
-      <>
-        <p className="t-read">Five standalone commands, one per harness. Each opens its harness at Skill Zero, with no skills loaded.</p>
-        <ul className="mcp-doors" aria-label="The five launchers">{LAUNCHERS.map((name) => <li key={name}><code>{name}</code></li>)}</ul>
-        <ol className="mcp-steps">
-          <li>
-            <p>Install all five from a shell.</p>
-            <Command text={LAUNCHER_INSTALL} label="Copy the install command for macOS and Linux" shell />
-            <p>On Windows, use PowerShell.</p>
-            <Command text={LAUNCHER_INSTALL_WINDOWS} label="Copy the install command for Windows PowerShell" />
-          </li>
-          <li><p>Start your harness with its launcher, then name what you need.</p>{summon}</li>
-        </ol>
-      </>
-    ),
-  },
-  {
-    id: "manual",
-    label: "Your own client",
-    panel: (
-      <>
-        <p className="t-read">Building on another MCP harness? Connect it to the server that ships with Skill Heaven.</p>
-        <ol className="mcp-steps">
-          <li>
-            <p>Add this to your client’s MCP configuration. Replace <code>&lt;path-to-skill-heaven&gt;</code> with your local copy.</p>
-            <div className="code-block">
-              <div className="code-block-head"><span>JSON</span><CopyButton text={CLIENT_CONFIG} aria-label="Copy the MCP client configuration" /></div>
-              <pre tabIndex={0} role="region" aria-label="MCP client configuration"><code>{CLIENT_CONFIG}</code></pre>
+        {/* ── CTA ───────────────────────────────────────────────────────── */}
+        <section className="mcp-cta section-shell" aria-labelledby="mcp-cta-title">
+          <div className="mcp-cta-inner">
+            <div>
+              <p className="signal">
+                <span /> ONE HOUSE, THREE ROOMS
+              </p>
+              <h2 id="mcp-cta-title">Explore the Gaia Ecosystem.</h2>
+              <p>
+                Research proves it, the registry records it, the launcher runs it. Visit Skill Heaven for full documentation and door options.
+              </p>
             </div>
-          </li>
-          <li><p>Then summon by topic.</p>{summon}</li>
-        </ol>
-      </>
-    ),
-  },
-];
-
-export default function McpPage() {
-  return (
-    <main id="main" className="mcp" tabIndex={-1}>
-      <InstallMethods initial="plugin">
-        <Notice />
-        <WhatChanged />
-        <Install />
-      </InstallMethods>
-      <Summoning />
-      <Exits />
-    </main>
-  );
-}
-
-function Notice() {
-  return (
-    <section className="sheet field-heaven mcp-top" aria-labelledby="mcp-title">
-      <div className="shell mcp-hero">
-        <div className="mcp-hero-copy">
-          <h1 id="mcp-title" className="t-display-1">Gaia MCP has moved into <em className="hot-violet">Skill&nbsp;Heaven.</em></h1>
-          <p className="t-lede">{DESCRIPTION}</p>
-          <div className="mcp-hero-install">
-            {pluginInstall}
-            <div className="actions">
-              <a className="btn btn-primary out" href={HEAVEN} target="_blank" rel="noreferrer">Read the migration guide <Icon name="out" />{NEW_TAB}</a>
-              <MethodLink className="btn" href="#mcp-install" method="launcher">I don’t use Claude Code <Icon name="down" /></MethodLink>
+            <div className="mcp-cta-actions">
+              <a
+                className="button primary"
+                href={SKILL_HEAVEN_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit Skill Heaven <span>↗</span>
+              </a>
+              <Link className="button secondary" href="/about">
+                Read About Gaia <span>→</span>
+              </Link>
             </div>
           </div>
-          <p className="mcp-newcomer">Never used the old package? <a className="link" href="#mcp-summon">See what summoning does</a></p>
-        </div>
+        </section>
 
-        <aside className="mcp-move field-check" aria-labelledby="mcp-move-title">
-          <p id="mcp-move-title" className="t-title">Change of address</p>
-          <dl>
-            <div data-row="old"><dt>Was, on npm</dt><dd><code>{packageName}</code></dd><dd><code>skill-hell</code></dd></div>
-            <div data-row="new"><dt>Now, a plugin</dt><dd><code>skill-heaven<wbr />@gaia-skill-heaven</code></dd></div>
-            <div><dt>Deprecated on npm</dt><dd><time dateTime="2026-08-19">19 August 2026</time></dd></div>
-          </dl>
-          <span className="stamp mcp-moved" aria-hidden="true">Moved</span>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-/** The roles are spelled out because on a phone the table is laid out as blocks, which drops them. */
-function WhatChanged() {
-  return (
-    <section id="mcp-changes" className="sheet field-paper mcp-section" aria-labelledby="mcp-changes-title">
-      <div className="shell">
-        <header className="mcp-head">
-          <h2 id="mcp-changes-title" className="t-display-3">What changed for you</h2>
-          <p className="t-lede">The old package ran as a separate process beside your agent. The plugin lives inside it, and a skill stays for one session.</p>
-        </header>
-        <table className="sheet-table mcp-diff" role="table">
-          <caption className="sr-only">The standalone package compared with the Skill Heaven plugin</caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <td role="cell" />
-              <th role="columnheader" scope="col"><span className="mcp-diff-name">Standalone package</span><code>{packageName}</code><span className="stamp" data-s="dep">Deprecated</span></th>
-              <th role="columnheader" scope="col" data-side="new"><span className="mcp-diff-name">Skill Heaven plugin</span><code>{PLUGIN}</code><span className="stamp">Current, recommended</span></th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {CHANGES.map(({ question, before, now }) => (
-              <tr key={question} role="row"><th role="rowheader" scope="row">{question}</th><td role="cell" data-label="Before">{before}</td><td role="cell" data-label="Now">{now}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
-function Install() {
-  return (
-    <section id="mcp-install" className="sheet field-paper mcp-section" aria-labelledby="mcp-install-title">
-      <div className="shell mcp-install">
-        <header className="mcp-head">
-          <h2 id="mcp-install-title" className="t-display-3">Install it where you work</h2>
-          <p className="t-lede">On Claude Code, take the plugin. Everywhere else, take a launcher, or point your own client at the bundled server.</p>
-        </header>
-        <InstallTabs methods={METHODS} />
-      </div>
-    </section>
-  );
-}
-
-function Summoning() {
-  return (
-    <section id="mcp-summon" className="sheet field-paper mcp-section" aria-labelledby="mcp-summon-title">
-      <div className="shell">
-        <div className="mcp-how">
-          <SummonStack />
-          <div className="mcp-how-copy">
-            <h2 id="mcp-summon-title" className="t-display-3">One skill, one session, nothing installed</h2>
-            <p className="t-lede">An installed skill sits in every session, needed or not. A summoned one arrives when you ask for it and leaves when the session ends.</p>
-            <ol className="mcp-trip">
-              <li><b>You name a topic.</b> Type <code>/summon</code> and what the work needs.</li>
-              <li><b>The plugin looks it up.</b> Its bundled server reads the Gaia registry, the public record of skills.</li>
-              <li><b>One skill enters context.</b> Your agent can use it for this session. Your repository has no new files.</li>
-            </ol>
-          </div>
-        </div>
-
-        <div className="line mcp-line" role="group" aria-labelledby="mcp-line-title">
-          <h3 id="mcp-line-title" className="t-title">Who does the choosing is up to you</h3>
-          <p className="mcp-line-note">The summon is the same everywhere. What differs is how widely it looks and who picks. Seven rungs, one line, and no rung carries a count.</p>
-          <ol className="line-rungs">{RUNGS.map(({ name, band }) => <li key={name} data-band={band}><code>{name}</code></li>)}</ol>
-          <dl className="line-bands">{BANDS.map(({ band, name, what }) => <div key={band} data-band={band}><dt>{name}</dt><dd>{what}</dd></div>)}</dl>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Exits() {
-  return (
-    <section id="mcp-next" className="sheet field-heaven mcp-next" aria-labelledby="mcp-next-title">
-      <div className="shell mcp-next-shell">
-        <div>
-          <h2 id="mcp-next-title" className="t-display-2">The rest is next door.</h2>
-          <p className="t-lede">Research proves it, the registry records it, Skill Heaven runs it. Three rooms, one house.</p>
-        </div>
-        <ul className="mcp-exits">
-          <li><a href={HEAVEN} target="_blank" rel="noreferrer"><span><b>Skill Heaven</b><span>Full documentation, the migration guide and every launcher.</span></span><Icon name="out" />{NEW_TAB}</a></li>
-          <li><Link href="/about" prefetch={false}><span><b>About Gaia</b><span>How the lab, the registry and the runtime fit together.</span></span><Icon name="arrow" /></Link></li>
-        </ul>
-      </div>
-    </section>
+        <style>{`
+          .mcp-page{padding-bottom:var(--space-loose)}
+          .mcp-banner-section{padding:var(--space-dense) var(--gutter) 0}
+          .mcp-decommission-banner{
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+            padding: clamp(1.2rem, 3vw, 1.8rem);
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+          }
+          .mcp-banner-badge{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font: var(--type-compact) var(--mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            color: #fbbf24;
+            margin-bottom: 0.75rem;
+          }
+          .mcp-banner-content h3{
+            font-family: var(--display);
+            font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+            letter-spacing: 0.02em;
+            margin: 0 0 0.5rem;
+            color: var(--ink);
+          }
+          .mcp-banner-content p{
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 72ch;
+            margin: 0 0 1rem;
+          }
+          .mcp-banner-content code{
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            padding: 0.15rem 0.35rem;
+            border-radius: 2px;
+          }
+          .mcp-hero{padding:var(--space-dense) var(--gutter) var(--space-loose)}
+          .mcp-hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+          .mcp-hero-copy h1{font-size:clamp(2.5rem,5vw,4rem);margin:.5rem 0 1rem;line-height:1.05}
+          .mcp-hero-lede{font-size:1.125rem;line-height:1.6;color:var(--muted);margin-bottom:1.5rem;max-width:52ch}
+          .mcp-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+          .mcp-version-badge{font:var(--type-compact) var(--mono);color:var(--dim);border:1px solid var(--line);padding:.25rem .6rem}
+          .mcp-hero-install{max-width:480px}
+          .mcp-diagram{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:2rem;background:rgba(11,12,19,.9);border:1px solid var(--line)}
+          .mcp-node{display:flex;flex-direction:column;gap:.4rem;padding:1rem;background:var(--surface);border:1px solid var(--line);min-width:110px;text-align:center}
+          .mcp-node-label{font:var(--type-compact) var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--dim)}
+          .mcp-node-chips{display:flex;flex-direction:column;gap:.25rem;font-size:.75rem;color:var(--muted)}
+          .mcp-node-pkg{font:var(--type-compact) var(--mono);font-size:.75rem;color:var(--pink)}
+          .mcp-node-sub{font-size:.75rem;color:var(--dim)}
+          .mcp-wire{display:flex;flex-direction:column;align-items:center;gap:.25rem;flex:1}
+          .mcp-wire-label{font:var(--type-compact) var(--mono);font-size:.65rem;color:var(--dim);letter-spacing:.06em}
+          .mcp-wire-line{height:1px;width:100%;background:linear-gradient(90deg,var(--line),var(--blue),var(--line))}
+          .mcp-comparison{padding:var(--space-dense) var(--gutter)}
+          .mcp-sublede{color:var(--muted);margin:0 0 2rem;max-width:64ch}
+          .mcp-comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+          .mcp-comp-card{padding:1.5rem;border:1px solid var(--line);background:rgba(11,12,19,.8)}
+          .mcp-comp-old{border-color:rgba(239, 68, 68, 0.3);background:rgba(239, 68, 68, 0.02)}
+          .mcp-comp-new{border-color:rgba(192, 132, 252, 0.4);background:rgba(192, 132, 252, 0.03)}
+          .mcp-comp-badge{display:inline-block;font:var(--type-compact) var(--mono);font-size:.7rem;letter-spacing:.08em;padding:.2rem .5rem;border:1px solid rgba(239, 68, 68, 0.5);color:#ef4444;margin-bottom:1rem}
+          .mcp-comp-badge.is-active{border-color:rgba(192, 132, 252, 0.6);color:#c084fc}
+          .mcp-comp-card h3{font-family:var(--display);font-size:1.4rem;margin:0 0 .25rem;color:var(--ink)}
+          .mcp-comp-sub{margin:0 0 1rem;font-size:.85rem;color:var(--dim)}
+          .mcp-comp-card ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;color:var(--muted);font-size:.9rem;line-height:1.5}
+          .mcp-integration{padding:var(--space-dense) var(--gutter)}
+          .mcp-integration-lede{color:var(--muted);margin:0 0 1.5rem;max-width:64ch}
+          .mcp-tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem;overflow-x:auto}
+          .mcp-tab{background:none;border:none;border-bottom:2px solid transparent;padding:.6rem 1rem;font:var(--type-compact) var(--mono);font-size:.85rem;color:var(--dim);cursor:pointer;white-space:nowrap}
+          .mcp-tab:hover{color:var(--ink)}
+          .mcp-tab-active{color:var(--blue);border-bottom-color:var(--blue)}
+          .mcp-tab-panel{background:rgba(11,12,19,.9);border:1px solid var(--line);padding:1.5rem}
+          .mcp-panel-desc{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
+          .mcp-panel-note{color:var(--dim);margin:1rem 0 0;font-size:.85rem}
+          .mcp-snippet-wrap{position:relative}
+          .mcp-snippet{background:var(--bg);border:1px solid var(--line);padding:1rem;font-family:var(--mono);font-size:.85rem;color:var(--ink);overflow-x:auto;margin:0}
+          .mcp-cta{padding:var(--space-dense) var(--gutter) var(--space-loose)}
+          .mcp-cta-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;padding:2rem;background:rgba(11,12,19,.9);border:1px solid var(--line)}
+          .mcp-cta-inner h2{font-size:clamp(1.75rem,3vw,2.5rem);margin:.25rem 0 .5rem}
+          .mcp-cta-inner p{color:var(--muted);margin:0;max-width:54ch}
+          .mcp-cta-actions{display:flex;gap:1rem;flex-wrap:wrap}
+          @media(max-width:800px){
+            .mcp-hero-inner{grid-template-columns:1fr}
+            .mcp-comp-grid{grid-template-columns:1fr}
+          }
+        `}</style>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

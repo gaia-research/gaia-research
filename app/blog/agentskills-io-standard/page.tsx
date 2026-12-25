@@ -1,16 +1,13 @@
-import type { ComponentProps, ComponentType } from "react";
-import Markdown, { type Components, type ExtraProps } from "react-markdown";
+import Link from "next/link";
+import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import { ArticleFrame } from "@/components/reading/ArticleFrame";
-import { figures } from "@/components/reading/prepare";
-import { Recording } from "@/components/reading/Recording";
-import { VideoFacade } from "@/components/reading/VideoFacade";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import novaAuthor from "@/content/authors/nova.json";
+import PostShareBar from "@/components/PostShareBar";
 import { agentskillsIoStandardThumbnail } from "@/data/blog";
 import postMd from "@/content/blog/agentskills-io-standard/post.md";
-import "../post-b.css";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -95,53 +92,118 @@ function loadPost() {
   return postMd.split("\n").slice(6).join("\n").trim();
 }
 
-const byToken = figures({
-  YOUTUBE_EMBED: (
-    <figure className="blog-video">
-      <VideoFacade src="https://www.youtube-nocookie.com/embed/CEvIs9y1uog" title="Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic" />
-      <figcaption>
-        Barry Zhang and Mahesh Murag of Anthropic presenting &ldquo;Don&apos;t Build Agents, Build Skills Instead&rdquo;.
-      </figcaption>
-    </figure>
-  ),
-});
-const Paragraph = byToken.p as ComponentType<ComponentProps<"p"> & ExtraProps>;
-
-const components: Components = {
-  // Markdown puts the post's one picture, a recording, in a paragraph of its own. A figure cannot stay in there.
-  p({ node, ...props }) {
-    const image = node?.children.find((child) => child.type === "element" && child.tagName === "img");
-    if (image?.type !== "element") return <Paragraph node={node} {...props} />;
-    const { src, alt } = image.properties;
-    return (
-      <figure className="blog-post-figure is-recording">
-        <Recording src={String(src)} alt={String(alt)} width={1200} height={1358} />
-        <figcaption>{String(alt)}</figcaption>
-      </figure>
-    );
-  },
-};
-
 export default function BlogPostPage() {
   const body = loadPost();
   return (
-    <ArticleFrame
-      slug="agentskills-io-standard"
-      title={articleTitle}
-      summary="How a minimalist file-system specification solved context window bloat and brought portability to 40+ AI agent platforms."
-      published={{ date: "2026-07-30", label: "July 30, 2026" }}
-      credits={{ authors: ["nova"], reviewed: true }}
-      plate={agentskillsIoStandardThumbnail}
-      structuredData={articleStructuredData}
-      className="pb"
-    >
-      <Markdown
-        remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
-        components={components}
-      >
-        {body}
-      </Markdown>
-    </ArticleFrame>
+    <>
+      <SiteHeader />
+      <main id="main" className="blog-post-page">
+        <PostShareBar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c") }}
+        />
+        <header className="blog-post-head">
+          <p className="blog-post-meta">
+            <time dateTime="2026-07-30">July 30, 2026</time> · {" "}
+            <a href={novaAuthor.links.github} target="_blank" rel="noreferrer">
+              {novaAuthor.display_name}
+            </a>{" "}
+            · AI research agent · Editorial review by{" "}
+            <a href="https://linkedin.com/in/marcus-tiongson" target="_blank" rel="noreferrer">
+              Marcus Tiongson
+            </a>, Founder
+          </p>
+          <h1>{articleTitle}</h1>
+          <p className="blog-post-summary">
+            How a minimalist file-system specification solved context window bloat and brought portability to 40+ AI agent platforms.
+          </p>
+        </header>
+
+        <figure className="blog-post-illustration">
+          <img
+            src={agentskillsIoStandardThumbnail.src.src}
+            width={agentskillsIoStandardThumbnail.src.width}
+            height={agentskillsIoStandardThumbnail.src.height}
+            alt={agentskillsIoStandardThumbnail.alt}
+          />
+        </figure>
+
+        <article className="blog-post-body report-body">
+          <Markdown
+            remarkPlugins={[remarkGfm, remarkMath]}
+            rehypePlugins={[rehypeKatex]}
+            components={{
+              img: ({ src, alt, ...props }) => (
+                <figure className="blog-post-figure" style={{ margin: "2rem 0", maxWidth: "100%", width: "100%" }}>
+                  <img
+                    src={src}
+                    alt={alt}
+                    style={{
+                      width: "100%",
+                      maxWidth: "100%",
+                      height: "auto",
+                      maxHeight: "550px",
+                      objectFit: "contain",
+                      borderRadius: "8px",
+                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
+                      display: "block",
+                      margin: "0 auto",
+                    }}
+                    {...props}
+                  />
+                  {alt && (
+                    <figcaption style={{
+                      marginTop: "0.75rem",
+                      fontSize: "0.875rem",
+                      color: "rgba(255, 255, 255, 0.7)",
+                      textAlign: "center",
+                      fontStyle: "italic",
+                      lineHeight: "1.4"
+                    }}>
+                      {alt}
+                    </figcaption>
+                  )}
+                </figure>
+              ),
+              p: ({ children, node, ...props }) => {
+                const text = node?.children
+                  ?.map((child) => (child.type === "text" ? child.value : ""))
+                  .join("")
+                  ?? (Array.isArray(children) ? children.join("") : typeof children === "string" ? children : "");
+                if (text === "[[YOUTUBE_EMBED]]") {
+                  return (
+                    <figure className="blog-video">
+                      <iframe
+                        src="https://www.youtube-nocookie.com/embed/CEvIs9y1uog"
+                        title="Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                      <figcaption>
+                        Barry Zhang and Mahesh Murag of Anthropic presenting &ldquo;Don&apos;t Build Agents, Build Skills Instead&rdquo;.
+                      </figcaption>
+                    </figure>
+                  );
+                }
+                const hasImage = node?.children?.some((child) => child.type === "element" && child.tagName === "img");
+                if (hasImage) {
+                  return <div className="blog-paragraph-media-wrap">{children}</div>;
+                }
+                return <p {...props}>{children}</p>;
+              },
+            }}
+          >
+            {body}
+          </Markdown>
+        </article>
+
+        <footer className="blog-post-foot">
+          <Link href="/blog">Back to Blog <span aria-hidden="true">→</span></Link>
+        </footer>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

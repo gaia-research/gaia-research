@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "./about.css";
-import novaFace from "@/assets/brand/exports/nova-avatar/nova-avatar-512.webp";
-import { GoLink } from "@/components/GoLink";
-import { Icon } from "@/components/Icon";
-import { Pegs } from "@/components/Pegs";
-import { Stamp, StampKey } from "@/components/Stamp";
-import marcus from "@/content/authors/marcus.json";
-import nova from "@/content/authors/nova.json";
-import { MILIM_RIVE } from "@/lib/milim-rive/asset";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { statusText } from "@/data/research";
 
 // The canonical ecosystem explainer. It owns exactly one thing: the three names
 // and how they relate. Every other doc keeps its own thesis and is linked from
-// here, never restated: that is what stops this page becoming a competing north star.
+// here, never restated — that is the rule that stops this page becoming a
+// competing north star.
 //
-// Two constraints, both deliberate:
-//   1. No repository or package name appears in this copy, apart from the one RFC
-//      citation in the change log. How the three names are packaged must be free to
+// TWO HARD CONSTRAINTS, both deliberate:
+//   1. No repository name and no package name appears in this copy. How the
+//      three names are packaged is an open question, and it must be free to
 //      move without anyone rewriting this page.
-//   2. No state word is typed here. Every stamp prints a key from STATE, and its
-//      word comes from `statusText` in @/data/research, as on the ledger.
+//   2. Every state label is the true one. State words are NOT invented here —
+//      they come from `statusText` in @/data/research, the same map the
+//      homepage skills grid and the research ledger render from, so a chip
+//      reads "ACT ACTIVE" / "WIP EXPERIMENTAL" exactly as it does there. Skill
+//      Hell is the one exception and deliberately so: it reuses the homepage's
+//      bespoke "🔥 HELL · GATED" treatment rather than any status key, because
+//      gated is not a lifecycle state.
 
 export const metadata: Metadata = {
   title: "About Gaia — one system, three names",
@@ -49,340 +48,452 @@ export const metadata: Metadata = {
 };
 
 const TREE = "https://gaiaskilltree.com";
-const HEAVEN = "https://gaia-research.github.io/gaia-skill-heaven/";
 
-const STATE = { tree: "ACT", research: "ACT", heaven: "WIP" } as const;
-type Site = keyof typeof STATE;
-
-const QUESTIONS: readonly { site: Site; question: string; name: string }[] = [
-  { site: "tree", question: "What capabilities exist, and why should I trust them?", name: "Skill Tree" },
-  { site: "research", question: "What do they actually cost, and do they work?", name: "Research" },
-  { site: "heaven", question: "What should enter this session, right now?", name: "Skill Heaven" },
-  { site: "heaven", question: "How far can that be pushed before it stops being safe?", name: "Skill Heaven" },
-];
-
-const HEAVEN_PARTS = [
-  { name: "Skill Zero", what: "The launcher. It starts your harness with no skills riding along." },
-  { name: "Skill Heaven", what: "The converging direction: a few focused skills for the session in front of you." },
-  { name: "Skill Hell", what: "The exploring direction: a wide search across everything with evidence behind it." },
-  { name: "Skill Ultra", what: "The top of the line. It picks the direction and the depth for each gap in the work." },
-];
-
-const LOOP: readonly { site: Site; lead: string; rest: string }[] = [
-  { site: "research", lead: "Research measures", rest: "cost, quality, failure and how each harness behaves." },
-  { site: "tree", lead: "The Skill Tree records", rest: "which capabilities are trusted, on what evidence, and by whom." },
-  { site: "heaven", lead: "Skill Heaven uses that record", rest: "to decide what enters a session." },
-  { site: "research", lead: "The run produces new evidence:", rest: "what it cost, what it fixed, what it broke. That goes back to Research." },
-];
-
-const TASKS: readonly { want: string; site: Site; place: string; href: string; action: string }[] = [
-  { want: "Find a capability, or check whether one is trustworthy", site: "tree", place: "Skill Tree", href: TREE, action: "Browse the Skill Tree" },
-  { want: "Put your own skill on the public record", site: "tree", place: "Skill Tree", href: `${TREE}/en/getting-started.html`, action: "Read the contributor path" },
-  { want: "See the numbers behind a claim, or reproduce one", site: "research", place: "Research", href: "/research", action: "Open the research ledger" },
-  { want: "Start an agent with no skills riding along", site: "heaven", place: "Skill Zero, inside Skill Heaven", href: HEAVEN, action: "Use Skill Zero" },
-  { want: "Summon skills into a session on demand", site: "heaven", place: "Skill Heaven", href: HEAVEN, action: "Visit Skill Heaven" },
-  { want: "See the benchmark method behind the HH Index", site: "research", place: "Research", href: "/research/hh-benchmark", action: "Read the benchmark method" },
-];
-
-const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
+// The homepage renders Hell as `chip wip` + "🔥 HELL · GATED" (app/page.tsx).
+// Reused verbatim so the two surfaces cannot drift apart.
+const HELL_CHIP = "🔥 HELL · GATED";
 
 export default function AboutPage() {
   return (
-    <main id="main" className="about" tabIndex={-1}>
-      <Statement />
-      <Questions />
-      <TreeRoom />
-      <ResearchRoom />
-      <HeavenRoom />
-      <Loop />
-      <WhichOne />
-      <People />
-      <Changes />
-      <Close />
-    </main>
-  );
-}
-
-/** The three sheets are the same object as on the home page, without a sentence each: the rooms below say it. */
-function Statement() {
-  return (
-    <section className="sheet field-paper about-top" aria-labelledby="about-title">
-      <div className="shell sheet-pad about-top-grid">
-        <header className="about-head">
-          <h1 id="about-title" className="t-display-1">One system.<br />Three <em className="hot">names.</em></h1>
-          <p className="t-lede">Gaia is an open capability control system for AI agents: a way to know what agents can do, what that costs, and what should run. It is built as three parts. This page says what each one is, how they fit, and which one you want.</p>
-        </header>
-        <div className="system-stack">
-          <a className="system-sheet" data-site="tree" href={TREE} target="_blank" rel="noreferrer">
-            <Pegs />
-            <strong>Gaia Skill Tree</strong>
-            <span className="system-role">The record</span>
-            <span className="go out"><span>Enter the Skill Tree</span> <Icon name="out" />{NEW_TAB}</span>
-          </a>
-          <div className="system-sheet" data-site="research">
-            <Pegs />
-            <strong>Gaia Research</strong>
-            <span className="system-role">The lab</span>
-            <span className="system-here">You are here</span>
-          </div>
-          <a className="system-sheet" data-site="heaven" href={HEAVEN} target="_blank" rel="noreferrer">
-            <Pegs />
-            <strong>Gaia Skill Heaven</strong>
-            <span className="system-role">The runtime</span>
-            <span className="go out"><span>Visit Skill Heaven</span> <Icon name="out" />{NEW_TAB}</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Questions() {
-  return (
-    <section className="sheet field-paper about-questions" aria-labelledby="questions-title">
-      <div className="shell sheet-pad about-split">
-        <div>
-          <h2 id="questions-title" className="t-display-2">Four questions, kept apart.</h2>
-          <p className="t-lede">Agents can now do more than any one person can check. Most tools answer that with one big promise. Gaia splits it into four questions and gives each a home, because the part that decides what runs should not also be the part that marks the result.</p>
-        </div>
-        <ol className="about-q">
-          {QUESTIONS.map(({ site, question, name }) => <li key={question} data-site={site}><span>{question}</span><b>{name}</b></li>)}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function TreeRoom() {
-  return (
-    <section className="sheet field-night about-room" data-site="tree" aria-labelledby="room-tree">
-      <div className="shell sheet-pad about-room-grid">
-        <div className="about-room-name">
-          <Pegs />
-          <h2 id="room-tree" className="t-display-2">Gaia <em className="hot-gold">Skill Tree</em></h2>
-          <p className="about-role">The record <span><Stamp status={STATE.tree} /></span></p>
-        </div>
-        <div className="about-room-body">
-          <p className="t-lede">A permanent public registry of what agents can do. A skill here is not a line in a list. It is a record with a trail: who showed it first, the evidence behind it, the stars it has earned, and when it earned them.</p>
-          <p className="about-want"><b>Go here to</b> find a capability, check whether one deserves trust, or put your own work on the record.</p>
-          <p className="actions"><a className="btn btn-primary out" href={TREE} target="_blank" rel="noreferrer">Browse the Skill Tree <Icon name="out" />{NEW_TAB}</a></p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ResearchRoom() {
-  return (
-    <section className="sheet field-paper about-room" data-site="research" aria-labelledby="room-research">
-      <div className="shell sheet-pad about-room-grid">
-        <div className="about-room-name">
-          <Pegs />
-          <h2 id="room-research" className="t-display-2">Gaia <em className="hot">Research</em></h2>
-          <p className="about-role">The lab <span><Stamp status={STATE.research} /></span> <span className="about-here">You are here</span></p>
-        </div>
-        <div className="about-room-body">
-          <p className="t-lede">Where capabilities get measured: what a skill costs just by being listed, what it costs when it runs, and how each harness behaves. The method is published with the result, including the results that went the other way. The HH Index is in the works.</p>
-          <p className="about-want"><b>Go here for</b> the numbers behind a claim, or the method to reproduce it yourself.</p>
-          <p className="actions">
-            <Link className="btn btn-primary" href="/research" prefetch={false}>Open the research ledger <Icon name="arrow" /></Link>
-            <Link className="btn" href="/blog" prefetch={false}>Read the blog</Link>
+    <>
+      <SiteHeader />
+      <main id="main" className="about-page">
+        {/* ── Hero ──────────────────────────────────────────────────────── */}
+        <section className="about-hero section-shell" aria-labelledby="about-title">
+          <p className="signal">
+            <span /> THE GAIA ECOSYSTEM
           </p>
-        </div>
-        <figure className="plate about-lab">
-          <img src="/assets/north-star-live/north-star-live-lab-plate-v01.webp" width={1672} height={941} loading="lazy" decoding="async" alt="A dark laboratory lit in blue: a tall glass cylinder holds a glowing, branching form with small spheres budding from it, ringed by thin arcs of light, with smaller glass vessels on the bench around it." />
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-function HeavenRoom() {
-  return (
-    <section className="sheet field-heaven about-room" data-site="heaven" aria-labelledby="room-heaven">
-      <div className="shell sheet-pad about-room-grid">
-        <div className="about-room-name">
-          <Pegs />
-          <h2 id="room-heaven" className="t-display-2">Gaia <em className="hot-violet">Skill Heaven</em></h2>
-          <p className="about-role">The runtime <span><Stamp status={STATE.heaven} /></span></p>
-        </div>
-        <div className="about-room-body">
-          <p className="t-lede">Decides what enters your agent’s session, and how much of it. Where the Tree answers what exists and why to trust it, Skill Heaven answers what belongs in this context, right now.</p>
-          <dl className="about-parts">
-            {HEAVEN_PARTS.map(({ name, what }) => <div key={name}><dt>{name}</dt><dd>{what}</dd></div>)}
-          </dl>
-          <p className="about-want"><b>Go here to</b> summon a skill on demand, start from a clean slate, or use a capability for one session without installing it.</p>
-          <p className="actions">
-            <a className="btn btn-ink out" href={HEAVEN} target="_blank" rel="noreferrer">Visit Skill Heaven <Icon name="out" />{NEW_TAB}</a>
-            <Link className="btn" href="/research/hh-benchmark" prefetch={false}>Read the benchmark method</Link>
+          <h1 id="about-title">
+            One system.<br />
+            <em>Three</em> names.
+          </h1>
+          <p className="about-lede">
+            Gaia is an open capability control system for AI agents. It is built as three
+            named parts, and this page has exactly one job: tell you what each name is and
+            how they relate. Every part keeps its own documentation — this page links to
+            it and never repeats it.
           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
+          <figure className="about-figure">
+            <picture>
+              <source srcSet="/assets/three-names.webp" type="image/webp" />
+              <img
+                src="/assets/three-names.png"
+                alt="Gaia is Three Names: Gaia Research, Gaia Skill Tree, and Gaia Skill Heaven"
+                width={2056}
+                height={765}
+                className="about-figure-img"
+              />
+            </picture>
+          </figure>
+        </section>
 
-/** Pointing at a step lights its place on the drawing (about.css). */
-function Loop() {
-  return (
-    <section className="sheet field-paper about-loop" aria-labelledby="loop-title">
-      <div className="shell sheet-pad about-split">
-        <div>
-          <h2 id="loop-title" className="t-display-2">A loop, not a stack.</h2>
-          <p className="t-lede">Each turn of the loop leaves the next one better informed. That is why the names stay separate: measuring, remembering and admitting are different jobs. Fuse them, and the thing making runtime decisions ends up grading its own homework.</p>
-          <svg className="about-loop-art" viewBox="0 0 360 250" role="img" aria-labelledby="loop-art-title">
-            <title id="loop-art-title">Research measures, the Skill Tree records, Skill Heaven decides, and each run sends evidence back to Research.</title>
-            <defs><marker id="loop-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" /></marker></defs>
-            <path className="loop-path" d="M118 58 C150 30, 210 30, 242 58" markerEnd="url(#loop-arrow)" />
-            <path className="loop-path" d="M270 96 C282 140, 262 178, 222 196" markerEnd="url(#loop-arrow)" />
-            <path className="loop-path" d="M138 196 C98 178, 78 140, 90 96" markerEnd="url(#loop-arrow)" />
-            <g data-site="research"><circle cx="90" cy="72" r="13" /><text x="90" y="40" textAnchor="middle">Research</text><text className="loop-verb" x="72" y="112" textAnchor="end">measures</text></g>
-            <g data-site="tree"><rect x="244" y="63" width="52" height="16" rx="8" /><text x="270" y="40" textAnchor="middle">Skill Tree</text><text className="loop-verb" x="288" y="112" textAnchor="start">records</text></g>
-            <g data-site="heaven"><rect x="154" y="198" width="52" height="16" rx="8" /><text x="180" y="240" textAnchor="middle">Skill Heaven</text><text className="loop-verb" x="180" y="182" textAnchor="middle">decides</text></g>
-            <text className="loop-note" x="56" y="160" textAnchor="middle">the run</text><text className="loop-note" x="56" y="174" textAnchor="middle">reports back</text>
-          </svg>
-        </div>
-        <ol className="about-steps">
-          {LOOP.map(({ site, lead, rest }) => <li key={lead} data-site={site}><b>{lead}</b> {rest}</li>)}
-        </ol>
-      </div>
-    </section>
-  );
-}
+        {/* ── What is Gaia ──────────────────────────────────────────────── */}
+        <section className="about-what section-shell" aria-labelledby="about-what-title">
+          <h2 id="about-what-title">What is Gaia?</h2>
+          <p>
+            Agents can now do far more than any one person can verify. Gaia&rsquo;s answer is
+            to stop treating that as a single problem and split it into four questions that
+            are usually mashed together:
+          </p>
+          <ol className="about-questions">
+            <li>
+              <b>What capabilities exist, and why should I trust them?</b>
+            </li>
+            <li>
+              <b>What do they actually cost, and do they work?</b>
+            </li>
+            <li>
+              <b>What should enter this session, right now?</b>
+            </li>
+            <li>
+              <b>How far can that be pushed before it stops being safe?</b>
+            </li>
+          </ol>
+          <p>
+            Each question has a home. Keeping them apart is the whole design: one is the
+            permanent public record (the Skill Tree), one is the open laboratory (Research),
+            and one is the runtime umbrella that houses your session (Skill Heaven).
+          </p>
+        </section>
 
-function WhichOne() {
-  return (
-    <section className="sheet field-check about-pick" aria-labelledby="pick-title">
-      <div className="shell sheet-pad">
-        <header className="sheet-head">
-          <div>
-            <h2 id="pick-title" className="t-display-2">Which one do you want right now?</h2>
-            <p className="t-lede">Find what you came to do. Each row names the place, its true state, and one thing to do next. <StampKey keys={[...new Set(Object.values(STATE))]} /></p>
-          </div>
-        </header>
-        <div className="table-scroll" tabIndex={0} role="group" aria-labelledby="pick-title">
-          <table className="sheet-table about-pick-table">
-            <thead><tr><th scope="col">If you want to</th><th scope="col">Go to</th><th scope="col">State</th><th scope="col">Do this</th></tr></thead>
-            <tbody>
-              {TASKS.map(({ want, site, place, href, action }) => (
-                <tr key={want}><th scope="row">{want}</th><td>{place}</td><td><Stamp status={STATE[site]} /></td><td><GoLink href={href}>{action}</GoLink></td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function People() {
-  const milim = MILIM_RIVE.poster;
-  return (
-    <section id="people" className="sheet field-paper about-people" aria-labelledby="people-title">
-      <div className="shell sheet-pad">
-        <header className="sheet-head">
-          <div>
-            <h2 id="people-title" className="t-display-2">Who is in the lab.</h2>
-            <p className="t-lede">A mascot, an AI researcher and a founder. You should know which is which before you read anything they sign.</p>
-          </div>
-        </header>
-        <div className="people">
-          <article className="person" data-who="milim">
-            <div className="person-art"><img src={milim.src} width={milim.width} height={milim.height} loading="lazy" decoding="async" alt="Milim: long pink hair with two yellow star pins, blue eyes, a black hoodie, waving." /></div>
-            <div className="person-copy">
-              <h3 className="t-display-3">Milim</h3>
-              <p className="person-role">Chief Capability Scout <span className="stamp">Mascot</span></p>
-              <p>Milim is the lab’s mascot. She scouts the frontier, pokes at whatever looks suspicious, and talks to you on these pages. The small Milim in the corner is the same Milim, with Gaia, a shy little dragon, in her arms: drag her somewhere better, tuck her away, or bring her back.</p>
-              <p className="person-note">Milim belongs to Gaia Research. Skill Heaven has its own guide, Lucy.</p>
-            </div>
-          </article>
-          <article className="person" data-who="nova">
-            <div className="person-art"><img src={novaFace.src} width={512} height={512} loading="lazy" decoding="async" alt="Nova: light blue twin tails, round glasses, a white lab jacket, holding a tablet labelled Research Ledger." /></div>
-            <div className="person-copy">
-              <h3 className="t-display-3">{nova.display_name}</h3>
-              <p className="person-role">{nova.role}, {nova.organization} <span className="stamp" data-s="wip">AI research agent</span></p>
-              <p>{nova.identity.public_disclosure}</p>
-              <p>Nova writes research explainers, lab notes and analysis. Nova does not have the final say: the lab’s rule is that the founder reviews a finished piece for factual claims, sources, scope, and what it says about the lab’s own work.</p>
-              <p><GoLink href={nova.links.github}>nova-gaia on GitHub</GoLink></p>
-            </div>
-          </article>
-          <article className="person" data-who="founder">
-            <div className="person-copy">
-              <h3 className="t-display-3">{marcus.display_name}</h3>
-              <p className="person-role">{marcus.role}, {marcus.organization}</p>
-              <p>{marcus.identity.public_disclosure}</p>
-              <p>Marcus writes the lab’s original ideas and first-person research framing, and is Nova’s human editorial reviewer.</p>
-              <div className="slip person-review">
-                <span className="stamp" data-s="rev">Editorial review</span>
-                <ul>{nova.editorial.human_editorial_reviewer.responsibilities.map((duty) => <li key={duty}>{duty}</li>)}</ul>
-              </div>
-              <p><GoLink href={marcus.links.github}>GitHub</GoLink></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Changes() {
-  return (
-    <section id="changed" className="sheet field-paper about-changed" aria-labelledby="changed-title">
-      <div className="shell sheet-pad">
-        <header className="sheet-head">
-          <div>
-            <h2 id="changed-title" className="t-display-2">If you learned Gaia earlier.</h2>
-            <p className="t-lede">Some of what shipped this year replaces things people had already learned. When a change makes old knowledge wrong, it gets a dated entry here.</p>
-          </div>
-          <div className="sheet-head-side">
-            <dl className="tblock"><dt>Revision</dt><dd>1</dd><dt>Dated</dt><dd><time dateTime="2026-07-29">2026-07-29</time></dd></dl>
-          </div>
-        </header>
-        <ol className="changes">
-          <li>
-            <h3 className="t-title">The three names</h3>
-            <time dateTime="2026-08-11">2026-08-11</time>
-            <p>Gaia is now told as three names: Gaia Skill Tree (the record), Gaia Research (the lab) and Gaia Skill Heaven (the runtime). After the Skill Zero rename (RFC gaia-skill-tree#1509), Skill Zero, the launcher, and Skill Hell, the exploring summon, live inside Skill Heaven instead of standing as names of their own. Inside it, Heaven is the converging direction and Ultra switches between the two for you.</p>
-            <figure className="plate about-poster">
-              <picture>
-                <source srcSet="/assets/three-names.webp" type="image/webp" />
-                <img src="/assets/three-names.png" width={2056} height={765} loading="lazy" decoding="async" alt="Gaia is Three Names: Gaia Research, Gaia Skill Tree, and Gaia Skill Heaven" />
-              </picture>
-            </figure>
-          </li>
-          <li>
-            <h3 className="t-title">The four names</h3>
-            <time dateTime="2026-07-28">2026-07-28</time>
-            <p>Before that, Gaia was told as four names: the Skill Tree, Research, Skill Heaven and Skill Hell. That framing was retired when the runtime surfaces came together under Skill Heaven.</p>
-          </li>
-          <li>
-            <h3 className="t-title">Yggdrasil II</h3>
-            <time dateTime="2026-07-07">2026-07-07</time>
-            <p>The Skill Tree’s structure changed. If you learned it before this date, three things you know are now wrong: skill types went from four to two, the progression branch is worked out when read and never written down, and the rank words above three stars were renamed. Trust Magnitude became the single gate for ranking up.</p>
-            <p className="changes-links">
-              <GoLink href="/blog/yggdrasil-ii">Read the explainer</GoLink>
-              <GoLink href={`${TREE}/meta.html`}>Open the meta changelog</GoLink>
+        {/* ── The three names ────────────────────────────────────────────── */}
+        <section className="about-names section-shell" aria-labelledby="about-names-title">
+          <header className="about-names-intro">
+            <p className="signal">
+              <span /> THE THREE NAMES
             </p>
-          </li>
-        </ol>
-      </div>
-    </section>
-  );
-}
+            <h2 id="about-names-title">Who does what.</h2>
+            <p className="about-names-sub" style={{ color: "var(--muted)", marginTop: "0.5rem" }}>
+              The registry records it, research proves it, the runtime houses it. Each room keeps its own colour.
+            </p>
+          </header>
 
-function Close() {
-  return (
-    <section className="sheet field-milim about-close" aria-labelledby="close-title">
-      <div className="shell sheet-pad about-close-grid">
-        <h2 id="close-title" className="t-display-1">Every claim<br />has a trail.</h2>
-        <div>
-          <p className="t-lede">Each part of Gaia keeps its own thesis, its own documentation and its own receipts. This page only tells you which one you are standing in.</p>
-          <p className="actions">
-            <Link className="btn btn-ink" href="/research" prefetch={false}>Read the research <Icon name="arrow" /></Link>
-            <a className="btn out" href={TREE} target="_blank" rel="noreferrer">Explore the Skill Tree <Icon name="out" />{NEW_TAB}</a>
+          <article className="about-card about-card-tree" aria-labelledby="name-tree" style={{ borderColor: "color-mix(in srgb, #d4a853 40%, var(--line))" }}>
+            <div className="about-card-head">
+              <span className="about-role" style={{ color: "#d4a853" }}>ROOM 01 · THE RECORD / REGISTRY</span>
+              <span className="chip act">ACT {statusText.ACT}</span>
+            </div>
+            <h3 id="name-tree">Gaia Skill Tree</h3>
+            <p>
+              The permanent public record and registry of what agent capabilities exist (Yggdrasil), who demonstrated
+              each one first, and what evidence stands behind it. A skill is not an entry in
+              a list — it is a record with a trail: its origin contributor, its evidence, its
+              stars, and a timeline of how it earned them.
+            </p>
+            <p className="about-want">
+              <b>You want this if</b> you are looking for a capability, checking whether one
+              is trustworthy, or putting your own work on the record.
+            </p>
+            <a className="about-go" href={TREE} target="_blank" rel="noreferrer" style={{ color: "#d4a853", borderColor: "#d4a853" }}>
+              Browse the Skill Tree <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article className="about-card about-card-research" aria-labelledby="name-research" style={{ borderColor: "color-mix(in srgb, var(--rimuru-blue) 40%, var(--line))" }}>
+            <div className="about-card-head">
+              <span className="about-role" style={{ color: "var(--rimuru-blue)" }}>ROOM 02 · THE LABORATORY</span>
+              <span className="chip act">ACT {statusText.ACT}</span>
+            </div>
+            <h3 id="name-research">Gaia Research</h3>
+            <p>
+              The open laboratory that measures what capabilities really cost and whether
+              they help — what a skill costs while merely listed, what it costs when invoked,
+              and how different harnesses behave — then publishes the method along with the
+              findings that went the other way. The HH Index is currently in the works. You are reading it right now.
+            </p>
+            <p className="about-want">
+              <b>You want this if</b> you want the numbers behind a claim, or the method to
+              reproduce it yourself.
+            </p>
+            <div className="about-go-row">
+              <Link className="about-go" href="/research">
+                Read the research ledger <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="about-go" href="/blog">
+                Read the blog <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="about-card about-card-heaven" aria-labelledby="name-heaven" style={{ borderColor: "color-mix(in srgb, #c084fc 40%, var(--line))" }}>
+            <div className="about-card-head">
+              <span className="about-role" style={{ color: "#c084fc" }}>ROOM 03 · THE RUNTIME UMBRELLA</span>
+              <span className="chip wip">WIP PROTOTYPE</span>
+            </div>
+            <h3 id="name-heaven">Gaia Skill Heaven</h3>
+            <p>
+              The runtime umbrella that decides what enters an agent&rsquo;s session and how much of it.
+              Where the Tree answers <em>what exists and why trust it</em>, Skill Heaven
+              answers <em>what should be in this context, right now</em> &mdash; housing Skill Zero (the subtractive launcher)
+              and Skill Hell (the exploratory summon). Heaven is the converge summon direction; Ultra is the auto-switch:
+            </p>
+            <ul style={{ listStyle: "none", padding: 0, margin: "0.75rem 0 1rem", display: "grid", gap: "0.5rem" }}>
+              <li style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                <b style={{ color: "var(--ink)" }}>Skill Zero:</b> The subtractive launcher that starts your harness with zero ambient skill debt.
+              </li>
+              <li style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                <b style={{ color: "var(--ink)" }}>Skill Heaven:</b> The converge summon direction for focused, curated session capabilities.
+              </li>
+              <li style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                <b style={{ color: "var(--ink)" }}>Skill Hell:</b> The exploratory summon direction for wide capability search across the evidenced world.
+              </li>
+              <li style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                <b style={{ color: "var(--ink)" }}>Skill Ultra:</b> The governor auto-switching entropy per gap at the crown of the line.
+              </li>
+            </ul>
+            <p className="about-want">
+              <b>You want this if</b> you want on-demand skill summoning, a clean slate, or
+              session-only capabilities without permanent installation bloat.
+            </p>
+            <div className="about-go-row">
+              <a className="about-go" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer" style={{ color: "#c084fc", borderColor: "#c084fc" }}>
+                Visit Skill Heaven <span aria-hidden="true">↗</span>
+              </a>
+              <Link className="about-go" href="/research/hh-benchmark">
+                Read the benchmark method <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+        </section>
+
+        {/* ── How they relate ───────────────────────────────────────────── */}
+        <section className="about-loop section-shell" aria-labelledby="about-loop-title">
+          <header>
+            <p className="signal">
+              <span /> HOW THEY RELATE
+            </p>
+            <h2 id="about-loop-title">It is a loop, not a stack.</h2>
+          </header>
+          <ol className="about-loop-steps">
+            <li>
+              <span className="about-loop-n" aria-hidden="true">
+                01
+              </span>
+              <span>
+                <b>Research</b> measures cost, quality, failure, and harness behaviour.
+              </span>
+            </li>
+            <li>
+              <span className="about-loop-n" aria-hidden="true">
+                02
+              </span>
+              <span>
+                <b>The Skill Tree</b> records which capabilities are trusted, on what evidence,
+                and by whom.
+              </span>
+            </li>
+            <li>
+              <span className="about-loop-n" aria-hidden="true">
+                03
+              </span>
+              <span>
+                <b>Skill Heaven</b> uses that record to decide what enters a session, and at
+                what dose.
+              </span>
+            </li>
+            <li>
+              <span className="about-loop-n" aria-hidden="true">
+                04
+              </span>
+              <span>
+                <b>The run itself</b> produces new evidence — what it cost, what it fixed, what
+                it broke — which goes back to Research.
+              </span>
+            </li>
+          </ol>
+          <p className="about-loop-note">
+            Each rotation leaves the next one better informed. That is why the names stay
+            separate: measuring, remembering, and admitting are different jobs. Fuse them and
+            the thing making runtime decisions ends up grading its own homework.
           </p>
-        </div>
-      </div>
-    </section>
+        </section>
+
+        {/* ── Which one do I want ───────────────────────────────────────── */}
+        <section className="about-pick section-shell" aria-labelledby="about-pick-title">
+          <header>
+            <p className="signal">
+              <span /> START HERE
+            </p>
+            <h2 id="about-pick-title">Which one do I want right now?</h2>
+          </header>
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">
+                Reader intent mapped to a Gaia surface, its true state, and one concrete
+                action
+              </caption>
+              <thead>
+                <tr>
+                  <th>If you want to&hellip;</th>
+                  <th>Go to</th>
+                  <th>State</th>
+                  <th>Do this</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Find a capability, or check if one is trustworthy</th>
+                  <td>Skill Tree</td>
+                  <td>
+                    <span className="chip act">ACT {statusText.ACT}</span>
+                  </td>
+                  <td>
+                    <a href={TREE} target="_blank" rel="noreferrer">
+                      Browse the Skill Tree ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Put your own skill on the public record</th>
+                  <td>Skill Tree</td>
+                  <td>
+                    <span className="chip act">ACT {statusText.ACT}</span>
+                  </td>
+                  <td>
+                    <a href={`${TREE}/en/getting-started.html`} target="_blank" rel="noreferrer">
+                      Read the contributor path ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">See the numbers behind a claim, or reproduce one</th>
+                  <td>Research</td>
+                  <td>
+                    <span className="chip act">ACT {statusText.ACT}</span>
+                  </td>
+                  <td>
+                    <Link href="/research">Open the research ledger →</Link>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Launch with zero ambient skill debt (clean slate)</th>
+                  <td>Skill Zero (under Skill Heaven)</td>
+                  <td>
+                    <span className="chip wip">WIP PROTOTYPE</span>
+                  </td>
+                  <td>
+                    <a href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">
+                      Use Skill Zero ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Summon skills on demand into session or explore/converge</th>
+                  <td>Gaia Skill Heaven</td>
+                  <td>
+                    <span className="chip wip">WIP PROTOTYPE</span>
+                  </td>
+                  <td>
+                    <a href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">
+                      Visit Skill Heaven ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">See the benchmark method behind the HH Index</th>
+                  <td>Research</td>
+                  <td>
+                    <span className="chip act">ACT {statusText.ACT}</span>
+                  </td>
+                  <td>
+                    <Link href="/research/hh-benchmark">Read the benchmark method →</Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* ── What changed ──────────────────────────────────────────────── */}
+        <section className="about-changed section-shell" aria-labelledby="about-changed-title">
+          <header className="about-changed-head">
+            <div>
+              <p className="signal">
+                <span /> WHAT CHANGED
+              </p>
+              <h2 id="about-changed-title">If you learned Gaia earlier.</h2>
+            </div>
+            <p className="about-rev">REVISION 1 &middot; 2026-07-29</p>
+          </header>
+          <p className="about-changed-lede">
+            Some of what Gaia shipped this year <em>replaces</em> things people already
+            learned. This is a standing surface, not an announcement: when something makes
+            prior knowledge wrong, it gets a dated entry here.
+          </p>
+
+          <article className="about-entry">
+            <h3>
+              The three names <span className="about-date">2026-08-11</span>
+            </h3>
+            <p>
+              Gaia is told publicly as three names &mdash; Gaia Skill Tree (the record / registry), Gaia Research (the laboratory),
+              and Gaia Skill Heaven (the runtime umbrella). Following the Skill Zero rename (RFC gaia-skill-tree#1509),
+              the ecosystem shifted from four names to three: Skill Zero (the subtractive launcher) and Skill Hell (the
+              exploratory summon) now live under the Skill Heaven runtime umbrella rather than standing as separate top-level ecosystem names.
+              Within the umbrella, Heaven represents the converge summon direction and Ultra is the auto-switch.
+            </p>
+          </article>
+
+          <article className="about-entry">
+            <h3>
+              The four names <span className="about-date">2026-07-28</span>
+            </h3>
+            <p>
+              Gaia was previously told publicly as four names &mdash; the Skill Tree, Research, Skill
+              Heaven, and Skill Hell. That framing was retired when runtime surfaces consolidated under
+              the Skill Heaven umbrella.
+            </p>
+          </article>
+
+          <article className="about-entry">
+            <h3>
+              Yggdrasil II <span className="about-date">2026-07-07</span>
+            </h3>
+            <p>
+              The Skill Tree&rsquo;s structure changed. If you learned it before this date, three
+              things you know are now wrong: skill types collapsed from four to two, the
+              progression branch is derived at read time and is never written down, and the
+              rank words above three stars were renamed. Trust Magnitude became the single
+              gate for ranking up.
+            </p>
+            <div className="about-go-row">
+              <Link className="about-go" href="/blog/yggdrasil-ii">
+                Read the explainer <span aria-hidden="true">→</span>
+              </Link>
+              <a className="about-go" href={`${TREE}/meta.html`} target="_blank" rel="noreferrer">
+                Open the meta changelog <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        {/* ── Close ─────────────────────────────────────────────────────── */}
+        <section className="about-close section-shell" aria-labelledby="about-close-title">
+          <h2 id="about-close-title">Every claim has a trail.</h2>
+          <p>
+            This page owns the relationships and nothing else. Each part of Gaia keeps its
+            own thesis, its own docs, and its own receipts — and this is the page that tells
+            you which one you are standing in.
+          </p>
+          <div className="actions">
+            <a className="button primary" href={TREE} target="_blank" rel="noreferrer">
+              Explore the Skill Tree <span>↗</span>
+            </a>
+            <Link className="button secondary" href="/research">
+              Read the research <span>→</span>
+            </Link>
+          </div>
+        </section>
+
+        <style>{`
+          .about-page section{padding:var(--space-dense) var(--gutter)}
+          .about-hero{padding-top:var(--space-expansive)}
+          .about-hero h1{margin:0 0 1.35rem;font-size:var(--type-display-2)}
+          .about-lede{max-width:60ch;color:var(--muted);font-size:1.0625rem;line-height:1.7;margin:0 0 2rem}
+          .about-figure{margin:0;width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(11,12,19,.8)}
+          .about-figure-img{display:block;width:100%;height:auto;aspect-ratio:2056/765;object-fit:contain}
+          .about-what h2,.about-names h2,.about-loop h2,.about-pick h2,.about-changed h2,.about-close h2{font-size:var(--type-display-3);margin:.4rem 0 1rem}
+          .about-what p,.about-loop-note,.about-changed-lede,.about-close p{max-width:64ch;color:var(--muted);line-height:1.7}
+          .about-questions{max-width:64ch;margin:1.5rem 0;padding:0 0 0 1.4rem;color:var(--muted)}
+          .about-questions li{padding:.45rem 0}
+          .about-questions b{color:var(--ink);font-weight:600}
+          .about-names-intro{max-width:64ch;margin-bottom:var(--space-tight)}
+          .about-card{border:1px solid var(--line);background:rgba(11,12,19,.8);padding:clamp(1.25rem,3vw,2rem);margin-bottom:1.25rem}
+          .about-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+          .about-role{font:var(--type-compact)/1.4 var(--mono);letter-spacing:.08em;color:var(--dim)}
+          .about-card h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.75rem,3vw,2.35rem);margin:.9rem 0 .8rem}
+          .about-card p{max-width:66ch;color:var(--muted);line-height:1.7;margin:0 0 .9rem}
+          .about-card em{font-style:normal;color:var(--ink)}
+          .about-want b,.about-state b{color:var(--ink)}
+          .about-state{color:var(--dim)!important;font-size:.9375rem}
+          .about-card-heaven{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+          .about-go{display:inline-block;font:var(--type-compact) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:.25rem;min-height:44px;line-height:2.4}
+          .about-go:hover{color:var(--pink);border-color:var(--pink)}
+          .about-go-row{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+          .about-locked{margin-top:clamp(1.5rem,3vw,2rem);border:1px dashed color-mix(in srgb,var(--pink) 55%,var(--line));background:repeating-linear-gradient(135deg,rgba(236,72,153,.05) 0 10px,transparent 10px 20px);padding:clamp(1.1rem,2.5vw,1.6rem)}
+          .about-locked h3{font-size:clamp(1.4rem,2.4vw,1.85rem)}
+          .about-lock{font-size:.95em}
+          .about-loop-steps{list-style:none;margin:var(--space-tight) 0 1.5rem;padding:0;max-width:70ch;border-top:1px solid var(--line)}
+          .about-loop-steps li{display:grid;grid-template-columns:3.25rem minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.65}
+          .about-loop-steps b{color:var(--ink)}
+          .about-loop-n{font:var(--type-compact) var(--mono);color:var(--pink);letter-spacing:.06em}
+          .about-pick td a{color:var(--blue);border-bottom:1px solid var(--blue)}
+          .about-pick td a:hover{color:var(--pink);border-color:var(--pink)}
+          .about-changed-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+          .about-rev{margin:0;font:var(--type-compact) var(--mono);letter-spacing:.08em;color:var(--dim)}
+          .about-entry{border-top:1px solid var(--line);padding:1.5rem 0 .5rem;max-width:70ch}
+          .about-entry h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:1.6rem;margin:0 0 .7rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.9rem}
+          .about-date{font:var(--type-compact) var(--mono);letter-spacing:.06em;color:var(--dim)}
+          .about-entry p{max-width:66ch;color:var(--muted);line-height:1.7}
+          .about-close{border-top:1px solid var(--line)}
+          @media(max-width:700px){
+            .about-hero h1{font-size:clamp(2.75rem,12vw,4rem)}
+            .about-loop-steps li{grid-template-columns:2.5rem minmax(0,1fr);gap:.75rem}
+            .about-card-head{gap:.5rem}
+          }
+        `}</style>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

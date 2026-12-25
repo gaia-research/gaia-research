@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import "./styles/fonts.css";
-import "./styles/tokens.css";
-import "./styles/base.css";
-import "./styles/chrome.css";
-import "./styles/sheets.css";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import "katex/dist/katex.min.css";
+import "./globals.css";
+import "../components/MilimPet/milim-pet.css";
 import { MilimPet } from "@/components/MilimPet";
-import { CompanionShell } from "@/components/MilimPet/CompanionShell";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
@@ -27,22 +23,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Before the first paint: the reader's saved choice of light, and of still drawings.
-const FIRST_PAINT = `(function(d){d.atTop="true";try{if(localStorage.getItem("gaia:light")==="off")d.light="off";if(localStorage.getItem("gaia:still")==="1")d.still="true"}catch(e){}})(document.documentElement.dataset)`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" data-light="on" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: FIRST_PAINT }} /></head>
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-        <div id="shell-status" className="sr-only" role="status" aria-live="polite" />
-        <MilimPet />
-        <CompanionShell />
-        <GoogleAnalytics />
-      </body>
-    </html>
-  );
+  return <html lang="en"><body>{children}<MilimPet /><GoogleAnalytics /></body></html>;
 }

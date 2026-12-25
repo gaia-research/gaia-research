@@ -96,8 +96,6 @@ export type ResearchEntry = {
   shortName?: string;
   type: string;
   status: LedgerStatus;
-  /** What a verified stamp covers, where it is less than the whole study. */
-  scope?: string;
   description: string;
   href: string;
   action: string;
@@ -190,7 +188,6 @@ export const researchEntries: readonly ResearchEntry[] = [
     shortName: "HH Benchmark",
     type: "BENCHMARK",
     status: "VRF",
-    scope: "Arc I",
     description: "Controlled trial scoring skills by marginal efficacy over model baselines. Arc I verified: floor pricing, census, and gated claim index.",
     href: "/research/hh-benchmark",
     action: "Read the benchmark & receipts",

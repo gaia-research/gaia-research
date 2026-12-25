@@ -303,11 +303,11 @@ export function contextFromPathname(pathname: string): PageContext {
   if (pathname.startsWith("/labs/context-diet")) return "context-diet";
   if (pathname.startsWith("/labs/supabase")) return "supabase";
   if (pathname.startsWith("/labs")) return "labs";
-  if (pathname.startsWith("/research/ci-churn")) return "ci-churn";
+  if (pathname.startsWith("/reports/ci-churn") || pathname.startsWith("/research/ci-churn")) return "ci-churn";
   if (pathname.startsWith("/research/cost")) return "cost";
   if (pathname.startsWith("/research/hh-benchmark")) return "hh-benchmark";
+  if (pathname.startsWith("/research/skill-evals")) return "skill-evals";
   if (pathname.startsWith("/research")) return "research";
-  if (pathname.startsWith("/blog/skill-evals")) return "skill-evals";
   if (pathname.startsWith("/blog")) return "blog";
   if (pathname.startsWith("/about")) return "about";
   if (pathname.startsWith("/mcp")) return "mcp";

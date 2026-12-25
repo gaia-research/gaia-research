@@ -3,7 +3,7 @@
 <!-- Status: DRAFT METHOD, NOT YET EXECUTED. Public WIP. Help wanted. -->
 
 > **Reconciliation note (updated 2026-08-24).** Where this draft disagrees with
-> [`founder/RATIFICATION.md`](https://github.com/gaia-research/gaia-research/blob/main/founder/RATIFICATION.md), the
+> [`founder/RATIFICATION.md`](../../../founder/RATIFICATION.md), the
 > ratification doc wins. Aligned this pass: **§2** now runs the **B2
 > own-placebo design** (the placebo arm is our own same-harness no-skill run;
 > published benchmark scores are calibration context only); every fixed-run
@@ -182,8 +182,8 @@ Stamps are **earned by the trial, not assigned by vibes** — but your intuition
 *hypothesis*, not the verdict:
 
 1. **Rubric-first.** Expert intuition is written into a rubric — the deterministic
-   hand-labelling rules live in [`docs/skill-heaven/r1-stamp-rubric.md`](https://github.com/gaia-research/gaia-research/blob/main/docs/skill-heaven/r1-stamp-rubric.md),
-   over the 20-skill seed set defined in [`docs/skill-heaven/r1-seed-set.md`](https://github.com/gaia-research/gaia-research/blob/main/docs/skill-heaven/r1-seed-set.md);
+   hand-labelling rules live in [`docs/skill-heaven/r1-stamp-rubric.md`](../../docs/skill-heaven/r1-stamp-rubric.md),
+   over the 20-skill seed set defined in [`docs/skill-heaven/r1-seed-set.md`](../../docs/skill-heaven/r1-seed-set.md);
    **≥2 labelers** stamp it. Report inter-rater agreement. These labels are *predictions*.
 2. **Trial validates.** Run the paired benchmark. Did the skills we *predicted* were
    `heaven-native` actually win the precision arm? Did the ones we called `hell-safe@max`
