@@ -26,6 +26,7 @@ import {
   contributorProfileUrl,
   type Contributor,
 } from "@/lib/craft/contributors";
+import { contributorHasListedSkill } from "@/lib/craft/named-index";
 
 // ---------------------------------------------------------------------------
 // Props
@@ -246,14 +247,16 @@ export function ContributorCollection({
                     <b>{chip.found}</b> skill{chip.found === 1 ? "" : "s"} found{" "}
                     <span className="craft-builder-of">of {chip.count}</span>
                   </p>
-                  <a
-                    className="craft-builder-link"
-                    href={contributorProfileUrl(chip.handle)}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    View on Skill Tree <span aria-hidden="true">↗</span>
-                  </a>
+                  {contributorHasListedSkill(chip.handle) && (
+                    <a
+                      className="craft-builder-link"
+                      href={contributorProfileUrl(chip.handle)}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      View on Skill Tree <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </li>
               ) : (
                 <li
