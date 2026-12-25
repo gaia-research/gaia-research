@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { onTabKeys } from "@/lib/tab-keys";
 import "./review-loop.css";
 
@@ -138,36 +139,26 @@ export function ReviewLoopHook() {
   const [mode, setMode] = useState<ModeId>("unbounded");
   // Default to Turn 20 frame if reduced motion is enabled; otherwise animate from Turn 1.
   const [beatIndex, setBeatIndex] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  // Plays by itself unless the reader asks for less motion; their own press wins.
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const isPlaying = choice ?? !reducedMotion;
 
   const beats = mode === "unbounded" ? UNBOUNDED_BEATS : BOUNDED_BEATS;
   const safeIndex = Math.min(beatIndex, beats.length - 1);
   const current = beats[safeIndex];
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = (matches: boolean) => {
-      setReducedMotion(matches);
-      if (matches) {
-        setIsPlaying(false);
-        setBeatIndex(UNBOUNDED_BEATS.length - 1);
-      }
-    };
-    sync(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => sync(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+    if (reducedMotion) setBeatIndex(UNBOUNDED_BEATS.length - 1);
+  }, [reducedMotion]);
 
   useEffect(() => {
-    if (!isPlaying || reducedMotion) return;
+    if (!isPlaying) return;
     const id = window.setInterval(() => {
       setBeatIndex((prev) => (prev + 1) % beats.length);
     }, BEAT_MS);
     return () => window.clearInterval(id);
-  }, [isPlaying, reducedMotion, beats.length]);
+  }, [isPlaying, beats.length]);
 
   const switchMode = (next: ModeId) => {
     setMode(next);
@@ -175,13 +166,13 @@ export function ReviewLoopHook() {
   };
 
   const stepNext = () => {
-    setIsPlaying(false);
+    setChoice(false);
     setBeatIndex((prev) => (prev + 1) % beats.length);
   };
 
   const jumpToPunchline = () => {
     setMode("unbounded");
-    setIsPlaying(false);
+    setChoice(false);
     setBeatIndex(UNBOUNDED_BEATS.length - 1);
   };
 
@@ -208,8 +199,8 @@ export function ReviewLoopHook() {
           </h2>
         </div>
         <div className="rlh-controls">
-          <button type="button" className="rlh-btn" onClick={() => setIsPlaying((p) => !p)}>
-            {isPlaying && !reducedMotion ? "Pause" : "Play"}
+          <button type="button" className="rlh-btn" onClick={() => setChoice(!isPlaying)}>
+            {isPlaying ? "Pause" : "Play"}
           </button>
           <button type="button" className="rlh-btn" onClick={stepNext}>
             Step
@@ -476,7 +467,7 @@ export function ReviewLoopHook() {
               aria-label={`Show Turn ${b.turn}`}
               aria-current={idx === safeIndex ? "step" : undefined}
               onClick={() => {
-                setIsPlaying(false);
+                setChoice(false);
                 setBeatIndex(idx);
               }}
             />

@@ -4,10 +4,7 @@
    ask again. */
 
 .reading [data-key="research/agent-playbook"] {
-  --tx-green: oklch(0.43 0.115 155);
-  --tx-red: oklch(0.49 0.195 28);
   --tx-pink: var(--pink-deep);
-  --pink-lit: oklch(0.72 0.2 355);
   --frame: 1.5px solid var(--ink);
   align-content: start;
 
@@ -30,7 +27,7 @@
   }
   .apb-btn:active { transform: translateY(1px); }
   .apb-btn-read { background: var(--pink); }
-  .apb-btn-read:hover { background: var(--pink-lit); }
+  .apb-btn-read:hover { background: var(--pink-lift); }
   .apb-btn-install { background: var(--paper); }
   .apb-btn-install:hover { background: var(--yellow); }
 
@@ -61,7 +58,7 @@
   .apc-list li { display: grid; grid-template: "s ask" "s state" / 2.75rem minmax(0, 1fr); gap: 0.2rem 0.75rem; padding: 0.85rem 1.1rem 0.9rem; border-top: 1px solid var(--rule); }
   .apc-session { grid-area: s; place-self: center start; font: 400 1.375rem/1 var(--f-title); }
   .apc-ask { grid-area: ask; font: 700 1rem/1.35 var(--f-form); }
-  .apc-state { grid-area: state; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--tx-red); animation: apc-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 90ms) both; }
+  .apc-state { grid-area: state; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--tx-red); animation: apc-in 0.45s var(--ease) calc(var(--i) * 90ms) both; }
   .apc[data-with="true"] .apc-state { color: var(--tx-green); animation-name: apc-in-alt; }
   .apc-state :is(b, .i) { display: inline-block; width: 1em; font-weight: 900; }
   .apc-state .i { vertical-align: -0.16em; }
@@ -158,7 +155,7 @@
   }
   .apb-walk-play:hover { background: var(--yellow); }
   .apb-walk-play[aria-pressed="true"] { background: var(--pink); }
-  .apb-walk-play[aria-pressed="true"]:hover { background: var(--pink-lit); }
+  .apb-walk-play[aria-pressed="true"]:hover { background: var(--pink-lift); }
   /* A pause bar, or a play triangle while it is paused. */
   .apb-walk-dot { flex: none; width: 0.7rem; height: 0.8rem; border-inline: 0.22rem solid var(--ink); }
   .apb-walk-play[aria-pressed="true"] .apb-walk-dot { border: 0; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
@@ -171,7 +168,7 @@
   .apb-walk-tab small { font: 500 0.75rem/1.3 var(--f-form); color: var(--ink-3); }
   .apb-walk-tab:focus-visible { outline-offset: -5px; }
   .apb-walk-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-  .apb-walk-tab[aria-selected="true"] small { color: oklch(0.84 0.015 280); }
+  .apb-walk-tab[aria-selected="true"] small { color: var(--on-ink); }
   .apb-walk-tab[aria-selected="true"]:focus-visible { outline-color: var(--yellow); }
 
   .apb-walk-stage { display: grid; gap: 1.1rem; padding: 1.2rem 1.25rem 1.1rem; }
@@ -198,7 +195,7 @@
   .apb-walk-artifact-label { font: 700 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
   .apb-walk-artifact pre { width: 100%; padding: 0.85rem 0.95rem; border: var(--frame); border-radius: var(--r-chip); background: var(--paper); font: 400 0.875rem/1.6 var(--f-code); white-space: pre-wrap; overflow-wrap: anywhere; }
   .apb-walk-artifact pre code { white-space: inherit; }
-  .apb-walk-jump { color: oklch(0.47 0.2 258); text-decoration-color: currentColor; }
+  .apb-walk-jump { color: var(--tx-blue); text-decoration-color: currentColor; }
   .apb-walk-never { padding-top: 0.85rem; border-top: 1px solid var(--rule); font: 500 var(--t-form)/1.5 var(--f-form); color: var(--ink-2); }
   .apb-walk-never b { font-weight: 900; color: var(--ink); }
 
@@ -214,7 +211,7 @@
   .apb-prompt { border: var(--frame); border-radius: var(--r-sheet); background: var(--paper); overflow: hidden; }
   .apb-prompt figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 0.35rem 0.45rem 0.35rem 1.1rem; border-bottom: 1px solid var(--rule); font: 900 var(--t-form)/1.3 var(--f-form); }
   .apb-prompt button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.4em; min-width: 7.75rem; min-height: 2.75rem; padding: 0 1rem; border: var(--frame); border-radius: var(--r-pill); background: var(--pink); font: 700 var(--t-label)/1 var(--f-form); transition: background-color var(--d-1) var(--ease); }
-  .apb-prompt button:hover { background: var(--pink-lit); }
+  .apb-prompt button:hover { background: var(--pink-lift); }
   .apb-prompt[data-copied="true"] button { background: var(--ink); color: var(--paper); }
   .apb-prompt pre { padding: 1.1rem 1.1rem 1.25rem; background: var(--paper-under); font: 400 0.8125rem/1.7 var(--f-code); white-space: pre-wrap; overflow-wrap: anywhere; }
   .apb-prompt pre:focus-visible { outline-offset: -4px; }
@@ -249,7 +246,7 @@
   .apb-pair p { max-width: 38em; margin: 0.75rem 0 0; font: 400 1.0313rem/1.6 var(--f-read); color: var(--ink-2); }
   .apb-pair .apb-path-label { margin-top: 0.8rem; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--ink-3); }
   .apb-pair-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
-  .apb-pair .apb-textlink { color: oklch(0.47 0.2 258); }
+  .apb-pair .apb-textlink { color: var(--tx-blue); }
   .apb-source { margin: 1.5rem 0 0; font: 500 var(--t-label)/1.55 var(--f-form); color: var(--ink-3); }
   .apb-source a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 

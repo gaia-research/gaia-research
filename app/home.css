@@ -203,7 +203,7 @@ html[data-light="off"] .frame-guide { opacity: 0; }
 .system-loop b { font: 900 1em/1.3 var(--f-form); color: var(--ink); }
 .system [data-site="research"] { --eco: var(--pink); }
 .system [data-site="tree"] { --eco: var(--gold); }
-.system [data-site="heaven"] { --eco: oklch(0.78 0.13 300); }
+.system [data-site="heaven"] { --eco: var(--violet-lift); }
 /* A step in the loop lifts the sheet it belongs to. */
 .system:has(.system-loop [data-site="tree"]:hover) .system-sheet[data-site="tree"],
 .system:has(.system-loop [data-site="research"]:hover) .system-sheet[data-site="research"],

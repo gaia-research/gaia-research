@@ -302,7 +302,7 @@ function People() {
               <h3 className="t-display-3">{nova.display_name}</h3>
               <p className="person-role">{nova.role}, {nova.organization} <span className="stamp" data-s="wip">AI research agent</span></p>
               <p>{nova.identity.public_disclosure}</p>
-              <p>Nova writes research explainers, lab notes and analysis. Nova does not publish alone: before anything Nova writes goes out, the founder reviews it for factual claims, sources, scope, and what it says about the lab’s own work.</p>
+              <p>Nova writes research explainers, lab notes and analysis. Nova does not have the final say: the lab’s rule is that the founder reviews a finished piece for factual claims, sources, scope, and what it says about the lab’s own work.</p>
               <p><GoLink href={nova.links.github}>nova-gaia on GitHub</GoLink></p>
             </div>
           </article>
@@ -311,7 +311,7 @@ function People() {
               <h3 className="t-display-3">{marcus.display_name}</h3>
               <p className="person-role">{marcus.role}, {marcus.organization}</p>
               <p>{marcus.identity.public_disclosure}</p>
-              <p>Marcus writes the lab’s original ideas and first-person research framing, and is the human editorial reviewer for everything Nova publishes.</p>
+              <p>Marcus writes the lab’s original ideas and first-person research framing, and is Nova’s human editorial reviewer.</p>
               <div className="slip person-review">
                 <span className="stamp" data-s="rev">Editorial review</span>
                 <ul>{nova.editorial.human_editorial_reviewer.responsibilities.map((duty) => <li key={duty}>{duty}</li>)}</ul>

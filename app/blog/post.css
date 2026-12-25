@@ -3,15 +3,9 @@
    sizes; what is here is their frame, and the parts only these posts have. */
 
 .reading .pa {
-  /* Accents dark enough to carry small lettering on paper and on every wash. */
-  --tx-blue: oklch(0.45 0.18 258);
-  --tx-pink: oklch(0.47 0.19 356);
-  --tx-amber: oklch(0.44 0.095 72);
-  --tx-green: oklch(0.41 0.105 155);
-  --tx-red: oklch(0.46 0.175 28);
   /* Bars and header strips light enough to print a label on. */
-  --bar-amber: oklch(0.85 0.125 82);
-  --bar-pink: oklch(0.87 0.075 354);
+  --bar-amber: var(--fig-amber-soft);
+  --bar-pink: var(--fig-pink-soft);
 }
 
 /* The plate already separates the title from the text. */

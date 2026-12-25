@@ -1,29 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** A looping GIF that can be paused, and that rests on its poster under reduced motion. */
 export function TiredBossMeme() {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) setIsPlaying(false);
-    };
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  const showAnimated = isPlaying && !reducedMotion;
+  // Plays by itself unless the reader asks for less motion; their own press wins.
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const isPlaying = choice ?? !reducedMotion;
 
   return (
     <figure className="pa-meme">
       <img
-        src={showAnimated ? "/assets/im-tired-boss-jaden-gpu.gif" : "/assets/im-tired-boss-jaden-gpu-poster.webp"}
+        src={isPlaying ? "/assets/im-tired-boss-jaden-gpu.gif" : "/assets/im-tired-boss-jaden-gpu-poster.webp"}
         width={270}
         height={480}
         alt='Jaden Williams sweating as an overworked GPU saying "I&#39;m tired, boss."'
@@ -36,8 +26,8 @@ export function TiredBossMeme() {
           </a>
           ).
         </span>
-        <button type="button" onClick={() => setIsPlaying((p) => !p)}>
-          {showAnimated ? "Pause GIF" : "Play GIF"}
+        <button type="button" onClick={() => setChoice(!isPlaying)}>
+          {isPlaying ? "Pause GIF" : "Play GIF"}
         </button>
       </figcaption>
     </figure>

@@ -78,7 +78,7 @@ export default function LabsIndexPage() {
             <h2 id="labs-how" className="t-display-2">How the labs work.</h2>
             <dl>
               <div><dt>They run in your browser</dt><dd>No login and nothing to install. Open one and start.</dd></div>
-              <div><dt>Your files stay with you</dt><dd>Text you paste into Context Diet is measured on your machine and never uploaded. The game sends our server one thing: the names of the two skills you fused.</dd></div>
+              <div><dt>Your files stay with you</dt><dd>Text you paste into Context Diet is measured on your machine and never uploaded. If you pick a file from GitHub instead, our server reads that public repo for you. The game sends our server one thing: the names of the two skills you fused.</dd></div>
               <div><dt>You can take the skill home</dt><dd>Context Diet is also a skill your agent can run. It’s on the home page with the others the lab ships. <Link className="link" href="/#skills" prefetch={false}>See the skills</Link></dd></div>
             </dl>
           </div>

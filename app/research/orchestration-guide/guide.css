@@ -4,13 +4,7 @@
    orchestrator and 1-hour writes, amber checks and heartbeats, green a pass. */
 
 .reading [data-key="research/orchestration-guide"] {
-  --tx-blue: oklch(0.45 0.18 258);
   --tx-pink: var(--pink-deep);
-  --tx-amber: oklch(0.47 0.105 68);
-  --tx-green: oklch(0.43 0.115 155);
-  --tx-red: oklch(0.49 0.195 28);
-  --pink-lit: oklch(0.72 0.2 355);
-  --on-ink: oklch(0.84 0.015 280);
   --frame: 1.5px solid var(--ink);
   --hair: 1px solid var(--rule);
 
@@ -49,7 +43,7 @@
     grid-area: bar; width: calc(var(--n) * 21%); height: 0.8rem; transform-origin: left center;
     background-image: linear-gradient(var(--pink), var(--pink)), linear-gradient(to right, var(--blue) calc(100% - 3px), var(--paper) 0);
     background-size: calc(100% / var(--n) - 3px) 100%, calc(100% / var(--n)) 100%; background-repeat: no-repeat, repeat-x;
-    animation: ghl-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 110ms + 150ms) both;
+    animation: ghl-grow 0.8s var(--ease) calc(var(--i) * 110ms + 150ms) both;
   }
   .ghl-rung[data-level="E"] .ghl-bar { width: 100%; border: 1.5px dashed var(--ink); background: none; }
   .ghl-text { grid-area: text; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; min-width: 0; }
@@ -85,7 +79,7 @@
     font: 700 var(--t-form)/1 var(--f-form); transition: background-color var(--d-1) var(--ease);
   }
   .ofc-btn-primary { background: var(--ink); color: var(--paper); }
-  .ofc-btn-primary:hover { background: oklch(0.32 0.03 300); }
+  .ofc-btn-primary:hover { background: var(--ink-lift); }
   .ofc-btn-secondary:hover { background: var(--paper); }
 
   /* ── The simulator ─────────────────────────────────────────────────────── */
@@ -110,7 +104,7 @@
   .omh-play-btn { min-width: 8.5rem; }
   :is(.omh-play-btn, .oid-pause):active { transform: translateY(1px); }
   .omh-play-btn[aria-pressed="false"], .oid-pause:not(.oid-switch)[aria-pressed="true"] { background: var(--pink); }
-  .omh-play-btn[aria-pressed="false"]:hover, .oid-pause:not(.oid-switch)[aria-pressed="true"]:hover { background: var(--pink-lit); }
+  .omh-play-btn[aria-pressed="false"]:hover, .oid-pause:not(.oid-switch)[aria-pressed="true"]:hover { background: var(--pink-lift); }
   .omh-play-icon, .oid-pause-dot { flex: none; width: 0.7rem; height: 0.8rem; border-inline: 0.22rem solid var(--ink); }
   .omh-play-btn[aria-pressed="false"] .omh-play-icon, .oid-pause[aria-pressed="true"] .oid-pause-dot { border: 0; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
@@ -168,7 +162,7 @@
   .omh-range::-moz-range-progress { height: 0.5rem; border-radius: var(--r-pill); background: var(--ink); }
   .omh-range::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: calc(-0.5rem - 1.5px); border: var(--frame); border-radius: 50%; background: var(--pink); }
   .omh-range::-moz-range-thumb { box-sizing: border-box; width: 1.5rem; height: 1.5rem; border: var(--frame); border-radius: 50%; background: var(--pink); }
-  .omh-range:hover::-webkit-slider-thumb { background: var(--pink-lit); }
+  .omh-range:hover::-webkit-slider-thumb { background: var(--pink-lift); }
   .omh-range:focus-visible { outline: 0; }
   .omh-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--blue); outline-offset: 3px; }
   .omh-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -199,14 +193,14 @@
   .copy-page-btn:hover { background: var(--yellow); }
   .copy-page-btn:active { transform: translateY(1px); }
   .copy-page-btn-claude { background: var(--pink); }
-  .copy-page-btn-claude:hover { background: var(--pink-lit); }
+  .copy-page-btn-claude:hover { background: var(--pink-lift); }
   .copy-page-btn-title { display: flex; align-items: center; gap: 0.4rem; font: 900 var(--t-form)/1.3 var(--f-form); }
   .copy-page-btn-sub { margin-top: 0.15rem; font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
   .copy-page-btn-claude .copy-page-btn-sub { color: var(--ink); }
   .copy-page-btn[data-copied="true"] { background: var(--ink); color: var(--paper); }
-  .copy-page-btn[data-copied="true"] .copy-page-btn-sub { color: oklch(0.86 0.015 280); }
+  .copy-page-btn[data-copied="true"] .copy-page-btn-sub { color: var(--on-ink); }
 
-  .copy-prompt-preview { margin: 0.25rem 0 0; border-top: 1px solid oklch(0.84 0.07 350); }
+  .copy-prompt-preview { margin: 0.25rem 0 0; border-top: 1px solid var(--pink-rule); }
   .copy-preview-badge { padding: 0.2em 0.55em; border: var(--frame); border-radius: var(--r-chip); background: var(--paper); font: 700 0.75rem/1.2 var(--f-form); }
   .copy-preview-select-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin: 0.5rem 0 0.75rem; font: 700 var(--t-label)/1.3 var(--f-form); }
   .copy-preview-select { max-width: 100%; min-height: 2.75rem; padding: 0.5rem 2rem 0.5rem 0.7rem; border: var(--frame); border-radius: var(--r-chip); background: var(--paper); font: 500 var(--t-form)/1.2 var(--f-form); }
@@ -231,7 +225,7 @@
   .report-body { min-width: 0; }
   .report-body > hr { max-width: none; }
   .report-body > :is(p, ul, ol), .report-body > :is(ul, ol) li { color: var(--ink); }
-  .report-body a > code, .report-body blockquote a { color: oklch(0.47 0.2 258); }
+  .report-body a > code, .report-body blockquote a { color: var(--tx-blue); }
   .report-body li pre { font-family: var(--f-code); }
   .report-body :is(p, li, td) :is(.katex, .katex-html) { display: inline; }
   .math-display-block { margin: 1.25rem 0; }
@@ -288,7 +282,7 @@
   .gmf-cap { flex-basis: 100%; margin: 0.6rem 0 0; padding-top: 0.8rem; border-top: var(--hair); font: 500 var(--t-form)/1.5 var(--f-form); color: var(--ink-2); }
   [data-tone="execution"], [data-lever="execution"] { --tone: var(--blue); --tone-tx: var(--tx-blue); --wash: var(--blue-wash); }
   [data-tone="orchestration"], [data-lever="orchestration"] { --tone: var(--pink); --tone-tx: var(--tx-pink); --wash: var(--pink-wash); }
-  [data-tone="verification"], [data-lever="verification"] { --tone: var(--fig-amber); --tone-tx: var(--tx-amber); --wash: oklch(0.97 0.035 90); }
+  [data-tone="verification"], [data-lever="verification"] { --tone: var(--fig-amber); --tone-tx: var(--tx-amber); --wash: var(--fig-amber-wash); }
   [data-tone="pass"] { --tone: var(--fig-green); --tone-tx: var(--tx-green); --wash: var(--fig-green-wash); }
   [data-lever="quota"] { --tone: var(--ink-3); --tone-tx: var(--ink); }
 

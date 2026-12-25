@@ -257,6 +257,11 @@ export default function PlaybookWalkthrough() {
 
   const mode = MODES[modeIndex];
   const stage = mode.stages[stageIndex];
+  // A step the reader picks stays until they move on.
+  const chooseStage = (index: number) => {
+    setChoice(false);
+    setStageIndex(index);
+  };
   const selectMode = (index: number) => {
     setModeIndex(index);
     setStageIndex(0);
@@ -313,7 +318,7 @@ export default function PlaybookWalkthrough() {
           className="apb-walk-steps"
           role="tablist"
           aria-label="Pipeline stage selector"
-          onKeyDown={(event) => onTabKeys(event, setStageIndex)}
+          onKeyDown={(event) => onTabKeys(event, chooseStage)}
         >
           {mode.stages.map(({ step, nodeLabel }, i) => (
             <button
@@ -325,7 +330,7 @@ export default function PlaybookWalkthrough() {
               aria-controls={`${uid}-stage`}
               tabIndex={i === stageIndex ? 0 : -1}
               className="apb-walk-step-btn"
-              onClick={() => setStageIndex(i)}
+              onClick={() => chooseStage(i)}
             >
               <b>{step}</b>
               <span>{nodeLabel}</span>
@@ -333,7 +338,7 @@ export default function PlaybookWalkthrough() {
           ))}
         </div>
 
-        <div id={`${uid}-stage`} className="apb-walk-inspector" role="tabpanel" aria-live="polite" aria-label={`Step ${stage.step} details`}>
+        <div id={`${uid}-stage`} className="apb-walk-inspector" role="tabpanel" aria-live={isPlaying ? "off" : "polite"} aria-label={`Step ${stage.step} details`}>
           <div>
             <h4>{stage.headline}</h4>
             <div className="apb-walk-inspector-meta">

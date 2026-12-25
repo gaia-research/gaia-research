@@ -40,6 +40,6 @@ export const railFor = ({ sections, citations }: Collected): ReactNode =>
   sections.length < 3 && !citations.length ? null : (
     <Rail
       sections={sections.length < 3 ? [] : sections}
-      receipts={citations.map((c) => ({ href: c.href, status: c.status, name: c.shortName ?? c.title, action: c.action }))}
+      receipts={citations.map((c) => ({ href: c.href, status: c.status, scope: c.scope, name: c.shortName ?? c.title, action: c.action }))}
     />
   );

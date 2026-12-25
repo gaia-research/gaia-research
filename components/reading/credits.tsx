@@ -13,8 +13,6 @@ export type Credits = {
 
 const RECORDS = { nova: novaRecord, marcus: marcusRecord };
 const reviewer = novaRecord.editorial.human_editorial_reviewer;
-// The short name is the canonical byline's (docs/authorship/nova-editorial-authority.md).
-const REVIEWER_LINK = "https://linkedin.com/in/marcus-tiongson";
 
 /** Wherever Nova is named as an author, this stands beside the name. */
 export const AiChip = () => <span className="by-kind">AI research agent</span>;
@@ -34,7 +32,7 @@ export function BylineRows({ authors, reviewed }: Credits) {
   return (
     <>
       {authors.map((id, i) => <CreditRow key={id} label={i === 0 ? "Written by" : "With"} id={id} />)}
-      {reviewed && <><dt>Editorial review</dt><dd><a href={REVIEWER_LINK} target="_blank" rel="noreferrer">Marcus Tiongson</a>, {reviewer.role.split(",")[0]}</dd></>}
+      {reviewed && <><dt>Editorial review</dt><dd>{/* The short name is the canonical byline's (docs/authorship/nova-editorial-authority.md). */}Marcus Tiongson, {reviewer.role.split(",")[0]}</dd></>}
     </>
   );
 }

@@ -50,7 +50,7 @@ function BoardBody({ board, beatThreshold, onRetry }: { board: Board; beatThresh
     return (
       <div className="state" data-kind="error">
         <Pegs />
-        <p><strong>The leaderboard didn’t load.</strong> The fault is on our side. There may be results we can’t show you right now.</p>
+        <p><strong>The leaderboard didn’t load.</strong> There may be results we can’t show you right now.</p>
         <button type="button" className="btn" onClick={onRetry}>Try again</button>
       </div>
     );

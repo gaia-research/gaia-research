@@ -2,7 +2,7 @@
 
 .mcp { }
 .mcp .btn-primary { background: var(--violet-deep); border-color: var(--violet-deep); color: var(--paper); }
-.mcp .btn-primary:hover { background: oklch(0.39 0.18 300); }
+.mcp .btn-primary:hover { background: var(--violet-press); }
 .mcp-prompt { color: var(--fg-3, var(--ink-3)); user-select: none; -webkit-user-select: none; }
 
 /* ── The notice ──────────────────────────────────────────────────────────── */
@@ -75,7 +75,7 @@
 .mcp-doors code { font-weight: 500; font-size: var(--t-form); }
 .mcp-steps { counter-reset: mcp-step; display: grid; gap: 1.6rem; }
 .mcp-steps > li { counter-increment: mcp-step; position: relative; display: grid; gap: 0.65rem; padding-left: 2.6rem; min-width: 0; }
-.mcp-steps > li::before { content: counter(mcp-step); position: absolute; left: 0; top: -0.1rem; width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: oklch(0.86 0.09 300); font: 400 0.8125rem/1 var(--f-title); color: var(--ink); }
+.mcp-steps > li::before { content: counter(mcp-step); position: absolute; left: 0; top: -0.1rem; width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: var(--violet-soft); font: 400 0.8125rem/1 var(--f-title); color: var(--ink); }
 .mcp-steps > li > p { font: 700 var(--t-form)/1.5 var(--f-form); }
 .mcp-steps > li > .cmd + p { margin-top: 0.35rem; }
 .mcp-steps > li > * { min-width: 0; }
@@ -105,7 +105,7 @@
 .mcp-stack svg { width: 100%; height: auto; overflow: visible; }
 .mcp-plane-sheet { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .mcp-plane[data-plane="agent"] .mcp-plane-sheet { fill: var(--paper); }
-.mcp-plane[data-plane="plugin"] .mcp-plane-sheet { fill: oklch(0.80 0.10 300); }
+.mcp-plane[data-plane="plugin"] .mcp-plane-sheet { fill: var(--fig-violet-soft); }
 .mcp-plane[data-plane="tree"] .mcp-plane-sheet { fill: var(--night); }
 .mcp-agent-lines { stroke: var(--line); stroke-width: 3; stroke-linecap: round; fill: none; }
 .mcp-tree-lines { stroke: color-mix(in oklab, var(--gold) 55%, var(--night)); stroke-width: 1; fill: none; }

@@ -3,11 +3,11 @@
    colour or size a drawing's marks are not here: the drawings carry their own. */
 
 .reading .pb {
-  /* The lettering tones of these drawings: a little lighter than the shared set. */
-  --fig-blue-deep: oklch(0.46 0.18 258);
-  --fig-green-deep: oklch(0.43 0.11 155);
-  --fig-red-deep: oklch(0.47 0.185 28);
-  --fig-amber-deep: oklch(0.47 0.1 68);
+  /* These drawings letter in the shared text tones. */
+  --fig-blue-deep: var(--tx-blue);
+  --fig-green-deep: var(--tx-green);
+  --fig-red-deep: var(--tx-red);
+  --fig-amber-deep: var(--tx-amber);
 
   /* Two widths: prose keeps the measure, drawings step out of it by the same
      amount on each side. The old sheet pins the article with !important. */
@@ -80,7 +80,7 @@
   .blog-post-product-link { padding: 0; border: 0; background: none; font-weight: inherit; }
   .blog-post-product-link::after { color: inherit; }
   .blog-post-rule { justify-content: flex-start; width: fit-content; }
-  .blog-post-rule > span { font: 500 var(--t-form)/1.5 var(--f-form); color: oklch(0.36 0.05 85); }
+  .blog-post-rule > span { font: 500 var(--t-form)/1.5 var(--f-form); color: var(--on-yellow-2); }
   .blog-post-rule strong { font-size: 1.0625rem; text-align: left; }
   @media (min-width: 1120px) { &[data-rail-built="true"] .in-post-toc, &[data-rail-built="true"] .in-post-toc + ol { display: none; } }
   svg text[font-weight="bold"] { font-family: var(--f-code); font-weight: 700; }

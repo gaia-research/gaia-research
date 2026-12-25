@@ -436,7 +436,7 @@ export default function OrchestrationMotionHook() {
           </div>
         </div>
 
-        <div className="omh-wire-strip" aria-live="polite">
+        <div className="omh-wire-strip" aria-live={isPlaying ? "off" : "polite"}>
           <span className="omh-wire-meta">{scenario.wirePayload.label}</span>
           <span className="omh-wire-meta">{scenario.wirePayload.verdict}</span>
           <code className="omh-wire-code">{scenario.wirePayload.code}</code>

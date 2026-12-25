@@ -311,7 +311,9 @@ export function CraftCanvas({ children: title }: { children: ReactNode }) {
 
   const deleteCard = useHandler((cardId: string) => {
     flushSync(() => {
-      removePieces((id) => nodeOf(id)?.cardId === cardId);
+      // Listed first: once the pieces are off the canvas nothing can look them up.
+      const ids = new Set(current.current.nodes.filter((n) => n.cardId === cardId).map((n) => n.instanceId));
+      removePieces((id) => ids.has(id));
       update({ cards: current.current.cards.filter((c) => c.id !== cardId || isSeed(c)) });
     });
     focusInventory();

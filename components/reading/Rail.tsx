@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icon";
 import { Stamp } from "@/components/Stamp";
 import type { Section } from "./rehype-reading";
 
-export type Receipt = { href: string; status: string; name: string; action: string };
+export type Receipt = { href: string; status: string; scope?: string; name: string; action: string };
 type Tether = { path: string; x: number; y: number };
 
 /** The margin rail: the sections of this sheet, and the ledger entries it cites. */
@@ -101,7 +101,7 @@ export function Rail({ sections, receipts }: { sections: Section[]; receipts: Re
               {receipts.map((r) => (
                 <Link key={r.href} className="slip read-slip" href={r.href} prefetch={false} data-tethered={r.href in tethers.lines}
                   ref={(el: HTMLAnchorElement | null) => { if (el) slips.current.set(r.href, el); else slips.current.delete(r.href); }}>
-                  <Stamp status={r.status} />
+                  <span className="read-slip-status"><Stamp status={r.status} />{r.scope && <small>{r.scope}</small>}</span>
                   <strong>{r.name}</strong>
                   <span>{r.action} <Icon name="arrow" /></span>
                 </Link>

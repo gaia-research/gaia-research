@@ -42,7 +42,7 @@ export function ReportReader({ pdf, summary, parts }: { pdf: Pdf; summary: React
         return;
       }
       // A heading may be in the part that is not open. Open it, then go there.
-      const heading = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      const heading = location.hash ? document.getElementById(location.hash.slice(1)) : null;
       if (!heading?.closest("[hidden]")) return;
       const part = PARTS.find((p) => heading.closest(`#part-${p}`));
       flushSync(() => {

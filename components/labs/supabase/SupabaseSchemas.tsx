@@ -18,7 +18,6 @@ export function SupabaseSchemas() {
   const active = SCHEMAS.find((s) => s.id === activeId) ?? SCHEMAS[0];
 
   function inspect(schema: SchemaSpec) {
-    if (window.getSelection()?.toString()) return; // the reader was selecting text, not choosing a row
     setActiveId(schema.id);
     announce(`Showing ${schema.title}`);
     // On a phone the details start below the whole list, so bring them up.
@@ -33,7 +32,11 @@ export function SupabaseSchemas() {
           <tbody>
             {SCHEMAS.map((s) => (
               // The whole row answers a click; the button in it is the keyboard's way in.
-              <tr key={s.id} data-on={s.id === active.id} onClick={() => inspect(s)}>
+              <tr key={s.id} data-on={s.id === active.id} onClick={(event) => {
+                  // A press that ends a text selection chooses nothing, unless it is on the button itself.
+                  const onButton = (event.target as Element).closest("button");
+                  if (onButton || !window.getSelection()?.toString()) inspect(s);
+                }}>
                 <th scope="row"><button type="button" className="sbl-pick" aria-controls="sbl-inspector" aria-pressed={s.id === active.id}><code>{breakable(s.title)}</code><Icon name="arrow" /></button></th>
                 <td><SchemaStamp schema={s} /></td>
                 <td>{s.category}</td>

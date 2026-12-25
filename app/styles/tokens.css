@@ -43,6 +43,8 @@
   --fig-amber: oklch(0.66 0.145 72);      /* attention */
   --fig-violet-soft: oklch(0.80 0.09 300);
   --fig-amber-wash: oklch(0.96 0.06 95);
+  --fig-amber-soft: oklch(0.85 0.125 82);
+  --fig-pink-soft: oklch(0.87 0.075 354);
   --fig-rule-strong: oklch(0.74 0.032 255);
   /* The same families, for lettering on paper. */
   --fig-blue-deep: oklch(0.40 0.14 256);
@@ -56,7 +58,26 @@
   --violet-deep: oklch(0.45 0.20 300);    /* links in a Skill Heaven field */
   --violet-peg: oklch(0.72 0.16 300);     /* the Skill Heaven peg on ink */
   --pink-lift: oklch(0.72 0.20 355);      /* a pressed-on button, hovered */
+  --pink-rule: oklch(0.84 0.07 350);      /* rules on the pink wash */
+  --ink-lift: oklch(0.32 0.03 300);       /* an ink button, hovered */
+  --gold-lift: oklch(0.87 0.13 88);       /* a gold button, hovered */
+  --violet-soft: oklch(0.86 0.09 300);    /* the Heaven end of the line */
+  --violet-lift: oklch(0.78 0.13 300);    /* a violet disc that carries ink */
+  --violet-press: oklch(0.39 0.18 300);   /* a violet button, hovered; violet lettering */
+  --on-ink: oklch(0.84 0.015 280);        /* secondary text on ink */
+  --on-ink-2: oklch(0.76 0.02 280);
+  --on-yellow-2: oklch(0.36 0.05 85);     /* secondary text on yellow */
+  --on-yellow-3: oklch(0.42 0.07 85);
+  --error: oklch(0.45 0.19 25);           /* form errors */
+  --error-rule: oklch(0.50 0.20 25);
+  --error-wash: oklch(0.97 0.02 25);
 
+  /* ── Tones that carry small lettering, 4.5:1 or better on every wash ──── */
+  --tx-blue: oklch(0.45 0.18 258);
+  --tx-pink: oklch(0.47 0.19 356);
+  --tx-amber: oklch(0.44 0.095 72);
+  --tx-green: oklch(0.41 0.105 155);
+  --tx-red: oklch(0.46 0.175 28);
 
   /* ── Type ──────────────────────────────────────────────────────────────── */
   --f-title: "Dela Gothic One", "Arial Black", sans-serif;
@@ -89,6 +110,8 @@
 
   /* ── Depth: sheets and cels cast one soft, offset shadow ───────────────── */
   --lift-slip: 0 9px 14px -8px oklch(0.35 0.06 285 / 0.34), 0 2px 3px oklch(0.35 0.06 285 / 0.10);
+  --lift-slip-up: 0 16px 20px -10px oklch(0.35 0.06 285 / 0.38), 0 2px 3px oklch(0.35 0.06 285 / 0.10);
+  --lift-pet: drop-shadow(0 7px 6px oklch(0.30 0.07 290 / 0.26));
   --lift-sheet: 0 22px 30px -18px oklch(0.35 0.06 285 / 0.30), 0 3px 6px oklch(0.35 0.06 285 / 0.08);
   --lift-cel: drop-shadow(0 20px 14px oklch(0.30 0.07 290 / 0.22));
 

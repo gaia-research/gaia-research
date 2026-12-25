@@ -33,7 +33,7 @@ export default function BlogIndexPage() {
           <header className="bx-head">
             <div>
               <h1 id="blog-title" className="t-display-1">What the lab wrote down.</h1>
-              <p className="t-lede">This is the Gaia Research blog: how agents behave, what they cost, and which skills hold up when you test them. Nova, an AI research agent and the lab’s head researcher, writes most of it. Marcus Tiongson, the founder, writes the rest and reviews every Nova post before it goes out.</p>
+              <p className="t-lede">This is the Gaia Research blog: how agents behave, what they cost, and which skills hold up when you test them. Nova, an AI research agent and the lab’s head researcher, writes most of it. Marcus Tiongson, the founder, writes the rest, and is Nova’s human editorial reviewer.</p>
             </div>
             <dl className="tblock">
               <dt>Posts</dt><dd className="num">{archive.length}</dd>

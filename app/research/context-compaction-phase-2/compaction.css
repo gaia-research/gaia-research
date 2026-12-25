@@ -50,7 +50,7 @@
 .reading .report-tab-btn:hover { background: var(--paper-under); color: var(--ink); border-color: transparent; }
 .reading .report-tab-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .reading .report-tab-badge, .reading .report-tab-btn[aria-selected="true"] .report-tab-badge { padding: 0; border-radius: 0; background: none; font: 500 0.75rem/1.2 var(--f-form); color: var(--ink-3); }
-.reading .report-tab-btn[aria-selected="true"] .report-tab-badge { color: oklch(0.86 0.02 290); }
+.reading .report-tab-btn[aria-selected="true"] .report-tab-badge { color: var(--on-ink); }
 @media (max-width: 760px) {
   .reading .report-tabs { flex-direction: column; gap: 0; border: 1.5px solid var(--ink); border-radius: var(--r-sheet); overflow: hidden; }
   .reading .report-tab-btn { justify-content: space-between; width: 100%; border: 0; border-radius: 0; }

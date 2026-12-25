@@ -16,7 +16,7 @@
 }
 .eco-peg {
   display: inline-flex; align-items: center; gap: 0.6rem; padding: 0 0.35rem;
-  font: 500 0.75rem/1 var(--f-form); color: oklch(0.84 0.015 280); white-space: nowrap;
+  font: 500 0.75rem/1 var(--f-form); color: var(--on-ink); white-space: nowrap;
   transition: color var(--d-1) var(--ease);
 }
 .eco-peg > i { flex: none; display: block; width: 1.7rem; height: 0.4rem; border-radius: var(--r-pill); background: var(--eco); transition: transform var(--d-2) var(--ease); }
@@ -25,7 +25,7 @@
 .eco-peg[data-site="research"] { --eco: var(--pink); }
 .eco-peg[data-site="heaven"] { --eco: var(--violet-peg); }
 .eco-peg b { font-weight: 700; color: var(--paper); }
-.eco-peg small { margin-left: 0.45em; font-size: 1em; color: oklch(0.76 0.02 280); }
+.eco-peg small { margin-left: 0.45em; font-size: 1em; color: var(--on-ink-2); }
 .eco-peg .i { width: 0.8em; height: 0.8em; opacity: 0.7; }
 .eco-peg:hover > i, .eco-peg:focus-visible > i { transform: scaleX(1.18); }
 .eco-peg:hover small, .eco-peg:hover .i { color: var(--paper); opacity: 1; }
@@ -197,7 +197,7 @@
   position: absolute; top: 0; left: 0; width: 192px; height: 208px;
   transform: scale(var(--pet-scale, 0.65)); transform-origin: top left;
   background-image: var(--pet-sheet); background-repeat: no-repeat; background-size: 1536px 2288px;
-  cursor: grab; filter: drop-shadow(0 7px 6px oklch(0.30 0.07 290 / 0.26));
+  cursor: grab; filter: var(--lift-pet);
 }
 .gaia-web-pet[data-dragging="true"] .gaia-web-pet__sprite { cursor: grabbing; }
 .gaia-web-pet__bubble { position: absolute; right: 0; bottom: calc(100% + 0.6rem); width: min(16.25rem, calc(100vw - 2rem)); pointer-events: auto; }

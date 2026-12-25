@@ -1,7 +1,7 @@
 /* Supabase hub ( /labs/supabase ): a dense, calm console. The one flourish is
    the status stamp, pressed onto the end of the health row. */
 
-.sbl { --clear: 0px; --sbl-err: oklch(0.45 0.19 25); --sbl-type: oklch(0.47 0.19 257); }
+.sbl { --clear: 0px;  --sbl-type: var(--tx-blue); }
 /* The docked companion stands about 11rem in from the right of the window. Where
    there is room, the console stops short of her, so she never covers a control. */
 @media (min-width: 1101px) { .sbl { --clear: max(0px, min(41.25rem, 50vw - var(--gutter)) - 50vw + 12.25rem); } }
@@ -31,7 +31,7 @@
 .sbl-metric dd i { font: 500 var(--t-label)/1 var(--f-form); color: var(--fg-3); }
 .sbl-metric dd small { display: block; margin-top: 0.35rem; font: 500 0.75rem/1.4 var(--f-form); color: var(--fg-2); }
 .sbl-metric .is-none { font-size: var(--t-form); font-weight: 500; color: var(--fg-3); }
-.sbl-metric .is-err { color: var(--sbl-err); }
+.sbl-metric .is-err { color: var(--error); }
 .sbl-metric .skeleton { width: 5rem; max-width: 100%; height: 1.5rem; }
 
 .sbl-press { display: grid; place-items: center; padding: 1rem; border-right: 1px solid var(--line); }

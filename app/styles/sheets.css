@@ -50,7 +50,7 @@ html[data-light="off"] .anno { opacity: 0; visibility: hidden; pointer-events: n
 .line-rungs li { position: relative; display: grid; justify-items: center; gap: 0.7rem; }
 .line-rungs li::before { content: ""; position: relative; z-index: 1; width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); transition: background-color var(--d-2) var(--ease), transform var(--d-2) var(--ease); }
 .line-rungs li[data-band="zero"]::before { background: var(--paper); }
-.line-rungs li[data-band="heaven"]::before { background: oklch(0.86 0.09 300); }
+.line-rungs li[data-band="heaven"]::before { background: var(--violet-soft); }
 .line-rungs li[data-band="hell"]::before { background: var(--violet); }
 .line-rungs li[data-band="ultra"]::before { background: var(--ink); }
 .line-rungs code { font: 500 clamp(0.75rem, 1.35vw, 1rem)/1 var(--f-code); color: var(--fg); }
