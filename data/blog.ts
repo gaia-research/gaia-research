@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import visualizeThumbnailSrc from "@/assets/generated/visualize-editorial-thumbnail.webp";
 import spriteStackingThumbnailSrc from "@/assets/generated/sprite-stacking-editorial-thumbnail.webp";
 import milimDotsLaundromatThumbnail from "@/assets/generated/milim-dots-laundromat-editorial-thumbnail.webp";
 import theRightToShipThumbnailSrc from "@/assets/generated/the-right-to-ship-editorial-thumbnail.webp";
@@ -182,9 +183,25 @@ export const spriteStackingThumbnail = {
   alt: "Pink-haired Milim examines a small wooden lighthouse on a table in a sunlit maritime museum overlooking the sea and a distant lighthouse.",
 } as const;
 
+export const visualizeThumbnail = {
+  src: visualizeThumbnailSrc,
+  alt: "Pink-haired Milim waits at the back of a short ticket queue in a vast art-deco cinema lobby at dusk, with amber lamps and burgundy curtains.",
+} as const;
+
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/visualize-when-a-queue-starts-growing",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Visualization", "Skill Signals", "Queueing"],
+    date: "December 26, 2026",
+    readTime: "5 min read",
+    title: "Visualize by Aaryan Gajula: When a Queue Starts Growing",
+    description: "Aaryan Gajula’s Visualize skill offers a practical way to explain causal mechanisms. Try a simple deterministic queue model that makes the difference between arriving and completed work visible.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: visualizeThumbnail,
+  },
   {
     href: "/blog/sprite-stacking-one-sheet-every-angle",
     category: "Agent Skills",
