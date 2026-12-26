@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import spriteStackingThumbnailSrc from "@/assets/generated/sprite-stacking-editorial-thumbnail.webp";
 import milimDotsLaundromatThumbnail from "@/assets/generated/milim-dots-laundromat-editorial-thumbnail.webp";
 import theRightToShipThumbnailSrc from "@/assets/generated/the-right-to-ship-editorial-thumbnail.webp";
 import economicsOfAgenticWorkThumbnailSrc from "@/assets/generated/economics-of-agentic-work-editorial-thumbnail.webp";
@@ -176,9 +177,26 @@ export const chatgptDotsFieldGuide = {
   },
 } as const satisfies BlogPost;
 
+export const spriteStackingThumbnail = {
+  src: spriteStackingThumbnailSrc,
+  alt: "Pink-haired Milim examines a small wooden lighthouse on a table in a sunlit maritime museum overlooking the sea and a distant lighthouse.",
+} as const;
+
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/sprite-stacking-one-sheet-every-angle",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Pixel Art", "Skill Signals", "Game Development"],
+    date: "December 26, 2026",
+    readTime: "4 min read",
+    title: "One Sprite Sheet, Every Angle: Daniel White’s Sprite Stacking",
+    description:
+      "Learn how Daniel White’s skill turns horizontal pixel-art slices into a rotatable prop, with a minimal Canvas example and practical checks before shipping.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: spriteStackingThumbnail,
+  },
   chatgptDotsFieldGuide,
   {
     href: "/blog/the-right-to-ship",
