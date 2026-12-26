@@ -167,6 +167,12 @@
     "type": "basic"
   },
   {
+    "id": "creative-divergence",
+    "name": "/creative-divergence",
+    "displayName": "Creative Divergence",
+    "type": "basic"
+  },
+  {
     "id": "crm-data-cleanup",
     "name": "/crm-data-cleanup",
     "displayName": "CRM Data Cleanup",
@@ -428,6 +434,12 @@
     "id": "knowledge-query",
     "name": "/knowledge-query",
     "displayName": "Knowledge Query",
+    "type": "basic"
+  },
+  {
+    "id": "layered-sprite-construction",
+    "name": "/layered-sprite-construction",
+    "displayName": "Layered Sprite Construction",
     "type": "basic"
   },
   {
@@ -1323,6 +1335,7 @@
     "type": "fusion",
     "prerequisites": [
       "code-generation",
+      "creative-divergence",
       "ui-audit",
       "vision-qa"
     ]
@@ -1919,6 +1932,16 @@
       "image-caption",
       "question-answer",
       "logical-inference"
+    ]
+  },
+  {
+    "id": "mutation-based-test-adequacy",
+    "name": "/mutation-based-test-adequacy",
+    "displayName": "Mutation-Based Test Adequacy",
+    "type": "fusion",
+    "prerequisites": [
+      "automated-testing",
+      "verification-before-completion"
     ]
   },
   {
@@ -2577,6 +2600,16 @@
     "prerequisites": [
       "code-execution",
       "self-critique"
+    ]
+  },
+  {
+    "id": "verified-adaptive-explanation",
+    "name": "/verified-adaptive-explanation",
+    "displayName": "Verified Adaptive Explanation",
+    "type": "fusion",
+    "prerequisites": [
+      "audience-model",
+      "code-explain"
     ]
   },
   {

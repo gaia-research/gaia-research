@@ -1,14 +1,14 @@
 {
   "report": {
-    "totalRegistrySkills": 318,
-    "reachableCount": 318,
+    "totalRegistrySkills": 322,
+    "reachableCount": 322,
     "internalConnectivityPct": 100,
     "unreachableCount": 0,
-    "gameSeedReachableCount": 232,
+    "gameSeedReachableCount": 235,
     "gameSeedReachablePct": 73,
     "reachablePct": 100,
-    "namedBackedFusionCount": 126,
-    "deterministicFusionReachCount": 132,
+    "namedBackedFusionCount": 128,
+    "deterministicFusionReachCount": 134,
     "genericIntermediateFusions": [
       "adversarial-robustness-testing",
       "agent-eval",
@@ -17,7 +17,7 @@
       "plan-and-execute",
       "voice-agent"
     ],
-    "reachableNamedSkillCount": 267,
+    "reachableNamedSkillCount": 272,
     "gameSeedSlugs": [
       "code",
       "data",
@@ -53,6 +53,7 @@
       "context-safe-execution",
       "core-platform-implementation",
       "creative-direction",
+      "creative-divergence",
       "crm-data-cleanup",
       "cultural-localization",
       "data",
@@ -98,6 +99,7 @@
       "issue-triage",
       "knowledge-enrichment",
       "knowledge-query",
+      "layered-sprite-construction",
       "literature-search",
       "logical-inference",
       "map-animation",
@@ -189,7 +191,7 @@
       "worker-agent-dispatch",
       "write-report"
     ],
-    "generatedAt": "2026-12-03"
+    "generatedAt": "2026-12-26"
   },
   "reachable": [
     "adaptive-pattern-learning",
@@ -250,6 +252,7 @@
     "conversational-agent",
     "core-platform-implementation",
     "creative-direction",
+    "creative-divergence",
     "crm-data-cleanup",
     "cultural-localization",
     "data-analysis",
@@ -333,6 +336,7 @@
     "knowledge-harvest",
     "knowledge-management",
     "knowledge-query",
+    "layered-sprite-construction",
     "literature-review",
     "literature-search",
     "logical-inference",
@@ -359,6 +363,7 @@
     "multi-repo-coordination",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "object-detection",
     "observability-instrumentation",
@@ -486,6 +491,7 @@
     "vector-db-optimization",
     "vector-search",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-captions",
     "video-composition",
@@ -770,6 +776,7 @@
       "result": "design-generation",
       "prereqs": [
         "code-generation",
+        "creative-divergence",
         "ui-audit",
         "vision-qa"
       ]
@@ -1213,6 +1220,13 @@
         "image-caption",
         "logical-inference",
         "question-answer"
+      ]
+    },
+    {
+      "result": "mutation-based-test-adequacy",
+      "prereqs": [
+        "automated-testing",
+        "verification-before-completion"
       ]
     },
     {
@@ -1694,6 +1708,13 @@
       ]
     },
     {
+      "result": "verified-adaptive-explanation",
+      "prereqs": [
+        "audience-model",
+        "code-explain"
+      ]
+    },
+    {
       "result": "vertical-slice-planning",
       "prereqs": [
         "plan-decompose",
@@ -1853,6 +1874,7 @@
     "context-compression",
     "core-platform-implementation",
     "creative-direction",
+    "creative-divergence",
     "data-analysis",
     "data-visualize",
     "decision-ticket-planning",
@@ -1933,6 +1955,7 @@
     "multi-repo-coordination",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "optical-character-recognition",
     "parallel-execution",
@@ -2018,6 +2041,7 @@
     "vector-db-optimization",
     "vector-search",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-captions",
     "video-composition",
@@ -2165,6 +2189,13 @@
       "result": "creative-direction",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "creative-divergence",
+      "prereqs": [
+        "code"
       ],
       "via": "seed-bridge"
     },
@@ -2819,6 +2850,7 @@
     "multi-node-orchestration",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "personal",
     "personal-knowledge-management",
@@ -2864,6 +2896,7 @@
     "ui-red-teaming",
     "using-git-worktrees",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-composition",
     "video-intelligence",
