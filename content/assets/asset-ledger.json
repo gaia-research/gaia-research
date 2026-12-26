@@ -3241,6 +3241,46 @@
       "derivatives": [
         "public/assets/milim-dots-laundromat-editorial-thumbnail.webp"
       ]
+    },
+    {
+      "id": "sprite-stacking-signal-diagram",
+      "path": "assets/svg/sprite-stacking-signal-diagram.svg",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; original code-native technical illustration; sprite stacking method credited to Daniel White",
+      "alt": "Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background.",
+      "sha256": "9c07f8b9fb393a9daf2db2aae2246677d1762b154c30326b35595bc00235f544",
+      "bytes": 6896,
+      "dimensions": {
+        "width": 600,
+        "height": 450
+      },
+      "derivatives": [
+        "public/assets/sprite-stacking-signal-diagram.svg"
+      ],
+      "notes": "Schematic, exaggerated lift for clarity; not generated character art, upstream output, or benchmark. Reflowed to mobile-first 4:3 and inspected 320/390px local raster renders."
+    },
+    {
+      "id": "sprite-stacking-editorial-thumbnail",
+      "path": "assets/generated/sprite-stacking-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; generated with the founder-authorized in-harness OpenAI ChatGPT image generator (exact model identifier not exposed); exact image visually approved by Marco on Dec 26 at 16:53 Manila",
+      "alt": "Pink-haired Milim examines a small wooden lighthouse on a table in a sunlit maritime museum overlooking the sea and a distant lighthouse.",
+      "sha256": "fe3c88d835ce72c8a2ded20cc11b1a188c463a8d6206c75beb853e2a79277568",
+      "bytes": 337826,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/sprite-stacking-editorial-thumbnail.webp"
+      ],
+      "notes": "Original 1672×941 PNG master SHA-256 70f5696911ceaffc322c2dacd3f02c79eeef97e096753cc9b25e38fe33d79ecd; reference: founder-approved Milim laundromat illustration, blob 3a52d4d955acef3e4ff95049110a513070c9312e. 1600×900 WebP, quality 90. Source master kept outside Git. No Higgsfield or paid call. Founder approved exact displayed WebP; no change to image bytes."
     }
   ]
 }

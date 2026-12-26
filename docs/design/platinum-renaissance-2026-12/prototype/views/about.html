@@ -1,0 +1,265 @@
+<!-- About ( /about ). Mode: Persuade.
+     One job: say what the three names are, how they fit, and which one a
+     visitor wants. The live page's facts and links are kept; the words and the
+     order are written for this design. Status stamps are filled from
+     statusText by js/views/about.js. As on the live page, the copy names no
+     package and no repository, apart from the one RFC citation in the change
+     log, which the live page also carries. -->
+
+<!-- 1 · The statement, and the three sheets it is about (the same object as on the home page) -->
+<section class="sheet field-paper about-top" aria-labelledby="about-title">
+  <div class="shell sheet-pad about-top-grid">
+    <header class="about-head">
+      <h1 id="about-title" class="t-display-1">One system.<br>Three <em class="hot">names.</em></h1>
+      <p class="t-lede">Gaia is an open capability control system for AI agents: a way to know what agents can do, what that costs, and what should run. It is built as three parts. This page says what each one is, how they fit, and which one you want.</p>
+    </header>
+    <div class="system-stack">
+      <a class="system-sheet" data-site="tree" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Tree</strong>
+        <span class="system-role">The record</span>
+        <span class="go out"><span>Enter the Skill Tree</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+      <div class="system-sheet" data-site="research">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Research</strong>
+        <span class="system-role">The lab</span>
+        <span class="system-here">You are here</span>
+      </div>
+      <a class="system-sheet" data-site="heaven" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Heaven</strong>
+        <span class="system-role">The runtime</span>
+        <span class="go out"><span>Visit Skill Heaven</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Four questions, kept apart -->
+<section class="sheet field-paper about-questions" aria-labelledby="questions-title">
+  <div class="shell sheet-pad about-split">
+    <div>
+      <h2 id="questions-title" class="t-display-2">Four questions, kept apart.</h2>
+      <p class="t-lede">Agents can now do more than any one person can check. Most tools answer that with one big promise. Gaia splits it into four questions and gives each a home, because the part that decides what runs should not also be the part that marks the result.</p>
+    </div>
+    <ol class="about-q">
+      <li data-site="tree"><span>What capabilities exist, and why should I trust them?</span><b>Skill Tree</b></li>
+      <li data-site="research"><span>What do they actually cost, and do they work?</span><b>Research</b></li>
+      <li data-site="heaven"><span>What should enter this session, right now?</span><b>Skill Heaven</b></li>
+      <li data-site="heaven"><span>How far can that be pushed before it stops being safe?</span><b>Skill Heaven</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · The three rooms, each in its own colour -->
+<section class="sheet field-night about-room" data-site="tree" aria-labelledby="room-tree">
+  <div class="shell sheet-pad about-room-grid">
+    <div class="about-room-name">
+      <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2 id="room-tree" class="t-display-2">Gaia <em class="hot-gold">Skill Tree</em></h2>
+      <p class="about-role">The record <span data-slot="stamp-tree"></span></p>
+    </div>
+    <div class="about-room-body">
+      <p class="t-lede">A permanent public registry of what agents can do. A skill here is not a line in a list. It is a record with a trail: who showed it first, the evidence behind it, the stars it has earned, and when it earned them.</p>
+      <p class="about-want"><b>Go here to</b> find a capability, check whether one deserves trust, or put your own work on the record.</p>
+      <p class="actions"><a class="btn btn-primary out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">Browse the Skill Tree <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet field-paper about-room" data-site="research" aria-labelledby="room-research">
+  <div class="shell sheet-pad about-room-grid">
+    <div class="about-room-name">
+      <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2 id="room-research" class="t-display-2">Gaia <em class="hot">Research</em></h2>
+      <p class="about-role">The lab <span data-slot="stamp-research"></span> <span class="about-here">You are here</span></p>
+    </div>
+    <div class="about-room-body">
+      <p class="t-lede">Where capabilities get measured: what a skill costs just by being listed, what it costs when it runs, and how each harness behaves. The method is published with the result, including the results that went the other way. The HH Index is in the works.</p>
+      <p class="about-want"><b>Go here for</b> the numbers behind a claim, or the method to reproduce it yourself.</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="/research">Open the research ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="/blog">Read the blog</a>
+      </p>
+    </div>
+    <figure class="plate about-lab">
+      <img src="assets/north-star-live/north-star-live-lab-plate-v01.webp" width="1672" height="941" loading="lazy" decoding="async" alt="A dark laboratory lit in blue: a tall glass cylinder holds a glowing, branching form with small spheres budding from it, ringed by thin arcs of light, with smaller glass vessels on the bench around it.">
+    </figure>
+  </div>
+</section>
+
+<section class="sheet field-heaven about-room" data-site="heaven" aria-labelledby="room-heaven">
+  <div class="shell sheet-pad about-room-grid">
+    <div class="about-room-name">
+      <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2 id="room-heaven" class="t-display-2">Gaia <em class="hot-violet">Skill Heaven</em></h2>
+      <p class="about-role">The runtime <span data-slot="stamp-heaven"></span></p>
+    </div>
+    <div class="about-room-body">
+      <p class="t-lede">Decides what enters your agent&rsquo;s session, and how much of it. Where the Tree answers what exists and why to trust it, Skill Heaven answers what belongs in this context, right now.</p>
+      <dl class="about-parts">
+        <div><dt>Skill Zero</dt><dd>The launcher. It starts your harness with no skills riding along.</dd></div>
+        <div><dt>Skill Heaven</dt><dd>The converging direction: a few focused skills for the session in front of you.</dd></div>
+        <div><dt>Skill Hell</dt><dd>The exploring direction: a wide search across everything with evidence behind it.</dd></div>
+        <div><dt>Skill Ultra</dt><dd>The top of the line. It picks the direction and the depth for each gap in the work.</dd></div>
+      </dl>
+      <p class="about-want"><b>Go here to</b> summon a skill on demand, start from a clean slate, or use a capability for one session without installing it.</p>
+      <p class="actions">
+        <a class="btn btn-ink out" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">Visit Skill Heaven <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn" href="/research/hh-benchmark">Read the benchmark method</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · How they fit -->
+<section class="sheet field-paper about-loop" aria-labelledby="loop-title">
+  <div class="shell sheet-pad about-split">
+    <div>
+      <h2 id="loop-title" class="t-display-2">A loop, not a stack.</h2>
+      <p class="t-lede">Each turn of the loop leaves the next one better informed. That is why the names stay separate: measuring, remembering and admitting are different jobs. Fuse them, and the thing making runtime decisions ends up grading its own homework.</p>
+      <svg class="about-loop-art" viewBox="0 0 360 250" role="img" aria-labelledby="loop-art-title">
+        <title id="loop-art-title">Research measures, the Skill Tree records, Skill Heaven decides, and each run sends evidence back to Research.</title>
+        <defs><marker id="loop-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+        <path class="loop-path" d="M118 58 C150 30, 210 30, 242 58" marker-end="url(#loop-arrow)"/>
+        <path class="loop-path" d="M270 96 C282 140, 262 178, 222 196" marker-end="url(#loop-arrow)"/>
+        <path class="loop-path" d="M138 196 C98 178, 78 140, 90 96" marker-end="url(#loop-arrow)"/>
+        <g data-site="research"><circle cx="90" cy="72" r="13"/><text x="90" y="40" text-anchor="middle">Research</text><text class="loop-verb" x="72" y="112" text-anchor="end">measures</text></g>
+        <g data-site="tree"><rect x="244" y="63" width="52" height="16" rx="8"/><text x="270" y="40" text-anchor="middle">Skill Tree</text><text class="loop-verb" x="288" y="112" text-anchor="start">records</text></g>
+        <g data-site="heaven"><rect x="154" y="198" width="52" height="16" rx="8"/><text x="180" y="240" text-anchor="middle">Skill Heaven</text><text class="loop-verb" x="180" y="182" text-anchor="middle">decides</text></g>
+        <text class="loop-note" x="56" y="160" text-anchor="middle">the run</text><text class="loop-note" x="56" y="174" text-anchor="middle">reports back</text>
+      </svg>
+    </div>
+    <ol class="about-steps">
+      <li data-site="research"><b>Research measures</b> cost, quality, failure and how each harness behaves.</li>
+      <li data-site="tree"><b>The Skill Tree records</b> which capabilities are trusted, on what evidence, and by whom.</li>
+      <li data-site="heaven"><b>Skill Heaven uses that record</b> to decide what enters a session.</li>
+      <li data-site="research"><b>The run produces new evidence:</b> what it cost, what it fixed, what it broke. That goes back to Research.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Which one do I want -->
+<section class="sheet field-check about-pick" aria-labelledby="pick-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="pick-title" class="t-display-2">Which one do you want right now?</h2>
+        <p class="t-lede">Find what you came to do. Each row names the place, its true state, and one thing to do next. <span data-slot="stamp-key"></span></p>
+      </div>
+    </header>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pick-title">
+      <table class="sheet-table about-pick-table">
+        <thead><tr><th scope="col">If you want to</th><th scope="col">Go to</th><th scope="col">State</th><th scope="col">Do this</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Find a capability, or check whether one is trustworthy</th><td>Skill Tree</td><td data-slot="stamp-tree"></td><td><a class="go out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer"><span>Browse the Skill Tree</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></td></tr>
+          <tr><th scope="row">Put your own skill on the public record</th><td>Skill Tree</td><td data-slot="stamp-tree"></td><td><a class="go out" href="https://gaiaskilltree.com/en/getting-started.html" target="_blank" rel="noreferrer"><span>Read the contributor path</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></td></tr>
+          <tr><th scope="row">See the numbers behind a claim, or reproduce one</th><td>Research</td><td data-slot="stamp-research"></td><td><a class="go" href="/research"><span>Open the research ledger</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row">Start an agent with no skills riding along</th><td>Skill Zero, inside Skill Heaven</td><td data-slot="stamp-heaven"></td><td><a class="go out" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer"><span>Use Skill Zero</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></td></tr>
+          <tr><th scope="row">Summon skills into a session on demand</th><td>Skill Heaven</td><td data-slot="stamp-heaven"></td><td><a class="go out" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer"><span>Visit Skill Heaven</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></td></tr>
+          <tr><th scope="row">See the benchmark method behind the HH Index</th><td>Research</td><td data-slot="stamp-research"></td><td><a class="go" href="/research/hh-benchmark"><span>Read the benchmark method</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Who is in the lab -->
+<section id="people" class="sheet field-paper about-people" aria-labelledby="people-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="people-title" class="t-display-2">Who is in the lab.</h2>
+        <p class="t-lede">A mascot, an AI researcher and a founder. You should know which is which before you read anything they sign.</p>
+      </div>
+    </header>
+    <div class="people">
+      <article class="person" data-who="milim">
+        <div class="person-art"><img src="milim/milim-c7d02c8547.webp" width="800" height="1600" loading="lazy" decoding="async" alt="Milim: long pink hair with two yellow star pins, blue eyes, a black hoodie, waving."></div>
+        <div class="person-copy">
+          <h3 class="t-display-3">Milim</h3>
+          <p class="person-role">Chief Capability Scout <span class="stamp">Mascot</span></p>
+          <p>Milim is the lab&rsquo;s mascot. She scouts the frontier, pokes at whatever looks suspicious, and talks to you on these pages. The small Milim in the corner is the same Milim, with Gaia, a shy little dragon, in her arms: drag her somewhere better, tuck her away, or bring her back.</p>
+          <p class="person-note">Milim belongs to Gaia Research. Skill Heaven has its own guide, Lucy.</p>
+        </div>
+      </article>
+      <article class="person" data-who="nova">
+        <div class="person-art"><img src="brand/exports/nova-avatar/nova-avatar-512.webp" width="512" height="512" loading="lazy" decoding="async" alt="Nova: light blue twin tails, round glasses, a white lab jacket, holding a tablet labelled Research Ledger."></div>
+        <div class="person-copy">
+          <h3 class="t-display-3">Nova</h3>
+          <p class="person-role" data-slot="nova-role"></p>
+          <p data-slot="nova-disclosure"></p>
+          <p>Nova writes research explainers, lab notes and analysis. Nova does not publish alone: before anything Nova writes goes out, the founder reviews it for factual claims, sources, scope, and what it says about the lab&rsquo;s own work.</p>
+          <p><a class="go out" data-slot="nova-link" target="_blank" rel="noreferrer"><span>nova-gaia on GitHub</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+        </div>
+      </article>
+      <article class="person" data-who="founder">
+        <div class="person-copy">
+          <h3 class="t-display-3" data-slot="founder-name"></h3>
+          <p class="person-role" data-slot="founder-role"></p>
+          <p data-slot="founder-disclosure"></p>
+          <p>Marcus writes the lab&rsquo;s original ideas and first-person research framing, and is the human editorial reviewer for everything Nova publishes.</p>
+          <div class="slip person-review">
+            <span class="stamp" data-s="rev">Editorial review</span>
+            <ul data-slot="review-duties"></ul>
+          </div>
+          <p><a class="go out" data-slot="founder-link" target="_blank" rel="noreferrer"><span>GitHub</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · What changed -->
+<section id="changed" class="sheet field-paper about-changed" aria-labelledby="changed-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="changed-title" class="t-display-2">If you learned Gaia earlier.</h2>
+        <p class="t-lede">Some of what shipped this year replaces things people had already learned. When a change makes old knowledge wrong, it gets a dated entry here.</p>
+      </div>
+      <div class="sheet-head-side">
+        <dl class="tblock"><dt>Revision</dt><dd>1</dd><dt>Dated</dt><dd><time datetime="2026-07-29">2026-07-29</time></dd></dl>
+      </div>
+    </header>
+    <ol class="changes">
+      <li>
+        <h3 class="t-title">The three names</h3>
+        <time datetime="2026-08-11">2026-08-11</time>
+        <p>Gaia is now told as three names: Gaia Skill Tree (the record), Gaia Research (the lab) and Gaia Skill Heaven (the runtime). After the Skill Zero rename (RFC gaia-skill-tree#1509), Skill Zero, the launcher, and Skill Hell, the exploring summon, live inside Skill Heaven instead of standing as names of their own. Inside it, Heaven is the converging direction and Ultra switches between the two for you.</p>
+        <figure class="plate about-poster">
+          <img src="assets/three-names.png" width="2056" height="765" loading="lazy" decoding="async" alt="Gaia is Three Names: Gaia Research, Gaia Skill Tree, and Gaia Skill Heaven">
+        </figure>
+      </li>
+      <li>
+        <h3 class="t-title">The four names</h3>
+        <time datetime="2026-07-28">2026-07-28</time>
+        <p>Before that, Gaia was told as four names: the Skill Tree, Research, Skill Heaven and Skill Hell. That framing was retired when the runtime surfaces came together under Skill Heaven.</p>
+      </li>
+      <li>
+        <h3 class="t-title">Yggdrasil II</h3>
+        <time datetime="2026-07-07">2026-07-07</time>
+        <p>The Skill Tree&rsquo;s structure changed. If you learned it before this date, three things you know are now wrong: skill types went from four to two, the progression branch is worked out when read and never written down, and the rank words above three stars were renamed. Trust Magnitude became the single gate for ranking up.</p>
+        <p class="changes-links">
+          <a class="go" href="/blog/yggdrasil-ii"><span>Read the explainer</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="go out" href="https://gaiaskilltree.com/meta.html" target="_blank" rel="noreferrer"><span>Open the meta changelog</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 · Close -->
+<section class="sheet field-milim about-close" aria-labelledby="close-title">
+  <div class="shell sheet-pad about-close-grid">
+    <h2 id="close-title" class="t-display-1">Every claim<br>has a trail.</h2>
+    <div>
+      <p class="t-lede">Each part of Gaia keeps its own thesis, its own documentation and its own receipts. This page only tells you which one you are standing in.</p>
+      <p class="actions">
+        <a class="btn btn-ink" href="/research">Read the research <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">Explore the Skill Tree <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </p>
+    </div>
+  </div>
+</section>

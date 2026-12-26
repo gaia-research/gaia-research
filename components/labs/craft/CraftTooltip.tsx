@@ -1,110 +1,73 @@
 "use client";
 
-/**
- * components/labs/craft/CraftTooltip.tsx
- *
- * Lightweight, accessible tooltip for Infinite Skill Craft.
- * Supports hover, keyboard focus, and mobile tap toggle with proper
- * ARIA relationships (aria-describedby) and clean DOM nesting.
- */
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { clamp } from "./game";
 
-import { useState, useRef, useEffect, useId } from "react";
-
-interface CraftTooltipProps {
-  content: React.ReactNode;
-  children: React.ReactNode;
-  align?: "center" | "left" | "right";
-  as?: "span" | "div";
-  ariaLabel?: string;
+interface Props {
+  tip: ReactNode;
+  as?: "span" | "p" | "dl" | "b" | "strong";
+  className?: string;
+  /** Say nothing, for example where the control already explains itself. */
+  muted?: boolean;
+  /**
+   * What the tip explains. A function receives the id to put in the control's
+   * `aria-describedby`; anything else makes the wrapper itself focusable.
+   */
+  children: ReactNode | ((describedBy: string | undefined) => ReactNode);
 }
 
-export function CraftTooltip({
-  content,
-  children,
-  align = "center",
-  as: Component = "span",
-  ariaLabel,
-}: CraftTooltipProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [hasInteractiveChild, setHasInteractiveChild] = useState(false);
-  const triggerRef = useRef<HTMLElement>(null);
-  const tooltipId = useId();
+/** Only one tip shows at a time, whether hover or focus asked for it. */
+let hideCurrent: (() => void) | undefined;
 
-  // Detect if children contain interactive elements (buttons, inputs, links)
+/** A line of explanation on hover, on keyboard focus, and on a tap where the words themselves are the target. */
+export function CraftTooltip({ tip, as: Tag = "span", className, muted, children }: Props) {
+  const id = useId();
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const open = target !== null && !muted;
+  const describedBy = open ? id : undefined;
+  const own = typeof children !== "function";
+
+  function show(el: HTMLElement) {
+    hideCurrent?.();
+    hideCurrent = () => setTarget(null);
+    setTarget(el);
+  }
+  const hide = () => setTarget(null);
+
+  useLayoutEffect(() => {
+    const el = tipRef.current;
+    if (!open || !el) return;
+    const at = target.getBoundingClientRect();
+    const { offsetWidth: w, offsetHeight: h } = el;
+    el.style.left = `${clamp(at.left + at.width / 2 - w / 2, 8, document.documentElement.clientWidth - w - 8)}px`;
+    el.style.top = `${at.bottom + h + 16 < window.innerHeight ? at.bottom + 8 : at.top - h - 8}px`;
+  }, [open, target, tip]);
+
   useEffect(() => {
-    if (triggerRef.current) {
-      const hasFocusable = !!triggerRef.current.querySelector(
-        "button, a, input, select, textarea, [tabindex]:not([tabindex='-1'])"
-      );
-      setHasInteractiveChild(hasFocusable);
-    }
-  }, [children]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
-      if (triggerRef.current && !triggerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("touchstart", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
-
-  const toggleTooltip = (e: React.MouseEvent) => {
-    // Only toggle tooltip on container click if target is not an interactive child button/input/link
-    const target = e.target as HTMLElement;
-    const isInteractiveTarget =
-      target.tagName === "BUTTON" ||
-      target.tagName === "A" ||
-      target.tagName === "INPUT" ||
-      target.closest("button, a, input");
-
-    if (!isInteractiveTarget) {
-      setIsOpen((prev) => !prev);
-    }
-  };
+    if (!open) return;
+    const dismiss = new AbortController();
+    const { signal } = dismiss;
+    window.addEventListener("scroll", hide, { passive: true, signal });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); }, { signal });
+    target.closest("dialog")?.addEventListener("close", hide, { signal });
+    return () => dismiss.abort();
+  }, [open, target]);
 
   return (
-    <Component
-      ref={triggerRef as any}
-      className={`craft-tooltip-trigger ${isOpen ? "is-active" : ""}`}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
-      onFocus={() => setIsOpen(true)}
-      onBlur={() => setIsOpen(false)}
-      onClick={toggleTooltip}
-      tabIndex={hasInteractiveChild ? undefined : 0}
-      role={hasInteractiveChild ? undefined : "button"}
-      aria-expanded={hasInteractiveChild ? undefined : isOpen}
-      aria-describedby={isOpen ? tooltipId : undefined}
-      aria-label={ariaLabel}
+    <Tag
+      className={className ? `isc-tipped ${className}` : "isc-tipped"}
+      tabIndex={own ? 0 : undefined}
+      aria-describedby={own ? describedBy : undefined}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse" && !e.buttons) show(e.currentTarget); }}
+      onPointerLeave={hide}
+      onFocus={(e) => { if (own || e.target.matches(":focus-visible")) show(e.currentTarget); }}
+      onBlur={hide}
     >
-      {children}
-      {isOpen && (
-        <span
-          id={tooltipId}
-          className={`craft-tooltip craft-tooltip-${align}`}
-          role="tooltip"
-        >
-          {content}
-        </span>
-      )}
-    </Component>
+      {own ? children : children(describedBy)}
+      {/* Beside the page's own layers, or inside the dialog that covers them. */}
+      {open && createPortal(<div ref={tipRef} className="isc-tip" id={id} role="tooltip">{tip}</div>, target.closest("dialog") ?? document.body)}
+    </Tag>
   );
 }
