@@ -71,7 +71,7 @@ Start with a standalone toy prop, then inspect seams, ground contact and wobble 
 Daniel White (@danielwh2) is the author. Gaia Skill Tree is the discovery and attribution layer, not the author of the technique.
 
 - [Read the pinned upstream skill](https://github.com/danielwh2/ply2d/blob/d375859b6950fd9b33c91dbf69a991bbf1e4a784/skills/sprite-stacking/SKILL.md).
-- [Get started with Gaia Skill Tree](https://gaiaskilltree.com/en/getting-started). With the Gaia CLI configured for your harness, the install signature featured in our Short is `gaia skills install danielwh2/sprite-stacking`. Inspect the source and permissions before installing any third-party skill.
+- [Get started with Gaia Skill Tree](https://gaiaskilltree.com/en/getting-started). The install signature featured in our Short is `gaia skills install danielwh2/sprite-stacking`, once your Gaia CLI release includes this skill. The [December 22 Steward report](https://gaiaskilltree.com/meta/reports/2026-12-22-gaia-holiday-steward-marathon-operation-pristine-gaia.html) identifies 10.1.0 for newly added skills; we have not verified a shipped 10.1.0 wheel for this example. You can read the pinned upstream source now. Inspect the source and permissions before installing any third-party skill.
 - [Watch the 30-second Skill Signals episode](https://www.youtube.com/shorts/nlLWgnNBJBQ).
 
 Try it on one object that turns. If a technique makes your agent’s work easier to inspect, that is a useful reason to keep exploring it, regardless of the headline.
