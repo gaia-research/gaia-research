@@ -1,0 +1,294 @@
+/* Gaia Research — The Light Table
+   Chrome: the peg bar, the colophon, and the two Milims.
+   Selectors under "Milim" belong to components/MilimLive.tsx and
+   lib/pet-sprite.js. */
+
+/* ── Peg bar ─────────────────────────────────────────────────────────────── */
+
+.pegbar { position: sticky; top: 0; z-index: var(--z-header); background: var(--paper); }
+/* The strip: three pegs, three names. Slot, pin, slot: the Skill Tree, this
+   lab, Skill Heaven. Each peg wears its own colour on every page, so the
+   system is legible before a word of explanation. */
+.pegbar-strip {
+  min-height: 1.875rem; background: var(--ink); color: var(--paper);
+  display: flex; align-items: stretch; justify-content: center; gap: clamp(0.9rem, 5vw, 4.5rem);
+  padding-inline: 0.75rem;
+}
+.eco-peg {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0 0.35rem;
+  font: 500 0.75rem/1 var(--f-form); color: var(--on-ink); white-space: nowrap;
+  transition: color var(--d-1) var(--ease);
+}
+.eco-peg > i { flex: none; display: block; width: 1.7rem; height: 0.4rem; border-radius: var(--r-pill); background: var(--eco); transition: transform var(--d-2) var(--ease); }
+.eco-peg[data-site="research"] > i { width: 0.72rem; height: 0.72rem; }
+.eco-peg[data-site="tree"] { --eco: var(--gold); }
+.eco-peg[data-site="research"] { --eco: var(--pink); }
+.eco-peg[data-site="heaven"] { --eco: var(--violet-peg); }
+.eco-peg b { font-weight: 700; color: var(--paper); }
+.eco-peg small { margin-left: 0.45em; font-size: 1em; color: var(--on-ink-2); }
+.eco-peg .i { width: 0.8em; height: 0.8em; opacity: 0.7; }
+.eco-peg:hover > i, .eco-peg:focus-visible > i { transform: scaleX(1.18); }
+.eco-peg:hover small, .eco-peg:hover .i { color: var(--paper); opacity: 1; }
+.eco-peg[aria-current="true"] b { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.eco-peg:focus-visible { outline-color: var(--gold); outline-offset: -2px; }
+@media (max-width: 720px) { .eco-peg small { display: none; } .eco-peg > i { width: 1.15rem; } .eco-peg .i { display: none; } .eco-peg { gap: 0.45rem; } }
+@media (max-width: 380px) { .eco-peg { font-size: 0.6875rem; } .pegbar-strip { gap: 0.5rem; } }
+.pegbar-nav {
+  display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 1.75rem);
+  min-height: 3.75rem;
+}
+.pegbar::after { content: ""; display: block; height: 1.5px; background: var(--ink); }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1rem; background: var(--ink); color: var(--paper); font-weight: 700; border-radius: var(--r-chip); }
+.skip:focus { top: 1.75rem; }
+
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; min-height: 2.75rem; }
+.brand img { width: 2rem; height: 2rem; border-radius: 6px; }
+.brand span { font: 400 1.125rem/1 var(--f-title); letter-spacing: -0.005em; white-space: nowrap; }
+
+.nav-links { display: flex; align-items: center; gap: clamp(0.4rem, 1.5vw, 1.4rem); }
+.nav-links a, .nav-github {
+  display: inline-flex; align-items: center; gap: 0.3em; min-height: 2.75rem; padding: 0 0.25rem;
+  font: 500 var(--t-form)/1 var(--f-form); color: var(--ink); white-space: nowrap;
+  background: linear-gradient(var(--blue), var(--blue)) 0 calc(100% - 0.7rem) / 0 1.5px no-repeat;
+  transition: background-size var(--d-2) var(--ease);
+}
+.nav-links a:hover, .nav-github:hover { background-size: 100% 1.5px; }
+.nav-links a[aria-current="page"] { font-weight: 900; background-size: 100% 1.5px; background-image: linear-gradient(var(--pink), var(--pink)); }
+.nav-links .i, .nav-github .i { width: 0.85em; height: 0.85em; }
+
+/* "Show the work": the light-table switch. On, the working layer shows
+   through (receipts, tethers, sources, stage marks). Off, the finished cut. */
+.lt-switch {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 0.2rem;
+  border: 0; background: none; font: 500 var(--t-label)/1 var(--f-form); color: var(--ink-2); white-space: nowrap;
+}
+.lt-track {
+  position: relative; width: 2.6rem; height: 1.45rem; flex: none;
+  border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--paper);
+  transition: background-color var(--d-2) var(--ease);
+}
+.lt-knob {
+  position: absolute; top: 2px; left: 2px; width: calc(1.45rem - 7px); height: calc(1.45rem - 7px);
+  border-radius: 50%; background: var(--ink);
+  transition: transform var(--d-2) var(--ease);
+}
+.lt-switch[aria-pressed="true"] .lt-track { background: var(--yellow); }
+.lt-switch[aria-pressed="true"] .lt-knob { transform: translateX(1.15rem); }
+.lt-switch:hover { color: var(--ink); }
+
+.nav-menu { display: none; position: relative; }
+.nav-menu summary {
+  list-style: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem;
+  border: 1.5px solid var(--ink); border-radius: var(--r-pill); font: 700 var(--t-form)/1 var(--f-form); cursor: pointer;
+}
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu[open] summary { background: var(--ink); color: var(--paper); }
+.nav-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: var(--z-menu);
+  width: min(19rem, calc(100vw - 2.25rem)); padding: 0.5rem;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-sheet);
+  display: grid;
+}
+.nav-menu-panel a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 0.85rem;
+  font: 700 1.0625rem/1 var(--f-form); border-bottom: 1px solid var(--rule);
+}
+.nav-menu-panel a:last-child { border-bottom: 0; }
+.nav-menu-panel a[aria-current="page"] { background: var(--yellow); }
+
+@media (max-width: 1040px) {
+  .nav-links, .nav-github { display: none; }
+  .nav-menu { display: block; }
+  .lt-switch { margin-left: auto; }
+  .brand { margin-right: 0; }
+}
+@media (max-width: 420px) {
+  .lt-switch > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .brand span { font-size: 1rem; }
+}
+
+/* ── Colophon ────────────────────────────────────────────────────────────── */
+
+.colophon { padding: clamp(3rem, 6vw, 5rem) 0 2rem; }
+.colophon-grid { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 2.5rem; align-items: start; }
+.colophon-brand { display: flex; align-items: center; gap: 0.75rem; font: 400 clamp(1.5rem, 3vw, 2.25rem)/1 var(--f-title); }
+.colophon-brand img { width: 2.6rem; height: 2.6rem; border-radius: 8px; outline: 1px solid var(--line); }
+.colophon p { margin-top: 0.9rem; color: var(--fg-2); font: 400 var(--t-body)/1.6 var(--f-read); max-width: 26em; }
+.colophon-grid { grid-template-columns: minmax(0, 1fr) auto; }
+.colophon-links { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); justify-content: start; align-items: start; }
+.colophon-links > div { display: grid; justify-items: start; }
+.colophon-links p { margin: 0 0 0.35rem; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--fg-3); max-width: none; }
+.colophon-links a { display: inline-flex; align-items: center; min-width: 2.75rem; gap: 0.35em; min-height: 2.75rem; font: 700 var(--t-form)/1 var(--f-form); }
+.colophon-links a span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); }
+.colophon-links a:hover span { text-decoration-color: currentColor; }
+.colophon-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--line);
+  font: 500 var(--t-label)/1.4 var(--f-form); color: var(--fg-3);
+}
+.colophon-foot .pegs { --peg-c: var(--fg-3); --peg-w: 1.6rem; --peg-h: 0.34rem; --peg-gap: 1.4rem; }
+.colophon .tblock { --fg: var(--paper); --bg: transparent; }
+@media (max-width: 900px) { .colophon-grid { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 520px) { .colophon-links { grid-template-columns: repeat(2, auto); } }
+
+/* ── Milim, the cel ──────────────────────────────────────────────────────── */
+/* The hero Milim is the production <MilimLive>. She is a cel: full colour,
+   laid over the sheet, casting one soft shadow on the layer beneath. */
+
+.live-stage { position: relative; width: 100%; height: 100%; }
+.live-stage .orbit, .live-stage .spark-field, .live-stage .sprite-reflection { display: none; }
+.milim-sprite {
+  position: absolute !important; inset: auto 0 0 !important; width: 100% !important; height: 100% !important;
+  object-fit: contain; object-position: bottom; filter: var(--lift-cel);
+}
+.milim-sprite[data-live="hidden"] { opacity: 0; transition: opacity 0.6s ease; }
+.milim-live-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity 0.45s ease; filter: var(--lift-cel);
+}
+.milim-live-canvas[data-live="shown"] { opacity: 1; }
+.live-stage[data-dormant="true"] .milim-live-canvas { opacity: 0; transition: opacity 250ms ease; }
+.live-stage[data-dormant="true"] .milim-sprite { opacity: 0; transition: opacity 250ms ease; }
+.milim-poke {
+  position: absolute; z-index: 3; left: 26%; width: 48%; top: 5%; height: 91%;
+  background: transparent; border: 0; border-radius: 40% 40% 12% 12%; -webkit-tap-highlight-color: transparent;
+}
+.milim-poke:focus-visible { outline: 2px dashed var(--pink-deep); outline-offset: 4px; }
+
+/* What she says is a note in her own hand-colour, pinned beside her. */
+.milim-hero-bubble, .gaia-web-pet__bubble {
+  background: var(--paper); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  animation: bubble-in 0.3s var(--ease) both;
+}
+.milim-hero-bubble { position: absolute; z-index: 4; bottom: 83%; left: -34%; width: min(15rem, 62vw); pointer-events: none; }
+.milim-hero-bubble[hidden], .gaia-web-pet__bubble[hidden] { display: none; }
+.milim-hero-bubble p, .gaia-web-pet__bubble-text { margin: 0; font: 500 0.875rem/1.45 var(--f-form); color: var(--ink); text-wrap: pretty; }
+.milim-hero-bubble-tail, .gaia-web-pet__bubble-tail {
+  position: absolute; bottom: -7.5px; right: 22px; width: 12px; height: 12px; background: var(--paper);
+  border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg);
+}
+.milim-bubble-link { color: var(--blue-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; pointer-events: auto; }
+.milim-bubble-link:hover { color: var(--pink-deep); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.sprite-caption {
+  position: absolute; left: 50%; bottom: 0.5rem; z-index: 4; transform: translateX(-50%);
+  margin: 0; padding: 0.3rem 0.65rem; white-space: nowrap;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 3px;
+  font: 700 0.75rem/1.2 var(--f-form); color: var(--ink);
+}
+
+/* ── Mini Milim, the page companion ──────────────────────────────────────── */
+/* Engine: lib/pet-sprite.js. */
+
+.gaia-web-pet {
+  position: fixed; left: 0; top: 0;
+  width: calc(192px * var(--pet-scale, 0.65)); height: calc(208px * var(--pet-scale, 0.65));
+  transform: translate3d(var(--pet-x, calc(100vw - 160px)), var(--pet-y, calc(100vh - 216px)), 0);
+  z-index: var(--z-pet); touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: opacity 300ms ease;
+}
+.gaia-web-pet[data-hero-hidden="true"] { opacity: 0; pointer-events: none; }
+.gaia-web-pet:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
+.gaia-web-pet__sprite {
+  position: absolute; top: 0; left: 0; width: 192px; height: 208px;
+  transform: scale(var(--pet-scale, 0.65)); transform-origin: top left;
+  background-image: var(--pet-sheet); background-repeat: no-repeat; background-size: 1536px 2288px;
+  cursor: grab; filter: var(--lift-pet);
+}
+.gaia-web-pet[data-dragging="true"] .gaia-web-pet__sprite { cursor: grabbing; }
+.gaia-web-pet__bubble { position: absolute; right: 0; bottom: calc(100% + 0.6rem); width: min(16.25rem, calc(100vw - 2rem)); pointer-events: auto; }
+.gaia-web-pet__bubble[data-flip-v="true"] .gaia-web-pet__bubble-tail {
+  bottom: auto; top: -7.5px; border-right: 0; border-bottom: 0; border-left: 1.5px solid var(--ink); border-top: 1.5px solid var(--ink);
+}
+.gaia-web-pet__resize {
+  position: absolute; bottom: 0; right: 0; width: 18px; height: 18px; cursor: se-resize; opacity: 0; transition: opacity 0.18s ease;
+  background: linear-gradient(135deg, transparent 46%, var(--blue) 46% 54%, transparent 54% 68%, var(--blue) 68% 76%, transparent 76%);
+}
+.gaia-web-pet:hover .gaia-web-pet__resize, .gaia-web-pet:focus-within .gaia-web-pet__resize, .gaia-web-pet[data-resizing="true"] .gaia-web-pet__resize { opacity: 1; }
+/* Docked: a round portrait at the edge. Milim and Gaia look out; a tap brings them back. */
+.gaia-web-pet__mini {
+  position: relative; display: block; width: 4rem; height: 4rem; overflow: hidden; padding: 0;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.gaia-web-pet__mini[hidden] { display: none; }
+.gaia-web-pet__mini:hover { background: var(--yellow); transform: translateY(-2px); }
+.gaia-web-pet__mini-sprite {
+  position: absolute; left: -2.15rem; top: -0.05rem; width: 192px; height: 208px;
+  background-image: var(--pet-sheet); background-repeat: no-repeat; background-size: 1536px 2288px; background-position: 0 0;
+  transform: scale(0.667); transform-origin: top left; pointer-events: none;
+}
+.gaia-web-pet__controls {
+  position: absolute; top: -0.4rem; right: -0.4rem; display: flex; gap: 0.3rem;
+  opacity: 0; transform: translateY(-2px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none;
+}
+.gaia-web-pet:hover .gaia-web-pet__controls, .gaia-web-pet:focus-within .gaia-web-pet__controls { opacity: 1; transform: none; pointer-events: auto; }
+.gaia-web-pet__toggle {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; color: var(--ink);
+  font: 700 1rem/1 var(--f-form); transition: background-color 0.16s ease;
+}
+.gaia-web-pet__toggle:hover { background: var(--yellow); }
+/* Docked, the portrait sits where her feet were: the bottom right corner of her box. */
+.gaia-web-pet[data-minimized="true"] {
+  width: auto; height: auto; --dock: 4rem;
+  transform: translate3d(var(--pet-x, calc(100vw - 160px)), var(--pet-y, calc(100vh - 216px)), 0)
+             translate(calc(192px * var(--pet-scale, 0.65) - var(--dock)), calc(208px * var(--pet-scale, 0.65) - var(--dock)));
+}
+.gaia-web-pet[data-minimized="true"] .gaia-web-pet__sprite,
+.gaia-web-pet[data-minimized="true"] .gaia-web-pet__bubble,
+.gaia-web-pet[data-minimized="true"] .gaia-web-pet__controls,
+.gaia-web-pet[data-minimized="true"] .gaia-web-pet__resize { display: none; }
+
+/* ── The hand-off between the two ────────────────────────────────────────── */
+/* lib/milim-transition.ts builds the flying clone; these are its layers. */
+
+.milim-fly-clone { position: fixed; z-index: var(--z-fly); pointer-events: none; overflow: hidden; }
+.fly-layer { position: absolute; inset: 0; background-repeat: no-repeat; }
+.fly-layer-hero { background-size: contain; background-position: bottom center; }
+.milim-landing .gaia-web-pet__sprite { animation: milim-fly-land 350ms var(--ease) both; }
+@keyframes milim-fly-land {
+  0% { transform: scale(var(--pet-scale)); }
+  55% { transform: scale(calc(var(--pet-scale) * 1.1)); }
+  100% { transform: scale(var(--pet-scale)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milim-fly-clone { display: none !important; }
+  .milim-live-canvas, .milim-poke { display: none !important; }
+  .milim-sprite[data-live="hidden"] { opacity: 1 !important; }
+  .gaia-web-pet, .gaia-web-pet[data-hero-hidden="true"] { transition: opacity 200ms linear; }
+}
+
+/* The companion's bubble waits for the first scroll, at every size. */
+html[data-at-top="true"] .gaia-web-pet__bubble,
+html[data-quiet="true"] .gaia-web-pet__bubble { visibility: hidden !important; } /* and beneath the Skill Tree she says nothing */
+
+/* On a phone the last line of the page stays clear of the docked companion. */
+@media (max-width: 700px) { .colophon { padding-bottom: 6rem; } }
+@media (max-width: 700px) {
+  .gaia-web-pet[data-minimized="true"] { --dock: 3.25rem; transform: translate3d(calc(100vw - var(--dock) - 0.75rem), calc(100dvh - var(--dock) - 0.75rem), 0); }
+  .gaia-web-pet__mini { width: 3.25rem; height: 3.25rem; }
+  .gaia-web-pet__mini-sprite { left: -1.75rem; top: -0.05rem; transform: scale(0.54); }
+}
+
+/* On a phone, and on any touch screen, the three pegs are full-height targets,
+   and the strip scrolls away with the page so only the nav row stays. */
+@media (max-width: 700px), (pointer: coarse) {
+  .pegbar-strip { min-height: 2.75rem; }
+  .pegbar { top: -2.75rem; }
+}
+/* The header's height at rest, and what is left of it once the page has moved.
+   Anything that fills the first screen or sticks below the header reads these. */
+:root { --bar: calc(1.875rem + 3.75rem + 1.5px); --bar-stuck: var(--bar); }
+@media (max-width: 700px), (pointer: coarse) {
+  :root { --bar: calc(2.75rem + 3.75rem + 1.5px); --bar-stuck: calc(3.75rem + 1.5px); }
+}
+
+/* After a client-side navigation the router brings <main> to the top of the
+   window. This keeps it from sliding under the sticky bar. */
+#main { scroll-margin-top: calc(var(--bar) + 1px); }

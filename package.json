@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
+    "build": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/cache-pages.mjs",
     "build:next": "next build",
     "start": "next start",
     "lint": "tsc --noEmit && node scripts/check-fs-usage.mjs",
@@ -22,7 +22,7 @@
     "@rive-app/webgl2": "2.43.1",
     "@supabase/server": "^1.4.0",
     "@supabase/supabase-js": "^2.45.0",
-    "katex": "^0.18.4",
+    "katex": "^0.16.47",
     "next": "^15.4.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

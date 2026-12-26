@@ -1,16 +1,13 @@
-// default open-next.config.ts file created by @opennextjs/cloudflare
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-// import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
+// Every page is prerendered and none revalidates. Without a cache the Worker renders each page
+// again on every visit, and long pages run past its CPU limit (error 1102). `npm run build`
+// copies the prerendered pages into the static assets; interception answers from there without
+// starting Next.js.
 const config = defineCloudflareConfig({
-	// For best results consider enabling R2 caching
-	// See https://opennext.js.org/cloudflare/caching for more details
-	// incrementalCache: r2IncrementalCache
+  incrementalCache: staticAssetsIncrementalCache,
+  enableCacheInterception: true,
 });
 
-// package.json "build" runs `opennextjs-cloudflare build` so Cloudflare's
-// default `npm run build` produces the worker. That means OpenNext's *inner*
-// Next build must NOT be `npm run build` (it would recurse into itself) —
-// `defineCloudflareConfig` drops unknown keys, so pin it on the returned
-// config, where OpenNext's buildNextjsApp reads `config.buildCommand`.
 export default { ...config, buildCommand: "npx next build" };
