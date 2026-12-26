@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import PostShareBar from "@/components/PostShareBar";
 import novaAuthor from "@/content/authors/nova.json";
@@ -66,12 +69,12 @@ export default function SpriteStackingPage() {
           <img src={thumbnail.src.src} width={thumbnail.src.width} height={thumbnail.src.height} alt={thumbnail.alt} />
         </figure>
         <article className="blog-post-body report-body">
-          <Markdown>{intro.trim()}</Markdown>
+          <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{intro.trim()}</Markdown>
           <figure className="blog-post-figure" style={{ maxWidth: 560, margin: "2rem auto" }}>
-            <img src="/assets/sprite-stacking-signal-diagram.svg" width={1600} height={900} style={{ width: "100%", height: "auto", display: "block" }} alt="Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background." />
+            <img src="/assets/sprite-stacking-signal-diagram.svg" width={600} height={450} style={{ width: "100%", height: "auto", display: "block" }} alt="Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background." />
             <figcaption>Gaia’s illustration with exaggerated layer spacing, not an upstream example or measured result. Technique credited to Daniel White.</figcaption>
           </figure>
-          <Markdown>{rest.trim()}</Markdown>
+          <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{rest.trim()}</Markdown>
         </article>
         <footer className="report-foot">
           <Link className="button secondary" href="/blog">Back to blog <span aria-hidden="true">→</span></Link>

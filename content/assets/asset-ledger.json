@@ -3251,16 +3251,16 @@
       "license": "internal-review-required",
       "credit": "Gaia Research / Nova; original code-native technical illustration; sprite stacking method credited to Daniel White",
       "alt": "Six gold and amber pixel-art lighthouse cross-sections above two assembled views at different headings, on a dark background.",
-      "sha256": "31fb893346701fe315c7a18afeac12e84b3d8816db6f1a50e21175d7378ae129",
-      "bytes": 7418,
+      "sha256": "9c07f8b9fb393a9daf2db2aae2246677d1762b154c30326b35595bc00235f544",
+      "bytes": 6896,
       "dimensions": {
-        "width": 1600,
-        "height": 900
+        "width": 600,
+        "height": 450
       },
       "derivatives": [
         "public/assets/sprite-stacking-signal-diagram.svg"
       ],
-      "notes": "Schematic, exaggerated lift for clarity; not generated character art, upstream output, or benchmark."
+      "notes": "Schematic, exaggerated lift for clarity; not generated character art, upstream output, or benchmark. Reflowed to mobile-first 4:3 and inspected 320/390px local raster renders."
     },
     {
       "id": "sprite-stacking-editorial-thumbnail",
