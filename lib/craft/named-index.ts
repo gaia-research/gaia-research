@@ -109,3 +109,20 @@ export function getAllNamedSkillSlugs(): string[] {
   return Object.keys(SKILLS);
 }
 
+
+/**
+ * Whether the public Skill Tree lists any of this contributor's skills.
+ *
+ * The Tree hides 1★ records (no dossier, no search hit on the handle), so a
+ * builder whose every skill is 1★ has nothing to show there. `lvl` is the
+ * record's stored level; the Tree can publish a lower one when the Trust Grade
+ * clamps it, so this can say true for a builder the Tree still hides
+ * (docs/research/skill-tree-data-gaps-2026-12.md, G2).
+ */
+export function contributorHasListedSkill(handle: string): boolean {
+  return Object.values(SKILLS).some((record) => {
+    if (record.c !== handle || !record.lvl) return false;
+    const stars = Number.parseInt(record.lvl, 10);
+    return Number.isFinite(stars) && stars >= 2;
+  });
+}

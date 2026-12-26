@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { allContributors, contributorProfileUrl } from "@/lib/craft/contributors";
+import { contributorHasListedSkill } from "@/lib/craft/named-index";
 import { CraftDialog } from "./CraftDialog";
 import { CraftIcon } from "./CraftIcon";
 import type { Builders } from "./game";
@@ -50,7 +51,9 @@ export function ContributorCollection({ open, onClose, builders }: { open: boole
             <li key={c.handle} className="isc-builder">
               <p className="isc-builder-top"><b>@{c.handle}</b><Stars found={c.found} /></p>
               <p><b className="num">{c.found}</b> of {c.count} {skills(c.count)} found</p>
-              <a className="go" href={contributorProfileUrl(c.handle)} target="_blank" rel="noreferrer"><span>See their work</span> <Icon name="out" /></a>
+              {contributorHasListedSkill(c.handle) && (
+                <a className="go" href={contributorProfileUrl(c.handle)} target="_blank" rel="noreferrer"><span>See their work</span> <Icon name="out" /></a>
+              )}
             </li>
           ))}
         </ul>

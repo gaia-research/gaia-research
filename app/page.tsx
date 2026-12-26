@@ -281,14 +281,14 @@ function Skills() {
           </div>
         </header>
         <ul className="skill-rows">
-          {skills.map(({ slug, status, blurb, inTree, surface }) => (
+          {skills.map(({ slug, status, blurb, treeId, surface }) => (
             <li key={slug} className="skill-row">
               <div className="skill-id"><h3 className="t-display-3">{displayName(slug)}</h3><Stamp status={status} /></div>
               <p className="skill-blurb">{blurb}</p>
               <CopyCommand className="skill-cmd" command={installCmd(slug)} label={`Copy the install command for ${displayName(slug)}`} />
               <div className="skill-links">
                 <Go href={repoUrl(slug)}>Repo</Go>
-                {inTree && <Go href={treeUrl(slug)}>In the Skill Tree</Go>}
+                {treeId && <Go href={treeUrl(treeId)}>In the Skill Tree</Go>}
                 {surface && <Go href={surface.href}>{surface.label}</Go>}
               </div>
             </li>

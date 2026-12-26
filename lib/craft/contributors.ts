@@ -109,20 +109,23 @@ export function allContributors(): Contributor[] {
 }
 
 /**
- * Derive the deep-link to a contributor's collection on the Gaia Skill Tree.
+ * Derive the link to a contributor's collection on the Gaia Skill Tree.
  *
- * The explorer path WITHOUT a slug resolves to that builder's whole collection:
- * `https://gaiaskilltree.com/named/#explorer/{handle}`.
+ * The Tree's Skills page searches contributor handles, so
+ * `https://gaiaskilltree.com/named/?q={handle}` lists that builder's skills.
+ * (The old `/named/#explorer/{handle}` hash only matches a skill id, so a bare
+ * handle fell through to the unfiltered page; and `/u/{handle}/` profile pages
+ * do not exist for every contributor, gaia-research#11.)
  *
  * @param handle  The contributor handle, e.g. "garrytan".
- * @returns       The full profile/collection URL.
+ * @returns       The collection URL.
  *
  * @example
  * contributorProfileUrl('garrytan')
- * // => 'https://gaiaskilltree.com/named/#explorer/garrytan'
+ * // => 'https://gaiaskilltree.com/named/?q=garrytan'
  */
 export function contributorProfileUrl(handle: string): string {
-  return `https://gaiaskilltree.com/named/#explorer/${handle}`;
+  return `https://gaiaskilltree.com/named/?q=${encodeURIComponent(handle)}`;
 }
 
 /**

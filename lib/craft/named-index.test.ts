@@ -91,3 +91,23 @@ describe('getAllNamedSkillSlugs', () => {
   });
 });
 
+
+describe('contributorHasListedSkill', () => {
+  it('is true for a builder with a 2★+ skill and false when every skill is 1★', async () => {
+    const { contributorHasListedSkill } = await import('./named-index');
+    const raw = (await import('../../data/craft/named-index.json')).default as {
+      skills: Record<string, { c: string; lvl?: string }>;
+    };
+    const byHandle = new Map<string, string[]>();
+    for (const record of Object.values(raw.skills)) {
+      byHandle.set(record.c, [...(byHandle.get(record.c) ?? []), record.lvl ?? '']);
+    }
+    const listed = [...byHandle].filter(([, lvls]) => lvls.some((l) => parseInt(l, 10) >= 2)).map(([h]) => h);
+    const hidden = [...byHandle].filter(([, lvls]) => lvls.every((l) => !(parseInt(l, 10) >= 2))).map(([h]) => h);
+    expect(listed.length).toBeGreaterThan(0);
+    expect(hidden.length).toBeGreaterThan(0);
+    for (const handle of listed) expect(contributorHasListedSkill(handle)).toBe(true);
+    for (const handle of hidden) expect(contributorHasListedSkill(handle)).toBe(false);
+    expect(contributorHasListedSkill('no-such-builder')).toBe(false);
+  });
+});

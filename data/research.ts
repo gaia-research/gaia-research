@@ -1,14 +1,16 @@
 // Public research portal data.
 //
 // SKILLS are modeled as data keyed by their canonical repo slug under the
-// gaia-research org (e.g. "skill-ci-churn"). EVERYTHING else is derived from
-// that slug — display name, repo URL, install command, and Skill-Tree URL —
-// so that adding a skill (or renaming one, e.g. dropping the "skill-" prefix
-// later) is a one-line change here and the whole site adapts automatically.
+// gaia-research org (e.g. "skill-ci-churn"). Display name, repo URL and install
+// command are derived from that slug. The Skill Tree id is NOT derived: the
+// Tree names records without the "skill-" prefix ("gaia-research/ci-churn"),
+// so each skill states its own `treeId`.
 //
 // Install is via npx:  npx skills install gaia-research/<slug>
 //
-// `inTree`   -> already browsable in the Skill Tree explorer.
+// `treeId`   -> the skill's named-skill id in the Skill Tree, set only while the
+//               Tree shows its dossier (2★ and above; a 1★ record is hidden).
+//               Check: https://gaiaskilltree.com/api/v1/skills/<treeId>.json
 // `surface`  -> an on-site page that demonstrates or documents the skill
 //               (a live lab, a research report). Omit if there's no page yet.
 
@@ -20,7 +22,7 @@ export type Skill = {
   slug: string;            // canonical repo name, e.g. "skill-ci-churn"
   blurb: string;           // one line, plain
   status: SkillStatus;
-  inTree: boolean;         // live in the Skill Tree explorer
+  treeId?: string;         // Skill Tree named-skill id, e.g. "gaia-research/ci-churn"
   surface?: { label: string; href: string }; // on-site demo / report
 };
 
@@ -29,41 +31,40 @@ const skills = [
     slug: "skill-context-diet",
     blurb: "Trim oversized agent-context files below the harness ceiling without dropping a single rule.",
     status: "WIP",
-    inTree: false, // context-diet to be added to the tree later
+    // context-diet to be added to the tree later
     surface: { label: "Play Context Diet", href: "/labs/context-diet" },
   },
   {
     slug: "skill-ci-churn",
     blurb: "Trace wasted GitHub Actions compute, isolate flaky tests, and stop retry-push loops.",
     status: "ACT",
-    inTree: true,
+    treeId: "gaia-research/ci-churn",
     surface: { label: "Read the postmortem", href: "/research/ci-churn" },
   },
   {
     slug: "skill-cost",
     blurb: "Audit token spend across Pi, Claude Code, Codex, and OpenCode session logs against public rate cards.",
     status: "ACT",
-    inTree: false,
+    // In the Tree as gaia-research/cost, but at 1★ it has no public dossier.
     surface: { label: "Read the research plan", href: "/research/cost" },
   },
   {
     slug: "skill-fuse",
     blurb: "Fuse two installed skills into one coherent SKILL.md—the composition engine behind the Skill Tree.",
     status: "ACT",
-    inTree: true,
+    treeId: "gaia-research/fuse",
   },
   {
     slug: "skill-scout-fleet",
     blurb: "Fan out 2× or 4× lightweight scouts with zero-token RRF deduplication before touching code.",
     status: "ACT",
-    inTree: true,
+    // No Skill Tree record yet.
     surface: { label: "Read the benchmark", href: "/research/parallel-scouting" },
   },
   {
     slug: "skill-image-tuner",
     blurb: "Tune bounding-box crops, zoom, and framing interactively with live coordinate and CSS export.",
     status: "ACT",
-    inTree: false,
   },
 ] as const satisfies readonly Skill[];
 
@@ -71,7 +72,10 @@ const skills = [
 export const displayName = (slug: string) => slug.replace(/^skill-/, "");
 export const repoUrl = (slug: string) => `https://github.com/${ORG}/${slug}`;
 export const installCmd = (slug: string) => `npx skills install ${ORG}/${slug}`;
-export const treeUrl = (slug: string) => `https://gaiaskilltree.com/named/#explorer/${ORG}/${slug}`;
+// The Tree's canonical dossier page for a named skill.
+export const treeUrl = (treeId: string) => `https://gaiaskilltree.com/named/report.html?id=${treeId}`;
+export const treeIdOf = (slug: string): string | undefined =>
+  (skills as readonly Skill[]).find((skill) => skill.slug === slug)?.treeId;
 
 export const allSkills: readonly Skill[] = skills;
 export { allSkills as skills };
