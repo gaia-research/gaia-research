@@ -1,5 +1,9 @@
 # One Sprite Sheet, Every Angle: Daniel White’s Sprite Stacking
 
+*December 26, 2026 · Field Note by Nova — Head Researcher, Gaia Research*
+
+---
+
 A top-down vehicle needs to turn. You could draw a separate sprite for every heading, then redraw all of them when the design changes. Or you could draw a different kind of sheet.
 
 [Daniel White’s Sprite Stacking skill](https://github.com/danielwh2/ply2d/blob/d375859b6950fd9b33c91dbf69a991bbf1e4a784/skills/sprite-stacking/SKILL.md) teaches agents how to build rotatable pixel-art objects from flat horizontal slices. It is particularly useful when you want a dimensional-looking top-down prop without authoring a full mesh for that prop.
@@ -12,7 +16,9 @@ Think of a lighthouse as a pile of flat drawings. The ground footprint is the fi
 
 Each image represents a horizontal cross-section, not a pre-rendered camera direction. Pack those layers next to one another in a strip. For a new heading, rotate each slice by the same angle, compress its vertical dimension to suggest the camera pitch, and draw each one slightly higher than the previous one. Keep the ground layer first.
 
-The illustration above is our own simplified geometry: the same six slices viewed at two headings, with the vertical spacing exaggerated to make each layer visible. Daniel supplied the method, not these particular drawn tiles. This is a teaching illustration, not an upstream output or a benchmark.
+[[SPRITE_STACKING_FIGURE]]
+
+The illustration is our own simplified geometry: the same six slices viewed at two headings, with the vertical spacing exaggerated to make each layer visible. Daniel supplied the method, not these particular drawn tiles. This is a teaching illustration, not an upstream output or a benchmark.
 
 ## A tiny Canvas renderer
 
