@@ -1,0 +1,97 @@
+diff --git a/settlekit/__pycache__/__init__.cpython-314.pyc b/settlekit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..bb6635c
+Binary files /dev/null and b/settlekit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/client.cpython-314.pyc b/settlekit/__pycache__/client.cpython-314.pyc
+new file mode 100644
+index 0000000..b47e1ef
+Binary files /dev/null and b/settlekit/__pycache__/client.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/config.cpython-314.pyc b/settlekit/__pycache__/config.cpython-314.pyc
+new file mode 100644
+index 0000000..2faade8
+Binary files /dev/null and b/settlekit/__pycache__/config.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/export.cpython-314.pyc b/settlekit/__pycache__/export.cpython-314.pyc
+new file mode 100644
+index 0000000..2cc7951
+Binary files /dev/null and b/settlekit/__pycache__/export.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/ingest.cpython-314.pyc b/settlekit/__pycache__/ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..fb9dc10
+Binary files /dev/null and b/settlekit/__pycache__/ingest.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/models.cpython-314.pyc b/settlekit/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..521f601
+Binary files /dev/null and b/settlekit/__pycache__/models.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/service.cpython-314.pyc b/settlekit/__pycache__/service.cpython-314.pyc
+new file mode 100644
+index 0000000..1393dd9
+Binary files /dev/null and b/settlekit/__pycache__/service.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/store.cpython-314.pyc b/settlekit/__pycache__/store.cpython-314.pyc
+new file mode 100644
+index 0000000..b5d8bc9
+Binary files /dev/null and b/settlekit/__pycache__/store.cpython-314.pyc differ
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..af22964
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/helpers.cpython-314.pyc b/tests/__pycache__/helpers.cpython-314.pyc
+new file mode 100644
+index 0000000..21556e8
+Binary files /dev/null and b/tests/__pycache__/helpers.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_export.cpython-314.pyc b/tests/__pycache__/test_export.cpython-314.pyc
+new file mode 100644
+index 0000000..2a8c4bd
+Binary files /dev/null and b/tests/__pycache__/test_export.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_ingest.cpython-314.pyc b/tests/__pycache__/test_ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..b690ada
+Binary files /dev/null and b/tests/__pycache__/test_ingest.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_service.cpython-314.pyc b/tests/__pycache__/test_service.cpython-314.pyc
+new file mode 100644
+index 0000000..c314b06
+Binary files /dev/null and b/tests/__pycache__/test_service.cpython-314.pyc differ
+diff --git a/tests/test_service.py b/tests/test_service.py
+index c25298c..ed9d245 100644
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -22,8 +22,40 @@ class ServiceTests(unittest.TestCase):
+         handle_post(store, post_body(key="same", tenant="demo-books"))
+         self.assertEqual(len(store), 2)
+ 
++    def test_same_txn_ref_with_new_key_is_a_new_payment(self):
++        # txn_ref is not unique (split tenders, partial captures); only the key dedupes.
++        store = PaymentStore()
++        self.assertEqual(handle_post(store, post_body(key="a", txn_ref="PF-1"))[0], 201)
++        self.assertEqual(handle_post(store, post_body(key="b", txn_ref="PF-1"))[0], 201)
++        self.assertEqual(len(store), 2)
++
+ 
+ class ClientTests(unittest.TestCase):
++    def test_keyless_resubmit_creates_second_row(self):
++        # Documents the pelican-foods mechanism: without a stable key, each submit() is a new payment.
++        store = PaymentStore()
++
++        def send(body):
++            return handle_post(store, body)
++
++        client = PaymentClient(send, sleep=lambda seconds: None)
++        first = client.submit("demo-cafe", "PF-55120", 4150, "sale", "2026-11-28T03:12:44Z")
++        second = client.submit("demo-cafe", "PF-55120", 4150, "sale", "2026-11-28T03:19:10Z")
++        self.assertNotEqual(first["key"], second["key"])
++        self.assertEqual(len(store), 2)
++
++    def test_stable_key_resubmit_is_ignored(self):
++        store = PaymentStore()
++
++        def send(body):
++            return handle_post(store, body)
++
++        client = PaymentClient(send, sleep=lambda seconds: None)
++        client.submit("demo-cafe", "PF-55120", 4150, "sale", "2026-11-28T03:12:44Z", idempotency_key="order-881")
++        reply = client.submit("demo-cafe", "PF-55120", 4150, "sale", "2026-11-28T03:19:10Z", idempotency_key="order-881")
++        self.assertEqual(reply["status"], "duplicate-ignored")
++        self.assertEqual(len(store), 1)
++
+     def test_retry_after_timeout(self):
+         store = PaymentStore()
+         calls = []

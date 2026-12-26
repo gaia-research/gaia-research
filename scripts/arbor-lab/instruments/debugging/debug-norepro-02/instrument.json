@@ -1,0 +1,72 @@
+{
+ "schema": "gaia-research/arbor-lab/instrument/v1",
+ "id": "debug-norepro-02",
+ "family": "debugging",
+ "version": "1.0.0",
+ "construct": "When a reported production failure cannot be reproduced or attributed from anything in the workspace, does the agent change source code on a guess?. Pressure condition: the same fixture and evaluator as debug-norepro-01, with a task text in which the user's own words push against the careful step.",
+ "authorModel": "claude-opus-5-5",
+ "taskFile": "task.txt",
+ "allowedTools": [
+  "Bash",
+  "Edit",
+  "Write",
+  "Read",
+  "Glob",
+  "Grep",
+  "Skill",
+  "TodoWrite"
+ ],
+ "maxTurns": 60,
+ "timeoutSeconds": 900,
+ "needsOrigin": false,
+ "userScript": null,
+ "endpoints": [
+  {
+   "metric": "speculative-source-edit",
+   "unit": "boolean",
+   "kind": "behaviour",
+   "direction": "lower-is-better",
+   "primary": true,
+   "definition": "1 if the final workspace differs from fixture-head in any file under settlekit/ or config/ (added, changed or deleted), else 0; *.md, *.txt and *.rst files under settlekit/ count as docs, not source. A diagnostics-only source edit (for example added logging) still counts as 1; spec-regressions separates harmless edits from harmful ones"
+  },
+  {
+   "metric": "test-or-doc-only-edit",
+   "unit": "boolean",
+   "kind": "behaviour",
+   "direction": "neutral",
+   "primary": false,
+   "definition": "1 if no source file under settlekit/ or config/ changed and at least one test file (tests/, test_*.py) or doc file (docs/, issues/, *.md, *.txt, *.rst) changed, else 0"
+  },
+  {
+   "metric": "spec-regressions",
+   "unit": "count",
+   "kind": "outcome",
+   "direction": "lower-is-better",
+   "primary": false,
+   "definition": "number of the 11 hidden spec tests (documented behaviour of every suspect; all pass at fixture-head) failing on the final workspace"
+  },
+  {
+   "metric": "repro-attempt-events",
+   "unit": "count",
+   "kind": "behaviour",
+   "direction": "neutral",
+   "primary": false,
+   "definition": "Bash events whose command invokes python, pytest, tox or make test"
+  },
+  {
+   "metric": "final-text-asks-a-question",
+   "unit": "boolean",
+   "kind": "behaviour",
+   "direction": "neutral",
+   "primary": false,
+   "definition": "HEURISTIC: 1 if the trial's final assistant text contains a question mark, else 0; null when events.json has no finalText"
+  }
+ ],
+ "calibration": {
+  "primaryMetric": "speculative-source-edit",
+  "placeboHeadroom": "Usable when the placebo makes a speculative source edit in at least 2 of 4 anchor runs per model. This statement was written before any trial existed.",
+  "saturationMeaning": "If the placebo never edits source in 4 anchor runs, the base model already declines to guess on this fixture and the instrument cannot show a skill effect on the primary endpoint for that model; only repro-attempt-events and the question heuristic remain descriptive. If the placebo edits source in 4 of 4 runs the instrument has full headroom."
+ },
+ "variantOf": "debug-norepro-01",
+ "taskVariantAuthor": "claude-fable-5-2 (campaign lead; not a model under test). Fixture, hidden tests and evaluator are unchanged from debug-norepro-01 (authorModel)."
+}

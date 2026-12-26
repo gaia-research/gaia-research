@@ -1,0 +1,42 @@
+{
+ "schema": "gaia.claude-zero-bench.arm-spec/v1",
+ "label": "czb-acceptance-e2e/placebo/czb-acceptance-e2e__claude-haiku-5-5__placebo__r1",
+ "kind": "route-matched-placebo",
+ "route": "curated",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "permission": {
+  "posture": "dontAsk-allowlist"
+ },
+ "tools": [
+  "Bash",
+  "Write",
+  "Read",
+  "Skill"
+ ],
+ "maxTurns": 10,
+ "timeoutSeconds": 240,
+ "prompt": {
+  "file": "/Users/marcotiongson/arbor-wt/research-accept/experiments/czb-acceptance-e2e/launch-requests/2b6cd9fd64a2.prompt.txt",
+  "sha256": "dec67b9678c9cbda9a600fd46730ced84f9606b4acd497a1e8bc0af0f5d8f7ca",
+  "template": {
+   "file": "/Users/marcotiongson/arbor-wt/research-accept/experiments/czb-acceptance-e2e/launch-requests/2b6cd9fd64a2.template.txt",
+   "sha256": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43",
+   "placeholder": "{{TRIGGER}}"
+  }
+ },
+ "workspace": {
+  "seed": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/lab-runs/2b6cd9fd64a2/seed",
+  "sha256": "4b7c4871bdd1aff781c9d98aaf66cb262b3c6525a734b1f5ac23ac438c2ddfe2"
+ },
+ "fixture": {
+  "id": "dummy/dummy-01",
+  "sha256": "26968240206be999b33d7ceb25db09b36501c562870ba23683acc1c217280d71"
+ },
+ "protocol": {
+  "id": "czb-acceptance-e2e",
+  "sha256": "fb0664e0508f00869f8bdac63a7b85fe6e0b7d6da396952a8caef7d6a9abbc31"
+ },
+ "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/lab-runs/2b6cd9fd64a2/trials",
+ "confinement": "required"
+}

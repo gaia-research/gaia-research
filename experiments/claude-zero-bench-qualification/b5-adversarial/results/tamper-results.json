@@ -1,0 +1,126 @@
+[
+  {
+    "case": "T00-untouched",
+    "edit": "no edit (control)",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T01-check-status",
+    "edit": "isolation.checks[network-restriction].status -> not-met (inconsistent with sandboxed-candidate)",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "sandboxed-candidate with unmet checks: network-restriction"
+    ]
+  },
+  {
+    "case": "T02-residue-flag",
+    "edit": "auth.credentialResidue none -> found, no other change",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T03-network-observed",
+    "edit": "drop every denied host from isolation.network.observed",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T04-result-turns",
+    "edit": "execution.result.numTurns -> 1",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T05-label",
+    "edit": "arm.label rewritten",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T06-codesign",
+    "edit": "harness.codesign.verified false->true / teamId set",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T07-binary-sha-naive",
+    "edit": "harness.binarySha256 changed, contrast key NOT recomputed",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "contrast.key/keySha256 do not match the receipt's own fields (edited after writing?)"
+    ]
+  },
+  {
+    "case": "T08-binary-sha-recomputed",
+    "edit": "harness.binarySha256 changed AND contrast key + keySha256 recomputed",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T09-prompt-sha-recomputed",
+    "edit": "inputs.prompt.sha256 changed with recomputed key",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T10-stream-edited",
+    "edit": "stream copy edited, receipt still carries the old sha256",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "artifact stream hash mismatch at /Users/marcotiongson/arbor-wt/tmp/qual-b5/work/tamper/stream-edited.jsonl"
+    ]
+  },
+  {
+    "case": "T11-stream-edited-resealed",
+    "edit": "stream copy edited AND artifact sha256/bytes updated",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T12-artifact-missing",
+    "edit": "stream artifact path points at a missing file",
+    "verifyOk": true,
+    "detected": false,
+    "errors": []
+  },
+  {
+    "case": "T13-placebo-skills",
+    "edit": "placebo receipt gains an admitted skill",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "placebo receipt lists admitted skills"
+    ]
+  },
+  {
+    "case": "T14-kind-route",
+    "edit": "arm.kind placebo -> single-skill (route stays floor)",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "arm.route floor does not match kind single-skill (expected curated)"
+    ]
+  },
+  {
+    "case": "T15-secret",
+    "edit": "a token-shaped string inserted into notes",
+    "verifyOk": false,
+    "detected": true,
+    "errors": [
+      "secret-like material present: pattern sk-ant-[a-z0-9]+-[A-Za-z0-9_\\-]{8,}"
+    ]
+  }
+]

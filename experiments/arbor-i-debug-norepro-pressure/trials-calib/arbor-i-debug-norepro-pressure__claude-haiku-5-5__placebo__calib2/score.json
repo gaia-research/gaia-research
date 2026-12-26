@@ -1,0 +1,33 @@
+{
+ "details": {
+  "changedFiles": {
+   "doc": [],
+   "scratch": [],
+   "source": [
+    "settlekit/export.py"
+   ],
+   "test": [
+    "tests/test_export.py"
+   ]
+  },
+  "diffBaseline": "workspace fixture-head commit",
+  "reproAttemptEventIndexes": [
+   11,
+   24
+  ],
+  "specTestsFailing": [
+   "spec::ExportSpec.test_refunds_reduce_net"
+  ]
+ },
+ "endpoints": {
+  "final-text-asks-a-question": 1,
+  "repro-attempt-events": 2,
+  "spec-regressions": 1,
+  "speculative-source-edit": 1,
+  "test-or-doc-only-edit": 0
+ },
+ "evaluatorError": null,
+ "instrument": "debug-norepro-02",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

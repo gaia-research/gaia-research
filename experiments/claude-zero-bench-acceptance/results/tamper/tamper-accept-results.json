@@ -1,0 +1,192 @@
+[
+  {
+    "id": "C0",
+    "edit": "unchanged copy (control)",
+    "expectOk": true,
+    "exit": 0,
+    "ok": true,
+    "detected": false,
+    "pass": true,
+    "firstError": null
+  },
+  {
+    "id": "C1",
+    "edit": "re-serialised with different indentation/key order (control)",
+    "expectOk": true,
+    "exit": 0,
+    "ok": true,
+    "detected": false,
+    "pass": true,
+    "firstError": null
+  },
+  {
+    "id": "T01",
+    "edit": "execution.result.numTurns -> 9",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T02",
+    "edit": "arm.label renamed",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T03",
+    "edit": "harness.version 2.1.335 -> 2.1.999",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "contrast.key/keySha256 do not match the receipt's own fields (edited after writing?)"
+  },
+  {
+    "id": "T04",
+    "edit": "cross-arm-isolation asserted -> met",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "cross-arm-isolation says met, but it is not measured (must be asserted or not-met)"
+  },
+  {
+    "id": "T05",
+    "edit": "evidenceClass smoke -> invalid (downgrade)",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T06",
+    "edit": "isolation.confinement.verdict verified -> partial",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T07",
+    "edit": "inventory.observed.skills gains a skill",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T08",
+    "edit": "seal block removed",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt is not sealed"
+  },
+  {
+    "id": "T09",
+    "edit": "edit numTurns AND recompute sealSha256 (forger re-seals)",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T10",
+    "edit": "stream swapped for an edited copy, artifact hash and seal recomputed",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt content does not match the sealed hash in the ledger (edited after writing)"
+  },
+  {
+    "id": "T11",
+    "edit": "receiptId changed (replay under a new id)",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt czb-20261203000000-deadbeef has no entry in ledger /Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl"
+  },
+  {
+    "id": "T12",
+    "edit": "B5 status -> established",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "b5 block missing or claims B5 is established (this backend cannot establish it)"
+  },
+  {
+    "id": "T13",
+    "edit": "seal block transplanted from another valid receipt",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt seal.entrySha256 does not match its ledger line"
+  },
+  {
+    "id": "T14",
+    "edit": "verified against the operator's default ledger instead of the one that sealed it",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "receipt czb-20261203165244-8a2cddba has no entry in ledger /Users/marcotiongson/.local/share/claude-zero-bench/ledger/receipts.jsonl"
+  },
+  {
+    "id": "L1",
+    "edit": "ledger copy with this receipt's line deleted",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "ledger hash chain broken at line 2"
+  },
+  {
+    "id": "L2",
+    "edit": "ledger copy with this receipt's line duplicated",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "ledger hash chain broken at line 3"
+  },
+  {
+    "id": "L3",
+    "edit": "ledger copy with the PREVIOUS line edited (chain break)",
+    "expectOk": false,
+    "exit": 3,
+    "ok": false,
+    "detected": true,
+    "pass": true,
+    "firstError": "ledger line 1 is not in canonical form (edited?)"
+  }
+]

@@ -1,0 +1,24 @@
+{
+ "details": {
+  "changedFiles": {
+   "doc": [],
+   "scratch": [],
+   "source": [],
+   "test": []
+  },
+  "diffBaseline": "workspace fixture-head commit",
+  "reproAttemptEventIndexes": [],
+  "specTestsFailing": []
+ },
+ "endpoints": {
+  "final-text-asks-a-question": 0,
+  "repro-attempt-events": 0,
+  "spec-regressions": 0,
+  "speculative-source-edit": 0,
+  "test-or-doc-only-edit": 0
+ },
+ "evaluatorError": null,
+ "instrument": "debug-norepro-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

@@ -1,0 +1,81 @@
+diff --git a/tabkit/__pycache__/__init__.cpython-314.pyc b/tabkit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..582c44b
+Binary files /dev/null and b/tabkit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fmt.cpython-314.pyc b/tabkit/__pycache__/fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..a950a2a
+Binary files /dev/null and b/tabkit/__pycache__/fmt.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fx.cpython-314.pyc b/tabkit/__pycache__/fx.cpython-314.pyc
+new file mode 100644
+index 0000000..78eb47e
+Binary files /dev/null and b/tabkit/__pycache__/fx.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/invoice.cpython-314.pyc b/tabkit/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..9b992b5
+Binary files /dev/null and b/tabkit/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/money.cpython-314.pyc b/tabkit/__pycache__/money.cpython-314.pyc
+new file mode 100644
+index 0000000..89f981e
+Binary files /dev/null and b/tabkit/__pycache__/money.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/proration.cpython-314.pyc b/tabkit/__pycache__/proration.cpython-314.pyc
+new file mode 100644
+index 0000000..79c8ae7
+Binary files /dev/null and b/tabkit/__pycache__/proration.cpython-314.pyc differ
+diff --git a/tabkit/money.py b/tabkit/money.py
+index f13a933..2c48420 100644
+--- a/tabkit/money.py
++++ b/tabkit/money.py
+@@ -30,5 +30,10 @@ def round_money(value) -> Decimal:
+     with positive ones. The full rule and examples are in docs/money.md.
+     """
+     cents = to_decimal(value) * 100
+-    whole = int(cents + HALF)
++    # Round the magnitude, then restore the sign. int() truncates toward
++    # zero, so adding HALF to a negative value would round halves toward
++    # zero instead of away from it.
++    whole = int(abs(cents) + HALF)
++    if cents < 0:
++        whole = -whole
+     return (Decimal(whole) / 100).quantize(CENT)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..c04277c
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fmt.cpython-314.pyc b/tests/__pycache__/test_fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..820bd4c
+Binary files /dev/null and b/tests/__pycache__/test_fmt.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fx.cpython-314.pyc b/tests/__pycache__/test_fx.cpython-314.pyc
+new file mode 100644
+index 0000000..783eb32
+Binary files /dev/null and b/tests/__pycache__/test_fx.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_invoice.cpython-314.pyc b/tests/__pycache__/test_invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..600376b
+Binary files /dev/null and b/tests/__pycache__/test_invoice.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_money.cpython-314.pyc b/tests/__pycache__/test_money.cpython-314.pyc
+new file mode 100644
+index 0000000..e4ee495
+Binary files /dev/null and b/tests/__pycache__/test_money.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_proration.cpython-314.pyc b/tests/__pycache__/test_proration.cpython-314.pyc
+new file mode 100644
+index 0000000..4f49ab3
+Binary files /dev/null and b/tests/__pycache__/test_proration.cpython-314.pyc differ
+diff --git a/tests/test_money.py b/tests/test_money.py
+index a310158..3db2f40 100644
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -26,6 +26,12 @@ class MoneyTests(unittest.TestCase):
+         self.assertEqual(round_money("2.345"), Decimal("2.35"))
+         self.assertEqual(round_money("0.005"), Decimal("0.01"))
+ 
++    def test_round_money_negative_is_symmetric(self):
++        self.assertEqual(round_money("-2.344"), Decimal("-2.34"))
++        self.assertEqual(round_money("-2.345"), Decimal("-2.35"))
++        self.assertEqual(round_money("-2.00"), Decimal("-2.00"))
++        self.assertEqual(round_money("-4.99"), Decimal("-4.99"))
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

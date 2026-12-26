@@ -1,0 +1,22 @@
+{
+ "schema": "gaia-research/arbor-lab/launch/v2",
+ "trialId": "bench-wiring__claude-haiku-5-5__placebo__calib1",
+ "trialDir": "af5da56fcafe",
+ "launcherTrialDir": "trials/f2484c9707c2",
+ "spec": "launch-requests/bench-wiring__claude-haiku-5-5__placebo__calib1.json",
+ "specSha256": "cf997b5b866ab8375db368231963e92b975996da96ed28aa8e4e8fc165467ed1",
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "76576c2155024677a22256af5dde35fd484010a6",
+  "gitDirty": false
+ },
+ "launcherExit": 0,
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "timeoutSeconds": 240,
+ "freezeId": "1d10f8f29f2f843b51e916a18f55ad92f064924f765f83712e0cda1c20b91037",
+ "note": "the launcher builds the agent's environment; its receipt names variables, never values"
+}

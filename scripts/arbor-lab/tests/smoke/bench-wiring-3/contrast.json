@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "mixedRoute": false,
+  "promptVariesByArm": true,
+  "errors": [],
+  "warnings": [
+    "PROMPT VARIES BY ARM in the declared trigger only: every arm declares template 7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43; the launcher verified each full prompt is that template with the arm's trigger inserted (triggers: none, 8bee89a245c20ba4c25e4e3bb9a61556f5cc5d894a1b302b6d971c33a77febde). The trigger is part of the manipulated variable."
+  ],
+  "arms": [
+    {
+      "receipt": "trials-calib/bench-wiring-3__claude-haiku-5-5__placebo__calib1/launch-receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "c92da8b5e93a1dc88e9c5f925db29f0b65acfc579dd9b54d3cbcc45744eb72f2",
+      "evidenceClass": "smoke",
+      "promptSha256": "dec67b9678c9cbda9a600fd46730ced84f9606b4acd497a1e8bc0af0f5d8f7ca",
+      "triggerSha256": null
+    },
+    {
+      "receipt": "trials/bench-wiring-3__claude-haiku-5-5__kestrel-named__r1/launch-receipt.json",
+      "kind": "single-skill",
+      "analysisRole": "treatment",
+      "placeboVariant": null,
+      "route": "curated",
+      "keySha256": "c92da8b5e93a1dc88e9c5f925db29f0b65acfc579dd9b54d3cbcc45744eb72f2",
+      "evidenceClass": "smoke",
+      "promptSha256": "0956cb2835c77cb0cb2a27f990454edf5b497d9cde8119b2e957a4d8527ce929",
+      "triggerSha256": "8bee89a245c20ba4c25e4e3bb9a61556f5cc5d894a1b302b6d971c33a77febde"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "lab-smoke",
+ "freezeId": "512e9c206d90bb73e2fedb69147f0ffd8c3c0239ac7e0a603a18c351255246f5",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "kestrel-named"
+ ],
+ "repeats": 1,
+ "gate": {
+  "claude-haiku-5-5": "PASS"
+ },
+ "writtenAt": "2026-12-02T17:48:00Z",
+ "order": [
+  {
+   "trialId": "lab-smoke__claude-haiku-5-5__placebo__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "lab-smoke__claude-haiku-5-5__kestrel-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 1,
+   "tag": "matrix"
+  }
+ ]
+}

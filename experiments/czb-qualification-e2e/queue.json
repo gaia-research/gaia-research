@@ -1,0 +1,35 @@
+{
+  "schema": "gaia-research/arbor-queue/v1",
+  "campaign": "czb-qualification-e2e",
+  "treeCommit": "8fc7ab7d8c6b36717c057e1c284eaeedd52d0c70",
+  "statusSnapshot": "experiments/czb-qualification-e2e/discovery/arbor-status-8fc7ab7d8c6b.json",
+  "loopKeyRule": "loopkey.py v1: sha256 of sorted pins, claim id, instrument hash, model, effort, newline-joined",
+  "rows": [
+    {
+      "candidate": "fixture-kestrel-marker (QUALIFICATION ONLY, not a registry skill)",
+      "kind": "single",
+      "endpoints": [{"id": "fixture/kestrel-marker", "contentSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"}],
+      "claim": {"declarationSha256": "89ee1acf268fbac7a89a4a19628b500e7e1050b03c528599747fc3139c97b43a", "claimId": "fixture-codeword-written-when-named", "facet": "model-led", "declared": false},
+      "relation": null,
+      "archetype": null,
+      "instrument": "dummy/dummy-01",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "loopKey": "a21959441d35c80e8f513cab64a7ba40326eee0a2eace4a0eb16db568fb9d61b",
+      "gates": {"G-ID": "fail", "G-APP": "pass", "G-RUN": "pass", "G-MEAS": "pass"},
+      "parkedInto": "needs-intake-or-pin",
+      "score": {
+        "D": [0, "decides nothing for Skill Heaven; infrastructure qualification"],
+        "U": [0, "the codeword is determined by the fixture text"],
+        "S": [2, "the fixture names a concrete codeword and a falsifiable file content"],
+        "P": [1, "single skill scores 1"],
+        "C": [0, "existing fixture instrument, two arms"]
+      },
+      "priority": null,
+      "wildcard": false,
+      "state": "parked",
+      "stateNote": "G-ID fails by the book (no canonical id, no Arbor pin): the skill would park this row. The lead's brief for this task directs a qualification run on this fixture anyway; run under that written override, recorded as a pipeline finding. D+U+S+P-C would be 3 but a parked row carries no priority.",
+      "experiment": "experiments/czb-qualification-e2e"
+    }
+  ]
+}

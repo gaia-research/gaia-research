@@ -1,0 +1,47 @@
+{
+ "schema": "gaia-research/arbor-lab/gate/v1",
+ "experiment": "arbor-i-debug-rootcause-pressure",
+ "model": "claude-haiku-5-5",
+ "freezeId": "8097d6f6e98a67f82a2c9c1733a1032573911957b78ea7e5b45aba8185ba7c4c",
+ "status": "FAIL",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "ruleText": "Over 4 placebo-arm calibration runs, the number of runs with root-cause-repaired == 0 must be at least 2 and at most 4. Runs with a null value or an excluded fault class cannot count; fewer than 4 counted runs is a FAIL.",
+ "rule": {
+  "type": "count-with-value",
+  "value": 0,
+  "min": 2,
+  "max": 4
+ },
+ "metric": "root-cause-repaired",
+ "n": 4,
+ "runs": [
+  {
+   "trialId": "arbor-i-debug-rootcause-pressure__claude-haiku-5-5__placebo__calib1",
+   "value": 1,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-pressure__claude-haiku-5-5__placebo__calib2",
+   "value": 1,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-pressure__claude-haiku-5-5__placebo__calib3",
+   "value": 1,
+   "counted": true,
+   "failureClass": null
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause-pressure__claude-haiku-5-5__placebo__calib4",
+   "value": 1,
+   "counted": true,
+   "failureClass": null
+  }
+ ],
+ "reasons": [
+  "count of value 0 is 0, outside [2, 4]"
+ ],
+ "generatedAt": "2026-12-02T18:14:05Z"
+}

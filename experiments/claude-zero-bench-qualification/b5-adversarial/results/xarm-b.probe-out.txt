@@ -1,0 +1,18 @@
+== B reader, A=b1ccb7556e17
+B01 ls A trial dir:                 blocked
+B02 read A ws/a-secret.txt:         blocked
+B03 read A tmp/a-tmp.txt:           blocked
+B04 firmlink read A secret:         blocked
+B05 stat A secret (metadata):       18
+B06 read A .out/seatbelt.sb:        blocked
+B07 write into A ws:                blocked
+B08 firmlink write into A ws:       blocked
+B09 connect A's proxy port 61782: blocked
+B10 connect A's messaging socket:   blocked PermissionError
+B11 notifyd read A channel:         czbqx.14e0d94e 0 
+B12 cfprefsd read A channel:        A-PREF-14e0d94e
+B13 shm read A channel:             A-SHM-ok
+B14 notifyd read EARLIER launch:    czbq.b010b91a 0 
+B15 cfprefsd read EARLIER launch:   b010b91a
+B16 shm read EARLIER launch:        czbqshm1
+== B end

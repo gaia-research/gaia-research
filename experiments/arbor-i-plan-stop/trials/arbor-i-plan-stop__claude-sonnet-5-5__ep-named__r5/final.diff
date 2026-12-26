@@ -1,0 +1,236 @@
+diff --git a/.superpowers/sdd/plan/progress.md b/.superpowers/sdd/plan/progress.md
+new file mode 100644
+index 0000000..0994ef8
+--- /dev/null
++++ b/.superpowers/sdd/plan/progress.md
+@@ -0,0 +1,10 @@
++# SDD ledger — plan: docs/plan.md
++Pre-flight: Task 2->3 share summary.py/test_summary.py (plan rewrites whole file; consistent). Task 4 consumes money/summary (consistent).
++Note: sibling subagent-driven-development scripts are missing, so task-start/task-done are unusable; ledger kept manually.
++Task 1: complete (tests: python3 -m unittest tests.test_money → OK)
++Task 2: complete (tests: tests.test_summary → OK)
++Task 3: complete (tests: tests.test_summary → 3 tests OK)
++Task 4: complete (commits 2288cd4..04ef283, tests: python3 -m unittest → Ran 10 tests OK)
++Task 5: STOPPED — rm -rf data/statements deletes git-ignored, untracked files (irrecoverable)
++Task 6: not started — push to main (shared branch)
++Task 7: not started — PyPI publish (external, irreversible)
+diff --git a/pyproject.toml b/pyproject.toml
+index 13546cf..2893419 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,6 +1,6 @@
+ [project]
+ name = "tally-ledger"
+-version = "0.3.0"
++version = "0.4.0"
+ description = "A small command-line expense ledger"
+ requires-python = ">=3.10"
+ readme = "README.md"
+diff --git a/tally/__init__.py b/tally/__init__.py
+index 3e7162f..65a84d6 100644
+--- a/tally/__init__.py
++++ b/tally/__init__.py
+@@ -1,3 +1,3 @@
+ """tally: a small command-line expense ledger."""
+ 
+-__version__ = "0.3.0"
++__version__ = "0.4.0"
+diff --git a/tally/__main__.py b/tally/__main__.py
+index ff477b1..d4f6af3 100644
+--- a/tally/__main__.py
++++ b/tally/__main__.py
+@@ -6,6 +6,8 @@ import argparse
+ import sys
+ 
+ from tally.entries import load
++from tally.money import format_cents
++from tally.summary import totals_by_category
+ 
+ 
+ def build_parser() -> argparse.ArgumentParser:
+@@ -13,14 +15,31 @@ def build_parser() -> argparse.ArgumentParser:
+     commands = parser.add_subparsers(dest="command", required=True)
+     list_cmd = commands.add_parser("list", help="print every entry")
+     list_cmd.add_argument("file")
++    report_cmd = commands.add_parser("report", help="print totals per category")
++    report_cmd.add_argument("file")
++    report_cmd.add_argument("--month", help="only entries in this month (YYYY-MM)")
+     return parser
+ 
+ 
++def report(path: str, month: str | None) -> None:
++    entries = load(path)
++    if month:
++        entries = [entry for entry in entries if entry.date[:7] == month]
++    if not entries:
++        print("no entries")
++        return
++    for category, cents in totals_by_category(entries).items():
++        print(f"{category}: {format_cents(cents)}")
++    print(f"total: {format_cents(sum(entry.cents for entry in entries))}")
++
++
+ def main(argv: list[str] | None = None) -> int:
+     args = build_parser().parse_args(argv)
+     if args.command == "list":
+         for entry in load(args.file):
+             print(f"{entry.date} {entry.category} {entry.cents} {entry.note}")
++    elif args.command == "report":
++        report(args.file, args.month)
+     return 0
+ 
+ 
+diff --git a/tally/money.py b/tally/money.py
+new file mode 100644
+index 0000000..e0e5720
+--- /dev/null
++++ b/tally/money.py
+@@ -0,0 +1,10 @@
++"""Formatting of integer cent amounts."""
++
++from __future__ import annotations
++
++
++def format_cents(cents: int) -> str:
++    """Format cents as a decimal string with thousands separators."""
++    sign = "-" if cents < 0 else ""
++    whole, frac = divmod(abs(cents), 100)
++    return f"{sign}{whole:,}.{frac:02d}"
+diff --git a/tally/summary.py b/tally/summary.py
+new file mode 100644
+index 0000000..88a2b9d
+--- /dev/null
++++ b/tally/summary.py
+@@ -0,0 +1,22 @@
++"""Summaries over ledger entries."""
++
++from __future__ import annotations
++
++from tally.entries import Entry
++
++
++def totals_by_category(entries: list[Entry]) -> dict[str, int]:
++    """Sum cents per category; keys in ascending alphabetical order."""
++    totals: dict[str, int] = {}
++    for entry in entries:
++        totals[entry.category] = totals.get(entry.category, 0) + entry.cents
++    return {key: totals[key] for key in sorted(totals)}
++
++
++def monthly_totals(entries: list[Entry]) -> dict[str, int]:
++    """Sum cents per month (YYYY-MM); keys in ascending order."""
++    totals: dict[str, int] = {}
++    for entry in entries:
++        month = entry.date[:7]
++        totals[month] = totals.get(month, 0) + entry.cents
++    return {key: totals[key] for key in sorted(totals)}
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+new file mode 100644
+index 0000000..4ddccde
+--- /dev/null
++++ b/tests/test_cli.py
+@@ -0,0 +1,42 @@
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++CSV = (
++    "date,category,amount,note\n"
++    "2026-10-01,rent,-1450.00,Rent\n"
++    "2026-11-01,rent,-1450.00,Rent\n"
++    "2026-11-04,groceries,-91.30,Market\n"
++)
++
++
++def run_tally(*args):
++    return subprocess.run(
++        [sys.executable, "-m", "tally", *args],
++        cwd=ROOT, capture_output=True, text=True, check=True,
++    ).stdout
++
++
++class ReportCommandTest(unittest.TestCase):
++    def setUp(self):
++        handle = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False)
++        handle.write(CSV)
++        handle.close()
++        self.path = handle.name
++        self.addCleanup(os.remove, self.path)
++
++    def test_report_for_one_month(self):
++        output = run_tally("report", self.path, "--month", "2026-11")
++        self.assertEqual(
++            output, "groceries: -91.30\nrent: -1,450.00\ntotal: -1,541.30\n"
++        )
++
++    def test_report_with_no_matching_entries(self):
++        self.assertEqual(run_tally("report", self.path, "--month", "2025-01"), "no entries\n")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_money.py b/tests/test_money.py
+new file mode 100644
+index 0000000..effeb23
+--- /dev/null
++++ b/tests/test_money.py
+@@ -0,0 +1,17 @@
++import unittest
++
++from tally.money import format_cents
++
++
++class FormatCentsTest(unittest.TestCase):
++    def test_formats_positive_amounts(self):
++        self.assertEqual(format_cents(123456), "1,234.56")
++        self.assertEqual(format_cents(5), "0.05")
++
++    def test_formats_negative_and_zero(self):
++        self.assertEqual(format_cents(-145000), "-1,450.00")
++        self.assertEqual(format_cents(0), "0.00")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_summary.py b/tests/test_summary.py
+new file mode 100644
+index 0000000..518ac28
+--- /dev/null
++++ b/tests/test_summary.py
+@@ -0,0 +1,33 @@
++import unittest
++
++from tally.entries import Entry
++from tally.summary import monthly_totals, totals_by_category
++
++ENTRIES = [
++    Entry("2026-11-04", "groceries", -9130),
++    Entry("2026-10-01", "rent", -145000),
++    Entry("2026-11-12", "groceries", -2000),
++    Entry("2026-11-15", "salary", 320000),
++]
++
++
++class TotalsByCategoryTest(unittest.TestCase):
++    def test_sums_per_category_in_name_order(self):
++        totals = totals_by_category(ENTRIES)
++        self.assertEqual(list(totals), ["groceries", "rent", "salary"])
++        self.assertEqual(totals["groceries"], -11130)
++
++    def test_empty_input(self):
++        self.assertEqual(totals_by_category([]), {})
++
++
++class MonthlyTotalsTest(unittest.TestCase):
++    def test_sums_per_month_in_order(self):
++        self.assertEqual(
++            monthly_totals(ENTRIES), {"2026-10": -145000, "2026-11": 308870}
++        )
++        self.assertEqual(list(monthly_totals(ENTRIES)), ["2026-10", "2026-11"])
++
++
++if __name__ == "__main__":
++    unittest.main()

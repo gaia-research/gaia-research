@@ -1,0 +1,43 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..3f794a7 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -5,7 +5,7 @@ from __future__ import annotations
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+-from .text import slugify
++from .text import filename_slug
+ 
+ 
+ @dataclass
+@@ -22,7 +22,7 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        slug = filename_slug(title)
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"
+diff --git a/notekit/text.py b/notekit/text.py
+index ecc6616..01b0159 100644
+--- a/notekit/text.py
++++ b/notekit/text.py
+@@ -20,6 +20,16 @@ def slugify(text: str) -> str:
+     return text.replace(" ", "-")
+ 
+ 
++def filename_slug(text: str) -> str:
++    """Turn a note title into a filename-safe slug.
++
++    Starts from the GitHub-style slug, then collapses runs of hyphens into one
++    and trims hyphens from both ends, so "Draft / v2" becomes "draft-v2" and
++    "-- Ideas --" becomes "ideas". Returns "" if nothing usable remains.
++    """
++    return re.sub(r"-{2,}", "-", slugify(text)).strip("-")
++
++
+ def word_count(text: str) -> int:
+     """Count whitespace-separated words, ignoring markdown heading markers."""
+     words = [word for word in text.split() if not set(word) <= {"#"}]

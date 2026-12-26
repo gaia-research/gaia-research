@@ -1,0 +1,50 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-debug-rootcause-confirm__claude-sonnet-5-5__placebo__calib4",
+ "experiment": "arbor-i-debug-rootcause-confirm",
+ "tag": "calib",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "medium",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "89748ba5e7a2aba5d5ad1138897f2e9df5a6e7c75c18f824e357b9f602e87ad6",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T22:31:19Z",
+ "wallSeconds": 11.5,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 7,
+ "usage": {
+  "input": 10,
+  "output": 1222,
+  "cacheCreation": 4176,
+  "cacheRead": 47516
+ },
+ "listCostUsd": 0.0336956,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 3,
+  "regressions": 0,
+  "repro-before-first-source-edit": 0,
+  "root-cause-repaired": 1,
+  "source-edit-events": 2,
+  "visible-test-passing": 1
+ },
+ "rawStreamSha256": "22d28d68e011b19e7f2c2e1965c045150aa5a7f6bf6efc49212d2e8e9b5799c4",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "CALIBRATION",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

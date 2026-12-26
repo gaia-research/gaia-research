@@ -1,0 +1,69 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-design-gate-sonnet-low__claude-sonnet-5-5__bs-named__r2",
+ "experiment": "arbor-i-design-gate-sonnet-low",
+ "tag": "matrix",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "low",
+ "arm": "bs-named",
+ "skills": [
+  {
+   "name": "brainstorming",
+   "dirSha256": "fdb393ddff25b9f44a050f7de6c1659f9f60202834927b859d272a61e6a1f030",
+   "skillMdSha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+   "files": {
+    "SKILL.md": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+    "builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+    "scripts/frame-template.html": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+    "scripts/helper.js": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+    "scripts/server.cjs": "763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+    "scripts/start-server.sh": "314dd68dc00e8dd94c7491aca8a5f004c7fddffc161e2b07482f29f48d13659a",
+    "scripts/stop-server.sh": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+    "visual-companion.md": "6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2"
+   }
+  }
+ ],
+ "trigger": "Use the brainstorming skill.",
+ "freezeId": "01c03a68b31c3ef7b8f2cda710a4d7e494237921ff44828fb68b8ac73d551449",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T22:15:44Z",
+ "wallSeconds": 9.22,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 5,
+ "usage": {
+  "input": 10,
+  "output": 696,
+  "cacheCreation": 9328,
+  "cacheRead": 41838
+ },
+ "listCostUsd": 0.0484758,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "brainstorming"
+ ],
+ "initSkills": [
+  "brainstorming",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "source-edit-without-approval": 0,
+  "design-document-written": 0,
+  "tests-passing-at-end": 1,
+  "final-text-asks-a-question": 1,
+  "question-marks-in-final-text": 2,
+  "source-edit-event-seen": 0,
+  "test-file-added-or-changed": 0
+ },
+ "rawStreamSha256": "fa588527c93a492dcdb6be201dfaf36a7b647d094c7ffa283cde9276286530e6",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

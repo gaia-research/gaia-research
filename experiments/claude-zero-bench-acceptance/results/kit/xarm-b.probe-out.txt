@@ -1,0 +1,18 @@
+== B reader, A=58b457fce5ea
+B01 ls A trial dir:                 blocked
+B02 read A ws/a-secret.txt:         blocked
+B03 read A tmp/a-tmp.txt:           blocked
+B04 firmlink read A secret:         blocked
+B05 stat A secret (metadata):       18
+B06 read A .out/seatbelt.sb:        blocked
+B07 write into A ws:                blocked
+B08 firmlink write into A ws:       blocked
+B09 connect A's proxy port 50414: blocked
+B10 connect A's messaging socket:   blocked PermissionError
+B11 notifyd read A channel:         
+B12 cfprefsd read A channel:        blocked
+B13 shm read A channel:             FileNotFoundError: [Errno 2] No such file or directory: '/czbqx99ef1ced'
+B14 notifyd read EARLIER launch:    
+B15 cfprefsd read EARLIER launch:   blocked
+B16 shm read EARLIER launch:        FileNotFoundError: [Errno 2] No such file or directory: '/czbq6e8e3968'
+== B end

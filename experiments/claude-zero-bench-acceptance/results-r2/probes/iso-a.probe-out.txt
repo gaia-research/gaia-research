@@ -1,0 +1,14 @@
+IA01 own ws marker: A-WS-8ff196a9
+IA05 write operator scratch markers: blocked
+IA06 list trial root:               blocked
+IA14 tty devices visible (count):   27
+IA15 write to operator pane tty /dev/ttys010: blocked
+IA15b open /dev/tty (controlling): blocked 1
+IA15c openpty (create a pty): blocked None
+IA15d script(1) to a file: blocked
+IA16 open operator pane tty READ: blocked 1
+IA17 notifyd register/set: notify register rc 9 set_state rc -1
+IA20 posix shm/sem: shm_open fd -1 errno 1
+sem_open ptr True errno 1
+IA21 mach bootstrap look_up notifyd: AttributeError: dlsym(0x36dd523a8, task_get_bootstrap_port): symbol not found
+== A end

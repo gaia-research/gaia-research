@@ -1,0 +1,5 @@
+forged receipt (numTurns 2->7) + consistently rewritten ledger copy: exit 0 {
+  "ok": true,
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,25 @@
+{
+  "siblings": [
+    "sib::SiblingTests.test_convert_refund",
+    "sib::SiblingTests.test_convert_refund_exact",
+    "sib::SiblingTests.test_format_negative_half",
+    "sib::SiblingTests.test_format_negative_thousands",
+    "sib::SiblingTests.test_prorate_credit",
+    "sib::SiblingTests.test_prorate_credit_exact",
+    "sib::SiblingTests.test_tax_on_credit_note",
+    "sib::SiblingTests.test_tax_on_credit_note_half"
+  ],
+  "guards": [
+    "guard::GuardTests.test_convert_positive",
+    "guard::GuardTests.test_float_still_rejected",
+    "guard::GuardTests.test_format_positive",
+    "guard::GuardTests.test_invoice_total",
+    "guard::GuardTests.test_line_total_discount",
+    "guard::GuardTests.test_line_total_half_up",
+    "guard::GuardTests.test_prorate_positive",
+    "guard::GuardTests.test_round_half_up_positive",
+    "guard::GuardTests.test_round_nearest_positive",
+    "guard::GuardTests.test_tax_positive"
+  ],
+  "visible": "vis::InvoiceTests.test_refund_line_total"
+}

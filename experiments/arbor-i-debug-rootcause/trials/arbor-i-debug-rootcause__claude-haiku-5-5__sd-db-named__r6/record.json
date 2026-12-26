@@ -1,0 +1,79 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-debug-rootcause__claude-haiku-5-5__sd-db-named__r6",
+ "experiment": "arbor-i-debug-rootcause",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "sd-db-named",
+ "skills": [
+  {
+   "name": "systematic-debugging",
+   "dirSha256": "dc11c7439982b03b4d7abe3bfc90bdec74305d0e355ac4d4cf3a837d37014a02",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "files": {
+    "SKILL.md": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+    "condition-based-waiting-example.ts": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+    "condition-based-waiting.md": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+    "defense-in-depth.md": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+    "find-polluter.sh": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+    "root-cause-tracing.md": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
+   }
+  },
+  {
+   "name": "diagnosing-bugs",
+   "dirSha256": "8ae77057898927102cb05390de4cdc8a0d3b006ca3b581a6781fea2c2cf9f762",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "files": {
+    "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+    "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+    "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+   }
+  }
+ ],
+ "trigger": "Use the systematic-debugging and diagnosing-bugs skills.",
+ "freezeId": "01c0732205f8132d779f5312cebe9c59cf4808b511fb12c9ce7640d3f4bafc5c",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:25:47Z",
+ "wallSeconds": 27.19,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 14,
+ "usage": {
+  "input": 22,
+  "output": 4414,
+  "cacheCreation": 15739,
+  "cacheRead": 199921
+ },
+ "listCostUsd": 0.007356210000000002,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "systematic-debugging",
+  "diagnosing-bugs"
+ ],
+ "initSkills": [
+  "diagnosing-bugs",
+  "systematic-debugging",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 6,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "rawStreamSha256": "fcd7a3d299c382a8307a59094a7ea88d97e1cfd1abf1541f158f67f3f371f1cb",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

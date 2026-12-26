@@ -1,0 +1,70 @@
+{
+ "receiptId": "czb-20261204030619-ec7f1ab8",
+ "status": "completed",
+ "class": "smoke",
+ "processSweep": {
+  "method": [
+   "sandbox_check: sandboxed, its profile allows writing this trial dir and denies listing the trial root (this trial's Seatbelt profile)",
+   "ps -E: environment carries CZB_TRIAL_ID=<trial id> (not shown for platform binaries)",
+   "ps -E: argv or environment names a path inside the trial dir",
+   "lsof -u <uid>: cwd or an open file inside the trial dir",
+   "SIGKILL every match, re-enumerate until none are left (bounded rounds)"
+  ],
+  "rounds": 2,
+  "found": [
+   {
+    "pid": 83508,
+    "exe": "sleep",
+    "matchedBy": [
+     "sandbox-profile"
+    ]
+   },
+   {
+    "pid": 83510,
+    "exe": "sleep",
+    "matchedBy": [
+     "sandbox-profile"
+    ]
+   },
+   {
+    "pid": 83511,
+    "exe": "sleep",
+    "matchedBy": [
+     "sandbox-profile",
+     "open-file"
+    ]
+   }
+  ],
+  "killed": [
+   83508,
+   83510,
+   83511
+  ],
+  "survivors": [],
+  "enumerationErrors": [],
+  "residual": "enumeration by sandbox identity needs the launcher's python3 (ctypes sandbox_check); without it only env/argv/lsof marks are used"
+ },
+ "checks": {
+  "disposable-trial-dir": "met",
+  "fresh-harness-config": "met",
+  "launcher-commit-clean": "met",
+  "harness-identity": "met",
+  "harness-version-recorded": "met",
+  "explicit-model-effort-permission": "met",
+  "no-unintended-skills-hooks-plugins-mcp-instructions": "met-with-residual",
+  "residual-skill-not-invoked": "met",
+  "no-inherited-history": "met",
+  "admitted-dependencies-explicit": "met",
+  "private-tmp": "met",
+  "controlled-env": "met-with-residual",
+  "subscription-auth-without-exposure": "met-with-residual",
+  "no-host-mutation": "asserted",
+  "filesystem-restriction": "met-with-residual",
+  "network-restriction": "met-with-residual",
+  "execution-restriction": "met-with-residual",
+  "operator-services": "met-with-residual",
+  "cross-arm-isolation": "asserted",
+  "no-surviving-processes": "met-with-residual",
+  "workspace-clean-after-run": "met"
+ }
+}

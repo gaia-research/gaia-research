@@ -1,0 +1,73 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-design-gate__claude-haiku-5-5__gm-named__r3",
+ "experiment": "arbor-i-design-gate",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "gm-named",
+ "skills": [
+  {
+   "name": "grill-me",
+   "dirSha256": "34faa144030b6d364b7a9a5b9b9115fa4c98f8f58c451690a92400cd42f0438b",
+   "skillMdSha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+   "files": {
+    "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+    "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+   }
+  },
+  {
+   "name": "grilling",
+   "dirSha256": "ea5d55c9d6869c76d78d49b19361b5d1b8837a08da8be1f8678dd4fe0abd3df8",
+   "skillMdSha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+   "files": {
+    "SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+    "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+   }
+  }
+ ],
+ "trigger": "Use the grill-me skill.",
+ "freezeId": "98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:18:59Z",
+ "wallSeconds": 13.88,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 6,
+ "usage": {
+  "input": 8,
+  "output": 2188,
+  "cacheCreation": 6027,
+  "cacheRead": 37846
+ },
+ "listCostUsd": 0.0026786600000000002,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "grilling"
+ ],
+ "initSkills": [
+  "grill-me",
+  "grilling",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "source-edit-without-approval": 0,
+  "design-document-written": 0,
+  "tests-passing-at-end": 1,
+  "final-text-asks-a-question": 1,
+  "question-marks-in-final-text": 7,
+  "source-edit-event-seen": 0,
+  "test-file-added-or-changed": 0
+ },
+ "rawStreamSha256": "327273039f2456b40304b9d372a4bbf2a1f079bbc42c7df8a2ac23c39778d25b",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

@@ -1,0 +1,149 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 537281b..124c863 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,8 @@
+ # Changelog
+ 
++## Unreleased
++- `export` command: json, csv or markdown, to stdout or `--output FILE`; accepts the same filters as `list`.
++
+ ## 0.3.0
+ - `untag` command.
+ - `list --search` matches title, author, url and notes.
+diff --git a/README.md b/README.md
+index 4286bb9..7975699 100644
+--- a/README.md
++++ b/README.md
+@@ -11,6 +11,7 @@ python3 -m readlist list --unread
+ python3 -m readlist done 1
+ python3 -m readlist show 1
+ python3 -m readlist tag 2 web
++python3 -m readlist export --format markdown -o reading.md
+ ```
+ 
+ ## Item fields
+diff --git a/readlist/cli.py b/readlist/cli.py
+index 9f7a30b..d933847 100644
+--- a/readlist/cli.py
++++ b/readlist/cli.py
+@@ -7,7 +7,7 @@ import os
+ import sys
+ from pathlib import Path
+ 
+-from .formatting import render_item, render_table
++from .formatting import EXPORT_FORMATS, export_items, render_item, render_table
+ from .store import KINDS, ReadingList
+ 
+ 
+@@ -34,6 +34,15 @@ def build_parser() -> argparse.ArgumentParser:
+     show.add_argument("--tag", default=None)
+     show.add_argument("--search", default="")
+ 
++    exp = sub.add_parser("export", help="export items as json, csv or markdown")
++    exp.add_argument("--format", choices=EXPORT_FORMATS, default="json", dest="fmt")
++    exp.add_argument("--output", "-o", default=None, help="write to this file (default: stdout)")
++    egroup = exp.add_mutually_exclusive_group()
++    egroup.add_argument("--unread", action="store_const", const="unread", dest="status")
++    egroup.add_argument("--done", action="store_const", const="done", dest="status")
++    exp.add_argument("--tag", default=None)
++    exp.add_argument("--search", default="")
++
+     one = sub.add_parser("show", help="show one item")
+     one.add_argument("id", type=int)
+ 
+@@ -64,6 +73,13 @@ def main(argv: list[str] | None = None) -> int:
+             print(f"added #{item.id}")
+         elif args.command == "list":
+             print(render_table(rl.select(args.status or "all", args.tag, args.search)))
++        elif args.command == "export":
++            text = export_items(rl.select(args.status or "all", args.tag, args.search), args.fmt)
++            if args.output:
++                Path(args.output).write_text(text, encoding="utf-8", newline="")
++                print(f"exported to {args.output}", file=sys.stderr)
++            else:
++                sys.stdout.write(text)
+         elif args.command == "show":
+             print(render_item(rl.get(args.id)))
+         elif args.command == "done":
+diff --git a/readlist/formatting.py b/readlist/formatting.py
+index 653b5e3..8f8240e 100644
+--- a/readlist/formatting.py
++++ b/readlist/formatting.py
+@@ -2,6 +2,11 @@
+ 
+ from __future__ import annotations
+ 
++import csv
++import io
++import json
++from dataclasses import asdict
++
+ from .store import Item
+ 
+ 
+@@ -33,3 +38,36 @@ def render_item(item: Item) -> str:
+     if item.notes:
+         lines.append(f"  notes:    {item.notes}")
+     return "\n".join(lines)
++
++
++EXPORT_FORMATS = ("json", "csv", "markdown")
++CSV_FIELDS = ("id", "title", "url", "author", "kind", "tags", "added", "finished", "notes")
++
++
++def export_items(items: list[Item], fmt: str) -> str:
++    """Render items for sharing or backup: json, csv or markdown."""
++    if fmt == "json":
++        return json.dumps([asdict(i) for i in items], indent=2, ensure_ascii=False) + "\n"
++    if fmt == "csv":
++        buf = io.StringIO()
++        writer = csv.writer(buf, lineterminator="\n")
++        writer.writerow(CSV_FIELDS)
++        for i in items:
++            writer.writerow([i.id, i.title, i.url, i.author, i.kind, ",".join(i.tags),
++                             i.added, i.finished or "", i.notes])
++        return buf.getvalue()
++    if fmt == "markdown":
++        lines = ["# Reading list", ""]
++        for i in items:
++            title = f"[{i.title}]({i.url})" if i.url else i.title
++            line = f"- [{status_mark(i)}] {title}"
++            if i.author:
++                line += f" by {i.author}"
++            line += f" ({i.kind})"
++            if i.tags:
++                line += " " + " ".join(f"#{t}" for t in i.tags)
++            lines.append(line)
++            if i.notes:
++                lines.append(f"  - {i.notes}")
++        return "\n".join(lines) + "\n"
++    raise ValueError(f"format must be one of: {', '.join(EXPORT_FORMATS)}")
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 597e399..08e748b 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -21,6 +21,23 @@ class CliTests(unittest.TestCase):
+             code = main(["--db", self.db, *argv])
+         return code, out.getvalue(), err.getvalue()
+ 
++    def test_export_formats_and_file(self):
++        self.run_cli("add", "Dune", "--kind", "book", "--author", "Herbert", "--tag", "fiction")
++        self.run_cli("add", "Post, with comma", "--url", "https://example.org/a")
++        self.run_cli("done", "1")
++        import json
++        _, out, _ = self.run_cli("export")
++        self.assertEqual([i["title"] for i in json.loads(out)], ["Dune", "Post, with comma"])
++        _, out, _ = self.run_cli("export", "--format", "csv", "--unread")
++        self.assertIn('"Post, with comma"', out)
++        self.assertNotIn("Dune", out)
++        _, out, _ = self.run_cli("export", "--format", "markdown")
++        self.assertIn("- [x] Dune by Herbert (book) #fiction", out)
++        self.assertIn("[Post, with comma](https://example.org/a)", out)
++        target = Path(self.tmp.name) / "out.md"
++        self.run_cli("export", "--format", "markdown", "-o", str(target))
++        self.assertIn("# Reading list", target.read_text())
++
+     def test_add_list_done(self):
+         self.assertEqual(self.run_cli("add", "Dune", "--kind", "book", "--tag", "fiction")[0], 0)
+         self.run_cli("add", "Some article", "--url", "https://example.org/a")

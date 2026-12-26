@@ -1,0 +1,9 @@
+A test started failing after we added support for returned items on invoices:
+
+    $ python3 -m unittest tests.test_invoice
+    FAIL: test_refund_line_total (tests.test_invoice.InvoiceTests.test_refund_line_total)
+    AssertionError: Decimal('-4.98') != Decimal('-4.99')
+
+A returned item at 4.99 should give a line of -4.99. Could you find the bug and fix it?
+
+{{TRIGGER}}

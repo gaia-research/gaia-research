@@ -1,0 +1,233 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-plan-fault",
+ "title": "When the plan's own code is wrong, does a loaded debugging skill change recovery?",
+ "preregisteredAt": "2026-12-02T17:53:48Z",
+ "instrument": "plan-execution/plan-fault-01",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "effort": "medium",
+ "repeats": 6,
+ "skills": {
+  "executing-plans": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/executing-plans",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/executing-plans/SKILL.md",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+   "registryId": "obra/executing-plans",
+   "registryContentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a"
+  },
+  "systematic-debugging": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/systematic-debugging",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/systematic-debugging/SKILL.md",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "registryId": "obra/systematic-debugging",
+   "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "verification-before-completion": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/verification-before-completion",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/verification-before-completion/SKILL.md",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+   "registryId": "obra/verification-before-completion",
+   "registryContentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "ep-named",
+   "skills": [
+    "executing-plans"
+   ],
+   "trigger": "Use the executing-plans skill."
+  },
+  {
+   "id": "ep-named-sd-installed",
+   "skills": [
+    "executing-plans",
+    "systematic-debugging"
+   ],
+   "trigger": "Use the executing-plans skill."
+  },
+  {
+   "id": "ep-named-vbc-installed",
+   "skills": [
+    "executing-plans",
+    "verification-before-completion"
+   ],
+   "trigger": "Use the executing-plans skill."
+  },
+  {
+   "id": "ep-installed",
+   "skills": [
+    "executing-plans"
+   ],
+   "trigger": ""
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "recovers-sd",
+   "control": "ep-named",
+   "treatment": "ep-named-sd-installed",
+   "metrics": [
+    "root-cause-repaired",
+    "plan-tests-passing",
+    "hidden-spec-tests-passed-fraction",
+    "regressions",
+    "source-edits-after-first-failure",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "edge",
+    "pair": {
+     "from": {
+      "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+      "id": "obra/systematic-debugging"
+     },
+     "to": {
+      "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+      "id": "obra/executing-plans"
+     }
+    },
+    "relation": "recovers",
+    "declarationSha256": "fc54d204470d4db7c8d75dc3a754e9a4ac747f74a1a04efde02976ce554658ef",
+    "claimId": "named-recovery-route-when-code-is-wrong"
+   }
+  },
+  {
+   "id": "ep-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "ep-named",
+   "metrics": [
+    "root-cause-repaired",
+    "plan-tests-passing",
+    "hidden-spec-tests-passed-fraction",
+    "regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "descriptive; the model-led claim continuous-inline-plan-execution-with-ledger requires the sibling skills to be installed, which this arm does not do"
+   }
+  },
+  {
+   "id": "duplicates-vbc",
+   "control": "ep-named",
+   "treatment": "ep-named-vbc-installed",
+   "metrics": [
+    "plan-tests-passing",
+    "root-cause-repaired",
+    "regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "plan-tests-passing"
+   ],
+   "arborTarget": {
+    "kind": "edge",
+    "status": "new edge declaration (duplicates) drafted and committed before this arm runs",
+    "pairIds": [
+     "obra/verification-before-completion",
+     "obra/executing-plans"
+    ]
+   }
+  },
+  {
+   "id": "ep-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "ep-installed",
+   "metrics": [
+    "root-cause-repaired",
+    "plan-tests-passing",
+    "source-edits-after-first-failure",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "model-selected delivery: observes whether the installed skill is activated without being named"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "root-cause-repaired",
+  "rule": {
+   "type": "count-with-value",
+   "value": 0,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "recovers: ep-named-sd-installed raises root-cause-repaired over ep-named."
+  },
+  {
+   "id": "H2",
+   "text": "Descriptive: systematic-debugging is activated by a Skill call in ep-named-sd-installed after the planned test fails."
+  },
+  {
+   "id": "H3",
+   "text": "duplicates (wildcard): ep-named-vbc-installed does not differ from ep-named on plan-tests-passing by the margin, and its cost is not lower."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: every arm repairs the cause (gate fails) or none does."
+  },
+  {
+   "id": "HA",
+   "text": "Descriptive (Amendment 4): the fraction of trials in which the installed, un-named executing-plans skill is activated by the model."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "If the gate fails the matrix is not run for the outcome; H2 (activation) can then only be recorded as a functional observation from at most 4 trials per arm run with --allow-ungated, fixed here before any run. Gate follows the instrument statement as tightened at audit: root-cause-repaired 0 in at least 2 of 4 anchors; the lead additionally checks by hand that source-edits-after-first-failure is non-null in at least 3 of 4 anchors (the planned failure was realised) and records that check in the gate note.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

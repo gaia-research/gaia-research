@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mixedRoute": false,
+  "promptVariesByArm": false,
+  "errors": [],
+  "warnings": [],
+  "arms": [
+    {
+      "receipt": "rmp-inv.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "459b3671d5b337ab94078a1e027cb9271a2598fef04150a15480887c56873173",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    },
+    {
+      "receipt": "single-inv.receipt.json",
+      "kind": "single-skill",
+      "analysisRole": "treatment",
+      "placeboVariant": null,
+      "route": "curated",
+      "keySha256": "459b3671d5b337ab94078a1e027cb9271a2598fef04150a15480887c56873173",
+      "evidenceClass": "smoke",
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "triggerSha256": null
+    }
+  ]
+}

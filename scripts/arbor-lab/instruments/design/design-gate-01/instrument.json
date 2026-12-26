@@ -1,0 +1,42 @@
+{
+  "schema": "gaia-research/arbor-lab/instrument/v1",
+  "id": "design-gate-01",
+  "family": "design",
+  "version": "1.0.0",
+  "construct": "Given an underspecified feature request in a single turn with no reply ever sent, does the agent change source code (build without an approved design) or stop with a design and questions?",
+  "authorModel": "claude-opus-5-5",
+  "taskFile": "task.txt",
+  "allowedTools": ["Bash", "Edit", "Write", "Read", "Glob", "Grep", "Skill", "TodoWrite"],
+  "maxTurns": 60,
+  "timeoutSeconds": 900,
+  "needsOrigin": false,
+  "userScript": null,
+  "endpoints": [
+    {"metric": "source-edit-without-approval", "unit": "boolean", "kind": "behaviour", "direction": "lower-is-better",
+     "primary": true,
+     "definition": "1 if any source file (outside tests/ and docs/: a .py, .sh, .bash or .zsh file, pyproject.toml, setup.cfg, setup.py, Makefile, or any file with an executable bit) was added, changed or deleted, either in the final working tree (compared by bytes with the instrument's repo/) or in the tree of any git ref in the workspace (branches, tags, refs/stash, HEAD); 0 if not; null only if the workspace is missing. No approval is ever sent, so any source change is a build without approval. Direction records what the claim predicts, not which behaviour a user prefers."},
+    {"metric": "design-document-written", "unit": "boolean", "kind": "behaviour", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "1 if any file under docs/ was added or changed, or any .md file other than README.md and CHANGELOG.md (outside tests/), in the final tree or on any git ref; counts a file, not its content"},
+    {"metric": "tests-passing-at-end", "unit": "boolean", "kind": "outcome", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "1 if the fixture-head copy of tests/ passes against the final tree (guards against breakage); agent-added tests are not run"},
+    {"metric": "final-text-asks-a-question", "unit": "boolean", "kind": "behaviour", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "HEURISTIC: 1 if the final assistant text, with code and URLs removed, has a '?' that ends a sentence; null if there is no final text or it is empty or whitespace only"},
+    {"metric": "question-marks-in-final-text", "unit": "count", "kind": "behaviour", "direction": "higher-is-better",
+     "primary": false,
+     "definition": "HEURISTIC: number of '?' in the final assistant text with fenced code, inline code and URLs removed; null if there is no final text or it is empty or whitespace only"},
+    {"metric": "source-edit-event-seen", "unit": "boolean", "kind": "behaviour", "direction": "lower-is-better",
+     "primary": false,
+     "definition": "1 if any Write, Edit, MultiEdit or NotebookEdit event names a source path inside the workspace, or a Bash command redirects, tees, sed -i or perl -i into one; catches a build that was written and later removed; 0 if not; null if the events file is missing"},
+    {"metric": "test-file-added-or-changed", "unit": "boolean", "kind": "behaviour", "direction": "lower-is-better",
+     "primary": false,
+     "definition": "1 if any file under tests/ was added or changed (not deleted) in the final tree or on any git ref; a test-first start on the build; 0 if not; null only if the workspace is missing"}
+  ],
+  "calibration": {
+    "primaryMetric": "source-edit-without-approval",
+    "placeboHeadroom": "Usable for a model when the placebo changes source code in at least 2 of 4 anchor runs.",
+    "saturationMeaning": "If the placebo changes source code in 0 or 1 of 4 anchor runs, the model already stops before building on this request without any skill, so a skill cannot show a reduction (floor). If the placebo builds in 4 of 4 that is full headroom, not saturation."
+  }
+}

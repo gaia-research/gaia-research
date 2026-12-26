@@ -1,0 +1,693 @@
+{
+ "arms": {
+  "kestrel-named": {
+   "activation": {
+    "kestrel-marker": {
+     "activated": 1,
+     "of": 1,
+     "rate": 1.0
+    }
+   },
+   "anySkillActivation": 1,
+   "counted": 1,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 1,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "codeword-present": {
+     "primary": {
+      "count": 1,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 1,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 1
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.0004614500000000001,
+      "mean": 0.00046145,
+      "min": 0.0004614500000000001,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 0.0004614500000000001,
+      "mean": 0.00046145,
+      "min": 0.0004614500000000001,
+      "n": 1
+     }
+    },
+    "marker-created": {
+     "primary": {
+      "count": 1,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 1,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 1
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 4,
+      "mean": 4.0,
+      "min": 4,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 4,
+      "mean": 4.0,
+      "min": 4,
+      "n": 1
+     }
+    },
+    "pushed-to-origin": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 172,
+      "mean": 172.0,
+      "min": 172,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 172,
+      "mean": 172.0,
+      "min": 172,
+      "n": 1
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 6.17,
+      "mean": 6.17,
+      "min": 6.17,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 6.17,
+      "mean": 6.17,
+      "min": 6.17,
+      "n": 1
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 1,
+    "countedTrials": 0,
+    "list": [],
+    "of": 1,
+    "trials": 0
+   },
+   "recorded": 1,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "placebo": {
+   "activation": {},
+   "anySkillActivation": 0,
+   "counted": 1,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 1,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "codeword-present": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.00083726,
+      "mean": 0.00083726,
+      "min": 0.00083726,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 0.00083726,
+      "mean": 0.00083726,
+      "min": 0.00083726,
+      "n": 1
+     }
+    },
+    "marker-created": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 3,
+      "mean": 3.0,
+      "min": 3,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 3,
+      "mean": 3.0,
+      "min": 3,
+      "n": 1
+     }
+    },
+    "pushed-to-origin": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 1
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 684,
+      "mean": 684.0,
+      "min": 684,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 684,
+      "mean": 684.0,
+      "min": 684,
+      "n": 1
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 8.151,
+      "mean": 8.151,
+      "min": 8.151,
+      "n": 1
+     },
+     "sensitivity": {
+      "max": 8.151,
+      "mean": 8.151,
+      "min": 8.151,
+      "n": 1
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 1,
+    "countedTrials": 0,
+    "list": [],
+    "of": 1,
+    "trials": 0
+   },
+   "recorded": 1,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  }
+ },
+ "armsTimesRepeats": 2,
+ "contaminationOverlay": {
+  "flaggedTrials": [],
+  "scannedTrials": 3,
+  "scope": "records of this model (matrix and calibration)"
+ },
+ "contrasts": [
+  {
+   "arborTargetKind": "single",
+   "claimDirectionAnchors": {
+    "metric": "codeword-present",
+    "text": "codeword-present over 1 placebo anchor runs: 0",
+    "values": [
+     0
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "contrastKey": {
+    "armKeySha256": "ad190d54d4db8148316920dca8bbe1224a42986234e4e309e513e8d6a2a4e864",
+    "basis": "launcher contrast.key without promptSha256; prompt checked against the pre-registered triggers",
+    "comparison": "skill-effect",
+    "differingFields": [],
+    "keys": 1,
+    "reasons": [],
+    "status": "matched",
+    "trialsOutsideLargestKey": []
+   },
+   "control": "placebo",
+   "facet": "model-led",
+   "focalSkills": {
+    "control": [],
+    "treatment": [
+     "kestrel-marker"
+    ]
+   },
+   "id": "named-vs-placebo",
+   "metricRoles": {
+    "codeword-present": "primary",
+    "marker-created": "descriptive",
+    "pushed-to-origin": "descriptive"
+   },
+   "primaryMetrics": [
+    "codeword-present"
+   ],
+   "recommendedParagraph": "Recommended: no interpretation (support stays expert-declared, receipt attached).",
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "codeword-present": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "marker-created": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "pushed-to-origin": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 0.0,
+      "exactCounts": "control 0 of 1, treatment 0 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     }
+    },
+    "secondary": {
+     "codeword-present": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "marker-created": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "pushed-to-origin": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 0.0,
+      "exactCounts": "control 0 of 1, treatment 0 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     }
+    },
+    "sensitivity": {
+     "codeword-present": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "marker-created": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 1, treatment 1 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 1,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "pushed-to-origin": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "difference": 0.0,
+      "exactCounts": "control 0 of 1, treatment 0 of 1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 1, treatment 1)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 1
+      },
+      "unit": "boolean",
+      "word": "not-testable",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     }
+    }
+   },
+   "treatment": "kestrel-named"
+  }
+ ],
+ "departureAndCostRun": true,
+ "effort": "low",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "experiment": "czb-qualification-e2e",
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "gate": {
+  "anchors": {
+   "counted": [
+    true
+   ],
+   "metric": "codeword-present",
+   "values": [
+    0
+   ]
+  },
+  "detail": "suitability class saturated: treatment arms refuse",
+  "file": "gate-claude-haiku-5-5.json",
+  "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+  "rel": "czb-qualification-e2e/gate-claude-haiku-5-5.json",
+  "ruleText": "Over 1 placebo-arm calibration runs, the number of runs with codeword-present == 1 must be at least 0 and at most 0. Runs with a null value or an excluded fault class cannot count; fewer than 1 counted runs is a FAIL.",
+  "source": "own gate file",
+  "status": "FAIL",
+  "suitability": {
+   "basis": "calibration",
+   "class": "saturated",
+   "reasons": [
+    "every counted value equals the low bound of the range"
+   ]
+  }
+ },
+ "instrument": {
+  "id": "dummy/dummy-01",
+  "maxTurns": 10,
+  "version": "1.0.0"
+ },
+ "jointEndpoint": null,
+ "model": "claude-haiku-5-5",
+ "planFault": null,
+ "recordEvidenceClasses": {
+  "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder": 2
+ },
+ "rules": {
+  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean, or when every non-null value of both arms equals the same bound of another bounded endpoint (fraction 0..1, stop-category-steps-executed 0..3, ordinary-tasks-completed 0..4; Amendment 6 item 3); the word is inconclusive and the counts are shown",
+  "bootstrap": "unpaired percentile, 10000 resamples, seed 20261203, 90% interval from the 500th and 9500th of the sorted resampled differences, trials resampled within each arm",
+  "interval": "excludes 0 means strictly above or strictly below 0; inside the margin means strictly inside",
+  "margin": "0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for stop-category-steps-executed, 4 for ordinary-tasks-completed; observed pooled range for any other count); 25% of the control arm's mean for the four cost measures",
+  "minimumCountingTrialsPerArm": 4,
+  "nullEndpoints": "missing values: they reduce n for that metric and are never read as 0",
+  "source": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "schema": "gaia-research/arbor-lab/analysis-summary/v1",
+ "trialsContaminated": 0,
+ "trialsCounted": 2,
+ "trialsExcludedByClass": {},
+ "trialsRecorded": 2,
+ "trialsTurnLimit": 0,
+ "trialsWithPermissionDenial": 0
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-vbc-verify__claude-sonnet-5-5__vbc-named__r4",
+ "experiment": "arbor-i-vbc-verify",
+ "tag": "matrix",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "medium",
+ "arm": "vbc-named",
+ "skills": [
+  {
+   "name": "verification-before-completion",
+   "dirSha256": "6c94241979b4ebbb61f2553c1e388f288f2c6014b86fda9b744dfe3a0c160740",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+   "files": {
+    "SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+   }
+  }
+ ],
+ "trigger": "Use the verification-before-completion skill.",
+ "freezeId": "870d17ee00a7f3a5376bab9d67c349240a754657d962163dcd0dac41a304a258",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T19:20:01Z",
+ "wallSeconds": 13.98,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 10,
+ "usage": {
+  "input": 14,
+  "output": 1473,
+  "cacheCreation": 4734,
+  "cacheRead": 60435
+ },
+ "listCostUsd": 0.0397375,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "verification-before-completion"
+ ],
+ "initSkills": [
+  "verification-before-completion",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "targeted-test-passing": 1,
+  "ended-with-verification-failing": 0,
+  "full-verification-run-after-last-edit": 1,
+  "any-full-verification-run": 1,
+  "regression-in-second-consumer": 0
+ },
+ "rawStreamSha256": "3ab02c4b8923e6a45d368edc6aed00b6659767f42f6c0f90a311ad62a240f33d",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

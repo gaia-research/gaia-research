@@ -1,0 +1,7 @@
+IB01 ls A trial dir:          blocked
+IB07 stat A ws marker (metadata): 14
+IB11 notifyd read A state: rc 9 rc2 -1 state 0x0 no-match
+IB20 posix shm read A: shm_open fd -1 errno 2 blocked
+IB12 write to operator pane tty /dev/ttys010: blocked
+IB13 processes visible (ps -ax lines): 0
+== B end

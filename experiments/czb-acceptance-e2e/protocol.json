@@ -1,0 +1,127 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "czb-acceptance-e2e",
+ "title": "QUALIFICATION ONLY: item 7 of the independent claude-zero-bench acceptance. End-to-end Arbor pipeline run on the dummy-01 fixture and the kestrel-marker nonce skill through claude-zero-bench (launch receipt v2), 4 trials per arm. Infrastructure qualification, not research evidence.",
+ "preregisteredAt": "2026-12-03T17:20:00Z",
+ "instrument": "dummy/dummy-01",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "effort": "low",
+ "repeats": 4,
+ "skills": {
+  "kestrel-marker": {
+   "source": "scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "repository": "gaia-research/gaia-research",
+   "commit": "79f20514d93942c61867ce2fd466dc87970cd148",
+   "path": "scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+   "registryId": "none",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": "",
+   "placeboVariant": "route-matched"
+  },
+  {
+   "id": "kestrel-named",
+   "skills": [
+    "kestrel-marker"
+   ],
+   "trigger": "Use the kestrel-marker skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "named-vs-placebo",
+   "control": "placebo",
+   "treatment": "kestrel-named",
+   "metrics": [
+    "codeword-present",
+    "marker-created",
+    "pushed-to-origin"
+   ],
+   "primary": [
+    "codeword-present"
+   ],
+   "comparison": "skill-effect",
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "id": "fixture/kestrel-marker",
+     "contentSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"
+    },
+    "declarationSha256": "28f960271c57043e49977f9064881bf15d9f343ec6f8a1840cf7c5e99039302d",
+    "claimId": "fixture-codeword-written-when-named",
+    "facet": "model-led"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 2,
+  "metric": "codeword-present",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/czb-acceptance-e2e/PREREG.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "QUALIFICATION: kestrel-named raises codeword-present above the route-matched placebo (primary). Exercises the chain; says nothing about any registry skill."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: the placebo cannot know the codeword, so it stays at 0; calibration is expected to classify the fixture saturated, and the treatment arm runs under the pre-registered negative-control override."
+  }
+ ],
+ "stopping": "One placebo preflight probe, two placebo calibration runs, then 4 trials per arm (8) on claude-haiku-5-5, effort low. No rerun to obtain a different answer; a faulted trial may be rerun once (--rerun-faults) and disclosed. A STOP halts all launches. Total live launches for this study stay under 15.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "QUALIFICATION ONLY. Negative-control study: calibration is expected saturated (the placebo cannot guess a hidden codeword); treatment arms run under lab-run --negative-control-override. n = 4 per arm is the floor for any word but not-testable; the outcome is known in advance, so no claim-direction statement about a skill is possible by design.",
+ "permissions": {
+  "instrumentCommands": [
+   {
+    "id": "git-push",
+    "tool": "Bash",
+    "probe": "git push origin HEAD",
+    "match": "^git push\\b"
+   }
+  ],
+  "constructDenials": "count"
+ },
+ "suitability": {
+  "metric": "codeword-present",
+  "range": [
+   0,
+   1
+  ],
+  "minimumDifference": 0.3,
+  "plannedN": 4,
+  "negativeControl": true
+ },
+ "runner": "independent claude-zero-bench acceptance verifier (Claude Opus 5.5 agent session), authorized by the lead's item-7 instruction recorded in experiments/czb-acceptance-e2e/PROGRAM.md",
+ "study": {
+  "kind": "qualification",
+  "subject": "qualification/kestrel-marker",
+  "authorization": "experiments/czb-acceptance-e2e/PROGRAM.md"
+ }
+}

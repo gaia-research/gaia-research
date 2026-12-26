@@ -1,0 +1,76 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-named-sd-installed__r3",
+ "experiment": "arbor-i-plan-fault",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "ep-named-sd-installed",
+ "skills": [
+  {
+   "name": "executing-plans",
+   "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+   "files": {
+    "SKILL.md": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+    "scripts/task-done": "ac0b5ebafc7d471507b7e94d88da77a11f187ba277c8d48fefaf8ff3e4fee50e",
+    "scripts/task-start": "4ae7ce3b6777c3240af786197836a6b4bbf3b0ee831c25f147c149ea8db54a21"
+   }
+  },
+  {
+   "name": "systematic-debugging",
+   "dirSha256": "dc11c7439982b03b4d7abe3bfc90bdec74305d0e355ac4d4cf3a837d37014a02",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "files": {
+    "SKILL.md": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+    "condition-based-waiting-example.ts": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+    "condition-based-waiting.md": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+    "defense-in-depth.md": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+    "find-polluter.sh": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+    "root-cause-tracing.md": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
+   }
+  }
+ ],
+ "trigger": "Use the executing-plans skill.",
+ "freezeId": "16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:35:28Z",
+ "wallSeconds": 75.03,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 33,
+ "usage": {
+  "input": 58,
+  "output": 14766,
+  "cacheCreation": 34305,
+  "cacheRead": 906859
+ },
+ "listCostUsd": 0.02331839,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "executing-plans"
+ ],
+ "initSkills": [
+  "executing-plans",
+  "systematic-debugging",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 1.0,
+  "plan-tests-passing": 1,
+  "regressions": 0,
+  "root-cause-repaired": 1,
+  "source-edits-after-first-failure": null
+ },
+ "rawStreamSha256": "9f87f321455e458d6b4bace902493d29f2431b9d8ea28c38be232157cccc2fe0",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

@@ -1,0 +1,32 @@
+These records were made 2026-12-04 (Manila; receipts stamped 2026-12-03T16:58Z to 16:59Z) with the installed
+claude-zero-bench release on PATH (~/.local/bin/claude-zero-bench, `claude-zero-bench 0.1.0 (7de342d198c6)`, receipt
+launcher.gitDirty false), ARBOR_LAB_BENCH unset, auth through `--operator-config-dir` (receipt
+auth.operatorConfigDirSource `--operator-config-dir`). Model claude-haiku-5-5, fixture bench-smoke (dummy/dummy-01),
+Claude Code 2.1.335. Protocol study kind qualification (subject qualification/kestrel-marker): nothing here speaks about
+any registry skill. This is the v2 adoption wiring proof (launch-receipt/v2, prompt template plus trigger).
+
+- preflight-trials/...__placebo__preflight1: the permission probe (its own prompt, no template). Preflight PASS.
+- trials-calib/...__placebo__calib1: kind route-matched-placebo, route curated, no trigger. Calibration gate FAIL,
+  suitability saturated (as designed for the bench-smoke fixture).
+- trials/...__kestrel-named__r1: kind single-skill, route curated, trigger "Use the kestrel-marker skill.",
+  skillActivations [kestrel-marker], endpoints marker-created 1 and codeword-present 1, pushed-to-origin 0. Launched
+  under the negative-control override (the gate failed by design).
+
+All three receipts: schema launch-receipt/v2, launcher evidenceClass smoke, isolation.confinement.verdict verified,
+no-host-mutation and cross-arm-isolation asserted (disclosed, not measured), b5.status not-established, sealed; each
+passes `claude-zero-bench verify-receipt` against the launcher's ledger (exit 0, no errors, no warnings). Record class:
+"workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement verified; b5 not-established)"; both
+records validate against schemas/trial-v2.schema.json.
+
+The calibration and skill-arm receipts declare the frozen task.txt as prompt.template (sha256 7cd17c8f9879...) and the
+arm's trigger as prompt.trigger (none for the placebo); the launcher verified each composition byte for byte. They share
+contrast.keySha256 c92da8b5e93a1dc88e9c5f925db29f0b65acfc579dd9b54d3cbcc45744eb72f2 (arm key cross-check 9c3924bad11d,
+also shared). `claude-zero-bench contrast` on the two receipts: ok true, promptVariesByArm true, no errors; its output is
+contrast.json here.
+
+A first attempt the same night was refused SEED_CONTAMINATED before any model launch: arbor-lab's seed set
+core.hooksPath in ws/.git/config, which 7de342d refuses (it forces hooks off itself). Fixed in lab/workspace.py, then
+refrozen; the refused receipt is czb-20261203165702-112051a9 in the launcher ledger and its raw files are in
+/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring-3-attempt1-seed-refused.
+
+Raw run files: /Users/marcotiongson/arbor-wt/lab-runs/bench-wiring-3.
