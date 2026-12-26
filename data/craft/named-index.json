@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-26",
   "skills": {
     "pytest-patterns": {
       "c": "0xdarkmatter",
@@ -14,6 +14,13 @@
       "d": "Extracts complete design systems, Tailwind configs, and Figma variables from any live URL.",
       "g": "design-system-extraction",
       "lvl": "2★"
+    },
+    "visualize": {
+      "c": "aaryan1524",
+      "t": "Visualize",
+      "d": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow an",
+      "g": "interactive-mechanism-illustration",
+      "lvl": "3★"
     },
     "agent-skills": {
       "c": "addy-osmani",
@@ -309,6 +316,13 @@
       "g": "browser-control",
       "lvl": "2★"
     },
+    "sprite-stacking": {
+      "c": "danielwh2",
+      "t": "Sprite Stacking",
+      "d": "Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip, checks it, and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone asks to \"mak",
+      "g": "layered-sprite-construction",
+      "lvl": "3★"
+    },
     "ponytail": {
       "c": "dietrichgebert",
       "t": "Ponytail",
@@ -434,6 +448,34 @@
       "d": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, m",
       "g": "code-generation",
       "lvl": "4★"
+    },
+    "captions": {
+      "c": "fahniazz",
+      "t": "Captions",
+      "d": "Make word-synced captions for a short as a SEPARATE green-screen clip (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear of the YouTube Shorts U",
+      "g": "video-captions",
+      "lvl": "4★"
+    },
+    "cartoon-3d-short": {
+      "c": "fahniazz",
+      "t": "Cartoon 3D Short",
+      "d": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries i",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "minecraft-shorts": {
+      "c": "fahniazz",
+      "t": "Minecraft Shorts",
+      "d": "Writes 30-60 second Minecraft short scripts (English and Indonesian narration, fact check, in-game test list, footage prep) from three proven formulas: rule-collision tests, a how-you-built-X evolution ladder and a how-to-stop-X defence cascade; optionally rec",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "minecraft-story": {
+      "c": "fahniazz",
+      "t": "Minecraft Story",
+      "d": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated s",
+      "g": "video-composition",
+      "lvl": "3★"
     },
     "attendees": {
       "c": "favorchurch",
@@ -2066,6 +2108,13 @@
       "g": "task-depth-enforcement",
       "lvl": "3★"
     },
+    "antialgorithm": {
+      "c": "mankidev",
+      "t": "Antialgorithm",
+      "d": "'Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titl",
+      "g": "creative-divergence",
+      "lvl": "4★"
+    },
     "nielsen-heuristics-audit": {
       "c": "martin-stepanoski",
       "t": "The Ten Laws of Sight",
@@ -2408,6 +2457,13 @@
       "d": "Analyzes the Gaia skill dependency graph to surface orphaned nodes, missing prerequisites, and structural inconsistencies — producing a prioritized list of graph fixes needed.",
       "g": "graph-driven-issue-triage",
       "lvl": "2★"
+    },
+    "explainer": {
+      "c": "mizchi",
+      "t": "Explainer",
+      "d": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D",
+      "g": "verified-adaptive-explanation",
+      "lvl": "3★"
     },
     "context-mode": {
       "c": "mksglu",
@@ -3060,6 +3116,13 @@
       "g": "career-operations",
       "lvl": "2★"
     },
+    "scrolltide-ai-studio": {
+      "c": "scrolltide",
+      "t": "Scrolltide AI Studio",
+      "d": "Build scroll-driven websites (pinned scroll films, layered parallax scenes, paths that draw themselves, sideways reels) starting from the complete source of real Scrolltide builds, styled by Scrolltide's measured house style, and checked with screenshots at sc",
+      "g": "scroll-world",
+      "lvl": "3★"
+    },
     "ai-dev-jobs-mcp": {
       "c": "sickn33",
       "t": "ai-dev-jobs-mcp",
@@ -3179,6 +3242,13 @@
       "g": "code-review-pipeline",
       "lvl": "3★"
     },
+    "verify": {
+      "c": "timini",
+      "t": "Verify",
+      "d": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence i",
+      "g": "mutation-based-test-adequacy",
+      "lvl": "1★"
+    },
     "trail-code": {
       "c": "trailhq",
       "t": "Graft",
@@ -3253,6 +3323,7 @@
   "slugToContributor": {
     "pytest-patterns": "0xdarkmatter",
     "design-extract": "Manavarya09",
+    "visualize": "aaryan1524",
     "agent-skills": "addy-osmani",
     "api-and-interface-design": "addy-osmani",
     "browser-testing-with-devtools": "addy-osmani",
@@ -3295,6 +3366,7 @@
     "diagram-design": "cathrynlavery",
     "product-design-harness": "cis2042",
     "ego-browser": "citrolabs",
+    "sprite-stacking": "danielwh2",
     "ponytail": "dietrichgebert",
     "agent-fusion": "disler",
     "auto-review": "disler",
@@ -3313,6 +3385,10 @@
     "prototype": "emilkowalski",
     "review-animations": "emilkowalski",
     "write-swift": "emilkowalski",
+    "captions": "fahniazz",
+    "cartoon-3d-short": "fahniazz",
+    "minecraft-shorts": "fahniazz",
+    "minecraft-story": "fahniazz",
     "attendees": "favorchurch",
     "count-checkin-by-church": "favorchurch",
     "export-attendees": "favorchurch",
@@ -3546,6 +3622,7 @@
     "stitch-skill": "leonxlnx",
     "taste-skill": "leonxlnx",
     "unlazy": "leonxlnx",
+    "antialgorithm": "mankidev",
     "nielsen-heuristics-audit": "martin-stepanoski",
     "ask-matt": "mattpocock",
     "code-review": "mattpocock",
@@ -3595,6 +3672,7 @@
     "gaia-preview": "mbtiongson1",
     "gaia-triage": "mbtiongson1",
     "graphify-triage": "mbtiongson1",
+    "explainer": "mizchi",
     "context-mode": "mksglu",
     "last30days": "mvanhorn",
     "scroll-craft": "nateherkai",
@@ -3688,6 +3766,7 @@
     "worker-integration": "ruvnet",
     "graphify": "safishamsi",
     "career-ops": "santifer",
+    "scrolltide-ai-studio": "scrolltide",
     "ai-dev-jobs-mcp": "sickn33",
     "mcp-builder": "sickn33",
     "n8n-mcp-tools-expert": "sickn33",
@@ -3705,6 +3784,7 @@
     "takeover": "t3dotgg",
     "tstack": "t3dotgg",
     "qt-qml-review": "theqtcompanyrnd",
+    "verify": "timini",
     "trail-code": "trailhq",
     "unittest-generator": "upsonic",
     "find-skills": "vercel",
