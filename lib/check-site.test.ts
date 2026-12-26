@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { createServer, type RequestListener, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkSite, MAX_RATE, sitemapPages } from '../scripts/check-site.mjs';
 
 const PAGE = '<!DOCTYPE html><html><body>fine</body></html>';
@@ -85,6 +85,19 @@ describe('checkSite', () => {
       '/hangs': 'no answer in 1s',
       '/drops': expect.any(String),
     });
+  });
+
+  it('counts a request that failed without an error code as a failure', async () => {
+    const s = await site(['/', '/refused']);
+    const real = globalThis.fetch;
+    // What Node reports when a proxy refuses the connection.
+    const refused = new TypeError('fetch failed', { cause: Object.assign(new Error('Request was cancelled.'), { code: 0 }) });
+    const spy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation((url, init) => (String(url).endsWith('/refused') ? Promise.reject(refused) : real(url, init)));
+    const { failures } = await checkSite(s.url, fast);
+    spy.mockRestore();
+    expect(failures).toEqual([{ url: `${s.url}/refused`, problem: 'Request was cancelled.' }]);
   });
 
   it('fails when the sitemap is missing or empty', async () => {

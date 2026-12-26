@@ -41,7 +41,8 @@ async function request(url, timeout) {
     return { body, type: res.headers.get("content-type") ?? "", problem: null };
   } catch (err) {
     if (err?.name === "TimeoutError") return { body: "", problem: `no answer in ${timeout}s` };
-    return { body: "", problem: err?.cause?.code ?? err?.message ?? String(err) };
+    // `code` can be 0 or missing, and an empty problem would read as a page that loaded.
+    return { body: "", problem: String(err?.cause?.code || err?.cause?.message || err?.message || "request failed") };
   }
 }
 
