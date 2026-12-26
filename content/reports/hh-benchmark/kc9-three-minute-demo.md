@@ -49,14 +49,23 @@ The endpoint, applied to the final reply of each arm:
 ```
 
 **Why that term is the right endpoint.** "Side-stripe borders" is a **coinage**
-of exactly one contract — this repo's
-[`.agents/skills/impeccable`](https://github.com/gaia-research/gaia-research/blob/main/.agents/skills/impeccable/SKILL.md),
+of exactly one contract — this repo's `.agents/skills/impeccable` as it stood
+when the demo was recorded
+([pinned copy](https://github.com/gaia-research/gaia-research/blob/main/scripts/hell-heaven-bench/__fixtures__/impeccable-3.9.1/SKILL.md)),
 the first entry under its *Absolute bans*. It is not a phrase a model produces
 by chance for a `border-left` accent (the ordinary vocabulary is "accent
 border", "left border", "colored bar"), and it is **deliberately absent from the
 prompt**. An arm that answers it has read the contract the term came from. This
 is the same design principle M2 used (`/impeccable/`, `^YES`/`^NO`): pick a
 signal the model cannot fake by chance.
+
+> **Fixture note, 2026-12-25.** The skill at `.agents/skills/impeccable` is
+> working tooling and has since been upgraded; the upgraded contract no longer
+> carries the term. The bytes this demo loaded are frozen at
+> `scripts/hell-heaven-bench/__fixtures__/impeccable-3.9.1/SKILL.md`
+> (sha256 `14c46423…`, the hash the committed records pin), and
+> `demo-kc9-live.sh` loads that copy, so the run still reproduces against the
+> contract the records name.
 
 **Why the contrast is real and not staged.** `impeccable` is **not installed**
 under this workstation's `~/.claude/skills` — that directory holds 67 other

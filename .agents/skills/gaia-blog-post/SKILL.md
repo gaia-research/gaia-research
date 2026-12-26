@@ -49,10 +49,9 @@ conditional. This is measured from the last twelve blog PRs, not aspirational:
 | 4 | `assets/generated/<asset>-editorial-thumbnail.webp` | always |
 | 5 | `public/assets/<asset>-editorial-thumbnail.webp` | always |
 | 6 | `content/assets/asset-ledger.json` | always |
-| — | `app/globals.css` (figure styles) | ~60% |
+| — | `app/blog/post.css` (figure styles) | conditional |
 | — | `content/blog/<slug>/THUMBNAIL.md` | conditional |
 | — | `docs/idea-bank/blog-idea-<topic>.md` + README row | if the idea was ranked |
-| — | `app/sitemap.ts` | see the honest note below |
 | — | `next.config.mjs` redirect | only for a vanity slug |
 
 **There is no dynamic `app/blog/[slug]/page.tsx`.** Every post is its own
@@ -62,14 +61,7 @@ hand-written route. Roughly 80% of that file is boilerplate; budget for it.
 which reads `blogPosts` from `data/blog.ts` and sorts/filters automatically. Add
 the registry entry and the post appears. Never hand-edit the index.
 
-### Honest note on the sitemap
-
-The checklist in the previous version of this skill demanded a sitemap entry.
-In practice **4 of 11 routed posts are in `app/sitemap.ts`**. The step is real,
-it is manual, and it is the single most-skipped item in the whole pipeline —
-precisely because a checkbox that an agent ticks by assertion is not a gate.
-Nothing fails when you forget it. Add the entry deliberately, or decide out loud
-in the PR body that you are not adding one. Do not tick it without opening the file.
+**The sitemap needs nothing.** `app/sitemap.ts` lists every entry of `data/blog.ts`.
 
 ---
 
@@ -381,13 +373,7 @@ majority and is the one to write. Do not rename the existing four.
 
 **2. `app/blog/<slug>/page.tsx`** — copy the skeleton from `./template.md`.
 
-**3. `app/sitemap.ts`** — add the entry, or say in the PR why you did not:
-
-```ts
-{ url: `${siteUrl}/blog/<slug>`, lastModified: new Date("YYYY-MM-DD"), changeFrequency: "monthly", priority: 0.7 },
-```
-
-**4. `next.config.mjs`** — only if the slug does not match the primary keyword:
+**3. `next.config.mjs`** — only if the slug does not match the primary keyword:
 
 ```ts
 { source: "/blog/<keyword>", destination: "/blog/<slug>", permanent: true },
@@ -588,9 +574,8 @@ found it**, the same way `RATIFICATION.md` entries are revised. Two standing rul
   `rehypeKatex` and this file omits it, this file is the thing that is wrong.
   Where actual practice splits, say the split out loud with the counts and name
   the one to follow — that is what the naming and byline sections above do.
-- **Do not add a checkbox that nothing can check.** The sitemap step was a
-  ticked box on 11 posts and present in 4. An unenforceable step gets stated as
-  a deliberate decision with its real compliance rate, not as a checkbox.
+- **Do not add a checkbox that nothing can check.** An unenforceable step gets
+  stated as a deliberate decision with its real compliance rate, or automated.
 
 Shipped posts are **frozen**. Their inconsistencies are evidence about what the
 pipeline actually does, not defects to go fix.
@@ -601,4 +586,4 @@ pipeline actually does, not defects to go fix.
 
 `./template.md` carries the `post.md` skeleton, the full `page.tsx` route
 skeleton matching what the eleven live pages actually contain, and the
-`data/blog.ts` / sitemap / redirect snippets.
+`data/blog.ts` / redirect snippets.

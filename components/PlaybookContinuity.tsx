@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
 
 export interface ContinuityItem {
   ask: string;
@@ -62,15 +63,7 @@ export default function PlaybookContinuity({ items }: { items: readonly Continui
             <span className="apc-session">S{i + 1}</span>
             <span className="apc-ask">{item.ask}</span>
             <span className="apc-state">
-              {withPlaybook ? (
-                <>
-                  <b aria-hidden="true">✓</b> {item.src}
-                </>
-              ) : (
-                <>
-                  <b aria-hidden="true">?</b> Asks you again
-                </>
-              )}
+              {withPlaybook ? <><Icon name="check" /> {item.src}</> : <><b aria-hidden="true">?</b> Asks you again</>}
             </span>
           </li>
         ))}

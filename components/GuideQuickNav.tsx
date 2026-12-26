@@ -2,13 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const quickLinks = [
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+const quickLinks: NavLink[] = [
   { label: "Start here", href: "#start-here-the-short-version" },
   { label: "Decision ladder (A–E)", href: "#the-coordination-decision-framework" },
   { label: "Agent contract", href: "#agent-consumable-assessment-contract" },
 ];
 
-const moreGroups = [
+const moreGroups: { label: string; links: NavLink[] }[] = [
   {
     label: "Economics & architecture",
     links: [
@@ -36,7 +41,7 @@ const moreGroups = [
 
 export default function GuideQuickNav() {
   const moreRef = useRef<HTMLDetailsElement>(null);
-  const [currentSection, setCurrentSection] = useState<{ id: string; title: string } | null>(null);
+  const [current, setCurrent] = useState<{ id: string; title: string } | null>(null);
 
   useEffect(() => {
     const headings = Array.from(document.querySelectorAll<HTMLElement>(".report-body h2[id]"));
@@ -47,10 +52,9 @@ export default function GuideQuickNav() {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        const passed = headings.filter((heading) => heading.getBoundingClientRect().top <= 120);
-        const active = passed[passed.length - 1] ?? headings[0];
+        const active = headings.findLast((heading) => heading.getBoundingClientRect().top <= 120) ?? headings[0];
         const next = { id: active.id, title: active.textContent?.trim() ?? active.id };
-        setCurrentSection((previous) => previous?.id === next.id ? previous : next);
+        setCurrent((previous) => previous?.id === next.id ? previous : next);
       });
     };
 
@@ -64,104 +68,51 @@ export default function GuideQuickNav() {
     };
   }, []);
 
-  const isActive = (href: string) => {
-    if (!href.startsWith("#")) return false;
-    const target = href.slice(1);
-    return currentSection?.id === target;
-  };
-
-  const closeMore = () => {
+  const close = () => {
     if (moreRef.current) moreRef.current.open = false;
   };
 
+  const link = ({ href, label }: NavLink) => (
+    <a key={href} href={href} aria-current={href === `#${current?.id}` ? "location" : undefined} onClick={close}>
+      {label}
+    </a>
+  );
+
   return (
     <nav className="guide-quick-nav" aria-label="Table of contents">
-      {/* Mobile view (< 1024px) */}
+      {/* Below 1024px: one bar under the header. */}
       <div className="guide-quick-nav-mobile">
         <span className="guide-quick-nav-label">Jump to</span>
-        {quickLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            aria-current={isActive(link.href) ? "location" : undefined}
-            onClick={closeMore}
-          >
-            {link.label}
-          </a>
-        ))}
+        {quickLinks.map(link)}
         <details ref={moreRef} className="guide-quick-nav-more">
           <summary>More sections</summary>
           <div className="guide-quick-nav-more-links">
-            {moreGroups.map((group) => (
-              <div key={group.label} className="guide-quick-nav-group" role="group" aria-label={group.label}>
-                <span className="guide-quick-nav-group-label">{group.label}</span>
-                {group.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    aria-current={isActive(link.href) ? "location" : undefined}
-                    onClick={closeMore}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+            {moreGroups.map(({ label, links }) => (
+              <div key={label} className="guide-quick-nav-group" role="group" aria-label={label}>
+                <span className="guide-quick-nav-group-label">{label}</span>
+                {links.map(link)}
               </div>
             ))}
           </div>
         </details>
-        {currentSection ? (
-          <span className="guide-quick-nav-current" title={currentSection.title}>
-            <span className="sr-only">Current section: </span>{currentSection.title}
+        {current && (
+          <span className="guide-quick-nav-current" title={current.title}>
+            <span className="sr-only">Current section: </span>{current.title}
           </span>
-        ) : null}
+        )}
       </div>
 
-      {/* Desktop view (>= 1024px) */}
+      {/* From 1024px: a list beside the text. */}
       <div className="guide-quick-nav-desktop">
-        <div className="guide-quick-nav-desktop-head">
-          <span className="guide-quick-nav-desktop-title">On this page</span>
-        </div>
-        <div className="guide-quick-nav-desktop-body">
-          <div className="guide-desktop-group">
-            <span className="guide-desktop-group-title">Overview</span>
+        <p className="guide-quick-nav-desktop-title">On this page</p>
+        {[{ label: "Overview", links: quickLinks }, ...moreGroups].map(({ label, links }) => (
+          <div key={label}>
+            <p className="guide-desktop-group-title">{label}</p>
             <ul className="guide-desktop-list">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    aria-current={isActive(link.href) ? "location" : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {links.map((item) => <li key={item.href}>{link(item)}</li>)}
             </ul>
           </div>
-
-          {moreGroups.map((group) => (
-            <div key={group.label} className="guide-desktop-group">
-              <span className="guide-desktop-group-title">{group.label}</span>
-              <ul className="guide-desktop-list">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      aria-current={isActive(link.href) ? "location" : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        {currentSection ? (
-          <div className="guide-desktop-current">
-            <span className="guide-desktop-current-dot" aria-hidden="true" />
-            <span className="guide-desktop-current-text">{currentSection.title}</span>
-          </div>
-        ) : null}
+        ))}
       </div>
     </nav>
   );
