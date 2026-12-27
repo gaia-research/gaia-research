@@ -22,8 +22,10 @@
  * shot at the same promotion for paraphrased names ("Scraping the Web" → web-scraper)
  * before the result is finally left as plain emergent.
  *
- * Results are cached forever in Cloudflare KV keyed by an order-independent
- * `pairKey(a, b)`, so the first discoverer's answer becomes canon for that pair.
+ * Results are stored in Cloudflare KV without an expiry, keyed by an
+ * order-independent `pairKey(a, b)`. For a pair the registry knows, the current
+ * registry result replaces a stored one that differs. For every other pair the
+ * first discoverer's answer stays canon.
  *
  * ── Design guarantees ──────────────────────────────────────────────────────
  *  • NEVER 500s on LLM problems. A malformed / refused / missing model response
@@ -526,8 +528,11 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   // ── b. Cache lookup ──────────────────────────────────────────────────────
+  // True when someone fused this pair before, even if that result is outdated.
+  let fusedBefore = false;
   try {
     const cached = await kv.get(key);
+    fusedBefore = Boolean(cached);
     const stored = cached ? (JSON.parse(cached) as StoredFusion) : undefined;
     if (stored && !isOutdated(stored, na, nb)) {
       // Values are stored COMPACT (StoredFusion): minimal fields plus
@@ -763,6 +768,9 @@ export async function POST(request: Request): Promise<Response> {
       }
     }
   }
+
+  // A new result for a pair someone already fused is not a first discovery.
+  if (fusedBefore) result.isFirstDiscovery = false;
 
   // ── d. Persist to KV (fire-and-forget) ───────────────────────────────────
   // Store the COMPACT shape only — minimal fields plus slug/contributor when

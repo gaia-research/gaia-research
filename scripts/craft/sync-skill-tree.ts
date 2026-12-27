@@ -42,8 +42,9 @@
 //     Each file shape: { id, name, type, prerequisites?: string[], ... }
 //   - registry/combinations.md — markdown table of fusion recipes (unchanged
 //     shape). We copy whatever it lists. An upstream bug left it without rows
-//     after the Yggdrasil II migration (fixed by gaia-skill-tree #2789), so an
-//     empty table is accepted, but it is not the intended state.
+//     after the Yggdrasil II migration (fixed by gaia-skill-tree #2789, which
+//     reaches the tree's main with #2797), so an empty table is accepted, but
+//     it is not the intended state.
 //     The gate in assertRegistryShape() accepts either source (>= 30 rows OR
 //     >= 30 fusion nodes with inline prereqs), so it holds in both cases.
 //   - registry/named/<contributor>/<slug>.md — THE authoritative named-skill

@@ -12,15 +12,17 @@
  * The fuse route asks findRecipe first and findDerivedRecipe second.
  *
  * data/craft follows whatever gaia-skill-tree has. An upstream bug left the table
- * without rows for a while (fixed by gaia-skill-tree #2789), so these tests must
- * pass both with an empty table and with a filled one. Do not pin a row count or
- * assume either state. The two states themselves are tested on small fixed tables.
+ * without rows for a while (fixed by gaia-skill-tree #2789, which reaches the
+ * tree's main with #2797), so these tests must pass both with an empty table and
+ * with a filled one. Do not pin a row count or assume either state. The two states
+ * themselves are tested on small fixed tables.
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { findRecipe, skillTreeUrl, loadRecipes } from './recipes';
 import { findDerivedRecipe } from './bridges';
-import { lookupNamedSkill } from './named-index';
+import { getAllNamedSkillSlugs, lookupNamedSkill } from './named-index';
+import { loadContributors } from './contributors';
 import { pairKey } from './types';
 import skillsData from '../../data/craft/skills.json';
 
@@ -30,6 +32,18 @@ for (const skill of skillsData as Array<{ id: string; type: string; prerequisite
   if (skill.type !== 'fusion' || skill.prerequisites?.length !== 2) continue;
   const key = pairKey(skill.prerequisites[0], skill.prerequisites[1]);
   fusionsByPair.set(key, [...(fusionsByPair.get(key) ?? []), skill.id]);
+}
+
+/**
+ * How many skills of this contributor are missing from the named index. It keeps
+ * one record per slug, so when two contributors use the same slug, one of them is
+ * left out. The contributor roster still counts both.
+ */
+function missingFromIndex(contributor: string): number {
+  const indexed = getAllNamedSkillSlugs().filter(
+    (slug) => lookupNamedSkill(slug)!.contributor === contributor,
+  );
+  return (loadContributors().contributors[contributor]?.count ?? 0) - indexed.length;
 }
 
 // ---------------------------------------------------------------------------
@@ -150,16 +164,41 @@ describe('registry fusions of two skills', () => {
       const recipe = findRecipe(a, b);
       const result = recipe?.result ?? findDerivedRecipe(a, b);
       expect(result, `${key} gives no result`).toBeDefined();
-      if (fusions.includes(result!)) continue;
+      if (!recipe?.contributor && fusions.includes(result!)) continue;
 
-      // Not the generic skill, so it must be a named skill that implements it.
+      // A named skill must implement the fusion. When the index lists the name
+      // under someone other than the credited contributor, see the next test.
       const named = lookupNamedSkill(result!);
       expect(named, `${key} gives /${result}, which is not a registry skill`).toBeDefined();
-      // The index keeps one record per slug. It can only confirm the generic
-      // skill when that record belongs to the contributor the table names.
-      if (recipe?.contributor === named!.contributor) {
+      if (!recipe?.contributor || recipe.contributor === named!.contributor) {
         expect(fusions, `${key} gives /${result}`).toContain(named!.genericSkillRef);
       }
+    }
+  });
+
+  it('every listed skill is credited to a contributor who has it', () => {
+    // contributor -> slugs credited to them that the index lists under someone else
+    const sharedSlugs = new Map<string, Set<string>>();
+    for (const { pairKey: key, result, contributor } of loadRecipes()) {
+      const named = lookupNamedSkill(result);
+      if (!contributor || contributor === named?.contributor) continue;
+      expect(named, `${key} gives /${result}, which is not a registry skill`).toBeDefined();
+      // The indexed skill implements this very fusion, so take the credit as
+      // wrong. No two skills share both a name and a two-skill fusion today; if
+      // that ever happens, the data can be right and this check must be relaxed.
+      expect(
+        fusionsByPair.get(key) ?? [],
+        `${key} credits ${contributor}, but /${result} is by ${named!.contributor}`,
+      ).not.toContain(named!.genericSkillRef);
+      sharedSlugs.set(contributor, (sharedSlugs.get(contributor) ?? new Set()).add(result));
+    }
+    // Otherwise both must have a skill of that name, one of them left out of the
+    // index. If the contributor misses fewer than that, a slug has only one owner.
+    for (const [contributor, slugs] of sharedSlugs) {
+      expect(
+        slugs.size,
+        `${contributor} is credited with ${[...slugs].join(', ')}, listed under someone else`,
+      ).toBeLessThanOrEqual(missingFromIndex(contributor));
     }
   });
 });

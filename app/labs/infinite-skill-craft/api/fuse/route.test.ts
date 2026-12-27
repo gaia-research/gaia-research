@@ -354,6 +354,7 @@ describe('POST /labs/infinite-skill-craft/api/fuse — registry recipes', () => 
     vi.mocked(findRecipe).mockReturnValue(recipeBy(real.contributor));
     withStored(null);
     const data = await fuse('recipe-a', 'recipe-b');
+    expect(data.isFirstDiscovery).toBe(true);
     expect(data.contributor).toBe(real.contributor);
     expect(data.skillTitle).toBe(real.title);
     expect(data.description).toBe(real.description);
@@ -376,13 +377,16 @@ describe('POST /labs/infinite-skill-craft/api/fuse — registry recipes', () => 
     const put = withStored({ ...storedCard, name: '/a-former-result' });
     const data = await fuse('api-call', 'tool-use');
     expect(data.name).toBe(current);
+    expect(data.isFirstDiscovery).toBe(false);
     expect(JSON.parse(put.mock.calls[0][1]).name).toBe(current);
   });
 
   it('replaces a stored result when the registry now credits another contributor', async () => {
     vi.mocked(findRecipe).mockReturnValue(recipeBy('someone-else'));
     withStored({ ...storedCard, name: '/scrape', slug: 'scrape', contributor: 'garrytan' });
-    expect((await fuse('recipe-a', 'recipe-b')).contributor).toBe('someone-else');
+    const data = await fuse('recipe-a', 'recipe-b');
+    expect(data.contributor).toBe('someone-else');
+    expect(data.isFirstDiscovery).toBe(false);
   });
 
   it('serves a stored result that still matches the registry', async () => {
