@@ -368,6 +368,19 @@ function rehydrate(stored: StoredFusion): FusionResult {
 }
 
 /**
+ * True when the registry now gives this pair another result than the stored one.
+ * Stored values never expire, but every sync can change the registry data, and
+ * the registry wins.
+ */
+function isOutdated(stored: StoredFusion, a: string, b: string): boolean {
+  const recipe = findRecipe(a, b);
+  const current = recipe?.result ?? findDerivedRecipe(a, b);
+  if (!current) return false; // Not a registry fusion: nothing to compare with.
+  if (nameToSlug(stored.name) !== nameToSlug(current)) return true;
+  return recipe !== undefined && stored.contributor !== recipe.contributor;
+}
+
+/**
  * Deterministic local mock fusion for when Workers AI is unavailable
  * (localhost / no CF auth). Combines the two slugs into a plausible
  * `/kebab-name` with a canned-but-fun Milim blurb. Always passes the skill
@@ -515,11 +528,12 @@ export async function POST(request: Request): Promise<Response> {
   // ── b. Cache lookup ──────────────────────────────────────────────────────
   try {
     const cached = await kv.get(key);
-    if (cached) {
+    const stored = cached ? (JSON.parse(cached) as StoredFusion) : undefined;
+    if (stored && !isOutdated(stored, na, nb)) {
       // Values are stored COMPACT (StoredFusion): minimal fields plus
       // slug/contributor when canonical. Rehydrate to a full FusionResult and
       // DERIVE skillTreeUrl on read — never store the derivable URL string.
-      const result = rehydrate(JSON.parse(cached) as StoredFusion);
+      const result = rehydrate(stored);
       // A returning player: this is no longer a first discovery.
       result.isFirstDiscovery = false;
       recordFusionEvent(result.tier, true, key, cfCtx);
@@ -542,7 +556,11 @@ export async function POST(request: Request): Promise<Response> {
     }
     // GROUND TRUTH: when the mapped slug is a real named skill, prefer the
     // registry's real title + description over the recipe blurb.
-    const named = recipe.slug ? lookupNamedSkill(recipe.slug) : undefined;
+    // The index keeps one record per slug. If it belongs to someone other than
+    // the contributor this recipe credits, it describes a different skill.
+    const record = recipe.slug ? lookupNamedSkill(recipe.slug) : undefined;
+    const sameSkill = !recipe.contributor || record?.contributor === recipe.contributor;
+    const named = sameSkill ? record : undefined;
     result = {
       name: recipe.result.startsWith('/') ? recipe.result : `/${recipe.result}`,
       emoji: recipe.emoji || '✨',

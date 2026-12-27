@@ -4,13 +4,21 @@
  * Unit tests for the fuse route POST handler.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { POST } from './route';
-import { getAllNamedSkillSlugs } from '@/lib/craft/named-index';
+import { findDerivedRecipe } from '@/lib/craft/bridges';
+import { getAllNamedSkillSlugs, lookupNamedSkill } from '@/lib/craft/named-index';
+import { findRecipe } from '@/lib/craft/recipes';
 
 vi.mock('@opennextjs/cloudflare', () => ({
   getCloudflareContext: vi.fn(),
 }));
+
+// The real lookup, replaceable per test.
+vi.mock('@/lib/craft/recipes', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/lib/craft/recipes')>();
+  return { ...real, findRecipe: vi.fn(real.findRecipe) };
+});
 
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
@@ -290,5 +298,112 @@ describe('POST /labs/infinite-skill-craft/api/fuse', () => {
     expect(data.tier).toBe('emergent');
     expect(data.passesSkillCheck).toBe(false);
     expect(data.experimental).toBe(true);
+  });
+});
+
+describe('POST /labs/infinite-skill-craft/api/fuse — registry recipes', () => {
+  const fuse = async (a: string, b: string) => {
+    const res = await POST(
+      new Request('http://localhost/api/fuse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ a, b }),
+      }),
+    );
+    expect(res.status).toBe(200);
+    return res.json();
+  };
+
+  /**
+   * Gives the route a KV that holds this value (or nothing) for every pair, and
+   * returns the spy for writes. Without a KV the route falls back to a cache file
+   * on disk, which would carry results from one test run to the next.
+   */
+  const withStored = (stored: object | null) => {
+    const put = vi.fn().mockResolvedValue(undefined);
+    const get = vi.fn().mockResolvedValue(stored && JSON.stringify(stored));
+    vi.mocked(getCloudflareContext).mockResolvedValue({
+      env: { CRAFT_KV: { get, put } } as any,
+      cf: {} as any,
+      ctx: { waitUntil: vi.fn() } as any,
+    });
+    return put;
+  };
+
+  const storedCard = { emoji: '✨', blurb: 'b', tier: 'canonical', passesSkillCheck: true };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.mocked(findRecipe).mockReset();
+  });
+
+  const recipeBy = (contributor: string) => ({
+    pairKey: 'recipe-a+recipe-b',
+    result: 'scrape',
+    emoji: '✨',
+    blurb: 'Fuse /recipe-a + /recipe-b to unlock /scrape.',
+    contributor,
+    slug: 'scrape',
+  });
+
+  it('shows the registry title and description of the skill the recipe credits', async () => {
+    const real = lookupNamedSkill('scrape')!;
+    vi.mocked(findRecipe).mockReturnValue(recipeBy(real.contributor));
+    withStored(null);
+    const data = await fuse('recipe-a', 'recipe-b');
+    expect(data.contributor).toBe(real.contributor);
+    expect(data.skillTitle).toBe(real.title);
+    expect(data.description).toBe(real.description);
+  });
+
+  it("does not show another contributor's text when two skills share a name", async () => {
+    const recipe = recipeBy('someone-else');
+    vi.mocked(findRecipe).mockReturnValue(recipe);
+    withStored(null);
+    const data = await fuse('recipe-a', 'recipe-b');
+    expect(data.contributor).toBe('someone-else');
+    expect(data.skillTreeUrl).toContain('/someone-else/scrape');
+    expect(data.skillTitle).toBeUndefined();
+    expect(data.description).toBe(recipe.blurb);
+  });
+
+  it('replaces a stored result when the registry now names another skill', async () => {
+    const recipe = findRecipe('api-call', 'tool-use');
+    const current = `/${recipe?.result ?? findDerivedRecipe('api-call', 'tool-use')}`;
+    const put = withStored({ ...storedCard, name: '/a-former-result' });
+    const data = await fuse('api-call', 'tool-use');
+    expect(data.name).toBe(current);
+    expect(JSON.parse(put.mock.calls[0][1]).name).toBe(current);
+  });
+
+  it('replaces a stored result when the registry now credits another contributor', async () => {
+    vi.mocked(findRecipe).mockReturnValue(recipeBy('someone-else'));
+    withStored({ ...storedCard, name: '/scrape', slug: 'scrape', contributor: 'garrytan' });
+    expect((await fuse('recipe-a', 'recipe-b')).contributor).toBe('someone-else');
+  });
+
+  it('serves a stored result that still matches the registry', async () => {
+    const recipe = findRecipe('api-call', 'tool-use');
+    const name = `/${recipe?.result ?? findDerivedRecipe('api-call', 'tool-use')}`;
+    const put = withStored({
+      ...storedCard,
+      name,
+      blurb: 'the stored blurb',
+      contributor: recipe?.contributor,
+    });
+    const data = await fuse('api-call', 'tool-use');
+    expect(data.blurb).toBe('the stored blurb');
+    expect(data.isFirstDiscovery).toBe(false);
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it('serves a stored result for a pair the registry does not know', async () => {
+    const put = withStored({ ...storedCard, tier: 'emergent', name: '/made-up-by-the-model' });
+    const data = await fuse('unicorn-dust', 'time-travel');
+    expect(data.name).toBe('/made-up-by-the-model');
+    expect(put).not.toHaveBeenCalled();
   });
 });
