@@ -21,7 +21,7 @@
 | Cursor (cursor-agent CLI) | current docs (July 2026, CLI stable); **binary not installed locally** (2026-07-19) | [cursor.com/docs/cli](https://cursor.com/docs/cli/using) |
 | pi (badlogic/pi-mono coding agent) | current docs (July 2026); **0.80.10 local, empirical** (2026-07-19); **0.82.1 local, re-check** (2026-07-29, P1-requantify + argv-order recheck) | [pi coding-agent skills docs](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) + live runs |
 | grok (Grok Build TUI, in harness scope) | **0.2.103 local, empirical** (2026-07-19) | `grok --help`, `grok inspect`, env probes — see grok column notes |
-| Claude Code (newer build) | **2.1.354 — unprobed** (2026-12-22, vendor-documented changelog only; no local run) | [code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog) — skill/plugin loading changes in 2.1.348, 2.1.349, 2.1.353; T9/T9b not re-run since 2.1.216 |
+| Claude Code (vendor changelog) | read up to **2.1.354** (2026-12-22, vendor-documented; no local run for this row) | [code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog) — skill/plugin loading changes in 2.1.348, 2.1.349, 2.1.353. Measured since: T9/T9b on 2.1.318, 2.1.354 and 2.1.356, see the 2026-12-23 re-check below |
 | Antigravity / AGY (app + CLI) | **app v2.42.0 — unprobed** (2026-12-22, vendor-documented changelog only; no local run) | [antigravity.google/docs/changelog](https://antigravity.google/docs/changelog) — no skills-listing change documented for 2026-12-14..17; no matrix column yet |
 
 ## The checked matrix
@@ -571,6 +571,10 @@ Measurements only; this section decides nothing. Each harness was installed into
 prefix and run under a throwaway `HOME` / config home. Full commands and the *Unprobed* list:
 [`docs/evidence/harness-reprobe-2026-12-21/PROBE.md`](https://github.com/gaia-research/gaia-skill-heaven/blob/main/docs/evidence/harness-reprobe-2026-12-21/PROBE.md)
 in `gaia-skill-heaven` (PR #323, issue #322).
+
+The Claude Code skill counts here come from `system:init`. The 2026-12-23 re-check above read the request sent to
+the model instead, which never lists `doctor` or `design`, so its counts with the knob on are lower (1, not 2 or 3).
+The two agree.
 
 | Harness | Version | Cell | Observed | Level |
 |---|---|---|---|---|
