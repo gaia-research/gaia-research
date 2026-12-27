@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, expect, it } from 'vitest';
+import { scripts } from '../package.json';
 
 let build = '';
 afterEach(() => rmSync(build, { recursive: true, force: true }));
@@ -59,4 +60,11 @@ it('fails when there is nothing to check against', () => {
   const none = spawnSync(process.execPath, ['scripts/cache-pages.mjs', build], { encoding: 'utf8' });
   expect(none.stderr).toContain('No prerendered pages');
   expect(none.status).toBe(1);
+});
+
+it('runs in every script that serves or publishes the Worker', () => {
+  expect(scripts.build).toMatch(/^opennextjs-cloudflare build .*&& node scripts\/cache-pages\.mjs$/);
+  const release = Object.entries(scripts).filter(([, command]) => /(opennextjs-cloudflare|wrangler) (preview|dev|deploy|upload|versions)/.test(command));
+  expect(release.map(([name]) => name)).toEqual(['preview', 'deploy', 'upload']);
+  for (const [name, command] of release) expect(command, name).toMatch(/^npm run build && /);
 });
