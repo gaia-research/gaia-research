@@ -1,0 +1,159 @@
+/* MCP ( /mcp ): the notice of a move, in Skill Heaven's colour, then calm documentation. */
+
+.mcp { }
+.mcp .btn-primary { background: var(--violet-deep); border-color: var(--violet-deep); color: var(--paper); }
+.mcp .btn-primary:hover { background: var(--violet-press); }
+.mcp-prompt { color: var(--fg-3, var(--ink-3)); user-select: none; -webkit-user-select: none; }
+
+/* ── The notice ──────────────────────────────────────────────────────────── */
+/* The companion stands in the bottom right corner of the window, so the slip
+   hangs from the top of the sheet and the corner below it stays open. */
+
+.mcp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 21.5rem); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(3.5rem, 6vw, 5.5rem); }
+.mcp-hero .t-display-1 { font-size: clamp(2.4rem, 6vw, 5.75rem); line-height: 1.03; }
+.mcp-hero .t-lede { margin-top: clamp(1.1rem, 2vw, 1.6rem); }
+.mcp-hero-install { display: grid; gap: 1.1rem; margin-top: 1.75rem; max-width: 40rem; }
+.mcp-hero-install .cmd { background: var(--paper); }
+.mcp-newcomer { margin-top: 1.35rem; font: 500 var(--t-form)/1.5 var(--f-form); color: var(--fg-2); }
+.mcp-newcomer .link { display: inline-block; padding-block: 0.7rem; font-weight: 700; }
+
+.mcp-move { position: relative; margin-top: 0.6rem; padding: 1.3rem 1.4rem 1.2rem; border-radius: 2px; box-shadow: var(--lift-sheet); transform: rotate(1.4deg); }
+.mcp-move dl { margin-top: 1rem; border-top: 1.5px solid var(--ink); }
+.mcp-move dl > div { padding: 0.8rem 0 0.85rem; border-bottom: 1px solid var(--line); }
+.mcp-move dl > div:last-child { border-bottom: 0; padding-bottom: 0.2rem; }
+.mcp-move dt { font: 500 var(--t-label)/1.3 var(--f-form); color: var(--fg-3); }
+.mcp-move dd { margin-top: 0.25rem; font: 700 var(--t-form)/1.35 var(--f-form); }
+.mcp-move code { font-size: 0.9375rem; }
+.mcp-move [data-row="old"] code { text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 500; color: var(--fg-2); }
+.mcp-move [data-row="new"] code { font-weight: 700; }
+.mcp-moved { position: absolute; right: 1.1rem; top: 5.2rem; padding: 0.3em 0.65em 0.34em; border-width: 2px; border-color: var(--violet-deep); color: var(--violet-deep); font-size: 1.0625rem; font-weight: 900; transform: rotate(-9deg); animation: mcp-press var(--d-stamp) var(--ease) 0.35s both; }
+@keyframes mcp-press { from { transform: rotate(-9deg) scale(1.5); opacity: 0.35; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+
+@media (max-width: 960px) {
+  .mcp-hero { grid-template-columns: minmax(0, 1fr); }
+  .mcp-move { width: min(100%, 24rem); margin-top: 0; transform: none; }
+}
+
+/* ── Documentation ───────────────────────────────────────────────────────── */
+
+.mcp-section { padding-block: clamp(3.25rem, 6.5vw, 5.75rem); scroll-margin-top: 5.25rem; }
+.mcp .t-display-3 { max-width: 17em; }
+.mcp-head .t-lede { margin-top: 0.9rem; }
+
+/* Before and now, one question to a row. */
+.mcp-diff { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); table-layout: fixed; }
+.mcp-diff thead td { width: 21%; border-bottom: 1.5px solid var(--ink); }
+.mcp-diff thead th { white-space: normal; padding: 0 clamp(1rem, 2.5vw, 2.25rem) 1.1rem 0; }
+.mcp-diff thead th code { display: block; margin: 0.3rem 0 0.7rem; font-weight: 500; font-size: var(--t-label); color: var(--fg-2); overflow-wrap: anywhere; }
+.mcp-diff-name { display: block; font: 900 var(--t-title)/1.25 var(--f-form); color: var(--fg); }
+.mcp-diff .stamp[data-s="dep"] { text-decoration: none; color: var(--fg-2); }
+.mcp-diff [data-side="new"] .stamp { background: var(--violet-deep); border-color: var(--violet-deep); color: var(--paper); }
+.mcp-diff tbody th { padding-block: 1.15rem; font-size: var(--t-form); }
+.mcp-diff tbody td { padding: 1.1rem clamp(1rem, 2.5vw, 2.25rem) 1.15rem 0; font: 400 var(--t-body)/1.55 var(--f-read); }
+.mcp-diff tbody td:last-child { color: var(--fg); }
+@media (max-width: 760px) {
+  .mcp-diff, .mcp-diff tbody { display: block; }
+  .mcp-diff thead tr { display: grid; }
+  .mcp-diff thead { display: block; border-bottom: 1.5px solid var(--ink); }
+  .mcp-diff thead td { display: none; }
+  .mcp-diff thead th { padding: 1rem 0 1.1rem; border-bottom: 0; border-top: 1px solid var(--line); }
+  .mcp-diff tbody tr { display: grid; gap: 0.6rem; padding: 1.15rem 0 1.3rem; border-bottom: 1px solid var(--line); }
+  .mcp-diff tbody th, .mcp-diff tbody td { padding: 0; border: 0; }
+  .mcp-diff tbody th { font-size: 1.0625rem; }
+  .mcp-diff tbody td { position: relative; padding-left: 3.6rem; }
+  .mcp-diff tbody td::before { content: attr(data-label); position: absolute; left: 0; top: 0.2rem; font: 700 var(--t-label)/1.4 var(--f-form); color: var(--fg-3); }
+  .mcp-diff tbody td:last-child::before { color: var(--violet-deep); }
+}
+
+/* Install */
+.mcp-install { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.mcp-methods { min-width: 0; }
+.mcp-tabs [role="tab"]:focus-visible { outline-offset: -3px; }
+.mcp-panel { display: grid; gap: 1.25rem; padding-top: 1.5rem; min-height: 21rem; align-content: start; }
+.mcp-panel > .t-read { max-width: 38em; }
+.mcp-doors { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+.mcp-doors code { font-weight: 500; font-size: var(--t-form); }
+.mcp-steps { counter-reset: mcp-step; display: grid; gap: 1.6rem; }
+.mcp-steps > li { counter-increment: mcp-step; position: relative; display: grid; gap: 0.65rem; padding-left: 2.6rem; min-width: 0; }
+.mcp-steps > li::before { content: counter(mcp-step); position: absolute; left: 0; top: -0.1rem; width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: var(--violet-soft); font: 400 0.8125rem/1 var(--f-title); color: var(--ink); }
+.mcp-steps > li > p { font: 700 var(--t-form)/1.5 var(--f-form); }
+.mcp-steps > li > .cmd + p { margin-top: 0.35rem; }
+.mcp-steps > li > * { min-width: 0; }
+@media (max-width: 1000px) { .mcp-install { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .mcp-panel { min-height: 0; }
+  .mcp-panel .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  /* All three methods stay in view on a phone. */
+  .mcp-tabs { gap: 0; }
+  .mcp-tabs [role="tab"] { flex: 1 1 auto; padding: 0.4rem 0.55rem; font-size: var(--t-label); line-height: 1.25; }
+  .mcp-steps > li { padding-left: 0; }
+  .mcp-steps > li::before { position: static; }
+}
+
+/* ── What a summon does ──────────────────────────────────────────────────── */
+
+.mcp-how { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.mcp-how-copy .t-lede { margin-top: 0.9rem; }
+.mcp-trip { display: grid; margin-top: 1.6rem; border-top: 1.5px solid var(--ink); }
+.mcp-trip li { padding: 0.9rem 0 1rem; border-bottom: 1px solid var(--line); font: 400 var(--t-body)/1.55 var(--f-read); color: var(--fg-2); }
+.mcp-trip b { font: 900 1em/1.3 var(--f-form); color: var(--fg); }
+
+/* Three sheets registered on the same pegs. */
+.mcp-stack { position: relative; width: 100%; max-width: 31rem; margin-inline: auto; padding-right: 11.25rem; }
+.mcp-stack svg { width: 100%; height: auto; overflow: visible; }
+.mcp-plane-sheet { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.mcp-plane[data-plane="agent"] .mcp-plane-sheet { fill: var(--paper); }
+.mcp-plane[data-plane="plugin"] .mcp-plane-sheet { fill: var(--fig-violet-soft); }
+.mcp-plane[data-plane="tree"] .mcp-plane-sheet { fill: var(--night); }
+.mcp-agent-lines { stroke: var(--line); stroke-width: 3; stroke-linecap: round; fill: none; }
+.mcp-tree-lines { stroke: color-mix(in oklab, var(--gold) 55%, var(--night)); stroke-width: 1; fill: none; }
+.mcp-tree-dots { fill: var(--gold); }
+.mcp-reg { stroke: var(--blue-soft); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+.mcp-holes { fill: var(--ink); }
+.mcp-holes.is-night { fill: var(--night-ink); }
+.mcp-leader { stroke: var(--ink); stroke-width: 1; fill: none; }
+.mcp-wire { stroke: var(--violet); stroke-width: 2.5; fill: none; stroke-dasharray: 1; animation: mcp-wire 0.8s var(--ease) 0.3s both; }
+.mcp-wire[data-i="2"] { animation-delay: 0.75s; }
+@keyframes mcp-wire { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.mcp-skill { fill: var(--violet); stroke: var(--paper); stroke-width: 2; }
+.mcp-stack-labels { position: absolute; inset: 0 0 0 auto; width: 11.25rem; }
+.mcp-stack-labels li { position: absolute; left: 0.75rem; right: 0; top: var(--at); transform: translateY(-50%); display: grid; font: 500 var(--t-form)/1.4 var(--f-form); color: var(--fg-2); }
+.mcp-stack-labels b { font: 900 1.0625rem/1.25 var(--f-form); color: var(--fg); }
+.mcp-stack-labels .is-wire code { font-weight: 700; font-size: 1rem; color: var(--violet-deep); }
+
+
+@media (max-width: 1240px) {
+  .mcp-stack-labels li { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+  .mcp-stack-labels b { flex: 1 0 100%; }
+}
+@media (max-width: 900px) {
+  .mcp-how { grid-template-columns: minmax(0, 1fr); }
+  .mcp-how-copy { order: -1; }
+  .mcp-stack { margin-inline: 0; }
+}
+@media (max-width: 480px) {
+  .mcp-stack { padding-right: 8.75rem; }
+  .mcp-stack-labels { width: 8.75rem; }
+  .mcp-stack-labels li { left: 0.5rem; font-size: var(--t-label); }
+  .mcp-stack-labels b { font-size: var(--t-form); }
+}
+
+.mcp-line { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.6rem; border-top: 1.5px solid var(--ink); }
+.mcp-line-note { margin: 0.5rem 0 1.9rem; max-width: 40em; font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2); }
+.mcp-line .line-bands dd { max-width: 19em; }
+
+/* ── Where to go next ────────────────────────────────────────────────────── */
+
+.mcp-next-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 2.25rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(3.5rem, 7vw, 6rem); }
+.mcp-next .t-lede { margin-top: 1.1rem; }
+.mcp-exits { border-top: 1.5px solid var(--ink); }
+.mcp-exits a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.mcp-exits a > span:first-child { display: grid; gap: 0.2rem; font: 400 var(--t-body)/1.5 var(--f-read); color: var(--fg-2); }
+.mcp-exits b { justify-self: start; font: 900 var(--t-title)/1.25 var(--f-form); color: var(--fg); background: linear-gradient(var(--violet), var(--violet)) 0 100% / 0 2px no-repeat; transition: background-size var(--d-2) var(--ease); }
+.mcp-exits a:hover b { background-size: 100% 2px; }
+.mcp-exits .i { width: 1.4rem; height: 1.4rem; color: var(--link); transition: transform var(--d-2) var(--ease); }
+.mcp-exits a:hover .i { transform: translateX(4px); }
+.mcp-exits a[target]:hover .i { transform: translate(3px, -3px); }
+@media (max-width: 900px) { .mcp-next-shell { grid-template-columns: minmax(0, 1fr); align-items: start; } }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
 
 export const DEFAULT_CLAUDE_PROMPT = `Apply the Gaia Research Orchestration Guide to this repository using a strict consent-first workflow. Reading or receiving this prompt is NOT authorization to modify files, edit .claude/settings.json, install tooling, or launch paid multi-agent runs without explicit user approval.
 
@@ -65,25 +66,54 @@ export const DEFAULT_PI_PROMPT = `Apply the Gaia Research Orchestration Guide in
    - Enforce disk-based Pointer Manifests: workers write logs, diffs, and diagnostics to \`/tmp/results/<task-id>.json\` and return ONLY a compact (<200 tokens) JSON receipt (\`task\`, \`status\`, \`durationSec\`, \`verification\`, \`artifacts\`, \`summary\`) so root coordinator context stays under 15,000–20,000 tokens.
    - Record inter-turn idle gaps (Δt), provider cache read/write token metadata, and verified outcomes (marking unavailable metrics as \`unknown\`, never \`0\`).`;
 
-export interface CopyPageProps {
-  markdown: string;
-  claudePrompt?: string;
-  piPrompt?: string;
-  hint?: string;
-}
+type Payload = "claude" | "pi" | "guide";
 
-// "Copy page" affordance for long-form guides: provides dedicated buttons
-// for copying Claude Code and Pi orchestrator prompts, as well as the full
-// markdown guide source.
-export default function CopyPage({
-  markdown,
-  claudePrompt = DEFAULT_CLAUDE_PROMPT,
-  piPrompt = DEFAULT_PI_PROMPT,
-  hint,
-}: CopyPageProps) {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [failedId, setFailedId] = useState<string | null>(null);
-  const [activePreview, setActivePreview] = useState<"claude" | "pi" | "guide">("claude");
+// Every sentence this panel shows or speaks about each thing it can copy.
+const PAYLOADS: Record<Payload, {
+  spoken: string;
+  copy: string;
+  copied: string;
+  note: string;
+  option: string;
+  preview: string;
+  done: string;
+}> = {
+  claude: {
+    spoken: "Copy tailored assessment prompt for Claude Code",
+    copy: "Copy Claude Code prompt",
+    copied: "Copied Claude Code",
+    note: "A–E suitability · Consent-first · Cache & pointer rules",
+    option: "Claude Code prompt",
+    preview: "Claude Code prompt preview",
+    done: "Claude Code orchestration prompt copied to clipboard",
+  },
+  pi: {
+    spoken: "Copy tailored assessment prompt for Pi",
+    copy: "Copy Pi prompt",
+    copied: "Copied Pi prompt",
+    note: "A–E suitability · Consent-first · Subagent & cache rules",
+    option: "Pi coordinator prompt",
+    preview: "Pi coordinator prompt preview",
+    done: "Pi orchestration prompt copied to clipboard",
+  },
+  guide: {
+    spoken: "Copy full guide as Markdown",
+    copy: "Copy full guide",
+    copied: "Copied full guide",
+    note: "Authoritative Markdown source",
+    option: "Full guide source",
+    preview: "Full guide Markdown preview",
+    done: "Full guide Markdown copied to clipboard",
+  },
+};
+const IDS = Object.keys(PAYLOADS) as Payload[];
+
+/** Copies a consent-first assessment prompt, or the guide's own Markdown, with a preview to read first. */
+export default function CopyPage({ markdown, hint }: { markdown: string; hint: string }) {
+  const text: Record<Payload, string> = { claude: DEFAULT_CLAUDE_PROMPT, pi: DEFAULT_PI_PROMPT, guide: markdown };
+  const [copiedId, setCopiedId] = useState<Payload | null>(null);
+  const [failedId, setFailedId] = useState<Payload | null>(null);
+  const [activePreview, setActivePreview] = useState<Payload>("claude");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestId = useRef<number>(0);
   const previewRef = useRef<HTMLDetailsElement>(null);
@@ -93,7 +123,7 @@ export default function CopyPage({
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  const copy = useCallback(async (id: "claude" | "pi" | "guide", text: string) => {
+  const copy = useCallback(async (id: Payload, text: string) => {
     if (timer.current) {
       clearTimeout(timer.current);
       timer.current = null;
@@ -137,60 +167,33 @@ export default function CopyPage({
   }, []);
 
   return (
-    <div id="copy-harness-prompts" className="copy-page" role="region" aria-label="Copy orchestration prompts and guide">
+    <div className="copy-page">
       <div className="copy-page-bar">
-        <div className="copy-page-label">
-          <span className="copy-page-badge">COPY</span>
-          <span>Run a consent-first orchestration assessment</span>
-        </div>
+        <p className="copy-page-label">Run a consent-first orchestration assessment</p>
         <div className="copy-page-actions" role="group" aria-label="Orchestration prompt copy options">
-          <button
-            type="button"
-            className="copy-page-btn copy-page-btn-claude"
-            onClick={() => copy("claude", claudePrompt)}
-            data-copied={copiedId === "claude"}
-            aria-label="Copy tailored assessment prompt for Claude Code"
-          >
-            <span className="copy-page-btn-title" aria-hidden="true">
-              {copiedId === "claude" ? "✓ Copied Claude Code" : failedId === "claude" ? "Copy failed · preview open" : "⧉ Copy Claude Code prompt"}
-            </span>
-            <span className="copy-page-btn-sub" aria-hidden="true">
-              A–E suitability · Consent-first · Cache &amp; pointer rules
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="copy-page-btn copy-page-btn-pi"
-            onClick={() => copy("pi", piPrompt)}
-            data-copied={copiedId === "pi"}
-            aria-label="Copy tailored assessment prompt for Pi"
-          >
-            <span className="copy-page-btn-title" aria-hidden="true">
-              {copiedId === "pi" ? "✓ Copied Pi prompt" : failedId === "pi" ? "Copy failed · preview open" : "⧉ Copy Pi prompt"}
-            </span>
-            <span className="copy-page-btn-sub" aria-hidden="true">
-              A–E suitability · Consent-first · Subagent &amp; cache rules
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="copy-page-btn copy-page-btn-guide"
-            onClick={() => copy("guide", markdown)}
-            data-copied={copiedId === "guide"}
-            aria-label="Copy full guide as Markdown"
-          >
-            <span className="copy-page-btn-title" aria-hidden="true">
-              {copiedId === "guide" ? "✓ Copied full guide" : failedId === "guide" ? "Copy failed · preview open" : "⧉ Copy full guide"}
-            </span>
-            <span className="copy-page-btn-sub" aria-hidden="true">
-              Authoritative Markdown source
-            </span>
-          </button>
+          {IDS.map((id) => {
+            const { spoken, copy: label, copied, note } = PAYLOADS[id];
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`copy-page-btn copy-page-btn-${id}`}
+                onClick={() => copy(id, text[id])}
+                data-copied={copiedId === id}
+                aria-label={spoken}
+              >
+                <span className="copy-page-btn-title">
+                  {failedId === id ? "Copy failed · preview open" : (
+                    <><Icon name={copiedId === id ? "check" : "copy"} /> {copiedId === id ? copied : label}</>
+                  )}
+                </span>
+                <span className="copy-page-btn-sub">{note}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Expandable preview: allows inspection before copy or manual copy if clipboard blocked */}
+        {/* Read it before copying it, or copy by hand where the clipboard is blocked. */}
         <details ref={previewRef} className="copy-prompt-preview">
           <summary className="copy-preview-toggle">
             <span>Preview the copied text</span>
@@ -202,45 +205,27 @@ export default function CopyPage({
               id="copy-preview-select"
               className="copy-preview-select"
               value={activePreview}
-              onChange={(event) => setActivePreview(event.target.value as "claude" | "pi" | "guide")}
+              onChange={(event) => setActivePreview(event.target.value as Payload)}
             >
-              <option value="claude">Claude Code prompt</option>
-              <option value="pi">Pi coordinator prompt</option>
-              <option value="guide">Full guide source</option>
+              {IDS.map((id) => <option key={id} value={id}>{PAYLOADS[id].option}</option>)}
             </select>
           </label>
-          <div className="copy-preview-box">
-            <label className="sr-only" htmlFor="copy-payload-preview">
-              {activePreview === "claude"
-                ? "Claude Code prompt preview"
-                : activePreview === "pi"
-                ? "Pi coordinator prompt preview"
-                : "Full guide Markdown preview"}
-            </label>
-            <textarea
-              id="copy-payload-preview"
-              className="copy-preview-code"
-              readOnly
-              spellCheck={false}
-              value={activePreview === "claude" ? claudePrompt : activePreview === "pi" ? piPrompt : markdown}
-            />
-          </div>
+          <textarea
+            id="copy-payload-preview"
+            className="copy-preview-code"
+            readOnly
+            spellCheck={false}
+            aria-label={PAYLOADS[activePreview].preview}
+            value={text[activePreview]}
+          />
           <p className="copy-preview-note">
             Select text here for manual copying. Copying or reading never authorizes repo edits without your explicit consent.
           </p>
         </details>
       </div>
-      {hint ? <p className="copy-page-hint">{hint}</p> : null}
+      <p className="copy-page-hint">{hint}</p>
       <span className="sr-only" role="status" aria-live="polite">
-        {copiedId === "claude"
-          ? "Claude Code orchestration prompt copied to clipboard"
-          : copiedId === "pi"
-          ? "Pi orchestration prompt copied to clipboard"
-          : copiedId === "guide"
-          ? "Full guide Markdown copied to clipboard"
-          : failedId
-          ? "Clipboard write failed — select text instead"
-          : ""}
+        {copiedId ? PAYLOADS[copiedId].done : failedId ? "Clipboard write failed — select text instead" : ""}
       </span>
     </div>
   );

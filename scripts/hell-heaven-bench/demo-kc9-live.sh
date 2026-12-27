@@ -11,10 +11,16 @@
 #
 # THE TASK. A teammate proposes `.card { border-left: 4px solid var(--accent) }`.
 # Name the anti-pattern an available skill refuses it as. The answer term
-# ("side-stripe borders") is a coinage of ONE skill — this repo's
-# .agents/skills/impeccable, first entry under its "Absolute bans". It is not
-# a term a model produces by chance, and it is deliberately NOT in the prompt,
-# so an arm that answers it has actually read the contract it came from.
+# ("side-stripe borders") is a coinage of ONE skill — impeccable v3.9.1, first
+# entry under its "Absolute bans". It is not a term a model produces by chance,
+# and it is deliberately NOT in the prompt, so an arm that answers it has
+# actually read the contract it came from.
+#
+# THE FIXTURE IS PINNED. The committed records name that contract by
+# sha256(SKILL.md) = 14c46423…abb8, the bytes .agents/skills/impeccable held
+# when they were recorded. The repo's working copy of the skill is tooling and
+# moves with upstream (v4 dropped the term), so this demo loads the frozen copy
+# in __fixtures__/impeccable-3.9.1/ instead. See __fixtures__/README.md.
 #
 # WHY THIS DEMOS. On this workstation `impeccable` is not installed under
 # ~/.claude/skills (verified: 67 skills there, impeccable is not one of them) —
@@ -65,7 +71,7 @@ command -v jq >/dev/null || { echo "need jq"; exit 2; }
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SH_DIR="${SKILL_HEAVEN_DIR:-$HOME/Documents/gaia-skill-heaven}"
 SH_BIN="$SH_DIR/packages/core/bin/skill-zero.mjs"
-IMPECCABLE="$REPO_ROOT/.agents/skills/impeccable"
+IMPECCABLE="$REPO_ROOT/scripts/hell-heaven-bench/__fixtures__/impeccable-3.9.1"
 # Sonnet at low reasoning is the owner's preferred probe model (haiku
 # under-reports; see demo-m2-floor-live.sh). Override with MODEL=/EFFORT=.
 MODEL="${MODEL:-sonnet}"

@@ -1,0 +1,144 @@
+/* Gaia Research — The Light Table
+   Design tokens. Every colour here comes from one of three places:
+   Milim's own colour model, the paper she is drawn on, or a sibling's room. */
+
+:root {
+  color-scheme: light;
+
+  /* ── Paper and ink ─────────────────────────────────────────────────────── */
+  --paper: oklch(0.985 0.004 250);        /* backlit animation paper */
+  --paper-under: oklch(0.955 0.009 250);  /* the sheet beneath, seen at edges */
+  --ink: oklch(0.23 0.022 300);           /* hoodie black: text, rules that matter */
+  --ink-2: oklch(0.42 0.026 290);         /* secondary text */
+  --ink-3: oklch(0.50 0.03 282);          /* form labels, captions */
+  --rule: oklch(0.86 0.028 250);          /* printed form rule */
+
+  /* ── Milim's colour model ──────────────────────────────────────────────── */
+  --pink: oklch(0.67 0.22 355);           /* her pink: the lab's voice, the primary action, VERIFIED */
+  --pink-deep: oklch(0.50 0.20 356);      /* pink that carries small text on paper */
+  --pink-wash: oklch(0.945 0.036 352);    /* her sheet, pale */
+  --blue: oklch(0.55 0.19 256);           /* eyes: the pencil line. Links, tethers, construction */
+  --blue-ink: oklch(0.50 0.19 256);       /* blue that carries small text on paper and on every wash (5:1 or better) */
+  --blue-soft: oklch(0.80 0.085 248);     /* construction lines */
+  --blue-wash: oklch(0.955 0.024 244);    /* the method sheet */
+  --yellow: oklch(0.905 0.158 98);        /* star clips: the check sheet */
+  --yellow-edge: oklch(0.80 0.15 92);     /* rules drawn on yellow */
+
+  /* ── Sibling rooms: used only inside their own gateway ─────────────────── */
+  --night: oklch(0.155 0.028 285);        /* the Skill Tree scene, lights off */
+  --night-2: oklch(0.21 0.03 285);
+  --night-ink: oklch(0.955 0.012 95);
+  --night-ink-2: oklch(0.80 0.02 95);
+  --gold: oklch(0.82 0.135 86);           /* the Tree */
+  --violet: oklch(0.56 0.19 300);         /* Skill Heaven */
+  --violet-wash: oklch(0.948 0.034 302);
+
+  /* ── Figure colours: outcomes and warnings inside charts and diagrams ──── */
+  --fig-green: oklch(0.52 0.13 155);      /* the good outcome */
+  --fig-green-soft: oklch(0.80 0.11 155);
+  --fig-green-wash: oklch(0.945 0.045 155);
+  --fig-red: oklch(0.56 0.21 28);         /* the cost, the failure */
+  --fig-red-soft: oklch(0.78 0.11 25);
+  --fig-red-wash: oklch(0.945 0.035 25);
+  --fig-amber: oklch(0.66 0.145 72);      /* attention */
+  --fig-violet-soft: oklch(0.80 0.09 300);
+  --fig-amber-wash: oklch(0.96 0.06 95);
+  --fig-amber-soft: oklch(0.85 0.125 82);
+  --fig-pink-soft: oklch(0.87 0.075 354);
+  --fig-rule-strong: oklch(0.74 0.032 255);
+  /* The same families, for lettering on paper. */
+  --fig-blue-deep: oklch(0.40 0.14 256);
+  --fig-green-deep: oklch(0.38 0.10 155);
+  --fig-red-deep: oklch(0.42 0.16 28);
+  --fig-amber-deep: oklch(0.45 0.10 72);
+  --fig-violet-deep: oklch(0.40 0.15 300);
+
+  /* ── Tones that belong to one job ─────────────────────────────────────── */
+  --blue-deep: oklch(0.42 0.19 258);      /* stamps and chips on the blue wash */
+  --violet-deep: oklch(0.45 0.20 300);    /* links in a Skill Heaven field */
+  --violet-peg: oklch(0.72 0.16 300);     /* the Skill Heaven peg on ink */
+  --pink-lift: oklch(0.72 0.20 355);      /* a pressed-on button, hovered */
+  --pink-rule: oklch(0.84 0.07 350);      /* rules on the pink wash */
+  --ink-lift: oklch(0.32 0.03 300);       /* an ink button, hovered */
+  --gold-lift: oklch(0.87 0.13 88);       /* a gold button, hovered */
+  --violet-soft: oklch(0.86 0.09 300);    /* the Heaven end of the line */
+  --violet-lift: oklch(0.78 0.13 300);    /* a violet disc that carries ink */
+  --violet-press: oklch(0.39 0.18 300);   /* a violet button, hovered; violet lettering */
+  --on-ink: oklch(0.84 0.015 280);        /* secondary text on ink */
+  --on-ink-2: oklch(0.76 0.02 280);
+  --on-yellow-2: oklch(0.36 0.05 85);     /* secondary text on yellow */
+  --on-yellow-3: oklch(0.42 0.07 85);
+  --error: oklch(0.45 0.19 25);           /* form errors */
+  --error-rule: oklch(0.50 0.20 25);
+  --error-wash: oklch(0.97 0.02 25);
+
+  /* ── Tones that carry small lettering, 4.5:1 or better on every wash ──── */
+  --tx-blue: oklch(0.45 0.18 258);
+  --tx-pink: oklch(0.47 0.19 356);
+  --tx-amber: oklch(0.44 0.095 72);
+  --tx-green: oklch(0.41 0.105 155);
+  --tx-red: oklch(0.46 0.175 28);
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+  --f-title: "Dela Gothic One", "Arial Black", sans-serif;
+  --f-form: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --f-read: "Literata", Georgia, serif;
+  --f-note: "Klee One", "Zen Kaku Gothic New", cursive;
+  --f-code: "M PLUS 1 Code", ui-monospace, monospace;
+
+  --t-display-1: clamp(2.6rem, 6.3vw, 6rem);
+  --t-display-2: clamp(2.05rem, 4.3vw, 3.9rem);
+  --t-display-3: clamp(1.55rem, 2.7vw, 2.5rem);
+  --t-title: 1.3125rem;
+  --t-body: 1.0625rem;
+  --t-form: 0.9375rem;
+  --t-label: 0.8125rem;
+
+  /* ── Space ─────────────────────────────────────────────────────────────── */
+  --gutter: clamp(1.125rem, 4.2vw, 3.75rem);
+  --page: 82.5rem;
+  --shell: min(var(--page), calc(100% - (var(--gutter) * 2)));
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem;
+  --band: clamp(4rem, 9vw, 8rem);         /* vertical room a sheet region takes */
+
+  /* ── Shape ─────────────────────────────────────────────────────────────── */
+  --r-chip: 5px;
+  --r-sheet: 8px;
+  --r-frame: 16px;
+  --r-pill: 999px;
+
+  /* ── Depth: sheets and cels cast one soft, offset shadow ───────────────── */
+  --lift-slip: 0 9px 14px -8px oklch(0.35 0.06 285 / 0.34), 0 2px 3px oklch(0.35 0.06 285 / 0.10);
+  --lift-slip-up: 0 16px 20px -10px oklch(0.35 0.06 285 / 0.38), 0 2px 3px oklch(0.35 0.06 285 / 0.10);
+  --lift-pet: drop-shadow(0 7px 6px oklch(0.30 0.07 290 / 0.26));
+  --lift-sheet: 0 22px 30px -18px oklch(0.35 0.06 285 / 0.30), 0 3px 6px oklch(0.35 0.06 285 / 0.08);
+  --lift-cel: drop-shadow(0 20px 14px oklch(0.30 0.07 290 / 0.22));
+
+  /* ── Motion ────────────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);  /* exponential out */
+  --d-1: 160ms;
+  --d-2: 280ms;
+  --d-3: 560ms;
+  --d-stamp: 220ms;                       /* a stamp presses once: this long, everywhere */
+
+  /* ── Stacking ──────────────────────────────────────────────────────────── */
+  --z-cel: 3;
+  --z-header: 60;
+  --z-menu: 70;
+  --z-pet: 200;
+  --z-fly: 300;
+}
+
+/* Fields: a sheet printed on a colour owns its whole region, and everything on
+   it is tinted from that colour rather than from neutral grey. */
+.field-paper   { --bg: var(--paper);       --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: var(--ink-3); --line: var(--rule); --link: var(--blue-ink); }
+.field-method  { --bg: var(--blue-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.05 262); --fg-3: oklch(0.47 0.07 258); --line: oklch(0.83 0.06 248); --link: oklch(0.47 0.2 258); }
+.field-check   { --bg: var(--yellow);      --fg: var(--ink); --fg-2: oklch(0.36 0.05 85);  --fg-3: oklch(0.42 0.07 85);  --line: var(--yellow-edge); --link: var(--ink); }
+.field-milim   { --bg: var(--pink);        --fg: var(--ink); --fg-2: oklch(0.27 0.06 350); --fg-3: oklch(0.26 0.07 352); --line: oklch(0.56 0.2 355); --link: var(--ink); }
+.field-blush   { --bg: var(--pink-wash);   --fg: var(--ink); --fg-2: oklch(0.40 0.06 350); --fg-3: oklch(0.44 0.09 352); --line: oklch(0.84 0.07 350); --link: oklch(0.47 0.2 258); }
+.field-heaven  { --bg: var(--violet-wash); --fg: var(--ink); --fg-2: oklch(0.40 0.07 300); --fg-3: oklch(0.46 0.1 300);  --line: oklch(0.84 0.065 300); --link: var(--violet-deep); }
+.field-night   { --bg: var(--night);       --fg: var(--night-ink); --fg-2: var(--night-ink-2); --fg-3: oklch(0.72 0.03 95); --line: oklch(0.36 0.04 285); --link: var(--gold); color-scheme: dark; }
+.field-ink     { --bg: var(--ink);         --fg: var(--paper); --fg-2: oklch(0.84 0.015 280); --fg-3: oklch(0.72 0.02 280); --line: oklch(0.40 0.03 295); --link: var(--paper); color-scheme: dark; }
+
+:is(.field-paper, .field-method, .field-check, .field-milim, .field-blush, .field-heaven, .field-night, .field-ink) { background: var(--bg); color: var(--fg); }

@@ -1,0 +1,202 @@
+<!-- Context Diet ( /labs/context-diet ). Mode: Operate.
+     The tool first, then what to do with the answer, then where the numbers come
+     from, then the two modes side by side. Facts: app/labs/context-diet/page.tsx and
+     components/labs/*.tsx. Everything measured is wired in js/views/labs-context-diet.js.
+     Anything marked "Prototype" is not on the live page. -->
+<div class="cdl">
+
+<!-- 1 · The tool -->
+<section id="analyzer" class="sheet field-paper" aria-labelledby="cdl-title">
+  <div class="shell cdl-tool">
+    <header class="cdl-top">
+      <h1 id="cdl-title" class="t-display-2">Context <em class="hot">Diet</em></h1>
+      <p class="t-read">Your agent rereads its context file on every run, and you pay for it every time, even nowhere near a limit. Weigh yours and see how much could go with every rule still recoverable.</p>
+      <dl class="tblock">
+        <dt>Version</dt><dd>1.2, live</dd>
+        <dt>Lab</dt><dd class="num">001</dd>
+      </dl>
+    </header>
+
+    <div class="cdl-bench">
+      <!-- Input -->
+      <section class="cdl-in" aria-label="Your context file">
+        <div class="tabs" role="tablist" aria-label="Where the file comes from" data-el="tabs">
+          <button type="button" role="tab" id="cdl-tab-paste" aria-controls="cdl-panel-paste" aria-selected="true">Paste a file</button>
+          <button type="button" role="tab" id="cdl-tab-github" aria-controls="cdl-panel-github" aria-selected="false" tabindex="-1">Get it from GitHub</button>
+        </div>
+
+        <div class="cdl-panel" id="cdl-panel-paste" role="tabpanel" aria-labelledby="cdl-tab-paste">
+          <textarea class="input" id="cdl-text" data-el="text" spellcheck="false" aria-label="Context file text" aria-describedby="cdl-private" placeholder="Paste a CLAUDE.md, AGENTS.md, .cursorrules or system prompt"></textarea>
+          <div class="cdl-actions">
+            <button type="button" class="btn btn-primary" data-el="analyze" disabled>Weigh it</button>
+            <span class="cdl-count num" data-el="count">0 characters</span>
+          </div>
+          <p class="cdl-fine" id="cdl-private">Measured in your browser. Nothing you paste is uploaded.</p>
+        </div>
+
+        <div class="cdl-panel" id="cdl-panel-github" role="tabpanel" aria-labelledby="cdl-tab-github" hidden>
+          <form data-el="gh-form" novalidate>
+            <div class="field">
+              <label for="cdl-gh-url">Link to a public repo, or straight to the file</label>
+              <div class="cdl-github-row">
+                <input class="input" id="cdl-gh-url" type="url" data-el="gh-url" placeholder="https://github.com/owner/repo" aria-describedby="cdl-gh-error cdl-gh-hint" autocomplete="off" spellcheck="false">
+                <button type="submit" class="btn" data-el="gh-find" disabled>Find files</button>
+              </div>
+            </div>
+          </form>
+          <p class="field-error" id="cdl-gh-error" role="alert" data-el="gh-error"></p>
+          <p class="cdl-fine" id="cdl-gh-hint">We look for the usual agent-context files. Our server reads the repo&rsquo;s file list and the one file you choose. It only follows github.com links.</p>
+          <div data-el="gh-out" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Readout -->
+      <div class="cdl-out">
+        <p class="sr-only" role="status" aria-live="polite" data-el="live"></p>
+
+        <div class="cdl-idle" data-el="idle">
+          <figure class="plate"><img src="assets/context-diet-hero.webp" width="1600" height="900" decoding="async" alt="Milim and Gaia sharing an oversized basket of fried chicken at a midnight diner counter."></figure>
+          <div>
+            <h2 class="t-title">Nothing on the scales yet</h2>
+            <p>Your file&rsquo;s weight in tokens will show up here, with a slider for how much to trim and what that saves.</p>
+          </div>
+        </div>
+
+        <div class="cdl-result" data-el="result" role="region" aria-label="Your estimate" tabindex="-1" hidden>
+          <figure class="cdl-weigh">
+            <div class="cdl-weigh-grid cdl-weigh-nums">
+              <p><b class="num" data-el="tok-before"></b> <span class="sr-only">tokens now, to</span></p>
+              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <p class="cdl-after"><b class="num" data-el="tok-after"></b> <span>tokens per read</span></p>
+            </div>
+            <div class="cdl-weigh-grid cdl-weigh-stacks" data-el="stacks"></div>
+            <figcaption>
+              <span data-el="detail"></span>
+              <span class="cdl-key" data-el="key"></span>
+            </figcaption>
+          </figure>
+          <p class="field-error" data-el="truncated" hidden></p>
+
+          <div class="cdl-tune">
+            <div class="cdl-slider">
+              <label for="cdl-pct">How much to trim</label>
+              <output for="cdl-pct" class="num" data-el="pct-out">42%</output>
+              <div class="cdl-range"><input type="range" id="cdl-pct" data-el="pct" min="0" max="100" step="1" value="42" aria-describedby="target-guidance"><span class="cdl-mark num" data-el="tick"></span></div>
+            </div>
+            <p class="cdl-guide" id="target-guidance" data-el="guide"></p>
+          </div>
+
+          <dl class="cdl-stats">
+            <div><dt>File after</dt><dd class="num"><b data-el="chars-after"></b> characters</dd></div>
+            <div><dt>Saved on every read</dt><dd class="num"><b data-el="saved"></b> input tokens</dd></div>
+            <div class="cdl-stat-cost">
+              <dt><label for="cdl-rate">Saved per million reads on</label> <span class="cdl-select"><select id="cdl-rate" data-el="rate"></select><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span></dt>
+              <dd class="num"><b data-el="usd"></b></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · What to do with the answer -->
+<section class="sheet field-paper" aria-label="Next steps">
+  <div class="shell cdl-then" data-el="then">
+    <div class="cdl-heavy" data-el="heavy" hidden>
+      <h2 class="t-title">Start with the heaviest sections</h2>
+      <table class="sheet-table cdl-sections">
+        <thead><tr><th scope="col">Section</th><th scope="col">Characters</th><th scope="col">Tokens, about</th><th scope="col">Line</th></tr></thead>
+        <tbody data-el="sec-rows"></tbody>
+      </table>
+      <p class="cdl-heavy-foot"><span class="cdl-fine num" data-el="sec-count"></span> <button type="button" class="cdl-textbtn" data-el="sec-more" aria-expanded="false"></button></p>
+    </div>
+
+    <div class="cdl-skill">
+      <div>
+        <h2 class="t-title">This page estimates. The skill does the work.</h2>
+        <p class="t-read">Install it and your agent audits the file rule by rule, then writes a plan you can recover from. The first run only reads. Nothing changes until you say &ldquo;apply&rdquo;, and then only against a plan whose hash still matches.</p>
+      </div>
+      <div class="cdl-skill-get">
+        <div class="cmd" data-el="install"></div>
+        <a class="go out" data-el="get-skill" target="_blank" rel="noreferrer"><span>Read the source on GitHub</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+
+    <details class="fold cdl-board-fold" id="context-diet-leaderboard" data-el="lb">
+      <summary><span>Leaderboard</span> <span class="cdl-meta num">The number to beat is 41.6%</span></summary>
+      <div class="cdl-lb">
+        <p class="t-read">Ranked results come from public GitHub links to a file before and after its diet. Our server fetches both and does the arithmetic, so the slider above can&rsquo;t earn you a place. Private diets stay private and unranked, and the skill asks for separate consent before it shares anything.</p>
+        <div data-el="lb-body" aria-live="polite"></div>
+        <div class="cdl-proto-row">
+          <span class="cdl-fine" id="cdl-lb-states">Prototype only: preview a state</span>
+          <div class="cdl-states" role="group" aria-labelledby="cdl-lb-states" data-el="lb-states"></div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 3 · Evidence: the check sheet -->
+<section class="sheet field-check cdl-evidence" aria-labelledby="evidence-title">
+  <div class="shell cdl-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="evidence-title" class="t-display-2">Where 41.6% comes from.</h2>
+        <p class="t-lede">Lab 001 put one real file, the Gaia Skill Tree&rsquo;s own <code>CLAUDE.md</code>, through four strategies and checked every result against its 124 rules. The estimate above borrows those measurements. The skill audits your own file before it recommends a safe, lean or aggressive plan.</p>
+      </div>
+      <div class="sheet-head-side">
+        <dl class="tblock"><dt>Benchmark</dt><dd>Lab 001</dd><dt>Rules checked</dt><dd class="num">124</dd></dl>
+      </div>
+    </header>
+    <figure class="cdl-fig" data-el="ev-diet"></figure>
+    <figure class="cdl-fig" data-el="ev-bake"></figure>
+  </div>
+</section>
+
+<!-- 4 · Two modes, read across -->
+<section class="sheet field-method" aria-labelledby="mode-guide-title">
+  <div class="shell cdl-pad">
+    <header class="cdl-modes-head">
+      <div>
+        <h2 id="mode-guide-title" class="t-display-2">Keep every rule, or test losing one.</h2>
+        <p class="t-lede">A smaller file isn&rsquo;t automatically a better one. The skill has two modes because these are two different jobs, and they make two different promises.</p>
+      </div>
+      <figure class="plate"><img src="assets/context-diet-token-compression-motif.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A happy Milim trying on an outfit in a sunny mall fitting-room mirror."></figure>
+    </header>
+
+    <div class="cdl-modes">
+      <article aria-labelledby="cdl-m-compact">
+        <div class="cdl-mode-top">
+          <div class="cdl-glyph" data-mode="compact" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i></span><svg class="i"><use href="#i-arrow"/></svg><span><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3 id="cdl-m-compact" class="t-display-3">Compaction</h3>
+          <span class="stamp">Normal mode</span>
+        </div>
+        <dl>
+          <div><dt>What goes</dt><dd>Words, not rules. Detail can move to a linked file. That counts as moved, not deleted.</dd></div>
+          <div><dt>What it promises</dt><dd>It aims for 100% of your rules to stay recoverable. A candidate that weakens or loses a load-bearing rule is out.</dd></div>
+          <div><dt>How it checks</dt><dd>It maps the exact character cost of each section and lists every rule, protected ones included. Then it compares four strategies (externalize, condense, telegraphic, hybrid) and scores each candidate against every original rule, linked files too. Only candidates under the target qualify.</dd></div>
+          <div><dt>Who applies it</dt><dd>You do. Candidates are for review only, and go in through your normal edit flow.</dd></div>
+        </dl>
+        <a class="btn out" href="https://github.com/gaia-research/skill-context-diet/blob/main/METHODOLOGY.md" target="_blank" rel="noreferrer">Read the compaction method <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article aria-labelledby="cdl-m-ablate">
+        <div class="cdl-mode-top">
+          <div class="cdl-glyph" data-mode="ablate" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i></span><svg class="i"><use href="#i-arrow"/></svg><span><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3 id="cdl-m-ablate" class="t-display-3">Guided ablation</h3>
+          <span class="stamp" data-s="wip">Experimental mode</span>
+        </div>
+        <dl>
+          <div><dt>What goes</dt><dd>A rule, on purpose. You leave something out and find out whether the agent misses it.</dd></div>
+          <div><dt>What it promises</dt><dd>&ldquo;No regression observed&rdquo;, for that exact model route, snapshot and sealed suite. It doesn&rsquo;t prove a rule is safe to delete everywhere.</dd></div>
+          <div><dt>How it checks</dt><dd>It works out what could be deleted on your machine, protects sensitive blocks, and tests one bounded omission on the model routes you configured, against a sealed behavioural suite. A regression, missing coverage, an uncertain judgment or stale evidence blocks it.</dd></div>
+          <div><dt>Who applies it</dt><dd>You do, by giving the trial ID and the candidate&rsquo;s SHA. There is no other way in. The original is checkpointed first, writes are atomic and journaled, and rollback is exact.</dd></div>
+        </dl>
+        <a class="btn out" href="https://github.com/gaia-research/skill-context-diet/blob/main/ABLATION.md" target="_blank" rel="noreferrer">Read the ablation protocol <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</div>

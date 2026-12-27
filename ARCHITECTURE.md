@@ -79,8 +79,8 @@ Epic 1002 formalizes metadata naming conventions to enforce clarity and alignmen
 /
 ├── index.html              # Legacy static portal (to be deprecated)
 ├── prototype.html          # Next.js visual prototype
-├── PRODUCT.md              # Brand voice (Milim's high-energy), target audience
-├── DESIGN.md               # Visual styling tokens (Milim Pink, Rimuru Blue)
+├── PRODUCT.md              # Users, purpose, constraints, brand commitments
+├── DESIGN.md               # Visual system: The Light Table
 ├── ARCHITECTURE.md         # This ecosystem blueprint
 │
 ├── content/                # Next.js dynamic markdown content & ingest layer

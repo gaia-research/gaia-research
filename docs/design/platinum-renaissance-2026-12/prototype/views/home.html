@@ -1,0 +1,357 @@
+<!-- Home ( / ). Mode: Persuade.
+     The page argues one thing, in order: here is the claim, here is the latest
+     work, here is the proof, here is something to try, here is how the three
+     names fit together. Copy is written for this design; facts, statuses, links
+     and lists come from data/*.ts through js/views/home.js. -->
+
+<!-- 1 · The claim, with its receipts -->
+<section class="hero sheet field-paper" aria-labelledby="hero-title">
+  <div class="shell hero-shell">
+    <span class="frame-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="t-display-1">Evidence beats <em class="hot">vibes.</em></h1>
+      <p class="t-lede hero-lede">
+        <span class="lede-line">Gaia Research is an open lab for AI agents.</span>
+        <span class="lede-line">We <a class="tether-from" data-tether="0" href="/research/parallel-scouting">measure what they can really do</a>,</span>
+        <span class="lede-line"><a class="tether-from" data-tether="1" href="/research/context-compaction-phase-2">publish how we measured it</a>,</span>
+        <span class="lede-line">and <a class="tether-from" data-tether="2" href="/research/hh-benchmark/claims">pin a receipt to every claim</a>.</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/research">Open the ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="/blog">Read the blog</a>
+      </div>
+    </div>
+
+    <div class="hero-cel">
+      <div id="hero-milim" class="hero-milim"></div>
+    </div>
+
+    <aside class="hero-status anno" aria-label="The lab, counted">
+      <dl class="tblock" data-slot="lab-count"></dl>
+      <a class="go" href="#directives"><span>House rules</span> <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </aside>
+
+    <div class="hero-receipts anno" data-slot="receipts" aria-label="Verified entries from the ledger"></div>
+    <svg class="tethers anno" aria-hidden="true" focusable="false"></svg>
+
+    <ul class="hero-foot" aria-label="How this lab works">
+      <li>Method published</li>
+      <li>Nothing to sign up for</li>
+      <li>Source on GitHub</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 · The latest work -->
+<section id="blog" class="sheet field-paper home-blog" aria-labelledby="blog-home-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="blog-home-title" class="t-display-2">Fresh off the bench.</h2>
+        <p class="t-lede">Write-ups from the lab. Each one says who wrote it and what it rests on.</p>
+      </div>
+      <div class="sheet-head-side">
+        <dl class="tblock" data-slot="blog-meta"></dl>
+        <a class="go" href="/blog"><span>The whole archive</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </header>
+    <div class="post-trio" data-slot="latest-posts"></div>
+  </div>
+</section>
+
+<!-- 3 · The proof: printed on the check sheet -->
+<section id="ledger" class="sheet field-check ledger" aria-labelledby="ledger-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="ledger-title" class="t-display-2">Don&rsquo;t take our word for it.</h2>
+        <p class="t-lede">Every study the lab runs is filed in public with a stamp that says how far it has come. Open any one for the method and the receipts.</p>
+      </div>
+      <div class="sheet-head-side">
+        <dl class="tblock" data-slot="ledger-tally"></dl>
+        <a class="btn btn-ink" href="/research">Open the full ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </header>
+    <div class="ledger-split">
+      <div class="ledger-verified">
+        <h3 class="ledger-group" data-slot="verified-title"></h3>
+        <ol class="ledger-rows" data-slot="ledger-verified"></ol>
+      </div>
+      <div class="ledger-bench">
+        <h3 class="ledger-group">Still on the bench</h3>
+        <ul class="ledger-list" data-slot="ledger-bench"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Something to try -->
+<section id="labs" class="sheet field-blush labs-play" aria-labelledby="labs-play-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="labs-play-title" class="t-display-2">Try it before you trust it. <span class="t-note head-note">go on, break something</span></h2>
+        <p class="t-lede">Two labs run in your browser, with no login. What you paste into Context Diet is measured on your machine and never uploaded.</p>
+      </div>
+      <div class="sheet-head-side">
+        <a class="go" href="/labs"><span>All labs</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button type="button" class="go hold-motion" data-hold-motion aria-pressed="false"><span>Hold the drawings still</span></button>
+      </div>
+    </header>
+    <div class="play-pair">
+      <a class="play" href="/labs/infinite-skill-craft">
+        <span class="play-test" data-test="craft" aria-hidden="true"><i></i><i></i><b></b></span>
+        <span class="play-body">
+          <strong class="t-display-3">Infinite Skill Craft</strong>
+          <span class="stamp" data-s="act">Live · Game</span>
+          <span class="play-text">Drag two developer skills together and see what they fuse into. Then fuse the result.</span>
+          <span class="go"><span>Start crafting</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </span>
+      </a>
+      <a class="play" href="/labs/context-diet">
+        <span class="play-test" data-test="diet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+        <span class="play-body">
+          <strong class="t-display-3">Context Diet</strong>
+          <span class="stamp" data-s="wip">Beta · Tool</span>
+          <span class="play-text">Paste an oversized agent-context file. See what it weighs, and how much could go without dropping a rule.</span>
+          <span class="go"><span>Weigh a file</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sheet field-paper skills" aria-labelledby="skills-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="skills-title" class="t-display-2">One line each.</h2>
+        <p class="t-lede">Standalone skills for Claude Code, Cursor and Windsurf. Install with <code>npx skills</code>. Every check runs on your machine, against your files.</p>
+      </div>
+    </header>
+    <ul class="skill-rows" data-slot="skills"></ul>
+  </div>
+</section>
+
+<!-- 5 · Two field manuals: the method sheet -->
+<section id="field-manual" class="sheet field-method fm" aria-labelledby="fm-title" data-state="both">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="fm-title" class="t-display-2">Fewer agents. <em class="hot-blue">Better</em> memory.</h2>
+        <p class="t-lede">Two field manuals from the lab. One is about method: how many agents a job needs. The other is about memory: your rules, written once. Flip the switches to see what each one changes.</p>
+      </div>
+    </header>
+
+    <div class="fm-stage">
+      <figure class="fm-map" aria-labelledby="fm-map-cap">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="fm-map-svg-title" class="fm-map-svg">
+          <title id="fm-map-svg-title">Concept map. Horizontal axis: method, from the Orchestration Guide. Vertical axis: memory, from the Agent Playbook.</title>
+          <defs>
+            <marker id="fm-arrow-x" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="fm-fill-method"/></marker>
+            <marker id="fm-arrow-y" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="fm-fill-memory"/></marker>
+          </defs>
+          <g class="fm-q" data-q="memory">
+            <rect x="48" y="8" width="172" height="172"/>
+            <text x="60" y="30">Remembers you</text><text x="60" y="46" class="fm-q-sub">over-delegates</text>
+            <rect x="170" y="56" width="22" height="28" class="fm-doc"/><path d="M175 65h12M175 71h12M175 77h8" class="fm-doc-lines"/>
+            <circle cx="70" cy="150" r="5" class="fm-agent"/><circle cx="96" cy="162" r="5" class="fm-agent"/><circle cx="124" cy="156" r="5" class="fm-agent"/><circle cx="152" cy="164" r="5" class="fm-agent"/><circle cx="184" cy="150" r="5" class="fm-agent"/><circle cx="70" cy="122" r="5" class="fm-agent"/><circle cx="198" cy="120" r="5" class="fm-agent"/>
+          </g>
+          <g class="fm-q" data-q="both">
+            <rect x="220" y="8" width="172" height="172"/>
+            <text x="232" y="30">Right-sized</text><text x="232" y="46" class="fm-q-sub">remembers you</text>
+            <rect x="342" y="56" width="22" height="28" class="fm-doc"/><path d="M347 65h12M347 71h12M347 77h8" class="fm-doc-lines"/>
+            <path d="M338 148l6 6 12-14" class="fm-check"/>
+          </g>
+          <g class="fm-q" data-q="none">
+            <rect x="48" y="180" width="172" height="172"/>
+            <text x="60" y="202">A swarm</text><text x="60" y="218" class="fm-q-sub">of strangers</text>
+            <path d="M84 300 120 268M84 300 156 288M84 300 176 316M120 268 156 288M120 268 176 316M156 288 176 316M120 268 112 330M112 330 84 300M112 330 156 288M112 330 176 316" class="fm-chatter"/>
+            <circle cx="84" cy="300" r="5" class="fm-agent"/><circle cx="120" cy="268" r="5" class="fm-agent"/><circle cx="156" cy="288" r="5" class="fm-agent"/><circle cx="176" cy="316" r="5" class="fm-agent"/><circle cx="112" cy="330" r="5" class="fm-agent"/>
+          </g>
+          <g class="fm-q" data-q="method">
+            <rect x="220" y="180" width="172" height="172"/>
+            <text x="232" y="202">Right-sized</text><text x="232" y="218" class="fm-q-sub">still a stranger</text>
+            <text x="350" y="330" class="fm-ask">?</text>
+          </g>
+          <line x1="48" y1="352" x2="392" y2="352" class="fm-ax-method" marker-end="url(#fm-arrow-x)"/>
+          <line x1="48" y1="352" x2="48" y2="10" class="fm-ax-memory" marker-end="url(#fm-arrow-y)"/>
+          <text x="392" y="380" text-anchor="end" class="fm-ax-label fm-fill-method">Method: the Orchestration Guide</text>
+          <text x="-352" y="34" transform="rotate(-90)" class="fm-ax-label fm-fill-memory">Memory: the Agent Playbook</text>
+          <g class="fm-token"><circle r="20" class="fm-token-halo"/><circle r="9" class="fm-token-core"/></g>
+        </svg>
+        <div class="fm-switches" role="group" aria-label="Give the agent a manual">
+          <button type="button" class="fm-switch" data-tone="method" aria-pressed="true">
+            <span class="lt-track" aria-hidden="true"><span class="lt-knob"></span></span>
+            <span class="fm-switch-text"><b>Method</b><small>Orchestration Guide</small></span>
+          </button>
+          <button type="button" class="fm-switch" data-tone="memory" aria-pressed="true">
+            <span class="lt-track" aria-hidden="true"><span class="lt-knob"></span></span>
+            <span class="fm-switch-text"><b>Memory</b><small>Agent Playbook</small></span>
+          </button>
+          <button type="button" class="fm-replay go"><span>Replay</span></button>
+        </div>
+        <figcaption id="fm-map-cap" class="fm-readout" aria-live="polite"><strong></strong><span></span></figcaption>
+      </figure>
+
+      <div class="fm-side">
+        <article class="fm-ticket" data-tone="method" aria-labelledby="fm-guide-title">
+          <h3 id="fm-guide-title" class="t-display-3">The Orchestration Guide</h3>
+          <span class="stamp">Method</span>
+          <p class="fm-ticket-text">Start with one agent. Add another only when the split pays for itself. The guide is a five-rung ladder, A to E, with the rule for each climb and the point where a human takes the wheel.</p>
+          <a class="btn btn-ink" href="/research/orchestration-guide">Read the guide <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="fm-ticket" data-tone="memory" aria-labelledby="fm-playbook-title">
+          <h3 id="fm-playbook-title" class="t-display-3">The Agent Playbook</h3>
+          <span class="stamp">Memory</span>
+          <p class="fm-ticket-text">A portable set of working rules, so a fresh session stops asking how you like things done. Read it as memory, install its optional skills with your consent, or keep your own swappable profile.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="/research/agent-playbook">Explore the Playbook <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn out" href="https://github.com/gaia-research/agent-playbook" target="_blank" rel="noreferrer">GitHub <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="fm-note t-label">A concept map, not a benchmark. Each guide carries its own evidence and its limits.</p>
+  </div>
+</section>
+
+<!-- 6 · One system, three names -->
+<section id="system" class="sheet field-paper system" aria-labelledby="system-title">
+  <div class="shell sheet-pad system-grid">
+    <div class="system-copy">
+      <h2 id="system-title" class="t-display-2">One system. Three names.</h2>
+      <p class="t-lede">Measuring, recording and deciding are different jobs. Gaia keeps them in three places, so the part that decides what your agent runs never grades its own homework.</p>
+      <ol class="system-loop">
+        <li data-site="research"><b>Research measures.</b> What a capability costs, whether it helps, and how each harness behaves.</li>
+        <li data-site="tree"><b>The Skill Tree records.</b> Which capabilities are trusted, on what evidence, and who showed them first.</li>
+        <li data-site="heaven"><b>Skill Heaven decides.</b> It uses that record to choose what enters a session.</li>
+        <li data-site="research"><b>The run reports back.</b> What it cost, what it fixed and what it broke go to the lab as new evidence.</li>
+      </ol>
+      <a class="go" href="/about"><span>The whole map</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="system-stack">
+      <a class="system-sheet" data-site="tree" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Tree</strong>
+        <span class="system-role">The record</span>
+        <span class="system-line">A permanent public record of what agents can do, with the evidence and the author on every entry.</span>
+        <span class="go out"><span>Enter the Skill Tree</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
+      </a>
+      <div class="system-sheet" data-site="research">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Research</strong>
+        <span class="system-role">The lab</span>
+        <span class="system-line">The open lab that measures cost and effect, then publishes the method along with the result.</span>
+        <span class="system-here">You are here</span>
+      </div>
+      <a class="system-sheet" data-site="heaven" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">
+        <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Gaia Skill Heaven</strong>
+        <span class="system-role">The runtime</span>
+        <span class="system-line">Decides what enters your agent&rsquo;s session. It starts at zero skills and summons one when the work calls for it.</span>
+        <span class="go out"><span>Visit Skill Heaven</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Skill Heaven: a sibling's room, in its own colour -->
+<section id="skill-heaven-hell" class="sheet field-heaven hh" aria-labelledby="hh-title">
+  <div class="shell sheet-pad">
+    <header class="sheet-head">
+      <div>
+        <h2 id="hh-title" class="t-display-2">Stop <em class="hot-violet">installing</em> skills.<br>Start <em class="hot-violet">summoning</em> them.</h2>
+        <p class="t-lede">An installed skill rides along in every session, whether the work needs it or not. Skill Heaven starts your agent with none, then lets it summon one when a job calls for it. One skill, one session, nothing installed.</p>
+      </div>
+      <div class="sheet-head-side">
+        <a class="btn btn-ink" href="/mcp">Install the plugin <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </header>
+
+    <div class="line" role="group" aria-labelledby="line-title">
+      <p id="line-title" class="line-title">One line, read from left to right: how much skill enters a session.</p>
+      <ol class="line-rungs">
+        <li data-band="zero"><code>zero</code></li>
+        <li data-band="heaven"><code>low</code></li>
+        <li data-band="heaven"><code>med</code></li>
+        <li data-band="hell"><code>high</code></li>
+        <li data-band="hell"><code>xhigh</code></li>
+        <li data-band="hell"><code>max</code></li>
+        <li data-band="ultra"><code>ultra</code></li>
+      </ol>
+      <dl class="line-bands">
+        <div data-band="zero">
+          <dt>Skill Zero</dt>
+          <dd>The floor. Your harness starts with no skills at all, and <code>/summon</code> still works by hand.</dd>
+        </div>
+        <div data-band="heaven">
+          <dt><span class="hh-test" data-dir="converge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Heaven converges</dt>
+          <dd>Pulls toward the few skills an interactive session needs.</dd>
+        </div>
+        <div data-band="hell">
+          <dt><span class="hh-test" data-dir="explore" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Hell explores</dt>
+          <dd>Fans out wide, for long autonomous runs.</dd>
+        </div>
+        <div data-band="ultra">
+          <dt>Ultra</dt>
+          <dd>Reads each gap in the work and picks the direction and the depth for you.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="hh-foot">What we can and cannot say yet: no rung carries a count, and the curve of quality and cost along this line is still being measured. Arc I of the Hell Heaven benchmark is verified. Per-skill Heaven and Hell stamps are not built, so routing ranks by relevance for now.
+      <span class="hh-links">
+        <a class="link" href="/research/hh-benchmark">Benchmark and receipts</a>
+        <a class="link" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noreferrer">Skill Heaven site</a>
+        <a class="link" href="https://github.com/gaia-research/gaia-research/blob/main/docs/skill-heaven/VISION.md" target="_blank" rel="noreferrer">Vision</a>
+        <a class="link" href="https://github.com/gaia-research/gaia-research/blob/main/docs/skill-heaven/MISSION.md" target="_blank" rel="noreferrer">Mission</a>
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- 8 · The Skill Tree: lights off -->
+<section id="skill-tree" class="sheet field-night take-root" aria-labelledby="registry-title">
+  <div class="shell take-root-shell">
+    <div class="take-root-copy">
+      <h2 id="registry-title" class="t-display-2">Let the research <em class="hot-gold">take root.</em></h2>
+      <p class="t-lede">What holds up in the lab gets a permanent home. Gaia Skill Tree keeps the public record of each capability: who showed it first, and the evidence behind it.</p>
+      <dl class="tblock take-root-terms">
+        <dt>From the lab</dt><dd>Experiments, benchmarks and field methods.</dd>
+        <dt>To the Tree</dt><dd>A permanent, attributed record.</dd>
+      </dl>
+      <a class="btn btn-primary out" href="https://gaiaskilltree.com" target="_blank" rel="noreferrer">Enter Gaia Skill Tree <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <figure class="take-root-art" aria-labelledby="registry-tree-caption">
+      <div class="take-root-pan">
+        <img src="assets/milim-take-root-final.webp" width="937" height="1679" loading="lazy" decoding="async"
+             alt="Milim rests beneath the roots of a colossal luminous golden skill tree as petals fall through its branches.">
+      </div>
+      <figcaption id="registry-tree-caption">A quiet place beneath the Skill Tree, where open research becomes a permanent record.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 9 · House rules: Milim's own sheet -->
+<section id="directives" class="sheet field-milim directives" aria-labelledby="directive-title">
+  <div class="shell sheet-pad directives-grid">
+    <div>
+      <h2 id="directive-title" class="t-display-1">Make the science<br>louder than the hype.</h2>
+      <p class="directive-note t-note">House rules, from Milim, Chief Capability Scout.</p>
+    </div>
+    <div>
+      <ul class="directive-list">
+        <li>Share the method. Let others inspect the work.</li>
+        <li>Verify before you flex. Evidence beats vibes.</li>
+        <li>Build safe, robust agents. Then publish the receipts.</li>
+      </ul>
+      <a class="btn btn-ink" href="/research">Open the ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div id="hero-bridge-mount"></div>

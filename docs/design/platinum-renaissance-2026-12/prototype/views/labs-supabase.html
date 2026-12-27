@@ -1,0 +1,65 @@
+<!-- Supabase Hub ( /labs/supabase ). Mode: Operate.
+     An internal console: health first, then the schemas, then two commands. Column
+     specs, policies, SQL and snippets are data from
+     components/labs/supabase/SupabaseConsole.tsx, unedited; js/views/labs-supabase.js
+     fills them in. The health check is a server route the prototype does not have. -->
+
+<div class="sbl sheet field-paper">
+  <div class="shell sbl-shell">
+
+    <!-- Health -->
+    <section aria-labelledby="sbl-title">
+      <header class="sbl-top">
+        <div class="sbl-name"><h1 id="sbl-title" class="t-display-2">Supabase Hub</h1><span class="stamp" data-s="rev">Internal dev tool</span></div>
+        <p class="t-read">This is the console we use to see whether the lab&rsquo;s database is answering, what is in it and who may read it. It&rsquo;s built for the people who maintain Gaia Research. Anyone can look, and nothing on this page can change the data.</p>
+      </header>
+
+      <div class="sbl-controls">
+        <button type="button" class="btn btn-primary" data-act="run"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> <span data-slot="run-label">Run the health check</span></button>
+        <div class="field sbl-preview">
+          <label for="sbl-state">Prototype only: preview a state</label>
+          <select id="sbl-state" class="input">
+            <option value="live">This prototype (no server)</option>
+            <option value="checking">Sample: checking</option>
+            <option value="online">Sample: online</option>
+            <option value="degraded">Sample: degraded</option>
+            <option value="offline">Sample: offline, key missing</option>
+            <option value="failed">Sample: no answer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sbl-health" data-slot="health"></div>
+      <div class="sbl-log">
+        <p data-slot="log" role="status"></p>
+        <button type="button" class="sbl-textbtn" data-act="raw" aria-expanded="false" aria-controls="sbl-raw" hidden></button>
+      </div>
+      <div id="sbl-raw" class="code-block" hidden></div>
+    </section>
+
+    <!-- Schemas -->
+    <section id="sbl-sampler" class="sbl-section" aria-labelledby="sbl-sampler-title">
+      <header class="sbl-head">
+        <div>
+          <h2 id="sbl-sampler-title" class="t-display-3">What&rsquo;s in the database</h2>
+          <p class="t-read">Pick a schema to see its columns, its row-level security policies, the SQL that creates it and a snippet that uses it. The planned ones are proposals and are switched off.</p>
+        </div>
+        <dl class="tblock" data-slot="audit"></dl>
+      </header>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="sbl-sampler-title">
+        <table class="sheet-table sbl-table sbl-master">
+          <thead><tr><th scope="col">Schema</th><th scope="col">Status</th><th scope="col">Category</th><th scope="col">Auth mode</th><th scope="col">Migration source</th></tr></thead>
+          <tbody data-slot="schemas"></tbody>
+        </table>
+      </div>
+      <article id="sbl-inspector" class="sbl-inspector" aria-labelledby="sbl-inspector-title" data-slot="inspector"></article>
+      <div class="sr-only" role="status" data-slot="announce"></div>
+    </section>
+
+    <!-- Commands -->
+    <section class="sbl-section" aria-labelledby="sbl-cli-title">
+      <h2 id="sbl-cli-title" class="t-display-3">Two commands you&rsquo;ll need</h2>
+      <div class="sbl-cli" data-slot="cli"></div>
+    </section>
+  </div>
+</div>

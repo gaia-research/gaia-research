@@ -16,11 +16,13 @@
 
 | Harness | Version checked | How |
 |---|---|---|
-| Claude Code | **2.1.211** (`claude --version`); M2 re-check on **2.1.215** (macOS, 2026-07-19); **WS3 gate (a) on 2.1.216** (macOS, 2026-07-21, corrected 2026-07-22); **M2 floor/curated (T9/T9b) re-verified on 2.1.216** (sonnet·low, macOS, 2026-07-22); **WS3 gate (d) marketplace-from-monorepo on 2.1.216** (macOS, 2026-07-23) | empirical, headless `-p` runs in a throwaway project |
+| Claude Code | **2.1.211** (`claude --version`); M2 re-check on **2.1.215** (macOS, 2026-07-19); **WS3 gate (a) on 2.1.216** (macOS, 2026-07-21, corrected 2026-07-22); **M2 floor/curated (T9/T9b) re-verified on 2.1.216** (sonnet·low, macOS, 2026-07-22); **WS3 gate (d) marketplace-from-monorepo on 2.1.216** (macOS, 2026-07-23); **skill-loading re-check on 2.1.318 / 2.1.354 / 2.1.356** (Linux, 2026-12-23, no login, no model call) | empirical, headless `-p` runs in a throwaway project |
 | Codex CLI | current docs (July 2026); **0.144.6 local** (2026-07-19, quota-limited); **0.145.0 local, quota-clear re-check** (2026-07-29, G1-rerun) | [developers.openai.com/codex/skills](https://developers.openai.com/codex/skills) + local probes |
 | Cursor (cursor-agent CLI) | current docs (July 2026, CLI stable); **binary not installed locally** (2026-07-19) | [cursor.com/docs/cli](https://cursor.com/docs/cli/using) |
 | pi (badlogic/pi-mono coding agent) | current docs (July 2026); **0.80.10 local, empirical** (2026-07-19); **0.82.1 local, re-check** (2026-07-29, P1-requantify + argv-order recheck) | [pi coding-agent skills docs](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) + live runs |
 | grok (Grok Build TUI, in harness scope) | **0.2.103 local, empirical** (2026-07-19) | `grok --help`, `grok inspect`, env probes — see grok column notes |
+| Claude Code (vendor changelog) | read up to **2.1.354** (2026-12-22, vendor-documented; no local run for this row) | [code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog) — skill/plugin loading changes in 2.1.348, 2.1.349, 2.1.353. Measured since: T9/T9b on 2.1.318, 2.1.354 and 2.1.356, see the 2026-12-23 re-check below |
+| Antigravity / AGY (app + CLI) | **app v2.42.0 — unprobed** (2026-12-22, vendor-documented changelog only; no local run) | [antigravity.google/docs/changelog](https://antigravity.google/docs/changelog) — no skills-listing change documented for 2026-12-14..17; no matrix column yet |
 
 ## The checked matrix
 
@@ -29,7 +31,7 @@
 | Skill discovery | ✅ `~/.claude/skills` (user), `.claude/skills` (project), plugins, bundled CLI skills | ✏️📄 **native skills now**: `.agents/skills` (repo, scanned cwd→root), `~/.agents/skills` (user), `/etc/codex/skills`, bundled system skills — no longer `AGENTS.md`-only | ✏️📄 `.cursor/rules/` + `AGENTS.md`; docs now also list **Skills** alongside rules/MCP in the CLI surface | ✅ (0.80.10 live) `~/.pi/agent/skills/`, `~/.agents/skills/`, `.pi/skills/`, `.agents/skills/`, `package.json` `pi.skills`, plus arbitrary dirs via settings `skills` array | ✅ (0.2.103) **yes — Claude-compat**: `grok inspect` lists 90 skills (bundled + user), user set read from `~/.claude/skills`; also loads `~/.claude/CLAUDE.md` + `~/.claude/settings.json` |
 | Discovery time | ✅ session start | 📄 session start (auto-detects changes; restart to force) | 📄 session start | 📄 session start (startup scan → names+descriptions into system prompt) | ✅ session start (`grok inspect` resolves per-cwd without a model call) |
 | Session-scoped config | ✅ `CLAUDE_CONFIG_DIR` env + `--settings <file-or-json>` + `--setting-sources user,project,local` — **macOS caveat (2.1.215): fresh `CLAUDE_CONFIG_DIR` = "Not logged in"; credentials are Keychain-held, `.claude.json` copy is not enough (G3)** | ✏️📄 `$CODEX_HOME` env (default `~/.codex`) + per-invocation `-c key=value` overrides; ✅ auth propagates via `auth.json` copy into a fresh `$CODEX_HOME` (G1) | ✏️📄 **`CURSOR_CONFIG_DIR` env** (default `~/.cursor/cli-config.json`) — plan said "none known" | ✅(in-the-wild)+📄 dir-based: `.pi/settings.json` paths resolve relative to `.pi`; per-session `--skill <path>` additive flags | ❓ none found: `GROK_CONFIG_DIR` env probe had no effect (G2); config is `~/.grok/config.toml`; no scoping flag in `--help` |
-| Skills listing suppressible per-session? | ✏️✅ `--disable-slash-commands` suppresses all skills **including `--plugin-dir` ones — T6 NEGATIVE, see below**; curated route is `--setting-sources project` + `--plugin-dir` + `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` (T9, zero residual; supersedes T8) | ✅ **YES — per-skill `-c 'skills.config=[{path="…",enabled=false}]'` reaches per-session, no restart, nothing written to `config.toml`** (2/2 reproduced, 0.145.0, 2026-07-29, repro in G1-rerun below); this is a real per-session suppression route, not just the documented restart-required `config.toml` route | ❓ no documented per-session rules/skills kill-switch; config-dir scoping via `CURSOR_CONFIG_DIR` is the workaround; **binary not installed locally — ❓-deferred (G4)** | ✏️✅ `--no-skills` verified live **but intermittent**: 2 of ~9 floor runs still listed all skills (discovery race, P1 below); curated `--no-skills --skill <dir>` was clean in every run. **Re-quantified 2026-07-29 (0.82.1, argv order held fixed): 0/15 leaks — 95% CI upper bound ≈22%, statistically indistinguishable from the original ~22%; not certified fixed, see P1-requantify below** | ❓ **no suppression flag found** (`--help`, `inspect`); `--tools`/`--disallowed-tools` govern tools, not the skills listing |
+| Skills listing suppressible per-session? | ✏️✅ `--disable-slash-commands` suppresses all skills **including `--plugin-dir` ones — T6 NEGATIVE, see below**; curated route is `--setting-sources project` + `--plugin-dir` + `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` (T9, zero residual on 2.1.215; supersedes T8) — **since 2.1.318 at the latest T9 leaves one residual, `plugin-authoring`; see the 2026-12-23 re-check** | ✅ **YES — per-skill `-c 'skills.config=[{path="…",enabled=false}]'` reaches per-session, no restart, nothing written to `config.toml`** (2/2 reproduced, 0.145.0, 2026-07-29, repro in G1-rerun below); this is a real per-session suppression route, not just the documented restart-required `config.toml` route | ❓ no documented per-session rules/skills kill-switch; config-dir scoping via `CURSOR_CONFIG_DIR` is the workaround; **binary not installed locally — ❓-deferred (G4)** | ✏️✅ `--no-skills` verified live **but intermittent**: 2 of ~9 floor runs still listed all skills (discovery race, P1 below); curated `--no-skills --skill <dir>` was clean in every run. **Re-quantified 2026-07-29 (0.82.1, argv order held fixed): 0/15 leaks — 95% CI upper bound ≈22%, statistically indistinguishable from the original ~22%; not certified fixed, see P1-requantify below** | ❓ **no suppression flag found** (`--help`, `inspect`); `--tools`/`--disallowed-tools` govern tools, not the skills listing |
 | Eviction dirties git? | ✅ **no** via flags/env route (nothing on disk is touched; verified: suppression runs left the fixture repo byte-identical) | 📄 no for config-route (config.toml is user-level); yes if you delete tracked `.agents/skills` — so use the config route | 📄 **yes** for `.cursor/rules` (tracked); config-dir scoping avoids mutating them but cannot suppress them | 📄 no via `--no-skills`; yes only if deleting tracked `.pi/skills`/`.agents/skills` | ✅ no for any flags-only route; ❓ no eviction mechanism exists yet to evaluate |
 | MCP support | ✅ full (`--mcp-config`, `--strict-mcp-config`) | 📄 tools | 📄 tools | 📄 yes | 📄 `grok mcp` subcommand (management CLI present; semantics unprobed) |
 | Headless automation | ✅ `-p` / `--output-format json` / SDK — **note (2.1.215): `--output-format json` now emits an event array; final `type:"result"` event carries `result` + `usage`** | 📄 `codex exec`; ✅ `--json` emits JSONL events (`thread.started`/`turn.started`/… observed live, G1) | ✏️📄 `agent -p` headless mode is now stable (plan said "weakest") | ✅ `-p`/`--print` + `--mode json` live; **argv-order/race caveat P1** | ✅ flags exist: `-p/--single`, `--output-format plain\|json\|streaming-json`, `--json-schema` (existence-probed only; no model run) |
@@ -137,6 +139,33 @@ which are workstation-only, uncommitted context).
 | T9·216 | curated: `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1 claude -p --setting-sources project --strict-mcp-config --mcp-config '{"mcpServers":{}}' --plugin-dir <heaven-set:impeccable>`; probe = enumerate all skills | `impeccable` re-admitted (endpoint `/impeccable/` ✓); **perTurn 31,624** tok, `skillStanding 227` (`readmit-probe`/**heaven**); enumeration self-report = `heaven-set:impeccable` only (corroborating, per the record note — **not** the hard signal) | **T9 curated route survives the upgrade**: env knob still honored on 2.1.216 (cross-check: gate-(a) row GA0 string-probed the knob **present** on this build), single real skill re-admitted. `skillsLoaded` pins `impeccable sha256:14c4642…` = the SKILL.md bytes loaded **this run** (differs from the R0 census sha `2bc172…` — file edited since census, not the census artifact) |
 
 <!-- ledger-claims:end -->
+
+### 2026-12-23 — Claude Code skill-loading re-check on 2.1.318, 2.1.354 and 2.1.356
+
+Measurements only; this section decides nothing. Linux x64, headless, throwaway `HOME`, **no login and no
+model call**: each CLI ran against a recording stub of the Messages API, and the skills listing was read
+from the request body it sent. Every cell ran twice per version with identical results. 2.1.354 and
+2.1.356 agree in every cell. Probe script, raw results and flags per cell:
+[`docs/evidence/harness-reprobe-2026-12-23/`](https://github.com/gaia-research/gaia-skill-heaven/tree/main/docs/evidence/harness-reprobe-2026-12-23)
+in `gaia-skill-heaven` (issue #326).
+
+| Cell | Status | Observed |
+|---|---|---|
+| T2 `--disable-slash-commands` | ✅ verified | no skills and no Skill tool in the request |
+| T6 (T2 + `--plugin-dir`) | ✅ verified, still NEGATIVE | the plugin's skill is suppressed too |
+| T8 (`--setting-sources project` + `--plugin-dir`) | ✅ verified | user skills gone; project, plugin and bundled skills listed |
+| `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` | ✅ verified | 14 built-in skills in the request → 1 (13 → 1 on 2.1.318). The survivor is `plugin-authoring`, from the built-in `cc-plugin-plugin-authoring` plugin |
+| T9 curated | ✏️ verified, **corrected** | no longer zero residual: `plugin-authoring` is listed, on 2.1.318 as well. Project-scope skills are listed too, because T9 names `project` |
+| T9 + `skillOverrides: {"plugin-authoring": "off"}` | ✅ verified | that residual is gone |
+| T9b floor | ✅ verified | still no skills on all three versions |
+| `doctor` under the knob | ✏️ verified, **corrected** | in `system:init` only; never in the request, so a model does not see it |
+| Gate (a), `--resume` with T9 or T9b flags | ✅ verified, still NEGATIVE | the first turn's listing stays in the conversation history the CLI sends; T9 adds the smaller listing after it |
+| Skills from a directory in `settings.local.json` | ✅ verified | loaded on 2.1.354 and 2.1.356 in a trusted git project, not on 2.1.318; T9's flags keep them out |
+| Knob documentation | 📄 | now in the vendor's [environment variables page](https://code.claude.com/docs/en/env-vars), equivalent to the `disableBundledSkills` setting |
+| Skills from MCP servers under T9 / T9b | ❓ not verified | the vendor turns them off with a custom API address, which this method needs |
+| Signed-in session, token counts, macOS, interactive and desktop | ❓ not verified | not run |
+
+Codex, Cursor, pi and grok were not re-run for this section; their rows keep their own dates.
 
 ### Corrections to the plan §1 working assumptions
 
@@ -535,6 +564,29 @@ confirmed paint up to 110,000. The per-session skill listing and typed/model-cal
 observed here. **Still blocked:** claims that the **complete B product** paints, that external Skill Heaven
 summon/body-read events work on desktop (H10), that all skill sources can be enumerated, or that a
 DeepSeek bridge can carry B. Owner screenshots are not independently published probe artifacts.
+
+## Credential-free drift re-probe — 2026-12-21 (Linux x64, Node 22, no login, no model call)
+
+Measurements only; this section decides nothing. Each harness was installed into a scratch npm
+prefix and run under a throwaway `HOME` / config home. Full commands and the *Unprobed* list:
+[`docs/evidence/harness-reprobe-2026-12-21/PROBE.md`](https://github.com/gaia-research/gaia-skill-heaven/blob/main/docs/evidence/harness-reprobe-2026-12-21/PROBE.md)
+in `gaia-skill-heaven` (PR #323, issue #322).
+
+The Claude Code skill counts here come from `system:init`. The 2026-12-23 re-check above read the request sent to
+the model instead, which never lists `doctor` or `design`, so its counts with the knob on are lower (1, not 2 or 3).
+The two agree.
+
+| Harness | Version | Cell | Observed | Level |
+|---|---|---|---|---|
+| Claude Code | **2.1.353** | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` suppresses bundled skills | `system:init` skills: 20 default → 2 with the knob (`doctor`, `plugin-authoring`). On **2.1.318**, same method: 19 → 3 (`design`, `doctor`, `plugin-authoring`) | ✅ hard signal (`stream-json` init, killed at init, `apiKeySource: none`) |
+| Claude Code | **2.1.353** | builtin plugins at init | 7 (`cc-plugin-agents-md`, `-telemetry`, `-privacy`, `-plugin-authoring`, `-flag-gate`, `-flag`, `-verbs`); 2.1.318 listed 4 | ✅ |
+| Claude Code | **2.1.353** | slash commands, default / knob | 52 / 34 (2.1.318: 52 / 36) | ✅ |
+| Claude Code | **2.1.353** | live cells (#123 S1/S1p/S6, release-acceptance phase 5) | ❓ not run: need an authenticated model call | ❓ unprobed |
+| codex | **0.179.0** | `app-server skills/list`, fresh `CODEX_HOME` | 6 skills (`create-statusline`, `imagegen`, `openai-docs`, `review-agent`, `skill-creator`, `skill-installer`); 0.166.0: the same minus `create-statusline` (5) | ✅ structural |
+| codex | **0.179.0** | per-path `[[skills.config]] enabled = false`, then `skills/list` with `forceReload` | 6 → 0 enabled (0.166.0: 5 → 0) | ✅ structural |
+| pi | **1.10.0** | `--version`, `--no-skills --no-context-files --no-prompt-templates` and `--extension` present in `--help`, `pi-zero --print` | all present / exits 0 | ✅ structural. Context-drop effect of `--no-skills`: ❓ unprobed |
+| grok | **1.0.116** | `grok inspect` with a clean `GROK_HOME` carrying `[compat.claude] skills = false`, `[compat.cursor] skills = false`, `[skills] ignore = []` | `Skills (None)`, `Plugins (None)`, 3 builtin agents; identical to 1.0.77 apart from three unset `Login Policy` fields | ✅ structural. Post-first-turn `bundled/skills` seeding: ❓ unprobed |
+| agy | **1.6.1** | install | ❓ not installed: the sandbox proxy refused the vendor manifest host (HTTP 403). CI `latest` job reported `--version` 1.6.1, door `--print` exit 0, 1 door flag in `--help` | ❓ unprobed locally |
 
 ## Sources
 
