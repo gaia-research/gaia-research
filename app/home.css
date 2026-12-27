@@ -1,0 +1,272 @@
+/* The home page, section by section. The parts it shares with other pages are
+   in app/styles/sheets.css; the two field manuals are in components/field-manual.css. */
+
+/* ── 1 · Hero: the layout sheet ──────────────────────────────────────────────── */
+
+.hero { overflow: clip; }
+
+.hero-shell {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); column-gap: 2rem;
+  grid-template-rows: 1fr auto;
+  min-height: min(calc(100svh - 5.3rem), 55rem);
+  padding-top: clamp(2.75rem, 6.5vw, 5.5rem);
+}
+.hero-copy { position: relative; z-index: 4; align-self: center; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.hero-lede { margin: clamp(1.25rem, 2.4vw, 2rem) 0 clamp(1.5rem, 2.6vw, 2.25rem); }
+.lede-line { display: block; width: fit-content; }
+.tether-from { background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 1.5px no-repeat; padding-bottom: 1px; color: var(--fg); }
+a.tether-from { transition: background-size var(--d-2) var(--ease), color var(--d-1) var(--ease); }
+a.tether-from:hover { color: var(--blue-ink); }
+html[data-light="off"] .tether-from:not(:hover, :focus-visible) { background-size: 0 1.5px; }
+
+.frame-guide { position: absolute; inset: 1.4rem -1.25rem 3.9rem -1.25rem; pointer-events: none; }
+.frame-guide i { position: absolute; width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--blue-soft); }
+.frame-guide i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: var(--r-frame); }
+.frame-guide i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: var(--r-frame); }
+.frame-guide i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: var(--r-frame); }
+.frame-guide i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: var(--r-frame); }
+html[data-light="off"] .frame-guide { opacity: 0; }
+
+.hero-cel {
+  position: absolute; z-index: var(--z-cel);
+  right: clamp(11rem, 19.5%, 17rem); bottom: 2.6rem;
+  height: min(93%, 47rem); aspect-ratio: 1 / 2;
+}
+
+.hero-status { position: absolute; z-index: 4; top: clamp(2.75rem, 6.5vw, 5.5rem); right: 0; display: grid; gap: 0.35rem; justify-items: end; }
+.hero-receipts { position: absolute; z-index: 5; right: 0; bottom: 5.4rem; width: min(15.5rem, 20%); display: grid; gap: 0.9rem; }
+.hero-receipts .slip:nth-child(1) { transform: rotate(-1.4deg); }
+.hero-receipts .slip:nth-child(2) { transform: rotate(1.1deg) translateX(-0.6rem); }
+.hero-receipts .slip:nth-child(3) { transform: rotate(-0.6deg); }
+.hero-receipts .slip:hover { transform: translateY(-3px) rotate(0deg); }
+
+.hero-receipts .slip strong { margin: 0 0 0.45rem; }
+.hero-receipts .slip-foot { display: block; }
+.slip-end { white-space: nowrap; }
+.hero-receipts .slip-foot .i { display: inline-block; vertical-align: -0.16em; }
+.slip-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+
+.tethers { position: absolute; inset: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.tethers path { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: tether-draw 1.1s var(--ease) 0.25s both; }
+.tethers circle { fill: var(--blue); animation: tether-dot 0.4s var(--ease) 0.2s both; }
+@keyframes tether-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tether-dot { from { opacity: 0; } to { opacity: 1; } }
+
+.hero-foot {
+  grid-column: 1 / -1; position: relative; z-index: 4;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 2.25rem; align-items: center;
+  min-height: 2.6rem; padding: 0.6rem 0; border-top: 1.5px solid var(--fg, var(--ink));
+  font: 700 var(--t-label)/1.3 var(--f-form);
+}
+.hero-foot li { display: inline-flex; align-items: center; gap: 0.6rem; }
+.hero-foot li::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pink); }
+
+/* A laptop's browser window is short. The slips become compact (title and
+   stamp on one line) and the title block moves up, so both fit without
+   touching down to a window about 600px tall. */
+@media (min-width: 961px) and (max-height: 880px) {
+  .hero-shell { padding-top: clamp(2rem, 4vw, 3rem); }
+  .hero-status { top: clamp(2rem, 4vw, 3rem); }
+  .hero-status .go { display: none; }
+  .hero-receipts { gap: 0.6rem; bottom: 4.2rem; width: min(16.5rem, 22%); }
+  .hero-receipts .slip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.6rem; align-items: start; padding: 0.6rem 0.8rem 0.65rem; }
+  .hero-receipts .slip strong { margin: 0; font-size: 0.9375rem; }
+  .hero-receipts .slip-meta > span:not(.stamp) { display: none; }
+  .hero-receipts .slip-foot { grid-column: 1 / -1; margin-top: 0; font-size: 0.8125rem; }
+  /* Her speech bubble stands beside her head rather than above it. */
+  .hero .milim-hero-bubble { top: 1.1rem; bottom: auto; left: auto; right: 74%; }
+}
+@media (max-width: 1180px) {
+  .hero-receipts { width: 14rem; }
+  .hero-cel { right: 13.5rem; height: min(86%, 40rem); }
+}
+@media (min-width: 961px) and (max-width: 1180px) and (max-height: 880px) {
+  .hero .milim-hero-bubble { top: 0; } /* she already stands lower here, and the headline is close */
+}
+@media (max-width: 960px) {
+  .hero-shell { grid-template-columns: 1fr; min-height: 0; padding-top: 2.25rem; }
+  .frame-guide { inset: 0.9rem -0.6rem auto -0.6rem; height: 22rem; }
+  .hero-copy { padding-bottom: 1.25rem; }
+  /* Room above her head for the speech bubble, clear of the buttons. */
+  .hero-cel { position: relative; right: auto; bottom: auto; height: clamp(24rem, 96vw, 33rem); margin: 6.5rem auto 0; }
+  .hero-status { position: static; justify-items: start; margin-top: 2.25rem; }
+  .hero-receipts { position: relative; right: auto; bottom: auto; width: auto; margin: 1.5rem 0 2.25rem; padding-left: 1.4rem; gap: 0.8rem; }
+  .hero-receipts::before { content: ""; position: absolute; left: 0.3rem; top: 0.4rem; bottom: 0.4rem; border-left: 1.5px solid var(--blue); }
+  .hero-receipts .slip { transform: none !important; }
+  /* Stacked, the hidden working layer would leave a screen of empty paper. */
+  html[data-light="off"] .hero :is(.hero-status, .hero-receipts) { display: none; }
+  html[data-light="off"] .hero-cel { margin-bottom: 2.25rem; }
+  .hero-receipts .slip::before { content: ""; position: absolute; left: -1.42rem; top: 1.15rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+  .tethers { display: none; }
+  .lede-line { display: inline; }
+  .milim-hero-bubble { left: 0; bottom: 97%; width: min(14rem, 70vw); }
+}
+
+/* ── 2 · The latest posts ────────────────────────────────────────────────────── */
+
+.post-trio { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: clamp(1.75rem, 3.4vw, 3.25rem) clamp(1.75rem, 3.8vw, 3.75rem); }
+.post-trio .post-card:not(.is-lead) .post-card-link { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+@media (max-width: 900px) {
+  .post-trio { grid-template-columns: 1fr; }
+  .post-trio .post-card:not(.is-lead) .post-card-link { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .post-trio .post-card:not(.is-lead) .post-card-link { grid-template-columns: 1fr; }
+}
+
+/* ── 3 · Ledger: printed on the check sheet ──────────────────────────────────── */
+
+.ledger-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.ledger-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; padding-bottom: 0.85rem; border-bottom: 1.5px solid var(--ink); font: 700 var(--t-form)/1.3 var(--f-form); color: var(--fg); }
+.ledger-row { display: grid; gap: 0.45rem; justify-items: start; padding: 1.35rem 0 1.5rem; border-bottom: 1px solid var(--yellow-edge); }
+.ledger-type { font: 700 var(--t-label)/1.3 var(--f-form); color: var(--fg-3); }
+.ledger-title { font: 900 clamp(1.1875rem, 1.8vw, 1.5rem)/1.2 var(--f-form); letter-spacing: -0.008em; text-wrap: balance; }
+.ledger-title a { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 2px no-repeat; transition: background-size var(--d-2) var(--ease); }
+.ledger-title a:hover { background-size: 100% 2px; }
+.ledger-note { max-width: 40em; font: 400 var(--t-body)/1.58 var(--f-read); color: var(--fg-2); }
+.ledger-row .go { margin-top: 0.2rem; color: var(--ink); }
+.ledger-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: center; padding: 0.85rem 0 0.9rem; border-bottom: 1px solid var(--yellow-edge); }
+.ledger-list-title { font: 900 var(--t-form)/1.3 var(--f-form); }
+.ledger-list-title a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); }
+.ledger-list-title a:hover { text-decoration-color: currentColor; }
+.ledger-list-type { grid-column: 1 / -1; font: 500 var(--t-label)/1.3 var(--f-form); color: var(--fg-3); }
+.ledger .tblock { --line: var(--yellow-edge); --bg: transparent; }
+@media (max-width: 900px) { .ledger-split { grid-template-columns: 1fr; } }
+
+/* ── 4 · Labs: pencil tests ──────────────────────────────────────────────────── */
+
+.head-note { display: inline-block; margin-left: 0.6rem; transform: rotate(-2.5deg) translateY(-0.35em); font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 820px) { .head-note { display: block; margin: 0.5rem 0 0; transform: rotate(-1.5deg); transform-origin: left; white-space: normal; } }
+.play-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.play { display: grid; grid-template-columns: minmax(8.5rem, 12.5rem) minmax(0, 1fr); gap: clamp(1.25rem, 2.8vw, 2.5rem); align-items: center; padding: 0.5rem clamp(1.25rem, 3vw, 3rem) 0.5rem 0; }
+.play + .play { padding-left: clamp(1.25rem, 3vw, 3rem); padding-right: 0; border-left: 1.5px solid var(--ink); }
+.play-body { display: grid; gap: 0.75rem; justify-items: start; }
+.play-body .stamp { margin-top: -0.15rem; }
+.play-text { font: 400 var(--t-body)/1.55 var(--f-read); color: var(--fg-2); }
+.play .go { color: var(--ink); }
+
+.play-test { position: relative; aspect-ratio: 1; background: var(--paper); border-radius: var(--r-sheet); box-shadow: var(--lift-slip); overflow: hidden; isolation: isolate; transition: transform var(--d-2) var(--ease); }
+.play:hover .play-test { transform: rotate(-1.5deg) translateY(-3px); }
+.play-test[data-test="craft"] i { position: absolute; top: 50%; width: 42%; aspect-ratio: 1; margin-top: -21%; border-radius: 50%; mix-blend-mode: multiply; animation: fuse 3.2s var(--ease) infinite alternate; }
+.play-test[data-test="craft"] i:nth-child(1) { left: 10%; background: var(--blue); --to: 19%; }
+.play-test[data-test="craft"] i:nth-child(2) { right: 10%; background: var(--pink); --to: -19%; }
+.play-test[data-test="craft"] b { position: absolute; left: 50%; top: 50%; width: 9%; aspect-ratio: 1; margin: -4.5% 0 0 -4.5%; border-radius: 50%; background: var(--yellow); animation: spark 3.2s var(--ease) infinite alternate; }
+@keyframes fuse { 0%, 22% { transform: translateX(0); } 78%, 100% { transform: translateX(var(--to)); } }
+@keyframes spark { 0%, 55% { transform: scale(0); } 80%, 100% { transform: scale(1); } }
+.play-test[data-test="diet"] { display: flex; align-items: flex-end; justify-content: center; gap: 5%; padding: 16% 14% 18%; }
+.play-test[data-test="diet"] i { flex: 1; background: var(--blue); border-radius: 2px 2px 0 0; transform-origin: bottom; animation: slim 3.4s var(--ease) infinite alternate; }
+.play-test[data-test="diet"] i:nth-child(1) { height: 82%; } .play-test[data-test="diet"] i:nth-child(2) { height: 96%; animation-delay: 0.08s; }
+.play-test[data-test="diet"] i:nth-child(3) { height: 70%; animation-delay: 0.16s; } .play-test[data-test="diet"] i:nth-child(4) { height: 88%; animation-delay: 0.24s; }
+.play-test[data-test="diet"] i:nth-child(5) { height: 62%; animation-delay: 0.32s; }
+.play-test[data-test="diet"] b { position: absolute; left: 14%; right: 14%; bottom: 18%; height: 5%; background: var(--pink); transform-origin: left; animation: sliver 3.4s var(--ease) infinite alternate; }
+@keyframes slim { 0%, 25% { transform: scaleY(1); } 75%, 100% { transform: scaleY(0.06); } }
+@keyframes sliver { 0%, 45% { transform: scaleX(0); } 85%, 100% { transform: scaleX(1); } }
+@media (max-width: 900px) {
+  .play-pair { grid-template-columns: 1fr; gap: 2rem; }
+  .play, .play + .play { padding: 0; border-left: 0; }
+  .play + .play { padding-top: 2rem; border-top: 1.5px solid var(--ink); }
+}
+@media (max-width: 480px) { .play { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; } }
+
+/* ── 5 · Skills: a ruled tool list ───────────────────────────────────────────── */
+
+.skill-rows { border-top: 1.5px solid var(--ink); }
+.skill-row {
+  display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr) auto;
+  grid-template-areas: "id blurb links" "id cmd links";
+  gap: 0.9rem clamp(1.25rem, 3vw, 3rem); align-items: start;
+  padding: 1.6rem 0 1.7rem; border-bottom: 1px solid var(--rule);
+}
+.skill-id { grid-area: id; display: grid; gap: 0.6rem; justify-items: start; }
+.skill-id h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); }
+.skill-blurb { grid-area: blurb; font: 400 var(--t-body)/1.55 var(--f-read); color: var(--fg-2); max-width: 36em; }
+.skill-cmd { grid-area: cmd; max-width: 35rem; }
+.skill-links { grid-area: links; display: grid; justify-items: start; min-width: 11rem; }
+@media (max-width: 900px) {
+  .skill-row { grid-template-columns: minmax(8.5rem, 12rem) minmax(0, 1fr); grid-template-areas: "id blurb" "id cmd" "id links"; }
+  .skill-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+}
+@media (max-width: 620px) {
+  .skill-row { grid-template-columns: 1fr; grid-template-areas: "id" "blurb" "cmd" "links"; }
+  .skill-id { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+}
+
+/* ── 7 · One system, three names ─────────────────────────────────────────────── */
+
+.system-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.system-copy { display: grid; gap: 1.5rem; justify-items: start; }
+.system-copy .t-lede { margin: 0; }
+.system-loop { counter-reset: loop; display: grid; border-top: 1.5px solid var(--ink); width: 100%; }
+.system-loop li { counter-increment: loop; position: relative; padding: 0.85rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--rule); font: 400 var(--t-body)/1.55 var(--f-read); color: var(--ink-2); }
+.system-loop li::before { content: counter(loop); position: absolute; left: 0; top: 0.8rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; font: 400 0.8125rem/1 var(--f-title); color: var(--ink); background: var(--eco); }
+.system-loop b { font: 900 1em/1.3 var(--f-form); color: var(--ink); }
+.system [data-site="research"] { --eco: var(--pink); }
+.system [data-site="tree"] { --eco: var(--gold); }
+.system [data-site="heaven"] { --eco: var(--violet-lift); }
+/* A step in the loop lifts the sheet it belongs to. */
+.system:has(.system-loop [data-site="tree"]:hover) .system-sheet[data-site="tree"],
+.system:has(.system-loop [data-site="research"]:hover) .system-sheet[data-site="research"],
+.system:has(.system-loop [data-site="heaven"]:hover) .system-sheet[data-site="heaven"] { transform: translateY(-6px); z-index: 4; }
+@media (max-width: 960px) { .system-grid { grid-template-columns: 1fr; } }
+
+/* ── 8 · Skill Heaven: two directions on one line ────────────────────────────── */
+
+.hh-test { position: relative; display: block; flex: none; width: 3.4rem; height: 1.9rem; }
+.hh-test i { position: absolute; left: 50%; top: 50%; width: 0.34rem; height: 0.34rem; margin: -0.17rem 0 0 -0.17rem; border-radius: 50%; background: var(--violet); animation: hh-drift 3.6s var(--ease) infinite alternate; }
+.hh-test i:nth-child(1) { --x: -1.4rem; --y: -0.6rem; } .hh-test i:nth-child(2) { --x: -0.8rem; --y: 0.55rem; }
+.hh-test i:nth-child(3) { --x: -0.3rem; --y: -0.7rem; } .hh-test i:nth-child(4) { --x: 0.2rem; --y: 0.1rem; }
+.hh-test i:nth-child(5) { --x: 0.65rem; --y: 0.65rem; } .hh-test i:nth-child(6) { --x: 1.05rem; --y: -0.5rem; }
+.hh-test i:nth-child(7) { --x: 1.45rem; --y: 0.35rem; }
+/* Converge: the spread draws in to a few. Explore: the few fan out. One line, two directions. */
+.hh-test[data-dir="converge"] i { --from: 1; --to: 0.16; }
+.hh-test[data-dir="explore"] i { --from: 0.16; --to: 1; }
+@keyframes hh-drift {
+  0%, 18% { transform: translate(calc(var(--x) * var(--from)), calc(var(--y) * var(--from))); }
+  82%, 100% { transform: translate(calc(var(--x) * var(--to)), calc(var(--y) * var(--to))); }
+}
+.hh-foot { margin-top: clamp(2.25rem, 4.5vw, 3.5rem); padding-top: 1.1rem; border-top: 1px solid var(--line); max-width: 62rem; font: 400 0.9688rem/1.7 var(--f-form); color: var(--fg-2); }
+.hh-foot code { color: var(--fg); }
+.hh-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 0.6rem; font-weight: 700; }
+@media (max-width: 700px) { .hh-links { margin-top: 0.5rem; } .hh-links a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+
+/* ── 9 · The Skill Tree: lights off ──────────────────────────────────────────── */
+
+.take-root { overflow: clip; }
+.take-root-shell { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; min-height: min(100svh, 62rem); }
+.take-root-copy { display: grid; gap: 1.5rem; justify-items: start; padding-block: var(--band); position: relative; z-index: 2; }
+.take-root-copy h2 { font-size: clamp(2.3rem, 5.2vw, 4.75rem); }
+.take-root-terms { --bg: transparent; max-width: 30rem; }
+.take-root-terms dd { font-weight: 500; }
+.take-root-art { position: relative; align-self: stretch; margin-right: calc(var(--gutter) * -1); min-height: 34rem; }
+.take-root-pan { position: absolute; inset: 0; }
+/* At rest the scene shows the roots, where a very small Milim sits. */
+.take-root-pan img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+.take-root-art figcaption { position: absolute; left: 0; bottom: clamp(1.5rem, 5vw, 4rem); max-width: 15em; font: 600 1.0625rem/1.5 var(--f-note); color: var(--night-ink-2); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .take-root-pan img { /* The crown as the scene arrives; the roots by the time it fills the screen. */
+      animation: tree-pan linear both; animation-timeline: view(); animation-range: entry 5% cover 46%; }
+    @keyframes tree-pan { from { object-position: 100% 0%; } to { object-position: 100% 100%; } }
+  }
+}
+@media (max-width: 900px) {
+  .take-root-shell { grid-template-columns: 1fr; gap: 0; min-height: 0; }
+  .take-root-copy { padding-bottom: 1rem; }
+  .take-root-art { margin-inline: calc(var(--gutter) * -1); height: min(150vw, 46rem); min-height: 0; }
+  /* Closer in, so the small Milim at the roots is easy to find and stands clear of the companion. */
+  .take-root-pan { overflow: hidden; }
+  .take-root-pan img { position: absolute; right: 0; width: 150%; max-width: none; }
+  .take-root-art figcaption { left: var(--gutter); bottom: 1rem; max-width: 12.5em; }
+  .take-root-art::after { content: ""; position: absolute; inset: 55% 35% 0 0; background: radial-gradient(120% 100% at 0% 100%, var(--night) 30%, transparent 75%); pointer-events: none; }
+  .take-root-art figcaption { z-index: 1; }
+}
+
+/* ── 10 · House rules: Milim's sheet ─────────────────────────────────────────── */
+
+.directives-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.directive-note { margin-top: 1.5rem; color: var(--ink); transform: rotate(-1.5deg); transform-origin: left; font-size: clamp(1.0625rem, 1.6vw, 1.35rem); }
+.directive-list { display: grid; margin-bottom: 2rem; border-top: 1.5px solid var(--ink); }
+.directive-list li { position: relative; padding: 1rem 0 1rem 1.6rem; border-bottom: 1.5px solid var(--ink); font: 700 clamp(1.0625rem, 1.5vw, 1.25rem)/1.4 var(--f-form); }
+.directive-list li::before { content: ""; position: absolute; left: 0.1rem; top: calc(1rem + 0.7em - 0.275rem); width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ink); }
+@media (max-width: 900px) { .directives-grid { grid-template-columns: 1fr; align-items: start; } }

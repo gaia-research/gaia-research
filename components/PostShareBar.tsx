@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from "react";
  * PostShareBar — fixed, top-right, icon-only share/copy control for blog posts.
  *
  * Rendered once per post. `position: fixed` (see `.post-share` in
- * `app/globals.css`) pins it to the top-right of the viewport, offset below the
+ * `app/styles/read.css`) pins it to the top-right of the viewport, offset below the
  * site header (`.site-header`, 72px desktop / 62px mobile) and behind it in the
  * stacking order (z-index 4 < the header's 5) so the primary nav always wins and
  * the bar never covers the brand or mobile menu toggle.

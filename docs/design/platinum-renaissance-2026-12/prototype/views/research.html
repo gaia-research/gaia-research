@@ -1,0 +1,77 @@
+<!-- Research ( /research ). Mode: browse. The lab's ledger in full: the home page
+     shows the short version of this sheet. Entries, types, statuses and counts
+     come from data/research.ts through js/views/research.js. -->
+<div class="rx" data-slot="page">
+
+  <section class="sheet field-paper" aria-labelledby="research-title">
+    <div class="shell rx-shell">
+
+      <header class="rx-head">
+        <div>
+          <h1 id="research-title" class="t-display-1" tabindex="-1">Research, with receipts.</h1>
+          <p class="t-lede">Everything the lab is studying is filed here: benchmarks, postmortems, guides and plans, with the evidence behind each finding. Unfinished work is filed too, and its stamp says so.</p>
+        </div>
+        <dl class="tblock" data-slot="tally" aria-label="The ledger, counted"></dl>
+      </header>
+
+      <div class="rx-filter" role="group" aria-label="Filter the ledger">
+        <div class="rx-filter-row">
+          <span class="rx-filter-name" id="rx-by-status">Status</span>
+          <div class="rx-chips" role="group" aria-labelledby="rx-by-status" data-slot="status-chips" data-ovf-ok></div>
+        </div>
+        <div class="rx-filter-row">
+          <span class="rx-filter-name" id="rx-by-type">Type</span>
+          <div class="rx-chips" role="group" aria-labelledby="rx-by-type" data-slot="type-chips" data-ovf-ok></div>
+        </div>
+      </div>
+
+      <div class="rx-status">
+        <p class="rx-count num" aria-live="polite" aria-atomic="true" data-slot="count"></p>
+        <button type="button" class="rx-clear" data-act="clear" hidden><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Clear</span></button>
+      </div>
+
+      <div data-slot="pinned"></div>
+      <div data-slot="groups"></div>
+      <div data-slot="empty" hidden></div>
+
+    </div>
+  </section>
+
+  <section class="sheet field-check" aria-labelledby="rx-read-title">
+    <div class="shell sheet-pad rx-read">
+      <h2 id="rx-read-title" class="t-display-2">How to read a stamp.</h2>
+      <div>
+        <ul class="rx-read-lines">
+          <li data-slot="stamp-key"></li>
+          <li>A stamp is a claim about progress. It is not a claim about importance.</li>
+          <li>Open any entry for its method and its receipts.</li>
+          <li>The Hell Heaven numbers have an index of their own. It names the record behind each one, and says so where there is none.</li>
+        </ul>
+        <div class="rx-read-links">
+          <a class="btn btn-ink" href="/research/hh-benchmark/claims">Open the claim index <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="go" href="/blog"><span>Read the blog</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="go" href="/#directives"><span>House rules</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- The error state for this part of the site (app/research/error.tsx). It stands in
+     for a report that failed to load. To see it here:
+     sessionStorage.setItem('gaia-proto:research-error', '1') and reload #research. -->
+<section class="sheet field-paper rx-error" data-slot="error" aria-labelledby="research-error-title" hidden>
+  <div class="shell sheet-pad">
+    <div class="state" data-kind="error" role="alert">
+      <span class="pegs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1 id="research-error-title" class="t-display-3" tabindex="-1">This report didn&rsquo;t load.</h1>
+      <p>Something broke on the way here. The publication&rsquo;s source is still public. Try again, or pick another entry from the ledger.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-act="retry">Try again</button>
+        <a class="btn" href="/research" data-act="retry">Open the ledger <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="go" href="/"><span>Back to the home page</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>

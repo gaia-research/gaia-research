@@ -1,0 +1,133 @@
+/* About: one system, three names. */
+
+.about [data-site="tree"] { --eco: var(--gold); }
+.about [data-site="research"] { --eco: var(--pink); }
+.about [data-site="heaven"] { --eco: var(--violet-peg); }
+
+.about-top-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.about-head { display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
+/* The home page's three sheets, without the sentence each: the rooms below say it. */
+.about-top .system-stack { padding-block: 0.5rem; }
+.about-top .system-sheet { width: min(82%, 21rem); min-height: 0; padding-bottom: 1.9rem; }
+.about-top .system-sheet[data-site="heaven"] { padding-bottom: 1.1rem; }
+.about-head .t-lede { max-width: 32em; }
+.about-poster { max-width: 40rem; margin-top: 1.5rem; }
+.about-poster img { display: block; width: 100%; height: auto; }
+
+.about-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.about-split .t-lede { margin-top: 1.25rem; }
+
+/* Four questions: each answered by one name. */
+.about-q { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.about-q li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; padding: 1.05rem 0 1.1rem; border-bottom: 1px solid var(--rule); }
+.about-q span { font: 400 clamp(1.0625rem, 1.6vw, 1.3125rem)/1.4 var(--f-read); color: var(--ink); }
+.about-q b { display: inline-flex; align-items: center; gap: 0.55rem; font: 900 var(--t-form)/1.2 var(--f-form); white-space: nowrap; }
+.about-q b::before { content: ""; width: 1.35rem; height: 0.38rem; border-radius: var(--r-pill); background: var(--eco); }
+.about-q li[data-site="research"] b::before { width: 0.62rem; height: 0.62rem; }
+
+/* The rooms. */
+.about-room-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.about-room-name { display: grid; gap: 1.1rem; justify-items: start; }
+.about-room-name .pegs { --peg-w: 2rem; --peg-h: 0.4rem; --peg-gap: 2.1rem; --peg-c: color-mix(in oklch, currentColor 28%, transparent); }
+.about-room[data-site="tree"] .pegs i:nth-child(1), .about-room[data-site="research"] .pegs i:nth-child(2), .about-room[data-site="heaven"] .pegs i:nth-child(3) { background: var(--eco); }
+.about-room[data-site="heaven"] { --eco: var(--violet); }
+.about-role { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; font: 900 var(--t-title)/1.2 var(--f-form); color: var(--fg); }
+.about-room[data-site="tree"] .stamp { background: transparent; border-color: var(--gold); color: var(--gold); }
+.about-room[data-site="heaven"] .stamp { background: var(--paper); border-color: var(--violet); color: var(--violet-press); }
+.about-here { padding: 0.24em 0.6em 0.28em; border-radius: var(--r-chip); background: var(--pink); font: 900 var(--t-label)/1.2 var(--f-form); color: var(--ink); }
+/* The lab's room is text beside a painting; the plate is cropped to its lit half. */
+.about-room[data-site="research"] .about-room-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-rows: auto 1fr; row-gap: 1.75rem; }
+.about-room[data-site="research"] .about-lab { grid-column: 2; grid-row: 1 / span 2; }
+.about-lab { aspect-ratio: 1; }
+.about-lab img { object-position: 92% 50%; }
+.about-room-body { display: grid; gap: 1.25rem; justify-items: start; }
+.about-room-body .t-lede { max-width: 34em; color: var(--fg); }
+.about-want { max-width: 36em; font: 400 var(--t-body)/1.6 var(--f-read); color: var(--fg-2); }
+.about-want b { font: 900 1em/1.3 var(--f-form); color: var(--fg); }
+.about-room[data-site="tree"] .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.about-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; width: 100%; margin: 0; border-top: 1.5px solid var(--ink); }
+.about-parts > div { padding: 0.85rem 0 0.95rem; border-bottom: 1px solid var(--line); }
+.about-parts dt { font: 900 var(--t-form)/1.3 var(--f-form); color: var(--fg); }
+.about-parts dd { margin-top: 0.2rem; font: 400 0.9688rem/1.5 var(--f-read); color: var(--fg-2); }
+
+/* The loop. */
+.about-loop-art { width: min(100%, 30rem); height: auto; margin-top: 2rem; overflow: visible; }
+.about-loop-art .loop-path { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.about-loop-art marker path { fill: var(--blue); }
+.about-loop-art circle, .about-loop-art rect { fill: var(--eco); stroke: var(--ink); stroke-width: 1.5; transition: transform var(--d-2) var(--ease); transform-box: fill-box; transform-origin: center; }
+.about-loop-art text { font: 900 13px var(--f-form); fill: var(--ink); }
+.about-loop-art .loop-verb { font: 600 14px var(--f-note); fill: var(--blue-ink); }
+.about-loop-art .loop-note { font: 600 12px var(--f-note); fill: var(--ink-3); }
+/* Pointing at a step lights its place on the drawing. */
+.about-loop:has(.about-steps [data-site="research"]:hover) .about-loop-art [data-site="research"] circle,
+.about-loop:has(.about-steps [data-site="tree"]:hover) .about-loop-art [data-site="tree"] rect,
+.about-loop:has(.about-steps [data-site="heaven"]:hover) .about-loop-art [data-site="heaven"] rect { transform: scale(1.3); }
+.about-steps { counter-reset: step; margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.about-steps li { counter-increment: step; position: relative; padding: 1.1rem 0 1.15rem 3rem; border-bottom: 1px solid var(--rule); font: 400 clamp(1.0625rem, 1.5vw, 1.25rem)/1.5 var(--f-read); color: var(--ink-2); }
+.about-steps li::before { content: counter(step); position: absolute; left: 0; top: 1.05rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--eco); font: 400 0.875rem/1 var(--f-title); color: var(--ink); }
+.about-steps b { font: 900 1em/1.3 var(--f-form); color: var(--ink); }
+
+/* Which one. */
+.about-pick .sheet-table th, .about-pick .sheet-table td { border-color: var(--yellow-edge); }
+.about-pick .sheet-table thead th { border-bottom-color: var(--ink); }
+.about-pick-table th[scope="row"] { width: 36%; font: 900 var(--t-body)/1.35 var(--f-form); }
+.about-pick-table td:nth-child(2) { font-weight: 700; color: var(--fg); white-space: nowrap; }
+.about-pick-table .go { color: var(--ink); }
+@media (max-width: 760px) {
+  .about-pick-table, .about-pick-table tbody, .about-pick-table tr, .about-pick-table th, .about-pick-table td { display: block; width: auto !important; }
+  .about-pick-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .about-pick-table tr { padding: 1.1rem 0; border-bottom: 1px solid var(--yellow-edge); }
+  .about-pick-table th, .about-pick-table td { padding: 0.2rem 0; border: 0; }
+  .about-pick-table td:nth-child(2), .about-pick-table td:nth-child(3) { display: inline-block; margin-right: 0.75rem; }
+}
+
+/* People. */
+.people { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; border-top: 1.5px solid var(--ink); padding-top: clamp(1.75rem, 4vw, 3rem); }
+.person { display: grid; gap: 1.25rem; align-content: start; }
+.person + .person { padding-left: clamp(1.75rem, 4vw, 3.5rem); border-left: 1px solid var(--rule); }
+.person-art { position: relative; }
+.person[data-who="milim"] .person-art { height: 15rem; overflow: hidden; background: var(--pink-wash); border-radius: var(--r-sheet); }
+.person[data-who="milim"] .person-art img { width: auto; height: 30rem; margin: 0.6rem auto 0; filter: var(--lift-cel); }
+.person[data-who="nova"] .person-art { height: 15rem; display: grid; place-items: center; background: var(--blue-wash); border-radius: var(--r-sheet); }
+.person[data-who="nova"] .person-art img { width: 11.5rem; height: 11.5rem; border-radius: 50%; }
+.person-copy { display: grid; gap: 0.7rem; justify-items: start; }
+.person-copy p { font: 400 var(--t-body)/1.6 var(--f-read); color: var(--ink-2); }
+.person-role { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; font: 900 var(--t-form)/1.3 var(--f-form) !important; color: var(--ink) !important; }
+.person-note { padding-top: 0.7rem; border-top: 1px solid var(--rule); font: 500 var(--t-form)/1.5 var(--f-form) !important; color: var(--ink-3) !important; }
+.person-review { width: 100%; transform: rotate(-0.8deg); margin: 0.4rem 0; }
+.person-review .stamp { background: var(--paper); font-size: 0.6875rem; }
+.person-review ul { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.person-review li { position: relative; padding-left: 1.1rem; font: 500 0.875rem/1.45 var(--f-form); }
+.person-review li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--ink); }
+.person .go { color: var(--blue-ink); }
+
+/* What changed: a dated log. */
+.changes { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.changes > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2rem; padding: 1.5rem 0 1.6rem; border-bottom: 1px solid var(--rule); }
+.changes > li > * { grid-column: 2; }
+.changes > li > time { grid-column: 1; grid-row: 1; }
+.changes time { font: 500 var(--t-form)/1.5 var(--f-code); color: var(--ink); }
+.changes p { margin-top: 0.5rem; max-width: 44em; font: 400 var(--t-body)/1.62 var(--f-read); color: var(--ink-2); }
+.changes-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.75rem; }
+.changes .go { color: var(--blue-ink); }
+
+/* Close. */
+.about-close-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.about-close-grid .t-lede { color: var(--fg); margin-bottom: 1.5rem; }
+
+@media (max-width: 960px) {
+  .about-top-grid, .about-split, .about-room-grid, .about-room[data-site="research"] .about-room-grid, .about-close-grid { grid-template-columns: 1fr; }
+  .about-room[data-site="research"] .about-lab { grid-column: 1; grid-row: auto; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .person[data-who="founder"] { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 520px) { .about-top .system-sheet { width: 100%; } }
+@media (max-width: 620px) {
+  .people { grid-template-columns: 1fr; }
+  .person + .person { padding-left: 0; border-left: 0; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  .about-parts { grid-template-columns: 1fr; }
+  .changes > li { grid-template-columns: minmax(0, 1fr); }
+  .changes > li > *, .changes > li > time { grid-column: 1; grid-row: auto; }
+  .changes > li > time { margin-top: 0.2rem; }
+  .about-q li { grid-template-columns: 1fr; gap: 0.4rem; }
+}
