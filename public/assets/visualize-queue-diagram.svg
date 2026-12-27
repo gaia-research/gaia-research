@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" role="img" aria-labelledby="title desc">
+<title id="title">One worker, two arrival rates</title><desc id="desc">Deterministic queue starting empty with fixed capacity five per one-second tick. Four arrivals each second gives zero waiting at every tick end; six arrivals gives one additional waiting job per tick, reaching six after six seconds.</desc>
+<rect width="600" height="450" rx="12" fill="#141416"/><g font-family="Arial,sans-serif" fill="#fff6df">
+<text x="24" y="37" font-size="25" font-weight="700">One worker, two arrival rates</text><text x="24" y="64" fill="#eacc8a" font-size="16">Capacity 5 jobs/tick · start empty</text>
+<text x="27" y="101" font-size="17" font-weight="700">Waiting jobs</text>
+<g stroke="#4a4545" stroke-width="1"><path d="M76 353 H540"/><path d="M76 315 H540"/><path d="M76 277 H540"/><path d="M76 239 H540"/><path d="M76 201 H540"/><path d="M76 163 H540"/><path d="M76 125 H540"/></g>
+<g font-size="16" text-anchor="end"><text x="65" y="358">0</text><text x="65" y="320">1</text><text x="65" y="282">2</text><text x="65" y="244">3</text><text x="65" y="206">4</text><text x="65" y="168">5</text><text x="65" y="130">6</text></g>
+<g font-size="16" text-anchor="middle"><text x="76" y="380">0</text><text x="145" y="380">1</text><text x="214" y="380">2</text><text x="283" y="380">3</text><text x="352" y="380">4</text><text x="421" y="380">5</text><text x="490" y="380">6</text></g>
+<path d="M76 353 L490 125" stroke="#f4c768" stroke-width="4" fill="none"/><circle cx="76" cy="353" r="5.5" fill="#f4c768"/><circle cx="145" cy="315" r="5.5" fill="#f4c768"/><circle cx="214" cy="277" r="5.5" fill="#f4c768"/><circle cx="283" cy="239" r="5.5" fill="#f4c768"/><circle cx="352" cy="201" r="5.5" fill="#f4c768"/><circle cx="421" cy="163" r="5.5" fill="#f4c768"/><circle cx="490" cy="125" r="5.5" fill="#f4c768"/>
+<path d="M76 353 H490" stroke="#99d9cc" stroke-width="4" fill="none"/><g fill="#99d9cc"><rect x="71" y="348" width="10" height="10" rx="2"/><rect x="140" y="348" width="10" height="10" rx="2"/><rect x="209" y="348" width="10" height="10" rx="2"/><rect x="278" y="348" width="10" height="10" rx="2"/><rect x="347" y="348" width="10" height="10" rx="2"/><rect x="416" y="348" width="10" height="10" rx="2"/><rect x="485" y="348" width="10" height="10" rx="2"/></g>
+<text x="350" y="114" fill="#f4c768" font-size="19" font-weight="700">6 arrivals/s</text><text x="350" y="333" fill="#99d9cc" font-size="19" font-weight="700">4 arrivals/s</text>
+<text x="300" y="405" font-size="17" text-anchor="middle">Elapsed seconds · end of tick</text>
+<text x="300" y="433" font-size="15" text-anchor="middle" fill="#eacc8a">Illustrative deterministic model · not measured data</text>
+</g></svg>

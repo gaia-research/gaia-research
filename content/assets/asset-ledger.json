@@ -3281,6 +3281,46 @@
         "public/assets/sprite-stacking-editorial-thumbnail.webp"
       ],
       "notes": "Original 1672×941 PNG master SHA-256 70f5696911ceaffc322c2dacd3f02c79eeef97e096753cc9b25e38fe33d79ecd; reference: founder-approved Milim laundromat illustration, blob 3a52d4d955acef3e4ff95049110a513070c9312e. 1600×900 WebP, quality 90. Source master kept outside Git. No Higgsfield or paid call. Founder approved exact displayed WebP; no change to image bytes."
+    },
+    {
+      "id": "visualize-editorial-thumbnail",
+      "path": "assets/generated/visualize-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; founder-authorized in-harness ChatGPT image generator, exact model identifier not exposed; visual approval pending",
+      "alt": "Pink-haired Milim waits at the back of a short ticket queue in a vast art-deco cinema lobby at dusk, with amber lamps and burgundy curtains.",
+      "sha256": "651d72734821922129a92eef4e018076a6172350abf632d48bbacdcaefaafad9",
+      "bytes": 277246,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/visualize-editorial-thumbnail.webp"
+      ],
+      "notes": "Source master PNG 1672×941 SHA256 71257f44111bc08764d68332607fc685eb6548163fbc3a8c3e8a79c0ea046235, outside Git. Reference founder-approved Sprite Stacking Milim maritime cover SHA256 fe3c88d835ce72c8a2ded20cc11b1a188c463a8d6206c75beb853e2a79277568. 1600×900 WebP quality 90. No Higgsfield or paid call."
+    },
+    {
+      "id": "visualize-queue-diagram",
+      "path": "assets/svg/visualize-queue-diagram.svg",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; independently written deterministic teaching model inspired by Aaryan Gajula's Visualize skill.",
+      "alt": "Illustrative model: four arrivals per second and capacity five gives zero waiting; six arrivals per second with capacity five adds one waiting job per tick.",
+      "sha256": "7ad7f2274c5e75ce2c7a9da0984d1f9203c2507c1b810a5a9d33e24ac21ec16d",
+      "bytes": 2814,
+      "dimensions": {
+        "width": 600,
+        "height": 450
+      },
+      "derivatives": [
+        "public/assets/visualize-queue-diagram.svg"
+      ],
+      "notes": "4:3 figure, inspected 320/390px local raster. Deterministic arithmetic under article assumptions, no benchmark or upstream output."
     }
   ]
 }
