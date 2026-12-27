@@ -1,0 +1,225 @@
+/* The claim index, set as a ledger (components/claims). */
+
+.reading .lg { --tether: 15.5rem; --id: 5.25rem; display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.reading .lg > * { min-width: 0; }
+.reading .lg h2, .reading .lg h3, .reading .lg p { margin: 0; }
+.reading .lg h2 { font: 400 clamp(1.5rem, 2.9vw, 2.375rem)/1.1 var(--f-title); letter-spacing: -0.01em; text-wrap: balance; color: var(--ink); scroll-margin-top: 6.5rem; }
+.reading .lg a:not(.btn) {
+  color: var(--link, var(--blue)); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); transition: text-decoration-color var(--d-1) var(--ease);
+}
+.reading .lg a:hover { text-decoration-color: currentColor; }
+.reading .lg strong { font-weight: 900; }
+.reading .lg :not(pre) > code { padding: 0.08em 0.34em 0.12em; border-radius: 4px; background: var(--paper-under); font: 400 0.9em/1.4 var(--f-code); color: inherit; overflow-wrap: anywhere; }
+.reading [data-key="research/hh-benchmark/claims"] > .report-head { border-bottom: 0; margin-bottom: 0; padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+
+/* ── What this is, beside the number people quote ────────────────────────── */
+
+.reading .lg-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding-top: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1.5px solid var(--ink); align-items: start; }
+.reading .lg-prose { font: 400 1.0313rem/1.66 var(--f-read); color: var(--ink); }
+.reading .lg-prose strong { font-weight: 600; }
+.reading .lg .lg-prose > * + *, .reading .lg .lg-prose blockquote > * + *, .reading .lg .lg-about .lg-prose { margin-top: 1.15rem; }
+.reading .lg-prose p { text-wrap: pretty; }
+/* Each paragraph opens with its own question in bold: set that as its title. */
+.reading .lg-about p > strong:first-child { display: block; margin-bottom: 0.15rem; font: 900 1.0625rem/1.35 var(--f-form); }
+.reading .lg-about .code-block { margin: 1.15rem 0 0; }
+.reading .lg-figure { min-width: 0; }
+.reading .lg-door svg { width: 100%; height: auto; overflow: visible; }
+.reading .lg-door .fig-xlabel { font: 500 12.5px var(--f-form); fill: var(--ink-2); transform: translateX(6px); }
+.reading .lg-door .fig-val.strong { font: 900 15px var(--f-form); fill: var(--ink); }
+.reading .lg-door .fig-val.emph { font: 400 27px var(--f-title); fill: var(--pink-deep); letter-spacing: -0.01em; }
+.reading .lg-door .fig-xnote { font: 500 12.5px var(--f-form); fill: var(--ink-2); }
+.reading .lg-door .fig-tick { font: 500 11.5px var(--f-form); fill: var(--ink-3); }
+.reading .lg-door .fig-mark-bound { fill: var(--blue); }
+.reading .lg-door .fig-mark-gap { fill: var(--pink); }
+.reading .lg-door .fig-band { fill: var(--pink-wash); fill-opacity: 0.12; }
+.reading .lg-door .fig-band-edge { stroke: var(--pink-deep); stroke-width: 1.25; stroke-dasharray: 3 3; stroke-opacity: 0.75; }
+.reading .lg-door .fig-axis { stroke: var(--ink); stroke-width: 1.25; }
+@media (min-width: 1000px) {
+  .reading .lg-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); }
+  .reading .lg-figure { position: sticky; top: 6.5rem; }
+}
+@media (max-width: 560px) {
+  .reading .lg-door .fig-xlabel, .reading .lg-door .fig-xnote, .reading .lg-door .fig-tick { font-size: 15.5px; }
+  .reading .lg-door .fig-val.strong { font-size: 16.5px; }
+}
+
+/* ── The check sheet: tally, map and filters in one place ────────────────── */
+
+.reading .lg-check { padding: clamp(2.25rem, 4.5vw, 3.75rem) 0 clamp(2rem, 3.5vw, 2.75rem); box-shadow: 0 0 0 100vmax var(--yellow); clip-path: inset(0 -100vmax); display: grid; gap: clamp(1.75rem, 3.2vw, 2.5rem); }
+.reading .lg-check-head { display: grid; gap: 0.75rem; }
+.reading .lg-check .lg-check-head h2 { font-size: clamp(1.875rem, 4.3vw, 3.5rem); line-height: 1.06; }
+.reading .lg-check-head p { max-width: 38em; font: 400 1.0938rem/1.58 var(--f-read); color: var(--fg-2); text-wrap: pretty; }
+
+.reading .lg-families { display: grid; border-top: 1.5px solid var(--ink); }
+.reading .lg-family { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; row-gap: 0.25rem; align-content: start; padding: 1.15rem 0 1.35rem; }
+.reading .lg-family + .lg-family { border-top: 1px solid var(--line); }
+.reading .lg-family > .lg-n { grid-row: 1 / span 2; min-width: 1.2em; font: 400 clamp(2.75rem, 5vw, 4rem)/0.95 var(--f-title); letter-spacing: -0.02em; font-variant-numeric: proportional-nums; font-feature-settings: "pnum"; }
+.reading .lg-family h3 { align-self: end; font: 900 1.0625rem/1.25 var(--f-form); color: var(--ink); }
+.reading .lg-family-line { font: 500 0.875rem/1.45 var(--f-form); color: var(--fg-2); }
+.reading .lg-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+@media (min-width: 900px) {
+  .reading .lg-families { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .reading .lg-family { padding: 1.35rem 1.75rem 1.5rem 0; }
+  .reading .lg-family + .lg-family { border-top: 0; border-left: 1px solid var(--line); padding-left: 1.75rem; }
+  .reading .lg-family:last-child { padding-right: 0; }
+}
+
+.reading .lg-chip {
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75rem; padding: 0 0.85rem;
+  border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); color: var(--ink);
+  font: 700 var(--t-label)/1 var(--f-form); white-space: nowrap; font-variant-numeric: tabular-nums;
+  transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease), transform var(--d-1) var(--ease);
+}
+.reading .lg-chip b { font-weight: 900; padding-left: 0.1em; }
+.reading .lg-chip:hover { background: color-mix(in oklch, var(--paper) 72%, var(--yellow)); }
+.reading .lg-chip:active { transform: translateY(1px); }
+.reading .lg-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* The key in front of a status is that status's stamp in small. */
+.reading .lg-key { flex: none; width: 0.85rem; height: 0.85rem; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--yellow); }
+.reading .lg-key[data-k="record"] { background: var(--pink); }
+.reading .lg-key[data-k="run"], .reading .lg-key[data-k="path"] { background: var(--paper); border-color: var(--blue); }
+.reading .lg-key[data-k="scope"], .reading .lg-key[data-k="clean"], .reading .lg-key[data-k="unchanged"] { background: var(--paper); border-style: dashed; border-color: var(--ink-3); }
+.reading .lg-chip[aria-pressed="true"] .lg-key { border-color: var(--paper); }
+
+/* One mark per claim, in reading order: a small tether, closed or open. */
+.reading .lg-map { display: grid; gap: 1.1rem 2rem; }
+.reading .lg-map-part > p { padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); font: 900 var(--t-label)/1.35 var(--f-form); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reading .lg-map-part > p span { font-weight: 500; color: var(--fg-2); }
+.reading .lg-map ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.reading .lg .lg-map a {
+  display: grid; justify-items: center; gap: 0.3rem; min-height: 4.25rem; padding: 0.55rem 0 0.4rem; border-radius: var(--r-chip);
+  color: var(--ink); text-decoration: none; font: 700 0.8125rem/1 var(--f-form); transition: background-color var(--d-1) var(--ease), opacity var(--d-2) var(--ease);
+}
+.reading .lg .lg-map a:hover { background: var(--paper); }
+.reading .lg-map svg { width: auto; height: 2.5rem; overflow: visible; --c: var(--blue); }
+.reading .lg-map [data-f="gap"] svg { --c: var(--ink); }
+.reading .lg-map [data-f="outside"] svg { --c: var(--fg-3); }
+.reading .lg-map .ln { fill: none; stroke: var(--c); stroke-width: 1.75; }
+.reading .lg-map .dot { fill: var(--c); }
+.reading .lg-map .open { fill: var(--paper); stroke: var(--c); stroke-width: 1.75; }
+.reading .lg-map a[data-out="true"] { opacity: 0.32; }
+@media (min-width: 1000px) {
+  .reading .lg-map { grid-template-columns: 6fr 8fr 8fr 7fr; }
+  .reading .lg-map ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+.reading .lg-controls { display: grid; gap: 1.1rem 2rem; align-items: end; }
+.reading .lg-find label, .reading .lg-secs > p { display: block; margin-bottom: 0.4rem; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink); }
+.reading .lg-find-box { position: relative; display: block; }
+.reading .lg-find-box .i { position: absolute; left: 0.9rem; top: 50%; width: 1.1rem; height: 1.1rem; margin-top: -0.55rem; pointer-events: none; }
+.reading .lg-find .input { padding-left: 2.6rem; font-size: 1rem; }
+.reading .lg-secs > div { display: flex; gap: 0.5rem; }
+.reading .lg-secs .lg-chip { min-height: 3rem; }
+.reading .lg-secs .lg-chip b { font-weight: 500; }
+.reading .lg-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; min-height: 3rem; }
+.reading .lg-result p { font: 900 var(--t-form)/1.3 var(--f-form); font-variant-numeric: tabular-nums; }
+.reading .lg-clear { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 700 var(--t-form)/1 var(--f-form); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+@media (min-width: 900px) { .reading .lg-controls { grid-template-columns: minmax(15rem, 24rem) auto minmax(0, 1fr); } }
+
+/* ── The ledger ──────────────────────────────────────────────────────────── */
+
+.reading .lg-ledger { display: grid; gap: clamp(3.5rem, 6.5vw, 5.5rem); }
+.reading .lg-section-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.9rem 1.5rem; align-items: baseline; padding-bottom: 1.1rem; }
+.reading .lg-section-head h2 span { color: var(--pink); margin-right: 0.22em; }
+.reading .lg-section-head h2 code { padding: 0; background: none; font: inherit; }
+.reading .lg-section-n { font: 700 var(--t-form)/1.3 var(--f-form); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reading .lg-section-intro { grid-column: 1 / -1; max-width: 42rem; font: 400 1.0313rem/1.66 var(--f-read); color: var(--ink-2); }
+.reading .lg-cols { display: none; }
+.reading .lg-rows { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.reading .lg-row { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 6rem; outline-offset: 0; }
+.reading .lg .lg-id { font: 400 1.75rem/1 var(--f-title); letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.7rem; }
+.reading .lg-claim-text { font: 500 1.0313rem/1.5 var(--f-form); color: var(--ink); overflow-wrap: break-word; }
+.reading .lg .lg-where { margin-top: 0.7rem; font: 500 var(--t-label)/1.55 var(--f-form); color: var(--ink-2); overflow-wrap: anywhere; }
+.reading .lg-where > span { color: var(--ink-3); }
+.reading .lg-record { font: 500 0.9375rem/1.6 var(--f-form); color: var(--ink-2); overflow-wrap: break-word; }
+.reading .lg-record strong { color: var(--ink); font-weight: 900; }
+.reading .lg .lg-ref { text-decoration-style: solid; }
+.reading .lg-row[data-hit="true"]::before { content: ""; position: absolute; inset: 0 calc(var(--gutter) * -0.4); z-index: -1; background: var(--pink-wash); border-radius: var(--r-sheet); }
+
+/* The tether: a pencil line from the claim to its record, with the stamp on it.
+   A gap is a dashed line that ends in an open circle before the record. */
+.reading .lg-tether { --line-c: var(--blue); }
+.reading .lg-strand { display: flex; align-items: center; }
+.reading .lg-strand[data-f="outside"] { --line-c: var(--ink-3); }
+.reading .lg-line { flex: 1 1 0; min-width: 0.5rem; height: 1.5px; background: var(--line-c); transition: background-color var(--d-1) var(--ease); }
+.reading .lg-strand[data-f="gap"] .lg-line { background: repeating-linear-gradient(90deg, var(--line-c) 0 5px, transparent 5px 9px); }
+.reading .lg-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--line-c); }
+.reading .lg-strand[data-f="gap"] .lg-end { width: 11px; height: 11px; border: 1.5px solid var(--line-c); background: var(--paper); }
+.reading .lg-note { font: 500 var(--t-label)/1.4 var(--f-form); color: var(--ink-2); }
+
+.reading .lg-stamp { flex: none; background: var(--paper); border-color: var(--ink); color: var(--ink); }
+.reading .lg-stamp[data-k="record"] { background: var(--pink); }
+.reading .lg-stamp[data-k="run"], .reading .lg-stamp[data-k="path"] { border-color: var(--blue); color: var(--blue-deep); }
+.reading .lg-stamp[data-f="gap"] { background: var(--yellow); }
+.reading .lg-stamp[data-f="outside"] { background: transparent; border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
+
+@media (min-width: 1000px) {
+  .reading .lg-row, .reading .lg-cols { grid-template-columns: var(--id) minmax(0, 1fr) var(--tether) minmax(0, 1.3fr); }
+  .reading .lg-cols { display: grid; padding-bottom: 0.55rem; font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
+  .reading .lg-cols span:first-child { grid-column: 2; } .reading .lg-cols span:last-child { grid-column: 4; }
+  .reading .lg-row { padding: 1.6rem 0 1.85rem; }
+  .reading .lg .lg-id { margin: -0.12rem 0 0; }
+  .reading .lg-tether { padding: 0 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+  .reading .lg-strand[data-f="gap"] { padding-right: 1.6rem; }
+  .reading .lg-note { justify-self: center; text-align: center; max-width: 12rem; }
+  .reading .lg-strand[data-f="gap"] + .lg-note { transform: translateX(-0.8rem); }
+}
+
+/* On a phone the row stacks and the tether stands up between claim and record. */
+@media (max-width: 999px) {
+  .reading .lg-tether { position: relative; display: grid; justify-items: start; gap: 0.45rem; margin: 0.7rem 0 0; padding: 1.35rem 0 1.5rem; }
+  .reading .lg-tether::before { content: ""; position: absolute; left: 1.35rem; top: 0.25rem; bottom: 0.25rem; width: 1.5px; background: var(--line-c); }
+  .reading .lg-tether::after { content: ""; position: absolute; left: calc(1.35rem - 2.75px); bottom: 0.1rem; width: 7px; height: 7px; border-radius: 50%; background: var(--line-c); box-shadow: 0 calc(-1 * var(--h, 0px)) 0 var(--line-c); }
+  .reading .lg-row[data-f="outside"] .lg-tether { --line-c: var(--ink-3); }
+  .reading .lg-row[data-f="gap"] .lg-tether::before { bottom: 1rem; background: repeating-linear-gradient(180deg, var(--line-c) 0 5px, transparent 5px 9px); }
+  .reading .lg-row[data-f="gap"] .lg-tether::after { left: calc(1.35rem - 4.75px); bottom: 0.5rem; width: 11px; height: 11px; border: 1.5px solid var(--line-c); background: var(--paper); }
+  .reading .lg-strand { position: relative; z-index: 1; }
+  .reading .lg-strand .lg-line, .reading .lg-strand .lg-dot { display: none; }
+  .reading .lg-strand .lg-stamp[data-f="outside"] { background: var(--paper); }
+  .reading .lg-note { position: relative; z-index: 1; padding: 0.1rem 0.35rem 0.1rem 0; margin-left: 2.35rem; }
+  /* The open part of a row that is otherwise bound branches off the line. */
+  .reading .lg-row[data-f="bound"] .lg-strand[data-f="gap"] { margin-left: 1.4rem; }
+  .reading .lg-row[data-f="bound"] .lg-strand[data-f="gap"] .lg-line { display: block; flex: none; width: 1.1rem; }
+  .reading .lg-row[data-f="bound"] .lg-strand[data-f="gap"] .lg-end { display: block; }
+}
+
+/* Light table off: the finished frame, a plain two-column list. */
+html[data-light="off"] .reading .lg-tether { padding: 0; margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+html[data-light="off"] .reading .lg-tether::before, html[data-light="off"] .reading .lg-tether::after,
+html[data-light="off"] .reading .lg-row .lg-strand[data-f] .lg-line, html[data-light="off"] .reading .lg-row .lg-strand[data-f] .lg-dot { display: none; }
+html[data-light="off"] .reading .lg-row .lg-strand[data-f][data-f] { padding: 0; margin: 0; }
+html[data-light="off"] .reading .lg-strand[data-f] + .lg-note, html[data-light="off"] .reading .lg-note { margin: 0; max-width: none; transform: none; }
+@media (max-width: 999px) { html[data-light="off"] .reading .lg-tether { margin-top: 1.1rem; } }
+@media (min-width: 1000px) {
+  html[data-light="off"] .reading .lg-row, html[data-light="off"] .reading .lg-cols { grid-template-columns: var(--id) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 0; }
+  html[data-light="off"] .reading .lg-cols span:last-child { grid-column: 3; }
+  html[data-light="off"] .reading .lg-row { grid-template-rows: auto 1fr; }
+  html[data-light="off"] .reading .lg-id, html[data-light="off"] .reading .lg-claim { grid-row: 1 / span 2; }
+  html[data-light="off"] .reading .lg-claim { padding-right: 3rem; }
+  html[data-light="off"] .reading .lg-tether, html[data-light="off"] .reading .lg-record { grid-column: 3; }
+}
+
+.reading .lg .lg-empty h2 { font-size: 1.5rem; }
+
+/* ── How to read it ──────────────────────────────────────────────────────── */
+
+.reading .lg-spec { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.reading .lg-part { display: grid; gap: 1.25rem clamp(2rem, 5vw, 5rem); padding-top: 1.35rem; border-top: 1.5px solid var(--ink); }
+.reading .lg-part > :not(h2) { max-width: 48rem; min-width: 0; }
+.reading .lg-vocab { margin: 0; }
+.reading .lg-vocab > div { display: grid; gap: 0.5rem 1.5rem; padding: 0.95rem 0 1rem; border-bottom: 1px solid var(--rule); }
+.reading .lg-vocab dt, .reading .lg-vocab dd { margin: 0; }
+.reading .lg-vocab dd { font: 400 1.0313rem/1.6 var(--f-read); color: var(--ink); }
+.reading .lg-prose ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.5rem; }
+/* So does each point of the closing part. */
+.reading .lg-part li > strong:first-child { display: block; margin-bottom: 0.2rem; font: 900 1.0625rem/1.35 var(--f-form); }
+.reading .lg-prose .claim-table-wrap { margin: 0; border: 0; overflow-x: auto; }
+.reading .lg-prose .claim-table-wrap table { width: 100%; min-width: 36rem; table-layout: auto; font: 400 var(--t-form)/1.5 var(--f-form); }
+.reading .lg-prose .claim-table-wrap :is(th, td) { padding: 0.8rem 1.25rem 0.85rem 0; border: 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; color: var(--ink-2); font: inherit; background: none; }
+.reading .lg-prose .claim-table-wrap thead th { padding-top: 0; border-bottom: 1.5px solid var(--ink); font: 700 var(--t-label)/1.3 var(--f-form); color: var(--ink-3); }
+.reading .lg-prose .claim-table-wrap td:first-child { color: var(--ink); font-weight: 700; }
+.reading .lg-prose .claim-table-wrap :is(th, td):nth-child(1) { width: 26%; } .reading .lg-prose .claim-table-wrap :is(th, td):nth-child(2) { width: 36%; } .reading .lg-prose .claim-table-wrap :is(th, td):nth-child(3) { width: 38%; }
+.reading .lg-prose .claim-table-wrap tbody tr:hover { background: none; }
+@media (min-width: 700px) { .reading .lg-vocab > div { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+@media (min-width: 1000px) { .reading .lg-part { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } .reading .lg-vocab > div:first-child { padding-top: 0.2rem; } }
