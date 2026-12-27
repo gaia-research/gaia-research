@@ -80,10 +80,17 @@ function writeFusionNode(dir: string, id: string, prerequisites: string[], name?
   );
 }
 
-function writeCombinationsMd(dir: string): void {
+function writeCombinationsMd(dir: string, rows: string[] = []): void {
   fs.writeFileSync(
     path.join(dir, 'combinations.md'),
-    '# Combinations\n\n| Skill | Class | Prerequisites | Top ★ | Conditions |\n|---|---|---|---|---|\n',
+    [
+      '# Combinations',
+      '',
+      '| Skill | Class | Prerequisites | Top ★ | Conditions |',
+      '|---|---|---|---|---|',
+      ...rows,
+      '',
+    ].join('\n'),
     'utf8',
   );
 }
@@ -182,6 +189,7 @@ function runSyncViaTsx(registryDir: string): {
 
 let fixtureBase: string;
 let validFixtureDir: string;
+let filledTableDir: string;
 let emptyFusionDir: string;
 let noFusionDir: string;
 
@@ -193,8 +201,19 @@ beforeAll(() => {
   validFixtureDir = path.join(fixtureBase, 'valid');
   emptyFusionDir = path.join(fixtureBase, 'empty-fusion');
   noFusionDir = path.join(fixtureBase, 'no-fusion');
+  filledTableDir = path.join(fixtureBase, 'filled-table');
 
   buildValidFixture(validFixtureDir);
+
+  // One row of each kind the upstream table has: a named skill, a generic skill,
+  // a skill with a hidden contributor, and a fusion of more than two skills.
+  buildValidFixture(filledTableDir);
+  writeCombinationsMd(filledTableDir, [
+    '| ◇ [garrytan](../docs/u/garrytan/)/scrape | Fusion | Basic Skill 3, Basic Skill 2 | 2★ |  |',
+    '| ◇ /fusion-skill-1 | Fusion | Basic Skill 0, Basic Skill 4 | — |  |',
+    '| ◇ ████████/stub-skill-1 | Fusion | Basic Skill 5, Basic Skill 6 | — | Needs a condition. |',
+    '| ◇ [garrytan](../docs/u/garrytan/)/design-html | Fusion | Basic Skill 0, Basic Skill 1, Basic Skill 2 | 2★ |  |',
+  ]);
 
   buildValidFixture(emptyFusionDir);
   for (const f of fs.readdirSync(path.join(emptyFusionDir, 'nodes', 'fusion'))) {
@@ -326,6 +345,52 @@ describe('sync-skill-tree: Yggdrasil II fixture — valid registry', () => {
     testOutDirs.push(outDir);
     const mtimeAfter = fs.statSync(skillsPath).mtimeMs;
     expect(mtimeAfter).toBe(mtimeBefore);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Tests — recipes.json is what the upstream table says, empty or filled
+// ---------------------------------------------------------------------------
+
+describe('sync-skill-tree: combinations.md table', () => {
+  interface RecipeRow {
+    pairKey: string;
+    result: string;
+    contributor?: string;
+    prereqs?: string[];
+  }
+
+  function syncRecipes(registryDir: string): RecipeRow[] {
+    const { exitCode, stdout, stderr, outDir } = runSyncViaTsx(registryDir);
+    testOutDirs.push(outDir);
+    if (exitCode !== 0) console.error('STDOUT:', stdout, '\nSTDERR:', stderr);
+    expect(exitCode).toBe(0);
+    return JSON.parse(fs.readFileSync(path.join(outDir, 'recipes.json'), 'utf8'));
+  }
+
+  it('writes no recipes when the table has no rows', () => {
+    expect(syncRecipes(validFixtureDir)).toEqual([]);
+  });
+
+  it('writes one recipe per row when the table is filled', () => {
+    const rows = syncRecipes(filledTableDir).map(({ pairKey, result, contributor, prereqs }) => ({
+      pairKey,
+      result,
+      contributor,
+      prereqs,
+    }));
+    expect(rows).toEqual([
+      { pairKey: 'basic-skill-2+basic-skill-3', result: 'scrape', contributor: 'garrytan' },
+      { pairKey: 'basic-skill-0+basic-skill-4', result: 'fusion-skill-1' },
+      // A hidden contributor stays hidden.
+      { pairKey: 'basic-skill-5+basic-skill-6', result: 'stub-skill-1' },
+      {
+        pairKey: '',
+        result: 'design-html',
+        contributor: 'garrytan',
+        prereqs: ['basic-skill-0', 'basic-skill-1', 'basic-skill-2'],
+      },
+    ]);
   });
 });
 

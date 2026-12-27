@@ -9,8 +9,8 @@
 //                                  (prerequisites carries inline fusion prereqs
 //                                   per Plan A / Yggdrasil II sync hardening)
 //   data/craft/recipes.json      — array of Recipe | MultiPrereqEntry
-//                                  (included as additional hyperedges; empty on ygg2
-//                                   but retained for forward compatibility)
+//                                  (included as additional hyperedges; empty only
+//                                   when the upstream table has no rows)
 //   data/craft/named-index.json  — map of slug → { c, t, g?, d, lvl? }
 //                                  used to identify named-backed fusion targets.
 //

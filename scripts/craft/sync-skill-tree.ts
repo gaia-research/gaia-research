@@ -41,11 +41,11 @@
 //     `extra`, `unique`, and `ultimate` no longer exist on disk.
 //     Each file shape: { id, name, type, prerequisites?: string[], ... }
 //   - registry/combinations.md — markdown table of fusion recipes (unchanged
-//     shape). Note: on yggdrasil-ii-staging this table is intentionally empty
-//     — all fusion edges migrated to inline prerequisites on fusion nodes.
+//     shape). We copy whatever it lists. An upstream bug left it without rows
+//     after the Yggdrasil II migration (fixed by gaia-skill-tree #2789), so an
+//     empty table is accepted, but it is not the intended state.
 //     The gate in assertRegistryShape() accepts either source (>= 30 rows OR
-//     >= 30 fusion nodes with inline prereqs), so it stays valid across both
-//     registry generations.
+//     >= 30 fusion nodes with inline prereqs), so it holds in both cases.
 //   - registry/named/<contributor>/<slug>.md — THE authoritative named-skill
 //     source (superseded the deleted registry/named-skills.json). YAML
 //     frontmatter per file, contract in registry/schema/namedSkill.schema.json.
@@ -827,11 +827,10 @@ function assertRegistryShape(args: {
     `fusion nodes present but <30 carry inline prerequisites (got ${fusionWithPrereqs}) — schema drift`,
   );
 
-  // Combinations / fusion-edge coverage: either combinations.md has parseable
-  // 2-input rows (old registry) OR inline prerequisites on fusion nodes carry
-  // the edges (Yggdrasil II — combinations.md is intentionally empty there,
-  // all edges migrated to nodes/fusion/*.json prerequisites). At least one
-  // source must supply >= 30 edges or something structural broke.
+  // Combinations / fusion-edge coverage: the edges come from the 2-input rows
+  // in combinations.md and from the prerequisites on nodes/fusion/*.json. The
+  // table was empty for a while because of an upstream bug, so one source is
+  // enough. At least one must supply >= 30 edges or something structural broke.
   assertShape(
     twoInputRecipeCount >= 30 || fusionWithPrereqs >= 30,
     `no fusion-edge data: combinations.md yielded ${twoInputRecipeCount} 2-input recipes ` +
