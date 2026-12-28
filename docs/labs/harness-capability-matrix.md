@@ -598,12 +598,13 @@ in `gaia-skill-heaven`.
 
 | Harness | Version | Cell | Observed | Level |
 |---|---|---|---|---|
-| Claude Code | **2.1.358** | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` | request listing: 14 built-in skills → 1 (`plugin-authoring`); same as 2.1.356 | ✅ hard signal (request body the CLI sent to the stub) |
+| Claude Code | **2.1.358** | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` | request listing: 14 built-in skills → 1 (`plugin-authoring`); same as 2.1.357 | ✅ hard signal (request body the CLI sent to the stub) |
 | Claude Code | **2.1.358** | 19-cell skill-loading probe of 2026-12-23, compared field by field with the 2.1.356 lines | 18 of 19 identical; `product-floor` differs only because the plugin's five commands are now `disable-model-invocation: true` (present at `system:init`, absent from the request). A control on 2.1.357 with the same checkout gives the same result | ✅ |
 | Claude Code | **2.1.358** | benchmark floor (T9b) | no skill and no Skill tool in the request | ✅ |
 | Claude Code | **2.1.358** | built-in plugins at `system:init` | 7, the same set as 2.1.353 | ✅ |
 | Claude Code | **2.1.358** | #123 S0, S6, S6b (stub API answers one turn with a `summon` call; the `tool_result` is read back) | S0: `Hooks (0)`, 1 MCP server. S6 (cut on): refused, no hook event. S6b (cut unset): answered, no hook event. Same on 2.1.357 | ✅ launcher route only; the marketplace route (S1, S1p) needs a model turn |
 | Claude Code | **2.1.358** | live cells (release-acceptance phase 5, #123 S1/S1p, console L1–L5) | not run: need an authenticated model call | ❓ unprobed |
+| Claude Code | **2.1.358** | launcher pin in `gaia-skill-heaven` CI | held at 2.1.357: no live-session receipt was recorded on 2.1.358, so the credential-free cells above do not move it | note |
 | codex | **0.180.0** | `app-server skills/list`, fresh `CODEX_HOME` | 6 skills, the same six as 0.179.0 | ✅ structural |
 | codex | **0.180.0** | per-path `[[skills.config]] enabled = false`, then `skills/list` with `forceReload` | 6 → 0 enabled | ✅ structural. A live `codex exec` turn under the cut: ❓ unprobed |
 | pi | **1.12.0** | version, door flags in `--help`, `pi-zero --print`, plugin install, five typed commands in three modes with and without `--no-skills`, summon server with and without the cut | 38 of 38 pass (stand-in model) | ✅ structural. Context-drop effect of `--no-skills`: ❓ unprobed |
