@@ -7,19 +7,21 @@ import { Signature } from "@/components/reading/credits";
 import { Sheet } from "@/components/reading/Sheet";
 import ciChurn from "@/content/reports/nova-skill-evaluations/ci-churn.md";
 import costCoverage from "@/content/reports/nova-skill-evaluations/cost-workflow-coverage.md";
+import captionsDiagnostic from "@/content/reports/nova-skill-evaluations/captions-layer-diagnostic.md";
 import { newestFirst, parseEvaluation } from "@/lib/nova-evaluations/parse";
 import "./nova.css";
 
 export const dynamic = "force-static";
 export const metadata = {
   title: "Nova’s Skill Evaluations",
-  description: "Small, reproducible evaluations of skills selected from the Gaia Skill Tree.",
+  description: "Small, reproducible evaluations and explicitly scoped diagnostics motivated by skills selected from the Gaia Skill Tree.",
 };
 
 // A new report joins the log here. The name of its file is its address on the page.
 const EVALUATIONS = newestFirst([
   parseEvaluation("ci-churn", ciChurn),
   parseEvaluation("cost-workflow-coverage", costCoverage),
+  parseEvaluation("captions-layer-diagnostic", captionsDiagnostic),
 ]);
 
 // Prints the founder's editorial review in the masthead and the signature. Neither the
