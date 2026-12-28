@@ -12,6 +12,8 @@ The interesting part isn't the arithmetic. It's what happens when you can change
 
 For this question, the interactive approach is useful: keep the controls and the result visible together, then change one input.
 
+[Watch the 30-second Skill Signals companion](https://www.youtube.com/shorts/i3Ej5YDdxRs) for the same illustrative queue model in motion.
+
 ## One queue, two arrival rates
 
 Imagine a queue that starts empty. Divide time into one-second ticks:
