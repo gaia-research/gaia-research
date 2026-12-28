@@ -16,7 +16,7 @@
 
 | Harness | Version checked | How |
 |---|---|---|
-| Claude Code | **2.1.211** (`claude --version`); M2 re-check on **2.1.215** (macOS, 2026-07-19); **WS3 gate (a) on 2.1.216** (macOS, 2026-07-21, corrected 2026-07-22); **M2 floor/curated (T9/T9b) re-verified on 2.1.216** (sonnet·low, macOS, 2026-07-22); **WS3 gate (d) marketplace-from-monorepo on 2.1.216** (macOS, 2026-07-23); **skill-loading re-check on 2.1.318 / 2.1.354 / 2.1.356** (Linux, 2026-12-23, no login, no model call) | empirical, headless `-p` runs in a throwaway project |
+| Claude Code | **2.1.211** (`claude --version`); M2 re-check on **2.1.215** (macOS, 2026-07-19); **WS3 gate (a) on 2.1.216** (macOS, 2026-07-21, corrected 2026-07-22); **M2 floor/curated (T9/T9b) re-verified on 2.1.216** (sonnet·low, macOS, 2026-07-22); **WS3 gate (d) marketplace-from-monorepo on 2.1.216** (macOS, 2026-07-23); **skill-loading re-check on 2.1.318 / 2.1.354 / 2.1.356** (Linux, 2026-12-23, no login, no model call); **credential-free re-probe on 2.1.358** (Linux, 2026-12-28, no login, no model call) | empirical, headless `-p` runs in a throwaway project |
 | Codex CLI | current docs (July 2026); **0.144.6 local** (2026-07-19, quota-limited); **0.145.0 local, quota-clear re-check** (2026-07-29, G1-rerun) | [developers.openai.com/codex/skills](https://developers.openai.com/codex/skills) + local probes |
 | Cursor (cursor-agent CLI) | current docs (July 2026, CLI stable); **binary not installed locally** (2026-07-19) | [cursor.com/docs/cli](https://cursor.com/docs/cli/using) |
 | pi (badlogic/pi-mono coding agent) | current docs (July 2026); **0.80.10 local, empirical** (2026-07-19); **0.82.1 local, re-check** (2026-07-29, P1-requantify + argv-order recheck) | [pi coding-agent skills docs](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) + live runs |
@@ -587,6 +587,29 @@ The two agree.
 | pi | **1.10.0** | `--version`, `--no-skills --no-context-files --no-prompt-templates` and `--extension` present in `--help`, `pi-zero --print` | all present / exits 0 | ✅ structural. Context-drop effect of `--no-skills`: ❓ unprobed |
 | grok | **1.0.116** | `grok inspect` with a clean `GROK_HOME` carrying `[compat.claude] skills = false`, `[compat.cursor] skills = false`, `[skills] ignore = []` | `Skills (None)`, `Plugins (None)`, 3 builtin agents; identical to 1.0.77 apart from three unset `Login Policy` fields | ✅ structural. Post-first-turn `bundled/skills` seeding: ❓ unprobed |
 | agy | **1.6.1** | install | ❓ not installed: the sandbox proxy refused the vendor manifest host (HTTP 403). CI `latest` job reported `--version` 1.6.1, door `--print` exit 0, 1 door flag in `--help` | ❓ unprobed locally |
+
+## Credential-free drift re-probe — 2026-12-28 (Linux x64, Node 22, no login, no model call)
+
+Measurements only; this section decides nothing. Same method as the 2026-12-21 re-probe above: each harness in a scratch
+npm prefix, a throwaway `HOME` / config home, Claude Code against a recording stub of the Messages API. Commands, probe
+scripts and the *Unprobed* list:
+[`docs/evidence/harness-reprobe-2026-12-28/PROBE.md`](https://github.com/gaia-research/gaia-skill-heaven/blob/main/docs/evidence/harness-reprobe-2026-12-28/PROBE.md)
+in `gaia-skill-heaven`.
+
+| Harness | Version | Cell | Observed | Level |
+|---|---|---|---|---|
+| Claude Code | **2.1.358** | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` | request listing: 14 built-in skills → 1 (`plugin-authoring`); same as 2.1.356 | ✅ hard signal (request body the CLI sent to the stub) |
+| Claude Code | **2.1.358** | 19-cell skill-loading probe of 2026-12-23, compared field by field with the 2.1.356 lines | 18 of 19 identical; `product-floor` differs only because the plugin's five commands are now `disable-model-invocation: true` (present at `system:init`, absent from the request). A control on 2.1.357 with the same checkout gives the same result | ✅ |
+| Claude Code | **2.1.358** | benchmark floor (T9b) | no skill and no Skill tool in the request | ✅ |
+| Claude Code | **2.1.358** | built-in plugins at `system:init` | 7, the same set as 2.1.353 | ✅ |
+| Claude Code | **2.1.358** | #123 S0, S6, S6b (stub API answers one turn with a `summon` call; the `tool_result` is read back) | S0: `Hooks (0)`, 1 MCP server. S6 (cut on): refused, no hook event. S6b (cut unset): answered, no hook event. Same on 2.1.357 | ✅ launcher route only; the marketplace route (S1, S1p) needs a model turn |
+| Claude Code | **2.1.358** | live cells (release-acceptance phase 5, #123 S1/S1p, console L1–L5) | not run: need an authenticated model call | ❓ unprobed |
+| codex | **0.180.0** | `app-server skills/list`, fresh `CODEX_HOME` | 6 skills, the same six as 0.179.0 | ✅ structural |
+| codex | **0.180.0** | per-path `[[skills.config]] enabled = false`, then `skills/list` with `forceReload` | 6 → 0 enabled | ✅ structural. A live `codex exec` turn under the cut: ❓ unprobed |
+| pi | **1.12.0** | version, door flags in `--help`, `pi-zero --print`, plugin install, five typed commands in three modes with and without `--no-skills`, summon server with and without the cut | 38 of 38 pass (stand-in model) | ✅ structural. Context-drop effect of `--no-skills`: ❓ unprobed |
+| grok | **1.0.122** (npm `alpha`; `latest` is 1.0.116) | version, door flags, plugin install, five typed commands, summon server with and without the cut | 13 of 13 pass (stand-in model) | ✅ structural |
+| agy | **1.6.4** (CI `latest`) | install | ❓ not installed: the vendor manifest host answered HTTP 403 through the sandbox network policy, so the tarball address was unknown | ❓ unprobed locally |
+| hermes | **1.1.2** (CI `latest`) | build from the release tag | ❓ not built: the upstream source repository is outside this sandbox's allowed set | ❓ unprobed locally |
 
 ## Sources
 
