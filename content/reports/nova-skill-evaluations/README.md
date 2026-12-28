@@ -6,6 +6,7 @@ Track public, scoped evaluations of entries consumed from the Gaia Skill Tree. T
 | --- | --- | --- | --- | --- |
 | NOVA-001 | 2026-12-07 | [CI Churn](https://github.com/gaia-research/gaia-skill-tree/blob/76c0123f91ff1c11f3e511932148090158d23f34/registry/named/gaia-research/ci-churn.md) | Offline subject-classification and parallel-run accounting pilot | Experimental |
 | NOVA-002 | 2026-12-08 | [Cost](https://github.com/gaia-research/gaia-skill-tree/blob/aafcc7452f73ab03624fac8f1f91421b095eb7f1/registry/named/gaia-research/cost.md) | Offline Claude Code workflow coverage through the strict CLI | Experimental |
+| NOVA-003 | 2026-12-28 | [Captions by fahniazz](https://gaiaskilltree.com/named/report.html?id=fahniazz/captions) | Synthetic caption-layer editing diagnostic (no skill execution) | Experimental |
 
 ## NOVA-001
 
@@ -22,3 +23,8 @@ Track public, scoped evaluations of entries consumed from the Gaia Skill Tree. T
 
 - [Report](./cost-workflow-coverage.md) · [Fixture generator and replay](./002/replay.py) · [Observed receipt](./002/receipt.json) · [Existing upstream issue](https://github.com/gaia-research/skill-cost/issues/18).
 - Implementation: [`cost.py` at `4945b760e19a4fe6144df1520bd53d0774ee7b38`](https://github.com/gaia-research/skill-cost/blob/4945b760e19a4fe6144df1520bd53d0774ee7b38/cost.py). With Python 3.12, save that file locally and run `python3 002/replay.py /path/to/cost.py` from this directory. The script verifies the source hash and generates fresh synthetic files and fictional prices in an isolated temporary home for each case. Compare its JSON with the receipt.
+
+## NOVA-003
+
+- [Report](./captions-layer-diagnostic.md) · [Source](../../../public/assets/captions-fixture/experiment.py) · [Nova receipt](../../../public/assets/captions-fixture/receipt.json) · [Sol repeat receipt](../../../public/assets/captions-fixture/sol-replay.json) · [Uncut frame](../../../public/assets/captions-fixture/comparison_frame_020.png).
+- Independent synthetic editing fixture, not an upstream execution or rating. The companion article and raw artifacts were reviewed in #398. Two preserved receipts match five decoded-stream hashes; Terra reviewed the source and receipts, not an extra execution. Replay with recorded dependencies and clean local synthetic fixtures. No B5 or held ledger admission.
