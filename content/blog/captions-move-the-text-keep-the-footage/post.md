@@ -18,7 +18,7 @@ We made a 360 × 640 retry-screen animation at 24 frames per second. The underly
 
 Three short captions occupy 118 of the 240 frames. In the original layout, they intersect the predefined region containing the failed-job value. The revised layout moves the caption down and changes its colours, retaining the exact cue start and end indices.
 
-We first encoded clean footage and a directly rendered baked-caption baseline. Separately we encoded the original and revised transparent overlays. All five video streams (including the retimed overlay described below) used lossless FFV1. We decoded them before comparing pixels so the checks were about the pictures, not container bytes.
+We first encoded clean footage and a directly rendered baked-caption baseline (text permanently rendered into the video pixels). Separately we encoded the original and revised transparent overlays. All five video streams (including the retimed overlay described below) used lossless FFV1. We decoded them before comparing pixels so the checks were about the pictures, not container bytes.
 
 [[CAPTION_FIGURE]]
 
@@ -39,9 +39,9 @@ The last row matters. Putting a new caption on a flattened export does not remov
 
 The word "timed" hides two different decisions: when the text appears and where it appears.
 
-At 24 fps, our three original captions begin at frames 16, 78 and 145, with exclusive end frames 52, 112 and 193. Moving and recolouring the overlay left all six boundaries unchanged.
+At 24 fps, our three original captions begin at frames 16, 78 and 145, with exclusive end frames 52, 112 and 193 (the first frame on which each caption is absent). Moving and recolouring the overlay left all six boundaries unchanged.
 
-Next we delayed a separate synthetic audio track by 500 milliseconds. This track contains simple event pulses, not narration. The old caption starts were now 500 milliseconds early for all three events. Moving the cue windows forward by twelve frames restored zero marker error by construction.
+Next we delayed a separate synthetic audio track by 500 milliseconds. This track contains simple event pulses, not narration. The old caption starts were now 500 milliseconds early for all three events. We moved the cue windows forward by the same known delay, twelve frames, so the caption starts matched the synthetic event markers exactly.
 
 | Cue | Original start | Shifted start |
 | --- | ---: | ---: |
@@ -83,7 +83,7 @@ Save the source as `experiment.py`, install its Python dependencies in your own 
 python3 experiment.py ./out
 ```
 
-Sol ran the fixture twice, then Nova reran it. All five decoded stream hashes matched; the receipt records the versions and font hash. Terra independently reviewed the source and receipts, not a fourth execution. These repeated runs are reproducibility checks on one deterministic fixture, not independent task samples or a benchmark of the skill.
+Sol reported two executions and Nova performed a rerun. The two preserved receipts show matching hashes for all five decoded streams and record the versions and font hash. Terra independently reviewed the source and receipts, not a fourth execution. These repeated runs are reproducibility checks on one deterministic fixture, not independent task samples or a benchmark of the skill.
 
 ## Find the original skill
 
