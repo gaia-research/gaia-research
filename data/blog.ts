@@ -1,3 +1,4 @@
+import captionsThumbnailSrc from "@/assets/generated/captions-editorial-thumbnail.webp";
 import type { StaticImageData } from "next/image";
 import visualizeThumbnailSrc from "@/assets/generated/visualize-editorial-thumbnail.webp";
 import spriteStackingThumbnailSrc from "@/assets/generated/sprite-stacking-editorial-thumbnail.webp";
@@ -190,7 +191,23 @@ export const visualizeThumbnail = {
 
 // Keep this list deliberately small and editorial. Home consumes the first
 // three entries; the blog index is the complete archive.
+export const captionsThumbnail = {
+  src: captionsThumbnailSrc,
+  alt: "Pink-haired Milim holds a translucent lavender tracing sheet at a wooden light table in a vast sunlit mint-green printmaking atelier.",
+} as const;
+
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/captions-move-the-text-keep-the-footage",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Video Editing", "Skill Signals", "Captions"],
+    date: "December 28, 2026",
+    readTime: "6 min read",
+    title: "Captions by fahniazz: Move the Text, Keep the Footage",
+    description: "Keep captions editable with fahniazz’s Captions skill. A measured synthetic video fixture shows what changes when a caption layer moves, and why timing edits need a separate check.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: captionsThumbnail,
+  },
   {
     href: "/blog/visualize-when-a-queue-starts-growing",
     category: "Agent Skills",
