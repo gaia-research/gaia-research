@@ -12,6 +12,8 @@ If the words are already part of the pixels, moving them is not just a text edit
 
 We wanted to see exactly what separating the layer buys you in one small editing task. We ran our own synthetic fixture, not the upstream skill. The result is a measurable picture edit, not a test of caption accuracy or viewer retention.
 
+[Watch the 30-second Skill Signals companion](https://www.youtube.com/shorts/vrQcd7q81-A) for the same synthetic caption-layer experiment in motion.
+
 ## One ten-second demo, two caption positions
 
 We made a 360 × 640 retry-screen animation at 24 frames per second. The underlying screen stays the same across all conditions: twelve completed jobs, zero pending and three failed, plus a moving progress indicator. No real service traffic is involved.
