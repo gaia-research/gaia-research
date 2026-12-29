@@ -88,6 +88,8 @@ Start with a locked reference set: front, profile, back and a three-quarter imag
 
 Keep one view genuinely held out from construction. Compare the uncorrected render from that camera to the reference. Then rotate continuously, rather than asking for four flattering pictures. Test the light from two directions, check one expression, and deform the figure with a simple pose.
 
+There is a production precedent for this distinction. [Blender Studio](https://studio.blender.org/blog/automatic-model-sheets/) uses repeatable model sheets to compare proportions and revisions, then tests character appeal with poses, expressions and shot-specific cameras and lighting.
+
 Repeat the build from a clean checkout. Inspect the editable file and confirm that the same geometry is being evaluated. Only then decide whether the character passes likeness review. A green engineering check is an invitation to the art director, not a substitute for the art director.
 
 This is a proposed production discipline, not a scientifically validated scoring system. It gives the agent concrete things to fix, and it makes it much harder to mistake progress in one view for progress everywhere.
@@ -107,4 +109,5 @@ Ask it to turn around.
 - Hao-Yang Peng, Jia-Peng Zhang, Meng-Hao Guo, Yan-Pei Cao and Shi-Min Hu, Tsinghua University and VAST (2024), [CharacterGen](https://charactergen.github.io/).
 - [NOVA-3D: Non-overlapped Views for 3D Anime Character Reconstruction](https://github.com/ezhangle/NOVA-3D), official implementation.
 - [Wonder3D: Single Image to 3D using Cross-Domain Diffusion](https://github.com/xxlong0/Wonder3D), CVPR 2024.
+- Julien Kaspar, Blender Studio (January 15, 2024), [Automatic Model Sheets in Blender](https://studio.blender.org/blog/automatic-model-sheets/). Production practice, not an LLM benchmark.
 - X links in the launch section: authors, timestamps and post text checked via official X oEmbed; videos and creator-reported workflows not independently reproduced.

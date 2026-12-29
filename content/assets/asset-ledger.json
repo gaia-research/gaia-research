@@ -3321,6 +3321,66 @@
         "public/assets/visualize-queue-diagram.svg"
       ],
       "notes": "4:3 figure, inspected 320/390px local raster. Deterministic arithmetic under article assumptions, no benchmark or upstream output."
+    },
+    {
+      "id": "captions-editorial-thumbnail",
+      "path": "assets/generated/captions-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; founder-authorized in-harness ChatGPT image generator, exact model identifier not exposed; visual approval pending",
+      "alt": "Pink-haired Milim holds a translucent lavender tracing sheet at a wooden light table in a vast sunlit mint-green printmaking atelier.",
+      "sha256": "a170ca74300b8c03cd3f0518950cc190bb9f1be7105a60210c0d44332bb4b3ca",
+      "bytes": 404030,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/captions-editorial-thumbnail.webp"
+      ],
+      "notes": "Master 1672×941 PNG SHA256 b5adafabf23eacaed30900cde06949ecd917bca1bccd881f07482af662316a91 outside Git. Reference exact approved Visualize cover SHA256 651d72734821922129a92eef4e018076a6172350abf632d48bbacdcaefaafad9. WebP quality 90. No Higgsfield, paid call, or publication gate bypass."
+    },
+    {
+      "id": "captions-fixture-comparison",
+      "path": "assets/generated/captions-fixture-comparison.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova, original synthetic fixture measured with Sol replay; independent static review by Terra",
+      "alt": "Actual crops of synthetic frame 20 compare original and relocated caption positions; failed-value region intersection on 118/118 caption-active frames versus 0/118.",
+      "sha256": "20c52ab74e7e06804b2345d58a48126f27fec2aeb1b848967b1ef31591ce72d6",
+      "bytes": 68114,
+      "dimensions": {
+        "width": 1200,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/captions-fixture-comparison.webp"
+      ],
+      "notes": "Actual fixture frame 20 original PNG SHA256 3df2528581eeb37349d78f467589581c2c0f51b260dcba5b21dbad243ecb0c19. Two identical-coordinate crops, annotated 4:3 WebP, 320px raster inspected. No upstream execution, readability or efficacy claim."
+    },
+    {
+      "id": "code-first-3d-character-consistency-editorial-thumbnail",
+      "path": "assets/generated/code-first-3d-character-consistency-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "approved",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; native ChatGPT image generator, exact model identifier not exposed; founder approved composition December 29, 2026",
+      "alt": "Pink-haired Milim holds a sketchbook in a sunlit sculpture hall surrounded by monumental ivory busts in different orientations.",
+      "sha256": "b0f3f0c1ecbe71c081c8894cf52873c974b3fd2ec6a8bc2fba530e05db02aa62",
+      "bytes": 322692,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/code-first-3d-character-consistency-editorial-thumbnail.webp"
+      ],
+      "notes": "Original 1672×941 PNG SHA256 748c505dca15e5117a94298d06833cf9f75c47a9557943a6ccd8e9b5174d6d62; 1600×900 WebP quality 90, near-identical aspect-ratio resize. Founder explicitly accepted larger-than-standard Milim scale on Dec 29; no private character-development assets. Cover approval is not article publication approval."
     }
   ]
 }

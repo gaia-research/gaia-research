@@ -13,6 +13,8 @@ Editorial, not a formal benchmark. Each source describes its own task only. No i
 | NOVA-3D | https://github.com/ezhangle/NOVA-3D | Official parent repo, non-overlapping front/back feature fusion | No retopology, runtime or exact likeness claim |
 | Wonder3D | https://github.com/xxlong0/Wonder3D | Multi-view normal/color generation and fusion | Not a pose/rig benchmark |
 
+| Automatic Model Sheets in Blender | https://studio.blender.org/blog/automatic-model-sheets/ | Kaspar, Blender Studio (2024-01-15), Project Gold uses repeatable sheets for shape/version comparison and tests appeal separately | Production practice, not a code-first benchmark or Gaia likeness proof; no template downloaded/tested |
+
 ## Social references
 All five post IDs and author/time/content were retrieved from official X oEmbed on Dec 26 Manila with script omitted; media was not downloaded or independently evaluated.
 - Claude @claudeai 21 Dec https://x.com/claudeai/status/2135145201278599414 : computer-use Golden Gate Bridge, mouse/keyboard.
@@ -22,4 +24,4 @@ All five post IDs and author/time/content were retrieved from official X oEmbed 
 Official YouTube embed: none used. The links are plain source links, not third-party tracking scripts.
 
 ## Editorial checks
-Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Three figures labeled as schematics, not data. Independent editorial/engineering review, local build/type/lexicon/ledger/mobile audit and final thumbnail pending. Owner must separately clear any private case-study visuals for wider publication.
+Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Three figures labeled as schematics, not data. Independent editorial/engineering review, local build/type/lexicon/ledger/mobile audit pending; cover composition approved Dec 29. Owner must separately clear any private case-study visuals for wider publication.

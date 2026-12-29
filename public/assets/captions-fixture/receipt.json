@@ -1,0 +1,284 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "font_sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+  "resolution": [
+    360,
+    640
+  ],
+  "fps": 24,
+  "frame_count": 240,
+  "duration_s": 10.0,
+  "input_cues": [
+    {
+      "start_frame": 16,
+      "end_exclusive_frame": 52,
+      "text": "CHECK RETRIES"
+    },
+    {
+      "start_frame": 78,
+      "end_exclusive_frame": 112,
+      "text": "READ THE RESULT"
+    },
+    {
+      "start_frame": 145,
+      "end_exclusive_frame": 193,
+      "text": "FAILURES FOUND"
+    }
+  ],
+  "video": [
+    {
+      "name": "base",
+      "bytes": 3232014,
+      "sha256_container": "eda0b180294a4a28011bbc4e8f659f366fabea369d6be6c004b03106556d5983",
+      "sha256_decoded": "915a610d5b25f60cfca2a8841e6db75872de21994be6d98d8fac21b41aecce8f",
+      "n_read_frames": 240,
+      "fps": "24/1",
+      "duration_frames_per_fps_s": 10.0,
+      "codec": "ffv1",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "360x640",
+        "-framerate",
+        "24",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-threads",
+        "2",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "bgr0",
+        "-f",
+        "matroska",
+        "pipe:1"
+      ]
+    },
+    {
+      "name": "baked_baseline",
+      "bytes": 3429843,
+      "sha256_container": "6976f405ff97637be97339c55a4f58cb47a151585025b1957efed2fd2af2d39a",
+      "sha256_decoded": "76dee7baec3423f412fc3ffdad71aafaf1de8297f057f1f9fdaa089070c20c62",
+      "n_read_frames": 240,
+      "fps": "24/1",
+      "duration_frames_per_fps_s": 10.0,
+      "codec": "ffv1",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "360x640",
+        "-framerate",
+        "24",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-threads",
+        "2",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "bgr0",
+        "-f",
+        "matroska",
+        "pipe:1"
+      ]
+    },
+    {
+      "name": "overlay_before",
+      "bytes": 392803,
+      "sha256_container": "a69e89c12631e720f26bcb1b8e08f93c68acd4d22e6a3839f89327efb525c670",
+      "sha256_decoded": "5ccc40cae67633e921c07709914d986aef2c423756a843af54aa4d2b7b01fc96",
+      "n_read_frames": 240,
+      "fps": "24/1",
+      "duration_frames_per_fps_s": 10.0,
+      "codec": "ffv1",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgba",
+        "-s",
+        "360x640",
+        "-framerate",
+        "24",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-threads",
+        "2",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "bgra",
+        "-f",
+        "matroska",
+        "pipe:1"
+      ]
+    },
+    {
+      "name": "overlay_style",
+      "bytes": 469164,
+      "sha256_container": "9648174ec77086774efce584b8a9f94e8166eac67f8144c63e10f0b01666d464",
+      "sha256_decoded": "acedd0dd7f060c11fa82d4b07a94bd43c35aa4466c764700e51e4bfd5dfa570f",
+      "n_read_frames": 240,
+      "fps": "24/1",
+      "duration_frames_per_fps_s": 10.0,
+      "codec": "ffv1",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgba",
+        "-s",
+        "360x640",
+        "-framerate",
+        "24",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-threads",
+        "2",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "bgra",
+        "-f",
+        "matroska",
+        "pipe:1"
+      ]
+    },
+    {
+      "name": "overlay_retime",
+      "bytes": 469164,
+      "sha256_container": "efb6ae00028b46178d9e3343f51bfe91e4dc49db9ee8842b268964dc3cdc950a",
+      "sha256_decoded": "25e0a32b4092a070d298b9ca6060e0fad9e043347340959443afda066e5902c8",
+      "n_read_frames": 240,
+      "fps": "24/1",
+      "duration_frames_per_fps_s": 10.0,
+      "codec": "ffv1",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgba",
+        "-s",
+        "360x640",
+        "-framerate",
+        "24",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-threads",
+        "2",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "bgra",
+        "-f",
+        "matroska",
+        "pipe:1"
+      ]
+    }
+  ],
+  "decoded_cue_activity": {
+    "before": [
+      [
+        16,
+        78,
+        145
+      ],
+      [
+        52,
+        112,
+        193
+      ]
+    ],
+    "style": [
+      [
+        16,
+        78,
+        145
+      ],
+      [
+        52,
+        112,
+        193
+      ]
+    ],
+    "retime": [
+      [
+        28,
+        90,
+        157
+      ],
+      [
+        64,
+        124,
+        205
+      ]
+    ]
+  },
+  "audio_event_onset_samples": {
+    "original": [
+      32000,
+      156000,
+      290000
+    ],
+    "shifted": [
+      56000,
+      180000,
+      314000
+    ]
+  },
+  "audio_sample_rate_hz": 48000,
+  "audio_sha256": [
+    "72e234c3283027c6a1c14f68354b062cfe823224514d33151e123aa88adc2b17",
+    "41b6c88476cc43519021e626f8809c710767502c65f5bc669b16bf5324b21dd4"
+  ],
+  "metrics": {
+    "composite_before_matches_baked_frames": 240,
+    "style_changed_frames": 118,
+    "changed_pixels_outside_union_alpha_footprints": 0,
+    "naive_overlay_on_baked_ghost_frames": 118,
+    "value_roi_overlapped_before_on_caption_active_frames": 118,
+    "value_roi_free_after_on_caption_active_frames": 118,
+    "style_vs_retimed_presence_disagreement_frames": 72,
+    "old_caption_early_vs_retimed_audio_ms": [
+      500.0,
+      500.0,
+      500.0
+    ],
+    "retimed_caption_error_ms": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
