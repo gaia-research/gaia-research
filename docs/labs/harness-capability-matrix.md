@@ -23,6 +23,8 @@
 | grok (Grok Build TUI, in harness scope) | **0.2.103 local, empirical** (2026-07-19) | `grok --help`, `grok inspect`, env probes — see grok column notes |
 | Claude Code (vendor changelog) | read up to **2.1.354** (2026-12-22, vendor-documented; no local run for this row) | [code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog) — skill/plugin loading changes in 2.1.348, 2.1.349, 2.1.353. Measured since: T9/T9b on 2.1.318, 2.1.354 and 2.1.356, see the 2026-12-23 re-check below |
 | Antigravity / AGY (app + CLI) | **app v2.42.0 — unprobed** (2026-12-22, vendor-documented changelog only; no local run) | [antigravity.google/docs/changelog](https://antigravity.google/docs/changelog) — no skills-listing change documented for 2026-12-14..17; no matrix column yet |
+| Hermes Agent (NousResearch) | **v1.1.2 — unprobed** (2026-12-29, vendor-documented release notes only; no local run) | [github.com/NousResearch/hermes-agent/releases/tag/v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2) — release page names no skills discovery/listing change; no matrix column yet |
+| Codex CLI (vendor release notes) | read up to stable **0.180.0** (2026-12-29, vendor-documented; no local run for this row; last measured 0.179.0 below) | [github.com/openai/codex/releases](https://github.com/openai/codex/releases) — 0.180.0 (23 Dec) hides redundant `skills.read` handles in the host skill catalog, dedupes bundled/hosted `review-agent`; `skills.config` change not documented, so the per-skill disable route is unre-verified on 0.180.0 |
 
 ## The checked matrix
 
