@@ -29,6 +29,8 @@ const PAGES: readonly Entry[] = [
   { path: "/research/hh-benchmark", weight: 0.8 },
   { path: "/research/hh-benchmark/claims", weight: 0.7 },
   { path: "/research/hh-benchmark/demo", weight: 0.6 },
+  { path: "/research/gaia-reach-bm25f", changed: "2026-11-26", weight: 0.8 },
+  { path: "/research/gaia-reach-bm25f/ledger", changed: "2026-11-26", weight: 0.7 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

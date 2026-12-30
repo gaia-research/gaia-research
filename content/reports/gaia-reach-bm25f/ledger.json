@@ -1,0 +1,1150 @@
+{
+ "schema": "gaia-reach-ledger/v1",
+ "pin": {
+  "repository": "https://github.com/gaia-research/gaia-reach-bm25f-public",
+  "branch": "main",
+  "commit": "af4593f1ea884a795c2cab0b44b716ddefc8c9a0",
+  "manuscript": "reports/m6/paper/cs239-m6-final-paper.html",
+  "manuscript_sha256": "fe23cc522cb5020e3e3cdb2d724deb749082c620962042f3733dca1a3cb27aed",
+  "analysis": "results/m6/m6_analysis.json",
+  "analysis_sha256": "83b730a7161b7b52b1e42d17464b2a54025b20216d118f4063517ead69c80b5d",
+  "m5_data": "reports/m5/paper/data/report_data.json",
+  "m5_data_sha256": "8a7346f836782d616898144c870bd6fca6479fd00e581c50507de32fd303bdf2"
+ },
+ "status_vocabulary": {
+  "VERIFIED": "The quoted wording occurs verbatim in the pinned manuscript and every number in it was re-derived from the raw analysis record by separate arithmetic.",
+  "TEXT-ONLY": "A scope or limitation statement with no number to derive. Quoted verbatim; carries no measurement.",
+  "UNVERIFIED": "Not re-derived. Excluded from all conclusions on the site.",
+  "DISCREPANT": "Re-derivation disagreed with the wording. Excluded until resolved."
+ },
+ "reviewer": "Automated re-derivation by scripts/gaia-reach-ledger/build_ledger.py; independent human editorial review pending",
+ "claims": [
+  {
+   "id": "GR-001",
+   "group": "Execution record",
+   "wording": "All 23 registered jobs passed their gates.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.3",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": "Counted loaded jobs and read the PASS verdict of every sub-job in inventory.jobs.",
+   "checks": [
+    {
+     "check": "loaded_jobs",
+     "observed": 23,
+     "stated": 23,
+     "pass": true
+    },
+    {
+     "check": "pending_jobs",
+     "observed": 0,
+     "stated": 0,
+     "pass": true
+    },
+    {
+     "check": "every sub-job verdict is PASS",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-002",
+   "group": "Execution record",
+   "wording": "The scheduler accounting has 41 rows, 9 of them superseded (eight attempts and one submission that was lost before it started), for 11.13 GPU-hours and 48.09 CPU-hours.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.3",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": "Read spend.totals.",
+   "checks": [
+    {
+     "check": "attempts_count",
+     "observed": 41,
+     "stated": 41,
+     "pass": true
+    },
+    {
+     "check": "superseded_count",
+     "observed": 9,
+     "stated": 9,
+     "pass": true
+    },
+    {
+     "check": "total_gpu_h",
+     "observed": 11.1303,
+     "stated": 11.13,
+     "pass": true
+    },
+    {
+     "check": "total_cpu_h",
+     "observed": 48.0922,
+     "stated": 48.09,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The parenthetical on the nature of the nine superseded rows is not in the analysis file and was not re-derived."
+  },
+  {
+   "id": "GR-003",
+   "group": "Execution record",
+   "wording": "The service jobs made 367 replacement runs, between 2.0% and 11.3% of a job's runs, below the 15% at which a job would have been labelled contention-affected.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.3",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": "Summed inventory.jobs[*].replacements and took the min and max replacement_rate over service jobs.",
+   "checks": [
+    {
+     "check": "sum of replacements",
+     "observed": 367,
+     "stated": 367,
+     "pass": true
+    },
+    {
+     "check": "lowest replacement rate (%)",
+     "observed": 2.027,
+     "stated": 2.0,
+     "pass": true
+    },
+    {
+     "check": "highest replacement rate (%)",
+     "observed": 11.294,
+     "stated": 11.3,
+     "pass": true
+    },
+    {
+     "check": "no job contention-affected",
+     "observed": false,
+     "stated": false,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-004",
+   "group": "Hypotheses",
+   "wording": "Table 14 gives the fifteen registered tests: 3 supported, 3 falsified and 9 unresolved.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.4, Table 14",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": "Counted hypotheses[*].plan_outcome.",
+   "checks": [
+    {
+     "check": "hypotheses",
+     "observed": 15,
+     "stated": 15,
+     "pass": true
+    },
+    {
+     "check": "plan_outcome=supported",
+     "observed": 3,
+     "stated": 3,
+     "pass": true
+    },
+    {
+     "check": "plan_outcome=falsified",
+     "observed": 3,
+     "stated": 3,
+     "pass": true
+    },
+    {
+     "check": "plan_outcome=unresolved",
+     "observed": 9,
+     "stated": 9,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-010",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "Of the 41 batch cells, 12 have the CPU as winner, 4 have three GPUs as winner, 6 are tied sets and 19 are unresolved.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled)",
+   "method": "Counted class and winner set M over the cells.",
+   "checks": [
+    {
+     "check": "cells",
+     "observed": 41,
+     "stated": 41,
+     "pass": true
+    },
+    {
+     "check": "CPU winner",
+     "observed": 12,
+     "stated": 12,
+     "pass": true
+    },
+    {
+     "check": "G3 winner",
+     "observed": 4,
+     "stated": 4,
+     "pass": true
+    },
+    {
+     "check": "tied sets",
+     "observed": 6,
+     "stated": 6,
+     "pass": true
+    },
+    {
+     "check": "unresolved",
+     "observed": 19,
+     "stated": 19,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-011",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "At 10,000 records and 1,024 queries per batch three GPUs are the only winner, at 4.30 times the CPU (interval ends 4.07 to 4.49 over five rounds; 4.28 in a second job) against 2.43 for one GPU.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, jobs BA1c and BB1a)",
+   "method": null,
+   "checks": [
+    {
+     "check": "winner set",
+     "observed": [
+      "G3"
+     ],
+     "stated": [
+      "G3"
+     ],
+     "pass": true
+    },
+    {
+     "check": "G3/CPU median",
+     "observed": 4.2987,
+     "stated": 4.3,
+     "pass": true
+    },
+    {
+     "check": "interval low",
+     "observed": 4.072,
+     "stated": 4.07,
+     "pass": true
+    },
+    {
+     "check": "interval high",
+     "observed": 4.4881,
+     "stated": 4.49,
+     "pass": true
+    },
+    {
+     "check": "G3/CPU in second job",
+     "observed": 4.278,
+     "stated": 4.28,
+     "pass": true
+    },
+    {
+     "check": "G1/CPU",
+     "observed": 2.4332,
+     "stated": 2.43,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Scoped to the mixed query stream at six host threads per contender (view E)."
+  },
+  {
+   "id": "GR-012",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "three GPUs are the only winner at 1,024 queries per batch at 10,000 records, at 4.30 times the CPU's throughput and 1.76 times one GPU's;",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": null,
+   "checks": [
+    {
+     "check": "G3/G1 scaling median",
+     "observed": 1.7594,
+     "stated": 1.76,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Scoped to the mixed query stream at six host threads per contender."
+  },
+  {
+   "id": "GR-013",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "With every contender at its selected host configuration (view D, Table 38) three GPUs still win, at 3.17 times a ten-thread CPU.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, job BX, view D)",
+   "method": null,
+   "checks": [
+    {
+     "check": "winner set",
+     "observed": [
+      "G3"
+     ],
+     "stated": [
+      "G3"
+     ],
+     "pass": true
+    },
+    {
+     "check": "G3/CPU",
+     "observed": 3.1746,
+     "stated": 3.17,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The manuscript states that the 4.30 and 3.17 figures come from different jobs with a different configuration of every contender and are not a measured effect of the thread count."
+  },
+  {
+   "id": "GR-014",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "At 10,000 records the CPU wins at 16 queries per batch, where every GPU contender reaches only 0.53 to 0.62 of its throughput.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": null,
+   "checks": [
+    {
+     "check": "winner set",
+     "observed": [
+      "CPU"
+     ],
+     "stated": [
+      "CPU"
+     ],
+     "pass": true
+    },
+    {
+     "check": "lowest GPU/CPU",
+     "observed": 0.5344,
+     "stated": 0.53,
+     "pass": true
+    },
+    {
+     "check": "highest GPU/CPU",
+     "observed": 0.617,
+     "stated": 0.62,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-015",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "At 1,000 records and 1,024 queries per batch two and three GPUs beat the CPU (1.28 and 1.43) while one GPU does not (0.94, unresolved)",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": null,
+   "checks": [
+    {
+     "check": "G2/CPU",
+     "observed": 1.2777,
+     "stated": 1.28,
+     "pass": true
+    },
+    {
+     "check": "G3/CPU",
+     "observed": 1.432,
+     "stated": 1.43,
+     "pass": true
+    },
+    {
+     "check": "G1/CPU",
+     "observed": 0.9437,
+     "stated": 0.94,
+     "pass": true
+    },
+    {
+     "check": "G1 verdict",
+     "observed": "unresolved",
+     "stated": "unresolved",
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-016",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "the ratio of one GPU to the CPU is 3.57 for long queries, 2.03 for a skill named within the query, 0.91 for whole-query exact matches and 0.30 for short fuzzy queries.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f (job BB1a)",
+   "method": null,
+   "checks": [
+    {
+     "check": "homQ4 long",
+     "observed": 3.5706,
+     "stated": 3.57,
+     "pass": true
+    },
+    {
+     "check": "homQ2 named",
+     "observed": 2.0252,
+     "stated": 2.03,
+     "pass": true
+    },
+    {
+     "check": "homQ1 exact",
+     "observed": 0.9057,
+     "stated": 0.91,
+     "pass": true
+    },
+    {
+     "check": "homQ3 short fuzzy",
+     "observed": 0.3022,
+     "stated": 0.3,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Throughput ratio at 10,000 records and 1,024 queries per batch, six host threads per contender."
+  },
+  {
+   "id": "GR-017",
+   "group": "Pre-assembled batches (stage M6)",
+   "wording": "three GPUs give 1.15 times one GPU at 16 queries per batch and 1.76 times at 1,024, an efficiency per device of 0.38 rising to 0.59.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.5",
+   "source": "results/m6/m6_analysis.json @ af4593f",
+   "method": null,
+   "checks": [
+    {
+     "check": "G3/G1 at B=16",
+     "observed": 1.1475,
+     "stated": 1.15,
+     "pass": true
+    },
+    {
+     "check": "G3/G1 at B=1,024",
+     "observed": 1.7594,
+     "stated": 1.76,
+     "pass": true
+    },
+    {
+     "check": "efficiency at B=16",
+     "observed": 0.3825,
+     "stated": 0.38,
+     "pass": true
+    },
+    {
+     "check": "efficiency at B=1,024 (1.76/3)",
+     "observed": 0.5865,
+     "stated": 0.59,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-018",
+   "group": "When one GPU overtakes the CPU",
+   "wording": "One GPU by itself overtakes the six-thread CPU in 5 of 36 batch cells, all with 256 or 1,024 queries per batch at 1,000 or 10,000 records, and three GPUs then add a further 1.29 to 1.85 times;",
+   "wording_in_manuscript": true,
+   "location": "Abstract; Section 9.7, Table 15",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, view E)",
+   "method": null,
+   "checks": [
+    {
+     "check": "cells with G1/CPU",
+     "observed": 36,
+     "stated": 36,
+     "pass": true
+    },
+    {
+     "check": "G1 wins",
+     "observed": 5,
+     "stated": 5,
+     "pass": true
+    },
+    {
+     "check": "all wins have B in {256,1024}",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    },
+    {
+     "check": "all wins at N in {1000,10000}",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    },
+    {
+     "check": "lowest G3/G1 over wins",
+     "observed": 1.2857,
+     "stated": 1.29,
+     "pass": true
+    },
+    {
+     "check": "highest G3/G1 over wins",
+     "observed": 1.8505,
+     "stated": 1.85,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-019",
+   "group": "When one GPU overtakes the CPU",
+   "wording": "where the CPU beats one GPU, three GPUs add 1.07 to 1.46 times and in no such cell beat the CPU.",
+   "wording_in_manuscript": true,
+   "location": "Abstract; Section 9.7",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fb_preassembled, view E)",
+   "method": null,
+   "checks": [
+    {
+     "check": "lowest G3/G1 over CPU-wins",
+     "observed": 1.0706,
+     "stated": 1.07,
+     "pass": true
+    },
+    {
+     "check": "highest G3/G1 over CPU-wins",
+     "observed": 1.4612,
+     "stated": 1.46,
+     "pass": true
+    },
+    {
+     "check": "cells where G1 loses and G3 beats the CPU",
+     "observed": 0,
+     "stated": 0,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Nine cells in which one GPU loses to the CPU had a three-GPU contender measured; the statement is about those cells only."
+  },
+  {
+   "id": "GR-020",
+   "group": "Concurrent agents, service (stage M6)",
+   "wording": "Of the 192 service cells, the CPU is the winner in 134, of which 23 are replacement-dependent and so carry no support; a GPU contender is the winner in 1; one cell is a tied set of two GPU contenders; and 56 are unresolved",
+   "wording_in_manuscript": true,
+   "location": "Section 9.6",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents)",
+   "method": null,
+   "checks": [
+    {
+     "check": "cells",
+     "observed": 192,
+     "stated": 192,
+     "pass": true
+    },
+    {
+     "check": "CPU winner",
+     "observed": 134,
+     "stated": 134,
+     "pass": true
+    },
+    {
+     "check": "replacement-dependent CPU wins",
+     "observed": 23,
+     "stated": 23,
+     "pass": true
+    },
+    {
+     "check": "G1 winner",
+     "observed": 1,
+     "stated": 1,
+     "pass": true
+    },
+    {
+     "check": "tied set",
+     "observed": 1,
+     "stated": 1,
+     "pass": true
+    },
+    {
+     "check": "unresolved",
+     "observed": 56,
+     "stated": 56,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-021",
+   "group": "Concurrent agents, service (stage M6)",
+   "wording": "the best GPU arm beats it at 64 clients (1.54 times with six host threads, in a cell with no single winner among the GPU contenders) and at 128 (2.33 times with six host threads, where two and three GPUs tie; 1.52 times for one GPU with eight threads, the only service cell with a single GPU winner).",
+   "wording_in_manuscript": true,
+   "location": "Section 9.6",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents, long queries, sustained load)",
+   "method": null,
+   "checks": [
+    {
+     "check": "A=64 best GPU/CPU (G3)",
+     "observed": 1.536,
+     "stated": 1.54,
+     "pass": true
+    },
+    {
+     "check": "A=128 G3/CPU",
+     "observed": 2.3316,
+     "stated": 2.33,
+     "pass": true
+    },
+    {
+     "check": "A=128 winner set (six threads)",
+     "observed": [
+      "G2",
+      "G3"
+     ],
+     "stated": [
+      "G2",
+      "G3"
+     ],
+     "pass": true
+    },
+    {
+     "check": "A=128 G1/CPU at eight host threads",
+     "observed": 1.5223,
+     "stated": 1.52,
+     "pass": true
+    },
+    {
+     "check": "A=128 H8 winner set",
+     "observed": [
+      "G1"
+     ],
+     "stated": [
+      "G1"
+     ],
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Long queries only, 10,000 records, sustained load; the manuscript reports the CPU pool winning at 1, 2 and 4 clients for this class."
+  },
+  {
+   "id": "GR-022",
+   "group": "Concurrent agents, service (stage M6)",
+   "wording": "Under sustained load, full batches win 66 of 120 contrasts with greedy dispatch on the same GPU arm (2 of them only with a replacement run), tie 33 (8), lose 1 and 20 are unresolved;",
+   "wording_in_manuscript": true,
+   "location": "Section 9.6",
+   "source": "results/m6/m6_analysis.json @ af4593f (pairwise_verdicts.fs_policy_contrasts)",
+   "method": null,
+   "checks": [
+    {
+     "check": "contrasts",
+     "observed": 120,
+     "stated": 120,
+     "pass": true
+    },
+    {
+     "check": "win",
+     "observed": 66,
+     "stated": 66,
+     "pass": true
+    },
+    {
+     "check": "tie",
+     "observed": 33,
+     "stated": 33,
+     "pass": true
+    },
+    {
+     "check": "loss",
+     "observed": 1,
+     "stated": 1,
+     "pass": true
+    },
+    {
+     "check": "unresolved",
+     "observed": 20,
+     "stated": 20,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The 'only with a replacement run' counts (2 and 8) were not re-derived here."
+  },
+  {
+   "id": "GR-023",
+   "group": "Concurrent agents, service (stage M6)",
+   "wording": "on one GPU with eight host threads at 32 or more clients the gain is 1.33 to 1.77 times for the mixed, long and short streams alike, which falsifies H6.7",
+   "wording_in_manuscript": true,
+   "location": "Section 9.6, Table 50",
+   "source": "results/m6/m6_analysis.json @ af4593f (pairwise_verdicts.fs_policy_contrasts, G1-full against G1-greedy)",
+   "method": null,
+   "checks": [
+    {
+     "check": "contrasts",
+     "observed": 9,
+     "stated": 9,
+     "pass": true
+    },
+    {
+     "check": "lowest",
+     "observed": 1.3252,
+     "stated": 1.33,
+     "pass": true
+    },
+    {
+     "check": "highest",
+     "observed": 1.7675,
+     "stated": 1.77,
+     "pass": true
+    },
+    {
+     "check": "H6.7 plan_outcome",
+     "observed": "falsified",
+     "stated": "falsified",
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The reduction to the eight-host-thread arm rests on the arm naming (G1-full, G1-greedy) in the analysis file; the manuscript text names the thread count."
+  },
+  {
+   "id": "GR-024",
+   "group": "Concurrent agents, service (stage M6)",
+   "wording": "One GPU by itself overtakes the CPU only where a launch carries much scoring work, in 5 of 36 batch cells and 3 of 192 service cells;",
+   "wording_in_manuscript": true,
+   "location": "Section 11 (Conclusions)",
+   "source": "results/m6/m6_analysis.json @ af4593f (winner_views.fs_concurrent_agents)",
+   "method": null,
+   "checks": [
+    {
+     "check": "service cells with G1/CPU",
+     "observed": 192,
+     "stated": 192,
+     "pass": true
+    },
+    {
+     "check": "G1 wins",
+     "observed": 3,
+     "stated": 3,
+     "pass": true
+    },
+    {
+     "check": "every win is long queries at 64 or 128 clients, sustained",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-030",
+   "group": "Hypotheses",
+   "wording": "H6.2 expected a third GPU to cost more than it gives when there is little work: at 16 queries per batch on the two smaller registries, three GPUs were instead 1.14 to 1.18 times as fast as one in every round.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.4",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.2)",
+   "method": "Read hypotheses.H6.2.detail (round ranges of the G3/G1 ratio).",
+   "checks": [
+    {
+     "check": "H6.2 plan_outcome",
+     "observed": "falsified",
+     "stated": "falsified",
+     "pass": true
+    },
+    {
+     "check": "detail range 1.1447..1.1589 (N=1,000) and 1.1714..1.1832 (N=300)",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-031",
+   "group": "Hypotheses",
+   "wording": "H6.10 expected the GPU pipeline to stop gaining from host threads beyond six: it gained 13% to 14% from ten.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.4",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.10)",
+   "method": null,
+   "checks": [
+    {
+     "check": "H6.10 plan_outcome",
+     "observed": "falsified",
+     "stated": "falsified",
+     "pass": true
+    },
+    {
+     "check": "rounds parsed",
+     "observed": 3,
+     "stated": 3,
+     "pass": true
+    },
+    {
+     "check": "lowest gain (%)",
+     "observed": 13.3,
+     "stated": 13,
+     "pass": true
+    },
+    {
+     "check": "highest gain (%)",
+     "observed": 13.91,
+     "stated": 14,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-032",
+   "group": "Hypotheses",
+   "wording": "The class order of the G1/CPU ratio follows the postings scored per non-bypassed query (Spearman ρ ≥ 0.8)",
+   "wording_in_manuscript": true,
+   "location": "Section 9.4, Table 14",
+   "source": "results/m6/m6_analysis.json @ af4593f (hypotheses.H6.6)",
+   "method": null,
+   "checks": [
+    {
+     "check": "plan_outcome",
+     "observed": "supported",
+     "stated": "supported",
+     "pass": true
+    },
+    {
+     "check": "detail carries rho = 0.943",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The correlation is labelled descriptive in the analysis file (four class points)."
+  },
+  {
+   "id": "GR-033",
+   "group": "Mechanisms",
+   "wording": "At 10,000 records and 1,024 queries per batch the lanes alone give 1.50 times and the two extra devices a further 1.17 times; at 256 queries per batch the lanes alone lose and the devices carry the gain",
+   "wording_in_manuscript": true,
+   "location": "Section 9.9; Abstract",
+   "source": "results/m6/m6_analysis.json @ af4593f (interactions.h63_decomposition)",
+   "method": null,
+   "checks": [
+    {
+     "check": "lane gain at B=1,024",
+     "observed": 1.5021,
+     "stated": 1.5,
+     "pass": true
+    },
+    {
+     "check": "device gain at B=1,024",
+     "observed": 1.167,
+     "stated": 1.17,
+     "pass": true
+    },
+    {
+     "check": "lane gain below 1 at B=256",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    },
+    {
+     "check": "device gain above 1 at B=256",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Labelled descriptive (compound host-lane decomposition); H6.3 itself is unresolved."
+  },
+  {
+   "id": "GR-034",
+   "group": "Scope and limits",
+   "wording": "Every link between a stage M6 service result and the extension is withdrawn;",
+   "wording_in_manuscript": true,
+   "location": "Section 9.3",
+   "source": "results/m6/m6_analysis.json @ af4593f (sv2_d47_bridge)",
+   "method": "Read sv2_d47_bridge.bridge_status. Status 'withdrawn' is the claim: no cross-stage service ratio is published.",
+   "checks": [
+    {
+     "check": "bridge_status begins 'withdrawn'",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    },
+    {
+     "check": "authoritative_bridge_measured",
+     "observed": false,
+     "stated": false,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-040",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "from 0.62 at 32 queries per batch to 1.57 at 256,",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (bracket_k1, stream1024, dyn/static, per-batch)",
+   "method": null,
+   "checks": [
+    {
+     "check": "B=32",
+     "observed": 0.6185,
+     "stated": 0.62,
+     "pass": true
+    },
+    {
+     "check": "B=256",
+     "observed": 1.5686,
+     "stated": 1.57,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Ratio is CPU/GPU latency per batch at 10,000 records for the pairing fixed in advance (CPU dynamic against GPU static host schedule); values above 1 favour the GPU."
+  },
+  {
+   "id": "GR-041",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "the CPU is faster at 300 and 1,000 records at the three batch sizes tested (CPU/GPU latency ratio 0.20 to 0.77)",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (map_k2a, cpu_dyn per-pass)",
+   "method": null,
+   "checks": [
+    {
+     "check": "cells",
+     "observed": 6,
+     "stated": 6,
+     "pass": true
+    },
+    {
+     "check": "every cpu_dyn verdict is CPU",
+     "observed": true,
+     "stated": true,
+     "pass": true
+    },
+    {
+     "check": "lowest ratio",
+     "observed": 0.2028,
+     "stated": 0.2,
+     "pass": true
+    },
+    {
+     "check": "highest ratio",
+     "observed": 0.7702,
+     "stated": 0.77,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "The range is read on the per-pass metric; on the per-batch metric the lowest value is 0.19."
+  },
+  {
+   "id": "GR-042",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "At 10,000 records its host-thread efficiency at eight threads is 0.29 against 0.95 for the CPU.",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (scaling_k3)",
+   "method": null,
+   "checks": [
+    {
+     "check": "GPU pipeline",
+     "observed": 0.291,
+     "stated": 0.29,
+     "pass": true
+    },
+    {
+     "check": "CPU",
+     "observed": 0.948,
+     "stated": 0.95,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-043",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "A descriptive four-point fit puts a cost of about 0.19 ms on every batch, which dominates small batches.",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (reanalysis_fixed_cost)",
+   "method": null,
+   "checks": [
+    {
+     "check": "t_fix_ms_per_batch",
+     "observed": 0.1929,
+     "stated": 0.19,
+     "pass": true
+    },
+    {
+     "check": "four points",
+     "observed": 4,
+     "stated": 4,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Labelled in the data file as a descriptive least-squares line through four medians, not an accepted result, with no uncertainty estimate. The clause 'which dominates small batches' is interpretation and was not re-derived."
+  },
+  {
+   "id": "GR-044",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "two or three GPUs give 1.46 to 1.48 and 1.74 to 1.75 times the throughput of one,",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (multigpu_k4_k5, interleaved, 960 queries)",
+   "method": null,
+   "checks": [
+    {
+     "check": "G=2 low",
+     "observed": 1.455,
+     "stated": 1.46,
+     "pass": true
+    },
+    {
+     "check": "G=2 high",
+     "observed": 1.481,
+     "stated": 1.48,
+     "pass": true
+    },
+    {
+     "check": "G=3 low",
+     "observed": 1.737,
+     "stated": 1.74,
+     "pass": true
+    },
+    {
+     "check": "G=3 high",
+     "observed": 1.746,
+     "stated": 1.75,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Six host threads in total and dispatch windows of 960 queries, as stated; a stage M4 result that is not pooled with stage M6."
+  },
+  {
+   "id": "GR-045",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "The first comparison of the project gave each side one thread and found the GPU 6.25 times faster at 10,000 records; with eight threads on each side the ratio was 1.60.",
+   "wording_in_manuscript": true,
+   "location": "Section 1, Table 2",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (context_tables.M2_thread_matched)",
+   "method": null,
+   "checks": [
+    {
+     "check": "k=1",
+     "observed": "6.25×",
+     "stated": "6.25×",
+     "pass": true
+    },
+    {
+     "check": "k=8",
+     "observed": "1.60×",
+     "stated": "1.60×",
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": "Stage M2 context table, one launch per cell; the manuscript calls the first comparison too favourable to the GPU."
+  },
+  {
+   "id": "GR-046",
+   "group": "Earlier stages (M2 to M4)",
+   "wording": "At 10,000 records the device stage is a constant 1.24 ms per 1,024 queries whatever the host thread count",
+   "wording_in_manuscript": true,
+   "location": "Section 1 (main findings)",
+   "source": "reports/m5/paper/data/report_data.json @ af4593f (reanalysis_stage_identity)",
+   "method": null,
+   "checks": [
+    {
+     "check": "rows",
+     "observed": 4,
+     "stated": 4,
+     "pass": true
+    },
+    {
+     "check": "lowest kernel_ms",
+     "observed": 1.237,
+     "stated": 1.24,
+     "pass": true
+    },
+    {
+     "check": "highest kernel_ms",
+     "observed": 1.238,
+     "stated": 1.24,
+     "pass": true
+    }
+   ],
+   "status": "VERIFIED",
+   "caveat": ""
+  },
+  {
+   "id": "GR-050",
+   "group": "Scope and limits",
+   "wording": "Stage M6 is combined with the earlier stages under a sixth condition, which is its own registered non-claim: its timings are never pooled with those of stages M2 to M4 or of the extension.",
+   "wording_in_manuscript": true,
+   "location": "Appendix B",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
+   "method": null,
+   "checks": [],
+   "status": "TEXT-ONLY",
+   "caveat": "A scope statement with no number. Quoted as the paper's own rule; it is applied on the site pages by never forming a ratio across stages."
+  },
+  {
+   "id": "GR-051",
+   "group": "Scope and limits",
+   "wording": "Hardware counters were not permitted on the cluster, so occupancy and memory-hierarchy explanations remain theoretical. No universal switching threshold is proposed.",
+   "wording_in_manuscript": true,
+   "location": "Abstract",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
+   "method": null,
+   "checks": [],
+   "status": "TEXT-ONLY",
+   "caveat": "A statement of limitation; there is nothing to re-derive. Quoted as written."
+  },
+  {
+   "id": "GR-060",
+   "group": "Attribution",
+   "wording": "Attribution comes from the logs. In the logs, Claude produced about 64% of output tokens, while AI commit trailers split about evenly between Claude and other models.",
+   "wording_in_manuscript": true,
+   "location": "Appendix I (contribution ledger)",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f; reports/AI_CONTRIBUTION_LEDGER.md",
+   "method": null,
+   "checks": [],
+   "status": "UNVERIFIED",
+   "caveat": "Computed from agent session logs that are not part of the pinned checkout. Not re-derived and excluded from every conclusion on the site pages. The attribution statement of the paper is quoted on the research page without these shares."
+  },
+  {
+   "id": "GR-061",
+   "group": "Execution record",
+   "wording": "The 5 ms guard of the full-batch policy fired in one attempt of a registered job and in the corrective job, after client-generator threads lagged for a reason that was not established.",
+   "wording_in_manuscript": true,
+   "location": "Section 9.3",
+   "source": "reports/m6/paper/cs239-m6-final-paper.html @ af4593f",
+   "method": null,
+   "checks": [],
+   "status": "UNVERIFIED",
+   "caveat": "The count of guard firings depends on session records that are not in the analysis file; the analysis file carries generator-lag summaries but they were not reconciled to this sentence. Not used in any conclusion."
+  }
+ ]
+}
