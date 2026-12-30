@@ -66,7 +66,7 @@ Watch the short, silent turntable. The interesting part is not how beautiful the
 
 This made the body silhouette and uniform easier to judge consistently. It also left the hardest problem exposed: the head and hair still did not meet our likeness bar. Fixed geometry is a stronger constraint, not a shortcut to beauty.
 
-**C21 and C22: add motion without confusing it for approval.** We continued into poses, rigs, wings, hair panels, and a new closed head that could turn, blink and smile. The latest checkpoint still describes stiff side views, hair that breaks into a comb-like shape in the wind, and an appearance far less expressive than the paintings. We also tried a learned hair tool; it was promising as a starting point, but it did not reproduce Lucy's exact haircut. The campaign is paused, and the 3D likeness remains unapproved.
+**C21 and C22: add motion without confusing it for approval.** We continued into poses, rigs, wings, hair panels, and a new closed head that could turn, blink and smile. The December 28 C22 checkpoint described stiff side views, hair that broke into a comb-like shape in the wind, and an appearance far less expressive than the paintings. We also tried a learned hair tool; it was promising as a starting point, but it did not reproduce Lucy's exact haircut. At that checkpoint, this run was paused and the 3D likeness had not been approved.
 
 [[FIG_HEAVEN_TARGET]]
 
