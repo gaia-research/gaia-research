@@ -234,9 +234,10 @@
 }
 @media (max-width: 760px) {
   .cdl-bake, .cdl-bake tbody { display: block; }
-  .cdl-bake tr { display: grid; grid-template-columns: auto auto 1fr; gap: 0.5rem 1.1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--yellow-edge); }
+  .cdl-bake tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0.5rem 1.1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--yellow-edge); }
   .cdl-bake tbody th[scope="row"], .cdl-bake tbody td, .cdl-bake tr:first-child > * { width: auto; padding: 0; border: 0; }
   .cdl-bake tbody th, .cdl-bake tbody .cdl-bake-pct { grid-column: 1 / -1; }
+  .cdl-bake td { white-space: normal; }
 }
 @media (max-width: 560px) {
   .cdl-top h1 { font-size: 1.95rem; }
