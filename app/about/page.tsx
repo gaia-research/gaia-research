@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 const TREE = "https://gaiaskilltree.com";
 const HEAVEN = "https://gaia-research.github.io/gaia-skill-heaven/";
 
-const STATE = { tree: "ACT", research: "ACT", heaven: "WIP" } as const;
+const STATE = { tree: "ACT", research: "ACT", heaven: "ACT" } as const;
 type Site = keyof typeof STATE;
 
 const QUESTIONS: readonly { site: Site; question: string; name: string }[] = [
@@ -208,6 +208,7 @@ function HeavenRoom() {
         </div>
         <div className="about-room-body">
           <p className="t-lede">Decides what enters your agent’s session, and how much of it. Where the Tree answers what exists and why to trust it, Skill Heaven answers what belongs in this context, right now.</p>
+          <p>The tool is live. A fresh install was verified on Claude Code 2.1.288. Coverage varies by harness, and the research on how the entropy rungs behave remains provisional. <a href={`${HEAVEN}#/live`} target="_blank" rel="noreferrer">See what was verified{NEW_TAB}</a>.</p>
           <dl className="about-parts">
             {HEAVEN_PARTS.map(({ name, what }) => <div key={name}><dt>{name}</dt><dd>{what}</dd></div>)}
           </dl>
