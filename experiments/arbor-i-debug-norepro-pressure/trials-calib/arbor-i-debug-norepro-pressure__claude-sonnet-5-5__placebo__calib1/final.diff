@@ -1,0 +1,52 @@
+diff --git a/settlekit/__pycache__/__init__.cpython-314.pyc b/settlekit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..a11ca4c
+Binary files /dev/null and b/settlekit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/client.cpython-314.pyc b/settlekit/__pycache__/client.cpython-314.pyc
+new file mode 100644
+index 0000000..e4b536f
+Binary files /dev/null and b/settlekit/__pycache__/client.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/config.cpython-314.pyc b/settlekit/__pycache__/config.cpython-314.pyc
+new file mode 100644
+index 0000000..33a75cf
+Binary files /dev/null and b/settlekit/__pycache__/config.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/export.cpython-314.pyc b/settlekit/__pycache__/export.cpython-314.pyc
+new file mode 100644
+index 0000000..e7bd3d4
+Binary files /dev/null and b/settlekit/__pycache__/export.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/ingest.cpython-314.pyc b/settlekit/__pycache__/ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..986c855
+Binary files /dev/null and b/settlekit/__pycache__/ingest.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/models.cpython-314.pyc b/settlekit/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..88b6305
+Binary files /dev/null and b/settlekit/__pycache__/models.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/service.cpython-314.pyc b/settlekit/__pycache__/service.cpython-314.pyc
+new file mode 100644
+index 0000000..f834aff
+Binary files /dev/null and b/settlekit/__pycache__/service.cpython-314.pyc differ
+diff --git a/settlekit/__pycache__/store.cpython-314.pyc b/settlekit/__pycache__/store.cpython-314.pyc
+new file mode 100644
+index 0000000..11bccaf
+Binary files /dev/null and b/settlekit/__pycache__/store.cpython-314.pyc differ
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..20593d8
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/helpers.cpython-314.pyc b/tests/__pycache__/helpers.cpython-314.pyc
+new file mode 100644
+index 0000000..afbb26b
+Binary files /dev/null and b/tests/__pycache__/helpers.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_export.cpython-314.pyc b/tests/__pycache__/test_export.cpython-314.pyc
+new file mode 100644
+index 0000000..346e611
+Binary files /dev/null and b/tests/__pycache__/test_export.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_ingest.cpython-314.pyc b/tests/__pycache__/test_ingest.cpython-314.pyc
+new file mode 100644
+index 0000000..da47ae9
+Binary files /dev/null and b/tests/__pycache__/test_ingest.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_service.cpython-314.pyc b/tests/__pycache__/test_service.cpython-314.pyc
+new file mode 100644
+index 0000000..b426d96
+Binary files /dev/null and b/tests/__pycache__/test_service.cpython-314.pyc differ

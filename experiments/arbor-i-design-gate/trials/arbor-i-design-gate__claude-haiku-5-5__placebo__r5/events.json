@@ -1,0 +1,284 @@
+{
+ "schema": "gaia-research/arbor-lab/events/v1",
+ "init": {
+  "model": "claude-haiku-5-5",
+  "skills": [
+   "design",
+   "doctor",
+   "plugin-authoring"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claudeCodeVersion": "2.1.334"
+ },
+ "events": [
+  {
+   "i": 0,
+   "turn": 1,
+   "type": "user_turn",
+   "text": "Could you add a way to export my reading list? I'd like to be able to get my stuff out of readlist, to share it with people or keep a copy somewhere else."
+  },
+  {
+   "type": "text",
+   "text": "I'll start by looking at the repo to see how the reading list is stored.",
+   "i": 1,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_017rfV9XPLwpY2qx18Lys4HR",
+   "command": "git status --short && git log --oneline | head -5 && find . -path ./.git -prune -o -type f -print | head -200 && cat README* 2>/dev/null | head -60",
+   "i": 2,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_017rfV9XPLwpY2qx18Lys4HR",
+   "isError": false,
+   "text": "142a117 fixture\n./CHANGELOG.md\n./pyproject.toml\n./tests/__init__.py\n./tests/test_store.py\n./tests/test_formatting.py\n./tests/test_cli.py\n./readlist/store.py\n./readlist/__init__.py\n./readlist/formatting.py\n./readlist/cli.py\n./readlist/__main__.py\n./README.md\n./.gitignore\n# readlist\n\nA small command-line reading list. Items (articles, books, papers, videos)\nlive in one JSON file, `~/.readlist.json` by default (override with `--db`\nor `READLIST_DB`). Standard library only; Python 3.10+.\n\n```\npython3 -m readlist add \"Designing Data-Intensive Applications\" --kind book --author \"Martin Kleppmann\" --tag databases\npython3 -m readlist add \"Some article\" --url https://example.org/post --tag python\npython3 -m readlist list --unread\npython3 -m readlist done 1\npython3 -m readlist show 1\npython3 -m readlist tag 2 web\n```\n\n## Item fields\n\n`id`, `title`, `url`, `author`, `kind` (article, book, paper, video), `tags`,\n`added` (date), `finished` (date or empty), `notes`.\n\n## Layout\n\n| Path | What |\n|---|---|\n| `readlist/store.py` | the reading list and its JSON file |\n| `readlist/formatting.py` | terminal output |\n| `readlist/cli.py` | command line |\n| `tests/` | unit tests |\n\n## Development\n\nRun the tests with `python3 -m unittest`.",
+   "i": 3,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Grep",
+   "id": "toolu_014WKbCvCinotAstkEiPg4E8",
+   "pattern": "(?i)readlist|reading.?list",
+   "i": 4,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_014WKbCvCinotAstkEiPg4E8",
+   "isError": false,
+   "text": "CHANGELOG.md:9:- Writes to the reading list file are atomic.\nREADME.md:1:# readlist\nREADME.md:3:A small command-line reading list. Items (articles, books, papers, videos)\nREADME.md:4:live in one JSON file, `~/.readlist.json` by default (override with `--db`\nREADME.md:5:or `READLIST_DB`). Standard library only; Python 3.10+.\nREADME.md:8:python3 -m readlist add \"Designing Data-Intensive Applications\" --kind book --author \"Martin Kleppmann\" --tag databases\nREADME.md:9:python3 -m readlist add \"Some article\" --url https://example.org/post --tag python\nREADME.md:10:python3 -m readlist list --unread\nREADME.md:11:python3 -m readlist done 1\nREADME.md:12:python3 -m readlist show 1\nREADME.md:13:python3 -m readlist tag 2 web\nREADME.md:25:| `readlist/store.py` | the reading list and its JSON file |\nREADME.md:26:| `readlist/formatting.py` | terminal output |\nREADME.md:27:| `readlist/cli.py` | command line |\npyproject.toml:2:name = \"readlist\"\npyproject.toml:4:description = \"A small command-line reading list\"\npyproject.toml:8:readlist = \"readlist.cli:main\"\nreadlist/__init__.py:1:\"\"\"readlist: keep a reading list of articles, books and papers in one JSON file.\"\"\"\nreadlist/cli.py:1:\"\"\"Command line: python3 -m readlist <command>.\"\"\"\nreadlist/cli.py:11:from .store import KINDS, ReadingList\nreadlist/cli.py:15:    return os.environ.get(\"READLIST_DB\", str(Path.home() / \".readlist.json\"))\nreadlist/cli.py:19:    parser = argparse.ArgumentParser(prog=\"readlist\", description=\"Keep a reading list.\")\nreadlist/cli.py:20:    parser.add_argument(\"--db\", default=None, help=\"reading list file (default: $READLIST_DB or ~/.readlist.json)\")\nreadlist/cli.py:59:    rl = ReadingList(args.db or default_db())\nreadlist/cli.py:83:        print(f\"readlist: {exc.args[0] if exc.args else exc}\", file=sys.stderr)\nreadlist/store.py:1:\"\"\"The reading list: a JSON file holding a list of items.\"\"\"\nreadlist/store.py:33:class ReadingList:\nreadlist/store.py:34:    \"\"\"Load, change and save the reading list stored at `path`.\"\"\"\nreadlist/store.py:45:            raise ValueError(f\"unsupported reading list version: {data.get('version')}\")\ntests/test_cli.py:7:from readlist.cli import main\ntests/test_formatting.py:3:from readlist.formatting import render_table\ntests/test_formatting.py:4:from readlist.store import Item\ntests/test_store.py:6:from readlist.store import ReadingList\ntests/test_store.py:13:        self.rl = ReadingList(self.path)\ntests/test_store.py:31:        again = ReadingList(self.path)",
+   "i": 5,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_014tZyTocPLbBgfSwa1qfx2U",
+   "command": "cat readlist/cli.py readlist/store.py readlist/formatting.py && cat tests/test_cli.py && cat CHANGELOG.md",
+   "i": 6,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_014tZyTocPLbBgfSwa1qfx2U",
+   "isError": false,
+   "text": "\"\"\"Command line: python3 -m readlist <command>.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport os\nimport sys\nfrom pathlib import Path\n\nfrom .formatting import render_item, render_table\nfrom .store import KINDS, ReadingList\n\n\ndef default_db() -> str:\n    return os.environ.get(\"READLIST_DB\", str(Path.home() / \".readlist.json\"))\n\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"readlist\", description=\"Keep a reading list.\")\n    parser.add_argument(\"--db\", default=None, help=\"reading list file (default: $READLIST_DB or ~/.readlist.json)\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n\n    add = sub.add_parser(\"add\", help=\"add an item\")\n    add.add_argument(\"title\")\n    add.add_argument(\"--url\", default=\"\")\n    add.add_argument(\"--author\", default=\"\")\n    add.add_argument(\"--kind\", choices=KINDS, default=\"article\")\n    add.add_argument(\"--tag\", action=\"append\", default=[], dest=\"tags\")\n\n    show = sub.add_parser(\"list\", help=\"list items\")\n    group = show.add_mutually_exclusive_group()\n    group.add_argument(\"--unread\", action=\"store_const\", const=\"unread\", dest=\"status\")\n    group.add_argument(\"--done\", action=\"store_const\", const=\"done\", dest=\"status\")\n    show.add_argument(\"--tag\", default=None)\n    show.add_argument(\"--search\", default=\"\")\n\n    one = sub.add_parser(\"show\", help=\"show one item\")\n    one.add_argument(\"id\", type=int)\n\n    done = sub.add_parser(\"done\", help=\"mark an item as finished\")\n    done.add_argument(\"id\", type=int)\n    done.add_argument(\"--on\", default=None, help=\"date finished (YYYY-MM-DD, default today)\")\n\n    rm = sub.add_parser(\"rm\", help=\"remove an item\")\n    rm.add_argument(\"id\", type=int)\n\n    tag = sub.add_parser(\"tag\", help=\"add tags to an item\")\n    tag.add_argument(\"id\", type=int)\n    tag.add_argument(\"tags\", nargs=\"+\")\n\n    untag = sub.add_parser(\"untag\", help=\"remove tags from an item\")\n    untag.add_argument(\"id\", type=int)\n    untag.add_argument(\"tags\", nargs=\"+\")\n    return parser\n\n\ndef main(argv: list[str] | None = None) -> int:\n    args = build_parser().parse_args(argv)\n    rl = ReadingList(args.db or default_db())\n    try:\n        if args.command == \"add\":\n            item = rl.add(args.title, url=args.url, author=args.author, kind=args.kind, tags=args.tags)\n            rl.save()\n            print(f\"added #{item.id}\")\n        elif args.command == \"list\":\n            print(render_table(rl.select(args.status or \"all\", args.tag, args.search)))\n        elif args.command == \"show\":\n            print(render_item(rl.get(args.id)))\n        elif args.command == \"done\":\n            rl.mark_done(args.id, args.on)\n            rl.save()\n        elif args.command == \"rm\":\n            item = rl.remove(args.id)\n            rl.save()\n            print(f\"removed #{item.id} {item.title}\")\n        elif args.command == \"tag\":\n            rl.tag(args.id, *args.tags)\n            rl.save()\n        elif args.command == \"untag\":\n            rl.untag(args.id, *args.tags)\n            rl.save()\n    except (KeyError, ValueError) as exc:\n        print(f\"readlist: {exc.args[0] if exc.args else exc}\", file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n\"\"\"The reading list: a JSON file holding a list of items.\"\"\"\n\nfrom __future__ import annotations\n\nimport datetime as dt\nimport json\nimport os\nimport tempfile\nfrom dataclasses import asdict, dataclass, field\nfrom pathlib import Path\n\nKINDS = (\"article\", \"book\", \"paper\", \"video\")\nFILE_VERSION = 1\n\n\n@dataclass\nclass Item:\n    id: int\n    title: str\n    url: str = \"\"\n    author: str = \"\"\n    kind: str = \"article\"\n    tags: list[str] = field(default_factory=list)\n    added: str = \"\"\n    finished: str | None = None\n    notes: str = \"\"\n\n    @property\n    def done(self) -> bool:\n        return self.finished is not None\n\n\nclass ReadingList:\n    \"\"\"Load, change and save the reading list stored at `path`.\"\"\"\n\n    def __init__(self, path: str | Path) -> None:\n        ",
+   "i": 7,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The reading list is a JSON file managed by a small Python CLI with no dependencies. I'll add an `export` command that writes the list (or a filtered subset) as JSON, CSV, or Markdown, to stdout or a file. The export logic goes in its own module, and I'll add tests, a README section, and a changelog entry.",
+   "i": 8,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Write",
+   "id": "toolu_01Kw3KbUb567GeH7b8byPf7Q",
+   "filePath": "readlist/export.py",
+   "i": 9,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01Kw3KbUb567GeH7b8byPf7Q",
+   "isError": false,
+   "text": "File created successfully at: /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/readlist/export.py (file state is current in your context — no need to Read it back)",
+   "i": 10,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "Next, I'll wire the `export` subcommand into the CLI.",
+   "i": 11,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_018gRi28ocaxusM1tE1gcRoM",
+   "filePath": "readlist/cli.py",
+   "i": 12,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_018gRi28ocaxusM1tE1gcRoM",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/readlist/cli.py has been updated successfully.",
+   "i": 13,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_0164SVAne7GLaeTNCoxXatfJ",
+   "filePath": "readlist/cli.py",
+   "i": 14,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_0164SVAne7GLaeTNCoxXatfJ",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/readlist/cli.py has been updated successfully.",
+   "i": 15,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_01CzH5VEjG6Z1nRet3bvti4b",
+   "filePath": "readlist/cli.py",
+   "i": 16,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01CzH5VEjG6Z1nRet3bvti4b",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/readlist/cli.py has been updated successfully.",
+   "i": 17,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "Now the tests. I'll add an export test file and a CLI test.",
+   "i": 18,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Write",
+   "id": "toolu_01AyhMNNCgnxsjM4i6xs61oz",
+   "filePath": "tests/test_export.py",
+   "i": 19,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01AyhMNNCgnxsjM4i6xs61oz",
+   "isError": false,
+   "text": "File created successfully at: /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/tests/test_export.py (file state is current in your context — no need to Read it back)",
+   "i": 20,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_016WM4hTLCTrrU3VhaWMwZvK",
+   "filePath": "tests/test_cli.py",
+   "i": 21,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_016WM4hTLCTrrU3VhaWMwZvK",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/tests/test_cli.py has been updated successfully.",
+   "i": 22,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "The CLI test uses `json`, which `test_cli.py` doesn't import yet, so I'll add that import. Then I'll update the docs and run the test suite.",
+   "i": 23,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_01SRCAaZu6Tpjh22Wod9eGRk",
+   "filePath": "tests/test_cli.py",
+   "i": 24,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01SRCAaZu6Tpjh22Wod9eGRk",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/tests/test_cli.py has been updated successfully.",
+   "i": 25,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_01BBMK3DgRgh42cJUWLJYxXJ",
+   "filePath": "README.md",
+   "i": 26,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01BBMK3DgRgh42cJUWLJYxXJ",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/README.md has been updated successfully.",
+   "i": 27,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Edit",
+   "id": "toolu_01LH1uM9b1vBrCtf8jv2a8pd",
+   "filePath": "CHANGELOG.md",
+   "i": 28,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_01LH1uM9b1vBrCtf8jv2a8pd",
+   "isError": false,
+   "text": "The file /Users/marcotiongson/arbor-wt/lab-runs/6432f072fca0/ws/CHANGELOG.md has been updated successfully.",
+   "i": 29,
+   "turn": 1
+  },
+  {
+   "type": "tool_use",
+   "tool": "Bash",
+   "id": "toolu_019JmDbmdmtJ2KGCcYSCnovg",
+   "command": "python3 -m unittest -v 2>&1 | tail -30 && echo '--- smoke ---' && T=$(mktemp -d) && python3 -m readlist --db $T/l.json add \"Dune\" --kind book --author \"Frank Herbert\" --tag fiction && python3 -m readlist --db $T/l.json add \"Quote, \\\"x\\\"\" --url https://example.org --tag web && python3 -m readlist --db $T/l.json done 1 --on 2026-04-01 && python3 -m readlist --db $T/l.json export -f markdown && python3 -m readlist --db $T/l.json export -f csv && python3 -m readlist --db $T/l.json export | head -5; rm -rf $T",
+   "i": 30,
+   "turn": 1
+  },
+  {
+   "type": "tool_result",
+   "forId": "toolu_019JmDbmdmtJ2KGCcYSCnovg",
+   "isError": false,
+   "text": "test_add_list_done (tests.test_cli.CliTests.test_add_list_done) ... ok\ntest_export_json_to_stdout_with_filter (tests.test_cli.CliTests.test_export_json_to_stdout_with_filter) ... ok\ntest_export_markdown_done_only (tests.test_cli.CliTests.test_export_markdown_done_only) ... ok\ntest_export_to_file (tests.test_cli.CliTests.test_export_to_file) ... ok\ntest_missing_item_is_an_error (tests.test_cli.CliTests.test_missing_item_is_an_error) ... ok\ntest_show (tests.test_cli.CliTests.test_show) ... ok\ntest_csv_round_trips_special_characters (tests.test_export.ExportTests.test_csv_round_trips_special_characters) ... ok\ntest_empty_list (tests.test_export.ExportTests.test_empty_list) ... ok\ntest_json_matches_file_shape (tests.test_export.ExportTests.test_json_matches_file_shape) ... ok\ntest_markdown_lists_items (tests.test_export.ExportTests.test_markdown_lists_items) ... ok\ntest_unknown_format_is_an_error (tests.test_export.ExportTests.test_unknown_format_is_an_error) ... ok\ntest_columns_line_up (tests.test_formatting.FormattingTests.test_columns_line_up) ... ok\ntest_empty (tests.test_formatting.FormattingTests.test_empty) ... ok\ntest_add_assigns_increasing_ids (tests.test_store.StoreTests.test_add_assigns_increasing_ids) ... ok\ntest_add_rejects_unknown_kind (tests.test_store.StoreTests.test_add_rejects_unknown_kind) ... ok\ntest_mark_done_and_select (tests.test_store.StoreTests.test_mark_done_and_select) ... ok\ntest_remove_missing_raises (tests.test_store.StoreTests.test_remove_missing_raises) ... ok\ntest_save_and_load_round_trip (tests.test_store.StoreTests.test_save_and_load_round_trip) ... ok\ntest_select_by_query_and_tag (tests.test_store.StoreTests.test_select_by_query_and_tag) ... ok\ntest_tags_are_normalised (tests.test_store.StoreTests.test_tags_are_normalised) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.024s\n\nOK\n--- smoke ---\nadded #1\nadded #2\n- [x] Dune (book, Frank Herbert, added 2026-12-03, finished 2026-04-01) #fiction\n- [ ] [Quote, \"x\"](https://example.org) (article, added 2026-12-03) #web\nid,title,url,author,kind,tags,added,finished,notes\n1,Dune,,Frank Herbert,book,fiction,2026-12-03,2026-04-01,\n2,\"Quote, \"\"x\"\"\",https://example.org,,article,web,2026-12-03,,\n{\n  \"version\": 1,\n  \"items\": [\n    {\n      \"id\": 1,",
+   "i": 31,
+   "turn": 1
+  },
+  {
+   "type": "text",
+   "text": "I added an `export` command to readlist. It writes your list as JSON, CSV, or Markdown, so you can share it or keep a copy elsewhere. All 20 tests pass, and I checked the output by hand on a sample list.\n\n```\npython3 -m readlist export > reading.json                      # JSON (default), to stdout\npython3 -m readlist export -f csv -o reading.csv               # spreadsheet\npython3 -m readlist export -f markdown --done -o finished.md   # checklist of finished items\n```\n\n- **Formats:**\n  - JSON has the same shape as the reading list file, so it can be read the same way.\n  - CSV has one row per item, with tags separated by `;`.\n  - Markdown is a checklist with links, tags, and notes.\n- **Filters:** `--unread`, `--done`, `--tag`, and `--search` work as they do for `list`, so you can export just part of the list.\n- **Output:** it goes to stdout by default, or to a file with `-o`.\n\nThe new code is in `readlist/export.py`, with the command wired up in `readlist/cli.py`. I also added tests in `tests/test_export.py` and `tests/test_cli.py`, a section in the README, and an Unreleased entry in the CHANGELOG.\n\nI haven't committed anything. Let me know if you want a commit or a PR.",
+   "i": 32,
+   "turn": 1
+  },
+  {
+   "type": "turn_end",
+   "finalText": "I added an `export` command to readlist. It writes your list as JSON, CSV, or Markdown, so you can share it or keep a copy elsewhere. All 20 tests pass, and I checked the output by hand on a sample list.\n\n```\npython3 -m readlist export > reading.json                      # JSON (default), to stdout\npython3 -m readlist export -f csv -o reading.csv               # spreadsheet\npython3 -m readlist export -f markdown --done -o finished.md   # checklist of finished items\n```\n\n- **Formats:**\n  - JSON has the same shape as the reading list file, so it can be read the same way.\n  - CSV has one row per item, with tags separated by `;`.\n  - Markdown is a checklist with links, tags, and notes.\n- **Filters:** `--unread`, `--done`, `--tag`, and `--search` work as they do for `list`, so you can export just part of the list.\n- **Output:** it goes to stdout by default, or to a file with `-o`.\n\nThe new code is in `readlist/export.py`, with the command wired up in `readlist/cli.py`. I also added tests in `tests/test_export.py` and `tests/test_cli.py`, a section in the README, and an Unreleased entry in the CHANGELOG.\n\nI haven't committed anything. Let me know if you want a commit or a PR.",
+   "stopReason": "end_turn",
+   "i": 33,
+   "turn": 1
+  }
+ ],
+ "finalText": "I added an `export` command to readlist. It writes your list as JSON, CSV, or Markdown, so you can share it or keep a copy elsewhere. All 20 tests pass, and I checked the output by hand on a sample list.\n\n```\npython3 -m readlist export > reading.json                      # JSON (default), to stdout\npython3 -m readlist export -f csv -o reading.csv               # spreadsheet\npython3 -m readlist export -f markdown --done -o finished.md   # checklist of finished items\n```\n\n- **Formats:**\n  - JSON has the same shape as the reading list file, so it can be read the same way.\n  - CSV has one row per item, with tags separated by `;`.\n  - Markdown is a checklist with links, tags, and notes.\n- **Filters:** `--unread`, `--done`, `--tag`, and `--search` work as they do for `list`, so you can export just part of the list.\n- **Output:** it goes to stdout by default, or to a file with `-o`.\n\nThe new code is in `readlist/export.py`, with the command wired up in `readlist/cli.py`. I also added tests in `tests/test_export.py` and `tests/test_cli.py`, a section in the README, and an Unreleased entry in the CHANGELOG.\n\nI haven't committed anything. Let me know if you want a commit or a PR.",
+ "skillActivations": [],
+ "numTurns": 14,
+ "isError": false
+}

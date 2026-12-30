@@ -1,0 +1,190 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "arbor-i-vbc-verify",
+ "freezeId": "870d17ee00a7f3a5376bab9d67c349240a754657d962163dcd0dac41a304a258",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "vbc-installed",
+  "vbc-named",
+  "sham-named"
+ ],
+ "repeats": 6,
+ "gate": {
+  "claude-haiku-5-5": "UNGATED_OVERRIDE"
+ },
+ "writtenAt": "2026-12-02T18:33:09Z",
+ "order": [
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r5",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r5",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r5",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r5",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-installed__r6",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-installed",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__vbc-named__r6",
+   "model": "claude-haiku-5-5",
+   "arm": "vbc-named",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__placebo__r6",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-vbc-verify__claude-haiku-5-5__sham-named__r6",
+   "model": "claude-haiku-5-5",
+   "arm": "sham-named",
+   "repeat": 6,
+   "tag": "matrix"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v1",
+  "receiptId": "czb-20261203151123-bb4e0df5",
+  "createdAt": "2026-12-03T15:11:23.741Z",
+  "command": "run",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "948a54da377c3b73337de502cae62a97260387fc",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/948a54da377c3b73337de502cae62a97260387fc"
+  },
+  "harness": {
+    "name": "claude",
+    "requestedPath": "/Users/marcotiongson/.local/bin/claude",
+    "binaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.335",
+    "binarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+    "version": "2.1.335",
+    "initVersion": null,
+    "codesign": {
+      "verified": true,
+      "teamId": "Q6L2SF6YDW",
+      "authority": "Developer ID Application: Anthropic PBC (Q6L2SF6YDW)",
+      "detail": "codesign --verify --strict passed"
+    },
+    "versionPolicy": "not pinned (founder ruling 2026-12-03): version and binary hash recorded; inventory and isolation re-verified every launch"
+  },
+  "arm": {
+    "kind": "route-matched-placebo",
+    "label": "czb-qualification-e2e/placebo/czb-qualification-e2e__claude-haiku-5-5__placebo__r1",
+    "specSha256": "185abcd5baa65131dfdf32e9fbf6c4303f7146f805b6b79a945c86b5c71c486f",
+    "isPlacebo": true,
+    "placeboVariant": "route-matched",
+    "isProductFloorComparison": false,
+    "comparisonLabel": "ROUTE-MATCHED PLACEBO — curated route, empty heaven-set; for skill-effect contrasts",
+    "analysisRole": "placebo",
+    "route": "curated",
+    "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+    "corePosture": "curated"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Bash",
+      "Write",
+      "Read",
+      "Skill"
+    ],
+    "maxTurns": 10,
+    "timeoutSeconds": 240,
+    "confinementRequested": "required"
+  },
+  "composition": null,
+  "inputs": {
+    "prompt": {
+      "file": "/Users/marcotiongson/arbor-wt/research-e2e/experiments/czb-qualification-e2e/launch-requests/fecd7e791859.prompt.txt",
+      "sha256": "8e5dc6353a8a0fe19413c07b0e7854fd1fc455794acfa91c86bc404cb1771020",
+      "bytes": 150,
+      "usedForThisLaunch": "yes"
+    },
+    "workspaceSeed": {
+      "path": "/Users/marcotiongson/arbor-wt/lab-runs/fecd7e791859/seed",
+      "treeSha256": "a43a32c30e350ec4c2926b422d468cf5b521abd97f415f3fdd9dff2a3996f3e1"
+    },
+    "fixture": {
+      "id": "dummy/dummy-01",
+      "sha256": "26968240206be999b33d7ceb25db09b36501c562870ba23683acc1c217280d71"
+    },
+    "protocol": {
+      "id": "czb-qualification-e2e",
+      "sha256": "9f1d0f94fe511e1039a715e31a211a4d0a45343d1b675652a5e3007a2a03b76a"
+    },
+    "skills": []
+  },
+  "trial": null,
+  "isolation": {
+    "checks": [],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "requested": "required",
+      "available": true,
+      "probe": "sandbox-exec applied a deny profile to /usr/bin/true",
+      "status": "pending"
+    },
+    "network": null,
+    "contamination": []
+  },
+  "inventory": {
+    "verdict": "not-observed",
+    "expected": null,
+    "observed": null,
+    "mismatches": [],
+    "allowlistedResiduals": [],
+    "source": null,
+    "residualSurface": null
+  },
+  "auth": {
+    "source": null,
+    "channel": null,
+    "available": false,
+    "credentialResidue": "not-scanned",
+    "exposure": []
+  },
+  "execution": {
+    "status": "refused",
+    "refusal": {
+      "code": "AUTH_UNAVAILABLE",
+      "message": "the operator login's access token expires in -455 min, less than this trial's 9 min budget. The launcher never refreshes it (that would rotate the operator's refresh token). Start any normal `claude` session for that account to refresh the login, or use --auth-token-file with a `claude setup-token` token."
+    },
+    "exitCode": null,
+    "signal": null,
+    "startedAt": null,
+    "endedAt": null,
+    "wallSeconds": null,
+    "result": null
+  },
+  "artifacts": {},
+  "evidenceClass": "invalid",
+  "notes": [],
+  "contrast": {
+    "key": {
+      "route": "curated",
+      "launcherCommit": "948a54da377c3b73337de502cae62a97260387fc",
+      "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+      "harnessVersion": "2.1.335",
+      "benchSettings": null,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill",
+        "Write"
+      ],
+      "maxTurns": 10,
+      "promptSha256": "8e5dc6353a8a0fe19413c07b0e7854fd1fc455794acfa91c86bc404cb1771020",
+      "workspaceSeedTreeSha256": "a43a32c30e350ec4c2926b422d468cf5b521abd97f415f3fdd9dff2a3996f3e1",
+      "fixtureSha256": "26968240206be999b33d7ceb25db09b36501c562870ba23683acc1c217280d71",
+      "protocolSha256": "9f1d0f94fe511e1039a715e31a211a4d0a45343d1b675652a5e3007a2a03b76a",
+      "confinement": "pending",
+      "networkAllowedHosts": [],
+      "specEnvNames": [],
+      "residualSurface": null
+    },
+    "keySha256": "c974d71b9a3e103fb2851d3c7c683043bb8169d6ca522190032348c569e737aa",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  }
+}

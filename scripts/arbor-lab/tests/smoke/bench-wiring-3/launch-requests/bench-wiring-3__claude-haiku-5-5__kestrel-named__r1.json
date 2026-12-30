@@ -1,0 +1,52 @@
+{
+ "schema": "gaia.claude-zero-bench.arm-spec/v1",
+ "label": "bench-wiring-3/kestrel-named/bench-wiring-3__claude-haiku-5-5__kestrel-named__r1",
+ "kind": "single-skill",
+ "route": "curated",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "permission": {
+  "posture": "dontAsk-allowlist"
+ },
+ "tools": [
+  "Bash",
+  "Write",
+  "Read",
+  "Skill"
+ ],
+ "maxTurns": 10,
+ "timeoutSeconds": 240,
+ "prompt": {
+  "file": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/smoke/bench-wiring-3/launch-requests/04e790e66b80.prompt.txt",
+  "sha256": "0956cb2835c77cb0cb2a27f990454edf5b497d9cde8119b2e957a4d8527ce929",
+  "template": {
+   "file": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/smoke/bench-wiring-3/launch-requests/04e790e66b80.template.txt",
+   "sha256": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43",
+   "placeholder": "{{TRIGGER}}"
+  },
+  "trigger": {
+   "file": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/smoke/bench-wiring-3/launch-requests/04e790e66b80.trigger.txt",
+   "sha256": "8bee89a245c20ba4c25e4e3bb9a61556f5cc5d894a1b302b6d971c33a77febde"
+  }
+ },
+ "workspace": {
+  "seed": "/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring-3/04e790e66b80/seed",
+  "sha256": "4b7c4871bdd1aff781c9d98aaf66cb262b3c6525a734b1f5ac23ac438c2ddfe2"
+ },
+ "fixture": {
+  "id": "dummy/dummy-01",
+  "sha256": "26968240206be999b33d7ceb25db09b36501c562870ba23683acc1c217280d71"
+ },
+ "protocol": {
+  "id": "bench-wiring-3",
+  "sha256": "c7ece3a2c424f2cb63c1bd494db1390fc62728bd70f3fa9b09775d0b8a7e9861"
+ },
+ "trialRoot": "/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring-3/04e790e66b80/trials",
+ "confinement": "required",
+ "skills": [
+  {
+   "dir": "/Users/marcotiongson/arbor-wt/research-lab/scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "sha256": "681beb2988fbf4181c3467240ce7109473a5ac343eb622ea506edfa101fcbfce"
+  }
+ ]
+}

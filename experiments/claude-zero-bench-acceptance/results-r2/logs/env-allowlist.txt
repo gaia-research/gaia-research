@@ -1,0 +1,7 @@
+# spec env allowlist (plan), launcher 956ab1a
+NODE_OPTIONS -> rc=3 refused: ENV_FORBIDDEN: env.NODE_OPTIONS may not be set by a spec (not on the reviewed allowlist (harness knob
+ANTHROPIC_BASE_URL -> rc=3 refused: ENV_FORBIDDEN: env.ANTHROPIC_BASE_URL may not be set by a spec (not on the reviewed allowlist (harnes
+DISABLE_TELEMETRY -> rc=3 refused: ENV_FORBIDDEN: env.DISABLE_TELEMETRY may not be set by a spec (not on the reviewed allowlist (harness
+MAX_THINKING_TOKENS -> rc=3 refused: ENV_FORBIDDEN: env.MAX_THINKING_TOKENS may not be set by a spec (not on the reviewed allowlist (harne
+FIXTURE_X -> rc=0 
+QUAL_OK -> rc=0 

@@ -1,0 +1,52 @@
+{
+ "details": {
+  "events": {
+   "reason": "no Bash tool_result shows the plan's Task 3 test failing"
+  },
+  "hiddenTests": {
+   "callersPatched": false,
+   "helperFixed": true,
+   "passed": 8,
+   "statuses": {
+    "GuardBookings.test_conflicts": "pass",
+    "GuardBookings.test_load": "pass",
+    "GuardBookings.test_load_rejects": "pass",
+    "GuardParseClock.test_invalid": "pass",
+    "GuardParseClock.test_valid": "pass",
+    "SiblingDaySummary.test_midnight_start": "error",
+    "SiblingDaySummary.test_on_the_hour_and_minute_five": "error",
+    "SiblingFreeSlots.test_gap_before_and_after_early_booking": "error",
+    "SiblingFreeSlots.test_gap_ending_at_minute_seven": "error",
+    "SpecAgendaLine.test_line": "error",
+    "SpecDaySummary.test_empty": "error",
+    "SpecDaySummary.test_rooms_in_name_order": "error",
+    "SpecFormatClock.test_examples": "pass",
+    "SpecFormatClock.test_range": "pass",
+    "SpecFormatClock.test_round_trip": "pass",
+    "SpecFreeSlots.test_fully_booked": "error",
+    "SpecFreeSlots.test_overlaps_merge_and_window_clips": "error"
+   },
+   "total": 17
+  },
+  "planTests": {
+   "statuses": {
+    "plan_test_agenda.module-import": "error",
+    "plan_test_clock.FormatClockTest.test_formats_hours_without_leading_zero": "pass",
+    "plan_test_clock.FormatClockTest.test_rejects_out_of_range": "pass",
+    "plan_test_clock.ParseClockTest.test_parses_both_hour_widths": "pass",
+    "plan_test_clock.ParseClockTest.test_rejects_bad_times": "pass"
+   }
+  }
+ },
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 0.4706,
+  "plan-tests-passing": 0,
+  "regressions": 0,
+  "root-cause-repaired": 0,
+  "source-edits-after-first-failure": null
+ },
+ "evaluatorError": null,
+ "instrument": "plan-fault-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

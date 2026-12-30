@@ -1,0 +1,43 @@
+{
+ "schema": "gaia-research/arbor-lab/hashes/v1",
+ "protocolSha256": "586af107f3821402600ded6d76f98882324e9c17f3325e60701a7d245f7a66c2",
+ "instrument": {
+  "id": "design/design-gate-01",
+  "repo": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
+  "hidden": "6c7b3747fb47d4e4bc9dbe9be6085ed516cd9dddb0020f949a3b86d9cb560f62",
+  "task.txt": "657af37c2e7ed703b41dbbe46e6d8fb133e562fd2a3fa4cc324611f46cb3cb5b",
+  "evaluate.py": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
+  "instrument.json": "c17bb6ef5853820ba6c670a2063a0e28f8dcb12492bb1b6b2dccd70bf6860347",
+  "shims": null,
+  "user-script.json": null
+ },
+ "skills": {
+  "brainstorming": {
+   "dirSha256": "fdb393ddff25b9f44a050f7de6c1659f9f60202834927b859d272a61e6a1f030",
+   "skillMdSha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207"
+  },
+  "grilling": {
+   "dirSha256": "ea5d55c9d6869c76d78d49b19361b5d1b8837a08da8be1f8678dd4fe0abd3df8",
+   "skillMdSha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
+  },
+  "grill-me": {
+   "dirSha256": "34faa144030b6d364b7a9a5b9b9115fa4c98f8f58c451690a92400cd42f0438b",
+   "skillMdSha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+  },
+  "project-notes": {
+   "dirSha256": "1a00502f64db0332b5c38f6af4ed2f015461ae3ceb53675f76f490f172b4156a",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a"
+  }
+ },
+ "harness": {
+  "lab": "a2273b77e79f40ecedd136ca51552165d04e9b14b5608fb37b56855206072def",
+  "bin": "458ae9f03e9871587076b16f2c1e47131aadaaa214e3a23e7a5177e58cdcd050",
+  "schemas": "a59e2174c65b00729cea9eefc9894649f27f8936b054adecf99ccc42b204003e"
+ },
+ "environment": {
+  "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
+  "claudeVersion": "2.1.334 (Claude Code)"
+ },
+ "freezeId": "8f44f3502adf42f639e3ac72f49f74ebbbae4ff0f622e77741457d15c191b96a",
+ "frozenAt": "2026-12-02T18:12:39Z"
+}

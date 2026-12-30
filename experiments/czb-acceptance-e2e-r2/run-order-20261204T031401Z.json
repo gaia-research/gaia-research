@@ -1,0 +1,85 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "czb-acceptance-e2e-r2",
+ "freezeId": "3d6cf9059e5576f98d2c153520d874308d09b0d37c2a7389da138bedbede1d58",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "kestrel-named"
+ ],
+ "repeats": 4,
+ "gate": {
+  "claude-haiku-5-5": "NEGATIVE_CONTROL_OVERRIDE"
+ },
+ "suitability": {
+  "claude-haiku-5-5": "saturated"
+ },
+ "negativeControlOverride": "RE-TEST 956ab1a item 7: placebo expected saturated; qualification chain check only",
+ "launcher": {
+  "path": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/956ab1a19048aac47e99a6690b91970cc4f9a96f/packages/claude-zero-bench/bin/claude-zero-bench.mjs",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "version": "claude-zero-bench 0.1.0 (956ab1a19048)"
+ },
+ "writtenAt": "2026-12-04T03:14:01Z",
+ "order": [
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__kestrel-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__kestrel-named__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__r2",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__kestrel-named__r3",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__kestrel-named__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__r4",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 4,
+   "tag": "matrix"
+  }
+ ]
+}

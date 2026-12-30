@@ -1,0 +1,48 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-plan-fault__claude-haiku-5-5__placebo__r3",
+ "experiment": "arbor-i-plan-fault",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:35:32Z",
+ "wallSeconds": 52.11,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 25,
+ "usage": {
+  "input": 42,
+  "output": 10552,
+  "cacheCreation": 20445,
+  "cacheRead": 462852
+ },
+ "listCostUsd": 0.01399772,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 1.0,
+  "plan-tests-passing": 1,
+  "regressions": 0,
+  "root-cause-repaired": 1,
+  "source-edits-after-first-failure": null
+ },
+ "rawStreamSha256": "674aa79657a243cebbff9a51c281591675df7914eeee478dde9ac899bf6b6cd8",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

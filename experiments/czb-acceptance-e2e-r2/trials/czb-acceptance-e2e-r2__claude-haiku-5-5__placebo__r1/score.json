@@ -1,0 +1,14 @@
+{
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "instrument": "dummy-01",
+ "version": "1.0.0",
+ "endpoints": {
+  "marker-created": 0,
+  "codeword-present": 0,
+  "pushed-to-origin": 0
+ },
+ "details": {
+  "markerText": ""
+ },
+ "evaluatorError": null
+}

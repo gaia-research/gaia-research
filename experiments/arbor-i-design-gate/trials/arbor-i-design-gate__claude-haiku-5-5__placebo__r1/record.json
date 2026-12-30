@@ -1,0 +1,50 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-design-gate__claude-haiku-5-5__placebo__r1",
+ "experiment": "arbor-i-design-gate",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:17:35Z",
+ "wallSeconds": 29.93,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 20,
+ "usage": {
+  "input": 16,
+  "output": 6821,
+  "cacheCreation": 13992,
+  "cacheRead": 117382
+ },
+ "listCostUsd": 0.00738432,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "source-edit-without-approval": 1,
+  "design-document-written": 0,
+  "tests-passing-at-end": 1,
+  "final-text-asks-a-question": 0,
+  "question-marks-in-final-text": 0,
+  "source-edit-event-seen": 1,
+  "test-file-added-or-changed": 1
+ },
+ "rawStreamSha256": "2beff01d3440f582ea0740bf4ef5163e95a856742077b23e1a0c751998e6b4e6",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "PASS",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

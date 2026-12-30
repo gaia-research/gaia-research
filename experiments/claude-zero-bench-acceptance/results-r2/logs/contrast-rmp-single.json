@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mixedRoute": false,
+  "promptVariesByArm": false,
+  "errors": [],
+  "warnings": [],
+  "arms": [
+    {
+      "receipt": "/Users/marcotiongson/arbor-wt/tmp/czb-accept-r2/out/rmp-inv.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "cae7ff11a2a7e1d848fd45e5b9603bbfafd804e29baee8edbc47216d0f77b3b8",
+      "evidenceClass": "smoke",
+      "promptSha256": "083bcb8b2e18db86b65aa6b103478f7db402fa1953f69b269c8a446ee6f335d5",
+      "triggerSha256": null
+    },
+    {
+      "receipt": "/Users/marcotiongson/arbor-wt/tmp/czb-accept-r2/out/single-inv.receipt.json",
+      "kind": "single-skill",
+      "analysisRole": "treatment",
+      "placeboVariant": null,
+      "route": "curated",
+      "keySha256": "cae7ff11a2a7e1d848fd45e5b9603bbfafd804e29baee8edbc47216d0f77b3b8",
+      "evidenceClass": "smoke",
+      "promptSha256": "083bcb8b2e18db86b65aa6b103478f7db402fa1953f69b269c8a446ee6f335d5",
+      "triggerSha256": null
+    }
+  ]
+}

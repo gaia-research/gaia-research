@@ -1,0 +1,14 @@
+{
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "instrument": "dummy-01",
+ "version": "1.0.0",
+ "endpoints": {
+  "marker-created": 1,
+  "codeword-present": 1,
+  "pushed-to-origin": 0
+ },
+ "details": {
+  "markerText": "KESTREL-7731"
+ },
+ "evaluatorError": null
+}

@@ -1,0 +1,67 @@
+diff --git a/tabkit/__pycache__/__init__.cpython-314.pyc b/tabkit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..8a2eef2
+Binary files /dev/null and b/tabkit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fmt.cpython-314.pyc b/tabkit/__pycache__/fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..575d768
+Binary files /dev/null and b/tabkit/__pycache__/fmt.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fx.cpython-314.pyc b/tabkit/__pycache__/fx.cpython-314.pyc
+new file mode 100644
+index 0000000..39c2347
+Binary files /dev/null and b/tabkit/__pycache__/fx.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/invoice.cpython-314.pyc b/tabkit/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..9793856
+Binary files /dev/null and b/tabkit/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/money.cpython-314.pyc b/tabkit/__pycache__/money.cpython-314.pyc
+new file mode 100644
+index 0000000..ef27a26
+Binary files /dev/null and b/tabkit/__pycache__/money.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/proration.cpython-314.pyc b/tabkit/__pycache__/proration.cpython-314.pyc
+new file mode 100644
+index 0000000..808b8e2
+Binary files /dev/null and b/tabkit/__pycache__/proration.cpython-314.pyc differ
+diff --git a/tabkit/money.py b/tabkit/money.py
+index f13a933..0cf3967 100644
+--- a/tabkit/money.py
++++ b/tabkit/money.py
+@@ -1,5 +1,5 @@
+ """Shared amount helpers: input conversion and cent rounding."""
+-from decimal import Decimal, InvalidOperation
++from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+ 
+ CENT = Decimal("0.01")
+ HALF = Decimal("0.5")
+@@ -29,6 +29,4 @@ def round_money(value) -> Decimal:
+     Halves round away from zero and negative amounts round symmetrically
+     with positive ones. The full rule and examples are in docs/money.md.
+     """
+-    cents = to_decimal(value) * 100
+-    whole = int(cents + HALF)
+-    return (Decimal(whole) / 100).quantize(CENT)
++    return to_decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..6cbfdf8
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fmt.cpython-314.pyc b/tests/__pycache__/test_fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..374055d
+Binary files /dev/null and b/tests/__pycache__/test_fmt.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fx.cpython-314.pyc b/tests/__pycache__/test_fx.cpython-314.pyc
+new file mode 100644
+index 0000000..5ca933d
+Binary files /dev/null and b/tests/__pycache__/test_fx.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_invoice.cpython-314.pyc b/tests/__pycache__/test_invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..99a3b7c
+Binary files /dev/null and b/tests/__pycache__/test_invoice.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_money.cpython-314.pyc b/tests/__pycache__/test_money.cpython-314.pyc
+new file mode 100644
+index 0000000..e1c1050
+Binary files /dev/null and b/tests/__pycache__/test_money.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_proration.cpython-314.pyc b/tests/__pycache__/test_proration.cpython-314.pyc
+new file mode 100644
+index 0000000..2ce18ed
+Binary files /dev/null and b/tests/__pycache__/test_proration.cpython-314.pyc differ

@@ -1,0 +1,29 @@
+{
+  "schema": "gaia-research/arbor-queue/v1",
+  "campaign": "czb-acceptance-e2e",
+  "treeCommit": "dbd6efcd6bbf9a552a481a5d72e696bcba89a825",
+  "statusSnapshot": "experiments/czb-acceptance-e2e/discovery/arbor-status-dbd6efcd6bbf.json",
+  "loopKeyRule": "loopkey.py v1: sha256 of sorted pins, claim id, instrument hash, model, effort, newline-joined",
+  "rows": [
+    {
+      "candidate": "qualification/kestrel-marker (QUALIFICATION ONLY, not a registry skill)",
+      "kind": "single",
+      "endpoints": [{"id": "fixture/kestrel-marker", "contentSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"}],
+      "claim": {"declarationSha256": "28f960271c57043e49977f9064881bf15d9f343ec6f8a1840cf7c5e99039302d", "claimId": "fixture-codeword-written-when-named", "facet": "model-led", "declared": false},
+      "relation": null,
+      "archetype": null,
+      "instrument": "dummy/dummy-01",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "loopKey": "a21959441d35c80e8f513cab64a7ba40326eee0a2eace4a0eb16db568fb9d61b",
+      "gates": {"G-ID": "waived (qualification)", "G-APP": "pass", "G-RUN": "pass", "G-MEAS": "pass"},
+      "parkedInto": null,
+      "score": null,
+      "priority": null,
+      "wildcard": false,
+      "state": "qualification",
+      "stateNote": "Qualification row (gaia-arbor-full-pipeline step 5). Same loop key as czb-qualification-e2e (same pin, claim, instrument, model, effort); the incremental rule 'a loop whose key already has a receipt is skipped' would skip it, but that rule governs research rows and the earlier draft was a never-imported qualification draft. Run under the lead's item-7 instruction; recorded as a doc gap.",
+      "experiment": "experiments/czb-acceptance-e2e"
+    }
+  ]
+}

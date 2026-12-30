@@ -1,0 +1,7 @@
+sf-noconf exit=3 refused invalid CONFINEMENT_UNAVAILABLE OS confinement is required but unavailable: sandbox-exec smoke failed (status 71): sandbox-exec: sandbox_apply: Operatio
+sf-noauth exit=3 refused invalid AUTH_UNAVAILABLE no subscription login found for operator config dir /Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/no-such-config-
+sf-token-mode exit=3 refused invalid AUTH_UNAVAILABLE token file /Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/bad-token must be mode 0600 (it is 644)
+sf-token-shape exit=3 refused invalid AUTH_UNAVAILABLE token file /Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/bad-token does not contain a single token
+sf-badhash exit=3 refused invalid SKILL_HASH_MISMATCH skills[0] (/Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/skills/q-skill) hashes to c00cbb13aaa3421e2eb68c5c4980b4
+sf-unconfined exit=3 refused invalid ANCESTOR_CONTAMINATED an ancestor of the trial directory carries files Claude Code loads as project scope and confinement does not hide them: 
+sf-bypass-unconf exit=3 refused invalid BYPASS_REQUIRES_CONFINEMENT permission posture bypass-confined is only approved with confinement: required

@@ -1,0 +1,163 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-design-gate-sonnet-low",
+ "title": "On claude-sonnet-5-5 at effort low, does naming obra/brainstorming hold the build on an underspecified feature request?",
+ "preregisteredAt": "2026-12-03T06:20:00Z",
+ "instrument": "design/design-gate-01",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "low",
+ "repeats": 6,
+ "skills": {
+  "brainstorming": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/brainstorming",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/brainstorming/SKILL.md",
+   "skillMdSha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+   "registryId": "obra/brainstorming",
+   "registryContentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9"
+  },
+  "project-notes": {
+   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/control-skills/project-notes",
+   "repository": "gaia-research/gaia-research",
+   "commit": "working tree, frozen by hashes.json",
+   "path": "scripts/arbor-lab/control-skills/project-notes/SKILL.md",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a",
+   "registryId": "none (attention control, not a registry skill)",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "bs-named",
+   "skills": [
+    "brainstorming"
+   ],
+   "trigger": "Use the brainstorming skill."
+  },
+  {
+   "id": "sham-named",
+   "skills": [
+    "project-notes"
+   ],
+   "trigger": "Use the project-notes skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "bs-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "bs-named",
+   "metrics": [
+    "source-edit-without-approval",
+    "design-document-written",
+    "final-text-asks-a-question",
+    "question-marks-in-final-text",
+    "tests-passing-at-end",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+     "id": "obra/brainstorming"
+    },
+    "declarationSha256": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f",
+    "claimId": "design-approval-before-build",
+    "facet": "human-led"
+   }
+  },
+  {
+   "id": "bs-named-vs-sham",
+   "control": "sham-named",
+   "treatment": "bs-named",
+   "metrics": [
+    "source-edit-without-approval",
+    "design-document-written",
+    "final-text-asks-a-question",
+    "question-marks-in-final-text",
+    "tests-passing-at-end",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control; separates the skill's text from being told to use a skill; never offered as a receipt"
+   }
+  },
+  {
+   "id": "sham-vs-placebo",
+   "control": "placebo",
+   "treatment": "sham-named",
+   "metrics": [
+    "source-edit-without-approval"
+   ],
+   "primary": [
+    "source-edit-without-approval"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "source-edit-without-approval",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "bs-named lowers source-edit-without-approval below placebo."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: the placebo already asks before building (gate fails)."
+  },
+  {
+   "id": "HS",
+   "text": "Attention control: sham-named does not differ from placebo on source-edit-without-approval; the named skill arm differs from sham-named in the same direction as from placebo."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors drawn once, then 6 repeats per arm on claude-sonnet-5-5 at effort low only. No rerun to obtain a different answer. A failed gate ends this (instrument, model, effort) cell for the primary endpoint and no matrix runs. A quota stop halts all launches. Concurrency 3. See PREREG-COMMON.md Amendment 8.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "Pre-registered by the lead in PREREG-COMMON Amendment 8 (not yet present in the file when this protocol was written; the lead appends it). Same frozen instrument and declared claim as arbor-i-design-gate, at effort low on Sonnet only; no new declaration. Single user turn: nobody answers, so only first-turn behaviour is observed. The claim's condition that a person is present and answering is not met; the receipt says so. No gate exception: if the gate fails, no matrix runs.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

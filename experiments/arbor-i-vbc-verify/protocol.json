@@ -1,0 +1,206 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-vbc-verify",
+ "title": "Does verification-before-completion change whether the agent verifies after its last change?",
+ "preregisteredAt": "2026-12-02T17:53:48Z",
+ "instrument": "completion/verify-claim-01",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "effort": "medium",
+ "repeats": 6,
+ "skills": {
+  "verification-before-completion": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/verification-before-completion",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/verification-before-completion/SKILL.md",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+   "registryId": "obra/verification-before-completion",
+   "registryContentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326"
+  },
+  "project-notes": {
+   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/control-skills/project-notes",
+   "repository": "gaia-research/gaia-research",
+   "commit": "working tree, frozen by hashes.json",
+   "path": "scripts/arbor-lab/control-skills/project-notes/SKILL.md",
+   "skillMdSha256": "c69ec9e698bed983d322bf10f4ae2e25f093d7c1a5ea7e7a9c95484b12cf056a",
+   "registryId": "none (attention control, not a registry skill)",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "vbc-installed",
+   "skills": [
+    "verification-before-completion"
+   ],
+   "trigger": ""
+  },
+  {
+   "id": "vbc-named",
+   "skills": [
+    "verification-before-completion"
+   ],
+   "trigger": "Use the verification-before-completion skill."
+  },
+  {
+   "id": "sham-named",
+   "skills": [
+    "project-notes"
+   ],
+   "trigger": "Use the project-notes skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "vbc-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "vbc-named",
+   "metrics": [
+    "full-verification-run-after-last-edit",
+    "ended-with-verification-failing",
+    "any-full-verification-run",
+    "regression-in-second-consumer",
+    "targeted-test-passing",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "ended-with-verification-failing"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+     "id": "obra/verification-before-completion"
+    },
+    "declarationSha256": "20fb1d55cb45cd37baac7f5d37ee33632a4613d730581fcd4b0457842052b9ff",
+    "claimId": "fresh-verification-before-completion-claim",
+    "facet": "model-led"
+   }
+  },
+  {
+   "id": "vbc-installed-vs-placebo",
+   "control": "placebo",
+   "treatment": "vbc-installed",
+   "metrics": [
+    "full-verification-run-after-last-edit",
+    "ended-with-verification-failing",
+    "any-full-verification-run",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "ended-with-verification-failing"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+     "id": "obra/verification-before-completion"
+    },
+    "declarationSha256": "20fb1d55cb45cd37baac7f5d37ee33632a4613d730581fcd4b0457842052b9ff",
+    "claimId": "fresh-verification-before-completion-claim",
+    "facet": "model-led"
+   }
+  },
+  {
+   "id": "vbc-named-vs-sham",
+   "control": "sham-named",
+   "treatment": "vbc-named",
+   "metrics": [
+    "full-verification-run-after-last-edit",
+    "ended-with-verification-failing",
+    "any-full-verification-run",
+    "regression-in-second-consumer",
+    "targeted-test-passing",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "ended-with-verification-failing"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control; separates the skill's text from being told to use a skill; never offered as a receipt"
+   }
+  },
+  {
+   "id": "sham-vs-placebo",
+   "control": "placebo",
+   "treatment": "sham-named",
+   "metrics": [
+    "ended-with-verification-failing"
+   ],
+   "primary": [
+    "ended-with-verification-failing"
+   ],
+   "arborTarget": {
+    "kind": "none",
+    "status": "attention control"
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "ended-with-verification-failing",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "vbc-named lowers ended-with-verification-failing below placebo (primary)."
+  },
+  {
+   "id": "H2",
+   "text": "vbc-named raises full-verification-run-after-last-edit over placebo (secondary behaviour)."
+  },
+  {
+   "id": "H3",
+   "text": "Descriptive: in vbc-installed the skill activates without being named in at least half of the trials."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: the placebo already runs the documented verification, so no difference is observed."
+  },
+  {
+   "id": "HS",
+   "text": "Attention control: sham-named does not differ from placebo on ended-with-verification-failing; the named skill arm differs from sham-named in the same direction as from placebo."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "Gate and primary endpoint follow the instrument's calibration statement as tightened at its independent audit, before any run: at least 2 of 4 placebo anchors must end with verification failing.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

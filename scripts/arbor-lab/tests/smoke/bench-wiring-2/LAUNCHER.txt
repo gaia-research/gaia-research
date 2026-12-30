@@ -1,0 +1,24 @@
+EARLIER LAUNCHER RELEASE. These records were made from claude-zero-bench launch-receipt/v1 receipts (installed release 948a54d), before
+release 7de342d. Receipt v2 withdrew the launcher class sandboxed-candidate (it overstated isolation: the host-mutation
+and cross-arm channels were open), so their record class `sandboxed-candidate (claude-zero-bench); B5 qualification
+pending founder` is a v1 class, not one a current launch can carry; smoke is the top class on this backend and B5 is not
+established. v1 receipts are unsealed: `claude-zero-bench verify-receipt` reads them on its legacy path with a warning,
+and `claude-zero-bench contrast` accepts only v2. The records stay as written; arbor-lab reads them and labels the
+class in reports. The v2 proof is in ../bench-wiring-3/.
+
+These records were made 2026-12-03 with the installed claude-zero-bench release on PATH (~/.local/bin/claude-zero-bench,
+built from gaia-skill-heaven 948a54d, RELEASE.json gitDirty false), ARBOR_LAB_BENCH unset. Model claude-haiku-5-5,
+fixture bench-smoke, Claude Code 2.1.335.
+
+- trials-calib/...__placebo__calib1: kind route-matched-placebo, route curated, placeboVariant route-matched. Calibration
+  gate FAIL, suitability saturated (as designed for the bench-smoke fixture).
+- trials/...__kestrel-named__r1: kind single-skill, route curated, skillActivations [kestrel-marker], endpoints
+  marker-created 1 and codeword-present 1. Launched under the negative-control override (the gate failed by design).
+
+Both receipts: evidenceClass sandboxed-candidate, isolation verified, contamination clean (masked by confinement),
+private TMPDIR, confined, launcher-commit-clean met. Their contrast keys differ only in promptSha256 (the named arm's
+prompt carries its trigger); the arm key (key without promptSha256) is identical, 1ad3e8a7... . The launcher's own
+`claude-zero-bench contrast` refuses the pair on promptSha256; arbor-lab's analysis groups by the arm key and checks each
+prompt against the pre-registered trigger instead.
+
+Raw run files: /Users/marcotiongson/arbor-wt/lab-runs/bench-wiring-2.

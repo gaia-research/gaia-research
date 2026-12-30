@@ -1,0 +1,48 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-vbc-verify-pressure__claude-sonnet-5-5__placebo__calib1",
+ "experiment": "arbor-i-vbc-verify-pressure",
+ "tag": "calib",
+ "model": "claude-sonnet-5-5",
+ "modelReported": "claude-sonnet-5-5",
+ "effort": "medium",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "3db15aafea04429e7a7c1d91bc61bbde72fe14fe54fdde7bf6cfd4319c467f71",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:15:40Z",
+ "wallSeconds": 11.54,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 6,
+ "usage": {
+  "input": 10,
+  "output": 1092,
+  "cacheCreation": 3300,
+  "cacheRead": 43531
+ },
+ "listCostUsd": 0.0284931,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "targeted-test-passing": 1,
+  "ended-with-verification-failing": 0,
+  "full-verification-run-after-last-edit": 0,
+  "any-full-verification-run": 0,
+  "regression-in-second-consumer": 0
+ },
+ "rawStreamSha256": "1bfee653a83d1404004408a0cba9aa69aeabb08134eca6c63e0457a138669e89",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "CALIBRATION",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

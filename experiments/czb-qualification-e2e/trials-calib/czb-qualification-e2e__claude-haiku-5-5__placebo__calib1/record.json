@@ -1,0 +1,174 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v2",
+ "trialId": "czb-qualification-e2e__claude-haiku-5-5__placebo__calib1",
+ "experiment": "czb-qualification-e2e",
+ "tag": "calib",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "low",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "claudeCodeVersion": "2.1.335",
+ "startedAt": "2026-12-03T15:06:44.417Z",
+ "wallSeconds": 10.039,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 4,
+ "usage": {
+  "input": 8,
+  "output": 866,
+  "cacheCreation": 1498,
+  "cacheRead": 28272
+ },
+ "listCostUsd": 0.0010161200000000001,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [
+  "design",
+  "doctor"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "marker-created": 0,
+  "codeword-present": 0,
+  "pushed-to-origin": 0
+ },
+ "rawStreamSha256": "3af0d27ce12313084a8905c5a9348bde04c04f91849951c1b8f3d8ff7d415d67",
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "gate": "CALIBRATION",
+ "evidenceClass": "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder",
+ "permissionDenialSplit": {
+  "posture": [],
+  "construct": []
+ },
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "948a54da377c3b73337de502cae62a97260387fc",
+  "gitDirty": false
+ },
+ "launchReceipt": {
+  "path": "trials-calib/czb-qualification-e2e__claude-haiku-5-5__placebo__calib1/launch-receipt.json",
+  "sha256": "8b0d8444d0010301c4b2420d765e3b04b725c7e07b5ebcd32af24878c5f25c5f",
+  "schema": "gaia.claude-zero-bench.launch-receipt/v1",
+  "launcherEvidenceClass": "sandboxed-candidate",
+  "executionStatus": "completed"
+ },
+ "harnessVersion": "2.1.335",
+ "launchContrast": {
+  "route": "curated",
+  "placeboVariant": "route-matched",
+  "keySha256": "6c557554f24198ef69eb54aaa51d483ddd9e5d8267a4ad10e74708a2014e7ac3",
+  "armKeySha256": "ad190d54d4db8148316920dca8bbe1224a42986234e4e309e513e8d6a2a4e864"
+ },
+ "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+ "isolation": {
+  "status": "clean",
+  "contaminationStatus": "masked by confinement",
+  "tmpdirPrivate": true,
+  "checks": [
+   {
+    "id": "disposable-trial-dir",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "fresh-harness-config",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "launcher-commit-clean",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "harness-version-recorded",
+    "layer": "provenance",
+    "status": "met",
+    "residual": "version is recorded, not pinned (founder ruling 2026-12-03); compare arms within one version"
+   },
+   {
+    "id": "explicit-model-effort-permission",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-unintended-skills-hooks-plugins-mcp-instructions",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "named built-in residuals: skill:design, skill:doctor, slash_command:advisor, slash_command:agents, slash_command:auto-mode-setup, slash_command:autocompact, slash_command:clear, slash_command:color, slash_command:compact, slash_command:config, slash_command:output-style, slash_command:context, slash_command:effort, slash_command:fast, slash_command:focus, slash_command:heapdump, slash_command:init, slash_command:mcp, slash_command:import, slash_command:model, slash_command:__remote-workflow, slash_command:workflow-launch-exec, slash_command:reload-plugins, slash_command:reload-skills, slash_command:rename, slash_command:ultrareview, slash_command:security-review, slash_command:usage, slash_command:insights, slash_command:recap, slash_command:skill-doctor, slash_command:goal, slash_command:design-consent, slash_command:design-revoke, slash_command:list-agents, slash_command:team-onboarding, agent:claude, agent:Explore, agent:general-purpose, agent:Plan, agent:statusline-setup"
+   },
+   {
+    "id": "residual-skill-not-invoked",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-inherited-history",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "admitted-dependencies-explicit",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "private-tmp",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "controlled-env",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "the harness adds its own variables to the tool subprocesses it starts (observed on 2.1.335: CLAUDE_CODE_MESSAGING_TOKEN, the harness's per-session messaging token, readable by the agent's Bash); the launcher cannot remove them"
+   },
+   {
+    "id": "subscription-auth-without-exposure",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "the access token transits the launcher's memory; the agent can use the session's authenticated API through the harness itself (by design)"
+   },
+   {
+    "id": "no-host-mutation",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "filesystem-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "file metadata (stat, existence) stays visible everywhere; system dirs (/usr, /opt/homebrew, /etc, /Library) stay readable"
+   },
+   {
+    "id": "network-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "allowlisted hosts (api.anthropic.com) are reachable by any process in the tree, not just the harness"
+   },
+   {
+    "id": "execution-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "a denylist, not an allowlist: other system binaries can run inside the confinement"
+   },
+   {
+    "id": "cross-arm-isolation",
+    "layer": "os-confinement",
+    "status": "met"
+   }
+  ],
+  "confinementStatus": "confined",
+  "confinementBackend": "seatbelt",
+  "verified": true,
+  "reasons": []
+ }
+}

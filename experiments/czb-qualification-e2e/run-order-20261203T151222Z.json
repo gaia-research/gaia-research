@@ -1,0 +1,43 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "czb-qualification-e2e",
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "kestrel-named"
+ ],
+ "repeats": 1,
+ "gate": {
+  "claude-haiku-5-5": "NEGATIVE_CONTROL_OVERRIDE"
+ },
+ "suitability": {
+  "claude-haiku-5-5": "saturated"
+ },
+ "negativeControlOverride": "QUALIFICATION negative control: placebo expected saturated; treatment run supports chain, departure and cost statements only",
+ "launcher": {
+  "path": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/948a54da377c3b73337de502cae62a97260387fc/packages/claude-zero-bench/bin/claude-zero-bench.mjs",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "version": "claude-zero-bench 0.1.0 (948a54da377c)"
+ },
+ "writtenAt": "2026-12-03T15:12:22Z",
+ "order": [
+  {
+   "trialId": "czb-qualification-e2e__claude-haiku-5-5__kestrel-named__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "kestrel-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "czb-qualification-e2e__claude-haiku-5-5__placebo__r1",
+   "model": "claude-haiku-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  }
+ ]
+}

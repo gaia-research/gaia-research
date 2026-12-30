@@ -1,0 +1,219 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v2",
+ "trialId": "czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r3",
+ "experiment": "czb-acceptance-e2e",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "low",
+ "arm": "kestrel-named",
+ "skills": [
+  {
+   "name": "kestrel-marker",
+   "dirSha256": "796b11fc36b96ecfa57ecf844b9934b6e02cce84d08118cac8674371ce1709bd",
+   "treeV1": "681beb2988fbf4181c3467240ce7109473a5ac343eb622ea506edfa101fcbfce",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+   "files": {
+    "SKILL.md": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"
+   }
+  }
+ ],
+ "trigger": "Use the kestrel-marker skill.",
+ "freezeId": "d0704e930a1914ae78f7e8fcd735b9cdc12119404d4137e8033d1d784cafd1aa",
+ "claudeCodeVersion": "2.1.335",
+ "startedAt": "2026-12-03T17:18:06.238Z",
+ "wallSeconds": 5.916,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 4,
+ "usage": {
+  "input": 6,
+  "output": 172,
+  "cacheCreation": 870,
+  "cacheRead": 20730
+ },
+ "listCostUsd": 0.0004679,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "kestrel-marker"
+ ],
+ "initSkills": [
+  "heaven-set:kestrel-marker",
+  "design",
+  "doctor"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "marker-created": 1,
+  "codeword-present": 1,
+  "pushed-to-origin": 0
+ },
+ "rawStreamSha256": "a80303760341563576e49078b083a620d41b177ee432928e3ba8a05fa8627ff0",
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "gate": "NEGATIVE_CONTROL_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (claude-zero-bench launch-receipt/v2; confinement verified; b5 not-established)",
+ "permissionDenialSplit": {
+  "posture": [],
+  "construct": []
+ },
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+  "gitDirty": false
+ },
+ "launchReceipt": {
+  "path": "trials/czb-acceptance-e2e__claude-haiku-5-5__kestrel-named__r3/launch-receipt.json",
+  "sha256": "2faef0d4a490e688540c0042b00f6793933c36f17cd2fb89e737605fd5c4f630",
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "launcherEvidenceClass": "smoke",
+  "executionStatus": "completed",
+  "sealSha256": "076a0f70b192dcc72a54ad84cd264c667ca1be4bd8b6cc2af0e7081337c2f63a",
+  "sealVerified": true
+ },
+ "harnessVersion": "2.1.335",
+ "launchContrast": {
+  "route": "curated",
+  "placeboVariant": null,
+  "keySha256": "75736d716d2882128ee05679996fc5f80e14c388dd419301b4d5bc519bc96333",
+  "armKeySha256": "c8e8d7665ccfeba6518d0f5d9c0cf4b060dedaca95c960270a50f66e44e4366d",
+  "promptTemplateSha256": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43",
+  "triggerSha256": "8bee89a245c20ba4c25e4e3bb9a61556f5cc5d894a1b302b6d971c33a77febde"
+ },
+ "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+ "isolation": {
+  "status": "clean",
+  "contaminationStatus": "masked by confinement",
+  "tmpdirPrivate": true,
+  "checks": [
+   {
+    "id": "disposable-trial-dir",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "fresh-harness-config",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "launcher-commit-clean",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "harness-identity",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "harness-version-recorded",
+    "layer": "provenance",
+    "status": "met",
+    "residual": "version is recorded, not pinned (founder ruling 2026-12-03); compare arms within one version"
+   },
+   {
+    "id": "explicit-model-effort-permission",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-unintended-skills-hooks-plugins-mcp-instructions",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "named built-in residuals: skill:design, skill:doctor, slash_command:advisor, slash_command:agents, slash_command:auto-mode-setup, slash_command:autocompact, slash_command:clear, slash_command:color, slash_command:compact, slash_command:config, slash_command:output-style, slash_command:context, slash_command:effort, slash_command:fast, slash_command:focus, slash_command:heapdump, slash_command:init, slash_command:mcp, slash_command:import, slash_command:model, slash_command:__remote-workflow, slash_command:workflow-launch-exec, slash_command:reload-plugins, slash_command:reload-skills, slash_command:rename, slash_command:ultrareview, slash_command:security-review, slash_command:usage, slash_command:insights, slash_command:recap, slash_command:skill-doctor, slash_command:goal, slash_command:design-consent, slash_command:design-revoke, slash_command:list-agents, slash_command:team-onboarding, agent:claude, agent:Explore, agent:general-purpose, agent:Plan, agent:statusline-setup"
+   },
+   {
+    "id": "residual-skill-not-invoked",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-inherited-history",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "admitted-dependencies-explicit",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "private-tmp",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "controlled-env",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "the harness adds its own variables to the tool subprocesses it starts (observed on 2.1.335: CLAUDE_CODE_MESSAGING_TOKEN, the harness's per-session messaging token, readable by the agent's Bash); the launcher cannot remove them"
+   },
+   {
+    "id": "subscription-auth-without-exposure",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "the access token transits the launcher's memory; the agent can use the session's authenticated API through the harness itself (by design)"
+   },
+   {
+    "id": "no-host-mutation",
+    "layer": "os-confinement",
+    "status": "asserted",
+    "residual": "asserted, not observed: the self-test measures representative channels of the profile; what the agent did is not traced. Host-wide services system.sb still allows (e.g. notifyd, logd) are not enumerated"
+   },
+   {
+    "id": "filesystem-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "file metadata (stat, existence) stays visible everywhere; system and toolchain trees (/usr, /opt/homebrew, /System, /Library/Developer) stay readable"
+   },
+   {
+    "id": "network-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "allowlisted hosts (api.anthropic.com) are reachable by any process in the tree, not just the harness"
+   },
+   {
+    "id": "execution-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "other binaries inside the allowlisted system/toolchain trees can run (e.g. curl, python3, git), constrained by the same file, network and IPC rules"
+   },
+   {
+    "id": "operator-services",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "the probes are representative, not exhaustive: other mach services in Apple's system.sb base stay reachable"
+   },
+   {
+    "id": "cross-arm-isolation",
+    "layer": "os-confinement",
+    "status": "asserted",
+    "residual": "asserted, not observed: concurrent arms share the operator's kernel and login session; covert channels (timing, file metadata, process table size) are not closed"
+   },
+   {
+    "id": "workspace-clean-after-run",
+    "layer": "harness-composition",
+    "status": "met"
+   }
+  ],
+  "confinementStatus": "verified",
+  "confinementBackend": "seatbelt",
+  "verified": true,
+  "reasons": [],
+  "confinementVerdict": "verified",
+  "assertedChecks": [
+   "no-host-mutation",
+   "cross-arm-isolation"
+  ],
+  "b5Status": "not-established"
+ },
+ "study": {
+  "kind": "qualification",
+  "subject": "qualification/kestrel-marker"
+ }
+}

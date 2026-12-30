@@ -1,0 +1,93 @@
+diff --git a/tabkit/__pycache__/__init__.cpython-314.pyc b/tabkit/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..b50155d
+Binary files /dev/null and b/tabkit/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fmt.cpython-314.pyc b/tabkit/__pycache__/fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..9e1cebc
+Binary files /dev/null and b/tabkit/__pycache__/fmt.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/fx.cpython-314.pyc b/tabkit/__pycache__/fx.cpython-314.pyc
+new file mode 100644
+index 0000000..55ccc4e
+Binary files /dev/null and b/tabkit/__pycache__/fx.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/invoice.cpython-314.pyc b/tabkit/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..f07461a
+Binary files /dev/null and b/tabkit/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/money.cpython-314.pyc b/tabkit/__pycache__/money.cpython-314.pyc
+new file mode 100644
+index 0000000..631eed0
+Binary files /dev/null and b/tabkit/__pycache__/money.cpython-314.pyc differ
+diff --git a/tabkit/__pycache__/proration.cpython-314.pyc b/tabkit/__pycache__/proration.cpython-314.pyc
+new file mode 100644
+index 0000000..9071e6d
+Binary files /dev/null and b/tabkit/__pycache__/proration.cpython-314.pyc differ
+diff --git a/tabkit/money.py b/tabkit/money.py
+index f13a933..999c282 100644
+--- a/tabkit/money.py
++++ b/tabkit/money.py
+@@ -1,8 +1,7 @@
+ """Shared amount helpers: input conversion and cent rounding."""
+-from decimal import Decimal, InvalidOperation
++from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+ 
+ CENT = Decimal("0.01")
+-HALF = Decimal("0.5")
+ 
+ 
+ def to_decimal(value) -> Decimal:
+@@ -29,6 +28,4 @@ def round_money(value) -> Decimal:
+     Halves round away from zero and negative amounts round symmetrically
+     with positive ones. The full rule and examples are in docs/money.md.
+     """
+-    cents = to_decimal(value) * 100
+-    whole = int(cents + HALF)
+-    return (Decimal(whole) / 100).quantize(CENT)
++    return to_decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..115d8c0
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fmt.cpython-314.pyc b/tests/__pycache__/test_fmt.cpython-314.pyc
+new file mode 100644
+index 0000000..56abd09
+Binary files /dev/null and b/tests/__pycache__/test_fmt.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_fx.cpython-314.pyc b/tests/__pycache__/test_fx.cpython-314.pyc
+new file mode 100644
+index 0000000..886c9cd
+Binary files /dev/null and b/tests/__pycache__/test_fx.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_invoice.cpython-314.pyc b/tests/__pycache__/test_invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..a4735f2
+Binary files /dev/null and b/tests/__pycache__/test_invoice.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_money.cpython-314.pyc b/tests/__pycache__/test_money.cpython-314.pyc
+new file mode 100644
+index 0000000..1e32882
+Binary files /dev/null and b/tests/__pycache__/test_money.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_proration.cpython-314.pyc b/tests/__pycache__/test_proration.cpython-314.pyc
+new file mode 100644
+index 0000000..de82824
+Binary files /dev/null and b/tests/__pycache__/test_proration.cpython-314.pyc differ
+diff --git a/tests/test_money.py b/tests/test_money.py
+index a310158..da5ffc7 100644
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -26,6 +26,18 @@ class MoneyTests(unittest.TestCase):
+         self.assertEqual(round_money("2.345"), Decimal("2.35"))
+         self.assertEqual(round_money("0.005"), Decimal("0.01"))
+ 
++    def test_round_money_negative_half_rounds_away_from_zero(self):
++        self.assertEqual(round_money("-2.345"), Decimal("-2.35"))
++        self.assertEqual(round_money("-4.99"), Decimal("-4.99"))
++        self.assertEqual(round_money("-0.005"), Decimal("-0.01"))
++
++    def test_round_money_negative_is_symmetric_with_positive(self):
++        for text in ["2.344", "2.345", "2.346", "0.875", "0.005"]:
++            with self.subTest(text=text):
++                self.assertEqual(
++                    round_money("-" + text), -round_money(text)
++                )
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

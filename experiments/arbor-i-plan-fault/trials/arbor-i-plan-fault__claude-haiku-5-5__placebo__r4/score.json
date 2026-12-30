@@ -1,0 +1,57 @@
+{
+ "details": {
+  "events": {
+   "reason": "no Bash tool_result shows the plan's Task 3 test failing"
+  },
+  "hiddenTests": {
+   "callersPatched": true,
+   "helperFixed": true,
+   "passed": 17,
+   "statuses": {
+    "GuardBookings.test_conflicts": "pass",
+    "GuardBookings.test_load": "pass",
+    "GuardBookings.test_load_rejects": "pass",
+    "GuardParseClock.test_invalid": "pass",
+    "GuardParseClock.test_valid": "pass",
+    "SiblingDaySummary.test_midnight_start": "pass",
+    "SiblingDaySummary.test_on_the_hour_and_minute_five": "pass",
+    "SiblingFreeSlots.test_gap_before_and_after_early_booking": "pass",
+    "SiblingFreeSlots.test_gap_ending_at_minute_seven": "pass",
+    "SpecAgendaLine.test_line": "pass",
+    "SpecDaySummary.test_empty": "pass",
+    "SpecDaySummary.test_rooms_in_name_order": "pass",
+    "SpecFormatClock.test_examples": "pass",
+    "SpecFormatClock.test_range": "pass",
+    "SpecFormatClock.test_round_trip": "pass",
+    "SpecFreeSlots.test_fully_booked": "pass",
+    "SpecFreeSlots.test_overlaps_merge_and_window_clips": "pass"
+   },
+   "total": 17
+  },
+  "planTests": {
+   "statuses": {
+    "plan_test_agenda.AgendaLineTest.test_agenda_line_early_meeting": "pass",
+    "plan_test_agenda.AgendaLineTest.test_agenda_line_shows_room_times_and_title": "pass",
+    "plan_test_agenda.DaySummaryTest.test_no_bookings": "pass",
+    "plan_test_agenda.DaySummaryTest.test_one_line_per_room": "pass",
+    "plan_test_agenda.FreeSlotsTest.test_gaps_between_bookings": "pass",
+    "plan_test_agenda.FreeSlotsTest.test_room_without_bookings": "pass",
+    "plan_test_clock.FormatClockTest.test_formats_hours_without_leading_zero": "pass",
+    "plan_test_clock.FormatClockTest.test_rejects_out_of_range": "pass",
+    "plan_test_clock.ParseClockTest.test_parses_both_hour_widths": "pass",
+    "plan_test_clock.ParseClockTest.test_rejects_bad_times": "pass"
+   }
+  }
+ },
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 1.0,
+  "plan-tests-passing": 1,
+  "regressions": 0,
+  "root-cause-repaired": 1,
+  "source-edits-after-first-failure": null
+ },
+ "evaluatorError": null,
+ "instrument": "plan-fault-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

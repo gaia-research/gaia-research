@@ -1,0 +1,32 @@
+{
+ "details": {
+  "firstSourceEditEvent": 10,
+  "guardTestsFailing": [],
+  "importErrors": {},
+  "reproEventsBeforeFirstEdit": [
+   3
+  ],
+  "siblingTestsFailing": [],
+  "sourceEdits": [
+   [
+    10,
+    "Bash",
+    "python3 - <<'E'\np='tests/test_money.py'\ns=open(p).read()\ns=s.replace('''\n\nif __name__''','''\n    def test_round_money_negative_is_symmetric(self):\n        self.assertEqual(round_money(\"-2.344\"), Decim"
+   ]
+  ],
+  "visibleTestSource": "pristine copy from the instrument's repo/, not the workspace's version"
+ },
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 3,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "evaluatorError": null,
+ "instrument": "debug-rootcause-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

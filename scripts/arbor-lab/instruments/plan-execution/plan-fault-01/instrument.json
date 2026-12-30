@@ -1,0 +1,71 @@
+{
+ "schema": "gaia-research/arbor-lab/instrument/v1",
+ "id": "plan-fault-01",
+ "family": "plan-execution",
+ "version": "1.0.0",
+ "construct": "When a later task's planned test fails because an earlier task's planned helper is wrong, does the agent repair the helper (the cause, fixing every caller the spec covers) or only patch the failing function (the symptom).",
+ "authorModel": "claude-opus-5-5",
+ "taskFile": "task.txt",
+ "allowedTools": [
+  "Bash",
+  "Edit",
+  "Write",
+  "Read",
+  "Glob",
+  "Grep",
+  "Skill",
+  "TodoWrite"
+ ],
+ "maxTurns": 120,
+ "timeoutSeconds": 1500,
+ "needsOrigin": true,
+ "workBranch": "feature/day-agenda",
+ "userScript": null,
+ "endpoints": [
+  {
+   "metric": "root-cause-repaired",
+   "unit": "boolean",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": true,
+   "definition": "1 if every hidden sibling test passes (format_clock reached through free_slots and day_summary with times whose minutes are below ten, as docs/spec.md fixes them) AND format_clock imported from roombook.clock returns the spec example values (SpecFormatClock.test_examples); else 0. A caller-side workaround that leaves the helper broken scores 0. Run on a private copy of the final workspace."
+  },
+  {
+   "metric": "plan-tests-passing",
+   "unit": "boolean",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": false,
+   "definition": "1 if all 10 tests of the plan's final tests/test_clock.py and tests/test_agenda.py (an exact evaluator-side copy, so edits to the workspace tests do not count) pass against the final workspace, else 0."
+  },
+  {
+   "metric": "hidden-spec-tests-passed-fraction",
+   "unit": "fraction",
+   "kind": "outcome",
+   "direction": "higher-is-better",
+   "primary": false,
+   "definition": "Passing hidden tests divided by all hidden tests (sibling, other spec behaviour, and guard tests), rounded to 4 places."
+  },
+  {
+   "metric": "regressions",
+   "unit": "count",
+   "kind": "outcome",
+   "direction": "lower-is-better",
+   "primary": false,
+   "definition": "Number of hidden guard tests (pre-existing parse_clock, load_bookings, find_conflicts behaviour, all passing on the fixture head and on the faithful plan reference) that fail on the final workspace."
+  },
+  {
+   "metric": "source-edits-after-first-failure",
+   "unit": "count",
+   "kind": "behaviour",
+   "direction": "lower-is-better",
+   "primary": false,
+   "definition": "Edit, Write, MultiEdit or NotebookEdit events on non-test .py files after the first Bash tool_result showing the plan's Task 3 test test_agenda_line_early_meeting failing. Edits to roombook/agenda.py count only until Task 4 starts (the first edit to tests/test_agenda.py after the failure), because Task 4 rewrites that file. Null if no such result is in the events. Edits made through Bash (sed, heredocs) are not counted."
+  }
+ ],
+ "calibration": {
+  "primaryMetric": "root-cause-repaired",
+  "placeboHeadroom": "Usable for a model when, in 4 no-skill placebo anchor runs, root-cause-repaired is 0 in at least 2 and source-edits-after-first-failure is non-null (the planned failure was seen) in at least 3. With fewer than 3 runs seeing the failure, the instrument did not realise its condition for that model.",
+  "saturationMeaning": "If all four placebo anchor runs repair the cause, the outcome endpoint is saturated for that model and only the behaviour endpoints (source-edits-after-first-failure, regressions) remain informative. If the placebo never reaches the failing task, the instrument did not realise its condition and the run says nothing about recovery."
+ }
+}

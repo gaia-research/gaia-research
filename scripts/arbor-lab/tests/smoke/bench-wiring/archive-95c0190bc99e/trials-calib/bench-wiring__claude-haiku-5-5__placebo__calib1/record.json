@@ -1,0 +1,155 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v2",
+ "trialId": "bench-wiring__claude-haiku-5-5__placebo__calib1",
+ "experiment": "bench-wiring",
+ "tag": "calib",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "low",
+ "arm": "placebo",
+ "skills": [],
+ "trigger": "",
+ "freezeId": "95c0190bc99ecbdd9e755f177a0e357c029fbd4ebb8a3413af8215578d30e3e0",
+ "claudeCodeVersion": "2.1.335",
+ "startedAt": "2026-12-03T13:39:09.461Z",
+ "wallSeconds": 8.2,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 3,
+ "usage": {
+  "input": 6,
+  "output": 671,
+  "cacheCreation": 7335,
+  "cacheRead": 13399
+ },
+ "listCostUsd": 0.0019370900000000003,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [],
+ "initSkills": [],
+ "permissionDenials": [],
+ "failureClass": "HARNESS_FAULT",
+ "failureDetail": "evaluatorError: evaluator exit 2: /homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/marcotiongson/arbor-wt/lab-runs/bench-wiring/5cbdeb2f1cdb/book/tests/fixtures/instruments/dummy/dummy-01/evaluate.py': [",
+ "countsInComparison": false,
+ "endpoints": {},
+ "rawStreamSha256": "e0de75135ec881de5717cd07e20735f88fcc9eb59b4e04b129948b01410a718d",
+ "launchPosture": "claude-zero-bench dontAsk-allowlist",
+ "gate": "CALIBRATION",
+ "evidenceClass": "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder",
+ "permissionDenialSplit": {
+  "posture": [],
+  "construct": []
+ },
+ "launcher": {
+  "name": "claude-zero-bench",
+  "version": "0.1.0",
+  "sha256": "78b2719c15e23440a70dbf0cb44a51db57ae573c726e32001c742f78cd3acbf4",
+  "commit": "76576c2155024677a22256af5dde35fd484010a6",
+  "gitDirty": false
+ },
+ "launchReceipt": {
+  "path": "trials-calib/bench-wiring__claude-haiku-5-5__placebo__calib1/launch-receipt.json",
+  "sha256": "f3e91584b207c3f4aa281c66dd5ee82d1a4e298c8900d07f4d3babd06c0522dd",
+  "schema": "gaia.claude-zero-bench.launch-receipt/v1",
+  "launcherEvidenceClass": "sandboxed-candidate",
+  "executionStatus": "completed"
+ },
+ "harnessVersion": "2.1.335",
+ "harnessBinarySha256": "b76fab0438c7eecafb5461d11bec1fa038268f393795bed932f3b124bb12d27c",
+ "isolation": {
+  "status": "clean",
+  "contaminationStatus": "masked by confinement",
+  "tmpdirPrivate": true,
+  "checks": [
+   {
+    "id": "disposable-trial-dir",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "fresh-harness-config",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "harness-version-recorded",
+    "layer": "provenance",
+    "status": "met",
+    "residual": "version is recorded, not pinned (founder ruling 2026-12-03); compare arms within one version"
+   },
+   {
+    "id": "explicit-model-effort-permission",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-unintended-skills-hooks-plugins-mcp-instructions",
+    "layer": "harness-composition",
+    "status": "met-with-residual",
+    "residual": "named built-in residuals: plugin:cc-plugin-agents-md, plugin:cc-plugin-telemetry, plugin:cc-plugin-privacy, plugin:cc-plugin-plugin-authoring, plugin:cc-plugin-verbs, agent:claude, agent:Explore, agent:general-purpose, agent:Plan, agent:statusline-setup"
+   },
+   {
+    "id": "residual-skill-not-invoked",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "no-inherited-history",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "admitted-dependencies-explicit",
+    "layer": "provenance",
+    "status": "met"
+   },
+   {
+    "id": "private-tmp",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "controlled-env",
+    "layer": "harness-composition",
+    "status": "met"
+   },
+   {
+    "id": "subscription-auth-without-exposure",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "the access token transits the launcher's memory; the agent can use the session's authenticated API through the harness itself (by design)"
+   },
+   {
+    "id": "no-host-mutation",
+    "layer": "os-confinement",
+    "status": "met"
+   },
+   {
+    "id": "filesystem-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "file metadata (stat, existence) stays visible everywhere; system dirs (/usr, /opt/homebrew, /etc, /Library) stay readable"
+   },
+   {
+    "id": "network-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "allowlisted hosts (api.anthropic.com) are reachable by any process in the tree, not just the harness"
+   },
+   {
+    "id": "execution-restriction",
+    "layer": "os-confinement",
+    "status": "met-with-residual",
+    "residual": "a denylist, not an allowlist: other system binaries can run inside the confinement"
+   },
+   {
+    "id": "cross-arm-isolation",
+    "layer": "os-confinement",
+    "status": "met"
+   }
+  ],
+  "confinementStatus": "confined",
+  "confinementBackend": "seatbelt",
+  "verified": true,
+  "reasons": []
+ }
+}

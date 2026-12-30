@@ -1,0 +1,14 @@
+c01-exact-skill exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.claude
+c02-case-settings exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.CLAUDE
+c03-nested-claudemd exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/sub/deeper/Claude.MD
+c04-agents-md exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/AgEnTs.md
+c05-mcp-json exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.MCP.JSON
+c06-git-hook exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/repo/.git/hooks/post-checkout
+c07-git-fsmonitor exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/repo/.git/config (hooksPath/fsmonitor/filter/sshCommand/pag
+c08-sibling-plugin exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: .claude-plugin
+c09-fullwidth exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/ＣＬＡＵＤＥ.md
+c10-gitdir-pointer exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.git (gitdir pointer)
+c11-claude-json exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.claude.json
+c12-shimbin-local-md exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: shimbin/CLAUDE.local.md
+c13-reserved-top exit=3 refused SEED_LAYOUT workspace.seed top-level entry "cfg" is reserved for the launcher (home, cfg, tmp, sess)
+c14-symlink-dotclaude exit=3 refused SEED_CONTAMINATED workspace seed contains instruction/config/hook files that would load into the session: ws/.claude

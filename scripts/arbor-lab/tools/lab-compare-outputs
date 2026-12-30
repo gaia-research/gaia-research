@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""lab-compare-outputs <experiments-copy-A> <experiments-copy-B>: list every key path (JSON) and line prefix (markdown)
+that differs between two copies of an experiments directory, typically one analysed by the previous tools and one by the
+changed tools over the same records. Prints paths and counts only, never an endpoint value, so it can be run before
+anyone reads results. Used for the HARNESS-CHANGES invariance proofs; exit 0 always."""
+import collections
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def walk(a, b, p=""):
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            yield from walk(a.get(k, "<absent>"), b.get(k, "<absent>"), p + "." + k)
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            yield from walk(x, y, p + "[%d]" % i)
+    elif a != b:
+        yield p
+
+
+def artifactName(doc, path):
+    """Name a provenance artifact by its file kind (summary, trials, hashes, gate) instead of its list index."""
+    idx = int(path.split("artifacts[")[1].split("]")[0])
+    uri = doc["provenance"]["artifacts"][idx]["uri"]
+    base = uri.rsplit("/", 1)[-1]
+    return ".provenance.artifacts[%s].sha256" % base.split("-claude")[0].split("-m")[0].split(".")[0]
+
+
+def main(argv):
+    if len(argv) != 2:
+        sys.exit(__doc__)
+    a, b = Path(argv[0]), Path(argv[1])
+    lines = subprocess.run(["diff", "-rq", str(a), str(b)], capture_output=True, text=True).stdout.splitlines()
+    keys, md, other = collections.Counter(), collections.Counter(), []
+    for line in lines:
+        parts = line.split()
+        if parts[0] != "Files":
+            other.append(line)
+            continue
+        fa, fb = Path(parts[1]), Path(parts[3])
+        if fa.suffix == ".json":
+            da, db = json.loads(fa.read_text()), json.loads(fb.read_text())
+            for p in walk(da, db):
+                keys[artifactName(da, p) if ".provenance.artifacts[" in p else p] += 1
+        elif fa.suffix == ".jsonl":
+            other.append("jsonl differs: %s" % fa.relative_to(a))
+        else:
+            la, lb = fa.read_text().splitlines(), fb.read_text().splitlines()
+            for x, y in zip(la, lb):
+                if x != y:
+                    md[(x.split(":")[0], y.split(":")[0])] += 1
+            if len(la) != len(lb):
+                other.append("line count differs: %s" % fa.relative_to(a))
+    print("files differing: %d" % len(lines))
+    print("JSON key paths that differ (number of files):")
+    for k, v in sorted(keys.items()):
+        print("  %s  x%d" % (k, v))
+    print("markdown lines that differ (old prefix -> new prefix):")
+    for (x, y), v in sorted(md.items()):
+        print("  %r -> %r  x%d" % (x, y, v))
+    print("other differences: %s" % ("; ".join(other) if other else "none"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

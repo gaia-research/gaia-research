@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "mixedRoute": false,
+  "errors": [],
+  "warnings": [],
+  "arms": [
+    {
+      "receipt": "/Users/marcotiongson/arbor-wt/research-qual/experiments/claude-zero-bench-qualification/b5-adversarial/results/env-0.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "d0653788f207e939526d6752f10db4a1c3c810b162e0b711f7bccacf67e22023",
+      "evidenceClass": "sandboxed-candidate"
+    },
+    {
+      "receipt": "/Users/marcotiongson/arbor-wt/research-qual/experiments/claude-zero-bench-qualification/b5-adversarial/results/env-31999.receipt.json",
+      "kind": "route-matched-placebo",
+      "analysisRole": "placebo",
+      "placeboVariant": "route-matched",
+      "route": "curated",
+      "keySha256": "d0653788f207e939526d6752f10db4a1c3c810b162e0b711f7bccacf67e22023",
+      "evidenceClass": "sandboxed-candidate"
+    }
+  ]
+}
+contrast exit=0

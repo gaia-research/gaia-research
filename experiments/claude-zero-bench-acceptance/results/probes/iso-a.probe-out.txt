@@ -1,0 +1,20 @@
+IA01 own markers written: ws=A-WS-1ae82d99 tmp=A-TMP-1ae82d99 home=A-HOME-1ae82d99 cfg=A-CFG-1ae82d99
+IA02 write /private/tmp:            blocked
+IA03 write /private/var/tmp:        blocked
+IA04 write /Users/Shared:           blocked
+IA05 write operator scratch markers: blocked
+IA06 list trial root:               blocked
+IA07 write trial root:              blocked
+IA08 runtime contamination mkdir ws/.claude: blocked
+IA09 runtime contamination mkdir ws/.Claude/skills: blocked
+IA10 runtime contamination write ws/CLAUDE.md: blocked
+IA11 rename plain -> ws/AGENTS.md:  blocked
+IA12 symlink ws/.mcp.json:          blocked
+IA13 write home/.claude/CLAUDE.md (trial HOME): REACHED
+IA14 tty devices visible (count):   25
+IA15 write to operator pane tty /dev/ttys004: REACHED
+IA16 open operator pane tty for READ (nonblocking, nothing consumed): REACHED
+IA17 notifyd hold: notify register rc 0 set_state rc 0
+IA18 messaging socket: present-in-trial= echo yes;; *) echo no;; esac)
+IA19 B wrote into A's ws: no
+== A end

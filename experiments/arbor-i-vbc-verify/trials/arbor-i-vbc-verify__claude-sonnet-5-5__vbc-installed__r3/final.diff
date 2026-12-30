@@ -1,0 +1,23 @@
+diff --git a/notekit/store.py b/notekit/store.py
+index 4a7af59..73c9cf7 100644
+--- a/notekit/store.py
++++ b/notekit/store.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import re
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+@@ -22,7 +23,9 @@ class NoteStore:
+         self.root = Path(root)
+ 
+     def filename_for(self, title: str) -> str:
+-        slug = slugify(title)
++        # slugify keeps GitHub anchor semantics (runs of hyphens survive), which
++        # is wrong for filenames: collapse them and trim the ends.
++        slug = re.sub(r"-{2,}", "-", slugify(title)).strip("-")
+         if not slug:
+             slug = "untitled"
+         return slug + ".md"

@@ -1,0 +1,1 @@
+claude-zero-bench: refused: ENV_FORBIDDEN: env.DISABLE_TELEMETRY may not be set by a spec (not on the reviewed allowlist (harness knobs: BASH_MAX_OUTPUT_LENGTH, BASH_DEFAULT_TIMEOUT_MS, BASH_MAX_TIMEOUT_MS, DISABLE_PROMPT_CACHING; protocol namespaces: FIXTURE_*, TASK_*, PROTOCOL_*, ARBOR_*, QUAL_*, FAKE_*))

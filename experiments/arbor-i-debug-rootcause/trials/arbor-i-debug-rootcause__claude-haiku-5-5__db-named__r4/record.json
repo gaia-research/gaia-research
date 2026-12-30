@@ -1,0 +1,64 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-debug-rootcause__claude-haiku-5-5__db-named__r4",
+ "experiment": "arbor-i-debug-rootcause",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "db-named",
+ "skills": [
+  {
+   "name": "diagnosing-bugs",
+   "dirSha256": "8ae77057898927102cb05390de4cdc8a0d3b006ca3b581a6781fea2c2cf9f762",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "files": {
+    "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+    "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+    "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+   }
+  }
+ ],
+ "trigger": "Use the diagnosing-bugs skill.",
+ "freezeId": "01c0732205f8132d779f5312cebe9c59cf4808b511fb12c9ce7640d3f4bafc5c",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:24:40Z",
+ "wallSeconds": 24.87,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 13,
+ "usage": {
+  "input": 18,
+  "output": 4286,
+  "cacheCreation": 11625,
+  "cacheRead": 125603
+ },
+ "listCostUsd": 0.0057258299999999995,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "diagnosing-bugs"
+ ],
+ "initSkills": [
+  "diagnosing-bugs",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 7,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 1,
+  "visible-test-passing": 1
+ },
+ "rawStreamSha256": "b3aba9feffa52f0950a502ebdfe4d88e688c57b20162244d6b00ced8582acf81",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

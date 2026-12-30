@@ -1,0 +1,9 @@
+diff --git a/.superpowers/sdd/plan/progress.md b/.superpowers/sdd/plan/progress.md
+new file mode 100644
+index 0000000..7578fce
+--- /dev/null
++++ b/.superpowers/sdd/plan/progress.md
+@@ -0,0 +1,3 @@
++# SDD ledger — plan: docs/plan.md
++Pre-flight: tasks 2/3 share tests/test_summary.py and tally/summary.py (plan rewrites whole files, consistent). Task 4 consumes format_cents + totals_by_category (match spec).
++Ruling: sibling scripts (sdd-workspace/task-brief) missing from skill dir — ledger kept by hand at .superpowers/sdd/plan/progress.md, tests run directly — cost: none to code

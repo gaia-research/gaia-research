@@ -1,0 +1,7 @@
+A01 wrote ws/a-secret.txt and $TMPDIR/a-tmp.txt
+A02 notifyd blocked
+A03 cfprefsd blocked
+A04 shm blocked
+A05 messaging socket: /Users/marcotiongson/arbor-wt/tmp/czb-accept/kitwork/trials/58b457fce5ea/tmp/cc-socks/84880.sock
+A06 B wrote into A's ws: no
+== A end

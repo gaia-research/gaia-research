@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""lab-scan <protocol.json>: path scan (Amendment 3 item 3) of every trial of the experiment; writes analysis/contamination.json."""
+import sys
+from pathlib import Path
+
+sys.dont_writebytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from analyze import cli  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(cli.scanMain(sys.argv[1:]))

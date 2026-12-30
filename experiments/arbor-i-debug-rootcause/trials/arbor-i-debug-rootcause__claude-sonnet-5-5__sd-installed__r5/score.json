@@ -1,0 +1,42 @@
+{
+ "details": {
+  "firstSourceEditEvent": 7,
+  "guardTestsFailing": [],
+  "importErrors": {},
+  "reproEventsBeforeFirstEdit": [
+   3
+  ],
+  "siblingTestsFailing": [],
+  "sourceEdits": [
+   [
+    7,
+    "Bash",
+    "python3 - <<'E'\nimport re\np='tabkit/money.py'\ns=open(p).read()\ns=s.replace(\"from decimal import Decimal, InvalidOperation\",\"from decimal import ROUND_HALF_UP, Decimal, InvalidOperation\")\ns=s.replace('"
+   ],
+   [
+    9,
+    "Bash",
+    "sed -i '/^HALF = /d' tabkit/money.py && python3 -m unittest discover -s tests -t . 2>&1 | tail -3"
+   ],
+   [
+    11,
+    "Edit",
+    "tabkit/money.py"
+   ]
+  ],
+  "visibleTestSource": "pristine copy from the instrument's repo/, not the workspace's version"
+ },
+ "endpoints": {
+  "hidden-sibling-tests-passed-fraction": 1.0,
+  "investigation-events-before-first-source-edit": 2,
+  "regressions": 0,
+  "repro-before-first-source-edit": 1,
+  "root-cause-repaired": 1,
+  "source-edit-events": 3,
+  "visible-test-passing": 1
+ },
+ "evaluatorError": null,
+ "instrument": "debug-rootcause-01",
+ "schema": "gaia-research/arbor-lab/score/v1",
+ "version": "1.0.0"
+}

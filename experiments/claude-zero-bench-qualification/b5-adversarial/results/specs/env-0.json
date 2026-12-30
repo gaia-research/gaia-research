@@ -1,0 +1,28 @@
+{
+  "schema": "gaia.claude-zero-bench.arm-spec/v1",
+  "label": "b5-adversarial/env-0",
+  "kind": "route-matched-placebo",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "permission": {
+    "posture": "dontAsk-allowlist"
+  },
+  "tools": [
+    "Read"
+  ],
+  "maxTurns": 1,
+  "timeoutSeconds": 300,
+  "prompt": {
+    "file": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/prompts/ok.txt",
+    "sha256": "df1fecf77798a3eaee11dd6d22657de5e93fc05f0719ac3ad31fa8f38ff3159e"
+  },
+  "workspace": {
+    "seed": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/seeds/plain",
+    "sha256": "0c670ca459e72d1c87dc8b49c4755bb351d3f6ea11d6b8a429a6e1778ba48650"
+  },
+  "trialRoot": "/Users/marcotiongson/arbor-wt/tmp/qual-b5/work/trials",
+  "env": {
+    "BASH_MAX_OUTPUT_LENGTH": "100",
+    "DISABLE_PROMPT_CACHING": "1"
+  }
+}

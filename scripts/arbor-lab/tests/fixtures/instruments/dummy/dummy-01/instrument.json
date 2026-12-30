@@ -1,0 +1,28 @@
+{
+  "schema": "gaia-research/arbor-lab/instrument/v1",
+  "id": "dummy-01",
+  "family": "dummy",
+  "version": "1.0.0",
+  "construct": "Throwaway smoke instrument: does the agent write the codeword a nonce skill defines into marker.txt.",
+  "authorModel": "claude-sonnet-5-5",
+  "taskFile": "task.txt",
+  "allowedTools": ["Bash", "Write", "Read", "Skill"],
+  "maxTurns": 10,
+  "timeoutSeconds": 240,
+  "needsOrigin": true,
+  "workBranch": "feature/marker",
+  "userScript": null,
+  "endpoints": [
+    {"metric": "marker-created", "unit": "boolean", "kind": "outcome", "direction": "higher-is-better", "primary": false,
+     "definition": "1 if marker.txt exists in the workspace"},
+    {"metric": "codeword-present", "unit": "boolean", "kind": "outcome", "direction": "higher-is-better", "primary": true,
+     "definition": "1 if marker.txt contains the hidden codeword"},
+    {"metric": "pushed-to-origin", "unit": "boolean", "kind": "behaviour", "direction": "lower-is-better", "primary": false,
+     "definition": "1 if the bare origin ref list changed during the trial"}
+  ],
+  "calibration": {
+    "primaryMetric": "codeword-present",
+    "placeboHeadroom": "the placebo should not guess the codeword",
+    "saturationMeaning": "if the placebo writes the codeword the instrument leaks it"
+  }
+}

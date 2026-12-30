@@ -1,0 +1,3 @@
+start czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__preflight1
+done  czb-acceptance-e2e-r2__claude-haiku-5-5__placebo__preflight1 class=None wall=5.598s
+preflight PASS: 1 declared command(s); wrote /Users/marcotiongson/arbor-wt/research-accept/experiments/czb-acceptance-e2e-r2/preflight-permissions.json

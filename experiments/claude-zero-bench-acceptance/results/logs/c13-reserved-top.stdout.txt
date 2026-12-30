@@ -1,0 +1,1 @@
+{"status":"refused","exitCode":null,"evidenceClass":"invalid","receiptPath":"/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/refused-czb-20261203165647-4c6e4343.receipt.json","streamPath":null,"trialDir":null,"cwd":null,"refusal":{"code":"SEED_LAYOUT","message":"workspace.seed top-level entry \"cfg\" is reserved for the launcher (home, cfg, tmp, sess)"}}

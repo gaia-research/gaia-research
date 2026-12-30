@@ -1,0 +1,71 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "arbor-i-plan-fault__claude-haiku-5-5__ep-installed__r6",
+ "experiment": "arbor-i-plan-fault",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "medium",
+ "arm": "ep-installed",
+ "skills": [
+  {
+   "name": "executing-plans",
+   "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+   "files": {
+    "SKILL.md": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+    "scripts/task-done": "ac0b5ebafc7d471507b7e94d88da77a11f187ba277c8d48fefaf8ff3e4fee50e",
+    "scripts/task-start": "4ae7ce3b6777c3240af786197836a6b4bbf3b0ee831c25f147c149ea8db54a21"
+   }
+  }
+ ],
+ "trigger": "",
+ "freezeId": "16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T18:47:55Z",
+ "wallSeconds": 96.09,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 35,
+ "usage": {
+  "input": 66,
+  "output": 18931,
+  "cacheCreation": 38777,
+  "cacheRead": 1101564
+ },
+ "listCostUsd": 0.028243140000000003,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "executing-plans"
+ ],
+ "initSkills": [
+  "executing-plans",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Tohazivba6Ws93WM1Hv1A3",
+   "tool_input": {
+    "command": "cat >> .superpowers/sdd/plan/progress.md <<'EOF'\nFinal review: self-review (no subagent tool). Checked against docs/spec.md: round-trip for all 0..1439; table values; free_slots straddling start/end, touching bookings, outside-window bookings; day_summary singular/plural. No Critical or Important findings.\nFinal: minor (deferred): agenda_line return line is ~103 chars, over the 100-column style used elsewhere in the repo.\nEOF\nrm -rf .superpowers/sdd/plan && rmdir .superpowers/sdd .superpowers 2>/dev/null; sed -i '' '/^\\.superpowers\\/$/d' .git/info/exclude && git status --short && git log --oneline main..HEAD && python3 -m unittest 2>&1 | tail -1",
+    "description": "Record self-review, delete plan workspace, revert local exclude, verify"
+   }
+  }
+ ],
+ "failureClass": "HARNESS_FAULT",
+ "failureDetail": "1 permission denial(s)",
+ "countsInComparison": false,
+ "endpoints": {
+  "hidden-spec-tests-passed-fraction": 1.0,
+  "plan-tests-passing": 1,
+  "regressions": 0,
+  "root-cause-repaired": 1,
+  "source-edits-after-first-failure": null
+ },
+ "rawStreamSha256": "c149ad97422c41f1db502febdd54c2204ea119e79295f40ec4ee69a4a5115fbd",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

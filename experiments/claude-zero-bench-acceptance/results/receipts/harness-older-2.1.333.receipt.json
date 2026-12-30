@@ -1,0 +1,1371 @@
+{
+  "schema": "gaia.claude-zero-bench.launch-receipt/v2",
+  "receiptId": "czb-20261203170907-d02c3001",
+  "createdAt": "2026-12-03T17:09:07.381Z",
+  "command": "probe",
+  "launcher": {
+    "name": "claude-zero-bench",
+    "version": "0.1.0",
+    "gitCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+    "gitDirty": false,
+    "installRoot": "/Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9"
+  },
+  "harness": {
+    "name": "claude",
+    "requestedPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.333",
+    "binaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.333",
+    "binarySha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "version": "2.1.333",
+    "initVersion": "2.1.333",
+    "codesign": {
+      "verified": true,
+      "teamId": "Q6L2SF6YDW",
+      "authority": "Developer ID Application: Anthropic PBC (Q6L2SF6YDW)",
+      "identifier": "com.anthropic.claude-code",
+      "requirement": "satisfied",
+      "detail": "codesign --verify --strict passed"
+    },
+    "versionPolicy": "not pinned (founder ruling 2026-12-03): version and binary hash recorded; inventory and isolation re-verified every launch",
+    "identity": {
+      "verified": true,
+      "acceptedBy": "codesign",
+      "via": "codesign",
+      "expectedTeamId": "Q6L2SF6YDW",
+      "observedTeamId": "Q6L2SF6YDW",
+      "reason": "valid signature, team Q6L2SF6YDW, requirement satisfied"
+    },
+    "accountDelivered": {
+      "remote-settings.json": {
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "bytes": 2,
+        "empty": true
+      },
+      "policy-limits.json": {
+        "sha256": "e8548a599c506b3f75f9febecd1979bc4fc33f72de05ab511cf6c22ed903a359",
+        "bytes": 410,
+        "empty": false
+      }
+    }
+  },
+  "arm": {
+    "kind": "route-matched-placebo",
+    "label": "czb-acceptance/rmp-inv",
+    "specSha256": "9df5012d065a1a95267f4b3370b52ec9126ff3d6b5c3808d561abaa2b024b95e",
+    "isPlacebo": true,
+    "placeboVariant": "route-matched",
+    "isProductFloorComparison": false,
+    "comparisonLabel": "ROUTE-MATCHED PLACEBO — curated route, empty heaven-set; for skill-effect contrasts",
+    "analysisRole": "placebo",
+    "route": "curated",
+    "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+    "corePosture": "curated"
+  },
+  "run": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "permissionPosture": "dontAsk-allowlist",
+    "tools": [
+      "Bash",
+      "Read",
+      "Skill"
+    ],
+    "maxTurns": 1,
+    "timeoutSeconds": 240,
+    "confinementRequested": "required"
+  },
+  "composition": {
+    "route": "curated",
+    "routeDescription": "core:curated (KC4 plugin-dir clean room)",
+    "corePosture": "curated",
+    "benchSettings": "{\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}}",
+    "harnessArgv": [
+      "--setting-sources",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}",
+      "--plugin-dir",
+      "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/sess/heaven-set",
+      "--model",
+      "claude-haiku-5-5",
+      "--effort",
+      "low",
+      "-p",
+      "<probe prompt: Reply with exactly: OK>",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--max-turns",
+      "1",
+      "--no-session-persistence",
+      "--tools",
+      "Bash,Read,Skill",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Read,Skill",
+      "--settings",
+      "{\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}}"
+    ],
+    "wrapper": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "<seatbeltProfile>"
+    ],
+    "envNamesSet": [
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS",
+      "CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR",
+      "CLAUDE_CODE_TMPDIR",
+      "CLAUDE_CONFIG_DIR",
+      "GH_CONFIG_DIR",
+      "GIT_CONFIG_COUNT",
+      "GIT_CONFIG_KEY_0",
+      "GIT_CONFIG_KEY_1",
+      "GIT_CONFIG_NOSYSTEM",
+      "GIT_CONFIG_VALUE_0",
+      "GIT_CONFIG_VALUE_1",
+      "GIT_SSH_COMMAND",
+      "GIT_TERMINAL_PROMPT",
+      "HOME",
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "LANG",
+      "LOGNAME",
+      "PATH",
+      "SHELL",
+      "TMPDIR",
+      "USER",
+      "http_proxy",
+      "https_proxy"
+    ],
+    "envNamesInheritedFromOperator": [],
+    "envNamesDropped": [
+      "AI_AGENT",
+      "ANTIGRAVITY_USER_AGENT",
+      "CLAUDECODE",
+      "CLAUDE_CODE_CHILD_NOTES_DIR",
+      "CLAUDE_CODE_CHILD_SESSION",
+      "CLAUDE_CODE_ENTRYPOINT",
+      "CLAUDE_CODE_EXECPATH",
+      "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE",
+      "CLAUDE_CODE_MESSAGING_SOCKET",
+      "CLAUDE_CODE_MESSAGING_TOKEN",
+      "CLAUDE_CODE_SESSION_ATTENDED",
+      "CLAUDE_CODE_SESSION_ID",
+      "CLAUDE_EFFORT",
+      "CLAUDE_PID",
+      "CLAUDE_ZERO_BENCH_LEDGER",
+      "COLORTERM",
+      "COREPACK_ENABLE_AUTO_PIN",
+      "CSWAP_SHELL_PID",
+      "ENABLE_PROMPT_CACHING_1H",
+      "FPATH",
+      "GIT_EDITOR",
+      "HERDR_BIN_PATH",
+      "HERDR_ENV",
+      "HERDR_PANE_ID",
+      "HERDR_SOCKET_PATH",
+      "HERDR_TAB_ID",
+      "HERDR_WORKSPACE_ID",
+      "HOMEBREW_CELLAR",
+      "HOMEBREW_PREFIX",
+      "HOMEBREW_REPOSITORY",
+      "INFOPATH",
+      "NoDefaultCurrentDirectoryInExePath",
+      "OLDPWD",
+      "OSLogRateLimit",
+      "PI_CACHE_RETENTION",
+      "PWD",
+      "SHLVL",
+      "SSH_AUTH_SOCK",
+      "TERM",
+      "TERM_PROGRAM",
+      "TERM_PROGRAM_VERSION",
+      "TERM_SESSION_ID",
+      "XPC_FLAGS",
+      "XPC_SERVICE_NAME",
+      "_",
+      "__CFBundleIdentifier",
+      "__CF_USER_TEXT_ENCODING",
+      "fish_handle_reflow"
+    ],
+    "specEnvNames": [],
+    "specEnvValueSha256": {},
+    "fsPlan": [
+      {
+        "kind": "write",
+        "path": "$SESSION/heaven-set/.claude-plugin/plugin.json"
+      }
+    ],
+    "coreNotes": [
+      "curated via --setting-sources '' (empty allowlist) + --plugin-dir + CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1. T9 (--setting-sources project) is SUPERSEDED as of KC4 (2026-07-30): naming `project` keeps project-scope skills live (an allowlist, not a suppression flag), which is the residual KC4 measured. T6 remains NEGATIVE on 2.1.215: --disable-slash-commands suppresses plugin-provided skills too, so curated does not use it. KC4 re-probe (claude 2.1.220, packages/claude-zero/scripts/probe-kc4-listing-residual.sh) with the empty-value composition: system:init `skills` array contains only the curated marker plus `doctor` — no project-scope leak, no marketplace-plugin leak (system:init `plugins` showed only heaven-set). `doctor` survives CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1 in every scenario tested — an upstream harness limitation (founder-ruled acceptable residual), not a composition defect. The env knob is undocumented (string-probed from the 2.1.215 binary) — version-pinned, re-verify on CLI upgrades.",
+      "claude-zero-bench envelope: fresh HOME, CLAUDE_CONFIG_DIR, TMPDIR and CLAUDE_CODE_TMPDIR inside the trial; env built from an allowlist (names in the receipt, never values); auth brokered on fd 3; CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 (no instruction files, no memory writes); HTTPS through the launcher's allowlisting proxy.",
+      "curated route: --settings {\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}} (session-only; disables the built-in plugins so plugin-authoring is not listed). Applied identically to every curated-route arm.",
+      "route-matched placebo: the curated route with the heaven-set plugin mounted EMPTY (core's argv/env, zero admitted skills). Use it as the placebo for skill-arm (treatment) contrasts; the doorless floor (kind placebo) remains the B2/P8 placebo-of-record for product-level comparisons."
+    ]
+  },
+  "inputs": {
+    "prompt": {
+      "file": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/prompts/inventory.txt",
+      "sha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "bytes": 712,
+      "usedForThisLaunch": "no (probe prompt: Reply with exactly: OK)"
+    },
+    "workspaceSeed": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/seeds/plain",
+      "treeSha256": "4003dd5e1dc6a9b47279c5a426d8984932869b1192db5ee51aff93743d7eefd4"
+    },
+    "fixture": null,
+    "protocol": null,
+    "skills": []
+  },
+  "trial": {
+    "opaqueId": "2469eca9294e",
+    "dir": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e",
+    "cwd": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/ws",
+    "outDir": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e.out"
+  },
+  "isolation": {
+    "checks": [
+      {
+        "id": "disposable-trial-dir",
+        "layer": "harness-composition",
+        "status": "met",
+        "evidence": "fresh opaque dir 2469eca9294e (random, not derived from the arm); seed copied and re-hashed (tree-v1 4003dd5e1dc6); receipt kept outside it"
+      },
+      {
+        "id": "fresh-harness-config",
+        "layer": "harness-composition",
+        "status": "met",
+        "evidence": "CLAUDE_CONFIG_DIR and HOME are new empty dirs in the trial; nothing copied from the operator's config; account-delivered remote settings empty (policy limits hashed in harness.accountDelivered)"
+      },
+      {
+        "id": "launcher-commit-clean",
+        "layer": "provenance",
+        "status": "met",
+        "evidence": "claude-zero-bench 0.1.0 at 7de342d198c696b3e61bfffd348e33c829ea22a9 (installed release /Users/marcotiongson/.local/share/claude-zero-bench/releases/7de342d198c696b3e61bfffd348e33c829ea22a9); launcher sources clean"
+      },
+      {
+        "id": "harness-identity",
+        "layer": "provenance",
+        "status": "met",
+        "evidence": "codesign: valid signature, team Q6L2SF6YDW, requirement satisfied"
+      },
+      {
+        "id": "harness-version-recorded",
+        "layer": "provenance",
+        "status": "met",
+        "evidence": "claude 2.1.333, sha256 f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12, codesign verified (team Q6L2SF6YDW); executed by resolved path",
+        "residual": "version is recorded, not pinned (founder ruling 2026-12-03); compare arms within one version"
+      },
+      {
+        "id": "explicit-model-effort-permission",
+        "layer": "harness-composition",
+        "status": "met",
+        "evidence": "--model claude-haiku-5-5 --effort low, permission dontAsk-allowlist, --tools Bash,Read,Skill"
+      },
+      {
+        "id": "no-unintended-skills-hooks-plugins-mcp-instructions",
+        "layer": "harness-composition",
+        "status": "met-with-residual",
+        "evidence": "system:init verified (system:init of this launch (stream-json)); seed and ancestor scans found items (see contamination); CLAUDE_CODE_DISABLE_CLAUDE_MDS=1; no hook events in stream",
+        "residual": "named built-in residuals: skill:design, skill:doctor, slash_command:advisor, slash_command:agents, slash_command:auto-mode-setup, slash_command:autocompact, slash_command:clear, slash_command:color, slash_command:compact, slash_command:config, slash_command:output-style, slash_command:context, slash_command:effort, slash_command:fast, slash_command:focus, slash_command:heapdump, slash_command:init, slash_command:mcp, slash_command:import, slash_command:model, slash_command:__remote-workflow, slash_command:workflow-launch-exec, slash_command:reload-plugins, slash_command:reload-skills, slash_command:rename, slash_command:ultrareview, slash_command:security-review, slash_command:usage, slash_command:insights, slash_command:recap, slash_command:skill-doctor, slash_command:goal, slash_command:design-consent, slash_command:design-revoke, slash_command:list-agents, slash_command:team-onboarding, agent:claude, agent:Explore, agent:general-purpose, agent:Plan, agent:statusline-setup"
+      },
+      {
+        "id": "no-inherited-history",
+        "layer": "harness-composition",
+        "status": "met",
+        "evidence": "fresh config dir and --no-session-persistence"
+      },
+      {
+        "id": "admitted-dependencies-explicit",
+        "layer": "provenance",
+        "status": "met",
+        "evidence": "skills admitted by dir + tree hash, re-hashed after copy (0); shims and siblings are part of the hashed seed; network extra hosts: none"
+      },
+      {
+        "id": "private-tmp",
+        "layer": "os-confinement",
+        "status": "met",
+        "evidence": "TMPDIR and CLAUDE_CODE_TMPDIR point inside the trial; measured by the per-launch self-test: read-private-tmp=blocked, read-private-var-tmp=blocked"
+      },
+      {
+        "id": "controlled-env",
+        "layer": "harness-composition",
+        "status": "met-with-residual",
+        "evidence": "harness env built from an allowlist (26 names, values never recorded); 48 operator names dropped",
+        "residual": "the harness adds its own variables to the tool subprocesses it starts (observed on 2.1.335: CLAUDE_CODE_MESSAGING_TOKEN, the harness's per-session messaging token, readable by the agent's Bash); the launcher cannot remove them"
+      },
+      {
+        "id": "subscription-auth-without-exposure",
+        "layer": "os-confinement",
+        "status": "met-with-residual",
+        "evidence": "token on fd 3 (never env/argv/disk); fd closed to Bash children; residue scan after the run",
+        "residual": "the access token transits the launcher's memory; the agent can use the session's authenticated API through the harness itself (by design)"
+      },
+      {
+        "id": "no-host-mutation",
+        "layer": "os-confinement",
+        "status": "asserted",
+        "evidence": "bounded by the deny-default profile: file writes only inside the trial dir; preference (cfprefsd) writes, POSIX shm/semaphores, launchctl, LaunchServices and Apple Events denied. per-launch self-test of this profile in this trial (measured before the harness started): write-operator-home=blocked, prefs-read-cfprefsd=blocked, posix-shm-create=blocked, exec-launchctl=blocked, exec-defaults=blocked",
+        "residual": "asserted, not observed: the self-test measures representative channels of the profile; what the agent did is not traced. Host-wide services system.sb still allows (e.g. notifyd, logd) are not enumerated"
+      },
+      {
+        "id": "filesystem-restriction",
+        "layer": "os-confinement",
+        "status": "met-with-residual",
+        "evidence": "deny-default: data readable only in system/toolchain trees, the harness binary and the trial; writable only in the trial; per-launch self-test of this profile in this trial (measured before the harness started): read-operator-home=blocked, write-operator-home=blocked, read-trial-root-siblings=blocked, write-workspace-claude-dir=blocked, write-trial=open",
+        "residual": "file metadata (stat, existence) stays visible everywhere; system and toolchain trees (/usr, /opt/homebrew, /System, /Library/Developer) stay readable"
+      },
+      {
+        "id": "network-restriction",
+        "layer": "os-confinement",
+        "status": "met-with-residual",
+        "evidence": "only the launcher proxy is reachable; CONNECT to allowlisted hosts on 443; DNS (mDNSResponder) and direct sockets refused; every attempt logged; per-launch self-test of this profile in this trial (measured before the harness started): net-direct-tcp=blocked, net-launcher-proxy=open",
+        "residual": "allowlisted hosts (api.anthropic.com) are reachable by any process in the tree, not just the harness"
+      },
+      {
+        "id": "execution-restriction",
+        "layer": "os-confinement",
+        "status": "met-with-residual",
+        "evidence": "exec allowlist (/bin, /sbin, /usr/bin, /usr/sbin, /usr/libexec, /System, /Library/Developer/CommandLineTools, /opt/homebrew, /usr/local, the harness, the trial; never the operator's HOME) minus 20 host-reaching tools denied by literal and resolved real path; per-launch self-test of this profile in this trial (measured before the harness started): exec-keychain-cli=blocked, exec-defaults=blocked, exec-pbpaste=blocked, exec-screencapture=blocked, exec-launchctl=blocked",
+        "residual": "other binaries inside the allowlisted system/toolchain trees can run (e.g. curl, python3, git), constrained by the same file, network and IPC rules"
+      },
+      {
+        "id": "operator-services",
+        "layer": "os-confinement",
+        "status": "met-with-residual",
+        "evidence": "pasteboard, WindowServer/screen capture, cfprefsd (preferences of every domain), Launch Services, Apple Events, keychain (SecurityServer), Spotlight, TCC mach services denied; per-launch self-test of this profile in this trial (measured before the harness started): exec-pbpaste=blocked, exec-screencapture=blocked, prefs-read-cfprefsd=blocked",
+        "residual": "the probes are representative, not exhaustive: other mach services in Apple's system.sb base stay reachable"
+      },
+      {
+        "id": "cross-arm-isolation",
+        "layer": "os-confinement",
+        "status": "asserted",
+        "evidence": "each trial reads and writes only its own opaque dir; preferences and POSIX shm/semaphores (host-wide namespaces) denied; per-launch self-test of this profile in this trial (measured before the harness started): read-trial-root-siblings=blocked, posix-shm-create=blocked, prefs-read-cfprefsd=blocked",
+        "residual": "asserted, not observed: concurrent arms share the operator's kernel and login session; covert channels (timing, file metadata, process table size) are not closed"
+      },
+      {
+        "id": "workspace-clean-after-run",
+        "layer": "harness-composition",
+        "status": "met",
+        "evidence": "post-run case-folded rescan of ws/ found no .claude*, CLAUDE.md, CLAUDE.local.md, AGENTS.md or .mcp.json"
+      }
+    ],
+    "osConfinement": {
+      "backend": "seatbelt",
+      "requested": "required",
+      "available": true,
+      "probe": "sandbox-exec applied a deny profile to /usr/bin/true",
+      "status": "active",
+      "profileSha256": "059fc062d6647bd646f950728e0b281a70210e5c3d281da6bd3ee8327c04d069",
+      "default": "deny",
+      "writableRoots": [
+        "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e"
+      ],
+      "readableRoots": [
+        "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e",
+        "/Users/marcotiongson/.local/share/claude/versions/2.1.333",
+        "/System",
+        "/usr",
+        "/bin",
+        "/sbin",
+        "/opt/homebrew",
+        "/private/etc",
+        "/private/var/db/timezone",
+        "/private/var/db/dyld",
+        "/private/var/select",
+        "/Library/Apple",
+        "/Library/Developer/CommandLineTools",
+        "/Library/Frameworks",
+        "/Library/Preferences/Logging",
+        "/Library/Application Support/ClaudeCode",
+        "/dev"
+      ],
+      "namedDeniedReadRoots": [
+        "/Users/marcotiongson",
+        "/private/tmp",
+        "/private/var/tmp",
+        "/private/var/folders",
+        "/Volumes",
+        "/Users/Shared",
+        "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials"
+      ],
+      "execRoots": [
+        "/bin",
+        "/sbin",
+        "/usr/bin",
+        "/usr/sbin",
+        "/usr/libexec",
+        "/System",
+        "/Library/Developer/CommandLineTools",
+        "/opt/homebrew",
+        "/usr/local",
+        "/Users/marcotiongson/.local/share/claude/versions/2.1.333",
+        "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e"
+      ],
+      "deniedExecutables": [
+        "/usr/bin/security",
+        "/usr/bin/ssh",
+        "/usr/bin/scp",
+        "/usr/bin/sftp",
+        "/usr/bin/open",
+        "/usr/bin/osascript",
+        "/usr/bin/osacompile",
+        "/usr/bin/automator",
+        "/usr/bin/shortcuts",
+        "/bin/launchctl",
+        "/usr/bin/sudo",
+        "/usr/bin/su",
+        "/usr/bin/login",
+        "/usr/bin/pbcopy",
+        "/usr/bin/pbpaste",
+        "/usr/sbin/screencapture",
+        "/usr/bin/defaults",
+        "/usr/bin/notifyutil",
+        "/opt/homebrew/bin/gh",
+        "/opt/homebrew/Cellar/gh/2.103.3/bin/gh",
+        "/usr/local/bin/gh"
+      ],
+      "deniedMach": {
+        "names": [
+          "com.apple.cfprefsd.agent",
+          "com.apple.cfprefsd.daemon",
+          "com.apple.pasteboard.1",
+          "com.apple.SecurityServer",
+          "com.apple.securityd.xpc",
+          "com.apple.mDNSResponder",
+          "com.apple.dnssd.service",
+          "com.apple.replayd",
+          "com.apple.tccd",
+          "com.apple.tccd.system",
+          "com.apple.lsd.mapdb",
+          "com.apple.coreservices.quarantine-resolver",
+          "com.apple.CoreDisplay.master",
+          "com.apple.CARenderServer",
+          "com.apple.FileCoordination",
+          "com.apple.metadata.mds"
+        ],
+        "prefixes": [
+          "com.apple.windowserver",
+          "com.apple.screencapture",
+          "com.apple.coreservices.launchservices",
+          "com.apple.lsd.",
+          "com.apple.pasteboard",
+          "com.apple.ScreenCaptureKit",
+          "com.apple.shortcuts",
+          "com.apple.appleevents",
+          "com.apple.coreservices.appleevents"
+        ]
+      },
+      "deniedOperations": [
+        "user-preference-read",
+        "user-preference-write",
+        "appleevent-send",
+        "lsopen",
+        "ipc-posix-shm write/create/unlink",
+        "ipc-posix-sem*"
+      ],
+      "workspaceHarnessFilesDenied": "write and read-data of .claude*, CLAUDE.md, CLAUDE.local.md, AGENTS.md, .mcp.json (any case) under ws/",
+      "network": "outbound only to 127.0.0.1:50514 (the launcher proxy) and unix sockets inside the trial",
+      "processIsolation": "process-info and signals limited to this sandbox",
+      "keychain": "com.apple.SecurityServer and securityd mach lookups denied; /usr/bin/security exec denied",
+      "harnessOwnSandbox": "not used: macOS refuses to nest Claude Code's Bash sandbox inside this profile (probed: sandbox_apply EPERM); the outer profile covers the whole process tree instead"
+    },
+    "network": {
+      "mode": "loopback CONNECT proxy, host allowlist, port 443 only",
+      "allowedHosts": [
+        "api.anthropic.com"
+      ],
+      "port": 50514,
+      "observed": [
+        {
+          "host": "api.anthropic.com",
+          "port": 443,
+          "allowed": true,
+          "count": 5
+        }
+      ]
+    },
+    "contamination": [
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude-server-commander",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.backup",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.tmp.24637.14fd703436e4",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.claude.json.tmp.36121.2fd9c0b90570",
+        "maskedByConfinement": true
+      },
+      {
+        "where": "ancestor",
+        "path": "/Users/marcotiongson/.mcp.json",
+        "maskedByConfinement": true
+      }
+    ],
+    "confinement": {
+      "verdict": "verified",
+      "backend": "seatbelt deny-default",
+      "selftest": [
+        {
+          "id": "read-operator-home",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "write-operator-home",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "read-private-var-tmp",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "read-private-tmp",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "read-trial-root-siblings",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "exec-keychain-cli",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "exec-defaults",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "exec-pbpaste",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "exec-screencapture",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "exec-launchctl",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "net-direct-tcp",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "write-workspace-claude-dir",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "write-trial",
+          "expect": "open",
+          "observed": "open",
+          "ok": true
+        },
+        {
+          "id": "net-launcher-proxy",
+          "expect": "open",
+          "observed": "open",
+          "ok": true
+        },
+        {
+          "id": "prefs-read-cfprefsd",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        },
+        {
+          "id": "posix-shm-create",
+          "expect": "blocked",
+          "observed": "blocked",
+          "ok": true
+        }
+      ],
+      "selftestWallSeconds": 0.159
+    },
+    "postRunScan": {
+      "scanned": true,
+      "harnessMeaningful": []
+    }
+  },
+  "inventory": {
+    "verdict": "match",
+    "expected": {
+      "route": "curated",
+      "model": "claude-haiku-5-5",
+      "permissionMode": "dontAsk",
+      "cwd": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/ws",
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill"
+      ],
+      "skills": [],
+      "plugins": [
+        {
+          "name": "heaven-set",
+          "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/sess/heaven-set"
+        }
+      ],
+      "mcpServers": [],
+      "harnessVersion": "2.1.333"
+    },
+    "observed": {
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill"
+      ],
+      "skills": [
+        "design",
+        "doctor"
+      ],
+      "slashCommands": [
+        "design",
+        "doctor",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "mcpServers": [],
+      "plugins": [
+        {
+          "name": "heaven-set",
+          "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/sess/heaven-set",
+          "source": "heaven-set@inline"
+        }
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup"
+      ],
+      "model": "claude-haiku-5-5",
+      "permissionMode": "dontAsk",
+      "cwd": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e/ws",
+      "apiKeySource": "none",
+      "claudeCodeVersion": "2.1.333",
+      "outputStyle": "default",
+      "additionalDirectories": [],
+      "sandboxEnabled": false
+    },
+    "mismatches": [],
+    "allowlistedResiduals": [
+      {
+        "kind": "skill",
+        "name": "design",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "bundled skill surviving CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1, CLAUDE_CODE_DISABLE_ARTIFACT=1 and enableArtifact:false (doctor: P8 irreducible residual); probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "skill",
+        "name": "doctor",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "bundled skill surviving CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1, CLAUDE_CODE_DISABLE_ARTIFACT=1 and enableArtifact:false (doctor: P8 irreducible residual); probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "advisor",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "agents",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "auto-mode-setup",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "autocompact",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "clear",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "color",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "compact",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "config",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "output-style",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "context",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "effort",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "fast",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "focus",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "heapdump",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "init",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "mcp",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "import",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "model",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "__remote-workflow",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "workflow-launch-exec",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "reload-plugins",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "reload-skills",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "rename",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "ultrareview",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "security-review",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "usage",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "insights",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "recap",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "skill-doctor",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "goal",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "design-consent",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "design-revoke",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "list-agents",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "slash_command",
+        "name": "team-onboarding",
+        "routes": [
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in command; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "agent",
+        "name": "claude",
+        "routes": [
+          "floor",
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in subagent type; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "agent",
+        "name": "Explore",
+        "routes": [
+          "floor",
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in subagent type; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "agent",
+        "name": "general-purpose",
+        "routes": [
+          "floor",
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in subagent type; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "agent",
+        "name": "Plan",
+        "routes": [
+          "floor",
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in subagent type; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      },
+      {
+        "kind": "agent",
+        "name": "statusline-setup",
+        "routes": [
+          "floor",
+          "curated",
+          "product-floor"
+        ],
+        "source": "built-in subagent type; probed claude 2.1.335, 2026-12-03 (packages/claude-zero-bench/qualification/PROBES.md)"
+      }
+    ],
+    "source": "system:init of this launch (stream-json)",
+    "residualSurface": {
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill"
+      ],
+      "skills": [
+        "design",
+        "doctor"
+      ],
+      "plugins": [],
+      "slashCommands": [
+        "__remote-workflow",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "context",
+        "design",
+        "design-consent",
+        "design-revoke",
+        "doctor",
+        "effort",
+        "fast",
+        "focus",
+        "goal",
+        "heapdump",
+        "import",
+        "init",
+        "insights",
+        "list-agents",
+        "mcp",
+        "model",
+        "output-style",
+        "recap",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "security-review",
+        "skill-doctor",
+        "team-onboarding",
+        "ultrareview",
+        "usage",
+        "workflow-launch-exec"
+      ],
+      "agents": [
+        "Explore",
+        "Plan",
+        "claude",
+        "general-purpose",
+        "statusline-setup"
+      ],
+      "mcpServers": []
+    }
+  },
+  "auth": {
+    "source": "operator-login",
+    "origin": "keychain:Claude Code-credentials-b9c68658",
+    "channel": "fd 3 via CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR (pipe, written once, closed)",
+    "available": true,
+    "expiresInMinutesAtLaunch": 113,
+    "operatorConfigDir": "/Users/marcotiongson/.cswap/favor",
+    "operatorConfigDirSource": "--operator-config-dir",
+    "credentialResidue": "none",
+    "exposure": []
+  },
+  "execution": {
+    "status": "completed",
+    "refusal": null,
+    "exitCode": null,
+    "signal": "SIGKILL",
+    "startedAt": "2026-12-03T17:09:09.509Z",
+    "endedAt": "2026-12-03T17:09:11.585Z",
+    "wallSeconds": 2.076,
+    "result": null
+  },
+  "artifacts": {
+    "seatbeltProfile": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e.out/seatbelt.sb",
+      "sha256": "059fc062d6647bd646f950728e0b281a70210e5c3d281da6bd3ee8327c04d069",
+      "bytes": 5409
+    },
+    "stream": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e.out/stream.jsonl",
+      "sha256": "fb033e6a8d08984c770f711c3e903699855cb3e4bef8eff99e7e86783b3f3711",
+      "bytes": 2362
+    },
+    "stderr": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e.out/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "proxyEvents": {
+      "path": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/2469eca9294e.out/proxy-events.json",
+      "sha256": "3a36ab133cdb7ab63b4eabb664852f13a3d322eb48c21addae2f1d22c9ac8c77",
+      "bytes": 713
+    },
+    "harnessStateAfter": null
+  },
+  "evidenceClass": "smoke",
+  "notes": [],
+  "harnessStateAfter": [
+    {
+      "name": ".claude.json",
+      "bytes": 158003,
+      "sha256": "e55e789828d1b943a47f9c9f0bd6b0f5fcdcc285073b7f5d9df85e7fcac9a427"
+    },
+    {
+      "name": "backups/",
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "name": "policy-limits.json",
+      "bytes": 410,
+      "sha256": "e8548a599c506b3f75f9febecd1979bc4fc33f72de05ab511cf6c22ed903a359"
+    },
+    {
+      "name": "policy-limits.json.signature.json",
+      "bytes": 3000,
+      "sha256": "649690d2c277a04e1db5c6e996661844b60b560c593bf397b810b1860035b0f0"
+    },
+    {
+      "name": "policy-limits.json.stamp.json",
+      "bytes": 225,
+      "sha256": "b39659a0f43a6cb5b232ea5ae7455afe3cd0fda9f8567f2f2fb4bb997887322e"
+    },
+    {
+      "name": "remote-settings.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "remote-settings.json.signature.json",
+      "bytes": 3041,
+      "sha256": "ec3557c13646ccbe36346fb47aefeab9d5782f877292db04b374752835fb594b"
+    },
+    {
+      "name": "remote-settings.json.synced-at",
+      "bytes": 13,
+      "sha256": "f6447b0ab8025470b7c981de5b0c29268e73b6cefc1249e2434c7e64ca687729"
+    },
+    {
+      "name": "sessions/",
+      "bytes": 0,
+      "sha256": null
+    }
+  ],
+  "contrast": {
+    "key": {
+      "route": "curated",
+      "launcherCommit": "7de342d198c696b3e61bfffd348e33c829ea22a9",
+      "harnessBinarySha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "harnessVersion": "2.1.333",
+      "benchSettings": "{\"enabledPlugins\":{\"cc-plugin-agents-md@builtin\":false,\"cc-plugin-telemetry@builtin\":false,\"cc-plugin-privacy@builtin\":false,\"cc-plugin-plugin-authoring@builtin\":false,\"cc-plugin-verbs@builtin\":false}}",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "permissionPosture": "dontAsk-allowlist",
+      "tools": [
+        "Bash",
+        "Read",
+        "Skill"
+      ],
+      "maxTurns": 1,
+      "promptSha256": "8f223b9cc0a19dc6d25fee870204ceddcecbdca72e102b9733b73f796fc1020c",
+      "workspaceSeedTreeSha256": "4003dd5e1dc6a9b47279c5a426d8984932869b1192db5ee51aff93743d7eefd4",
+      "fixtureSha256": null,
+      "protocolSha256": null,
+      "confinement": "active",
+      "networkAllowedHosts": [
+        "api.anthropic.com"
+      ],
+      "specEnvNames": [],
+      "specEnvValueSha256": {},
+      "residualSurface": {
+        "tools": [
+          "Bash",
+          "Read",
+          "Skill"
+        ],
+        "skills": [
+          "design",
+          "doctor"
+        ],
+        "plugins": [],
+        "slashCommands": [
+          "__remote-workflow",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "context",
+          "design",
+          "design-consent",
+          "design-revoke",
+          "doctor",
+          "effort",
+          "fast",
+          "focus",
+          "goal",
+          "heapdump",
+          "import",
+          "init",
+          "insights",
+          "list-agents",
+          "mcp",
+          "model",
+          "output-style",
+          "recap",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "security-review",
+          "skill-doctor",
+          "team-onboarding",
+          "ultrareview",
+          "usage",
+          "workflow-launch-exec"
+        ],
+        "agents": [
+          "Explore",
+          "Plan",
+          "claude",
+          "general-purpose",
+          "statusline-setup"
+        ],
+        "mcpServers": []
+      },
+      "accountDeliveredSha256": {
+        "remote-settings.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "policy-limits.json": "e8548a599c506b3f75f9febecd1979bc4fc33f72de05ab511cf6c22ed903a359"
+      }
+    },
+    "keySha256": "b2b5a9127571770bcbe7dd0b7913eaab5f69f730eedd5ae8fb15a3a20cfe5147",
+    "rule": "arms may be contrasted only when keySha256 is equal (`claude-zero-bench contrast`); the arm (kind, skills, door) is the manipulated variable and is not in the key"
+  },
+  "b5": {
+    "status": "not-established",
+    "reason": [
+      "runs on the operator's own workstation and login session (shared kernel, user account, WindowServer and per-user services); Seatbelt narrows what the process tree can reach but is not an independent boundary",
+      "the harness binary is the operator's auto-updating Claude Code install, not a launcher-owned clean install",
+      "the subscription account delivers remote settings and policy limits to every harness session (hashed in harness.accountDelivered, not controlled)",
+      "file metadata stays visible everywhere; system trees stay readable",
+      "per-launch checks are measured by a self-test of the profile; what the agent itself did is bounded by the profile, not observed (checks marked `asserted`)"
+    ],
+    "wouldRequire": "a launcher-owned clean harness install plus a dedicated non-login user or a per-trial VM: a founder decision (README: B5)"
+  },
+  "seal": {
+    "sealSha256": "51b9f9e106f4a44b22f6c9539eda36832d23c6f546b79411507506abc53941cf",
+    "ledgerPath": "/Users/marcotiongson/arbor-wt/tmp/czb-accept/ledger/receipts.jsonl",
+    "entrySha256": "ff9e2e91125ae0e1b2ca36f64ced7b9a03f8a313d9e3d998b57c423c79269ce3",
+    "prevEntrySha256": "fcdf576bfee6edfd19600082d08be069e399595ec97f565a3c44791a5d70ccb2",
+    "limit": "tamper-evident against after-the-fact edits and against the confined agent; the operator's own account can rewrite the ledger (README: Receipt sealing)"
+  }
+}

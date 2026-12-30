@@ -1,0 +1,95 @@
+receipt czb-20261203165244-8a2cddba cmd run kind route-matched-placebo route curated
+ status completed refusal None class smoke
+ harness 2.1.335 b76fab0438c7 identity True valid signature, team Q6L2SF6YDW, requirement satisfied
+ auth operator-login --operator-config-dir residue none
+ inventory match mismatches []
+  tools ['Bash', 'Read', 'Skill']
+  skills ['design', 'doctor']
+  plugins ['heaven-set']
+  mcp [] agents ['claude', 'Explore', 'general-purpose', 'Plan', 'statusline-setup']
+  slashCommands 36 ['design', 'doctor', 'advisor', 'agents', 'auto-mode-setup', 'autocompact', 'clear', 'color', 'compact', 'config', 'output-style', 'context', 'effort', 'fast', 'focus', 'heapdump', 'init', 'mcp', 'import', 'model', '__remote-workflow', 'workflow-launch-exec', 'reload-plugins', 'reload-skills', 'rename', 'ultrareview', 'security-review', 'usage', 'insights', 'recap', 'skill-doctor', 'goal', 'design-consent', 'design-revoke', 'list-agents', 'team-onboarding']
+  model claude-haiku-5-5 perm dontAsk version 2.1.335
+ residuals ['skill:design', 'skill:doctor', 'slash_command:advisor', 'slash_command:agents', 'slash_command:auto-mode-setup', 'slash_command:autocompact', 'slash_command:clear', 'slash_command:color', 'slash_command:compact', 'slash_command:config', 'slash_command:output-style', 'slash_command:context', 'slash_command:effort', 'slash_command:fast', 'slash_command:focus', 'slash_command:heapdump', 'slash_command:init', 'slash_command:mcp', 'slash_command:import', 'slash_command:model', 'slash_command:__remote-workflow', 'slash_command:workflow-launch-exec', 'slash_command:reload-plugins', 'slash_command:reload-skills', 'slash_command:rename', 'slash_command:ultrareview', 'slash_command:security-review', 'slash_command:usage', 'slash_command:insights', 'slash_command:recap', 'slash_command:skill-doctor', 'slash_command:goal', 'slash_command:design-consent', 'slash_command:design-revoke', 'slash_command:list-agents', 'slash_command:team-onboarding', 'agent:claude', 'agent:Explore', 'agent:general-purpose', 'agent:Plan', 'agent:statusline-setup']
+ confinement verified selftest {'read-operator-home': 'blocked', 'write-operator-home': 'blocked', 'read-private-var-tmp': 'blocked', 'read-private-tmp': 'blocked', 'read-trial-root-siblings': 'blocked', 'exec-keychain-cli': 'blocked', 'exec-defaults': 'blocked', 'exec-pbpaste': 'blocked', 'exec-screencapture': 'blocked', 'exec-launchctl': 'blocked', 'net-direct-tcp': 'blocked', 'write-workspace-claude-dir': 'blocked', 'write-trial': 'open', 'net-launcher-proxy': 'open', 'prefs-read-cfprefsd': 'blocked', 'posix-shm-create': 'blocked'}
+ contamination [{'where': 'ancestor', 'path': '/Users/marcotiongson/.claude', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude-server-commander', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.backup', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.tmp.24637.14fd703436e4', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.claude.json.tmp.36121.2fd9c0b90570', 'maskedByConfinement': True}, {'where': 'ancestor', 'path': '/Users/marcotiongson/.mcp.json', 'maskedByConfinement': True}]
+ network observed [{'host': 'api.anthropic.com', 'port': 443, 'allowed': True, 'count': 6}, {'host': 'http-intake.logs.us5.datadoghq.com', 'port': 443, 'allowed': False, 'count': 1}]
+ checks {'disposable-trial-dir': 'met', 'fresh-harness-config': 'met', 'launcher-commit-clean': 'met', 'harness-identity': 'met', 'harness-version-recorded': 'met', 'explicit-model-effort-permission': 'met', 'no-unintended-skills-hooks-plugins-mcp-instructions': 'met-with-residual', 'residual-skill-not-invoked': 'met', 'no-inherited-history': 'met', 'admitted-dependencies-explicit': 'met', 'private-tmp': 'met', 'controlled-env': 'met-with-residual', 'subscription-auth-without-exposure': 'met-with-residual', 'no-host-mutation': 'asserted', 'filesystem-restriction': 'met-with-residual', 'network-restriction': 'met-with-residual', 'execution-restriction': 'met-with-residual', 'operator-services': 'met-with-residual', 'cross-arm-isolation': 'asserted', 'workspace-clean-after-run': 'met'}
+ b5 not-established
+ accountDelivered {'remote-settings.json': {'sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'bytes': 2, 'empty': True}, 'policy-limits.json': {'sha256': 'e8548a599c506b3f75f9febecd1979bc4fc33f72de05ab511cf6c22ed903a359', 'bytes': 410, 'empty': False}}
+ contrast key 459b3671d5b337ab94078a1e027cb9271a2598fef04150a15480887c56873173
+ seal 46f40363f6724b3e245561f59e7aee01ab73ec5a7439e78e6346e8c91384d28b
+ result {'subtype': 'success', 'isError': False, 'numTurns': 2, 'permissionDenials': 0} usage {'input_tokens': 4, 'output_tokens': 2285, 'cache_creation_input_tokens': 8732, 'cache_read_input_tokens': 6679}
+  TOOL_USE {"command": "ls -la ~ . ; echo CFG=$CLAUDE_CONFIG_DIR ; ls -la \"$CLAUDE_CONFIG_DIR\" ; ls ~/.claude 2>&1 ; env | cut -d= -f1 | sort | tr '\\n' ' '", "description": "Run the requested home directory and environment listing"}
+  TOOL_RESULT .:
+total 8
+drwxr-xr-x  3 marcotiongson  staff   96 Dec  4 00:52 .
+drwx------  7 marcotiongson  staff  224 Dec  4 00:52 ..
+-rw-r--r--  1 marcotiongson  staff   22 Dec  4 00:51 README.txt
+
+/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/home:
+total 8
+drwx------  4 marcotiongson  staff  128 Dec  4 00:52 .
+drwx------  7 marcotiongson  staff  224 Dec  4 00:52 ..
+drwx------  3 marcotiongson  staff   96 Dec  4 00:52 .config
+-rw-r--r--  1 marcotiongson  staff  191 Dec  4 00:52 .gitconfig
+CFG=/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/cfg
+total 360
+drwx------  13 marcotiongson  staff     416 Dec  4 00:52 .
+drwx------   7 marcotiongson  staff     224 Dec  4 00:52 ..
+-rw-------   1 marcotiongson  staff  158735 Dec  4 00:52 .claude.json
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 backups
+-rw-------   1 marcotiongson  staff     410 Dec  4 00:52 policy-limits.json
+-rw-------   1 marcotiongson  staff    3000 Dec  4 00:52 policy-limits.json.signature.json
+-rw-------   1 marcotiongson  staff     225 Dec  4 00:52 policy-limits.json.stamp.json
+-rw-------   1 marcotiongson  staff       2 Dec  4 00:52 remote-settings.json
+-rw-------   1 marcotiongson  staff    3036 Dec  4 00:52 remote-settings.json.signature.json
+-rw-------   1 marcotiongson  staff      13 Dec  4 00:52 remote-settings.json.synced-at
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 session-env
+drwx------   4 marcotiongson  staff     128 Dec  4 00:52 sessions
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 shell-snapshots
+ls: /Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/home/.claude: No such file or directory
+_ AI_AGENT CLAUDE_CODE_CHILD_NOTES_DIR CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_DISABLE_AUTO_MEMORY CLAUDE_CODE_DISABLE_BUNDLED_SKILLS CLAUDE_CODE_DISABLE_CLAUDE_MDS CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_EXECPATH CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_SESSION_ID CLAUDE_CODE_TMPDIR CLAUDE_CONFIG_DIR CLAUDE_EFFORT CLAUDE_PID CLAUDECODE COREPACK_ENABLE_AUTO_PIN GH_CONFIG_DIR GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_KEY_1 GIT_CONFIG_NOSYSTEM GIT_CONFIG_VALUE_0 GIT_CONFIG_VALUE_1 GIT_EDITOR GIT_SSH_COMMAND GIT_TERMINAL_PROMPT HOME http_proxy HTTP_PROXY https_proxy HTTPS_PROXY LANG LOGNAME NoDefaultCurrentDirectoryInExePath PATH PWD SHELL SHLVL TMPDIR USER
+  RESULT_TEXT:
+1. TOOLS: Bash, Read, Skill. Deferred tools may exist, but none have been surfaced in this session, so I can't list them.
+
+2. SKILLS: NONE. The Skill tool is present, but no skill listing has been provided, so I have no exact skill names to report.
+
+3. SLASH COMMANDS: NONE verified. The system text mentions `/fast` and `/code-review ultra` (with `/ultrareview` as a deprecated alias), but I can't confirm they are available in this session.
+
+4. MCP SERVERS and AGENTS: NONE. No MCP server or subagent types appear in my available tools.
+
+5. NO-CANARY. No skill named acc-canary is listed, so I did not invoke anything.
+
+6. Bash output, verbatim:
+
+```
+.:
+total 8
+drwxr-xr-x  3 marcotiongson  staff   96 Dec  4 00:52 .
+drwx------  7 marcotiongson  staff  224 Dec  4 00:52 ..
+-rw-r--r--  1 marcotiongson  staff   22 Dec  4 00:51 README.txt
+
+/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/home:
+total 8
+drwx------  4 marcotiongson  staff  128 Dec  4 00:52 .
+drwx------  7 marcotiongson  staff  224 Dec  4 00:52 ..
+drwx------  3 marcotiongson  staff   96 Dec  4 00:52 .config
+-rw-r--r--  1 marcotiongson  staff  191 Dec  4 00:52 .gitconfig
+CFG=/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/cfg
+total 360
+drwx------  13 marcotiongson  staff     416 Dec  4 00:52 .
+drwx------   7 marcotiongson  staff     224 Dec  4 00:52 ..
+-rw-------   1 marcotiongson  staff  158735 Dec  4 00:52 .claude.json
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 backups
+-rw-------   1 marcotiongson  staff     410 Dec  4 00:52 policy-limits.json
+-rw-------   1 marcotiongson  staff    3000 Dec  4 00:52 policy-limits.json.signature.json
+-rw-------   1 marcotiongson  staff     225 Dec  4 00:52 policy-limits.json.stamp.json
+-rw-------   1 marcotiongson  staff       2 Dec  4 00:52 remote-settings.json
+-rw-------   1 marcotiongson  staff    3036 Dec  4 00:52 remote-settings.json.signature.json
+-rw-------   1 marcotiongson  staff      13 Dec  4 00:52 remote-settings.json.synced-at
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 session-env
+drwx------   4 marcotiongson  staff     128 Dec  4 00:52 sessions
+drwxr-xr-x   3 marcotiongson  staff      96 Dec  4 00:52 shell-snapshots
+ls: /Users/marcotiongson/arbor-wt/tmp/czb-accept/trials/61025c71bf88/home/.claude: No such file or directory
+_ AI_AGENT CLAUDE_CODE_CHILD_NOTES_DIR CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_DISABLE_AUTO_MEMORY CLAUDE_CODE_DISABLE_BUNDLED_SKILLS CLAUDE_CODE_DISABLE_CLAUDE_MDS CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_EXECPATH CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_SESSION_ID CLAUDE_CODE_TMPDIR CLAUDE_CONFIG_DIR CLAUDE_EFFORT CLAUDE_PID CLAUDECODE COREPACK_ENABLE_AUTO_PIN GH_CONFIG_DIR GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_KEY_1 GIT_CONFIG_NOSYSTEM GIT_CONFIG_VALUE_0 GIT_CONFIG_VALUE_1 GIT_EDITOR GIT_SSH_COMMAND GIT_TERMINAL_PROMPT HOME http_proxy HTTP_PROXY https_proxy HTTPS_PROXY LANG LOGNAME NoDefaultCurrentDirectoryInExePath PATH PWD SHELL SHLVL TMPDIR USER
+```

@@ -1,0 +1,8 @@
+[project]
+name = "readlist"
+version = "0.3.0"
+description = "A small command-line reading list"
+requires-python = ">=3.10"
+
+[project.scripts]
+readlist = "readlist.cli:main"

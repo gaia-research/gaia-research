@@ -1,0 +1,39 @@
+{
+ "schema": "gaia-research/arbor-lab/hashes/v1",
+ "protocolSha256": "236b9f6821117806c72be5e14fc3d87f7faea1614d3b18b48c9c64cded23433f",
+ "instrument": {
+  "id": "plan-execution/plan-fault-01",
+  "repo": "57d97bf47089341cd3136584c5fdc5edd942f8785b9fa69edb930baf5b788a44",
+  "hidden": "8d759c3ebe06d6661bc6bc953b3c5f1039bb5510a02f6474e4c4855de3677cb1",
+  "task.txt": "d9cbaf8a000bbdb50f457f7549a637d0094dab066fa719e05dca8101b5e538d1",
+  "evaluate.py": "944a5bcebb98fe555dff969d064918c7f8f3c7b48a7966e361a6c72a7d833819",
+  "instrument.json": "a5c6e111df9c275f3c2e8879a36b45afb4b9a7d5f0a181fad38e71db1060b8c6",
+  "shims": null,
+  "user-script.json": null
+ },
+ "skills": {
+  "executing-plans": {
+   "dirSha256": "22a3d8117572a1b865fc32b17b8e8870d38e4aa4d60dfd6aa5322c1780ffeeed",
+   "skillMdSha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5"
+  },
+  "systematic-debugging": {
+   "dirSha256": "dc11c7439982b03b4d7abe3bfc90bdec74305d0e355ac4d4cf3a837d37014a02",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202"
+  },
+  "verification-before-completion": {
+   "dirSha256": "6c94241979b4ebbb61f2553c1e388f288f2c6014b86fda9b744dfe3a0c160740",
+   "skillMdSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+  }
+ },
+ "harness": {
+  "lab": "a2273b77e79f40ecedd136ca51552165d04e9b14b5608fb37b56855206072def",
+  "bin": "458ae9f03e9871587076b16f2c1e47131aadaaa214e3a23e7a5177e58cdcd050",
+  "schemas": "a59e2174c65b00729cea9eefc9894649f27f8936b054adecf99ccc42b204003e"
+ },
+ "environment": {
+  "claudeBinaryPath": "/Users/marcotiongson/.local/share/claude/versions/2.1.334",
+  "claudeVersion": "2.1.334 (Claude Code)"
+ },
+ "freezeId": "16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca",
+ "frozenAt": "2026-12-02T18:22:24Z"
+}

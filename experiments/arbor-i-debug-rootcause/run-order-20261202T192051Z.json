@@ -1,0 +1,233 @@
+{
+ "schema": "gaia-research/arbor-lab/run-order/v1",
+ "experiment": "arbor-i-debug-rootcause",
+ "freezeId": "01c0732205f8132d779f5312cebe9c59cf4808b511fb12c9ce7640d3f4bafc5c",
+ "seed": "sha256(freezeId|model|repeat) per block; arm order shuffled inside each block",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "arms": [
+  "placebo",
+  "sd-installed",
+  "db-installed",
+  "sd-named",
+  "db-named"
+ ],
+ "repeats": 6,
+ "gate": {
+  "claude-sonnet-5-5": "UNGATED_OVERRIDE"
+ },
+ "writtenAt": "2026-12-02T19:20:51Z",
+ "order": [
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r1",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 1,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r2",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 2,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r3",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 3,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r4",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 4,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r5",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 5,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-named__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-named",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-installed__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-installed",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__placebo__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "placebo",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__sd-installed__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "sd-installed",
+   "repeat": 6,
+   "tag": "matrix"
+  },
+  {
+   "trialId": "arbor-i-debug-rootcause__claude-sonnet-5-5__db-named__r6",
+   "model": "claude-sonnet-5-5",
+   "arm": "db-named",
+   "repeat": 6,
+   "tag": "matrix"
+  }
+ ]
+}

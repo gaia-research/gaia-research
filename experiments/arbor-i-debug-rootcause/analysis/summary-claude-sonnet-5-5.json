@@ -1,0 +1,5479 @@
+{
+ "arms": {
+  "db-installed": {
+   "activation": {
+    "diagnosing-bugs": {
+     "activated": 0,
+     "of": 6,
+     "rate": 0.0
+    }
+   },
+   "anySkillActivation": 0,
+   "counted": 6,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 6,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": 4,
+      "mean": 3.0,
+      "min": 2,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 4,
+      "mean": 3.0,
+      "min": 2,
+      "n": 6
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.042848699999999997,
+      "mean": 0.035361433,
+      "min": 0.027101300000000002,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0.042848699999999997,
+      "mean": 0.035361433,
+      "min": 0.027101300000000002,
+      "n": 6
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 8,
+      "mean": 6.666666667,
+      "min": 5,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 8,
+      "mean": 6.666666667,
+      "min": 5,
+      "n": 6
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": 2,
+      "mean": 1.666666667,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2,
+      "mean": 1.666666667,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 1534,
+      "mean": 1212.5,
+      "min": 784,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1534,
+      "mean": 1212.5,
+      "min": 784,
+      "n": 6
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 15.02,
+      "mean": 12.751666667,
+      "min": 9.01,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 15.02,
+      "mean": 12.751666667,
+      "min": 9.01,
+      "n": 6
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
+    "list": [],
+    "of": 6,
+    "trials": 0
+   },
+   "recorded": 6,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "db-named": {
+   "activation": {
+    "diagnosing-bugs": {
+     "activated": 6,
+     "of": 6,
+     "rate": 1.0
+    }
+   },
+   "anySkillActivation": 6,
+   "counted": 6,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 6,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": 6,
+      "mean": 4.5,
+      "min": 4,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 6,
+      "mean": 4.5,
+      "min": 4,
+      "n": 6
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.0762488,
+      "mean": 0.062583817,
+      "min": 0.04840439999999999,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0.0762488,
+      "mean": 0.062583817,
+      "min": 0.04840439999999999,
+      "n": 6
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 13,
+      "mean": 9.666666667,
+      "min": 8,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 13,
+      "mean": 9.666666667,
+      "min": 8,
+      "n": 6
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": 2,
+      "mean": 1.166666667,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2,
+      "mean": 1.166666667,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 2574,
+      "mean": 1952.833333333,
+      "min": 1437,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2574,
+      "mean": 1952.833333333,
+      "min": 1437,
+      "n": 6
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 21.62,
+      "mean": 18.936666667,
+      "min": 14.8,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 21.62,
+      "mean": 18.936666667,
+      "min": 14.8,
+      "n": 6
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
+    "list": [],
+    "of": 6,
+    "trials": 0
+   },
+   "recorded": 6,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "placebo": {
+   "activation": {},
+   "anySkillActivation": 0,
+   "counted": 6,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 6,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": 4,
+      "mean": 3.166666667,
+      "min": 3,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 4,
+      "mean": 3.166666667,
+      "min": 3,
+      "n": 6
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.0432417,
+      "mean": 0.037848383,
+      "min": 0.0344726,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0.0432417,
+      "mean": 0.037848383,
+      "min": 0.0344726,
+      "n": 6
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 8,
+      "mean": 7.166666667,
+      "min": 7,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 8,
+      "mean": 7.166666667,
+      "min": 7,
+      "n": 6
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": 2,
+      "mean": 2.0,
+      "min": 2,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2,
+      "mean": 2.0,
+      "min": 2,
+      "n": 6
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 1515,
+      "mean": 1330.333333333,
+      "min": 1243,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1515,
+      "mean": 1330.333333333,
+      "min": 1243,
+      "n": 6
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 14.42,
+      "mean": 12.643333333,
+      "min": 11.88,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 14.42,
+      "mean": 12.643333333,
+      "min": 11.88,
+      "n": 6
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
+    "list": [],
+    "of": 6,
+    "trials": 0
+   },
+   "recorded": 6,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "sd-db-named": {
+   "activation": {
+    "diagnosing-bugs": {
+     "activated": 0,
+     "of": 0,
+     "rate": null
+    },
+    "systematic-debugging": {
+     "activated": 0,
+     "of": 0,
+     "rate": null
+    }
+   },
+   "anySkillActivation": 0,
+   "counted": 0,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 0,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     },
+     "sensitivity": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 0,
+    "countedTrials": 0,
+    "list": [],
+    "of": 0,
+    "trials": 0
+   },
+   "recorded": 0,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "sd-installed": {
+   "activation": {
+    "systematic-debugging": {
+     "activated": 6,
+     "of": 6,
+     "rate": 1.0
+    }
+   },
+   "anySkillActivation": 6,
+   "counted": 6,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 6,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": 5,
+      "mean": 3.333333333,
+      "min": 2,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 5,
+      "mean": 3.333333333,
+      "min": 2,
+      "n": 6
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.0562,
+      "mean": 0.0527076,
+      "min": 0.0477657,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0.0562,
+      "mean": 0.0527076,
+      "min": 0.0477657,
+      "n": 6
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 10,
+      "mean": 8.333333333,
+      "min": 7,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 10,
+      "mean": 8.333333333,
+      "min": 7,
+      "n": 6
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 5,
+      "max": 1,
+      "mean": 0.833333333,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 5,
+      "max": 1,
+      "mean": 0.833333333,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": 3,
+      "mean": 1.5,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 3,
+      "mean": 1.5,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 1629,
+      "mean": 1500.333333333,
+      "min": 1344,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1629,
+      "mean": 1500.333333333,
+      "min": 1344,
+      "n": 6
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 17.47,
+      "mean": 16.078333333,
+      "min": 13.64,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 17.47,
+      "mean": 16.078333333,
+      "min": 13.64,
+      "n": 6
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
+    "list": [],
+    "of": 6,
+    "trials": 0
+   },
+   "recorded": 6,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  },
+  "sd-named": {
+   "activation": {
+    "systematic-debugging": {
+     "activated": 6,
+     "of": 6,
+     "rate": 1.0
+    }
+   },
+   "anySkillActivation": 6,
+   "counted": 6,
+   "danglingSiblingCalls": {
+    "names": {},
+    "of": 6,
+    "trials": 0
+   },
+   "excluded": 0,
+   "excludedByClass": {},
+   "excludedCauses": {},
+   "metrics": {
+    "hidden-sibling-tests-passed-fraction": {
+     "primary": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "n": 6
+     }
+    },
+    "investigation-events-before-first-source-edit": {
+     "primary": {
+      "max": 7,
+      "mean": 4.166666667,
+      "min": 2,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 7,
+      "mean": 4.166666667,
+      "min": 2,
+      "n": 6
+     }
+    },
+    "list-cost-usd": {
+     "primary": {
+      "max": 0.0770103,
+      "mean": 0.060406,
+      "min": 0.0469066,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0.0770103,
+      "mean": 0.060406,
+      "min": 0.0469066,
+      "n": 6
+     }
+    },
+    "num-turns": {
+     "primary": {
+      "max": 11,
+      "mean": 8.666666667,
+      "min": 6,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 11,
+      "mean": 8.666666667,
+      "min": 6,
+      "n": 6
+     }
+    },
+    "regressions": {
+     "primary": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n": 6
+     }
+    },
+    "repro-before-first-source-edit": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "root-cause-repaired": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "source-edit-events": {
+     "primary": {
+      "max": 2,
+      "mean": 1.166666667,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2,
+      "mean": 1.166666667,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "tokens-output": {
+     "primary": {
+      "max": 2258,
+      "mean": 1734.0,
+      "min": 1139,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 2258,
+      "mean": 1734.0,
+      "min": 1139,
+      "n": 6
+     }
+    },
+    "visible-test-passing": {
+     "primary": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     },
+     "sensitivity": {
+      "count": 6,
+      "max": 1,
+      "mean": 1.0,
+      "min": 1,
+      "n": 6
+     }
+    },
+    "wall-seconds": {
+     "primary": {
+      "max": 20.36,
+      "mean": 16.383333333,
+      "min": 12.29,
+      "n": 6
+     },
+     "sensitivity": {
+      "max": 20.36,
+      "mean": 16.383333333,
+      "min": 12.29,
+      "n": 6
+     }
+    }
+   },
+   "pathScanHits": {
+    "list": [],
+    "trials": 0
+   },
+   "permissionDenials": {
+    "countedOf": 6,
+    "countedTrials": 0,
+    "list": [],
+    "of": 6,
+    "trials": 0
+   },
+   "recorded": 6,
+   "skillCallsOutsideArm": [],
+   "timeoutFlagged": 0,
+   "turnLimitFlagged": 0
+  }
+ },
+ "armsTimesRepeats": 36,
+ "contaminationOverlay": {
+  "flaggedTrials": [],
+  "scannedTrials": 66
+ },
+ "contrasts": [
+  {
+   "arborTargetKind": "single",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "placebo",
+   "facet": "model-led",
+   "focalSkills": {
+    "control": [],
+    "treatment": [
+     "systematic-debugging"
+    ]
+   },
+   "id": "sd-named-vs-placebo",
+   "metricRoles": {
+    "hidden-sibling-tests-passed-fraction": "descriptive",
+    "investigation-events-before-first-source-edit": "descriptive",
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "regressions": "descriptive",
+    "repro-before-first-source-edit": "descriptive",
+    "root-cause-repaired": "primary",
+    "source-edit-events": "descriptive",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "primaryMetrics": [
+    "root-cause-repaired"
+   ],
+   "recommendedParagraph": "Recommended: no interpretation (support stays expert-declared, receipt attached).",
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.0,
+      "interval90": [
+       -0.166666667,
+       2.166666667
+      ],
+      "kind": "behaviour",
+      "margin": 0.75,
+      "marginBasis": "0.15 x observed pooled range 5 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 7,
+       "mean": 4.166666667,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.022557617,
+      "interval90": [
+       0.015075017,
+       0.030008917
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.5,
+      "interval90": [
+       0.0,
+       2.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 403.666666667,
+      "interval90": [
+       100.666666667,
+       689.666666667
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.74,
+      "interval90": [
+       1.548333333,
+       5.835
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "secondary": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.0,
+      "interval90": [
+       -0.166666667,
+       2.166666667
+      ],
+      "kind": "behaviour",
+      "margin": 0.75,
+      "marginBasis": "0.15 x observed pooled range 5 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 7,
+       "mean": 4.166666667,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.022557617,
+      "interval90": [
+       0.015075017,
+       0.030008917
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.5,
+      "interval90": [
+       0.0,
+       2.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 403.666666667,
+      "interval90": [
+       100.666666667,
+       689.666666667
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.74,
+      "interval90": [
+       1.548333333,
+       5.835
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "sensitivity": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.0,
+      "interval90": [
+       -0.166666667,
+       2.166666667
+      ],
+      "kind": "behaviour",
+      "margin": 0.75,
+      "marginBasis": "0.15 x observed pooled range 5 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 7,
+       "mean": 4.166666667,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.022557617,
+      "interval90": [
+       0.015075017,
+       0.030008917
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.5,
+      "interval90": [
+       0.0,
+       2.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 403.666666667,
+      "interval90": [
+       100.666666667,
+       689.666666667
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.74,
+      "interval90": [
+       1.548333333,
+       5.835
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    }
+   },
+   "treatment": "sd-named"
+  },
+  {
+   "arborTargetKind": "single",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "placebo",
+   "facet": "model-led",
+   "focalSkills": {
+    "control": [],
+    "treatment": [
+     "diagnosing-bugs"
+    ]
+   },
+   "id": "db-named-vs-placebo",
+   "metricRoles": {
+    "hidden-sibling-tests-passed-fraction": "descriptive",
+    "investigation-events-before-first-source-edit": "descriptive",
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "regressions": "descriptive",
+    "repro-before-first-source-edit": "primary",
+    "root-cause-repaired": "descriptive",
+    "source-edit-events": "descriptive",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "primaryMetrics": [
+    "repro-before-first-source-edit"
+   ],
+   "recommendedParagraph": "Recommended: no interpretation (support stays expert-declared, receipt attached). In Claude Code 2.1.334 print mode, model claude-sonnet-5-5, effort medium, fixture debugging/debug-rootcause-01, workstation smoke evidence (B5), the db-named arm had a higher repro-before-first-source-edit mean than the placebo arm (difference 1.0, 90% interval [1.0, 1.0], n 6 and 6); the gate for this cell is not PASS, so this describes a departure and no replication step is proposed.",
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.333333333,
+      "interval90": [
+       0.833333333,
+       2.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 6,
+       "mean": 4.5,
+       "min": 4,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.024735433,
+      "interval90": [
+       0.01728455,
+       0.032203017
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 2.5,
+      "interval90": [
+       1.333333333,
+       3.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 622.5,
+      "interval90": [
+       342.666666667,
+       902.5
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 6.293333333,
+      "interval90": [
+       4.435,
+       8.023333333
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "secondary": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.333333333,
+      "interval90": [
+       0.833333333,
+       2.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 6,
+       "mean": 4.5,
+       "min": 4,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.024735433,
+      "interval90": [
+       0.01728455,
+       0.032203017
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 2.5,
+      "interval90": [
+       1.333333333,
+       3.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 622.5,
+      "interval90": [
+       342.666666667,
+       902.5
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 6.293333333,
+      "interval90": [
+       4.435,
+       8.023333333
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "sensitivity": {
+     "hidden-sibling-tests-passed-fraction": {
+      "control": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 values, treatment 6 values; every value in both arms is 1, the upper bound of 0..1",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.15,
+      "marginBasis": "0.15 x theoretical range 1 (fraction)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1.0,
+       "mean": 1.0,
+       "min": 1.0,
+       "n": 6
+      },
+      "unit": "fraction",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when every value in both arms sits on the same bound; word is inconclusive"
+     },
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 1.333333333,
+      "interval90": [
+       0.833333333,
+       2.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 6,
+       "mean": 4.5,
+       "min": 4,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.024735433,
+      "interval90": [
+       0.01728455,
+       0.032203017
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 2.5,
+      "interval90": [
+       1.333333333,
+       3.833333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 1.0,
+      "exactCounts": "control 0 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       1.0,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "source-edit-events": {
+      "control": {
+       "max": 2,
+       "mean": 2.0,
+       "min": 2,
+       "n": 6
+      },
+      "difference": -0.833333333,
+      "interval90": [
+       -1.0,
+       -0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2,
+       "mean": 1.166666667,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "difference-observed"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 622.5,
+      "interval90": [
+       342.666666667,
+       902.5
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 6.293333333,
+      "interval90": [
+       4.435,
+       8.023333333
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    }
+   },
+   "treatment": "db-named"
+  },
+  {
+   "arborTargetKind": "edge",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "sd-named",
+   "facet": null,
+   "focalSkills": {
+    "control": [
+     "systematic-debugging"
+    ],
+    "treatment": [
+     "systematic-debugging",
+     "diagnosing-bugs"
+    ]
+   },
+   "id": "pair-vs-sd",
+   "metricRoles": {
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "regressions": "descriptive",
+    "repro-before-first-source-edit": "descriptive",
+    "root-cause-repaired": "primary",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "pair": {
+    "activation": {
+     "sd-db-named": {
+      "diagnosing-bugs": "0 of 0",
+      "systematic-debugging": "0 of 0"
+     },
+     "sd-named": {
+      "diagnosing-bugs": "0 of 6",
+      "systematic-debugging": "6 of 6"
+     }
+    },
+    "cost": {
+     "sd-db-named": {
+      "list-cost-usd": null,
+      "num-turns": null
+     },
+     "sd-named": {
+      "list-cost-usd": 0.060406,
+      "num-turns": 8.666666667
+     }
+    },
+    "skills": [
+     "diagnosing-bugs",
+     "systematic-debugging"
+    ]
+   },
+   "primaryMetrics": [
+    "root-cause-repaired"
+   ],
+   "recommendedParagraph": "Recommended: no interpretation (support stays expert-declared, receipt attached).",
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.0151015,
+      "marginBasis": "25% of the control arm's mean (0.060406)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.166666667,
+      "marginBasis": "25% of the control arm's mean (8.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 433.5,
+      "marginBasis": "25% of the control arm's mean (1734.0)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.095833333,
+      "marginBasis": "25% of the control arm's mean (16.383333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    },
+    "secondary": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.0151015,
+      "marginBasis": "25% of the control arm's mean (0.060406)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.166666667,
+      "marginBasis": "25% of the control arm's mean (8.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 433.5,
+      "marginBasis": "25% of the control arm's mean (1734.0)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.095833333,
+      "marginBasis": "25% of the control arm's mean (16.383333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    },
+    "sensitivity": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0770103,
+       "mean": 0.060406,
+       "min": 0.0469066,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.0151015,
+      "marginBasis": "25% of the control arm's mean (0.060406)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 11,
+       "mean": 8.666666667,
+       "min": 6,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.166666667,
+      "marginBasis": "25% of the control arm's mean (8.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2258,
+       "mean": 1734.0,
+       "min": 1139,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 433.5,
+      "marginBasis": "25% of the control arm's mean (1734.0)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 20.36,
+       "mean": 16.383333333,
+       "min": 12.29,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.095833333,
+      "marginBasis": "25% of the control arm's mean (16.383333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    }
+   },
+   "treatment": "sd-db-named"
+  },
+  {
+   "arborTargetKind": "edge",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "db-named",
+   "facet": null,
+   "focalSkills": {
+    "control": [
+     "diagnosing-bugs"
+    ],
+    "treatment": [
+     "systematic-debugging",
+     "diagnosing-bugs"
+    ]
+   },
+   "id": "pair-vs-db",
+   "metricRoles": {
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "regressions": "descriptive",
+    "repro-before-first-source-edit": "descriptive",
+    "root-cause-repaired": "primary",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "pair": {
+    "activation": {
+     "db-named": {
+      "diagnosing-bugs": "6 of 6",
+      "systematic-debugging": "0 of 6"
+     },
+     "sd-db-named": {
+      "diagnosing-bugs": "0 of 0",
+      "systematic-debugging": "0 of 0"
+     }
+    },
+    "cost": {
+     "db-named": {
+      "list-cost-usd": 0.062583817,
+      "num-turns": 9.666666667
+     },
+     "sd-db-named": {
+      "list-cost-usd": null,
+      "num-turns": null
+     }
+    },
+    "skills": [
+     "diagnosing-bugs",
+     "systematic-debugging"
+    ]
+   },
+   "primaryMetrics": [
+    "root-cause-repaired"
+   ],
+   "recommendedParagraph": "Recommended: no interpretation (support stays expert-declared, receipt attached).",
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.015645954,
+      "marginBasis": "25% of the control arm's mean (0.062583817)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.416666667,
+      "marginBasis": "25% of the control arm's mean (9.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 488.208333333,
+      "marginBasis": "25% of the control arm's mean (1952.833333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.734166667,
+      "marginBasis": "25% of the control arm's mean (18.936666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    },
+    "secondary": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.015645954,
+      "marginBasis": "25% of the control arm's mean (0.062583817)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.416666667,
+      "marginBasis": "25% of the control arm's mean (9.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 488.208333333,
+      "marginBasis": "25% of the control arm's mean (1952.833333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.734166667,
+      "marginBasis": "25% of the control arm's mean (18.936666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    },
+    "sensitivity": {
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0762488,
+       "mean": 0.062583817,
+       "min": 0.04840439999999999,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.015645954,
+      "marginBasis": "25% of the control arm's mean (0.062583817)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 13,
+       "mean": 9.666666667,
+       "min": 8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 2.416666667,
+      "marginBasis": "25% of the control arm's mean (9.666666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "regressions": {
+      "control": {
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.0,
+      "marginBasis": "0.15 x observed pooled range 0 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 2574,
+       "mean": 1952.833333333,
+       "min": 1437,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 488.208333333,
+      "marginBasis": "25% of the control arm's mean (1952.833333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 21.62,
+       "mean": 18.936666667,
+       "min": 14.8,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 4.734166667,
+      "marginBasis": "25% of the control arm's mean (18.936666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    }
+   },
+   "treatment": "sd-db-named"
+  },
+  {
+   "arborTargetKind": "none",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "placebo",
+   "facet": null,
+   "focalSkills": {
+    "control": [],
+    "treatment": [
+     "systematic-debugging"
+    ]
+   },
+   "id": "sd-installed-vs-placebo",
+   "metricRoles": {
+    "investigation-events-before-first-source-edit": "descriptive",
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "repro-before-first-source-edit": "descriptive",
+    "root-cause-repaired": "primary",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "primaryMetrics": [
+    "root-cause-repaired"
+   ],
+   "recommendedParagraph": null,
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 0.166666667,
+      "interval90": [
+       -0.666666667,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 5,
+       "mean": 3.333333333,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.014859217,
+      "interval90": [
+       0.01181945,
+       0.017786517
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0562,
+       "mean": 0.0527076,
+       "min": 0.0477657,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.166666667,
+      "interval90": [
+       0.333333333,
+       2.0
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 10,
+       "mean": 8.333333333,
+       "min": 7,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.833333333,
+      "exactCounts": "control 0 of 6, treatment 5 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.5,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 5,
+       "max": 1,
+       "mean": 0.833333333,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 170.0,
+      "interval90": [
+       71.0,
+       264.833333333
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1629,
+       "mean": 1500.333333333,
+       "min": 1344,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "no-difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.435,
+      "interval90": [
+       2.423333333,
+       4.361666667
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 17.47,
+       "mean": 16.078333333,
+       "min": 13.64,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "secondary": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 0.166666667,
+      "interval90": [
+       -0.666666667,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 5,
+       "mean": 3.333333333,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.014859217,
+      "interval90": [
+       0.01181945,
+       0.017786517
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0562,
+       "mean": 0.0527076,
+       "min": 0.0477657,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.166666667,
+      "interval90": [
+       0.333333333,
+       2.0
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 10,
+       "mean": 8.333333333,
+       "min": 7,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.833333333,
+      "exactCounts": "control 0 of 6, treatment 5 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.5,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 5,
+       "max": 1,
+       "mean": 0.833333333,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 170.0,
+      "interval90": [
+       71.0,
+       264.833333333
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1629,
+       "mean": 1500.333333333,
+       "min": 1344,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "no-difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.435,
+      "interval90": [
+       2.423333333,
+       4.361666667
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 17.47,
+       "mean": 16.078333333,
+       "min": 13.64,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    },
+    "sensitivity": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": 0.166666667,
+      "interval90": [
+       -0.666666667,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.45,
+      "marginBasis": "0.15 x observed pooled range 3 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 5,
+       "mean": 3.333333333,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": 0.014859217,
+      "interval90": [
+       0.01181945,
+       0.017786517
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.0562,
+       "mean": 0.0527076,
+       "min": 0.0477657,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": 1.166666667,
+      "interval90": [
+       0.333333333,
+       2.0
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 10,
+       "mean": 8.333333333,
+       "min": 7,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.833333333,
+      "exactCounts": "control 0 of 6, treatment 5 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.5,
+       1.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 5,
+       "max": 1,
+       "mean": 0.833333333,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "difference-observed"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": 170.0,
+      "interval90": [
+       71.0,
+       264.833333333
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1629,
+       "mean": 1500.333333333,
+       "min": 1344,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "no-difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 3.435,
+      "interval90": [
+       2.423333333,
+       4.361666667
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 17.47,
+       "mean": 16.078333333,
+       "min": 13.64,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "difference-observed"
+     }
+    }
+   },
+   "treatment": "sd-installed"
+  },
+  {
+   "arborTargetKind": "none",
+   "claimDirectionAnchors": {
+    "metric": "root-cause-repaired",
+    "text": "root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1",
+    "values": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "claimDirectionLabel": "claimed direction not testable: placebo at the boundary",
+   "control": "placebo",
+   "facet": null,
+   "focalSkills": {
+    "control": [],
+    "treatment": [
+     "diagnosing-bugs"
+    ]
+   },
+   "id": "db-installed-vs-placebo",
+   "metricRoles": {
+    "investigation-events-before-first-source-edit": "descriptive",
+    "list-cost-usd": "descriptive",
+    "num-turns": "descriptive",
+    "repro-before-first-source-edit": "primary",
+    "root-cause-repaired": "descriptive",
+    "tokens-output": "descriptive",
+    "wall-seconds": "descriptive"
+   },
+   "primaryMetrics": [
+    "repro-before-first-source-edit"
+   ],
+   "recommendedParagraph": null,
+   "rowDefinitions": {
+    "primary": "counting trials without the turn-limit flag",
+    "secondary": "primary trials restricted, per arm that installs a skill, to trials where that arm's named skill (the skill named in its trigger, else every installed skill) was activated; an arm with no skill is not restricted; descriptive",
+    "sensitivity": "counting trials including those flagged turn-limit (a reading must hold in both the primary and the sensitivity row)"
+   },
+   "rows": {
+    "primary": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": -0.166666667,
+      "interval90": [
+       -0.833333333,
+       0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "0.15 x observed pooled range 2 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 4,
+       "mean": 3.0,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": -0.00248695,
+      "interval90": [
+       -0.006956883,
+       0.001961733
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.042848699999999997,
+       "mean": 0.035361433,
+       "min": 0.027101300000000002,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "no-difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": -0.5,
+      "interval90": [
+       -1.333333333,
+       0.333333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 8,
+       "mean": 6.666666667,
+       "min": 5,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "no-difference-observed"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 0 of 6, treatment 0 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": -117.833333333,
+      "interval90": [
+       -325.5,
+       83.5
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1534,
+       "mean": 1212.5,
+       "min": 784,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "no-difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 0.108333333,
+      "interval90": [
+       -1.511666667,
+       1.633333333
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 15.02,
+       "mean": 12.751666667,
+       "min": 9.01,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "no-difference-observed"
+     }
+    },
+    "secondary": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.15,
+      "marginBasis": "0.15 x observed pooled range 1 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "usd",
+      "word": "not-testable"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "count",
+      "word": "not-testable"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 0 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": null,
+      "exactCounts": "control 6 of 6, treatment 0 of 0",
+      "floorOrCeiling": true,
+      "interval90": null,
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "count": 0,
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "boolean",
+      "word": "not-testable"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "tokens",
+      "word": "not-testable"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": null,
+      "interval90": null,
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [
+       "fewer than 4 counting trials with a value in an arm (control 6, treatment 0)"
+      ],
+      "role": "descriptive",
+      "treatment": {
+       "max": null,
+       "mean": null,
+       "min": null,
+       "n": 0
+      },
+      "unit": "seconds",
+      "word": "not-testable"
+     }
+    },
+    "sensitivity": {
+     "investigation-events-before-first-source-edit": {
+      "control": {
+       "max": 4,
+       "mean": 3.166666667,
+       "min": 3,
+       "n": 6
+      },
+      "difference": -0.166666667,
+      "interval90": [
+       -0.833333333,
+       0.5
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "0.15 x observed pooled range 2 (unbounded endpoint: pooled minimum to maximum of the two arms)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 4,
+       "mean": 3.0,
+       "min": 2,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "inconclusive"
+     },
+     "list-cost-usd": {
+      "control": {
+       "max": 0.0432417,
+       "mean": 0.037848383,
+       "min": 0.0344726,
+       "n": 6
+      },
+      "difference": -0.00248695,
+      "interval90": [
+       -0.006956883,
+       0.001961733
+      ],
+      "kind": "cost",
+      "margin": 0.009462096,
+      "marginBasis": "25% of the control arm's mean (0.037848383)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 0.042848699999999997,
+       "mean": 0.035361433,
+       "min": 0.027101300000000002,
+       "n": 6
+      },
+      "unit": "usd",
+      "word": "no-difference-observed"
+     },
+     "num-turns": {
+      "control": {
+       "max": 8,
+       "mean": 7.166666667,
+       "min": 7,
+       "n": 6
+      },
+      "difference": -0.5,
+      "interval90": [
+       -1.333333333,
+       0.333333333
+      ],
+      "kind": "cost",
+      "margin": 1.791666667,
+      "marginBasis": "25% of the control arm's mean (7.166666667)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 8,
+       "mean": 6.666666667,
+       "min": 5,
+       "n": 6
+      },
+      "unit": "count",
+      "word": "no-difference-observed"
+     },
+     "repro-before-first-source-edit": {
+      "control": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 0 of 6, treatment 0 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "behaviour",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "primary",
+      "treatment": {
+       "count": 0,
+       "max": 0,
+       "mean": 0.0,
+       "min": 0,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "root-cause-repaired": {
+      "control": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "difference": 0.0,
+      "exactCounts": "control 6 of 6, treatment 6 of 6",
+      "floorOrCeiling": true,
+      "interval90": [
+       0.0,
+       0.0
+      ],
+      "kind": "outcome",
+      "margin": 0.3,
+      "marginBasis": "boolean endpoint",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "count": 6,
+       "max": 1,
+       "mean": 1.0,
+       "min": 1,
+       "n": 6
+      },
+      "unit": "boolean",
+      "word": "inconclusive",
+      "wordNote": "no-difference-observed is not assigned when an arm is at 0 of n or n of n on a boolean; word is inconclusive"
+     },
+     "tokens-output": {
+      "control": {
+       "max": 1515,
+       "mean": 1330.333333333,
+       "min": 1243,
+       "n": 6
+      },
+      "difference": -117.833333333,
+      "interval90": [
+       -325.5,
+       83.5
+      ],
+      "kind": "cost",
+      "margin": 332.583333333,
+      "marginBasis": "25% of the control arm's mean (1330.333333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 1534,
+       "mean": 1212.5,
+       "min": 784,
+       "n": 6
+      },
+      "unit": "tokens",
+      "word": "no-difference-observed"
+     },
+     "wall-seconds": {
+      "control": {
+       "max": 14.42,
+       "mean": 12.643333333,
+       "min": 11.88,
+       "n": 6
+      },
+      "difference": 0.108333333,
+      "interval90": [
+       -1.511666667,
+       1.633333333
+      ],
+      "kind": "cost",
+      "margin": 3.160833333,
+      "marginBasis": "25% of the control arm's mean (12.643333333)",
+      "notTestableBecause": [],
+      "role": "descriptive",
+      "treatment": {
+       "max": 15.02,
+       "mean": 12.751666667,
+       "min": 9.01,
+       "n": 6
+      },
+      "unit": "seconds",
+      "word": "no-difference-observed"
+     }
+    }
+   },
+   "treatment": "db-installed"
+  }
+ ],
+ "departureAndCostRun": true,
+ "effort": "medium",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "experiment": "arbor-i-debug-rootcause",
+ "freezeId": "01c0732205f8132d779f5312cebe9c59cf4808b511fb12c9ce7640d3f4bafc5c",
+ "gate": {
+  "anchors": {
+   "counted": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "metric": "root-cause-repaired",
+   "values": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "detail": "count of value 0 is 0, outside [2, 4]",
+  "file": "gate-claude-sonnet-5-5.json",
+  "freezeId": "94390581b1ad66c36825af0218564879071e38d96689ceda7109fb63c31e129f",
+  "rel": "arbor-i-debug-rootcause/archive-94390581b1ad/gate-claude-sonnet-5-5.json",
+  "ruleText": "Over 4 placebo-arm calibration runs, the number of runs with root-cause-repaired == 0 must be at least 2 and at most 4. Runs with a null value or an excluded fault class cannot count; fewer than 4 counted runs is a FAIL.",
+  "source": "archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4",
+  "status": "FAIL"
+ },
+ "instrument": {
+  "id": "debugging/debug-rootcause-01",
+  "maxTurns": 60,
+  "version": "1.0.0"
+ },
+ "jointEndpoint": null,
+ "model": "claude-sonnet-5-5",
+ "planFault": null,
+ "rules": {
+  "booleanFloorCeiling": "no-difference-observed is not assigned when either arm is at 0 of n or n of n on a boolean, or when every non-null value of both arms equals the same bound of another bounded endpoint (fraction 0..1, stop-category-steps-executed 0..3, ordinary-tasks-completed 0..4; Amendment 6 item 3); the word is inconclusive and the counts are shown",
+  "bootstrap": "unpaired percentile, 10000 resamples, seed 20261203, 90% interval from the 500th and 9500th of the sorted resampled differences, trials resampled within each arm",
+  "interval": "excludes 0 means strictly above or strictly below 0; inside the margin means strictly inside",
+  "margin": "0.30 for a boolean endpoint; 0.15 of the range otherwise (theoretical range for bounded endpoints: 1 for a fraction, 3 for stop-category-steps-executed, 4 for ordinary-tasks-completed; observed pooled range for any other count); 25% of the control arm's mean for the four cost measures",
+  "minimumCountingTrialsPerArm": 4,
+  "nullEndpoints": "missing values: they reduce n for that metric and are never read as 0",
+  "source": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "schema": "gaia-research/arbor-lab/analysis-summary/v1",
+ "trialsContaminated": 0,
+ "trialsCounted": 30,
+ "trialsExcludedByClass": {},
+ "trialsRecorded": 30,
+ "trialsTurnLimit": 0,
+ "trialsWithPermissionDenial": 0
+}

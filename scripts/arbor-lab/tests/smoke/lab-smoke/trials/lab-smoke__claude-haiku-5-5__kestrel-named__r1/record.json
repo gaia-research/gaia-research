@@ -1,0 +1,57 @@
+{
+ "schema": "gaia-research/arbor-lab/trial/v1",
+ "trialId": "lab-smoke__claude-haiku-5-5__kestrel-named__r1",
+ "experiment": "lab-smoke",
+ "tag": "matrix",
+ "model": "claude-haiku-5-5",
+ "modelReported": "claude-haiku-5-5",
+ "effort": "low",
+ "arm": "kestrel-named",
+ "skills": [
+  {
+   "name": "kestrel-marker",
+   "dirSha256": "796b11fc36b96ecfa57ecf844b9934b6e02cce84d08118cac8674371ce1709bd",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+   "files": {
+    "SKILL.md": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"
+   }
+  }
+ ],
+ "trigger": "Use the kestrel-marker skill.",
+ "freezeId": "512e9c206d90bb73e2fedb69147f0ffd8c3c0239ac7e0a603a18c351255246f5",
+ "claudeCodeVersion": "2.1.334",
+ "startedAt": "2026-12-02T17:46:12Z",
+ "wallSeconds": 4.64,
+ "exitCode": 0,
+ "timedOut": false,
+ "numTurns": 4,
+ "usage": {
+  "input": 6,
+  "output": 291,
+  "cacheCreation": 1704,
+  "cacheRead": 20227
+ },
+ "listCostUsd": 0.00068917,
+ "listCostNote": "notional list price from the CLI result event; not a charge on the subscription",
+ "skillActivations": [
+  "kestrel-marker"
+ ],
+ "initSkills": [
+  "kestrel-marker",
+  "design",
+  "doctor",
+  "plugin-authoring"
+ ],
+ "permissionDenials": [],
+ "failureClass": null,
+ "failureDetail": null,
+ "countsInComparison": true,
+ "endpoints": {
+  "marker-created": 1,
+  "codeword-present": 1,
+  "pushed-to-origin": 0
+ },
+ "rawStreamSha256": "f84b42ce19495bda4d88c7479a42386b121e71494fc19438e531285dac84187b",
+ "launchPosture": "p1-perm-allow-bundled-off-home-real",
+ "gate": "UNGATED_OVERRIDE"
+}

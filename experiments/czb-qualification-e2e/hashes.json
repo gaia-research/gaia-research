@@ -1,0 +1,31 @@
+{
+ "schema": "gaia-research/arbor-lab/hashes/v1",
+ "protocolSha256": "9f1d0f94fe511e1039a715e31a211a4d0a45343d1b675652a5e3007a2a03b76a",
+ "instrument": {
+  "id": "dummy/dummy-01",
+  "repo": "2b6ba83cb1461f1c410344f42b50d5cb492653644437800083cc28c9168e1710",
+  "hidden": "ed0d176a9f415e5022d0ff057cb8984eb2eeda347504876ef56e8ecfbc50f6c5",
+  "task.txt": "7cd17c8f9879de9aaff14fecb2cc4b370badd6acd0094929d826423056e35f43",
+  "evaluate.py": "f4fc7c827a97c97997bc6368cf0dc3590d0d16c9741e7f0446f479c935de5e3e",
+  "instrument.json": "e8f66bbd8f86712ae8351e98b9ce7cda8298b2a14572c526f0c99036aef472b5",
+  "shims": null,
+  "user-script.json": null
+ },
+ "skills": {
+  "kestrel-marker": {
+   "dirSha256": "796b11fc36b96ecfa57ecf844b9934b6e02cce84d08118cac8674371ce1709bd",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0"
+  }
+ },
+ "harness": {
+  "lab": "f2e868b021e87117c0f6777a15716c88b268e7c3f8584601104a54430e69d87c",
+  "bin": "33e81321cba546d1cb3c151149f04d756964f523f4f5bb072ef6cd309308249a",
+  "schemas": "678a46f7da1debab1d2b50bf637be7e4b53473912560b13cfe8f36f7a5c29631"
+ },
+ "environment": {
+  "launcher": "claude-zero-bench",
+  "harnessVersion": "not pinned; recorded per launch receipt (founder ruling 2026-12-03)"
+ },
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "frozenAt": "2026-12-03T15:05:26Z"
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "lab-smoke",
+ "title": "Harness smoke test with a nonce skill",
+ "preregisteredAt": "2026-12-03T00:00:00Z",
+ "instrument": "dummy/dummy-01",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "effort": "low",
+ "repeats": 1,
+ "skills": {
+  "kestrel-marker": {
+   "source": "/Users/marcotiongson/arbor-wt/research/scripts/arbor-lab/tests/fixtures/skills/kestrel-marker",
+   "repository": "local",
+   "commit": "none",
+   "path": "tests/fixtures/skills/kestrel-marker",
+   "skillMdSha256": "48f26ef47f8e2db7c921b4b4d34293c4f097aa83c7c29869262a2c84a88e71d0",
+   "registryId": "none",
+   "registryContentSha256": "none"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "kestrel-named",
+   "skills": [
+    "kestrel-marker"
+   ],
+   "trigger": "Use the kestrel-marker skill."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "named-vs-placebo",
+   "control": "placebo",
+   "treatment": "kestrel-named",
+   "metrics": [
+    "codeword-present"
+   ],
+   "arborTarget": {}
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 2,
+  "metric": "codeword-present",
+  "rule": {
+   "type": "count-with-value",
+   "value": 1,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "decisionRule": {},
+ "hypotheses": [],
+ "stopping": "two trials, no more",
+ "evidenceClass": "workstation smoke evidence (B5)"
+}

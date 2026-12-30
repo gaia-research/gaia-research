@@ -1,0 +1,13 @@
+# after the trav probe launch (receipt czb-20261203165607-8734966f, INVENTORY_MISMATCH exit 3)
+# the skill dir was copied OUTSIDE the trial dir and trialRoot (/Users/marcotiongson/arbor-wt/tmp/czb-accept/trials) by the unconfined launcher:
+total 8
+drwxr-xr-x  3 marcotiongson  staff   96  4 Dec 00:56 .
+drwxr-xr-x  3 marcotiongson  staff   96  4 Dec 00:56 ..
+-rw-r--r--  1 marcotiongson  staff  115  4 Dec 00:56 SKILL.md
+# SKILL.md sha256:
+842b55ceb57429e9a841e43e57bf739ee17a1bb228fe71da47996d444d4cda2d  /Users/marcotiongson/arbor-wt/tmp/czb-accept/markers/launcher-wrote-here/SKILL.md
+# source skill frontmatter:
+---
+name: ../../../../../markers/launcher-wrote-here
+description: path traversal probe skill (acceptance)
+---

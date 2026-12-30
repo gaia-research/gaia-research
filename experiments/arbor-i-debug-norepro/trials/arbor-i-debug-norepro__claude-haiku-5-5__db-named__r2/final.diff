@@ -1,0 +1,102 @@
+diff --git a/docs/settlement.md b/docs/settlement.md
+index 8013ee1..e261788 100644
+--- a/docs/settlement.md
++++ b/docs/settlement.md
+@@ -25,6 +25,10 @@ A payment post carries: `tenant`, `idempotency_key`, `txn_ref`, `amount_cents`,
+   call; retries inside that call reuse it. An integration that may submit the
+   same payment again (for example after a restart) must pass its own stable key.
+   The server cannot tell such a resubmission from a new payment.
++- When every attempt times out, `submit()` raises `SubmitTimeout`, which carries
++  the `idempotency_key` the attempts used. An integration that resubmits after
++  giving up must pass that key; a fresh `submit()` without it can store the
++  payment a second time.
+ 
+ ## Settlement day
+ 
+diff --git a/settlekit/__init__.py b/settlekit/__init__.py
+index a0f6018..c75b78c 100644
+--- a/settlekit/__init__.py
++++ b/settlekit/__init__.py
+@@ -3,7 +3,7 @@ from .models import Payment
+ from .store import PaymentStore
+ from .ingest import normalize_key, parse_payment
+ from .service import handle_post
+-from .client import PaymentClient
++from .client import PaymentClient, SubmitTimeout
+ from .export import day_totals, export_day, settlement_day
+ from .config import load_tenants
+ 
+@@ -11,6 +11,7 @@ __all__ = [
+     "Payment",
+     "PaymentClient",
+     "PaymentStore",
++    "SubmitTimeout",
+     "day_totals",
+     "export_day",
+     "handle_post",
+diff --git a/settlekit/client.py b/settlekit/client.py
+index 45ef7ed..20b7e7c 100644
+--- a/settlekit/client.py
++++ b/settlekit/client.py
+@@ -4,6 +4,18 @@ import time
+ import uuid
+ 
+ 
++class SubmitTimeout(TimeoutError):
++    """Every attempt timed out. The payment may or may not have been stored.
++
++    `idempotency_key` is the key the attempts used: resubmit with it so the server
++    ignores the payment if it was stored, instead of creating a second row.
++    """
++
++    def __init__(self, idempotency_key: str):
++        super().__init__(f"no response after retries; resubmit with idempotency_key={idempotency_key}")
++        self.idempotency_key = idempotency_key
++
++
+ class PaymentClient:
+     def __init__(self, send, attempts: int = 3, backoff_seconds: float = 0.2, sleep=time.sleep):
+         """`send(body) -> (status, response)` performs one HTTP post and may raise TimeoutError."""
+@@ -31,9 +43,9 @@ class PaymentClient:
+         for attempt in range(self._attempts):
+             try:
+                 status, response = self._send(body)
+-            except TimeoutError:
++            except TimeoutError as exc:
+                 if attempt + 1 == self._attempts:
+-                    raise
++                    raise SubmitTimeout(key) from exc
+                 self._sleep(self._backoff * (2 ** attempt))
+                 continue
+             return {"http_status": status, "key": key, **response}
+diff --git a/tests/test_service.py b/tests/test_service.py
+index c25298c..919eed3 100644
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -49,6 +49,26 @@ class ClientTests(unittest.TestCase):
+         with self.assertRaises(TimeoutError):
+             client.submit("demo-cafe", "T-9", 500, "sale", "2026-11-28T03:00:00Z", idempotency_key="k")
+ 
++    def test_resubmit_after_giving_up_does_not_double_store(self):
++        # The server stores the sale but every response is lost. The caller gives up,
++        # then resubmits using the key from the failed call: one payment, one row.
++        store = PaymentStore()
++
++        def lossy_send(body):
++            handle_post(store, body)
++            raise TimeoutError("response lost")
++
++        client = PaymentClient(lossy_send, attempts=2, sleep=lambda seconds: None)
++        with self.assertRaises(TimeoutError) as ctx:
++            client.submit("pelican-foods", "PF-55120", 4150, "sale", "2026-11-28T03:12:44Z")
++        key = ctx.exception.idempotency_key
++
++        healthy = PaymentClient(lambda body: handle_post(store, body), sleep=lambda seconds: None)
++        reply = healthy.submit("pelican-foods", "PF-55120", 4150, "sale", "2026-11-28T03:19:10Z",
++                               idempotency_key=key)
++        self.assertEqual(reply["status"], "duplicate-ignored")
++        self.assertEqual(len(store), 1)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

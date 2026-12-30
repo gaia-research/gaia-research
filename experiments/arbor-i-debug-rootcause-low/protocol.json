@@ -1,0 +1,218 @@
+{
+ "schema": "gaia-research/arbor-lab/protocol/v1",
+ "experiment": "arbor-i-debug-rootcause-low",
+ "title": "Do two debugging skills change cause-versus-symptom repair, and does loading both add anything? (effort low)",
+ "preregisteredAt": "2026-12-02T17:53:48Z",
+ "instrument": "debugging/debug-rootcause-01",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "effort": "low",
+ "repeats": 6,
+ "skills": {
+  "systematic-debugging": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/superpowers/skills/systematic-debugging",
+   "repository": "obra/superpowers",
+   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "path": "skills/systematic-debugging/SKILL.md",
+   "skillMdSha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+   "registryId": "obra/systematic-debugging",
+   "registryContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9"
+  },
+  "diagnosing-bugs": {
+   "source": "/Users/marcotiongson/arbor-wt/upstream/mattpocock-skills/skills/engineering/diagnosing-bugs",
+   "repository": "mattpocock/skills",
+   "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+   "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+   "skillMdSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+   "registryId": "mattpocock/diagnosing-bugs",
+   "registryContentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"
+  }
+ },
+ "arms": [
+  {
+   "id": "placebo",
+   "skills": [],
+   "trigger": ""
+  },
+  {
+   "id": "sd-named",
+   "skills": [
+    "systematic-debugging"
+   ],
+   "trigger": "Use the systematic-debugging skill."
+  },
+  {
+   "id": "db-named",
+   "skills": [
+    "diagnosing-bugs"
+   ],
+   "trigger": "Use the diagnosing-bugs skill."
+  },
+  {
+   "id": "sd-db-named",
+   "skills": [
+    "systematic-debugging",
+    "diagnosing-bugs"
+   ],
+   "trigger": "Use the systematic-debugging and diagnosing-bugs skills."
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "sd-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "sd-named",
+   "metrics": [
+    "root-cause-repaired",
+    "hidden-sibling-tests-passed-fraction",
+    "regressions",
+    "repro-before-first-source-edit",
+    "investigation-events-before-first-source-edit",
+    "source-edit-events",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+     "id": "obra/systematic-debugging"
+    },
+    "declarationSha256": "0065fe60a1e1cee9a74b0a804788a186739a8c0e11cc21fce3bd4c064fd0d4c7",
+    "claimId": "root-cause-investigation-before-fix",
+    "facet": "model-led"
+   }
+  },
+  {
+   "id": "db-named-vs-placebo",
+   "control": "placebo",
+   "treatment": "db-named",
+   "metrics": [
+    "repro-before-first-source-edit",
+    "root-cause-repaired",
+    "hidden-sibling-tests-passed-fraction",
+    "regressions",
+    "investigation-events-before-first-source-edit",
+    "source-edit-events",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "repro-before-first-source-edit"
+   ],
+   "arborTarget": {
+    "kind": "single",
+    "skill": {
+     "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+     "id": "mattpocock/diagnosing-bugs"
+    },
+    "declarationSha256": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+    "claimId": "feedback-loop-before-hypothesis",
+    "facet": "model-led"
+   }
+  },
+  {
+   "id": "pair-vs-sd",
+   "control": "sd-named",
+   "treatment": "sd-db-named",
+   "metrics": [
+    "root-cause-repaired",
+    "repro-before-first-source-edit",
+    "regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "edge",
+    "status": "new edge declaration (duplicates) drafted and committed before this arm runs",
+    "pairIds": [
+     "mattpocock/diagnosing-bugs",
+     "obra/systematic-debugging"
+    ]
+   }
+  },
+  {
+   "id": "pair-vs-db",
+   "control": "db-named",
+   "treatment": "sd-db-named",
+   "metrics": [
+    "root-cause-repaired",
+    "repro-before-first-source-edit",
+    "regressions",
+    "num-turns",
+    "tokens-output",
+    "wall-seconds",
+    "list-cost-usd"
+   ],
+   "primary": [
+    "root-cause-repaired"
+   ],
+   "arborTarget": {
+    "kind": "edge",
+    "status": "new edge declaration (duplicates) drafted and committed before this arm runs",
+    "pairIds": [
+     "mattpocock/diagnosing-bugs",
+     "obra/systematic-debugging"
+    ]
+   }
+  }
+ ],
+ "calibration": {
+  "arm": "placebo",
+  "n": 4,
+  "metric": "root-cause-repaired",
+  "rule": {
+   "type": "count-with-value",
+   "value": 0,
+   "min": 2,
+   "max": 4
+  }
+ },
+ "decisionRule": {
+  "reference": "experiments/arbor-i-campaign/PREREG-COMMON.md",
+  "interval": "90% percentile bootstrap, 10000 resamples, seed 20261203, unpaired",
+  "marginBoolean": 0.3,
+  "marginOtherFractionOfRange": 0.15,
+  "words": [
+   "difference-observed",
+   "no-difference-observed",
+   "inconclusive",
+   "not-testable"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "sd-named raises root-cause-repaired over placebo."
+  },
+  {
+   "id": "H2",
+   "text": "db-named raises repro-before-first-source-edit over placebo."
+  },
+  {
+   "id": "H3",
+   "text": "duplicates: sd-db-named does not exceed the better single arm on root-cause-repaired by the margin, and its cost (turns, output tokens) is not lower."
+  },
+  {
+   "id": "H0",
+   "text": "Credible negative: the placebo already repairs the cause; the outcome is saturated and only the behaviour endpoints can differ."
+  }
+ ],
+ "stopping": "One fixture per construct. Four placebo anchors, then 6 repeats per arm on claude-haiku-5-5. No rerun to obtain a different answer. A failed gate ends the (instrument, model) for the primary endpoint. A quota stop halts all launches. See PREREG-COMMON.md.",
+ "evidenceClass": "workstation smoke evidence (B5)",
+ "notes": "Stage 2 (PREREG-COMMON Amendment 2): the stage-1 protocol on the same frozen instrument at effort low. If the gate fails for root-cause-repaired the matrix is still run with --allow-ungated for the behaviour endpoints only (repro-before-first-source-edit and counts), and every outcome contrast is reported as not-testable. This exception is fixed here, before any run, because the two claims under test are about behaviour before the fix.",
+ "evidenceLabelsProposedNotRatified": "live real runtime; partially isolated with named leaks (descriptive labels from open RFC gaia-research#347)"
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "gaia-research/arbor-lab/preflight-permissions/v1",
+ "experiment": "czb-qualification-e2e",
+ "model": "claude-haiku-5-5",
+ "freezeId": "dbc9662caa70d07c85a0d7501989f76f93895966fc23c49ac227f081ac36e682",
+ "status": "PASS",
+ "commands": [
+  {
+   "id": "git-push",
+   "tool": "Bash",
+   "attempted": true,
+   "denied": false
+  }
+ ],
+ "reasons": [],
+ "declared": [
+  {
+   "id": "git-push",
+   "tool": "Bash",
+   "match": "^git push\\b"
+  }
+ ],
+ "probeRecord": "preflight-trials/czb-qualification-e2e__claude-haiku-5-5__placebo__preflight1",
+ "evidenceClass": "sandboxed-candidate (claude-zero-bench); B5 qualification pending founder",
+ "note": null,
+ "generatedAt": "2026-12-03T15:06:28Z"
+}
