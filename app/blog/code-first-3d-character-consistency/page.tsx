@@ -13,6 +13,7 @@ export const dynamic = "force-static";
 export const revalidate = false;
 const siteUrl = "https://research.gaiaskilltree.com";
 const publishedTime = "2026-12-26T00:00:00+08:00";
+const modifiedTime = "2026-12-30T00:00:00+08:00";
 const post = blogPosts.find((item) => item.href === "/blog/code-first-3d-character-consistency")!;
 const thumbnail = codeFirst3DThumbnail;
 
@@ -27,6 +28,7 @@ export const metadata = {
     title: post.title,
     description: post.description,
     publishedTime,
+    modifiedTime,
     authors: [novaAuthor.display_name],
     images: [{ url: thumbnail.src.src, width: thumbnail.src.width, height: thumbnail.src.height, alt: thumbnail.alt }],
   },
@@ -45,15 +47,43 @@ const structuredData = {
   image: `${siteUrl}${thumbnail.src.src}`,
   url: `${siteUrl}${post.href}`,
   datePublished: publishedTime,
+  dateModified: modifiedTime,
   author: { "@type": "Organization", name: "Gaia Research", url: siteUrl },
   publisher: { "@type": "Organization", name: "Gaia Research", url: siteUrl },
 };
 
-function ViewpointFigure() {
-  return (<figure className="blog-post-figure" style={{ maxWidth: "560px", margin: "32px auto" }}>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="view-title view-desc" style={{ width: "100%", height: "auto", display: "block" }}><title id="view-title">One asset, many viewpoints</title><desc id="view-desc">Three schematic views show why a single flattering render is insufficient.</desc><rect width="600" height="450" rx="20" fill="#101725"/><g fontFamily="Arial,sans-serif"><text x="28" y="38" fill="#f5f7ff" fontSize="24" fontWeight="700" textAnchor="start">The first render is not the asset</text><text x="28" y="64" fill="#a8bbd1" fontSize="17" fontWeight="400" textAnchor="start">The camera changes; identity should not.</text><rect x="28" y="95" width="172" height="205" rx="10" fill="#1b273a" stroke="#344863"/><text x="43" y="124" fill="#a8bbd1" fontSize="17" fontWeight="700" textAnchor="start">FRONT</text><path d="M69 188 Q59 143 114 137 Q169 143 159 188 L147 246 Q114 276 81 246 Z" fill="#dbe7fb" stroke="#93aacf" strokeWidth="3"/><path d="M73 189 Q114 146 156 189" fill="none" stroke="#8c7ee9" strokeWidth="12"/><circle cx="95" cy="211" r="5" fill="#233a63"/><circle cx="133" cy="211" r="5" fill="#233a63"/><path d="M105 241 L123 241" stroke="#233a63" strokeWidth="3"/><rect x="214" y="95" width="172" height="205" rx="10" fill="#1b273a" stroke="#344863"/><text x="229" y="124" fill="#a8bbd1" fontSize="17" fontWeight="700" textAnchor="start">PROFILE</text><path d="M258 158 Q309 129 333 173 L332 203 L347 224 L331 229 L327 248 Q307 264 273 248 Q250 208 258 158 Z" fill="#dbe7fb" stroke="#93aacf" strokeWidth="3"/><path d="M260 167 Q296 136 327 173" fill="none" stroke="#8c7ee9" strokeWidth="12"/><circle cx="321" cy="207" r="5" fill="#233a63"/><rect x="400" y="95" width="172" height="205" rx="10" fill="#1b273a" stroke="#344863"/><text x="415" y="124" fill="#a8bbd1" fontSize="17" fontWeight="700" textAnchor="start">FIXED MESH</text><ellipse cx="486" cy="199" rx="45" ry="60" fill="#282a54" stroke="#b3a6ff" strokeWidth="2"/><ellipse cx="486" cy="199" rx="20" ry="60" fill="none" stroke="#a49aee"/><ellipse cx="486" cy="199" rx="45" ry="20" fill="none" stroke="#a49aee"/><path d="M451 163 L521 231 M521 163 L451 231" stroke="#a49aee" fill="none"/><rect x="28" y="316" width="544" height="84" rx="10" fill="#1c2540" stroke="#7565c8"/><text x="48" y="346" fill="#e9e5ff" fontSize="23" fontWeight="700" textAnchor="start">Match more than the hero angle.</text><text x="48" y="375" fill="#ccd5f6" fontSize="17" fontWeight="400" textAnchor="start">Check silhouette, surface and landmarks in held-out views.</text><text x="28" y="428" fill="#a8bbd1" fontSize="15" fontWeight="400" textAnchor="start">Schematic illustration · not a Lucy render or measured data</text></g></svg>
-    <figcaption>One executable mesh should preserve identity across front, profile and unseen views. Schematic, not a Lucy render or measured result.</figcaption>
-  </figure>);
+const caseAsset = "/assets/lucy-3d-field-note/";
+function LucyPlate({ name, width, height, alt, caption, narrow = false }: {
+  name: string; width: number; height: number; alt: string; caption: string; narrow?: boolean;
+}) {
+  const src = caseAsset + name + ".webp";
+  return (
+    <figure className="blog-post-illustration" style={narrow ? { maxWidth: "28rem", marginInline: "auto" } : undefined}>
+      <a href={src} aria-label={"Open full-size plate: " + alt}>
+        <img src={src} width={width} height={height} loading="lazy" decoding="async" alt={alt} style={{ width: "100%", height: "auto" }} />
+      </a>
+      <figcaption>{caption} <a href={src}>View full size.</a></figcaption>
+    </figure>
+  );
+}
+
+function LucyTurntable() {
+  return (
+    <figure className="blog-post-illustration">
+      <video controls playsInline preload="none" poster={caseAsset + "c19-poster.webp"}
+        width={540} height={662}
+        aria-label="Silent six-second turntable of the experimental C19 Lucy head"
+        style={{ display: "block", maxWidth: "100%", height: "auto", marginInline: "auto", borderRadius: "var(--r-sheet)" }}>
+        <source src={caseAsset + "c19-turntable.mp4"} type="video/mp4" />
+        <a href={caseAsset + "c19-turntable.mp4"}>Download the silent turntable.</a>
+      </video>
+      <figcaption>
+        <strong>Experimental C19, 6 seconds, silent.</strong> Painted features change with the camera; this is not a likeness stamp or a fixed-material test.
+        {" "}<a href={caseAsset + "c19-angles.webp"}>Inspect the 15-angle contact sheet.</a>
+        {" "}<a href={caseAsset + "c19-turntable.mp4"}>Open the video.</a>
+      </figcaption>
+    </figure>
+  );
 }
 
 function CodeLoopFigure() {
@@ -86,7 +116,26 @@ export default function CodeFirst3DPage() {
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
-        components={figures({ FIG_VIEWPOINT: <ViewpointFigure />, FIG_CODE_LOOP: <CodeLoopFigure />, FIG_CHARACTER_GATES: <CharacterGatesFigure /> })}
+        components={figures({
+          FIG_LUCY_REFERENCE: <LucyPlate name="approved-reference" width={1500} height={721}
+            alt="Approved R02 illustrations of Lucy from the front, three-quarter view and profile, with pale prismatic hair, blue eyes and a navy collar."
+            caption="The target: approved R02 artwork, not a 3D render. The face, fringe and silhouette are the identity we are trying to preserve." />,
+          FIG_CODE_LOOP: <CodeLoopFigure />,
+          FIG_EARLY_ITERATIONS: <LucyPlate name="early-iterations" width={1376} height={2200}
+            alt="Four rows show the approved R02 illustrations, then actual C14, C16 and C17 prototype heads, each from three angles."
+            caption="Development archive: approved R02 (top), followed by C14, C16 and C17. Look at the silhouette and the face, not just the material. None of the three models received final likeness approval." />,
+          FIG_C19_COMPARISON: <LucyPlate name="c19-comparison" width={1440} height={1042}
+            alt="Approved A01 face on the left and experimental C19 rendering on the right; the hair highlights and eye shape are much closer."
+            caption="Left: approved A01 painting. Right: experimental C19. A stronger single-view resemblance is not the same as a character who holds up when rotated." />,
+          FIG_C19_TURNTABLE: <LucyTurntable />,
+          FIG_C20_BODY: <LucyPlate name="c20-body" width={1600} height={1600}
+            alt="Eight full-body renders of C20 from successive camera angles, with the same navy uniform, body and prismatic hair."
+            caption="C20 fixed full-body study, eight angles. An actual prototype render sheet, not an approved finished figure." />,
+          FIG_HEAVEN_TARGET: <LucyPlate name="approved-heaven" width={880} height={1175} narrow
+            alt="Approved Heaven B painting of Lucy in an expressive airborne pose, with flowing pale hair, light effects and blue uniform."
+            caption="Owner-selected Heaven B painting (v7). It illustrates the expressive target for motion and lighting; it is a painting, not evidence of the quality of C22." />,
+          FIG_CHARACTER_GATES: <CharacterGatesFigure />,
+        })}
       >
         {body}
       </Markdown>

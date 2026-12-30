@@ -3381,6 +3381,164 @@
         "public/assets/code-first-3d-character-consistency-editorial-thumbnail.webp"
       ],
       "notes": "Original 1672×941 PNG SHA256 748c505dca15e5117a94298d06833cf9f75c47a9557943a6ccd8e9b5174d6d62; 1600×900 WebP quality 90, near-identical aspect-ratio resize. Founder explicitly accepted larger-than-standard Milim scale on Dec 29; no private character-development assets. Cover approval is not article publication approval."
+    },
+    {
+      "id": "lucy-3d-field-note-approved-reference",
+      "path": "assets/generated/lucy-3d-field-note/approved-reference.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Approved R02 artwork of Lucy, front, three-quarter and profile.",
+      "sha256": "6ae562a5f182dacc711a8f08391393326e4fb2587d859a0dae1d42b207e52e1f",
+      "bytes": 195760,
+      "dimensions": {
+        "width": 1500,
+        "height": 721
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/approved-reference.webp"
+      ],
+      "notes": "Approved R02 comparison board upper half (no alteration to underlying art); 2D reference, not a rendered asset. Source SHA-256 d56149ee5ba336e21c821d7c88e0dbb9309249b55c0ada7bc4c2532fc2f16da1; cropped at (0, 0, 1873, 900); WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-early-iterations",
+      "path": "assets/generated/lucy-3d-field-note/early-iterations.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Approved R02 drawings above three procedural modeling iterations C14, C16 and C17, in front, three-quarter and profile.",
+      "sha256": "cd3788b4b715b00da6c85e58b0ab0deac18923ef7565f52042774c61f1739f47",
+      "bytes": 442556,
+      "dimensions": {
+        "width": 1376,
+        "height": 2200
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/early-iterations.webp"
+      ],
+      "notes": "Historical comparison board, R02 above C14/C16/C17; no likeness stamp for the 3D candidates. Source SHA-256 eee629c8ae46843dddd56837b969fba5f8a2a00bda263ada768ae7af8262c418; WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-c19-comparison",
+      "path": "assets/generated/lucy-3d-field-note/c19-comparison.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Approved A01 portrait beside the experimental C19 rendering, showing near-frontal similarity and differences in fringe and face.",
+      "sha256": "51af01e4470c8528c8e56820dc41c1a843ab078ece7b1752e1b5f38f59929520",
+      "bytes": 220194,
+      "dimensions": {
+        "width": 1440,
+        "height": 1042
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/c19-comparison.webp"
+      ],
+      "notes": "C19 final A01 comparison board from December 26 checkpoint, source hash verified; experimental painted-view reconstruction. Source SHA-256 e75504c9f732f97c43853b7c5147a6f1a3667d8ed67e84dd8db82017a3176068; WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-c19-angles",
+      "path": "assets/generated/lucy-3d-field-note/c19-angles.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Fifteen camera angles of C19, showing front, side and rear views.",
+      "sha256": "b1a957f2d4eb021eaf8ad26136c930087f2b051d7e034d276706037677c39fe7",
+      "bytes": 296898,
+      "dimensions": {
+        "width": 1500,
+        "height": 1100
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/c19-angles.webp"
+      ],
+      "notes": "C19 final angles board from December 26 checkpoint, source hash verified; artwork changes with the camera; not a fixed texture or owner-approved likeness. Source SHA-256 5c1fa2f51667b0df767e35e3f5f64159b62ea21640c8bccd7246d5c8bc449995; WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-c20-body",
+      "path": "assets/generated/lucy-3d-field-note/c20-body.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Eight angles of the fixed full-body C20 candidate with navy uniform and lavender hair.",
+      "sha256": "22a2ed6867c2cf2fdba833501c82a919c8ef0180d8041dd96226400be1d21d42",
+      "bytes": 172750,
+      "dimensions": {
+        "width": 1600,
+        "height": 1600
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/c20-body.webp"
+      ],
+      "notes": "Historical C20 full-body turn sheet used in prior owner-only preview; unapproved 3D candidate. Source SHA-256 7c901026784d7680435ad24305f90c1a55a521776b642023dc74fe20a0c67efe; WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-approved-heaven",
+      "path": "assets/generated/lucy-3d-field-note/approved-heaven.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive; existing artwork, no new generation",
+      "alt": "Owner-selected Heaven painting of Lucy in an expressive airborne pose with luminous flowing hair.",
+      "sha256": "c4df21bce36bfb58b398d4519f50001595798f297bf0cacf968807cdb3a66278",
+      "bytes": 173788,
+      "dimensions": {
+        "width": 880,
+        "height": 1175
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/approved-heaven.webp"
+      ],
+      "notes": "V7 Heaven B selected painting; exact source hash checked against handoff manifest, original alpha preserved; approved as painting, not as 3D. Source SHA-256 2a991ec9f368805d85b0c6074a66a976584fbce488d2b076383c008edfe75854; WebP resize only."
+    },
+    {
+      "id": "lucy-3d-field-note-c19-poster",
+      "path": "assets/generated/lucy-3d-field-note/c19-poster.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive",
+      "alt": "First frame of the experimental C19 turntable.",
+      "sha256": "eb0316feda0fe75017d111b03f2482792ac62871c4fe8ce36f423f4cf722460c",
+      "bytes": 36470,
+      "dimensions": {
+        "width": 540,
+        "height": 662
+      },
+      "derivatives": [
+        "public/assets/lucy-3d-field-note/c19-poster.webp"
+      ],
+      "notes": "Frame extracted from the resized silent turntable; experimental, no likeness approval."
+    },
+    {
+      "id": "lucy-3d-field-note-c19-turntable",
+      "path": "public/assets/lucy-3d-field-note/c19-turntable.mp4",
+      "kind": "video",
+      "status": "candidate",
+      "sourceType": "source",
+      "license": "Gaia-owned editorial use authorized by owner Dec 30; draft preview, no production publication",
+      "credit": "Gaia Research / Lucy character-development archive",
+      "alt": "Six-second silent rotation of the experimental C19 head.",
+      "sha256": "47140e36ecc8710f01a63adcbe73efbbb9ececebad0f48836d11534eade43979",
+      "bytes": 525250,
+      "dimensions": {
+        "width": 540,
+        "height": 662
+      },
+      "derivatives": [],
+      "notes": "Original MP4 SHA-256 deda41b44fcd31344d89fb99ada329cce7a593c9f4655604c3ff48ca5032eaf4 verified against the Dec 26 manifest; H.264 downscale to 540×662, 6s, no audio, ffprobe verified. Image ledger dimension decoder does not support video. No new animation generated."
     }
   ]
 }

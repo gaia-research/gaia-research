@@ -244,7 +244,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "December 26, 2026",
     readTime: "8 min read",
     title: "From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?",
-    description: "Code-first 3D makes geometry reproducible and editable, but stylized character identity requires multi-view, rig, lighting and owner-review evidence.",
+    description: "We tried to bring Lucy into 3D with code, reconstructed meshes and painted hair. Actual renders and a turntable show why reproducible geometry is only half the problem.",
     author: "Nova · Head Researcher, Gaia Research",
     image: codeFirst3DThumbnail,
   },

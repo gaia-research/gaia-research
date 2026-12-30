@@ -1,6 +1,6 @@
 # Sources and review notes — Dec 26, 2026 Manila
 
-Editorial, not a formal benchmark. Each source describes its own task only. No internal art, private project paths, reviewer scores, owner quotations, or direct costs are included on the public branch.
+Editorial, not a formal benchmark. Each external source describes its own task only. On December 30 the founder explicitly authorized selected Lucy character-development assets for this article preview. Only selected renders and approved paintings are included; no private project paths, access links, reviewer scores, owner quotations, models, source files or direct costs.
 
 | Claim | Primary source | Verified evidence | Boundary |
 |---|---|---|---|
@@ -24,4 +24,20 @@ All five post IDs and author/time/content were retrieved from official X oEmbed 
 Official YouTube embed: none used. The links are plain source links, not third-party tracking scripts.
 
 ## Editorial checks
-Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Three figures labeled as schematics, not data. Independent editorial/engineering review, local build/type/lexicon/ledger/mobile audit pending; cover composition approved Dec 29. Owner must separately clear any private case-study visuals for wider publication.
+Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Two conceptual figures labeled as schematics, not data. The approved cover composition is unchanged. The article now distinguishes approved source art from experimental development output. Independent editorial and engineering review and founder publication approval remain separate gates.
+
+
+## Lucy field note, December 30 revision
+
+Direct source: the Gaia-owned character-development archive and the December 26 and December 28 checkpoint manifests and notes. They record successive informal production attempts; neither a model comparison nor a formal evaluation. The December 28 checkpoint explicitly says that the 3D campaign is paused and the likeness is not stamped.
+
+| Evidence | What the article shows | Boundary |
+| --- | --- | --- |
+| R02 and A01 | Owner-approved face and hair references; top row of comparison sheet and left portrait | Approved 2D design; no 3D approval implied |
+| C14/C16/C17 | Archived actual render board; procedural construction and reference-lofted head | Likeness not approved; changes between iterations make scores incomparable |
+| C18 | Existing generated mesh refit/repaint and strand experiment, described in checkpoint | No new test or claim of method superiority |
+| C19 | Actual A01 comparison, 15-view board and six-second silent turntable | Painted details at real depth; view-dependent appearance, not fixed relightable geometry or a successful likeness stamp |
+| C20/C21/C22 | Actual C20 eight-view body sheet; checkpoint describes fixed geometry, rigging and latest turning/blinking head | No runtime or final animation verification by this editorial pass; C22 not independently reviewed in checkpoint |
+| Heaven B | Owner-selected v7 painting | Appearance target, not a C22 render or verification of its anatomy |
+
+Image derivatives are resized WebP copies; the R02 reference is the upper approved row cropped from the original board. The turntable is an H.264 downscale of the original 6-second video (no audio stream); the poster is its first frame. Source hashes and derivative hashes/dimensions are recorded in the asset ledger. The existing Milim sculpture-hall cover is untouched. No private Drive URL or internal source tree is embedded.
