@@ -1,3 +1,4 @@
+import codeFirst3DThumbnailSrc from "@/assets/generated/code-first-3d-character-consistency-editorial-thumbnail.webp";
 import captionsThumbnailSrc from "@/assets/generated/captions-editorial-thumbnail.webp";
 import type { StaticImageData } from "next/image";
 import visualizeThumbnailSrc from "@/assets/generated/visualize-editorial-thumbnail.webp";
@@ -196,7 +197,23 @@ export const captionsThumbnail = {
   alt: "Pink-haired Milim holds a translucent lavender tracing sheet at a wooden light table in a vast sunlit mint-green printmaking atelier.",
 } as const;
 
+export const codeFirst3DThumbnail = {
+  src: codeFirst3DThumbnailSrc,
+  alt: "Pink-haired Milim holds a sketchbook in a sunlit sculpture hall surrounded by monumental ivory busts in different orientations.",
+} as const;
+
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/code-first-3d-character-consistency",
+    category: "Agent Architecture",
+    tags: ["3D Modeling", "Blender", "Character Consistency", "Procedural Geometry", "Multi-view Reconstruction"],
+    date: "December 30, 2026",
+    readTime: "8 min read",
+    title: "From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?",
+    description: "We tried to bring Lucy into 3D with code, reconstructed meshes and painted hair. Actual renders and a turntable show why reproducible geometry is only half the problem.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: codeFirst3DThumbnail,
+  },
   {
     href: "/blog/captions-move-the-text-keep-the-footage",
     category: "Agent Skills",

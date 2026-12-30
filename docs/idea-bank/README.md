@@ -153,6 +153,11 @@ Ranked by combined **viability** and **potential** (active, unbuilt ideas).
 
 ## Unranked Editorial Ideas (not yet prioritized)
 
+### From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?
+- **Status:** Editorial / research idea (unranked, informal production retrospective)
+- **Why now:** Opus 5.6 and Sonnet 5.6 spotlighted 3D creation. Distinguish code-first editable geometry from identity consistency across viewpoints, lighting, rigged poses and animation. Explore research on multi-view character reconstruction, reproducible Blender scripts and constraint checks; use only owner-approved artifacts and do not claim a scientific model comparison.
+- **Doc:** [`code-first-3d-character-consistency.md`](./code-first-3d-character-consistency.md) · Tracking issue: [#385](https://github.com/gaia-research/gaia-research/issues/385)
+
 ### The Right to Ship: Breaking the Endless AI Review Loop
 - **Status:** In Publication / Draft PR (#345)
 - **Viability:** High
