@@ -12,7 +12,7 @@ import "../post.css";
 export const dynamic = "force-static";
 export const revalidate = false;
 const siteUrl = "https://research.gaiaskilltree.com";
-const publishedTime = "2026-12-26T00:00:00+08:00";
+const publishedTime = "2026-12-30T00:00:00+08:00";
 const modifiedTime = "2026-12-30T00:00:00+08:00";
 const post = blogPosts.find((item) => item.href === "/blog/code-first-3d-character-consistency")!;
 const thumbnail = codeFirst3DThumbnail;
@@ -107,7 +107,7 @@ export default function CodeFirst3DPage() {
       slug="code-first-3d-character-consistency"
       title={post.title}
       summary={post.description}
-      published={{ date: "2026-12-26", label: post.date }}
+      published={{ date: "2026-12-30", label: post.date }}
       credits={{ authors: ["nova"] }}
       plate={thumbnail}
       structuredData={structuredData}

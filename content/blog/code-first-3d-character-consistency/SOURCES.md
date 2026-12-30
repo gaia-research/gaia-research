@@ -1,6 +1,6 @@
 # Sources and review notes — Dec 26, 2026 Manila
 
-Editorial, not a formal benchmark. Each external source describes its own task only. On December 30 the founder explicitly authorized selected Lucy character-development assets for this article preview. Only selected renders and approved paintings are included; no private project paths, access links, reviewer scores, owner quotations, models, source files or direct costs.
+Editorial, not a formal benchmark. Each external source describes its own task only. On December 30 the founder explicitly authorized selected Lucy character-development assets for this article and approved publication on December 30, subject to final review. Only selected renders and approved paintings are included; no private project paths, access links, reviewer scores, owner quotations, models, source files or direct costs.
 
 | Claim | Primary source | Verified evidence | Boundary |
 |---|---|---|---|
@@ -12,7 +12,6 @@ Editorial, not a formal benchmark. Each external source describes its own task o
 | CharacterGen | https://charactergen.github.io/ | Peng et al., Tsinghua/VAST 2024, project pipeline: pose-canonical multi-view, sparse reconstruction, texture back-projection | No Gaia character result |
 | NOVA-3D | https://github.com/ezhangle/NOVA-3D | Official parent repo, non-overlapping front/back feature fusion | No retopology, runtime or exact likeness claim |
 | Wonder3D | https://github.com/xxlong0/Wonder3D | Multi-view normal/color generation and fusion | Not a pose/rig benchmark |
-
 | Automatic Model Sheets in Blender | https://studio.blender.org/blog/automatic-model-sheets/ | Kaspar, Blender Studio (2024-01-15), Project Gold uses repeatable sheets for shape/version comparison and tests appeal separately | Production practice, not a code-first benchmark or Gaia likeness proof; no template downloaded/tested |
 
 ## Social references
@@ -24,7 +23,7 @@ All five post IDs and author/time/content were retrieved from official X oEmbed 
 Official YouTube embed: none used. The links are plain source links, not third-party tracking scripts.
 
 ## Editorial checks
-Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Two conceptual figures labeled as schematics, not data. The approved cover composition is unchanged. The article now distinguishes approved source art from experimental development output. Independent editorial and engineering review and founder publication approval remain separate gates.
+Factual source-level pass: matched research descriptions to project method/pipeline, checked numbers against official sources; methods/feedback differ, no measured trend or superiority. Fabrication pass: no made-up implementation details, model scores, costs, or unsupported private stamp. Readability: expanded procedural vs generated mesh, explicit before/after view example, actionable close. These are self-checks, not independent adjudications. Two conceptual figures labeled as schematics, not data. The approved cover composition is unchanged. The article now distinguishes approved source art from experimental development output. Founder publication approval has been recorded; independent exact-head editorial and engineering review remains a separate release gate.
 
 
 ## Lucy field note, December 30 revision

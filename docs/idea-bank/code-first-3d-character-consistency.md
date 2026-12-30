@@ -41,4 +41,4 @@ Distinguish a passed build/reproducibility check, a visual review, a founder des
 
 **Tracking:** [#385](https://github.com/gaia-research/gaia-research/issues/385).
 
-Draft article: `content/blog/code-first-3d-character-consistency/`, tracking #385. Publication, final art and review remain pending.
+Draft article: `content/blog/code-first-3d-character-consistency/`, tracking #385. Founder approved final art and publication on December 29–30; independent final-head review and live release remain pending.

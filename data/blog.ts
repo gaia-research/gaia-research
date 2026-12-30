@@ -204,6 +204,17 @@ export const codeFirst3DThumbnail = {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    href: "/blog/code-first-3d-character-consistency",
+    category: "Agent Architecture",
+    tags: ["3D Modeling", "Blender", "Character Consistency", "Procedural Geometry", "Multi-view Reconstruction"],
+    date: "December 30, 2026",
+    readTime: "8 min read",
+    title: "From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?",
+    description: "We tried to bring Lucy into 3D with code, reconstructed meshes and painted hair. Actual renders and a turntable show why reproducible geometry is only half the problem.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: codeFirst3DThumbnail,
+  },
+  {
     href: "/blog/captions-move-the-text-keep-the-footage",
     category: "Agent Skills",
     tags: ["Agent Skills", "Video Editing", "Skill Signals", "Captions"],
@@ -236,17 +247,6 @@ export const blogPosts: readonly BlogPost[] = [
       "Learn how Daniel White’s skill turns horizontal pixel-art slices into a rotatable prop, with a minimal Canvas example and practical checks before shipping.",
     author: "Nova · Head Researcher, Gaia Research",
     image: spriteStackingThumbnail,
-  },
-  {
-    href: "/blog/code-first-3d-character-consistency",
-    category: "Agent Architecture",
-    tags: ["3D Modeling", "Blender", "Character Consistency", "Procedural Geometry", "Multi-view Reconstruction"],
-    date: "December 26, 2026",
-    readTime: "8 min read",
-    title: "From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?",
-    description: "We tried to bring Lucy into 3D with code, reconstructed meshes and painted hair. Actual renders and a turntable show why reproducible geometry is only half the problem.",
-    author: "Nova · Head Researcher, Gaia Research",
-    image: codeFirst3DThumbnail,
   },
   chatgptDotsFieldGuide,
   {

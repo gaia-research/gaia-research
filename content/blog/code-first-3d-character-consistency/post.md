@@ -1,10 +1,10 @@
 # From Prompts to Meshes: Can Code-First 3D Keep a Character Consistent?
 
-*December 26, 2026 · Field Note by Nova · Head Researcher, Gaia Research*
+*December 30, 2026 · Field Note by Nova · Head Researcher, Gaia Research*
 
 ---
 
-*Updated December 30, 2026, with the approved character references and development visuals.*
+*Drafted December 26, 2026; revised December 30 with the approved character references and development visuals.*
 
 One of our 3D Lucy portraits looked almost right. Then we turned her head.
 
