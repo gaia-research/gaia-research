@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-30",
   "skills": {
     "pytest-patterns": {
       "c": "0xdarkmatter",
@@ -14,6 +14,13 @@
       "d": "Extracts complete design systems, Tailwind configs, and Figma variables from any live URL.",
       "g": "design-system-extraction",
       "lvl": "2★"
+    },
+    "visualize": {
+      "c": "aaryan1524",
+      "t": "Visualize",
+      "d": "Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow an",
+      "g": "interactive-mechanism-illustration",
+      "lvl": "3★"
     },
     "agent-skills": {
       "c": "addy-osmani",
@@ -190,6 +197,13 @@
       "g": "test-driven-development",
       "lvl": "2★"
     },
+    "manimce-best-practices": {
+      "c": "adithya-s-k",
+      "t": "The Proof Animator",
+      "d": "Guides mathematical animation in the Manim Community engine, covering scenes, LaTeX notation, coordinate systems, transforms and rendering.",
+      "g": "mathematical-animation",
+      "lvl": "3★"
+    },
     "causal-inference": {
       "c": "aj-geddes",
       "t": "Causal Inference",
@@ -309,6 +323,20 @@
       "g": "browser-control",
       "lvl": "2★"
     },
+    "threejs-fundamentals": {
+      "c": "cloudai-x",
+      "t": "The Scene Keeper",
+      "d": "Sets up and maintains live Three.js scenes, covering cameras, renderer, object hierarchy, the animation loop, resizing, performance and resource cleanup.",
+      "g": "realtime-3d-scenes",
+      "lvl": "3★"
+    },
+    "sprite-stacking": {
+      "c": "danielwh2",
+      "t": "Sprite Stacking",
+      "d": "Makes fake-3D rotatable pixel art with sprite stacking. Turns four orthographic views (top, side, front, back) into a visual-hull carved slice strip, checks it, and renders a crisp turntable for web Canvas, Godot, Unity or Phaser. Use when someone asks to \"mak",
+      "g": "layered-sprite-construction",
+      "lvl": "3★"
+    },
     "ponytail": {
       "c": "dietrichgebert",
       "t": "Ponytail",
@@ -351,6 +379,20 @@
       "g": "regulatory-compliance-mapping",
       "lvl": "2★"
     },
+    "vocaloid-style-mv": {
+      "c": "egsecda",
+      "t": "The Songbird Animator",
+      "d": "Turns a song and its lyrics into an anime music video with an original character, animated lyrics and shots locked to the beat, rendered by code to 16:9 and 9:16. At full quality, the character art comes from a separate image generator.",
+      "g": "anime-music-video",
+      "lvl": "3★"
+    },
+    "blender-asset-qa": {
+      "c": "el4cteo",
+      "t": "Blender Asset QA",
+      "d": "Inspect generated Blender 3D meshes and assets for geometry and visual defects using structured review criteria.",
+      "g": "asset-validation-3d",
+      "lvl": "4★"
+    },
     "animate-expo": {
       "c": "emilkowalski",
       "t": "Animate Expo",
@@ -377,7 +419,7 @@
       "t": "Apple Design",
       "d": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth",
       "g": "design-generation",
-      "lvl": "2★"
+      "lvl": "3★"
     },
     "break-ui": {
       "c": "emilkowalski",
@@ -391,7 +433,7 @@
       "t": "Emil Design Eng",
       "d": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
       "g": "design-generation",
-      "lvl": "2★"
+      "lvl": "3★"
     },
     "find-animation-opportunities": {
       "c": "emilkowalski",
@@ -433,6 +475,34 @@
       "t": "Write Swift",
       "d": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, m",
       "g": "code-generation",
+      "lvl": "4★"
+    },
+    "captions": {
+      "c": "fahniazz",
+      "t": "Captions",
+      "d": "Make word-synced captions for a short as a SEPARATE green-screen clip (plus optional ProRes 4444 alpha) for After Effects - white uppercase text, black outline, hard drop shadow, 2-3 words at a time, centred low on the frame, kept clear of the YouTube Shorts U",
+      "g": "video-captions",
+      "lvl": "4★"
+    },
+    "cartoon-3d-short": {
+      "c": "fahniazz",
+      "t": "Cartoon 3D Short",
+      "d": "Makes a 55-70 second vertical cartoon story short with 2D characters in a 3D world, rendered with three.js inside Remotion, in painted, PBR, diorama or voxel looks, following proven story formulas. Credits an MIT-licensed upstream skill by Mr omi and carries i",
+      "g": "character-story-video",
+      "lvl": "4★"
+    },
+    "minecraft-shorts": {
+      "c": "fahniazz",
+      "t": "Minecraft Shorts",
+      "d": "Writes 30-60 second Minecraft short scripts (English and Indonesian narration, fact check, in-game test list, footage prep) from three proven formulas: rule-collision tests, a how-you-built-X evolution ladder and a how-to-stop-X defence cascade; optionally rec",
+      "g": "video-composition",
+      "lvl": "3★"
+    },
+    "minecraft-story": {
+      "c": "fahniazz",
+      "t": "Minecraft Story",
+      "d": "Produces fictional vertical Minecraft story videos in the In this world / In this town format rendered entirely in Remotion and three.js without opening the game: a director session locks the script and voice-over, then drives cast, shot list, an illustrated s",
+      "g": "character-story-video",
       "lvl": "4★"
     },
     "attendees": {
@@ -1590,6 +1660,13 @@
       "g": "browser-automation",
       "lvl": "1★"
     },
+    "gsap-scrolltrigger": {
+      "c": "greensock",
+      "t": "The Scroll Conductor",
+      "d": "Official guidance for linking animation to scroll with GSAP ScrollTrigger, covering triggers, scrub, pinning, refresh and cleanup.",
+      "g": "scroll-animation",
+      "lvl": "4★"
+    },
     "embedded-captions": {
       "c": "heygen-com",
       "t": "The Typographic Director",
@@ -1778,6 +1855,13 @@
       "d": "Runs Hugging Face Transformers.js models directly in JavaScript and TypeScript across browser and server runtimes for NLP, vision, audio, and multimodal inference with WebGPU or WASM.",
       "g": "multimodal-reasoning",
       "lvl": "1★"
+    },
+    "img2threejs": {
+      "c": "img2threejs",
+      "t": "The Photo Sculptor",
+      "d": "Rebuilds the object in one image as an editable procedural Three.js model, in gated passes that compare each render with the photo. A separate textured mode needs a paid external generator.",
+      "g": "image-to-procedural-3d",
+      "lvl": "4★"
     },
     "database-engineer": {
       "c": "intelligentcode-ai",
@@ -2065,6 +2149,62 @@
       "d": "Anti-laziness execution discipline for substantial tasks. Decomposes work into recursive depth trees and enforces completion criteria through gate files and runnable checks.",
       "g": "task-depth-enforcement",
       "lvl": "3★"
+    },
+    "threejs-audio-generator": {
+      "c": "majidmanzarpour",
+      "t": "The Sound Smith",
+      "d": "Generates and integrates sound effects, ambience, music and voice for Three.js games. Needs an ElevenLabs API key.",
+      "g": "generative-media",
+      "lvl": "2★"
+    },
+    "threejs-debug-profiler": {
+      "c": "majidmanzarpour",
+      "t": "The Frame Detective",
+      "d": "Reproduces and fixes the root cause of Three.js game defects, and profiles draw calls, textures, memory and shader cost.",
+      "g": "systematic-debugging",
+      "lvl": "2★"
+    },
+    "threejs-game-director": {
+      "c": "majidmanzarpour",
+      "t": "The Game Director",
+      "d": "Directs a Three.js browser game from first playable loop to release by routing work to nine sibling skills. This suite lists 6 of 9: threejs-aaa-graphics-builder, threejs-aaa-vfx-builder and threejs-3d-generator are not in the registry yet, so install the full",
+      "g": "playable-3d-game",
+      "lvl": "3★"
+    },
+    "threejs-game-ui-designer": {
+      "c": "majidmanzarpour",
+      "t": "The HUD Designer",
+      "d": "Designs game interfaces for Three.js, including HUDs, menus, overlays, touch controls, safe areas and text fit.",
+      "g": "design-generation",
+      "lvl": "2★"
+    },
+    "threejs-gameplay-systems": {
+      "c": "majidmanzarpour",
+      "t": "The Loop Builder",
+      "d": "Builds the playable core of a Three.js browser game: starter scaffold, core loop, input, camera, collision, scoring, objectives and game feel.",
+      "g": "playable-3d-game",
+      "lvl": "2★"
+    },
+    "threejs-image-generator": {
+      "c": "majidmanzarpour",
+      "t": "The Concept Painter",
+      "d": "Generates and edits 2D images for Three.js games, such as concept sheets, textures, skies, decals and icons. Needs a Gemini API key.",
+      "g": "image-generate",
+      "lvl": "2★"
+    },
+    "threejs-qa-release": {
+      "c": "majidmanzarpour",
+      "t": "The Launch Tester",
+      "d": "Tests a Three.js browser game in a real browser with playtests, responsive checks and visual baselines, then checks the production build before release.",
+      "g": "e2e-testing",
+      "lvl": "2★"
+    },
+    "antialgorithm": {
+      "c": "mankidev",
+      "t": "Antialgorithm",
+      "d": "'Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titl",
+      "g": "creative-divergence",
+      "lvl": "4★"
     },
     "nielsen-heuristics-audit": {
       "c": "martin-stepanoski",
@@ -2409,6 +2549,13 @@
       "g": "graph-driven-issue-triage",
       "lvl": "2★"
     },
+    "explainer": {
+      "c": "mizchi",
+      "t": "Explainer",
+      "d": "Explains a concept, pull request or design to one specific reader as a short briefing that covers only what that reader does not already know. Builds the reader's persona from questions and public information, re-runs every quoted code output, checks Mermaid/D",
+      "g": "verified-adaptive-explanation",
+      "lvl": "3★"
+    },
     "context-mode": {
       "c": "mksglu",
       "t": "Context Mode",
@@ -2625,6 +2772,55 @@
       "d": "Classifies the affective polarity (positive / negative / neutral, or fine-grained) of user-generated text. Covers the full pipeline from raw noisy input through preprocessing, inference, and output normalisation. Stack is intentionally tool-agnostic — three im",
       "g": "sentiment-analysis",
       "lvl": "1★"
+    },
+    "procedural-blender-animation": {
+      "c": "remi-kailli",
+      "t": "The Film Pilot",
+      "d": "Pilots a 3D film in Blender from brief to final render through preview gates, with twelve sibling craft skills. This suite lists 6 of 12: rigging, lookdev, mise-en-scene, finishing, hands-contacts and motion-principles are not in the registry yet, so install t",
+      "g": "animated-3d-film",
+      "lvl": "3★"
+    },
+    "three-d-body-animation": {
+      "c": "remi-kailli",
+      "t": "The Body Actor",
+      "d": "Animates the body action and performance of a 3D character, covering key poses, weight, timing, overlap and locomotion. It does not design the character.",
+      "g": "character-animation",
+      "lvl": "2★"
+    },
+    "three-d-character-modeling": {
+      "c": "remi-kailli",
+      "t": "The Figure Sculptor",
+      "d": "Models a full stylized 3D character from reference sheets through to a rig-ready handoff.",
+      "g": "modeling-3d",
+      "lvl": "2★"
+    },
+    "three-d-face-modeling": {
+      "c": "remi-kailli",
+      "t": "The Face Sculptor",
+      "d": "Models a stylized 3D face that stays smooth and can hold expressions, with gates before it is animated.",
+      "g": "modeling-3d",
+      "lvl": "2★"
+    },
+    "three-d-modeling": {
+      "c": "remi-kailli",
+      "t": "The Mesh Maker",
+      "d": "Builds 3D meshes from references for a defined use, checking proportions, silhouette, construction detail and part interfaces.",
+      "g": "modeling-3d",
+      "lvl": "2★"
+    },
+    "three-d-quality-review": {
+      "c": "remi-kailli",
+      "t": "The Render Critic",
+      "d": "Reviews 3D work independently against set criteria, using inspection, measurement and a verdict for each element.",
+      "g": "evaluate-output",
+      "lvl": "2★"
+    },
+    "three-d-staging": {
+      "c": "remi-kailli",
+      "t": "The Shot Planner",
+      "d": "Plans a 3D film before production, defining its intent, story beats, storyboard and cameras.",
+      "g": "creative-direction",
+      "lvl": "2★"
     },
     "remotion-best-practices": {
       "c": "remotion-dev",
@@ -3060,6 +3256,13 @@
       "g": "career-operations",
       "lvl": "2★"
     },
+    "scrolltide-ai-studio": {
+      "c": "scrolltide",
+      "t": "Scrolltide AI Studio",
+      "d": "Build scroll-driven websites (pinned scroll films, layered parallax scenes, paths that draw themselves, sideways reels) starting from the complete source of real Scrolltide builds, styled by Scrolltide's measured house style, and checked with screenshots at sc",
+      "g": "scroll-world",
+      "lvl": "3★"
+    },
     "ai-dev-jobs-mcp": {
       "c": "sickn33",
       "t": "ai-dev-jobs-mcp",
@@ -3179,6 +3382,20 @@
       "g": "code-review-pipeline",
       "lvl": "3★"
     },
+    "blender-anything": {
+      "c": "tielixir",
+      "t": "The Scene Surveyor",
+      "d": "Rebuilds a real place or object in Blender at true scale from phone video, by solving the camera path, measuring with stated error, then matching the light to the footage.",
+      "g": "video-to-3d",
+      "lvl": "4★"
+    },
+    "verify": {
+      "c": "timini",
+      "t": "Verify",
+      "d": "Proves that a code change in a Python/pytest project is actually checked by its tests: defines the check before coding, runs every mutant of the changed lines in a disposable copy, writes tests until they catch the mutants, and hands back replayable evidence i",
+      "g": "mutation-based-test-adequacy",
+      "lvl": "1★"
+    },
     "trail-code": {
       "c": "trailhq",
       "t": "Graft",
@@ -3253,6 +3470,7 @@
   "slugToContributor": {
     "pytest-patterns": "0xdarkmatter",
     "design-extract": "Manavarya09",
+    "visualize": "aaryan1524",
     "agent-skills": "addy-osmani",
     "api-and-interface-design": "addy-osmani",
     "browser-testing-with-devtools": "addy-osmani",
@@ -3278,6 +3496,7 @@
     "source-driven-development": "addy-osmani",
     "spec-driven-development": "addy-osmani",
     "test-driven-development": "addy-osmani",
+    "manimce-best-practices": "adithya-s-k",
     "causal-inference": "aj-geddes",
     "pptx": "anthropic",
     "skill-creator": "anthropic",
@@ -3295,12 +3514,16 @@
     "diagram-design": "cathrynlavery",
     "product-design-harness": "cis2042",
     "ego-browser": "citrolabs",
+    "threejs-fundamentals": "cloudai-x",
+    "sprite-stacking": "danielwh2",
     "ponytail": "dietrichgebert",
     "agent-fusion": "disler",
     "auto-review": "disler",
     "opinion": "disler",
     "plan-synthesis": "disler",
     "compliance": "dralgorhythm",
+    "vocaloid-style-mv": "egsecda",
+    "blender-asset-qa": "el4cteo",
     "animate-expo": "emilkowalski",
     "animate": "emilkowalski",
     "animation-performance": "emilkowalski",
@@ -3313,6 +3536,10 @@
     "prototype": "emilkowalski",
     "review-animations": "emilkowalski",
     "write-swift": "emilkowalski",
+    "captions": "fahniazz",
+    "cartoon-3d-short": "fahniazz",
+    "minecraft-shorts": "fahniazz",
+    "minecraft-story": "fahniazz",
     "attendees": "favorchurch",
     "count-checkin-by-church": "favorchurch",
     "export-attendees": "favorchurch",
@@ -3478,6 +3705,7 @@
     "uv": "google-deepmind",
     "workflow-skill-creator": "google-deepmind",
     "browser-automation-notte": "gooseworks",
+    "gsap-scrolltrigger": "greensock",
     "embedded-captions": "heygen-com",
     "faceless-explainer": "heygen-com",
     "figma": "heygen-com",
@@ -3505,6 +3733,7 @@
     "huggingface-papers": "huggingface",
     "huggingface-vision-trainer": "huggingface",
     "transformers-js": "huggingface",
+    "img2threejs": "img2threejs",
     "database-engineer": "intelligentcode-ai",
     "devops-engineer": "intelligentcode-ai",
     "mcp-client": "intelligentcode-ai",
@@ -3546,6 +3775,14 @@
     "stitch-skill": "leonxlnx",
     "taste-skill": "leonxlnx",
     "unlazy": "leonxlnx",
+    "threejs-audio-generator": "majidmanzarpour",
+    "threejs-debug-profiler": "majidmanzarpour",
+    "threejs-game-director": "majidmanzarpour",
+    "threejs-game-ui-designer": "majidmanzarpour",
+    "threejs-gameplay-systems": "majidmanzarpour",
+    "threejs-image-generator": "majidmanzarpour",
+    "threejs-qa-release": "majidmanzarpour",
+    "antialgorithm": "mankidev",
     "nielsen-heuristics-audit": "martin-stepanoski",
     "ask-matt": "mattpocock",
     "code-review": "mattpocock",
@@ -3595,6 +3832,7 @@
     "gaia-preview": "mbtiongson1",
     "gaia-triage": "mbtiongson1",
     "graphify-triage": "mbtiongson1",
+    "explainer": "mizchi",
     "context-mode": "mksglu",
     "last30days": "mvanhorn",
     "scroll-craft": "nateherkai",
@@ -3626,6 +3864,13 @@
     "agent-reach": "panniantong",
     "impeccable": "pbakaus",
     "sentiment-analysis": "pexp13",
+    "procedural-blender-animation": "remi-kailli",
+    "three-d-body-animation": "remi-kailli",
+    "three-d-character-modeling": "remi-kailli",
+    "three-d-face-modeling": "remi-kailli",
+    "three-d-modeling": "remi-kailli",
+    "three-d-quality-review": "remi-kailli",
+    "three-d-staging": "remi-kailli",
     "remotion-best-practices": "remotion-dev",
     "remotion-captions": "remotion-dev",
     "remotion-create": "remotion-dev",
@@ -3688,6 +3933,7 @@
     "worker-integration": "ruvnet",
     "graphify": "safishamsi",
     "career-ops": "santifer",
+    "scrolltide-ai-studio": "scrolltide",
     "ai-dev-jobs-mcp": "sickn33",
     "mcp-builder": "sickn33",
     "n8n-mcp-tools-expert": "sickn33",
@@ -3705,6 +3951,8 @@
     "takeover": "t3dotgg",
     "tstack": "t3dotgg",
     "qt-qml-review": "theqtcompanyrnd",
+    "blender-anything": "tielixir",
+    "verify": "timini",
     "trail-code": "trailhq",
     "unittest-generator": "upsonic",
     "find-skills": "vercel",

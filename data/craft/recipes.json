@@ -1,1 +1,1876 @@
-[]
+[
+  {
+    "pairKey": "multi-agent-debate+swarm-topology-management",
+    "result": "swarm-advanced",
+    "emoji": "✨",
+    "blurb": "Fuse /swarm-topology-management + /multi-agent-debate to unlock /swarm-advanced.",
+    "contributor": "ruvnet",
+    "slug": "swarm-advanced"
+  },
+  {
+    "pairKey": "document-editing+tool-use",
+    "result": "context-engineering",
+    "emoji": "✨",
+    "blurb": "Fuse /document-editing + /tool-use to unlock /context-engineering.",
+    "contributor": "addy-osmani",
+    "slug": "context-engineering"
+  },
+  {
+    "pairKey": "evaluate-output+score-relevance",
+    "result": "agent-eval",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /score-relevance to unlock /agent-eval.",
+    "slug": "agent-eval"
+  },
+  {
+    "pairKey": "adaptive-pattern-learning+memory-manage",
+    "result": "agentdb-learning",
+    "emoji": "✨",
+    "blurb": "Fuse /adaptive-pattern-learning + /memory-manage to unlock /agentdb-learning.",
+    "slug": "agentdb-learning"
+  },
+  {
+    "pairKey": "plan-decompose+workflow-automation",
+    "result": "sparc-methodology",
+    "emoji": "✨",
+    "blurb": "Fuse /workflow-automation + /plan-decompose to unlock /sparc-methodology.",
+    "slug": "sparc-methodology"
+  },
+  {
+    "pairKey": "performance-tuning+timeline-animation",
+    "result": "animation-performance",
+    "emoji": "✨",
+    "blurb": "Fuse /performance-tuning + /timeline-animation to unlock /animation-performance.",
+    "contributor": "emilkowalski",
+    "slug": "animation-performance"
+  },
+  {
+    "pairKey": "question-answer+requirements-analysis",
+    "result": "brainstorming",
+    "emoji": "✨",
+    "blurb": "Fuse /requirements-analysis + /question-answer to unlock /brainstorming.",
+    "contributor": "obra",
+    "slug": "brainstorming"
+  },
+  {
+    "pairKey": "computer-use+web-search",
+    "result": "firecrawl-build",
+    "emoji": "✨",
+    "blurb": "Fuse /web-search + /computer-use to unlock /firecrawl-build.",
+    "contributor": "firecrawl",
+    "slug": "firecrawl-build"
+  },
+  {
+    "pairKey": "character-animation+video-composition",
+    "result": "cartoon-3d-short",
+    "emoji": "✨",
+    "blurb": "Fuse /character-animation + /video-composition to unlock /cartoon-3d-short.",
+    "contributor": "fahniazz",
+    "slug": "cartoon-3d-short"
+  },
+  {
+    "pairKey": "api-call+tool-use",
+    "result": "flow-nexus-platform",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /tool-use to unlock /flow-nexus-platform.",
+    "contributor": "ruvnet",
+    "slug": "flow-nexus-platform"
+  },
+  {
+    "pairKey": "api-call+data-visualize",
+    "result": "collaborative-diagramming",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /data-visualize to unlock /collaborative-diagramming.",
+    "slug": "collaborative-diagramming"
+  },
+  {
+    "pairKey": "domain-modeling+knowledge-management",
+    "result": "company-brainify",
+    "emoji": "✨",
+    "blurb": "Fuse /domain-modeling + /knowledge-management to unlock /company-brainify.",
+    "contributor": "garrytan",
+    "slug": "company-brainify"
+  },
+  {
+    "pairKey": "agent-environment-setup+core-platform-implementation",
+    "result": "computational-science-platform",
+    "emoji": "✨",
+    "blurb": "Fuse /agent-environment-setup + /core-platform-implementation to unlock /computational-science-platform.",
+    "slug": "computational-science-platform"
+  },
+  {
+    "pairKey": "knowledge-management+logical-inference",
+    "result": "concept-synthesis",
+    "emoji": "✨",
+    "blurb": "Fuse /knowledge-management + /logical-inference to unlock /concept-synthesis.",
+    "contributor": "garrytan",
+    "slug": "concept-synthesis"
+  },
+  {
+    "pairKey": "code-execution+workflow-automation",
+    "result": "ci-cd-and-automation",
+    "emoji": "✨",
+    "blurb": "Fuse /workflow-automation + /code-execution to unlock /ci-cd-and-automation.",
+    "contributor": "addy-osmani",
+    "slug": "ci-cd-and-automation"
+  },
+  {
+    "pairKey": "evaluate-output+plan-decompose",
+    "result": "prototype",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /plan-decompose to unlock /prototype.",
+    "contributor": "emilkowalski",
+    "slug": "prototype"
+  },
+  {
+    "pairKey": "browser-automation+parse-html",
+    "result": "design-consultation",
+    "emoji": "✨",
+    "blurb": "Fuse /browser-automation + /parse-html to unlock /design-consultation.",
+    "contributor": "garrytan",
+    "slug": "design-consultation"
+  },
+  {
+    "pairKey": "error-interpretation+evaluate-output",
+    "result": "canary",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /error-interpretation to unlock /canary.",
+    "contributor": "garrytan",
+    "slug": "canary"
+  },
+  {
+    "pairKey": "parallel-execution+plan-decompose",
+    "result": "dispatching-parallel-agents",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /parallel-execution to unlock /dispatching-parallel-agents.",
+    "contributor": "obra",
+    "slug": "dispatching-parallel-agents"
+  },
+  {
+    "pairKey": "swarm-topology-management+worker-agent-dispatch",
+    "result": "hive-mind",
+    "emoji": "✨",
+    "blurb": "Fuse /swarm-topology-management + /worker-agent-dispatch to unlock /hive-mind.",
+    "contributor": "ruvnet",
+    "slug": "hive-mind"
+  },
+  {
+    "pairKey": "embed-text+parallel-execution",
+    "result": "flow-nexus-neural",
+    "emoji": "✨",
+    "blurb": "Fuse /parallel-execution + /embed-text to unlock /flow-nexus-neural.",
+    "contributor": "ruvnet",
+    "slug": "flow-nexus-neural"
+  },
+  {
+    "pairKey": "memory-manage+vector-search",
+    "result": "agentdb-advanced",
+    "emoji": "✨",
+    "blurb": "Fuse /vector-search + /memory-manage to unlock /agentdb-advanced.",
+    "contributor": "ruvnet",
+    "slug": "agentdb-advanced"
+  },
+  {
+    "pairKey": "automated-testing+browser-automation",
+    "result": "qa",
+    "emoji": "✨",
+    "blurb": "Fuse /browser-automation + /automated-testing to unlock /qa.",
+    "contributor": "garrytan",
+    "slug": "qa"
+  },
+  {
+    "pairKey": "tool-use+writing-plans",
+    "result": "executing-plans",
+    "emoji": "✨",
+    "blurb": "Fuse /writing-plans + /tool-use to unlock /executing-plans.",
+    "contributor": "obra",
+    "slug": "executing-plans"
+  },
+  {
+    "pairKey": "code-review-pipeline+diff-content",
+    "result": "takeover",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /diff-content to unlock /takeover.",
+    "contributor": "t3dotgg",
+    "slug": "takeover"
+  },
+  {
+    "pairKey": "api-call+data-visualize",
+    "result": "threejs-audio-generator",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /data-visualize to unlock /threejs-audio-generator.",
+    "contributor": "majidmanzarpour",
+    "slug": "threejs-audio-generator"
+  },
+  {
+    "pairKey": "issue-triage+knowledge-graph-build",
+    "result": "graphify-triage",
+    "emoji": "✨",
+    "blurb": "Fuse /issue-triage + /knowledge-graph-build to unlock /graphify-triage.",
+    "contributor": "mbtiongson1",
+    "slug": "graphify-triage"
+  },
+  {
+    "pairKey": "design-review+self-critique",
+    "result": "grill-me",
+    "emoji": "✨",
+    "blurb": "Fuse /design-review + /self-critique to unlock /grill-me.",
+    "contributor": "mattpocock",
+    "slug": "grill-me"
+  },
+  {
+    "pairKey": "knowledge-management+web-best-practices",
+    "result": "frontmatter-guard",
+    "emoji": "✨",
+    "blurb": "Fuse /knowledge-management + /web-best-practices to unlock /frontmatter-guard.",
+    "contributor": "garrytan",
+    "slug": "frontmatter-guard"
+  },
+  {
+    "pairKey": "extract-entities+logical-inference",
+    "result": "graphify",
+    "emoji": "✨",
+    "blurb": "Fuse /extract-entities + /logical-inference to unlock /graphify.",
+    "contributor": "safishamsi",
+    "slug": "graphify"
+  },
+  {
+    "pairKey": "api-call+retrieve",
+    "result": "brain-ingest-gate",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /retrieve to unlock /brain-ingest-gate.",
+    "contributor": "garrytan",
+    "slug": "brain-ingest-gate"
+  },
+  {
+    "pairKey": "code-execution+timeline-animation",
+    "result": "manimce-best-practices",
+    "emoji": "✨",
+    "blurb": "Fuse /code-execution + /timeline-animation to unlock /manimce-best-practices.",
+    "contributor": "adithya-s-k",
+    "slug": "manimce-best-practices"
+  },
+  {
+    "pairKey": "mcp-integration+refactor-code",
+    "result": "mcp-debugger-control",
+    "emoji": "✨",
+    "blurb": "Fuse /mcp-integration + /refactor-code to unlock /mcp-debugger-control.",
+    "slug": "mcp-debugger-control"
+  },
+  {
+    "pairKey": "context-compression+retrieve",
+    "result": "learn",
+    "emoji": "✨",
+    "blurb": "Fuse /context-compression + /retrieve to unlock /learn.",
+    "contributor": "garrytan",
+    "slug": "learn"
+  },
+  {
+    "pairKey": "api-call+classify",
+    "result": "ml-artifact-management",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /classify to unlock /ml-artifact-management.",
+    "slug": "ml-artifact-management"
+  },
+  {
+    "pairKey": "protein-structure-analysis+scientific-visualization",
+    "result": "molecular-visualization",
+    "emoji": "✨",
+    "blurb": "Fuse /protein-structure-analysis + /scientific-visualization to unlock /molecular-visualization.",
+    "slug": "molecular-visualization"
+  },
+  {
+    "pairKey": "beat-synchronization+video-composition",
+    "result": "music-video",
+    "emoji": "✨",
+    "blurb": "Fuse /beat-synchronization + /video-composition to unlock /music-video.",
+    "slug": "music-video"
+  },
+  {
+    "pairKey": "automated-testing+verification-before-completion",
+    "result": "verify",
+    "emoji": "✨",
+    "blurb": "Fuse /automated-testing + /verification-before-completion to unlock /verify.",
+    "slug": "verify"
+  },
+  {
+    "pairKey": "document-editing+personal-knowledge-management",
+    "result": "personal",
+    "emoji": "✨",
+    "blurb": "Fuse /document-editing + /personal-knowledge-management to unlock /personal.",
+    "contributor": "mattpocock",
+    "slug": "personal"
+  },
+  {
+    "pairKey": "context-compression+retrieve",
+    "result": "obsidian-vault",
+    "emoji": "✨",
+    "blurb": "Fuse /retrieve + /context-compression to unlock /obsidian-vault.",
+    "contributor": "mattpocock",
+    "slug": "obsidian-vault"
+  },
+  {
+    "pairKey": "receiving-code-review+workflow-automation",
+    "result": "babysit-pr",
+    "emoji": "✨",
+    "blurb": "Fuse /receiving-code-review + /workflow-automation to unlock /babysit-pr.",
+    "contributor": "t3dotgg",
+    "slug": "babysit-pr"
+  },
+  {
+    "pairKey": "plan-decompose+write-report",
+    "result": "spec-driven-development",
+    "emoji": "✨",
+    "blurb": "Fuse /write-report + /plan-decompose to unlock /spec-driven-development.",
+    "contributor": "addy-osmani",
+    "slug": "spec-driven-development"
+  },
+  {
+    "pairKey": "design-generation+design-review",
+    "result": "product-design-harness",
+    "emoji": "✨",
+    "blurb": "Fuse /design-generation + /design-review to unlock /product-design-harness.",
+    "slug": "product-design-harness"
+  },
+  {
+    "pairKey": "creative-direction+video-composition",
+    "result": "brag",
+    "emoji": "✨",
+    "blurb": "Fuse /creative-direction + /video-composition to unlock /brag.",
+    "contributor": "latent-spaces",
+    "slug": "brag"
+  },
+  {
+    "pairKey": "api-call+issue-triage",
+    "result": "daily-task-manager",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /issue-triage to unlock /daily-task-manager.",
+    "contributor": "garrytan",
+    "slug": "daily-task-manager"
+  },
+  {
+    "pairKey": "evaluate-output+generate-text",
+    "result": "skill-optimizer",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /generate-text to unlock /skill-optimizer.",
+    "contributor": "garrytan",
+    "slug": "skill-optimizer"
+  },
+  {
+    "pairKey": "code-execution+code-generation",
+    "result": "prototype",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /code-execution to unlock /prototype.",
+    "contributor": "mattpocock",
+    "slug": "prototype"
+  },
+  {
+    "pairKey": "plan-decompose+tool-use",
+    "result": "re-act-reasoning",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /tool-use to unlock /re-act-reasoning.",
+    "slug": "re-act-reasoning"
+  },
+  {
+    "pairKey": "adaptive-pattern-learning+agent-memory-learning",
+    "result": "reasoningbank",
+    "emoji": "✨",
+    "blurb": "Fuse /adaptive-pattern-learning + /agent-memory-learning to unlock /reasoningbank.",
+    "contributor": "ruvnet",
+    "slug": "reasoningbank"
+  },
+  {
+    "pairKey": "requesting-code-review+verification-before-completion",
+    "result": "sol-loop",
+    "emoji": "✨",
+    "blurb": "Fuse /requesting-code-review + /verification-before-completion to unlock /sol-loop.",
+    "contributor": "t3dotgg",
+    "slug": "sol-loop"
+  },
+  {
+    "pairKey": "code-review-pipeline+dispatching-parallel-agents",
+    "result": "requesting-code-review",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /dispatching-parallel-agents to unlock /requesting-code-review.",
+    "contributor": "obra",
+    "slug": "requesting-code-review"
+  },
+  {
+    "pairKey": "literature-search+retrieve",
+    "result": "scientific-literature-retrieval",
+    "emoji": "✨",
+    "blurb": "Fuse /literature-search + /retrieve to unlock /scientific-literature-retrieval.",
+    "slug": "scientific-literature-retrieval"
+  },
+  {
+    "pairKey": "design-generation+scroll-animation",
+    "result": "scroll-craft",
+    "emoji": "✨",
+    "blurb": "Fuse /design-generation + /scroll-animation to unlock /scroll-craft.",
+    "contributor": "nateherkai",
+    "slug": "scroll-craft"
+  },
+  {
+    "pairKey": "parse-html+parse-json",
+    "result": "search-engine-optimization",
+    "emoji": "✨",
+    "blurb": "Fuse /parse-html + /parse-json to unlock /search-engine-optimization.",
+    "slug": "search-engine-optimization"
+  },
+  {
+    "pairKey": "code-review-pipeline+evaluate-output",
+    "result": "reverse-skill",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /evaluate-output to unlock /reverse-skill.",
+    "contributor": "zhaoxuya520",
+    "slug": "reverse-skill"
+  },
+  {
+    "pairKey": "registry-curation+skill-authoring",
+    "result": "fuse",
+    "emoji": "✨",
+    "blurb": "Fuse /registry-curation + /skill-authoring to unlock /fuse.",
+    "contributor": "gaia-research",
+    "slug": "fuse"
+  },
+  {
+    "pairKey": "git-diff-risk-analysis+git-integration",
+    "result": "modernize",
+    "emoji": "✨",
+    "blurb": "Fuse /git-diff-risk-analysis + /git-integration to unlock /modernize.",
+    "contributor": "t3dotgg",
+    "slug": "modernize"
+  },
+  {
+    "pairKey": "browser-automation+computer-use",
+    "result": "stealth-browser-interaction",
+    "emoji": "✨",
+    "blurb": "Fuse /browser-automation + /computer-use to unlock /stealth-browser-interaction.",
+    "slug": "stealth-browser-interaction"
+  },
+  {
+    "pairKey": "error-interpretation+hypothesis-generate",
+    "result": "systematic-debugging",
+    "emoji": "✨",
+    "blurb": "Fuse /hypothesis-generate + /error-interpretation to unlock /systematic-debugging.",
+    "contributor": "obra",
+    "slug": "systematic-debugging"
+  },
+  {
+    "pairKey": "plan-decompose+verification-before-completion",
+    "result": "unlazy",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /verification-before-completion to unlock /unlazy.",
+    "contributor": "leonxlnx",
+    "slug": "unlazy"
+  },
+  {
+    "pairKey": "tool-select+tool-use",
+    "result": "tool-chaining",
+    "emoji": "✨",
+    "blurb": "Fuse /tool-use + /tool-select to unlock /tool-chaining.",
+    "slug": "tool-chaining"
+  },
+  {
+    "pairKey": "code-generation+tool-use",
+    "result": "write-a-skill",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /tool-use to unlock /write-a-skill.",
+    "contributor": "mattpocock",
+    "slug": "write-a-skill"
+  },
+  {
+    "pairKey": "chain-of-thought+plan-decompose",
+    "result": "tree-of-thought",
+    "emoji": "✨",
+    "blurb": "Fuse /chain-of-thought + /plan-decompose to unlock /tree-of-thought.",
+    "slug": "tree-of-thought"
+  },
+  {
+    "pairKey": "extract-entities+requirements-analysis",
+    "result": "ubiquitous-language",
+    "emoji": "✨",
+    "blurb": "Fuse /extract-entities + /requirements-analysis to unlock /ubiquitous-language.",
+    "contributor": "mattpocock",
+    "slug": "ubiquitous-language"
+  },
+  {
+    "pairKey": "adversarial-robustness-testing+ui-audit",
+    "result": "break-ui",
+    "emoji": "✨",
+    "blurb": "Fuse /adversarial-robustness-testing + /ui-audit to unlock /break-ui.",
+    "contributor": "emilkowalski",
+    "slug": "break-ui"
+  },
+  {
+    "pairKey": "code-execution+tool-use",
+    "result": "using-git-worktrees",
+    "emoji": "✨",
+    "blurb": "Fuse /code-execution + /tool-use to unlock /using-git-worktrees.",
+    "contributor": "obra",
+    "slug": "using-git-worktrees"
+  },
+  {
+    "pairKey": "code-execution+self-critique",
+    "result": "verification-before-completion",
+    "emoji": "✨",
+    "blurb": "Fuse /code-execution + /self-critique to unlock /verification-before-completion.",
+    "contributor": "obra",
+    "slug": "verification-before-completion"
+  },
+  {
+    "pairKey": "audience-model+code-explain",
+    "result": "explainer",
+    "emoji": "✨",
+    "blurb": "Fuse /audience-model + /code-explain to unlock /explainer.",
+    "contributor": "mizchi",
+    "slug": "explainer"
+  },
+  {
+    "pairKey": "plan-decompose+route-intent",
+    "result": "planning-and-task-breakdown",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /route-intent to unlock /planning-and-task-breakdown.",
+    "contributor": "addy-osmani",
+    "slug": "planning-and-task-breakdown"
+  },
+  {
+    "pairKey": "multimodal-reasoning+speech-to-text",
+    "result": "watch",
+    "emoji": "✨",
+    "blurb": "Fuse /multimodal-reasoning + /speech-to-text to unlock /watch.",
+    "contributor": "bradautomates",
+    "slug": "watch"
+  },
+  {
+    "pairKey": "knowledge-harvest+voice-agent",
+    "result": "voice-note-ingest",
+    "emoji": "✨",
+    "blurb": "Fuse /knowledge-harvest + /voice-agent to unlock /voice-note-ingest.",
+    "contributor": "garrytan",
+    "slug": "voice-note-ingest"
+  },
+  {
+    "pairKey": "browser-control+ux-audit",
+    "result": "web-accessibility",
+    "emoji": "✨",
+    "blurb": "Fuse /browser-control + /ux-audit to unlock /web-accessibility.",
+    "slug": "web-accessibility"
+  },
+  {
+    "pairKey": "code-review-pipeline+performance-tuning",
+    "result": "mobile-native",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /performance-tuning to unlock /mobile-native.",
+    "contributor": "emilkowalski",
+    "slug": "mobile-native"
+  },
+  {
+    "pairKey": "api-call+document-editing",
+    "result": "daily-task-prep",
+    "emoji": "✨",
+    "blurb": "Fuse /api-call + /document-editing to unlock /daily-task-prep.",
+    "contributor": "garrytan",
+    "slug": "daily-task-prep"
+  },
+  {
+    "pairKey": "plan-decompose+requirements-analysis",
+    "result": "writing-plans",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /requirements-analysis to unlock /writing-plans.",
+    "contributor": "obra",
+    "slug": "writing-plans"
+  },
+  {
+    "pairKey": "",
+    "result": "adversarial-robustness-testing",
+    "emoji": "✨",
+    "blurb": "Fuse /agent-eval + /guardrails + /prompt-injection-defense to unlock /adversarial-robustness-testing.",
+    "prereqs": [
+      "agent-eval",
+      "guardrails",
+      "prompt-injection-defense"
+    ],
+    "slug": "adversarial-robustness-testing"
+  },
+  {
+    "pairKey": "",
+    "result": "agent-fusion",
+    "emoji": "✨",
+    "blurb": "Fuse /opinion + /plan-synthesis + /auto-review to unlock /agent-fusion.",
+    "prereqs": [
+      "opinion",
+      "plan-synthesis",
+      "auto-review"
+    ],
+    "contributor": "disler",
+    "slug": "agent-fusion"
+  },
+  {
+    "pairKey": "",
+    "result": "handoff",
+    "emoji": "✨",
+    "blurb": "Fuse /summarize + /document-editing + /context-compression to unlock /handoff.",
+    "prereqs": [
+      "summarize",
+      "document-editing",
+      "context-compression"
+    ],
+    "contributor": "mattpocock",
+    "slug": "handoff"
+  },
+  {
+    "pairKey": "",
+    "result": "agentdb",
+    "emoji": "✨",
+    "blurb": "Fuse /distributed-vector-memory + /agent-memory-learning + /memory-pattern-design + /vector-db-optimization + /vector-search to unlock /agentdb.",
+    "prereqs": [
+      "distributed-vector-memory",
+      "agent-memory-learning",
+      "memory-pattern-design",
+      "vector-db-optimization",
+      "vector-search"
+    ],
+    "contributor": "ruvnet",
+    "slug": "agentdb"
+  },
+  {
+    "pairKey": "",
+    "result": "procedural-blender-animation",
+    "emoji": "✨",
+    "blurb": "Fuse /creative-direction + /evaluate-output + /modeling-3d + /timeline-animation to unlock /procedural-blender-animation.",
+    "prereqs": [
+      "creative-direction",
+      "evaluate-output",
+      "modeling-3d",
+      "timeline-animation"
+    ],
+    "contributor": "remi-kailli",
+    "slug": "procedural-blender-animation"
+  },
+  {
+    "pairKey": "",
+    "result": "vocaloid-style-mv",
+    "emoji": "✨",
+    "blurb": "Fuse /character-animation + /music-video + /video-captions to unlock /vocaloid-style-mv.",
+    "prereqs": [
+      "character-animation",
+      "music-video",
+      "video-captions"
+    ],
+    "contributor": "egsecda",
+    "slug": "vocaloid-style-mv"
+  },
+  {
+    "pairKey": "",
+    "result": "diagram-design",
+    "emoji": "✨",
+    "blurb": "Fuse /data-visualize + /format-output + /write-report to unlock /diagram-design.",
+    "prereqs": [
+      "data-visualize",
+      "format-output",
+      "write-report"
+    ],
+    "contributor": "cathrynlavery",
+    "slug": "diagram-design"
+  },
+  {
+    "pairKey": "",
+    "result": "smoke-test",
+    "emoji": "✨",
+    "blurb": "Fuse /generate-test + /code-execution + /error-interpretation to unlock /smoke-test.",
+    "prereqs": [
+      "generate-test",
+      "code-execution",
+      "error-interpretation"
+    ],
+    "contributor": "garrytan",
+    "slug": "smoke-test"
+  },
+  {
+    "pairKey": "",
+    "result": "autonomous-data-scientist",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /math-reason + /research to unlock /autonomous-data-scientist.",
+    "prereqs": [
+      "data-analysis",
+      "math-reason",
+      "research"
+    ],
+    "slug": "autonomous-data-scientist"
+  },
+  {
+    "pairKey": "",
+    "result": "diagnose",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /code-execution + /error-interpretation to unlock /diagnose.",
+    "prereqs": [
+      "code-generation",
+      "code-execution",
+      "error-interpretation"
+    ],
+    "contributor": "mattpocock",
+    "slug": "diagnose"
+  },
+  {
+    "pairKey": "",
+    "result": "full-send",
+    "emoji": "✨",
+    "blurb": "Fuse /finishing-a-development-branch + /receiving-code-review + /verification-before-completion to unlock /full-send.",
+    "prereqs": [
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "verification-before-completion"
+    ],
+    "contributor": "t3dotgg",
+    "slug": "full-send"
+  },
+  {
+    "pairKey": "",
+    "result": "last30days",
+    "emoji": "✨",
+    "blurb": "Fuse /ghostwrite + /knowledge-harvest + /research + /web-scrape + /web-search to unlock /last30days.",
+    "prereqs": [
+      "ghostwrite",
+      "knowledge-harvest",
+      "research",
+      "web-scrape",
+      "web-search"
+    ],
+    "contributor": "mvanhorn",
+    "slug": "last30days"
+  },
+  {
+    "pairKey": "",
+    "result": "career-ops",
+    "emoji": "✨",
+    "blurb": "Fuse /autonomous-web-research + /summarize + /document-editing to unlock /career-ops.",
+    "prereqs": [
+      "autonomous-web-research",
+      "summarize",
+      "document-editing"
+    ],
+    "contributor": "santifer",
+    "slug": "career-ops"
+  },
+  {
+    "pairKey": "",
+    "result": "causal-inference",
+    "emoji": "✨",
+    "blurb": "Fuse /hypothesis-generate + /logical-inference + /statistical-analysis to unlock /causal-inference.",
+    "prereqs": [
+      "hypothesis-generate",
+      "logical-inference",
+      "statistical-analysis"
+    ],
+    "contributor": "aj-geddes",
+    "slug": "causal-inference"
+  },
+  {
+    "pairKey": "",
+    "result": "rdkit",
+    "emoji": "✨",
+    "blurb": "Fuse /molecular-databases + /molecular-visualization + /data-analysis to unlock /rdkit.",
+    "prereqs": [
+      "molecular-databases",
+      "molecular-visualization",
+      "data-analysis"
+    ],
+    "slug": "rdkit"
+  },
+  {
+    "pairKey": "",
+    "result": "plan-eng-review",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /diff-content + /evaluate-output to unlock /plan-eng-review.",
+    "prereqs": [
+      "code-generation",
+      "diff-content",
+      "evaluate-output"
+    ],
+    "contributor": "garrytan",
+    "slug": "plan-eng-review"
+  },
+  {
+    "pairKey": "",
+    "result": "trail-code",
+    "emoji": "✨",
+    "blurb": "Fuse /knowledge-graph-build + /retrieve + /context-compression to unlock /trail-code.",
+    "prereqs": [
+      "knowledge-graph-build",
+      "retrieve",
+      "context-compression"
+    ],
+    "contributor": "trailhq",
+    "slug": "trail-code"
+  },
+  {
+    "pairKey": "",
+    "result": "computational-biology-workflows",
+    "emoji": "✨",
+    "blurb": "Fuse /bioinformatic-sequence-analysis + /genomic-data-retrieval + /molecular-databases + /protein-structure-analysis + /proteomic-data-retrieval to unlock /computational-biology-workflows.",
+    "prereqs": [
+      "bioinformatic-sequence-analysis",
+      "genomic-data-retrieval",
+      "molecular-databases",
+      "protein-structure-analysis",
+      "proteomic-data-retrieval"
+    ],
+    "slug": "computational-biology-workflows"
+  },
+  {
+    "pairKey": "",
+    "result": "content-moderation",
+    "emoji": "✨",
+    "blurb": "Fuse /classify + /sentiment-analysis + /extract-entities to unlock /content-moderation.",
+    "prereqs": [
+      "classify",
+      "sentiment-analysis",
+      "extract-entities"
+    ],
+    "slug": "content-moderation"
+  },
+  {
+    "pairKey": "",
+    "result": "conversational-agent",
+    "emoji": "✨",
+    "blurb": "Fuse /question-answer + /memory-manage + /route-intent to unlock /conversational-agent.",
+    "prereqs": [
+      "question-answer",
+      "memory-manage",
+      "route-intent"
+    ],
+    "slug": "conversational-agent"
+  },
+  {
+    "pairKey": "",
+    "result": "huggingface-datasets",
+    "emoji": "✨",
+    "blurb": "Fuse /generate-sql + /data-visualize + /summarize to unlock /huggingface-datasets.",
+    "prereqs": [
+      "generate-sql",
+      "data-visualize",
+      "summarize"
+    ],
+    "slug": "huggingface-datasets"
+  },
+  {
+    "pairKey": "",
+    "result": "taste-skill",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /creative-divergence + /ui-audit + /vision-qa to unlock /taste-skill.",
+    "prereqs": [
+      "code-generation",
+      "creative-divergence",
+      "ui-audit",
+      "vision-qa"
+    ],
+    "contributor": "leonxlnx",
+    "slug": "taste-skill"
+  },
+  {
+    "pairKey": "",
+    "result": "article-enrichment",
+    "emoji": "✨",
+    "blurb": "Fuse /extract-entities + /format-output + /optical-character-recognition + /parse-json + /parse-pdf + /summarize to unlock /article-enrichment.",
+    "prereqs": [
+      "extract-entities",
+      "format-output",
+      "optical-character-recognition",
+      "parse-json",
+      "parse-pdf",
+      "summarize"
+    ],
+    "contributor": "garrytan",
+    "slug": "article-enrichment"
+  },
+  {
+    "pairKey": "",
+    "result": "dual-mode",
+    "emoji": "✨",
+    "blurb": "Fuse /headless-worker-spawn + /headless-worker-collect + /hybrid-workflow-coordination to unlock /dual-mode.",
+    "prereqs": [
+      "headless-worker-spawn",
+      "headless-worker-collect",
+      "hybrid-workflow-coordination"
+    ],
+    "contributor": "ruvnet",
+    "slug": "dual-mode"
+  },
+  {
+    "pairKey": "",
+    "result": "edge-optimization",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /fine-tune + /performance-tuning to unlock /edge-optimization.",
+    "prereqs": [
+      "evaluate-output",
+      "fine-tune",
+      "performance-tuning"
+    ],
+    "slug": "edge-optimization"
+  },
+  {
+    "pairKey": "",
+    "result": "engineering",
+    "emoji": "✨",
+    "blurb": "Fuse /agent-environment-setup + /autonomous-debug + /code-explain + /domain-modeling + /grill-with-docs + /issue-triage + /prd-generation + /prototype + /refactor-code + /vertical-slice-planning + /requesting-code-review + /research + /decision-ticket-planning + /guided-setup-scripting to unlock /engineering.",
+    "prereqs": [
+      "agent-environment-setup",
+      "autonomous-debug",
+      "code-explain",
+      "domain-modeling",
+      "grill-with-docs",
+      "issue-triage",
+      "prd-generation",
+      "prototype",
+      "refactor-code",
+      "vertical-slice-planning",
+      "requesting-code-review",
+      "research",
+      "decision-ticket-planning",
+      "guided-setup-scripting"
+    ],
+    "contributor": "mattpocock",
+    "slug": "engineering"
+  },
+  {
+    "pairKey": "",
+    "result": "explainability-audit",
+    "emoji": "✨",
+    "blurb": "Fuse /data-visualize + /evaluate-output + /statistical-analysis to unlock /explainability-audit.",
+    "prereqs": [
+      "data-visualize",
+      "evaluate-output",
+      "statistical-analysis"
+    ],
+    "slug": "explainability-audit"
+  },
+  {
+    "pairKey": "",
+    "result": "creating-financial-models",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /generate-sql + /statistical-analysis to unlock /creating-financial-models.",
+    "prereqs": [
+      "data-analysis",
+      "generate-sql",
+      "statistical-analysis"
+    ],
+    "contributor": "anthropics",
+    "slug": "creating-financial-models"
+  },
+  {
+    "pairKey": "",
+    "result": "firecrawl-skills",
+    "emoji": "✨",
+    "blurb": "Fuse /web-scrape + /web-search + /browser-control + /agent-environment-setup + /literature-search to unlock /firecrawl-skills.",
+    "prereqs": [
+      "web-scrape",
+      "web-search",
+      "browser-control",
+      "agent-environment-setup",
+      "literature-search"
+    ],
+    "contributor": "firecrawl",
+    "slug": "firecrawl-skills"
+  },
+  {
+    "pairKey": "",
+    "result": "gstack",
+    "emoji": "✨",
+    "blurb": "Fuse /question-answer + /evaluate-output + /code-review-pipeline + /ux-audit + /vertical-slice-planning + /design-system-extraction + /design-review + /code-generation + /systematic-debugging + /e2e-testing + /finishing-a-development-branch + /deployment-automation + /detect-anomaly + /document-editing + /browser-automation + /security-audit + /browser-control + /web-scrape + /skill-authoring + /write-report + /multi-agent-debate + /skill-performance-benchmarking + /automated-testing + /mcp-integration + /memory-manage + /guardrails + /knowledge-management + /format-output + /workspace-automation + /project-management + /prompt-optimization to unlock /gstack.",
+    "prereqs": [
+      "question-answer",
+      "evaluate-output",
+      "code-review-pipeline",
+      "ux-audit",
+      "vertical-slice-planning",
+      "design-system-extraction",
+      "design-review",
+      "code-generation",
+      "systematic-debugging",
+      "e2e-testing",
+      "finishing-a-development-branch",
+      "deployment-automation",
+      "detect-anomaly",
+      "document-editing",
+      "browser-automation",
+      "security-audit",
+      "browser-control",
+      "web-scrape",
+      "skill-authoring",
+      "write-report",
+      "multi-agent-debate",
+      "skill-performance-benchmarking",
+      "automated-testing",
+      "mcp-integration",
+      "memory-manage",
+      "guardrails",
+      "knowledge-management",
+      "format-output",
+      "workspace-automation",
+      "project-management",
+      "prompt-optimization"
+    ],
+    "contributor": "garrytan",
+    "slug": "gstack"
+  },
+  {
+    "pairKey": "",
+    "result": "full-stack-developer",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /automated-testing + /refactor-code to unlock /full-stack-developer.",
+    "prereqs": [
+      "code-review-pipeline",
+      "automated-testing",
+      "refactor-code"
+    ],
+    "slug": "full-stack-developer"
+  },
+  {
+    "pairKey": "",
+    "result": "function-calling",
+    "emoji": "✨",
+    "blurb": "Fuse /structured-output + /api-call + /tool-select to unlock /function-calling.",
+    "prereqs": [
+      "structured-output",
+      "api-call",
+      "tool-select"
+    ],
+    "slug": "function-calling"
+  },
+  {
+    "pairKey": "",
+    "result": "gbrain",
+    "emoji": "✨",
+    "blurb": "Fuse /brain-publishing + /concept-synthesis + /knowledge-management + /knowledge-query + /personal-knowledge-management to unlock /gbrain.",
+    "prereqs": [
+      "brain-publishing",
+      "concept-synthesis",
+      "knowledge-management",
+      "knowledge-query",
+      "personal-knowledge-management"
+    ],
+    "contributor": "garrytan",
+    "slug": "gbrain"
+  },
+  {
+    "pairKey": "",
+    "result": "draft-in-voice",
+    "emoji": "✨",
+    "blurb": "Fuse /research + /write-report + /audience-model to unlock /draft-in-voice.",
+    "prereqs": [
+      "research",
+      "write-report",
+      "audience-model"
+    ],
+    "contributor": "garrytan",
+    "slug": "draft-in-voice"
+  },
+  {
+    "pairKey": "",
+    "result": "git-workflow-and-versioning",
+    "emoji": "✨",
+    "blurb": "Fuse /code-review-pipeline + /multi-repo-coordination + /deployment-automation + /project-management + /workflow-automation to unlock /git-workflow-and-versioning.",
+    "prereqs": [
+      "code-review-pipeline",
+      "multi-repo-coordination",
+      "deployment-automation",
+      "project-management",
+      "workflow-automation"
+    ],
+    "contributor": "addy-osmani",
+    "slug": "git-workflow-and-versioning"
+  },
+  {
+    "pairKey": "",
+    "result": "agent-skills",
+    "emoji": "✨",
+    "blurb": "Fuse /brainstorming + /writing-plans + /subagent-driven-development + /verification-before-completion + /finishing-a-development-branch to unlock /agent-skills.",
+    "prereqs": [
+      "brainstorming",
+      "writing-plans",
+      "subagent-driven-development",
+      "verification-before-completion",
+      "finishing-a-development-branch"
+    ],
+    "contributor": "addy-osmani",
+    "slug": "agent-skills"
+  },
+  {
+    "pairKey": "",
+    "result": "torch-geometric",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /fine-tune + /ml-pipeline to unlock /torch-geometric.",
+    "prereqs": [
+      "data-analysis",
+      "fine-tune",
+      "ml-pipeline"
+    ],
+    "contributor": "k-dense-ai",
+    "slug": "torch-geometric"
+  },
+  {
+    "pairKey": "",
+    "result": "grill-with-docs",
+    "emoji": "✨",
+    "blurb": "Fuse /interview-me + /ubiquitous-language + /document-editing to unlock /grill-with-docs.",
+    "prereqs": [
+      "interview-me",
+      "ubiquitous-language",
+      "document-editing"
+    ],
+    "contributor": "mattpocock",
+    "slug": "grill-with-docs"
+  },
+  {
+    "pairKey": "",
+    "result": "source-driven-development",
+    "emoji": "✨",
+    "blurb": "Fuse /retrieve + /cite-sources + /evaluate-output to unlock /source-driven-development.",
+    "prereqs": [
+      "retrieve",
+      "cite-sources",
+      "evaluate-output"
+    ],
+    "contributor": "addy-osmani",
+    "slug": "source-driven-development"
+  },
+  {
+    "pairKey": "",
+    "result": "careful",
+    "emoji": "✨",
+    "blurb": "Fuse /evaluate-output + /classify + /structured-output to unlock /careful.",
+    "prereqs": [
+      "evaluate-output",
+      "classify",
+      "structured-output"
+    ],
+    "contributor": "garrytan",
+    "slug": "careful"
+  },
+  {
+    "pairKey": "",
+    "result": "speak-like-favor",
+    "emoji": "✨",
+    "blurb": "Fuse /document-editing + /audience-model + /format-output to unlock /speak-like-favor.",
+    "prereqs": [
+      "document-editing",
+      "audience-model",
+      "format-output"
+    ],
+    "slug": "speak-like-favor"
+  },
+  {
+    "pairKey": "",
+    "result": "img2threejs",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /modeling-3d + /reference-guided-visual-iteration to unlock /img2threejs.",
+    "prereqs": [
+      "code-generation",
+      "modeling-3d",
+      "reference-guided-visual-iteration"
+    ],
+    "contributor": "img2threejs",
+    "slug": "img2threejs"
+  },
+  {
+    "pairKey": "",
+    "result": "archive-crawler",
+    "emoji": "✨",
+    "blurb": "Fuse /web-scrape + /extract-entities + /embed-text to unlock /archive-crawler.",
+    "prereqs": [
+      "web-scrape",
+      "extract-entities",
+      "embed-text"
+    ],
+    "contributor": "garrytan",
+    "slug": "archive-crawler"
+  },
+  {
+    "pairKey": "",
+    "result": "huggingface-papers",
+    "emoji": "✨",
+    "blurb": "Fuse /cite-sources + /literature-search + /research + /summarize to unlock /huggingface-papers.",
+    "prereqs": [
+      "cite-sources",
+      "literature-search",
+      "research",
+      "summarize"
+    ],
+    "slug": "huggingface-papers"
+  },
+  {
+    "pairKey": "",
+    "result": "misc",
+    "emoji": "✨",
+    "blurb": "Fuse /guardrails + /refactor-code + /skill-authoring to unlock /misc.",
+    "prereqs": [
+      "guardrails",
+      "refactor-code",
+      "skill-authoring"
+    ],
+    "contributor": "mattpocock",
+    "slug": "misc"
+  },
+  {
+    "pairKey": "",
+    "result": "mcp-server-creation",
+    "emoji": "✨",
+    "blurb": "Fuse /mcp-integration + /tool-creation + /api-call to unlock /mcp-server-creation.",
+    "prereqs": [
+      "mcp-integration",
+      "tool-creation",
+      "api-call"
+    ],
+    "slug": "mcp-server-creation"
+  },
+  {
+    "pairKey": "",
+    "result": "full-stop",
+    "emoji": "✨",
+    "blurb": "Fuse /finishing-a-development-branch + /receiving-code-review + /verification-before-completion to unlock /full-stop.",
+    "prereqs": [
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "verification-before-completion"
+    ],
+    "contributor": "t3dotgg",
+    "slug": "full-stop"
+  },
+  {
+    "pairKey": "",
+    "result": "ml-pipeline",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /automated-testing + /code-generation to unlock /ml-pipeline.",
+    "prereqs": [
+      "data-analysis",
+      "automated-testing",
+      "code-generation"
+    ],
+    "slug": "ml-pipeline"
+  },
+  {
+    "pairKey": "",
+    "result": "deepchem",
+    "emoji": "✨",
+    "blurb": "Fuse /molecular-databases + /data-analysis + /ml-pipeline to unlock /deepchem.",
+    "prereqs": [
+      "molecular-databases",
+      "data-analysis",
+      "ml-pipeline"
+    ],
+    "contributor": "k-dense-ai",
+    "slug": "deepchem"
+  },
+  {
+    "pairKey": "",
+    "result": "council",
+    "emoji": "✨",
+    "blurb": "Fuse /self-critique + /evaluate-output + /chain-of-thought to unlock /council.",
+    "prereqs": [
+      "self-critique",
+      "evaluate-output",
+      "chain-of-thought"
+    ],
+    "contributor": "t3dotgg",
+    "slug": "council"
+  },
+  {
+    "pairKey": "",
+    "result": "minion-orchestrator",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-and-execute + /route-intent + /tool-select to unlock /minion-orchestrator.",
+    "prereqs": [
+      "plan-and-execute",
+      "route-intent",
+      "tool-select"
+    ],
+    "contributor": "garrytan",
+    "slug": "minion-orchestrator"
+  },
+  {
+    "pairKey": "",
+    "result": "flow-nexus",
+    "emoji": "✨",
+    "blurb": "Fuse /multi-agent-orchestration-v + /cloud-platform-management + /distributed-neural-training to unlock /flow-nexus.",
+    "prereqs": [
+      "multi-agent-orchestration-v",
+      "cloud-platform-management",
+      "distributed-neural-training"
+    ],
+    "contributor": "ruvnet",
+    "slug": "flow-nexus"
+  },
+  {
+    "pairKey": "",
+    "result": "ruflo",
+    "emoji": "✨",
+    "blurb": "Fuse /multi-node-orchestration + /agent-memory-platform + /git-integration + /reasoning-pattern-bank + /platform-modernization-sprint + /dual-mode to unlock /ruflo.",
+    "prereqs": [
+      "multi-node-orchestration",
+      "agent-memory-platform",
+      "git-integration",
+      "reasoning-pattern-bank",
+      "platform-modernization-sprint",
+      "dual-mode"
+    ],
+    "contributor": "ruvnet",
+    "slug": "ruflo"
+  },
+  {
+    "pairKey": "",
+    "result": "transformers-js",
+    "emoji": "✨",
+    "blurb": "Fuse /image-caption + /question-answer + /logical-inference to unlock /transformers-js.",
+    "prereqs": [
+      "image-caption",
+      "question-answer",
+      "logical-inference"
+    ],
+    "slug": "transformers-js"
+  },
+  {
+    "pairKey": "",
+    "result": "pytorch-lightning",
+    "emoji": "✨",
+    "blurb": "Fuse /ml-pipeline + /distributed-neural-training + /ml-artifact-management to unlock /pytorch-lightning.",
+    "prereqs": [
+      "ml-pipeline",
+      "distributed-neural-training",
+      "ml-artifact-management"
+    ],
+    "contributor": "k-dense-ai",
+    "slug": "pytorch-lightning"
+  },
+  {
+    "pairKey": "",
+    "result": "ontology-alignment",
+    "emoji": "✨",
+    "blurb": "Fuse /extract-entities + /knowledge-graph-build + /schema-design to unlock /ontology-alignment.",
+    "prereqs": [
+      "extract-entities",
+      "knowledge-graph-build",
+      "schema-design"
+    ],
+    "slug": "ontology-alignment"
+  },
+  {
+    "pairKey": "",
+    "result": "plan-and-execute",
+    "emoji": "✨",
+    "blurb": "Fuse /route-intent + /plan-decompose + /tool-select to unlock /plan-and-execute.",
+    "prereqs": [
+      "route-intent",
+      "plan-decompose",
+      "tool-select"
+    ],
+    "slug": "plan-and-execute"
+  },
+  {
+    "pairKey": "",
+    "result": "ruflo-v3",
+    "emoji": "✨",
+    "blurb": "Fuse /cli-modernization + /core-platform-implementation + /system-integration + /performance-tuning + /advanced-swarm-coordination to unlock /ruflo-v3.",
+    "prereqs": [
+      "cli-modernization",
+      "core-platform-implementation",
+      "system-integration",
+      "performance-tuning",
+      "advanced-swarm-coordination"
+    ],
+    "contributor": "ruvnet",
+    "slug": "ruflo-v3"
+  },
+  {
+    "pairKey": "",
+    "result": "threejs-game-director",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /evaluate-output + /realtime-3d-scenes to unlock /threejs-game-director.",
+    "prereqs": [
+      "code-generation",
+      "evaluate-output",
+      "realtime-3d-scenes"
+    ],
+    "contributor": "majidmanzarpour",
+    "slug": "threejs-game-director"
+  },
+  {
+    "pairKey": "",
+    "result": "tstack",
+    "emoji": "✨",
+    "blurb": "Fuse /autonomous-pr-delivery + /merge-ready-pr-delivery + /receiving-code-review + /finishing-a-development-branch + /pr-ci-monitoring + /format-output + /multi-agent-debate + /pull-request-authoring + /stale-pr-reconciliation to unlock /tstack.",
+    "prereqs": [
+      "autonomous-pr-delivery",
+      "merge-ready-pr-delivery",
+      "receiving-code-review",
+      "finishing-a-development-branch",
+      "pr-ci-monitoring",
+      "format-output",
+      "multi-agent-debate",
+      "pull-request-authoring",
+      "stale-pr-reconciliation"
+    ],
+    "contributor": "t3dotgg",
+    "slug": "tstack"
+  },
+  {
+    "pairKey": "",
+    "result": "prediction-market-analysis",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /web-search + /statistical-analysis to unlock /prediction-market-analysis.",
+    "prereqs": [
+      "data-analysis",
+      "web-search",
+      "statistical-analysis"
+    ],
+    "slug": "prediction-market-analysis"
+  },
+  {
+    "pairKey": "",
+    "result": "productivity",
+    "emoji": "✨",
+    "blurb": "Fuse /agent-handoff + /context-compression + /interview-me + /tool-creation + /knowledge-management + /questionnaire-generation + /plain-language-restatement to unlock /productivity.",
+    "prereqs": [
+      "agent-handoff",
+      "context-compression",
+      "interview-me",
+      "tool-creation",
+      "knowledge-management",
+      "questionnaire-generation",
+      "plain-language-restatement"
+    ],
+    "contributor": "mattpocock",
+    "slug": "productivity"
+  },
+  {
+    "pairKey": "",
+    "result": "rag-retrieval",
+    "emoji": "✨",
+    "blurb": "Fuse /retrieve + /chunk-document + /embed-text + /score-relevance + /tokenize + /rank to unlock /rag-retrieval.",
+    "prereqs": [
+      "retrieve",
+      "chunk-document",
+      "embed-text",
+      "score-relevance",
+      "tokenize",
+      "rank"
+    ],
+    "slug": "rag-retrieval"
+  },
+  {
+    "pairKey": "",
+    "result": "real-time-voice-assistant",
+    "emoji": "✨",
+    "blurb": "Fuse /voice-agent + /memory-manage + /plan-and-execute to unlock /real-time-voice-assistant.",
+    "prereqs": [
+      "voice-agent",
+      "memory-manage",
+      "plan-and-execute"
+    ],
+    "slug": "real-time-voice-assistant"
+  },
+  {
+    "pairKey": "",
+    "result": "recursive-self-improvement",
+    "emoji": "✨",
+    "blurb": "Fuse /autonomous-debug + /evaluate-output + /plan-and-execute to unlock /recursive-self-improvement.",
+    "prereqs": [
+      "autonomous-debug",
+      "evaluate-output",
+      "plan-and-execute"
+    ],
+    "slug": "recursive-self-improvement"
+  },
+  {
+    "pairKey": "",
+    "result": "cook",
+    "emoji": "✨",
+    "blurb": "Fuse /code-generation + /evaluate-output + /vision-qa to unlock /cook.",
+    "prereqs": [
+      "code-generation",
+      "evaluate-output",
+      "vision-qa"
+    ],
+    "contributor": "leonxlnx",
+    "slug": "cook"
+  },
+  {
+    "pairKey": "",
+    "result": "gaia-bot-curate",
+    "emoji": "✨",
+    "blurb": "Fuse /research + /code-generation + /code-execution to unlock /gaia-bot-curate.",
+    "prereqs": [
+      "research",
+      "code-generation",
+      "code-execution"
+    ],
+    "slug": "gaia-bot-curate"
+  },
+  {
+    "pairKey": "",
+    "result": "gaia-audit",
+    "emoji": "✨",
+    "blurb": "Fuse /retrieve + /cite-sources + /evaluate-output to unlock /gaia-audit.",
+    "prereqs": [
+      "retrieve",
+      "cite-sources",
+      "evaluate-output"
+    ],
+    "contributor": "mbtiongson1",
+    "slug": "gaia-audit"
+  },
+  {
+    "pairKey": "",
+    "result": "gaia-meta-audit",
+    "emoji": "✨",
+    "blurb": "Fuse /registry-entry-audit + /registry-curation + /detect-anomaly to unlock /gaia-meta-audit.",
+    "prereqs": [
+      "registry-entry-audit",
+      "registry-curation",
+      "detect-anomaly"
+    ],
+    "contributor": "mbtiongson1",
+    "slug": "gaia-meta-audit"
+  },
+  {
+    "pairKey": "",
+    "result": "compliance",
+    "emoji": "✨",
+    "blurb": "Fuse /extract-entities + /knowledge-graph-build + /security-audit to unlock /compliance.",
+    "prereqs": [
+      "extract-entities",
+      "knowledge-graph-build",
+      "security-audit"
+    ],
+    "contributor": "dralgorhythm",
+    "slug": "compliance"
+  },
+  {
+    "pairKey": "",
+    "result": "stable-baselines3",
+    "emoji": "✨",
+    "blurb": "Fuse /reward-modeling + /ml-pipeline + /automated-testing to unlock /stable-baselines3.",
+    "prereqs": [
+      "reward-modeling",
+      "ml-pipeline",
+      "automated-testing"
+    ],
+    "contributor": "k-dense-ai",
+    "slug": "stable-baselines3"
+  },
+  {
+    "pairKey": "",
+    "result": "release",
+    "emoji": "✨",
+    "blurb": "Fuse /workflow-automation + /code-execution + /generate-text to unlock /release.",
+    "prereqs": [
+      "workflow-automation",
+      "code-execution",
+      "generate-text"
+    ],
+    "slug": "release"
+  },
+  {
+    "pairKey": "",
+    "result": "data-research",
+    "emoji": "✨",
+    "blurb": "Fuse /web-search + /summarize + /cite-sources to unlock /data-research.",
+    "prereqs": [
+      "web-search",
+      "summarize",
+      "cite-sources"
+    ],
+    "contributor": "garrytan",
+    "slug": "data-research"
+  },
+  {
+    "pairKey": "",
+    "result": "scientific-discovery",
+    "emoji": "✨",
+    "blurb": "Fuse /computational-biology-workflows + /hypothesis-generate + /math-reason + /research to unlock /scientific-discovery.",
+    "prereqs": [
+      "computational-biology-workflows",
+      "hypothesis-generate",
+      "math-reason",
+      "research"
+    ],
+    "slug": "scientific-discovery"
+  },
+  {
+    "pairKey": "",
+    "result": "scientific-writing",
+    "emoji": "✨",
+    "blurb": "Fuse /write-report + /cite-sources + /scientific-visualization to unlock /scientific-writing.",
+    "prereqs": [
+      "write-report",
+      "cite-sources",
+      "scientific-visualization"
+    ],
+    "slug": "scientific-writing"
+  },
+  {
+    "pairKey": "",
+    "result": "scvi-tools",
+    "emoji": "✨",
+    "blurb": "Fuse /computational-biology-workflows + /probabilistic-programming + /data-analysis to unlock /scvi-tools.",
+    "prereqs": [
+      "computational-biology-workflows",
+      "probabilistic-programming",
+      "data-analysis"
+    ],
+    "slug": "scvi-tools"
+  },
+  {
+    "pairKey": "",
+    "result": "workflow-skill-creator",
+    "emoji": "✨",
+    "blurb": "Fuse /generate-text + /structured-output + /code-generation to unlock /workflow-skill-creator.",
+    "prereqs": [
+      "generate-text",
+      "structured-output",
+      "code-generation"
+    ],
+    "contributor": "google-deepmind",
+    "slug": "workflow-skill-creator"
+  },
+  {
+    "pairKey": "",
+    "result": "skills",
+    "emoji": "✨",
+    "blurb": "Fuse /domain-modeling + /engineering-discipline + /mattpocock-misc + /productivity + /tool-creation to unlock /skills.",
+    "prereqs": [
+      "domain-modeling",
+      "engineering-discipline",
+      "mattpocock-misc",
+      "productivity",
+      "tool-creation"
+    ],
+    "contributor": "mattpocock",
+    "slug": "skills"
+  },
+  {
+    "pairKey": "",
+    "result": "skill-autobench",
+    "emoji": "✨",
+    "blurb": "Fuse /agent-eval + /skill-discovery + /statistical-analysis to unlock /skill-autobench.",
+    "prereqs": [
+      "agent-eval",
+      "skill-discovery",
+      "statistical-analysis"
+    ],
+    "contributor": "garrytan",
+    "slug": "skill-autobench"
+  },
+  {
+    "pairKey": "",
+    "result": "skill-security-analysis",
+    "emoji": "✨",
+    "blurb": "Fuse /security-audit + /prompt-injection-defense + /skill-discovery to unlock /skill-security-analysis.",
+    "prereqs": [
+      "security-audit",
+      "prompt-injection-defense",
+      "skill-discovery"
+    ],
+    "slug": "skill-security-analysis"
+  },
+  {
+    "pairKey": "",
+    "result": "subagent-driven-development",
+    "emoji": "✨",
+    "blurb": "Fuse /executing-plans + /dispatching-parallel-agents + /code-review-pipeline to unlock /subagent-driven-development.",
+    "prereqs": [
+      "executing-plans",
+      "dispatching-parallel-agents",
+      "code-review-pipeline"
+    ],
+    "contributor": "obra",
+    "slug": "subagent-driven-development"
+  },
+  {
+    "pairKey": "",
+    "result": "superpowers",
+    "emoji": "✨",
+    "blurb": "Fuse /brainstorming + /dispatching-parallel-agents + /executing-plans + /finishing-a-development-branch + /receiving-code-review + /requesting-code-review + /subagent-driven-development + /systematic-debugging + /using-git-worktrees + /verification-before-completion + /writing-plans to unlock /superpowers.",
+    "prereqs": [
+      "brainstorming",
+      "dispatching-parallel-agents",
+      "executing-plans",
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "requesting-code-review",
+      "subagent-driven-development",
+      "systematic-debugging",
+      "using-git-worktrees",
+      "verification-before-completion",
+      "writing-plans"
+    ],
+    "contributor": "obra",
+    "slug": "superpowers"
+  },
+  {
+    "pairKey": "",
+    "result": "inventory-optimization",
+    "emoji": "✨",
+    "blurb": "Fuse /data-analysis + /detect-anomaly + /statistical-analysis to unlock /inventory-optimization.",
+    "prereqs": [
+      "data-analysis",
+      "detect-anomaly",
+      "statistical-analysis"
+    ],
+    "contributor": "kishorkukreja",
+    "slug": "inventory-optimization"
+  },
+  {
+    "pairKey": "",
+    "result": "text-to-sql-pipeline",
+    "emoji": "✨",
+    "blurb": "Fuse /generate-sql + /parse-json + /format-output to unlock /text-to-sql-pipeline.",
+    "prereqs": [
+      "generate-sql",
+      "parse-json",
+      "format-output"
+    ],
+    "slug": "text-to-sql-pipeline"
+  },
+  {
+    "pairKey": "",
+    "result": "threat-intelligence-synthesis",
+    "emoji": "✨",
+    "blurb": "Fuse /feed-monitoring + /knowledge-graph-build + /security-audit to unlock /threat-intelligence-synthesis.",
+    "prereqs": [
+      "feed-monitoring",
+      "knowledge-graph-build",
+      "security-audit"
+    ],
+    "slug": "threat-intelligence-synthesis"
+  },
+  {
+    "pairKey": "",
+    "result": "transformers",
+    "emoji": "✨",
+    "blurb": "Fuse /fine-tune + /embed-text + /ml-pipeline to unlock /transformers.",
+    "prereqs": [
+      "fine-tune",
+      "embed-text",
+      "ml-pipeline"
+    ],
+    "contributor": "k-dense-ai",
+    "slug": "transformers"
+  },
+  {
+    "pairKey": "",
+    "result": "translation-pipeline",
+    "emoji": "✨",
+    "blurb": "Fuse /translate + /sentiment-analysis + /audience-model to unlock /translation-pipeline.",
+    "prereqs": [
+      "translate",
+      "sentiment-analysis",
+      "audience-model"
+    ],
+    "slug": "translation-pipeline"
+  },
+  {
+    "pairKey": "",
+    "result": "hyperframes",
+    "emoji": "✨",
+    "blurb": "Fuse /timeline-animation + /video-preview + /video-rendering + /video-scaffolding to unlock /hyperframes.",
+    "prereqs": [
+      "timeline-animation",
+      "video-preview",
+      "video-rendering",
+      "video-scaffolding"
+    ],
+    "contributor": "heygen-com",
+    "slug": "hyperframes"
+  },
+  {
+    "pairKey": "",
+    "result": "blender-anything",
+    "emoji": "✨",
+    "blurb": "Fuse /code-execution + /modeling-3d + /reference-guided-visual-iteration to unlock /blender-anything.",
+    "prereqs": [
+      "code-execution",
+      "modeling-3d",
+      "reference-guided-visual-iteration"
+    ],
+    "contributor": "tielixir",
+    "slug": "blender-anything"
+  },
+  {
+    "pairKey": "",
+    "result": "voice-agent",
+    "emoji": "✨",
+    "blurb": "Fuse /speech-to-text + /question-answer + /text-to-speech to unlock /voice-agent.",
+    "prereqs": [
+      "speech-to-text",
+      "question-answer",
+      "text-to-speech"
+    ],
+    "slug": "voice-agent"
+  },
+  {
+    "pairKey": "",
+    "result": "web-quality-audit",
+    "emoji": "✨",
+    "blurb": "Fuse /registry-health-scan + /performance-tuning + /search-engine-optimization + /web-accessibility + /web-best-practices to unlock /web-quality-audit.",
+    "prereqs": [
+      "registry-health-scan",
+      "performance-tuning",
+      "search-engine-optimization",
+      "web-accessibility",
+      "web-best-practices"
+    ],
+    "slug": "web-quality-audit"
+  },
+  {
+    "pairKey": "",
+    "result": "firecrawl-build-scrape",
+    "emoji": "✨",
+    "blurb": "Fuse /web-search + /parse-html + /extract-entities to unlock /firecrawl-build-scrape.",
+    "prereqs": [
+      "web-search",
+      "parse-html",
+      "extract-entities"
+    ],
+    "contributor": "firecrawl",
+    "slug": "firecrawl-build-scrape"
+  },
+  {
+    "pairKey": "",
+    "result": "remotion-docs",
+    "emoji": "✨",
+    "blurb": "Fuse /retrieve + /embed-text + /summarize to unlock /remotion-docs.",
+    "prereqs": [
+      "retrieve",
+      "embed-text",
+      "summarize"
+    ],
+    "slug": "remotion-docs"
+  },
+  {
+    "pairKey": "",
+    "result": "cron-scheduler",
+    "emoji": "✨",
+    "blurb": "Fuse /plan-decompose + /tool-use + /api-call to unlock /cron-scheduler.",
+    "prereqs": [
+      "plan-decompose",
+      "tool-use",
+      "api-call"
+    ],
+    "contributor": "garrytan",
+    "slug": "cron-scheduler"
+  },
+  {
+    "pairKey": "",
+    "result": "hermes-tweet",
+    "emoji": "✨",
+    "blurb": "Fuse /browser-automation + /web-scrape + /workflow-automation to unlock /hermes-tweet.",
+    "prereqs": [
+      "browser-automation",
+      "web-scrape",
+      "workflow-automation"
+    ],
+    "contributor": "xquik-dev",
+    "slug": "hermes-tweet"
+  }
+]
