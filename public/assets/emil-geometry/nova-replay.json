@@ -1,0 +1,101 @@
+{
+  "python": "3.12.16",
+  "runtime": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "case_count": 6,
+  "pose_count": 156,
+  "repeats_exact": true,
+  "sha256_rows": "ee147dbb2b79486fac025573d2f9c26da5dc99c15078bf131dfb74f23cb59a20",
+  "summary": [
+    {
+      "case": "left",
+      "width": 240,
+      "height": 160,
+      "attach": [
+        24,
+        0
+      ],
+      "start": 0.9,
+      "duration_ms": 180,
+      "center_max": 12.496399481,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    },
+    {
+      "case": "left",
+      "width": 240,
+      "height": 160,
+      "attach": [
+        24,
+        0
+      ],
+      "start": 0.95,
+      "duration_ms": 180,
+      "center_max": 6.248199741,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    },
+    {
+      "case": "middle",
+      "width": 240,
+      "height": 160,
+      "attach": [
+        120,
+        0
+      ],
+      "start": 0.9,
+      "duration_ms": 180,
+      "center_max": 8.0,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    },
+    {
+      "case": "middle",
+      "width": 240,
+      "height": 160,
+      "attach": [
+        120,
+        0
+      ],
+      "start": 0.95,
+      "duration_ms": 180,
+      "center_max": 4.0,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    },
+    {
+      "case": "wide-right",
+      "width": 320,
+      "height": 180,
+      "attach": [
+        296,
+        0
+      ],
+      "start": 0.9,
+      "duration_ms": 180,
+      "center_max": 16.308280106,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    },
+    {
+      "case": "wide-right",
+      "width": 320,
+      "height": 180,
+      "attach": [
+        296,
+        0
+      ],
+      "start": 0.95,
+      "duration_ms": 180,
+      "center_max": 8.154140053,
+      "anchored_max": 0.0,
+      "center_final": 0.0,
+      "anchored_final": 0.0
+    }
+  ],
+  "canonical_raw_json": "[{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[24,0],\"case\":\"left\",\"center_final\":0.0,\"center_max\":12.496399481,\"duration_ms\":180,\"height\":160,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":12.496399481,\"center_dx\":9.6,\"center_dy\":8.0,\"ms\":0,\"scale\":0.9},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":8.269041277,\"center_dx\":6.352453471,\"center_dy\":5.293711226,\"ms\":15,\"scale\":0.93382861},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":4.970822498,\"center_dx\":3.81869162,\"center_dy\":3.182243017,\"ms\":30,\"scale\":0.960221962},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":2.806920566,\"center_dx\":2.156336109,\"center_dy\":1.796946757,\"ms\":45,\"scale\":0.977538166},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.538336583,\"center_dx\":1.181782899,\"center_dy\":0.984819082,\"ms\":60,\"scale\":0.987689761},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.823560628,\"center_dx\":0.632676799,\"center_dy\":0.527230666,\"ms\":75,\"scale\":0.993409617},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.425095516,\"center_dx\":0.326567421,\"center_dy\":0.272139518,\"ms\":90,\"scale\":0.996598256},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.206174325,\"center_dx\":0.158387503,\"center_dy\":0.131989586,\"ms\":105,\"scale\":0.99835013},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.090125114,\"center_dx\":0.06923603,\"center_dy\":0.057696692,\"ms\":120,\"scale\":0.999278791},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.032962323,\"center_dx\":0.025322358,\"center_dy\":0.021101965,\"ms\":135,\"scale\":0.999736225},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.00857532,\"center_dx\":0.006587743,\"center_dy\":0.005489786,\"ms\":150,\"scale\":0.999931378},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.000951248,\"center_dx\":0.000730769,\"center_dy\":0.000608974,\"ms\":165,\"scale\":0.999992388},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.9,\"width\":240},{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[24,0],\"case\":\"left\",\"center_final\":0.0,\"center_max\":6.248199741,\"duration_ms\":180,\"height\":160,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":6.248199741,\"center_dx\":4.8,\"center_dy\":4.0,\"ms\":0,\"scale\":0.95},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":4.134520639,\"center_dx\":3.176226736,\"center_dy\":2.646855613,\"ms\":15,\"scale\":0.966914305},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":2.485411249,\"center_dx\":1.90934581,\"center_dy\":1.591121508,\"ms\":30,\"scale\":0.980110981},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.403460283,\"center_dx\":1.078168054,\"center_dy\":0.898473379,\"ms\":45,\"scale\":0.988769083},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.769168292,\"center_dx\":0.590891449,\"center_dy\":0.492409541,\"ms\":60,\"scale\":0.993844881},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.411780314,\"center_dx\":0.3163384,\"center_dy\":0.263615333,\"ms\":75,\"scale\":0.996704808},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.212547758,\"center_dx\":0.163283711,\"center_dy\":0.136069759,\"ms\":90,\"scale\":0.998299128},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.103087162,\"center_dx\":0.079193752,\"center_dy\":0.065994793,\"ms\":105,\"scale\":0.999175065},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.045062557,\"center_dx\":0.034618015,\"center_dy\":0.028848346,\"ms\":120,\"scale\":0.999639396},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.016481162,\"center_dx\":0.012661179,\"center_dy\":0.010550983,\"ms\":135,\"scale\":0.999868113},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.00428766,\"center_dx\":0.003293872,\"center_dy\":0.002744893,\"ms\":150,\"scale\":0.999965689},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.000475624,\"center_dx\":0.000365384,\"center_dy\":0.000304487,\"ms\":165,\"scale\":0.999996194},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.95,\"width\":240},{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[120,0],\"case\":\"middle\",\"center_final\":0.0,\"center_max\":8.0,\"duration_ms\":180,\"height\":160,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":8.0,\"center_dx\":0.0,\"center_dy\":8.0,\"ms\":0,\"scale\":0.9},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":5.293711226,\"center_dx\":0.0,\"center_dy\":5.293711226,\"ms\":15,\"scale\":0.93382861},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":3.182243017,\"center_dx\":0.0,\"center_dy\":3.182243017,\"ms\":30,\"scale\":0.960221962},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.796946757,\"center_dx\":0.0,\"center_dy\":1.796946757,\"ms\":45,\"scale\":0.977538166},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.984819082,\"center_dx\":0.0,\"center_dy\":0.984819082,\"ms\":60,\"scale\":0.987689761},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.527230666,\"center_dx\":0.0,\"center_dy\":0.527230666,\"ms\":75,\"scale\":0.993409617},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.272139518,\"center_dx\":0.0,\"center_dy\":0.272139518,\"ms\":90,\"scale\":0.996598256},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.131989586,\"center_dx\":0.0,\"center_dy\":0.131989586,\"ms\":105,\"scale\":0.99835013},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.057696692,\"center_dx\":0.0,\"center_dy\":0.057696692,\"ms\":120,\"scale\":0.999278791},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.021101965,\"center_dx\":0.0,\"center_dy\":0.021101965,\"ms\":135,\"scale\":0.999736225},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.005489786,\"center_dx\":0.0,\"center_dy\":0.005489786,\"ms\":150,\"scale\":0.999931378},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.000608974,\"center_dx\":0.0,\"center_dy\":0.000608974,\"ms\":165,\"scale\":0.999992388},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.9,\"width\":240},{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[120,0],\"case\":\"middle\",\"center_final\":0.0,\"center_max\":4.0,\"duration_ms\":180,\"height\":160,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":4.0,\"center_dx\":0.0,\"center_dy\":4.0,\"ms\":0,\"scale\":0.95},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":2.646855613,\"center_dx\":0.0,\"center_dy\":2.646855613,\"ms\":15,\"scale\":0.966914305},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.591121508,\"center_dx\":0.0,\"center_dy\":1.591121508,\"ms\":30,\"scale\":0.980110981},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.898473379,\"center_dx\":0.0,\"center_dy\":0.898473379,\"ms\":45,\"scale\":0.988769083},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.492409541,\"center_dx\":0.0,\"center_dy\":0.492409541,\"ms\":60,\"scale\":0.993844881},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.263615333,\"center_dx\":0.0,\"center_dy\":0.263615333,\"ms\":75,\"scale\":0.996704808},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.136069759,\"center_dx\":0.0,\"center_dy\":0.136069759,\"ms\":90,\"scale\":0.998299128},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.065994793,\"center_dx\":0.0,\"center_dy\":0.065994793,\"ms\":105,\"scale\":0.999175065},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.028848346,\"center_dx\":0.0,\"center_dy\":0.028848346,\"ms\":120,\"scale\":0.999639396},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.010550983,\"center_dx\":0.0,\"center_dy\":0.010550983,\"ms\":135,\"scale\":0.999868113},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.002744893,\"center_dx\":0.0,\"center_dy\":0.002744893,\"ms\":150,\"scale\":0.999965689},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.000304487,\"center_dx\":0.0,\"center_dy\":0.000304487,\"ms\":165,\"scale\":0.999996194},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.95,\"width\":240},{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[296,0],\"case\":\"wide-right\",\"center_final\":0.0,\"center_max\":16.308280106,\"duration_ms\":180,\"height\":180,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":16.308280106,\"center_dx\":-13.6,\"center_dy\":9.0,\"ms\":0,\"scale\":0.9},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":10.791415684,\"center_dx\":-8.999309084,\"center_dy\":5.955425129,\"ms\":15,\"scale\":0.93382861},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":6.487113811,\"center_dx\":-5.409813129,\"center_dy\":3.580023394,\"ms\":30,\"scale\":0.960221962},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":3.663138882,\"center_dx\":-3.054809488,\"center_dy\":2.021565102,\"ms\":45,\"scale\":0.977538166},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":2.007588181,\"center_dx\":-1.67419244,\"center_dy\":1.107921467,\"ms\":60,\"scale\":0.987689761},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.074778173,\"center_dx\":-0.896292132,\"center_dy\":0.593134499,\"ms\":75,\"scale\":0.993409617},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.554765936,\"center_dx\":-0.46263718,\"center_dy\":0.306156958,\"ms\":90,\"scale\":0.996598256},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.269065393,\"center_dx\":-0.224382296,\"center_dy\":0.148488284,\"ms\":105,\"scale\":0.99835013},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.117616727,\"center_dx\":-0.098084376,\"center_dy\":0.064908778,\"ms\":120,\"scale\":0.999278791},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.043017095,\"center_dx\":-0.035873341,\"center_dy\":0.023739711,\"ms\":135,\"scale\":0.999736225},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.011191121,\"center_dx\":-0.009332636,\"center_dy\":0.006176009,\"ms\":150,\"scale\":0.999931378},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.001241415,\"center_dx\":-0.001035256,\"center_dy\":0.000685096,\"ms\":165,\"scale\":0.999992388},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.9,\"width\":320},{\"anchored_final\":0.0,\"anchored_max\":0.0,\"attach\":[296,0],\"case\":\"wide-right\",\"center_final\":0.0,\"center_max\":8.154140053,\"duration_ms\":180,\"height\":180,\"samples\":[{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":8.154140053,\"center_dx\":-6.8,\"center_dy\":4.5,\"ms\":0,\"scale\":0.95},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":5.395707842,\"center_dx\":-4.499654542,\"center_dy\":2.977712565,\"ms\":15,\"scale\":0.966914305},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":3.243556905,\"center_dx\":-2.704906564,\"center_dy\":1.790011697,\"ms\":30,\"scale\":0.980110981},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.831569441,\"center_dx\":-1.527404744,\"center_dy\":1.010782551,\"ms\":45,\"scale\":0.988769083},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":1.00379409,\"center_dx\":-0.83709622,\"center_dy\":0.553960734,\"ms\":60,\"scale\":0.993844881},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.537389086,\"center_dx\":-0.448146066,\"center_dy\":0.29656725,\"ms\":75,\"scale\":0.996704808},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.277382968,\"center_dx\":-0.23131859,\"center_dy\":0.153078479,\"ms\":90,\"scale\":0.998299128},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.134532696,\"center_dx\":-0.112191148,\"center_dy\":0.074244142,\"ms\":105,\"scale\":0.999175065},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.058808363,\"center_dx\":-0.049042188,\"center_dy\":0.032454389,\"ms\":120,\"scale\":0.999639396},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.021508547,\"center_dx\":-0.01793667,\"center_dy\":0.011869855,\"ms\":135,\"scale\":0.999868113},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.00559556,\"center_dx\":-0.004666318,\"center_dy\":0.003088005,\"ms\":150,\"scale\":0.999965689},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.000620708,\"center_dx\":-0.000517628,\"center_dy\":0.000342548,\"ms\":165,\"scale\":0.999996194},{\"anchor_drift\":0.0,\"anchor_dx\":0.0,\"anchor_dy\":0.0,\"center_drift\":0.0,\"center_dx\":0.0,\"center_dy\":0.0,\"ms\":180,\"scale\":1.0}],\"start\":0.95,\"width\":320}]"
+}
