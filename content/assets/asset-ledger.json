@@ -3539,6 +3539,26 @@
       },
       "derivatives": [],
       "notes": "Original MP4 SHA-256 deda41b44fcd31344d89fb99ada329cce7a593c9f4655604c3ff48ca5032eaf4 verified against the Dec 26 manifest; H.264 downscale to 540×662, 6s, no audio, ffprobe verified. Image ledger dimension decoder does not support video. No new animation generated."
+    },
+    {
+      "id": "scrolltrigger-editorial-thumbnail",
+      "path": "assets/generated/scrolltrigger-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; founder-authorized in-harness ImageGen, exact model identifier not exposed; visual approval pending",
+      "alt": "Pink-haired Milim looks up at a broad golden banner unfurling in a sunlit railway concourse with soaring periwinkle glass arches.",
+      "sha256": "9143ce6d646a9c5569db886aaee08495e1526217619fb086681e715a70c5fa9e",
+      "bytes": 302842,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/scrolltrigger-editorial-thumbnail.webp"
+      ],
+      "notes": "Master 1672×941 PNG SHA256 36d1b453fec840bca18c05cdb17a4f7dd843e8ca6b9834f978e923e44bef03c6 retained privately; 1600×900 quality-90 WebP. No paid call or Higgsfield; candidate only."
     }
   ]
 }

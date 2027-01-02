@@ -1,0 +1,3 @@
+# Independent evidence review (2027-01-02 Manila)
+A separate execution reviewer verified the twelve original SHA256SUMS, official gsap@3.15.1 tarball SHA512 integrity, and that both vendor JS files were byte-identical to the tarball. Independently recomputed 84 unique rows; reran exact fixture and runner in a temporary directory, adapting only the packaged Chromium import path. Chromium 158.0.8127.0 produced byte-identical original raw receipt and both viewport screenshots. All setups returned HTTP 200 with zero page errors. Fixed order; not randomized, no formal isolation or skill effectiveness. 
+Original source/receipt/screenshots are unchanged; article and chart annotation revised separately to tighten scope and mobile readability.

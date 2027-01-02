@@ -1,3 +1,4 @@
+import scrollTriggerThumbnailSrc from "@/assets/generated/scrolltrigger-editorial-thumbnail.webp";
 import codeFirst3DThumbnailSrc from "@/assets/generated/code-first-3d-character-consistency-editorial-thumbnail.webp";
 import captionsThumbnailSrc from "@/assets/generated/captions-editorial-thumbnail.webp";
 import type { StaticImageData } from "next/image";
@@ -202,7 +203,23 @@ export const codeFirst3DThumbnail = {
   alt: "Pink-haired Milim holds a sketchbook in a sunlit sculpture hall surrounded by monumental ivory busts in different orientations.",
 } as const;
 
+export const scrollTriggerThumbnail = {
+  src: scrollTriggerThumbnailSrc,
+  alt: "Pink-haired Milim looks up at a broad golden banner unfurling in a sunlit railway concourse with soaring periwinkle glass arches.",
+} as const;
+
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/gsap-scrolltrigger-refresh",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Skill Signals", "GSAP", "ScrollTrigger", "Animation"],
+    date: "January 1, 2027",
+    readTime: "4 min read",
+    title: "GSAP ScrollTrigger: why your animation starts too soon",
+    description: "GreenSock’s ScrollTrigger skill explains why measured trigger positions can go stale. Our 84-sample controlled browser fixture compares stale and explicitly refreshed positions after inserting content.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: scrollTriggerThumbnail,
+  },
   {
     href: "/blog/code-first-3d-character-consistency",
     category: "Agent Architecture",
