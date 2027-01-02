@@ -1,23 +1,24 @@
 {
   "report": {
-    "totalRegistrySkills": 318,
-    "reachableCount": 318,
+    "totalRegistrySkills": 335,
+    "reachableCount": 335,
     "internalConnectivityPct": 100,
     "unreachableCount": 0,
-    "gameSeedReachableCount": 232,
-    "gameSeedReachablePct": 73,
+    "gameSeedReachableCount": 247,
+    "gameSeedReachablePct": 73.7,
     "reachablePct": 100,
-    "namedBackedFusionCount": 126,
-    "deterministicFusionReachCount": 132,
+    "namedBackedFusionCount": 137,
+    "deterministicFusionReachCount": 144,
     "genericIntermediateFusions": [
       "adversarial-robustness-testing",
       "agent-eval",
       "ml-artifact-management",
       "ml-pipeline",
+      "music-video",
       "plan-and-execute",
       "voice-agent"
     ],
-    "reachableNamedSkillCount": 267,
+    "reachableNamedSkillCount": 286,
     "gameSeedSlugs": [
       "code",
       "data",
@@ -30,14 +31,17 @@
       "agent-fusion",
       "agent-reach",
       "api-call",
+      "asset-validation-3d",
       "audience-model",
       "audio-mixing",
       "auto-review",
+      "beat-synchronization",
       "bioinformatic-sequence-analysis",
       "brain-publishing",
       "brand-guideline-application",
       "browser-control",
       "chain-of-thought",
+      "character-animation",
       "chunk-document",
       "ci-churn-analysis",
       "cite-sources",
@@ -53,6 +57,7 @@
       "context-safe-execution",
       "core-platform-implementation",
       "creative-direction",
+      "creative-divergence",
       "crm-data-cleanup",
       "cultural-localization",
       "data",
@@ -98,6 +103,7 @@
       "issue-triage",
       "knowledge-enrichment",
       "knowledge-query",
+      "layered-sprite-construction",
       "literature-search",
       "logical-inference",
       "map-animation",
@@ -107,6 +113,7 @@
       "mcp-server-deployment",
       "media-asset-orchestration",
       "memory-pattern-design",
+      "modeling-3d",
       "molecular-databases",
       "multi-repo-coordination",
       "object-detection",
@@ -135,6 +142,7 @@
       "questionnaire-generation",
       "rank",
       "react-performance-optimization",
+      "realtime-3d-scenes",
       "refactor-code",
       "requirements-analysis",
       "retrieve",
@@ -143,8 +151,7 @@
       "schema-design",
       "scientific-visualization",
       "score-relevance",
-      "scroll-driven-web-design",
-      "scroll-world",
+      "scroll-animation",
       "self-consistency",
       "self-critique",
       "semantic-cache",
@@ -189,7 +196,7 @@
       "worker-agent-dispatch",
       "write-report"
     ],
-    "generatedAt": "2026-12-03"
+    "generatedAt": "2026-12-30"
   },
   "reachable": [
     "adaptive-pattern-learning",
@@ -204,9 +211,12 @@
     "agent-memory-platform",
     "agent-reach",
     "agentic-workflow-design",
+    "animated-3d-film",
     "animation-performance",
+    "anime-music-video",
     "api-call",
     "architecture-diagram",
+    "asset-validation-3d",
     "audience-model",
     "audio-mixing",
     "auto-review",
@@ -216,6 +226,7 @@
     "autonomous-engineering-platform",
     "autonomous-pr-delivery",
     "autonomous-web-research",
+    "beat-synchronization",
     "bioinformatic-sequence-analysis",
     "brain-publishing",
     "brainstorming",
@@ -225,6 +236,8 @@
     "career-operations",
     "causal-inference",
     "chain-of-thought",
+    "character-animation",
+    "character-story-video",
     "cheminformatics-analysis",
     "chunk-document",
     "ci-churn-analysis",
@@ -250,6 +263,7 @@
     "conversational-agent",
     "core-platform-implementation",
     "creative-direction",
+    "creative-divergence",
     "crm-data-cleanup",
     "cultural-localization",
     "data-analysis",
@@ -322,6 +336,7 @@
     "hypothesis-generate",
     "image-caption",
     "image-generate",
+    "image-to-procedural-3d",
     "implement-with-discernment",
     "interactive-mechanism-illustration",
     "interactive-presentation-authoring",
@@ -333,6 +348,7 @@
     "knowledge-harvest",
     "knowledge-management",
     "knowledge-query",
+    "layered-sprite-construction",
     "literature-review",
     "literature-search",
     "logical-inference",
@@ -350,6 +366,7 @@
     "merge-ready-pr-delivery",
     "ml-artifact-management",
     "ml-pipeline",
+    "modeling-3d",
     "molecular-databases",
     "molecular-machine-learning",
     "molecular-visualization",
@@ -359,6 +376,8 @@
     "multi-repo-coordination",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "music-video",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "object-detection",
     "observability-instrumentation",
@@ -378,6 +397,7 @@
     "plan-decompose",
     "plan-synthesis",
     "platform-modernization-sprint",
+    "playable-3d-game",
     "postgres-best-practices",
     "pr-ci-monitoring",
     "pr-lifecycle-orchestration",
@@ -403,6 +423,7 @@
     "re-act-reasoning",
     "react-performance-optimization",
     "real-time-voice-assistant",
+    "realtime-3d-scenes",
     "reasoning-pattern-bank",
     "receiving-code-review",
     "recursive-self-improvement",
@@ -426,6 +447,7 @@
     "scientific-visualization",
     "scientific-writing",
     "score-relevance",
+    "scroll-animation",
     "scroll-driven-web-design",
     "scroll-world",
     "search-engine-optimization",
@@ -486,6 +508,7 @@
     "vector-db-optimization",
     "vector-search",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-captions",
     "video-composition",
@@ -495,6 +518,7 @@
     "video-rendering",
     "video-saas",
     "video-scaffolding",
+    "video-to-3d",
     "vision-qa",
     "voice-agent",
     "voice-knowledge-ingestion",
@@ -542,6 +566,14 @@
       ]
     },
     {
+      "result": "agent-fusion",
+      "prereqs": [
+        "auto-review",
+        "opinion",
+        "plan-synthesis"
+      ]
+    },
+    {
       "result": "agent-handoff",
       "prereqs": [
         "context-compression",
@@ -567,10 +599,53 @@
       ]
     },
     {
+      "result": "agent-skills",
+      "prereqs": [
+        "brainstorming",
+        "finishing-a-development-branch",
+        "subagent-driven-development",
+        "verification-before-completion",
+        "writing-plans"
+      ]
+    },
+    {
+      "result": "agentdb",
+      "prereqs": [
+        "agent-memory-learning",
+        "distributed-vector-memory",
+        "memory-pattern-design",
+        "vector-db-optimization",
+        "vector-search"
+      ]
+    },
+    {
+      "result": "agentdb-advanced",
+      "prereqs": [
+        "memory-manage",
+        "vector-search"
+      ]
+    },
+    {
+      "result": "agentdb-learning",
+      "prereqs": [
+        "adaptive-pattern-learning",
+        "memory-manage"
+      ]
+    },
+    {
       "result": "agentic-workflow-design",
       "prereqs": [
         "plan-decompose",
         "workflow-automation"
+      ]
+    },
+    {
+      "result": "animated-3d-film",
+      "prereqs": [
+        "creative-direction",
+        "evaluate-output",
+        "modeling-3d",
+        "timeline-animation"
       ]
     },
     {
@@ -581,11 +656,38 @@
       ]
     },
     {
+      "result": "anime-music-video",
+      "prereqs": [
+        "character-animation",
+        "music-video",
+        "video-captions"
+      ]
+    },
+    {
       "result": "architecture-diagram",
       "prereqs": [
         "data-visualize",
         "format-output",
         "write-report"
+      ]
+    },
+    {
+      "result": "archive-crawler",
+      "prereqs": [
+        "embed-text",
+        "extract-entities",
+        "web-scrape"
+      ]
+    },
+    {
+      "result": "article-enrichment",
+      "prereqs": [
+        "extract-entities",
+        "format-output",
+        "optical-character-recognition",
+        "parse-json",
+        "parse-pdf",
+        "summarize"
       ]
     },
     {
@@ -637,6 +739,35 @@
       ]
     },
     {
+      "result": "babysit-pr",
+      "prereqs": [
+        "receiving-code-review",
+        "workflow-automation"
+      ]
+    },
+    {
+      "result": "blender-anything",
+      "prereqs": [
+        "code-execution",
+        "modeling-3d",
+        "reference-guided-visual-iteration"
+      ]
+    },
+    {
+      "result": "brag",
+      "prereqs": [
+        "creative-direction",
+        "video-composition"
+      ]
+    },
+    {
+      "result": "brain-ingest-gate",
+      "prereqs": [
+        "api-call",
+        "retrieve"
+      ]
+    },
+    {
       "result": "brainstorming",
       "prereqs": [
         "question-answer",
@@ -644,10 +775,24 @@
       ]
     },
     {
+      "result": "break-ui",
+      "prereqs": [
+        "adversarial-robustness-testing",
+        "ui-audit"
+      ]
+    },
+    {
       "result": "browser-automation",
       "prereqs": [
         "computer-use",
         "web-search"
+      ]
+    },
+    {
+      "result": "canary",
+      "prereqs": [
+        "error-interpretation",
+        "evaluate-output"
       ]
     },
     {
@@ -659,6 +804,29 @@
       ]
     },
     {
+      "result": "career-ops",
+      "prereqs": [
+        "autonomous-web-research",
+        "document-editing",
+        "summarize"
+      ]
+    },
+    {
+      "result": "careful",
+      "prereqs": [
+        "classify",
+        "evaluate-output",
+        "structured-output"
+      ]
+    },
+    {
+      "result": "cartoon-3d-short",
+      "prereqs": [
+        "character-animation",
+        "video-composition"
+      ]
+    },
+    {
       "result": "causal-inference",
       "prereqs": [
         "hypothesis-generate",
@@ -667,11 +835,25 @@
       ]
     },
     {
+      "result": "character-story-video",
+      "prereqs": [
+        "character-animation",
+        "video-composition"
+      ]
+    },
+    {
       "result": "cheminformatics-analysis",
       "prereqs": [
         "data-analysis",
         "molecular-databases",
         "molecular-visualization"
+      ]
+    },
+    {
+      "result": "ci-cd-and-automation",
+      "prereqs": [
+        "code-execution",
+        "workflow-automation"
       ]
     },
     {
@@ -705,10 +887,25 @@
       ]
     },
     {
+      "result": "company-brainify",
+      "prereqs": [
+        "domain-modeling",
+        "knowledge-management"
+      ]
+    },
+    {
       "result": "company-knowledge-management",
       "prereqs": [
         "domain-modeling",
         "knowledge-management"
+      ]
+    },
+    {
+      "result": "compliance",
+      "prereqs": [
+        "extract-entities",
+        "knowledge-graph-build",
+        "security-audit"
       ]
     },
     {
@@ -744,11 +941,64 @@
       ]
     },
     {
+      "result": "context-engineering",
+      "prereqs": [
+        "document-editing",
+        "tool-use"
+      ]
+    },
+    {
       "result": "conversational-agent",
       "prereqs": [
         "memory-manage",
         "question-answer",
         "route-intent"
+      ]
+    },
+    {
+      "result": "cook",
+      "prereqs": [
+        "code-generation",
+        "evaluate-output",
+        "vision-qa"
+      ]
+    },
+    {
+      "result": "council",
+      "prereqs": [
+        "chain-of-thought",
+        "evaluate-output",
+        "self-critique"
+      ]
+    },
+    {
+      "result": "creating-financial-models",
+      "prereqs": [
+        "data-analysis",
+        "generate-sql",
+        "statistical-analysis"
+      ]
+    },
+    {
+      "result": "cron-scheduler",
+      "prereqs": [
+        "api-call",
+        "plan-decompose",
+        "tool-use"
+      ]
+    },
+    {
+      "result": "daily-task-manager",
+      "prereqs": [
+        "api-call",
+        "issue-triage"
+      ]
+    },
+    {
+      "result": "daily-task-prep",
+      "prereqs": [
+        "api-call",
+        "document-editing"
       ]
     },
     {
@@ -760,6 +1010,22 @@
       ]
     },
     {
+      "result": "data-research",
+      "prereqs": [
+        "cite-sources",
+        "summarize",
+        "web-search"
+      ]
+    },
+    {
+      "result": "deepchem",
+      "prereqs": [
+        "data-analysis",
+        "ml-pipeline",
+        "molecular-databases"
+      ]
+    },
+    {
       "result": "deployment-automation",
       "prereqs": [
         "code-execution",
@@ -767,9 +1033,17 @@
       ]
     },
     {
+      "result": "design-consultation",
+      "prereqs": [
+        "browser-automation",
+        "parse-html"
+      ]
+    },
+    {
       "result": "design-generation",
       "prereqs": [
         "code-generation",
+        "creative-divergence",
         "ui-audit",
         "vision-qa"
       ]
@@ -793,6 +1067,22 @@
       "prereqs": [
         "error-interpretation",
         "evaluate-output"
+      ]
+    },
+    {
+      "result": "diagnose",
+      "prereqs": [
+        "code-execution",
+        "code-generation",
+        "error-interpretation"
+      ]
+    },
+    {
+      "result": "diagram-design",
+      "prereqs": [
+        "data-visualize",
+        "format-output",
+        "write-report"
       ]
     },
     {
@@ -835,6 +1125,14 @@
       ]
     },
     {
+      "result": "draft-in-voice",
+      "prereqs": [
+        "audience-model",
+        "research",
+        "write-report"
+      ]
+    },
+    {
       "result": "dual-mode",
       "prereqs": [
         "headless-worker-collect",
@@ -855,6 +1153,25 @@
         "evaluate-output",
         "fine-tune",
         "performance-tuning"
+      ]
+    },
+    {
+      "result": "engineering",
+      "prereqs": [
+        "agent-environment-setup",
+        "autonomous-debug",
+        "code-explain",
+        "decision-ticket-planning",
+        "domain-modeling",
+        "grill-with-docs",
+        "guided-setup-scripting",
+        "issue-triage",
+        "prd-generation",
+        "prototype",
+        "refactor-code",
+        "requesting-code-review",
+        "research",
+        "vertical-slice-planning"
       ]
     },
     {
@@ -892,6 +1209,13 @@
       ]
     },
     {
+      "result": "explainer",
+      "prereqs": [
+        "audience-model",
+        "code-explain"
+      ]
+    },
+    {
       "result": "financial-modeling",
       "prereqs": [
         "data-analysis",
@@ -914,6 +1238,53 @@
         "literature-search",
         "web-scrape",
         "web-search"
+      ]
+    },
+    {
+      "result": "firecrawl-build",
+      "prereqs": [
+        "computer-use",
+        "web-search"
+      ]
+    },
+    {
+      "result": "firecrawl-build-scrape",
+      "prereqs": [
+        "extract-entities",
+        "parse-html",
+        "web-search"
+      ]
+    },
+    {
+      "result": "firecrawl-skills",
+      "prereqs": [
+        "agent-environment-setup",
+        "browser-control",
+        "literature-search",
+        "web-scrape",
+        "web-search"
+      ]
+    },
+    {
+      "result": "flow-nexus",
+      "prereqs": [
+        "cloud-platform-management",
+        "distributed-neural-training",
+        "multi-agent-orchestration-v"
+      ]
+    },
+    {
+      "result": "flow-nexus-neural",
+      "prereqs": [
+        "embed-text",
+        "parallel-execution"
+      ]
+    },
+    {
+      "result": "flow-nexus-platform",
+      "prereqs": [
+        "api-call",
+        "tool-use"
       ]
     },
     {
@@ -953,6 +1324,21 @@
       ]
     },
     {
+      "result": "frontmatter-guard",
+      "prereqs": [
+        "knowledge-management",
+        "web-best-practices"
+      ]
+    },
+    {
+      "result": "full-send",
+      "prereqs": [
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "verification-before-completion"
+      ]
+    },
+    {
       "result": "full-stack-developer",
       "prereqs": [
         "automated-testing",
@@ -961,11 +1347,50 @@
       ]
     },
     {
+      "result": "full-stop",
+      "prereqs": [
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "verification-before-completion"
+      ]
+    },
+    {
       "result": "function-calling",
       "prereqs": [
         "api-call",
         "structured-output",
         "tool-select"
+      ]
+    },
+    {
+      "result": "fuse",
+      "prereqs": [
+        "registry-curation",
+        "skill-authoring"
+      ]
+    },
+    {
+      "result": "gaia-audit",
+      "prereqs": [
+        "cite-sources",
+        "evaluate-output",
+        "retrieve"
+      ]
+    },
+    {
+      "result": "gaia-bot-curate",
+      "prereqs": [
+        "code-execution",
+        "code-generation",
+        "research"
+      ]
+    },
+    {
+      "result": "gaia-meta-audit",
+      "prereqs": [
+        "detect-anomaly",
+        "registry-curation",
+        "registry-entry-audit"
       ]
     },
     {
@@ -1014,6 +1439,16 @@
       ]
     },
     {
+      "result": "git-workflow-and-versioning",
+      "prereqs": [
+        "code-review-pipeline",
+        "deployment-automation",
+        "multi-repo-coordination",
+        "project-management",
+        "workflow-automation"
+      ]
+    },
+    {
       "result": "graph-driven-issue-triage",
       "prereqs": [
         "issue-triage",
@@ -1026,6 +1461,27 @@
         "data-analysis",
         "fine-tune",
         "ml-pipeline"
+      ]
+    },
+    {
+      "result": "graphify",
+      "prereqs": [
+        "extract-entities",
+        "logical-inference"
+      ]
+    },
+    {
+      "result": "graphify-triage",
+      "prereqs": [
+        "issue-triage",
+        "knowledge-graph-build"
+      ]
+    },
+    {
+      "result": "grill-me",
+      "prereqs": [
+        "design-review",
+        "self-critique"
       ]
     },
     {
@@ -1045,11 +1501,87 @@
       ]
     },
     {
+      "result": "gstack",
+      "prereqs": [
+        "automated-testing",
+        "browser-automation",
+        "browser-control",
+        "code-generation",
+        "code-review-pipeline",
+        "deployment-automation",
+        "design-review",
+        "design-system-extraction",
+        "detect-anomaly",
+        "document-editing",
+        "e2e-testing",
+        "evaluate-output",
+        "finishing-a-development-branch",
+        "format-output",
+        "guardrails",
+        "knowledge-management",
+        "mcp-integration",
+        "memory-manage",
+        "multi-agent-debate",
+        "project-management",
+        "prompt-optimization",
+        "question-answer",
+        "security-audit",
+        "skill-authoring",
+        "skill-performance-benchmarking",
+        "systematic-debugging",
+        "ux-audit",
+        "vertical-slice-planning",
+        "web-scrape",
+        "workspace-automation",
+        "write-report"
+      ]
+    },
+    {
       "result": "guardrails",
       "prereqs": [
         "classify",
         "evaluate-output",
         "structured-output"
+      ]
+    },
+    {
+      "result": "handoff",
+      "prereqs": [
+        "context-compression",
+        "document-editing",
+        "summarize"
+      ]
+    },
+    {
+      "result": "hermes-tweet",
+      "prereqs": [
+        "browser-automation",
+        "web-scrape",
+        "workflow-automation"
+      ]
+    },
+    {
+      "result": "hive-mind",
+      "prereqs": [
+        "swarm-topology-management",
+        "worker-agent-dispatch"
+      ]
+    },
+    {
+      "result": "huggingface-datasets",
+      "prereqs": [
+        "data-visualize",
+        "generate-sql",
+        "summarize"
+      ]
+    },
+    {
+      "result": "huggingface-papers",
+      "prereqs": [
+        "cite-sources",
+        "literature-search",
+        "research",
+        "summarize"
       ]
     },
     {
@@ -1061,10 +1593,43 @@
       ]
     },
     {
+      "result": "hyperframes",
+      "prereqs": [
+        "timeline-animation",
+        "video-preview",
+        "video-rendering",
+        "video-scaffolding"
+      ]
+    },
+    {
+      "result": "image-to-procedural-3d",
+      "prereqs": [
+        "code-generation",
+        "modeling-3d",
+        "reference-guided-visual-iteration"
+      ]
+    },
+    {
+      "result": "img2threejs",
+      "prereqs": [
+        "code-generation",
+        "modeling-3d",
+        "reference-guided-visual-iteration"
+      ]
+    },
+    {
       "result": "interview-me",
       "prereqs": [
         "design-review",
         "self-critique"
+      ]
+    },
+    {
+      "result": "inventory-optimization",
+      "prereqs": [
+        "data-analysis",
+        "detect-anomaly",
+        "statistical-analysis"
       ]
     },
     {
@@ -1097,6 +1662,23 @@
       ]
     },
     {
+      "result": "last30days",
+      "prereqs": [
+        "ghostwrite",
+        "knowledge-harvest",
+        "research",
+        "web-scrape",
+        "web-search"
+      ]
+    },
+    {
+      "result": "learn",
+      "prereqs": [
+        "context-compression",
+        "retrieve"
+      ]
+    },
+    {
       "result": "literature-review",
       "prereqs": [
         "cite-sources",
@@ -1106,10 +1688,17 @@
       ]
     },
     {
+      "result": "manimce-best-practices",
+      "prereqs": [
+        "code-execution",
+        "timeline-animation"
+      ]
+    },
+    {
       "result": "mathematical-animation",
       "prereqs": [
         "code-execution",
-        "data-visualize"
+        "timeline-animation"
       ]
     },
     {
@@ -1143,6 +1732,22 @@
       ]
     },
     {
+      "result": "minion-orchestrator",
+      "prereqs": [
+        "plan-and-execute",
+        "route-intent",
+        "tool-select"
+      ]
+    },
+    {
+      "result": "misc",
+      "prereqs": [
+        "guardrails",
+        "refactor-code",
+        "skill-authoring"
+      ]
+    },
+    {
       "result": "ml-artifact-management",
       "prereqs": [
         "api-call",
@@ -1155,6 +1760,20 @@
         "automated-testing",
         "code-generation",
         "data-analysis"
+      ]
+    },
+    {
+      "result": "mobile-native",
+      "prereqs": [
+        "code-review-pipeline",
+        "performance-tuning"
+      ]
+    },
+    {
+      "result": "modernize",
+      "prereqs": [
+        "git-diff-risk-analysis",
+        "git-integration"
       ]
     },
     {
@@ -1216,11 +1835,32 @@
       ]
     },
     {
+      "result": "music-video",
+      "prereqs": [
+        "beat-synchronization",
+        "video-composition"
+      ]
+    },
+    {
+      "result": "mutation-based-test-adequacy",
+      "prereqs": [
+        "automated-testing",
+        "verification-before-completion"
+      ]
+    },
+    {
       "result": "neural-training-orchestration",
       "prereqs": [
         "distributed-neural-training",
         "ml-artifact-management",
         "ml-pipeline"
+      ]
+    },
+    {
+      "result": "obsidian-vault",
+      "prereqs": [
+        "context-compression",
+        "retrieve"
       ]
     },
     {
@@ -1254,6 +1894,21 @@
       ]
     },
     {
+      "result": "plan-eng-review",
+      "prereqs": [
+        "code-generation",
+        "diff-content",
+        "evaluate-output"
+      ]
+    },
+    {
+      "result": "planning-and-task-breakdown",
+      "prereqs": [
+        "plan-decompose",
+        "route-intent"
+      ]
+    },
+    {
       "result": "platform-modernization-sprint",
       "prereqs": [
         "advanced-swarm-coordination",
@@ -1261,6 +1916,14 @@
         "core-platform-implementation",
         "performance-tuning",
         "system-integration"
+      ]
+    },
+    {
+      "result": "playable-3d-game",
+      "prereqs": [
+        "code-generation",
+        "evaluate-output",
+        "realtime-3d-scenes"
       ]
     },
     {
@@ -1297,6 +1960,22 @@
         "data-analysis",
         "statistical-analysis",
         "web-search"
+      ]
+    },
+    {
+      "result": "procedural-blender-animation",
+      "prereqs": [
+        "creative-direction",
+        "evaluate-output",
+        "modeling-3d",
+        "timeline-animation"
+      ]
+    },
+    {
+      "result": "product-design-harness",
+      "prereqs": [
+        "design-generation",
+        "design-review"
       ]
     },
     {
@@ -1347,6 +2026,21 @@
       ]
     },
     {
+      "result": "pytorch-lightning",
+      "prereqs": [
+        "distributed-neural-training",
+        "ml-artifact-management",
+        "ml-pipeline"
+      ]
+    },
+    {
+      "result": "qa",
+      "prereqs": [
+        "automated-testing",
+        "browser-automation"
+      ]
+    },
+    {
       "result": "rag-pipeline",
       "prereqs": [
         "chunk-document",
@@ -1355,6 +2049,25 @@
         "retrieve",
         "score-relevance",
         "tokenize"
+      ]
+    },
+    {
+      "result": "rag-retrieval",
+      "prereqs": [
+        "chunk-document",
+        "embed-text",
+        "rank",
+        "retrieve",
+        "score-relevance",
+        "tokenize"
+      ]
+    },
+    {
+      "result": "rdkit",
+      "prereqs": [
+        "data-analysis",
+        "molecular-databases",
+        "molecular-visualization"
       ]
     },
     {
@@ -1374,6 +2087,13 @@
     },
     {
       "result": "reasoning-pattern-bank",
+      "prereqs": [
+        "adaptive-pattern-learning",
+        "agent-memory-learning"
+      ]
+    },
+    {
+      "result": "reasoningbank",
       "prereqs": [
         "adaptive-pattern-learning",
         "agent-memory-learning"
@@ -1443,11 +2163,27 @@
       ]
     },
     {
+      "result": "release",
+      "prereqs": [
+        "code-execution",
+        "generate-text",
+        "workflow-automation"
+      ]
+    },
+    {
       "result": "release-automation",
       "prereqs": [
         "code-execution",
         "generate-text",
         "workflow-automation"
+      ]
+    },
+    {
+      "result": "remotion-docs",
+      "prereqs": [
+        "embed-text",
+        "retrieve",
+        "summarize"
       ]
     },
     {
@@ -1463,6 +2199,34 @@
         "cite-sources",
         "summarize",
         "web-search"
+      ]
+    },
+    {
+      "result": "reverse-skill",
+      "prereqs": [
+        "code-review-pipeline",
+        "evaluate-output"
+      ]
+    },
+    {
+      "result": "ruflo",
+      "prereqs": [
+        "agent-memory-platform",
+        "dual-mode",
+        "git-integration",
+        "multi-node-orchestration",
+        "platform-modernization-sprint",
+        "reasoning-pattern-bank"
+      ]
+    },
+    {
+      "result": "ruflo-v3",
+      "prereqs": [
+        "advanced-swarm-coordination",
+        "cli-modernization",
+        "core-platform-implementation",
+        "performance-tuning",
+        "system-integration"
       ]
     },
     {
@@ -1487,6 +2251,34 @@
         "cite-sources",
         "scientific-visualization",
         "write-report"
+      ]
+    },
+    {
+      "result": "scroll-craft",
+      "prereqs": [
+        "design-generation",
+        "scroll-animation"
+      ]
+    },
+    {
+      "result": "scroll-driven-web-design",
+      "prereqs": [
+        "design-generation",
+        "scroll-animation"
+      ]
+    },
+    {
+      "result": "scroll-world",
+      "prereqs": [
+        "scroll-animation"
+      ]
+    },
+    {
+      "result": "scvi-tools",
+      "prereqs": [
+        "computational-biology-workflows",
+        "data-analysis",
+        "probabilistic-programming"
       ]
     },
     {
@@ -1520,6 +2312,14 @@
       ]
     },
     {
+      "result": "skill-autobench",
+      "prereqs": [
+        "agent-eval",
+        "skill-discovery",
+        "statistical-analysis"
+      ]
+    },
+    {
       "result": "skill-fusion",
       "prereqs": [
         "registry-curation",
@@ -1537,6 +2337,13 @@
       ]
     },
     {
+      "result": "skill-optimizer",
+      "prereqs": [
+        "evaluate-output",
+        "generate-text"
+      ]
+    },
+    {
       "result": "skill-performance-benchmarking",
       "prereqs": [
         "agent-eval",
@@ -1550,6 +2357,69 @@
         "prompt-injection-defense",
         "security-audit",
         "skill-discovery"
+      ]
+    },
+    {
+      "result": "skills",
+      "prereqs": [
+        "domain-modeling",
+        "engineering-discipline",
+        "mattpocock-misc",
+        "productivity",
+        "tool-creation"
+      ]
+    },
+    {
+      "result": "smoke-test",
+      "prereqs": [
+        "code-execution",
+        "error-interpretation",
+        "generate-test"
+      ]
+    },
+    {
+      "result": "sol-loop",
+      "prereqs": [
+        "requesting-code-review",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "result": "source-driven-development",
+      "prereqs": [
+        "cite-sources",
+        "evaluate-output",
+        "retrieve"
+      ]
+    },
+    {
+      "result": "sparc-methodology",
+      "prereqs": [
+        "plan-decompose",
+        "workflow-automation"
+      ]
+    },
+    {
+      "result": "speak-like-favor",
+      "prereqs": [
+        "audience-model",
+        "document-editing",
+        "format-output"
+      ]
+    },
+    {
+      "result": "spec-driven-development",
+      "prereqs": [
+        "plan-decompose",
+        "write-report"
+      ]
+    },
+    {
+      "result": "stable-baselines3",
+      "prereqs": [
+        "automated-testing",
+        "ml-pipeline",
+        "reward-modeling"
       ]
     },
     {
@@ -1599,6 +2469,13 @@
       ]
     },
     {
+      "result": "swarm-advanced",
+      "prereqs": [
+        "multi-agent-debate",
+        "swarm-topology-management"
+      ]
+    },
+    {
       "result": "systematic-debugging",
       "prereqs": [
         "error-interpretation",
@@ -1606,10 +2483,26 @@
       ]
     },
     {
+      "result": "takeover",
+      "prereqs": [
+        "code-review-pipeline",
+        "diff-content"
+      ]
+    },
+    {
       "result": "task-depth-enforcement",
       "prereqs": [
         "plan-decompose",
         "verification-before-completion"
+      ]
+    },
+    {
+      "result": "taste-skill",
+      "prereqs": [
+        "code-generation",
+        "creative-divergence",
+        "ui-audit",
+        "vision-qa"
       ]
     },
     {
@@ -1629,6 +2522,21 @@
       ]
     },
     {
+      "result": "threejs-audio-generator",
+      "prereqs": [
+        "api-call",
+        "data-visualize"
+      ]
+    },
+    {
+      "result": "threejs-game-director",
+      "prereqs": [
+        "code-generation",
+        "evaluate-output",
+        "realtime-3d-scenes"
+      ]
+    },
+    {
       "result": "tool-chaining",
       "prereqs": [
         "tool-select",
@@ -1643,11 +2551,43 @@
       ]
     },
     {
+      "result": "torch-geometric",
+      "prereqs": [
+        "data-analysis",
+        "fine-tune",
+        "ml-pipeline"
+      ]
+    },
+    {
+      "result": "trail-code",
+      "prereqs": [
+        "context-compression",
+        "knowledge-graph-build",
+        "retrieve"
+      ]
+    },
+    {
       "result": "transformer-model-engineering",
       "prereqs": [
         "embed-text",
         "fine-tune",
         "ml-pipeline"
+      ]
+    },
+    {
+      "result": "transformers",
+      "prereqs": [
+        "embed-text",
+        "fine-tune",
+        "ml-pipeline"
+      ]
+    },
+    {
+      "result": "transformers-js",
+      "prereqs": [
+        "image-caption",
+        "logical-inference",
+        "question-answer"
       ]
     },
     {
@@ -1666,6 +2606,20 @@
       ]
     },
     {
+      "result": "tstack",
+      "prereqs": [
+        "autonomous-pr-delivery",
+        "finishing-a-development-branch",
+        "format-output",
+        "merge-ready-pr-delivery",
+        "multi-agent-debate",
+        "pr-ci-monitoring",
+        "pull-request-authoring",
+        "receiving-code-review",
+        "stale-pr-reconciliation"
+      ]
+    },
+    {
       "result": "ubiquitous-language",
       "prereqs": [
         "extract-entities",
@@ -1677,6 +2631,13 @@
       "prereqs": [
         "adversarial-robustness-testing",
         "ui-audit"
+      ]
+    },
+    {
+      "result": "unlazy",
+      "prereqs": [
+        "plan-decompose",
+        "verification-before-completion"
       ]
     },
     {
@@ -1694,6 +2655,20 @@
       ]
     },
     {
+      "result": "verified-adaptive-explanation",
+      "prereqs": [
+        "audience-model",
+        "code-explain"
+      ]
+    },
+    {
+      "result": "verify",
+      "prereqs": [
+        "automated-testing",
+        "verification-before-completion"
+      ]
+    },
+    {
       "result": "vertical-slice-planning",
       "prereqs": [
         "plan-decompose",
@@ -1703,13 +2678,9 @@
     {
       "result": "video-composition",
       "prereqs": [
-        "map-animation",
         "timeline-animation",
-        "video-captions",
-        "video-interactivity",
         "video-preview",
         "video-rendering",
-        "video-saas",
         "video-scaffolding"
       ]
     },
@@ -1718,6 +2689,22 @@
       "prereqs": [
         "multimodal-reasoning",
         "speech-to-text"
+      ]
+    },
+    {
+      "result": "video-to-3d",
+      "prereqs": [
+        "code-execution",
+        "modeling-3d",
+        "reference-guided-visual-iteration"
+      ]
+    },
+    {
+      "result": "vocaloid-style-mv",
+      "prereqs": [
+        "character-animation",
+        "music-video",
+        "video-captions"
       ]
     },
     {
@@ -1733,6 +2720,20 @@
       "prereqs": [
         "knowledge-harvest",
         "voice-agent"
+      ]
+    },
+    {
+      "result": "voice-note-ingest",
+      "prereqs": [
+        "knowledge-harvest",
+        "voice-agent"
+      ]
+    },
+    {
+      "result": "watch",
+      "prereqs": [
+        "multimodal-reasoning",
+        "speech-to-text"
       ]
     },
     {
@@ -1784,10 +2785,25 @@
       ]
     },
     {
+      "result": "workflow-skill-creator",
+      "prereqs": [
+        "code-generation",
+        "generate-text",
+        "structured-output"
+      ]
+    },
+    {
       "result": "workspace-automation",
       "prereqs": [
         "api-call",
         "document-editing"
+      ]
+    },
+    {
+      "result": "write-a-skill",
+      "prereqs": [
+        "code-generation",
+        "tool-use"
       ]
     },
     {
@@ -1817,7 +2833,9 @@
     "agent-memory-learning",
     "agent-memory-platform",
     "agentic-workflow-design",
+    "animated-3d-film",
     "animation-performance",
+    "anime-music-video",
     "api-call",
     "architecture-diagram",
     "audience-model",
@@ -1826,6 +2844,7 @@
     "autonomous-engineering-platform",
     "autonomous-pr-delivery",
     "autonomous-web-research",
+    "beat-synchronization",
     "bioinformatic-sequence-analysis",
     "brain-publishing",
     "brainstorming",
@@ -1834,6 +2853,8 @@
     "career-operations",
     "causal-inference",
     "chain-of-thought",
+    "character-animation",
+    "character-story-video",
     "cheminformatics-analysis",
     "chunk-document",
     "cite-sources",
@@ -1853,6 +2874,7 @@
     "context-compression",
     "core-platform-implementation",
     "creative-direction",
+    "creative-divergence",
     "data-analysis",
     "data-visualize",
     "decision-ticket-planning",
@@ -1905,6 +2927,7 @@
     "hybrid-workflow-coordination",
     "hypothesis-generate",
     "image-caption",
+    "image-to-procedural-3d",
     "interview-me",
     "issue-triage",
     "knowledge-aware-frontend",
@@ -1915,7 +2938,7 @@
     "literature-review",
     "literature-search",
     "logical-inference",
-    "map-animation",
+    "mathematical-animation",
     "mattpocock-misc",
     "mcp-integration",
     "mcp-server-creation",
@@ -1924,6 +2947,7 @@
     "merge-ready-pr-delivery",
     "ml-artifact-management",
     "ml-pipeline",
+    "modeling-3d",
     "molecular-databases",
     "molecular-machine-learning",
     "molecular-visualization",
@@ -1933,6 +2957,8 @@
     "multi-repo-coordination",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "music-video",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "optical-character-recognition",
     "parallel-execution",
@@ -1946,6 +2972,7 @@
     "plan-and-execute",
     "plan-decompose",
     "platform-modernization-sprint",
+    "playable-3d-game",
     "pr-ci-monitoring",
     "pr-lifecycle-orchestration",
     "prd-generation",
@@ -1964,6 +2991,7 @@
     "questionnaire-generation",
     "rag-pipeline",
     "rank",
+    "realtime-3d-scenes",
     "reasoning-pattern-bank",
     "receiving-code-review",
     "refactor-code",
@@ -1983,6 +3011,9 @@
     "scientific-literature-retrieval",
     "scientific-visualization",
     "score-relevance",
+    "scroll-animation",
+    "scroll-driven-web-design",
+    "scroll-world",
     "security-audit",
     "self-critique",
     "single-cell-omics-modeling",
@@ -2018,15 +3049,15 @@
     "vector-db-optimization",
     "vector-search",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-captions",
     "video-composition",
     "video-intelligence",
-    "video-interactivity",
     "video-preview",
     "video-rendering",
-    "video-saas",
     "video-scaffolding",
+    "video-to-3d",
     "vision-qa",
     "voice-agent",
     "voice-knowledge-ingestion",
@@ -2064,6 +3095,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "beat-synchronization",
+      "prereqs": [
+        "web"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "bioinformatic-sequence-analysis",
       "prereqs": [
         "data"
@@ -2088,6 +3126,13 @@
       "result": "chain-of-thought",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "character-animation",
+      "prereqs": [
+        "prompt"
       ],
       "via": "seed-bridge"
     },
@@ -2165,6 +3210,13 @@
       "result": "creative-direction",
       "prereqs": [
         "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "creative-divergence",
+      "prereqs": [
+        "code"
       ],
       "via": "seed-bridge"
     },
@@ -2351,13 +3403,6 @@
       "via": "seed-bridge"
     },
     {
-      "result": "map-animation",
-      "prereqs": [
-        "web"
-      ],
-      "via": "seed-bridge"
-    },
-    {
       "result": "mattpocock-misc",
       "prereqs": [
         "prompt"
@@ -2373,6 +3418,13 @@
     },
     {
       "result": "memory-pattern-design",
+      "prereqs": [
+        "web"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "modeling-3d",
       "prereqs": [
         "web"
       ],
@@ -2505,6 +3557,13 @@
       "via": "seed-bridge"
     },
     {
+      "result": "realtime-3d-scenes",
+      "prereqs": [
+        "data"
+      ],
+      "via": "seed-bridge"
+    },
+    {
       "result": "refactor-code",
       "prereqs": [
         "code"
@@ -2550,6 +3609,13 @@
       "result": "score-relevance",
       "prereqs": [
         "prompt"
+      ],
+      "via": "seed-bridge"
+    },
+    {
+      "result": "scroll-animation",
+      "prereqs": [
+        "code"
       ],
       "via": "seed-bridge"
     },
@@ -2680,13 +3746,6 @@
       "via": "seed-bridge"
     },
     {
-      "result": "video-interactivity",
-      "prereqs": [
-        "web"
-      ],
-      "via": "seed-bridge"
-    },
-    {
       "result": "video-preview",
       "prereqs": [
         "prompt"
@@ -2697,13 +3756,6 @@
       "result": "video-rendering",
       "prereqs": [
         "prompt"
-      ],
-      "via": "seed-bridge"
-    },
-    {
-      "result": "video-saas",
-      "prereqs": [
-        "code"
       ],
       "via": "seed-bridge"
     },
@@ -2752,7 +3804,9 @@
     "agent-memory-learning",
     "agent-memory-platform",
     "agentic-workflow-design",
+    "animated-3d-film",
     "animation-performance",
+    "anime-music-video",
     "architecture-diagram",
     "automated-testing",
     "autonomous-debug",
@@ -2763,6 +3817,7 @@
     "browser-automation",
     "career-operations",
     "causal-inference",
+    "character-story-video",
     "cheminformatics-analysis",
     "cloud-platform-management",
     "code-review-pipeline",
@@ -2801,12 +3856,14 @@
     "grounding",
     "guardrails",
     "humanize-prose",
+    "image-to-procedural-3d",
     "interview-me",
     "knowledge-aware-frontend",
     "knowledge-graph-build",
     "knowledge-harvest",
     "knowledge-management",
     "literature-review",
+    "mathematical-animation",
     "mcp-server-creation",
     "memory-manage",
     "merge-ready-pr-delivery",
@@ -2819,11 +3876,14 @@
     "multi-node-orchestration",
     "multi-topology-orchestration",
     "multimodal-reasoning",
+    "music-video",
+    "mutation-based-test-adequacy",
     "neural-training-orchestration",
     "personal",
     "personal-knowledge-management",
     "plan-and-execute",
     "platform-modernization-sprint",
+    "playable-3d-game",
     "pr-ci-monitoring",
     "pr-lifecycle-orchestration",
     "prd-generation",
@@ -2846,6 +3906,8 @@
     "requesting-code-review",
     "research",
     "scientific-literature-retrieval",
+    "scroll-driven-web-design",
+    "scroll-world",
     "security-audit",
     "single-cell-omics-modeling",
     "skill-authoring",
@@ -2864,9 +3926,11 @@
     "ui-red-teaming",
     "using-git-worktrees",
     "verification-before-completion",
+    "verified-adaptive-explanation",
     "vertical-slice-planning",
     "video-composition",
     "video-intelligence",
+    "video-to-3d",
     "voice-agent",
     "voice-knowledge-ingestion",
     "web-best-practices",
