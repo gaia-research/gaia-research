@@ -19,8 +19,8 @@
 //                    so their invocation dose is reported as null — explicitly unpriced,
 //                    never zero.
 //
-// Default (no flags): use ../gaia-skill-tree as the canon sibling if present (same
-// discipline as generate-templates.ts), else census the current repo's skill dirs.
+// Default (no flags): use ../gaia-skill-tree as the canon sibling if present, else
+// census the current repo's skill dirs.
 //
 // Tokenizer: chars4 — max(1, floor(len/4)), byte-for-byte the estimate_tokens() proxy
 // the H1 registry-proxy prototype used (marketing-tasks/scripts/hell-heaven-bench/

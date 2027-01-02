@@ -39,7 +39,7 @@ Gaia is an open capability control system for AI agents, told as three names. Ga
 ## Operating Context
 
 - The site is a Next.js App Router application, deployed to Cloudflare at `https://research.gaiaskilltree.com`.
-- Research flows one way: `gaia-research`, then `marketing-tasks`, then `gaia-skill-tree`. Nothing from this repository is committed directly to `gaia-skill-tree`, which owns the canonical registry and schemas.
+- Research flows one way: `gaia-research`, then `marketing-tasks`, then `gaia-skill-tree`. Nothing from this repository is committed directly to `gaia-skill-tree`, which owns the canonical registry and its schemas. The benchmark submission schemas are owned by this repository.
 - The Skill Heaven product code lives in the separate `gaia-research/gaia-skill-heaven` repository. Research, benchmarks, the capability matrix and this site stay here.
 - Visitors arrive to read a study or post, check a claim, try a lab, or copy a skill's install command. *(Inferred from the routes.)*
 

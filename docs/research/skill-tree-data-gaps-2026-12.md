@@ -12,7 +12,7 @@ names the file or published path it was read from. Tree facts were read from `ga
 | Infinite Skill Craft (`/labs/infinite-skill-craft`) | generic nodes `registry/nodes/{basic,fusion}/*.json`, the recipe table `registry/combinations.md`, named records `registry/named/<owner>/<slug>.md` frontmatter | `scripts/craft/sync-skill-tree.ts`, daily `craft-registry-resync` workflow on a checkout of Tree `main`, into `data/craft/*.json` | Works. Fail-loud shape gate (`assertRegistryShape()`); the workflow's daily runs on `main` succeeded every day from 2026-12-15 to 2026-12-24 (GitHub Actions run list). |
 | Craft contributor and recipe links | `https://gaiaskilltree.com/named/...` URLs built in `lib/craft/contributors.ts`, `lib/craft/recipes.ts` | string templates | Contributor link was wrong; fixed in this PR (G2). Recipe links use the legacy `#explorer/<id>` hash, which the Tree forwards to the dossier only for skills it shows (G6). |
 | Home page and research pages, "In the Skill Tree" links | `data/research.ts` | hand-maintained list | Links were wrong; fixed in this PR (below). |
-| Benchmark submission schemas and templates | `content/schemas/*.json`, `content/templates/*.json` | `scripts/generate-templates.ts`, run by hand | Not synced from the Tree any more (decision below). |
+| Benchmark submission schemas and templates | `content/schemas/*.json`, `content/templates/*.json` | schemas committed here; `scripts/generate-templates.ts` writes the templates, run by hand | Owned by this repo; nothing is read from the Tree (G5, decided 2027-01-02). |
 | Research ledger cards | `data/research.ts` `ledger` | hand-maintained | No Tree data. |
 
 Nothing on the site fetches a Tree URL at runtime. Every Tree read happens at build or sync time.
@@ -65,17 +65,15 @@ this site's own pages or to repositories, not to Tree records, so they need noth
 | G2 | Craft contributor links pointed at `/named/#explorer/<handle>`. The Tree matches that hash against skill ids only, so a bare handle fell through to the unfiltered Skills page. `/u/<handle>/` is not a fix: 18 of 75 craft contributors have no profile page, because the Tree lists none of their skills (all published at 1★). | this repo (adapter) | **Fixed here**: `/named/?q=<handle>` (the Skills page searches contributor handles), and the link is hidden for a builder with no 2★+ skill in `data/craft/named-index.json` (17 of the 18). One remains: `jpoutrin` is stored 2★ but published 1★ (grade clamp), so its link still lands on an empty search until the sync copies published levels (G4). |
 | G3 | `treeId` and Tree visibility (2★+) are hand-copied. When `gaia-research/cost` reaches 2★ the link will not appear until someone edits `data/research.ts`. | this repo (adapter) | Open, no decision needed. A build-time read of `docs/graph/named/index.json` (already done for craft) could set it; not built because it is six rows. |
 | G4 | The craft sync reads Tree source frontmatter, not a published file, so it copies the stored level rather than the published one, and a Tree-internal key rename would break it (the shape gate stops it before it writes bad data). | this repo (adapter) | Open, no decision needed. Reading levels from `docs/graph/named/index.json` (which lists 1★ records too) would fix both; `docs/api/v1/skills/` would not, because it omits 1★ records and generic nodes. |
-| G5 | `scripts/generate-templates.ts` reads the benchmark schema from Tree branch `dev/sprint-d-benchmark-leaderboard`, which no longer exists (GitHub: branch not found). Both its `git show` and its raw-URL fetch therefore fail and it writes its built-in fallback. The Tree file at that path on `main`, `registry/schema/evidence/benchmark-result.schema.json`, is now a different contract ("Benchmark result evidence row": `evidenceId`, `benchmarkId`, `benchmarkInputHash`, ...), not the submission shape (`benchmark`, `version`, `model`, `metrics`, `reproducibleManifest`) that `content/schemas/benchmark-result.schema.json` and `scripts/validate-submissions.ts` use. `CLAUDE.md` still calls `content/schemas/` a derived cache of the Tree. | decision first | **Decision needed** (below). Pointing the script at `main` would silently replace the submission schema with the evidence-row schema. |
+| G5 | `scripts/generate-templates.ts` read the benchmark schema from Tree branch `dev/sprint-d-benchmark-leaderboard`, which no longer exists (GitHub: branch not found), so both its `git show` and its raw-URL fetch failed and it wrote its built-in fallback. The Tree file at that path on `main`, `registry/schema/evidence/benchmark-result.schema.json`, is a different contract ("Benchmark result evidence row": `evidenceId`, `benchmarkId`, `benchmarkInputHash`, ...), not the submission shape (`benchmark`, `version`, `model`, `metrics`, `reproducibleManifest`) that `content/schemas/benchmark-result.schema.json` and `scripts/validate-submissions.ts` use. | this repo | **Decided 2027-01-02** (below) and fixed: the committed schema is the source, and the Tree fetch and the built-in fallback are removed. |
 | G6 | Craft recipe links (`lib/craft/recipes.ts`) point at `#explorer/<owner>/<slug>`. For a skill the Tree hides (1★), that lands on the unfiltered Skills page instead of a dossier. | this repo (adapter) | Open, no decision needed. Needs the published level (G4) to decide which skills get a link; switching the URL format also means changing the parser in `components/labs/craft/CraftCanvas.tsx`. |
 
-## Decision needed
+## Decided
 
-**G5 — who owns the benchmark submission schema?** Either (a) this repo owns the submission shape: drop
-the Tree fetch from `generate-templates.ts`, make the committed schema the source, and correct the
-`CLAUDE.md` note; or (b) the Tree publishes a submission schema of its own and this repo syncs it.
-Recommendation: (a). The Tree's evidence-row schema describes a *verified* row after curation; a contributor
-submission is an earlier, different document, and the site has validated against the local shape
-since the Tree file changed. Unblocks: a template generator that no longer depends on a deleted branch.
+**G5 — who owns the benchmark submission schema?** Founder ruling, 2027-01-02: "Research owns it; remove
+the Tree dependency". The committed files in `content/schemas/` are the source of truth, and
+`scripts/generate-templates.ts` writes the templates only. The Tree's evidence-row schema describes a
+*verified* row after curation; a contributor submission is an earlier, different document.
 
 ## Not done here, on purpose
 

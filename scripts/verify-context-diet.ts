@@ -4,8 +4,8 @@
 // The baseline was measured against gaia-skill-tree@b5c3f6a:CLAUDE.md — exactly
 // 49,687 Unicode codepoints, no astral (>BMP) chars, so JS .length (UTF-16
 // units) equals Python len(). We extract that exact revision from the sibling
-// gaia-skill-tree checkout (same pattern as generate-templates.ts). If the
-// sibling is missing, the check SKIPS (exit 0) rather than failing a clean CI.
+// gaia-skill-tree checkout. If the sibling is missing, the check SKIPS (exit 0)
+// rather than failing a clean CI.
 //
 // Run: npx tsx scripts/verify-context-diet.ts
 import { execFileSync } from "node:child_process";
