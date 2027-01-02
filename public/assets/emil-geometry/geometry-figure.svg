@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<rect width="1200" height="700" fill="#f5f0e4"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#262521">
+<text x="48" y="72" font-size="44" font-weight="700">Same final rectangle. Different path.</text>
+<text x="48" y="109" font-size="21">Calculated 0.90 scale · 240 × 160 CSS px · point (24, 0)</text>
+<text x="54" y="164" font-weight="700" font-size="25">CENTER ORIGIN</text>
+<rect x="54" y="228" width="432.0" height="288.0" rx="8" fill="none" stroke="#918c7d" stroke-width="3" stroke-dasharray="9 8"/>
+<rect x="75.6" y="242.4" width="388.8" height="259.2" rx="8" fill="#e5d7b5" stroke="#493c27" stroke-width="4"/>
+<rect x="54.2" y="175" width="86" height="40" rx="7" fill="#292721"/>
+<text x="97.2" y="201" text-anchor="middle" font-size="17" fill="#f5f0e4">trigger</text>
+<line x1="97.2" y1="215" x2="97.2" y2="228" stroke="#207c73" stroke-width="3"/>
+<circle cx="97.2" cy="228" r="8" fill="#207c73" stroke="#f5f0e4" stroke-width="2"/>
+<circle cx="114.48" cy="242.4" r="7" fill="#bb663c" stroke="#f5f0e4" stroke-width="2"/>
+<line x1="97.2" y1="228" x2="114.48" y2="242.4" stroke="#bb663c" stroke-width="3"/>
+<text x="54" y="576" font-size="35" font-weight="700" fill="#924823">12.50 px</text>
+<text x="54" y="609" font-size="20">attachment displacement</text>
+<text x="654" y="164" font-weight="700" font-size="25">TRIGGER ORIGIN</text>
+<rect x="654" y="228" width="432.0" height="288.0" rx="8" fill="none" stroke="#918c7d" stroke-width="3" stroke-dasharray="9 8"/>
+<rect x="658.32" y="228.0" width="388.8" height="259.2" rx="8" fill="#e5d7b5" stroke="#493c27" stroke-width="4"/>
+<rect x="654.2" y="175" width="86" height="40" rx="7" fill="#292721"/>
+<text x="697.2" y="201" text-anchor="middle" font-size="17" fill="#f5f0e4">trigger</text>
+<line x1="697.2" y1="215" x2="697.2" y2="228" stroke="#207c73" stroke-width="3"/>
+<circle cx="697.2" cy="228" r="8" fill="#207c73" stroke="#f5f0e4" stroke-width="2"/>
+
+
+<text x="654" y="576" font-size="35" font-weight="700" fill="#1b7165">0.00 px</text>
+<text x="654" y="609" font-size="20">attachment displacement</text>
+<line x1="48" x2="1152" y1="638" y2="638" stroke="#c7bdab"/>
+<text x="48" y="673" font-size="19">Dashed = final rect · solid = initial rect · teal = intended attachment · orange = displaced point</text>
+</g></svg>

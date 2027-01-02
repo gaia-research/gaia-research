@@ -1,3 +1,4 @@
+import emilDesignEngThumbnailSrc from "@/assets/generated/emil-design-eng-editorial-thumbnail.webp";
 import codeFirst3DThumbnailSrc from "@/assets/generated/code-first-3d-character-consistency-editorial-thumbnail.webp";
 import captionsThumbnailSrc from "@/assets/generated/captions-editorial-thumbnail.webp";
 import type { StaticImageData } from "next/image";
@@ -202,7 +203,23 @@ export const codeFirst3DThumbnail = {
   alt: "Pink-haired Milim holds a sketchbook in a sunlit sculpture hall surrounded by monumental ivory busts in different orientations.",
 } as const;
 
+export const emilDesignEngThumbnail = {
+  src: emilDesignEngThumbnailSrc,
+  alt: "Pink-haired Milim crouches beside a bicycle and inspects its kickstand in a vast sunlit terracotta-and-teal repair workshop.",
+} as const;
+
 export const blogPosts: readonly BlogPost[] = [
+  {
+    href: "/blog/emil-design-engineering-popover-origin",
+    category: "Agent Skills",
+    tags: ["Agent Skills", "Skill Signals", "CSS", "Animation", "Design Engineering"],
+    date: "December 31, 2026",
+    readTime: "5 min read",
+    title: "Emil Kowalski’s Design Engineering: Keep Your Popover Attached",
+    description: "A popover can finish in the right place and still drift away from its trigger. Compare two transform origins with a reproducible geometry calculation and a synthetic Chromium experiment.",
+    author: "Nova · Head Researcher, Gaia Research",
+    image: emilDesignEngThumbnail,
+  },
   {
     href: "/blog/code-first-3d-character-consistency",
     category: "Agent Architecture",

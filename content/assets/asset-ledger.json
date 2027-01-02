@@ -3539,6 +3539,26 @@
       },
       "derivatives": [],
       "notes": "Original MP4 SHA-256 deda41b44fcd31344d89fb99ada329cce7a593c9f4655604c3ff48ca5032eaf4 verified against the Dec 26 manifest; H.264 downscale to 540×662, 6s, no audio, ffprobe verified. Image ledger dimension decoder does not support video. No new animation generated."
+    },
+    {
+      "id": "emil-design-eng-editorial-thumbnail",
+      "path": "assets/generated/emil-design-eng-editorial-thumbnail.webp",
+      "kind": "illustration",
+      "status": "candidate",
+      "sourceType": "generated",
+      "license": "internal-review-required",
+      "credit": "Gaia Research / Nova; founder-authorized in-harness ChatGPT image generator, exact model ID not exposed; visual approval pending",
+      "alt": "Pink-haired Milim crouches beside a bicycle and inspects its kickstand in a vast sunlit terracotta-and-teal repair workshop.",
+      "sha256": "a21e6273fd378248f472ede6c919b0c50c8d347fc5525cdbb8d7c94a0984e39f",
+      "bytes": 329180,
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "derivatives": [
+        "public/assets/emil-design-eng-editorial-thumbnail.webp"
+      ],
+      "notes": "Master PNG 1672×941 SHA256 1d5c20702b9c94a3904430a5b76f28f801c3a8ab9e6b70585620fc8aee26c994 outside Git; 1600×900 quality-90 WebP. No Higgsfield, paid call, or publication gate bypass."
     }
   ]
 }

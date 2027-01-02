@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Popover transform-origin fixture</title>
+<style>body{font:16px system-ui;background:#15130f;color:#f4e6c9;padding:2rem;}#stage{position:relative;width:640px;height:450px;border:1px solid #baa06e}#pop{position:absolute;left:30px;top:80px;background:#26221b;color:#e8c77c;box-shadow:inset 0 0 0 1px #e8c77c;transform-origin:center;}#dot{position:absolute;width:0;height:0;}</style>
+<h1>Popover transform-origin fixture</h1><div id="stage"><div id="pop"><span id="dot"></span></div></div><pre id="out">Running local synthetic test…</pre><script>
+const cases=[['left',240,160,24,0],['middle',240,160,120,0],['wide-right',320,180,296,0]];
+function run(){
+ const report=[];
+ for(const [name,w,h,ax,ay] of cases){
+  pop.style.width=w+'px';pop.style.height=h+'px';dot.style.left=ax+'px';dot.style.top=ay+'px';pop.style.transform='none';
+  const target=dot.getBoundingClientRect();
+  for(const start of [.9,.95]){
+    const samples=[];
+    for(const arm of ['center','anchor']){
+      // Seek CSS animation timeline deterministically, not rAF performance.
+      pop.style.transformOrigin=arm==='center'?'center':ax+'px '+ay+'px';
+      const anim=pop.animate([{transform:'scale('+start+')'},{transform:'scale(1)'}],{duration:180,fill:'both',easing:'cubic-bezier(.23,1,.32,1)'});
+      anim.pause();
+      for(let ms=0;ms<=180;ms+=15){
+         anim.currentTime=ms;
+         const r=dot.getBoundingClientRect(), dx=r.x-target.x,dy=r.y-target.y;
+         samples.push({arm,ms,dx,dy,drift:Math.hypot(dx,dy)});
+      }
+      anim.cancel();
+    }
+    report.push({name,w,h,ax,ay,start,samples,centerMax:Math.max(...samples.filter(x=>x.arm==='center').map(x=>x.drift)),anchorMax:Math.max(...samples.filter(x=>x.arm==='anchor').map(x=>x.drift))});
+  }
+ }
+ return report;
+}
+const a=run(),b=run();out.textContent=JSON.stringify({agent:navigator.userAgent,repeatExact:JSON.stringify(a)===JSON.stringify(b),results:a},null,2);
+</script>
