@@ -9,7 +9,7 @@ import { BackButton, PlainReport } from "@/components/reading/report-plain";
 import { CodeFrame } from "@/components/reading/report-scroll";
 // loaded as raw text by webpack asset/source
 import researchPlanMd from "@/content/reports/cost/research-plan.md";
-import { installCmd, repoUrl, treeUrl } from "@/data/research";
+import { installCmd, repoUrl, treeIdOf, treeUrl } from "@/data/research";
 
 export const metadata = {
   title: "When Agents Report Their Own Cost",
@@ -23,6 +23,7 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 const SKILL_SLUG = "skill-cost";
+const TREE_ID = treeIdOf(SKILL_SLUG);
 
 const facts = [
   { term: "Origin", detail: "Gaia Research · Open study" },
@@ -32,7 +33,7 @@ const facts = [
 
 const links = [
   { href: repoUrl(SKILL_SLUG), label: "Skill repo" },
-  { href: treeUrl(SKILL_SLUG), label: "In the Skill Tree" },
+  ...(TREE_ID ? [{ href: treeUrl(TREE_ID), label: "In the Skill Tree" }] : []),
 ];
 
 const EXAMPLE_RUN = `$ /cost --latest --offline
