@@ -35,6 +35,12 @@
     "type": "basic"
   },
   {
+    "id": "asset-validation-3d",
+    "name": "/asset-validation-3d",
+    "displayName": "3D Asset Validation",
+    "type": "basic"
+  },
+  {
     "id": "audience-model",
     "name": "/audience-model",
     "displayName": "Audience Model",
@@ -50,6 +56,12 @@
     "id": "auto-review",
     "name": "/auto-review",
     "displayName": "Auto-Review",
+    "type": "basic"
+  },
+  {
+    "id": "beat-synchronization",
+    "name": "/beat-synchronization",
+    "displayName": "Beat Synchronization",
     "type": "basic"
   },
   {
@@ -80,6 +92,12 @@
     "id": "chain-of-thought",
     "name": "/chain-of-thought",
     "displayName": "Chain-of-Thought Reasoning",
+    "type": "basic"
+  },
+  {
+    "id": "character-animation",
+    "name": "/character-animation",
+    "displayName": "Character Animation",
     "type": "basic"
   },
   {
@@ -164,6 +182,12 @@
     "id": "creative-direction",
     "name": "/creative-direction",
     "displayName": "Creative Direction",
+    "type": "basic"
+  },
+  {
+    "id": "creative-divergence",
+    "name": "/creative-divergence",
+    "displayName": "Creative Divergence",
     "type": "basic"
   },
   {
@@ -431,6 +455,12 @@
     "type": "basic"
   },
   {
+    "id": "layered-sprite-construction",
+    "name": "/layered-sprite-construction",
+    "displayName": "Layered Sprite Construction",
+    "type": "basic"
+  },
+  {
     "id": "literature-search",
     "name": "/literature-search",
     "displayName": "Literature Search",
@@ -487,6 +517,12 @@
     "id": "memory-pattern-design",
     "name": "/memory-pattern-design",
     "displayName": "Memory Pattern Design",
+    "type": "basic"
+  },
+  {
+    "id": "modeling-3d",
+    "name": "/modeling-3d",
+    "displayName": "3D Modeling",
     "type": "basic"
   },
   {
@@ -652,6 +688,12 @@
     "type": "basic"
   },
   {
+    "id": "realtime-3d-scenes",
+    "name": "/realtime-3d-scenes",
+    "displayName": "Realtime 3D Scenes",
+    "type": "basic"
+  },
+  {
     "id": "refactor-code",
     "name": "/refactor-code",
     "displayName": "Refactor Code",
@@ -700,15 +742,9 @@
     "type": "basic"
   },
   {
-    "id": "scroll-driven-web-design",
-    "name": "/scroll-driven-web-design",
-    "displayName": "Scroll-Driven Web Design",
-    "type": "basic"
-  },
-  {
-    "id": "scroll-world",
-    "name": "/scroll-world",
-    "displayName": "Scroll World",
+    "id": "scroll-animation",
+    "name": "/scroll-animation",
+    "displayName": "Scroll Animation",
     "type": "basic"
   },
   {
@@ -1049,6 +1085,18 @@
     ]
   },
   {
+    "id": "animated-3d-film",
+    "name": "/animated-3d-film",
+    "displayName": "Animated 3D Film",
+    "type": "fusion",
+    "prerequisites": [
+      "creative-direction",
+      "evaluate-output",
+      "modeling-3d",
+      "timeline-animation"
+    ]
+  },
+  {
     "id": "animation-performance",
     "name": "/animation-performance",
     "displayName": "Animation Performance",
@@ -1056,6 +1104,17 @@
     "prerequisites": [
       "performance-tuning",
       "timeline-animation"
+    ]
+  },
+  {
+    "id": "anime-music-video",
+    "name": "/anime-music-video",
+    "displayName": "Anime Music Video",
+    "type": "fusion",
+    "prerequisites": [
+      "character-animation",
+      "music-video",
+      "video-captions"
     ]
   },
   {
@@ -1175,6 +1234,16 @@
       "hypothesis-generate",
       "logical-inference",
       "statistical-analysis"
+    ]
+  },
+  {
+    "id": "character-story-video",
+    "name": "/character-story-video",
+    "displayName": "Character Story Video",
+    "type": "fusion",
+    "prerequisites": [
+      "character-animation",
+      "video-composition"
     ]
   },
   {
@@ -1323,6 +1392,7 @@
     "type": "fusion",
     "prerequisites": [
       "code-generation",
+      "creative-divergence",
       "ui-audit",
       "vision-qa"
     ]
@@ -1707,6 +1777,17 @@
     ]
   },
   {
+    "id": "image-to-procedural-3d",
+    "name": "/image-to-procedural-3d",
+    "displayName": "Image-to-Procedural 3D",
+    "type": "fusion",
+    "prerequisites": [
+      "code-generation",
+      "modeling-3d",
+      "reference-guided-visual-iteration"
+    ]
+  },
+  {
     "id": "interview-me",
     "name": "/interview-me",
     "displayName": "Grill Me",
@@ -1776,7 +1857,7 @@
     "type": "fusion",
     "prerequisites": [
       "code-execution",
-      "data-visualize"
+      "timeline-animation"
     ]
   },
   {
@@ -1922,6 +2003,26 @@
     ]
   },
   {
+    "id": "music-video",
+    "name": "/music-video",
+    "displayName": "Music Video",
+    "type": "fusion",
+    "prerequisites": [
+      "beat-synchronization",
+      "video-composition"
+    ]
+  },
+  {
+    "id": "mutation-based-test-adequacy",
+    "name": "/mutation-based-test-adequacy",
+    "displayName": "Mutation-Based Test Adequacy",
+    "type": "fusion",
+    "prerequisites": [
+      "automated-testing",
+      "verification-before-completion"
+    ]
+  },
+  {
     "id": "neural-training-orchestration",
     "name": "/neural-training-orchestration",
     "displayName": "Neural Training Orchestration",
@@ -1985,6 +2086,17 @@
       "system-integration",
       "performance-tuning",
       "advanced-swarm-coordination"
+    ]
+  },
+  {
+    "id": "playable-3d-game",
+    "name": "/playable-3d-game",
+    "displayName": "Playable 3D Game",
+    "type": "fusion",
+    "prerequisites": [
+      "code-generation",
+      "evaluate-output",
+      "realtime-3d-scenes"
     ]
   },
   {
@@ -2298,6 +2410,25 @@
     ]
   },
   {
+    "id": "scroll-driven-web-design",
+    "name": "/scroll-driven-web-design",
+    "displayName": "Scroll-Driven Web Design",
+    "type": "fusion",
+    "prerequisites": [
+      "design-generation",
+      "scroll-animation"
+    ]
+  },
+  {
+    "id": "scroll-world",
+    "name": "/scroll-world",
+    "displayName": "Scroll World",
+    "type": "fusion",
+    "prerequisites": [
+      "scroll-animation"
+    ]
+  },
+  {
     "id": "search-engine-optimization",
     "name": "/search-engine-optimization",
     "displayName": "search-engine-optimization",
@@ -2580,6 +2711,16 @@
     ]
   },
   {
+    "id": "verified-adaptive-explanation",
+    "name": "/verified-adaptive-explanation",
+    "displayName": "Verified Adaptive Explanation",
+    "type": "fusion",
+    "prerequisites": [
+      "audience-model",
+      "code-explain"
+    ]
+  },
+  {
     "id": "vertical-slice-planning",
     "name": "/vertical-slice-planning",
     "displayName": "Vertical Slice Planning",
@@ -2595,14 +2736,10 @@
     "displayName": "Video Composition",
     "type": "fusion",
     "prerequisites": [
-      "video-scaffolding",
       "timeline-animation",
       "video-preview",
       "video-rendering",
-      "map-animation",
-      "video-saas",
-      "video-interactivity",
-      "video-captions"
+      "video-scaffolding"
     ]
   },
   {
@@ -2613,6 +2750,17 @@
     "prerequisites": [
       "multimodal-reasoning",
       "speech-to-text"
+    ]
+  },
+  {
+    "id": "video-to-3d",
+    "name": "/video-to-3d",
+    "displayName": "Video to 3D Scene Reconstruction",
+    "type": "fusion",
+    "prerequisites": [
+      "code-execution",
+      "modeling-3d",
+      "reference-guided-visual-iteration"
     ]
   },
   {

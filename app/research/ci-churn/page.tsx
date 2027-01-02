@@ -7,7 +7,7 @@ import { StatusChip } from "@/components/reading/report-chip";
 import { BackButton, PlainReport } from "@/components/reading/report-plain";
 // loaded as raw text by webpack asset/source
 import postmortemMd from "@/content/reports/ci-churn/postmortem.md";
-import { installCmd, repoUrl, treeUrl } from "@/data/research";
+import { installCmd, repoUrl, treeIdOf, treeUrl } from "@/data/research";
 import { currencySafeRemarkPlugins } from "@/lib/blog/currency-safe-remark-plugins";
 
 // This page must be rendered while the Markdown source is available at build
@@ -22,6 +22,7 @@ export const metadata = {
 };
 
 const SKILL_SLUG = "skill-ci-churn";
+const TREE_ID = treeIdOf(SKILL_SLUG);
 
 const facts = [
   { term: "Origin", detail: "Gaia Skill Tree · Sessions 17–19" },
@@ -32,7 +33,7 @@ const facts = [
 const links = [
   { href: "https://gist.github.com/mbtiongson1/a77f8089b1e72f1ac4c537b64f111cdf", label: "Source gist" },
   { href: repoUrl(SKILL_SLUG), label: "Skill repo" },
-  { href: treeUrl(SKILL_SLUG), label: "In the Skill Tree" },
+  ...(TREE_ID ? [{ href: treeUrl(TREE_ID), label: "In the Skill Tree" }] : []),
 ];
 
 /** The first two lines are the title and subtitle, which the frame prints. */

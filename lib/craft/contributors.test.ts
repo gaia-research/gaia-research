@@ -141,18 +141,18 @@ describe('allContributors', () => {
 });
 
 describe('contributorProfileUrl', () => {
-  it('builds the explorer collection URL (no slug)', () => {
+  it('builds the Skills-page search URL for the handle', () => {
     expect(contributorProfileUrl('garrytan')).toBe(
-      'https://gaiaskilltree.com/named/#explorer/garrytan',
+      'https://gaiaskilltree.com/named/?q=garrytan',
     );
     expect(contributorProfileUrl('ruvnet')).toBe(
-      'https://gaiaskilltree.com/named/#explorer/ruvnet',
+      'https://gaiaskilltree.com/named/?q=ruvnet',
     );
   });
 
   it('never contains a trailing slug segment after the handle', () => {
     const url = contributorProfileUrl('mattpocock');
-    expect(url).toMatch(/#explorer\/mattpocock$/);
+    expect(url).toMatch(/\?q=mattpocock$/);
   });
 });
 

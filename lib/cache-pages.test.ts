@@ -43,6 +43,19 @@ it('fails and names each page without a copy', () => {
   expect(out).not.toContain('  /labs\n');
 });
 
+it('finds the copies that Next.js stores under their route', () => {
+  const route = (kind: string, page: string) => `route-cache/${kind}/${'0a'.repeat(32)}/$/${page}`;
+  const sitemapToo = () => {
+    const body = '<loc>https://research.gaiaskilltree.com</loc><loc>https://research.gaiaskilltree.com/blog/a</loc>';
+    write(`cache/id1/${route('APP_ROUTE', 'sitemap.xml')}.cache`, { type: 'route', body });
+  };
+  expect(run(null, [route('APP_PAGE', 'index'), route('APP_PAGE', 'blog/a')], sitemapToo).out).toContain('all 2 in the sitemap');
+  rmSync(build, { recursive: true });
+  const { status, out } = run(null, [route('APP_PAGE', 'index')], sitemapToo);
+  expect(status).toBe(1);
+  expect(out).toContain('\n  /blog/a\n');
+});
+
 it('fails when a leftover build holds the missing page', () => {
   const leftover = () => write('assets/cdn-cgi/_next_cache/id0/blog.cache', { type: 'app' });
   const { status, out } = run(['/blog'], [], leftover);

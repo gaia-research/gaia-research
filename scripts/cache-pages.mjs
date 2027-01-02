@@ -8,7 +8,7 @@
 // without a copy still works, but the Worker renders it again on every visit, and a long page then
 // runs past the CPU limit (error 1102, #390).
 import { cpSync, existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { sitemapPages } from "./check-site.mjs";
 
 function fail(message) {
@@ -29,14 +29,21 @@ const builds = readdirSync(to).filter((name) => name !== "__fetch");
 if (builds.length !== 1) fail(`Expected the pages of one build in ${to}, found ${builds.length}: ${builds.join(", ")}`);
 const copies = join(to, builds[0]);
 
-const sitemap = join(copies, "sitemap.xml.cache");
-if (!existsSync(sitemap)) fail(`No sitemap in ${copies}, so the pages can't be checked.`);
+// Since Next.js 15.5.27 a copy is stored under its route, as route-cache/<kind>/<hash>/$/<page>.cache.
+const files = new Map(
+  readdirSync(copies, { recursive: true })
+    .filter((file) => file.endsWith(".cache"))
+    .map((file) => [file.split(sep).join("/").replace(/^route-cache\/[A-Z_]+\/[0-9a-f]{64}\/\$\//, ""), join(copies, file)]),
+);
+
+const sitemap = files.get("sitemap.xml.cache");
+if (!sitemap) fail(`No sitemap in ${copies}, so the pages can't be checked.`);
 const pages = sitemapPages(JSON.parse(readFileSync(sitemap, "utf8")).body ?? "", "https://build.invalid").map((url) =>
   decodeURIComponent(new URL(url).pathname).replace(/\/$/, ""),
 );
 if (!pages.length) fail(`The sitemap in ${copies} lists no pages, so they can't be checked.`);
 
-const missing = pages.filter((page) => !existsSync(join(copies, `${page || "/index"}.cache`)));
+const missing = pages.filter((page) => !files.has(`${page.slice(1) || "index"}.cache`));
 if (missing.length) {
   fail(
     `${missing.length} of ${pages.length} pages in the sitemap were not prerendered:\n` +
@@ -46,5 +53,4 @@ if (missing.length) {
   );
 }
 
-const count = readdirSync(to, { recursive: true }).filter((f) => String(f).endsWith(".cache")).length;
-console.log(`Cached ${count} prerendered pages, with all ${pages.length} in the sitemap among them.`);
+console.log(`Cached ${files.size} prerendered pages, with all ${pages.length} in the sitemap among them.`);

@@ -51,7 +51,7 @@ function main() {
     : path.resolve(__dirname, '../content/schemas/benchmark-result.schema.json');
 
   if (!fs.existsSync(schemaPath)) {
-    console.error(`Error: Schema file not found at ${schemaPath}. Please run scripts/generate-templates.ts first.`);
+    console.error(`Error: Schema file not found at ${schemaPath}. Restore the committed file (git restore content/schemas).`);
     process.exit(1);
   }
 

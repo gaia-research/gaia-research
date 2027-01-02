@@ -9,12 +9,14 @@ Use this skill whenever the user asks for generated images, image iteration, ass
 
 ## Authorized image-generation providers
 
+Only these two model families are approved for new generation, including mockups. GPT Image 2.6 API variants are `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`. Nano Banana Pro, 2 and 2.1 are retired for new work. Verify exact route/model before every call; no silent substitution.
+
 **Living authorization registry (owner-maintained):** This numbered list is the current approved set, not a permanent or exhaustive catalog. The Gaia Research founder may add, remove, replace, or reprioritize providers and models whenever checkpoints, availability, or policy change by editing this section in a docs-only update. Changes take effect for future, not-yet-dispatched work after the updated documentation is adopted; do not silently reinterpret an in-flight job or override a frozen brief. Before each new generation, read the latest approved list and preflight the selected route/model. A newer release is **not automatically authorized** just because it exists. Record the chosen provider/model in the job receipt; if no listed route works, stop for owner direction rather than silently falling back.
 
 Only the following providers are authorized for new image generation:
 
 1. **GPT Image 2.6** (`gpt-image-2.6`), through an explicitly available GPT image-generation route. Preferred production choice.
-2. **Nano Banana Pro**, **via AGY (Antigravity)** only, with the actual model identifier resolved and confirmed by the active AGY harness before generation.
+2. **Nano Banana 3** (`gemini-nano-banana-3`), via verified AGY only.
 
 These are the authorized provider choices, not permission to silently switch. Preflight the selected route and exact resolved model; if unavailable or ambiguous, stop and ask for authorization rather than substituting Nano Banana 2, Nano Banana v1, `gpt-image-2`, another Gemini model, or another provider. Record selected provider, resolved model, route, and generation result in the asset ledger/receipt. An assignment's more restrictive frozen model, call budget, and human approval gates still apply unless the owner explicitly changes that assignment.
 
@@ -51,7 +53,7 @@ Most image tasks in this repo are not generation: they are cropping, compositing
 
 ## Legacy Termux Antigravity OAuth example (not authorized for new generation)
 
-Historical example only: this snippet targets `nano-banana-2` (`gemini-3.1-flash-image`), **not Nano Banana Pro**. It does not satisfy the authorized-provider policy and must not be run for new generation. For Nano Banana Pro, use a supported AGY harness, verify the resolved model and route, and record provenance. Never embed or expose OAuth tokens.
+Historical example only: this snippet targets `nano-banana-2` (`gemini-3.1-flash-image`), **not Nano Banana 3**. It does not satisfy the authorized-provider policy and must not be run for new generation. For Nano Banana 3, use a supported AGY harness, verify the resolved model and route, and record provenance. Never embed or expose OAuth tokens.
 
 ```js
 import fs from 'fs';

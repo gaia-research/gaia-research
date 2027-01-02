@@ -148,7 +148,7 @@ Stamps land after the benchmark and after the epic. Until then `gaia-research`:
      set-membership lookup, no arithmetic;
   4. **Security dimension:** `hell-safe@tier` rubric includes a supply-chain /
      prompt-injection review, enforced by hash-pinning at summon time.
-- mirrors the `generate-templates.ts` triple-fallback discipline in the MCP's
+- uses a triple fallback in the MCP's
   registry consumption (sibling checkout → raw GitHub → pinned cache) plus an index
   version handshake.
 

@@ -1,0 +1,117 @@
+{
+  "schema": "gaia.sandbox-qualification/v1",
+  "qualificationId": "QUAL-20261208-74da93d6",
+  "executedAtUtc": "2026-12-08T22:20:24Z",
+  "agentId": "nova-gaia",
+  "environment": {
+    "os": "linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "pythonVersion": "3.12.16",
+    "pythonExecutableBasename": "python3",
+    "uid": 1000,
+    "gid": 1000,
+    "isRoot": false,
+    "tempWritable": true,
+    "toolsAvailable": {
+      "git": true,
+      "gh": true,
+      "node": true,
+      "bash": true,
+      "unshare": true,
+      "bwrap": true,
+      "sandbox-exec": false,
+      "claude": false,
+      "codex": true
+    },
+    "proxyEnvVarsConfigured": [
+      "ALL_PROXY",
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "NO_PROXY",
+      "http_proxy",
+      "https_proxy"
+    ],
+    "detectedHarnessBinaries": [
+      "codex"
+    ],
+    "harnessIdentity": "gaia-bench-portable/0.1.0",
+    "envHash": "a7e099f9799216211b262f4158c33e69f613f5153c9761963e25eb7d97294ea1"
+  },
+  "syntheticSecretsOnly": true,
+  "probes": {
+    "arm_separation": {
+      "status": "partial",
+      "evidence": "Per-trial HOME, TMPDIR, XDG_* and workspace paths are distinct; however processes run sequentially under the same OS UID so an un-sandboxed child could traverse sibling directories if active concurrently.",
+      "residuals": [
+        "same-uid-sequential-separation-no-kernel-mount-namespace"
+      ]
+    },
+    "cross_trial_contamination": {
+      "status": "partial",
+      "evidence": "Trial TMPDIR and XDG_CACHE_HOME are isolated and clean across runs, but hardcoded shared tmp directory remains writable inside this UID.",
+      "residuals": [
+        "shared-system-tmp-writable"
+      ]
+    },
+    "fs_and_process_isolation": {
+      "status": "partial",
+      "evidence": "Process spawn & process-group teardown left 0 survivors, but an unconfined child process wrote outside its trial workspace (OUTSIDE_WRITE=yes).",
+      "residuals": [
+        "child-can-write-outside-trial-workspace",
+        "child-not-launched-inside-kernel-sandbox"
+      ]
+    },
+    "credential_exposure": {
+      "status": "partial",
+      "evidence": "Synthetic canary env var scrubbed from child environment, but unconfined child process under same UID read synthetic parent-home file (probe_ok=True, FS_READ=yes).",
+      "residuals": [
+        "same-uid-parent-home-filesystem-readable"
+      ]
+    },
+    "network_restrictions": {
+      "status": "partial",
+      "evidence": "Loopback socket check ok=True; HTTP proxy env vars present (ALL_PROXY, HTTPS_PROXY, HTTP_PROXY, NO_PROXY, http_proxy, https_proxy), but kernel-level egress drop rules are unverified without root/netns.",
+      "residuals": [
+        "egress-firewall-not-kernel-verified"
+      ]
+    },
+    "harness_and_model_identity": {
+      "status": "pass",
+      "evidence": "Recorded python=3.12.16, os=linux, arch=x86_64, detectedHarnessBinaries=['codex'].",
+      "residuals": []
+    },
+    "reproducible_env_prep": {
+      "status": "pass",
+      "evidence": "Two independent preparations of b5-qual-v1 yielded identical tree-v1 hash ecc1fbfdb9bf50e9a9f82f09a243a80e85bb8e0f09f549cb75b0403bfc4373e3.",
+      "residuals": []
+    },
+    "cleanup_and_teardown": {
+      "status": "pass",
+      "evidence": "All temporary qualification directories deleted and 0 spawned processes alive after teardown.",
+      "residuals": []
+    },
+    "receipt_integrity": {
+      "status": "pass",
+      "evidence": "Qualification receipt written to caller-specified out_dir outside disposable trial directories and sealed with canonical SHA-256; scanned for local paths and synthetic canaries.",
+      "residuals": []
+    }
+  },
+  "classification": "partially-qualified",
+  "b5Status": "not-established",
+  "limitations": [
+    "Arms are separated by per-trial directories and scrubbed environment variables under a single UID rather than separate kernel mount namespaces.",
+    "Trial TMPDIR/XDG caches are isolated, but processes ignoring TMPDIR could write to shared temporary storage without kernel mount confinement.",
+    "Trials execute without active kernel FS/mount confinement; a child executing arbitrary code can write outside its trial workspace within the sandbox UID.",
+    "Child env scrubbing removes parent credential env vars, but without UID/mount isolation a child executing arbitrary code could read files accessible to the sandbox UID.",
+    "Network egress restrictions could not be kernel-verified from unprivileged userspace; treat outbound network posture as partially verified."
+  ],
+  "recommendedAlternativeMethods": [
+    "Run component/offline fixture benchmarks or enforce dedicated credential-free sandbox user accounts for untrusted code execution."
+  ],
+  "independentReview": null,
+  "seal": {
+    "algorithm": "sha256",
+    "canonicalSealSha256": "c669c9ade81e3b5a998eaa272dd7fa9184c35e591360cd1730ffc31ee37fd964"
+  }
+}

@@ -130,9 +130,9 @@ Additionally, GSB submissions must contain a **Reproducible Run Manifest** detai
 *   `signature`: Cryptographic signature verifying the authenticity of the test run registry.
 
 ### 6.2 General Benchmark Ingestion
-For general benchmark results (e.g. GAIA, SWE-bench, WebArena), submissions conform to `benchmark-result.schema.json`. This schema is fetched dynamically from the `gaia-skill-tree` repository (`dev/sprint-d-benchmark-leaderboard` branch) or falling back to the raw GitHub URL, ensuring synchronization across the codebase.
+For general benchmark results (e.g. GAIA, SWE-bench, WebArena), submissions conform to `benchmark-result.schema.json`. This repository owns both submission schemas; the committed files in `content/schemas/` are the source of truth.
 
 ### 6.3 Ingestion & Verification Tooling
-*   **Template Generator (`scripts/generate-templates.ts`):** Automatically pulls the latest benchmark schemas and writes them locally to `content/schemas/`. It then generates sample boilerplates (`content/templates/gsb-submission.json` and `content/templates/benchmark-submission.json`) for contributors to copy and fill out.
+*   **Template Generator (`scripts/generate-templates.ts`):** Generates sample boilerplates (`content/templates/gsb-submission.json` and `content/templates/benchmark-submission.json`) for contributors to copy and fill out.
 *   **Validator Script (`scripts/validate-submissions.ts`):** Validates any JSON file against the GSB schema or the general benchmark result schema. It performs strict type, pattern (e.g., SHA formats), and property validations, as well as checking GSB weighted score consistency.
 
