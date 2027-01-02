@@ -65,7 +65,26 @@ If the gate flags a word you meant in a different sense — `lean` as in *clean*
 
 ## Common Commands
 
-Everything runnable today is a one-off `tsx` script. There is no build, no test suite, and no lint config in-tree.
+The site has a build, a vitest suite and a type/lint gate; CI runs each of them, so run the ones your change touches before pushing.
+
+```bash
+npm run test         # vitest: lib/**, app/** and scripts/scout-bench/** *.test.ts (website-ci, craft-ci)
+npm run lint         # tsc --noEmit + scripts/check-fs-usage.mjs, the no-`fs`-in-app/ Edge guard
+npm run typecheck    # tsc --noEmit alone (craft-ci, which is path-filtered to the craft/MCP lib and data)
+npm run build:next   # plain Next.js build (website-ci)
+npm run build        # the build Cloudflare deploys: OpenNext, then scripts/cache-pages.mjs, which fails when a page in the
+                     # sitemap was not prerendered (website-ci, before its Chromium page audit)
+node scripts/check-site.mjs <address>                    # loads every page in a site's sitemap, around a release; no workflow runs it
+                                                         # (docs/RELEASE-AND-ROLLBACK.md)
+npx tsx scripts/lexicon/check-lexicon.ts                 # vocabulary gate (lexicon-ci; see the lexicon section above)
+npx tsx scripts/hell-heaven-bench/ledger.ts validate     # HH ledger hard gate (hh-benchmark-ci)
+npx tsx scripts/hell-heaven-bench/check-claims.ts        # token numbers in its fixed doc list trace to a record (hh-benchmark-ci)
+python3 -m unittest discover -s benchmarks/harness/tests # benchmark harness (benchmark-infra-ci)
+```
+
+`npm run preview` serves the built Worker on your machine. `npm run deploy` and `npm run upload` publish, so never run them as a check.
+
+The rest are one-off `tsx` scripts:
 
 ```bash
 # Refresh benchmark-result schema (from sibling gaia-skill-tree checkout or raw GitHub)
